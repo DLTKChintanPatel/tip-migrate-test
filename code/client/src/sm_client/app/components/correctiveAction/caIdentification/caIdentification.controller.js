@@ -1,4 +1,4 @@
-// LINT_TAG DF5DCDD3FB0BB1B33AC0E537FBBE375DF785DDC9E76214EDC09DF5CEC8A5D9C1
+// LINT_TAG 5F533A1BA0322334D7899C304C6F6DD5C3FC31E5D1B312D29D61847FF0021857
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1326,7 +1326,7 @@ class CaIdentificationController extends CorrectiveActionController {
             },
             {
                 "id":                      "owner",
-                "elementType":             "searchableinput",
+                "elementType":             "lowercasesearchableinput",
                 "displayLabelID":          "OWNER",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -1832,7 +1832,7 @@ class CaIdentificationController extends CorrectiveActionController {
     applyMenuItemAccess() {
         this.domain.userHasEditAccess = false;
         if (this.isFromCaUIConfig == false) {
-            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
+            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336) || this.caRecord.caStatus != "NEW") {
                 if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
                     this.setIsStatusViewOnly(false);
                     this.domain.userHasEditAccess = true;
@@ -1841,8 +1841,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             } else {
                 this.setScreenViewOnly();
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-                this.$state.go('error', { "data": this.warningMessage });
+                // this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
+                // this.$state.go('error', { "data": this.warningMessage });
             }
         } else {
             this.domain.userHasEditAccess = !this.caTypeDomain.isScreenReadOnly;
@@ -4019,7 +4019,11 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.chData.chProductComplaint = data2.chProductComplaint;
-                        this.getCaRecordInfoAfterDescrpCreation();
+                        this.getCaRecordInfoAfterDescrpCreation().then(() => {
+                            if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                                this.$state.go('app.correctiveaction.cadiscrepancy');
+                            }
+                        });
                         // this.$state.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
                     }
                 });
@@ -4033,7 +4037,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "loginId":      this.userData.loginId,
             "isCaViewOnly": true,
         };
-        this.caIdentificationService.getCaData(params)
+        return this.caIdentificationService.getCaData(params)
             .then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;

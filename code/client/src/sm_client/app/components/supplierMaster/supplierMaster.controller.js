@@ -1,7 +1,9 @@
-// LINT_TAG 58DBED83748169ED484337934D5D448B2643F4705BC1D955DBABE6C2B68A094E
+// LINT_TAG D75560787C4BC8FC9C270CE103C1815FAEA5EFDA223D35647C46D895AE75B73C
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ComponentController from '../components.controller';
+import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class SupplierMasterController extends ComponentController {
     constructor(name, dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $element, $timeout) {
@@ -11,6 +13,7 @@ class SupplierMasterController extends ComponentController {
         // this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -74,7 +77,7 @@ class SupplierMasterController extends ComponentController {
             this.domain.accessMap.tsPnCertifications7 = this.checkUserPermission("tsPnCertifications7");
             this.domain.accessMap.tsAssocDox7 = this.checkUserPermission("tsAssocDox7");
             this.domain.accessMap.tsSubtierlist7 = this.checkUserPermission("tsSubtierlist7");
-            if ( this.userData.restrictSupplier ) {
+            if ( this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
                 this.domain.accessMap.qic = "V";
             } else {
                 this.domain.accessMap.qic = "E";
@@ -107,14 +110,17 @@ class SupplierMasterController extends ComponentController {
         let newSup = this.domain.currentGridResults[index];
         this.setupDomainValues(newSup);
         this.setHeaderInfo(newSup);
-        this.scope.$broadcast('SUPPLIER_CHANGED');
+        this.getSrSetupRecord(newSup).then(data => {
+            this.domain.setSrSetup(data);
+            this.scope.$broadcast('SUPPLIER_CHANGED');
+        });
     }
 
     setupDomainValues(newSup) {
         this.domain.setSmRecord(newSup);
         this.domain.setCurrentSupplier(newSup);
         this.domain.setSupplierSelected(true);
-        this.domain.setCurrentSiteCode(newSup.siteCode);
+        this.domain.setCurrentSiteCode(newSup.siteCode ? newSup.siteCode : (this.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? this.userData.businessUnitObj.defaultSiteCode : ""));
         this.domain.setCurrentSupplierNumber(newSup.supplier);
         this.domain.setSupplierBusinessUnit(newSup.businessUnit);
         this.domain.setSupplierReadOnly((newSup.businessUnit == this.userData.businessUnit && newSup.rstatus == 'A') ? false : true);
@@ -389,6 +395,361 @@ class SupplierMasterController extends ComponentController {
                 }
             }
         });
+    }
+
+    getSrSetupRecord(categoryInfo) {
+        let request = {
+            "supplierCategory": categoryInfo.srCategory,
+            "businessUnit":     categoryInfo.businessUnit
+        };
+        return this.dataService.getSrSetup(request).then(result => result.data.supplierCategory);
+    }
+
+    /**Called when user click on Add Data segment from Sr Category setup */
+    addDataSegment() {
+        let findFormParams = {
+            "appliesTo": "SR"
+        };
+        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+    }
+
+    /**Called when user click on Ok button in data segment find form*/
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements) {
+            for (let i = 0; i < selectedElements.length; i++) {
+                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                if (duplicateElement) {
+                    this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let newElementToAdd = angular.copy(selectedElements[i]);
+                    this.prepareElementToDisplay(newElementToAdd, true);
+                    this.adminDrawerView.push(newElementToAdd);
+                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                }
+            }
+        }
+    }
+
+    /**Call this function for each custom element */
+    prepareElementToDisplay(elementToView, isReadOnly) {
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        elementToView.isReadOnly = this.customElementDataReadOnly(isReadOnly);
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        }
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (let key in lData) {
+                elementToView[key] = lData[key];
+            }
+        }
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.ngChangeEventName = "dataModified";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.bindValue = elementToView.elementId;
+        elementToView.bindValue2 = elementToView.elementId + 'ev2';
+        elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        if (elementToView.defaultSelectedOption) {
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        }
+        if (elementToView.maxLimitTc) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
+            elementToView.attachmentSaveEvent = () => {
+                this[elementToView.ngChangeEventName]();
+            };
+        }
+    }
+
+    getAttachmentSettings(isReadOnly) {
+        let attachmentSetting = {
+            "isViewOnly":          this.customElementDataReadOnly(isReadOnly),
+            "moduleType":          "SR",
+            "canInsertAttachment": this.customElementDataReadOnly(isReadOnly),
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
+    }
+
+    /**Load custom element in screen */
+    loadCustomElements() {
+        let moduleFk = lodash.get(this.domain, 'srSetup.srSetupPk');
+        let moduleRev = lodash.get(this.domain, 'srSetup.srCategoryRev');
+        let moduleSn = 0;
+        let params = {
+            "moduleFk":     moduleFk,
+            "moduleRev":    moduleRev,
+            "moduleSn":     moduleSn,
+            "businessUnit": this.userData.businessUnit,
+            "moduleName":   "SR",
+            "screenName":   this.name
+        };
+        this.customElementData = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.dataService.getAllCustomElements(params).then(result => result.data).then(data => {
+                let message = data.message;
+                if (message) {
+                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.elements && data.elements.length > 0) {
+                        this.hasCustomElement = true;
+                        this.isCustomElementUpdated = false;
+                        for (let i = 0; i < data.elements.length; i++) {
+                            data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.elements[i], false);
+                            this.adminDrawerView.push(data.elements[i]);
+                        }
+                    }
+                }
+            });
+        } else {
+            return this.$q.resolve([]);
+        }
+    }
+
+    /**Get custom element data from DB */
+    loadCustomElementsData(smRecord) {
+        let elementIdList = [];
+        if ( this.lookUpUIElementById ) {
+            for ( let key in this.lookUpUIElementById ) {
+                if ( this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement ) {
+                    elementIdList.push( this.lookUpUIElementById[key].elementId );
+                }
+            }
+        }
+
+        if (!this.isNullOrEmpty(smRecord) && !this.isNullOrEmpty(smRecord.supplier) && elementIdList.length > 0) {
+            let params = {
+                "elementIdList": elementIdList,
+                "vnumber":       smRecord.supplier,
+                "siteCode":      smRecord.siteCode,
+                "screenName":    this.name,
+                "businessUnit":  smRecord.businessUnit
+            };
+            return this.dataService.getSavedCustomElementDataForSr( params ).then(result => result.data).then( data => {
+                let message = data.message;
+                if ( message ) {
+                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if ( data.customElementsData ) {
+                        this.assignCustomDataToElement( data.customElementsData );
+                    }
+                }
+            } );
+        }
+    }
+
+    /**Assign database data to element to display on screen */
+    assignCustomDataToElement ( dataFromDb ) {
+        if ( dataFromDb && dataFromDb.length > 0 ) {
+            for ( let i = 0; i < dataFromDb.length; i++ ) {
+                for ( let key in this.lookUpUIElementById ) {
+                    if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
+                        switch ( this.lookUpUIElementById[key].elementType ) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if ( dataFromDb[i].textMtsn ) {
+                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
+                                    });
+                                } else {
+                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                }
+                                if ( dataFromDb[i].attachmentGrp ) {
+                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                }
+                                break;
+                            case 'number':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                break;
+                            case 'timeControlled':
+                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
+                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    getMemoTextByMtsn( mtsn ) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'SR',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText( params ).then(result => result.data).then( data => {
+            if ( data ) {
+                return data;
+            }
+        } );
+    }
+
+    /**Save custom element data in DB*/
+    saveCustomElementsData (smRecord) {
+        let dataToSave = this.createCustomElemenetDataDto();
+        return this.$q((resolve, reject) => {
+            if (smRecord && !this.isNullOrEmpty(smRecord.supplier)) {
+                let params = {
+                    "customElementsData": dataToSave,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "vnumber":            smRecord.supplier,
+                    "siteCode":           smRecord.siteCode,
+                    "screenName":         this.name
+                };
+                this.dataService.saveCustomElementDataForSr(params).then(result => result.data).then(data => {
+                    let message = data.message;
+                    if (message) {
+                        let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    resolve([]);
+                });
+            } else {
+                resolve([]);
+            }
+        });
+    }
+
+    /**Creat custom element data dto for save request*/
+    createCustomElemenetDataDto () {
+        let customElementDataDTO = [];
+        if ( this.customElementData ) {
+            for ( let key in this.customElementData ) {
+                if ( key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+                    let newKey = key.replace('ev2', '');
+                    this.customElementData[newKey] = "";
+                }
+                if ( key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                    let newKey = key.replace('ev3', '');
+                    this.customElementData[newKey] = "";
+                }
+            }
+            for ( let key in this.customElementData ) {
+                if (!key.includes('ev2') && !key.includes('ev3')) {
+                    let data = {};
+                    data.elementId = key;
+                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
+                    switch ( this.lookUpUIElementById[key].elementType ) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            data.textValue = this.customElementData[key];
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            data.memoText = this.customElementData[key];
+                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                                data.isMemoTextChanged = true;
+                            }
+                            if ( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
+                            }
+                            break;
+                        case 'number':
+                            data.numberValue = Number( this.customElementData[key] );
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            break;
+                        case 'timeControlled':
+                            break;
+                        default:
+                            break;
+                    }
+                    customElementDataDTO.push( data );
+                }
+            }
+        }
+        return customElementDataDTO;
+    }
+
+    updateRecordsToElementsRelation() {
+        let elementSpecData = [];
+        for (let element in this.lookUpUIElementById) {
+            if (this.lookUpUIElementById[element].isCustomElement) {
+                let spec = {};
+                spec.elementId = this.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                elementSpecData.push(spec);
+            }
+        }
+        let moduleFk = lodash.get(this.domain, 'srSetup.srSetupPk');
+        let moduleRev = lodash.get(this.domain, 'srSetup.srCategoryRev');
+        if (this.hasCustomElement && this.isCustomElementUpdated) {
+            let params = {
+                "enableDataCapture": true,
+                "moduleFk":          moduleFk,
+                "moduleRev":         moduleRev,
+                "moduleName":        "SR",
+                "loginId":           this.userData.loginId,
+                "elementSpecData":   elementSpecData,
+                "screenName":        this.name,
+                "businessUnit":      this.userData.businessUnit
+            };
+            this.dataService.updateRecordsToElementsRelation(params).then(result => result.data).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.isCustomElementUpdated = false;
+                }
+            });
+        }
+    }
+
+    customElementDataReadOnly(isReadOnly) {
+        let accessMap = '';
+        switch (this.name) {
+            case 'smGeneral':
+                accessMap = this.domain.accessMap.tsGeneralInfo7;
+                break;
+            case 'smAddress':
+                accessMap = this.domain.accessMap.tsAddress7;
+                break;
+            case 'smSurveyResults':
+                accessMap = this.domain.accessMap.tsSurveyResults7;
+                break;
+        }
+        return (accessMap != 'E' || isReadOnly);
     }
 }
 export default SupplierMasterController;

@@ -1,4 +1,4 @@
-// LINT_TAG AE81F9CA12353206900149C3D977F42E597DC1EFDE66B12AD619FC9CDDC15EB8
+// LINT_TAG 39B8D1C741399A0B58EBD6F1B72CC6659BFA616362C9271449A20EF135F66FD1
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -24,9 +24,7 @@ class TmClassSchedulingController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        if (!this.domain.tmSetup) {
-            this.getSetupParams();
-        }
+        this.getSetupParams();
 
         // if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
         //     this.domain.viewOnly = false;
@@ -107,18 +105,47 @@ class TmClassSchedulingController extends ComponentController {
 
     validateData(record) {
         let isValid = true;
-        this.warningMessage = "";
+        let msgList = [];
         if ((this.domain.tmSetup && this.domain.tmSetup.trainingMethodValidate == 'V' ) && !record.trainingMethod) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_TRAINING_METHOD;
-        } else if ((this.domain.tmSetup && this.domain.tmSetup.roomSetupValidate == 'V' ) && !record.roomSetup) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_ROOM_SETUP;
-        } else if ((this.domain.tmSetup && this.domain.tmSetup.surveyFreqValidate == 'V' ) && !record.surveyFreq) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_TRAINING_METHOD;
+            msgList.push(warningMessage);
+        }
+        if ((this.domain.tmSetup && this.domain.tmSetup.roomSetupValidate == 'V' ) && !record.roomSetup) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_ROOM_SETUP;
+            msgList.push(warningMessage);
+        }
+        if ((this.domain.tmSetup && this.domain.tmSetup.surveyFreqValidate == 'V' ) && !record.surveyFreq) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SURVEY_FREQUENCY;
+            msgList.push(warningMessage);
+        }
+        if (record.testingReq == 'T' && record.dateCompleted) {
+            if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
+                for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
+                    let row = record.tmSchedulingDTO[i];
+                    if (!row.dateTested) {
+                        let warningMessage = this.vari[0].DATE_TESTED_REQUIRED_PER_MEMBER;
+                        msgList.push(warningMessage);
+                        break;
+                    }
+                }
+            }
+        }
+        if (record.gradeReq == 'T' && record.dateCompleted) {
+            if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
+                for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
+                    let row = record.tmSchedulingDTO[i];
+                    if (!row.testScore) {
+                        let warningMessage = this.vari[0].TEST_SCORE_REQUIRED_PER_MEMBER;
+                        msgList.push(warningMessage);
+                        break;
+                    }
+                }
+            }
         }
 
-        if (this.warningMessage) {
+        if (msgList.length > 0) {
             isValid = false;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(msgList.join("\n"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
     }

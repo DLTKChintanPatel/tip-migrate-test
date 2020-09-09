@@ -1,4 +1,4 @@
-// LINT_TAG E8908596683AA26B5F0F60C459D37087434F054883C305AB51D5B4E90CEEDD69
+// LINT_TAG B8DECD682A5004A795289B38F005A7333BE14615F236D9D21F1FFFF27E0B233B
 'use strict';
 
 class AmTypeListService {
@@ -29,11 +29,11 @@ class AmTypeListService {
             "caption":   lang.REVISED_BY
         },
         {
-            "alignment":          'center',
-            "dataField":          'revDate',
-            "caption":            lang.DATE_REVISED,
-            "calculateCellValue": data => self.dataService.dateToFrmtDate(data.revDate),
-            "dataType":           'date'
+            "alignment": 'center',
+            "dataField": 'revDate',
+            "caption":   lang.DATE_REVISED,
+            // "calculateCellValue": data => self.dataService.dateToFrmtDate(data.revDate),
+            "dataType":  'date'
         },
         {
             "alignment": 'center',

@@ -1,9 +1,8 @@
-// LINT_TAG EF6C397D3D0EF3ACDBDBCD74659C5A86EE100DD057A1A129AAEF6434F9C8F487
+// LINT_TAG AB5D412AEEDBA7A9D7148420307A5A0638B788DAAB1D4444BFF9DDFE8D39B831
 'use strict';
 import $log from 'hlog';
 
-class AmPartGroupListService
-{
+class AmPartGroupListService {
     constructor (dataService) {
         this.dataService = dataService;
     }
@@ -11,19 +10,19 @@ class AmPartGroupListService
     getPartGroupListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'partGroup',
-                caption: lang.PART_GROUP,
-            }, 
+                "alignment": 'center',
+                "dataField": 'partGroup',
+                "caption":   lang.PART_GROUP,
+            },
             {
-                alignment: 'center',
-                dataField: 'partGroupDesc',
-                caption: lang.DESCRIPTION
-            }, 
+                "alignment": 'center',
+                "dataField": 'partGroupDesc',
+                "caption":   lang.DESCRIPTION
+            },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -34,7 +33,6 @@ class AmPartGroupListService
     }
 }
 
-AmPartGroupListService.factory.$inject = ['dataService'];
+AmPartGroupListService.factory.$inject = [ 'dataService' ];
 export default AmPartGroupListService;
 
-			

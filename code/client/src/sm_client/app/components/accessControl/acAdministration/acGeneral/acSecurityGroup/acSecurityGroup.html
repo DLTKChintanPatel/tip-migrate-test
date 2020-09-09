@@ -2,13 +2,15 @@
     <div class="row ">
         <div class="col-md-8">
             <div class="col-md-1">
-                    <label ng-mouseenter="vm.openHelpInfo('Security_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SECURITY_GROUP}}</label>
+                    <label>{{vm.vari[0].SECURITY_GROUP}}</label>
             </div>
             <div class="col-md-4">
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.securityGroup" readonly name="none" autocomplete="off">
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.securityGroup" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].SECURITY_GROUP, 'Security_Group', '5af5426cae4e4e26220a4a97755b82556888fe925940d5ed6f40c4310e0cd996:0')" >
             </div>
             <div class="col-md-6">
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.securityDesc" readonly name="none" autocomplete="off">
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.securityDesc" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].SECURITY_GROUP, 'Security_Group', '5af5426cae4e4e26220a4a97755b82556888fe925940d5ed6f40c4310e0cd996:1')" >
             </div>
         </div>
         <div class="col-md-4">

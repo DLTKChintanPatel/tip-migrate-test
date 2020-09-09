@@ -15,13 +15,13 @@
         <div class="col-sm-9" >
             <div class="row" >
                 <div class="col-sm-2">
-                    <label for="supplier" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
+                    <label for="supplier" >{{vm.vari[0].SUPPLIER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control " id="supplier" readonly ng-model="vm.service.resultsFilters.supplierHeader" name="supplier" name="supplier" autocomplete="off">
+                    <input type="text" class="form-control " id="supplier" readonly ng-model="vm.service.resultsFilters.supplierHeader" name="supplier" name="supplier" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'fd0fb2455bce83efad474634e6bc881fe92c6f1518632311e2d4925b42b02c4a:0')">
                 </div>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control " id="supplierName" readonly ng-model="vm.service.resultsFilters.supplierNameHeader" name="supplierName" name="supplierName" autocomplete="off">
+                    <input type="text" class="form-control " id="supplierName" readonly ng-model="vm.service.resultsFilters.supplierNameHeader" name="supplierName" name="supplierName" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'fd0fb2455bce83efad474634e6bc881fe92c6f1518632311e2d4925b42b02c4a:1')">
                 </div>
             </div>
         </div>

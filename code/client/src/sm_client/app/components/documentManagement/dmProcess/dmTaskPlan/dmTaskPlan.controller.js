@@ -33,6 +33,7 @@ class DmTaskPlanController extends dmProcessController {
         // this.canAddFollowupComments = true;
         this.currentLetter = $stateParams.currentLetter;
         this.lineNumber = $stateParams.lineNumber;
+        this.dmRecordLocked = false;
 
         let self = this;
         if ( this.vari ) {
@@ -890,7 +891,10 @@ class DmTaskPlanController extends dmProcessController {
     }*/
 
     updateTaskPlanText () {
-        super.lockDm(this.domain.dmData.dmRecord.dmsn);
+        if (!this.dmRecordLocked) {
+            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+            this.dmRecordLocked = true;
+        }
         $log.info( 'updateTaskPlanText ' );
         let row = this.getSelectedRow();
         if ( row != null ) {
@@ -900,7 +904,10 @@ class DmTaskPlanController extends dmProcessController {
     }
 
     updateResultText () {
-        super.lockDm(this.domain.dmData.dmRecord.dmsn);
+        if (!this.dmRecordLocked) {
+            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+            this.dmRecordLocked = true;
+        }
         $log.info( 'updateResultText ' );
         let row = this.getSelectedRow();
         if ( row != null ) {
@@ -1375,6 +1382,7 @@ class DmTaskPlanController extends dmProcessController {
                 $log.info("goingtostate=", super.getGoingToState());
                 if ( this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn ) {
                     this.unlockDocument();
+                    this.dmRecordLocked = false;
                 }
                 this.domain.lockedByOther = false;
                 doLogout = false;
@@ -1383,6 +1391,7 @@ class DmTaskPlanController extends dmProcessController {
             case "tip:logout":
                 super.cleanup();
                 this.unlockDocument(true);
+                this.dmRecordLocked = false;
                 doLogout = false;
                 break;
         }

@@ -13,14 +13,16 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SEARCH_ON}}">{{vm.vari[0].SEARCH_ON}}</legend>
                 <div class="row">
                     <div class="col-md-4">
-                        <input type="radio" ng-model="vm.domain.queryScreen" value="P" ng-change="vm.dataChanged()"/>
-                        <label ng-mouseenter="vm.openHelpInfo('Search_On_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERSON}}</label>
+                        <input type="radio" ng-model="vm.domain.queryScreen" value="P" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PERSON, 'Search_On_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:0')" />
+                        <label>{{vm.vari[0].PERSON}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
-                        <input type="radio" ng-model="vm.domain.queryScreen" value="A" ng-change="vm.dataChanged()"/>
-                        <label ng-mouseenter="vm.openHelpInfo('Search_On_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPROVAL_GROUP}}</label>
+                        <input type="radio" ng-model="vm.domain.queryScreen" value="A" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP, 'Search_On_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:1')" />
+                        <label>{{vm.vari[0].APPROVAL_GROUP}}</label>
                     </div>
                 </div>
             </fieldset>
@@ -30,26 +32,30 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORDER_BY}}">{{vm.vari[0].ORDER_BY}}</legend>
                 <div class="row">
                     <div class="col-md-4">
-                        <input type="radio" ng-model="vm.domain.query.person.orderBy" value="department" ng-change="vm.dataChanged()"/>
-                        <label ng-mouseenter="vm.openHelpInfo('Order_By_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEPARTMENT}}</label>
+                        <input type="radio" ng-model="vm.domain.query.person.orderBy" value="department" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT, 'Order_By_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:2')" />
+                        <label>{{vm.vari[0].DEPARTMENT}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
-                        <input type="radio" ng-model="vm.domain.query.person.orderBy" value="loginId" ng-change="vm.dataChanged()"/>
-                        <label ng-mouseenter="vm.openHelpInfo('Order_By_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
+                        <input type="radio" ng-model="vm.domain.query.person.orderBy" value="loginId" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Order_By_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:3')" />
+                        <label>{{vm.vari[0].LOGIN_ID}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
-                        <input type="radio" ng-model="vm.domain.query.person.orderBy" value="firstName" ng-change="vm.dataChanged()"/>
-                        <label ng-mouseenter="vm.openHelpInfo('Order_By_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FIRST_NAME}}</label>
+                        <input type="radio" ng-model="vm.domain.query.person.orderBy" value="firstName" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].FIRST_NAME, 'Order_By_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:4')" />
+                        <label>{{vm.vari[0].FIRST_NAME}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
-                        <input type="radio" ng-model="vm.domain.query.person.orderBy" value="lastName" ng-change="vm.dataChanged()"/>
-                        <label ng-mouseenter="vm.openHelpInfo('Order_By_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_NAME}}</label>
+                        <input type="radio" ng-model="vm.domain.query.person.orderBy" value="lastName" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LAST_NAME, 'Order_By_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:5')"/>
+                        <label>{{vm.vari[0].LAST_NAME}}</label>
                     </div>
                 </div>
             </fieldset>
@@ -59,8 +65,9 @@
     <div class="row" ng-show="vm.domain.queryScreen === 'P'">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
-                <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.query.person.loginId" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
+                <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.query.person.loginId" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:6')" >
                 <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -68,8 +75,9 @@
     <div class="row" ng-show="vm.domain.queryScreen === 'P'">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Department_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.query.person.deptNum" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.query.person.deptNum" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:7')" >
                 <span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -77,16 +85,18 @@
     <div class="row" ng-show="vm.domain.queryScreen === 'P'">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FIRST_NAME}}" ng-mouseenter="vm.openHelpInfo('First_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FIRST_NAME}}</label>
-                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.query.person.firstName" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
+                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.query.person.firstName" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].FIRST_NAME, 'First_Name', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:8')" >
             </div>
         </div>
     </div>
     <div class="row" ng-show="vm.domain.queryScreen === 'P'">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NAME}}" ng-mouseenter="vm.openHelpInfo('Last_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_NAME}}</label>
-                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.query.person.lastName" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
+                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.query.person.lastName" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].LAST_NAME, 'Last_Name', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:9')" >
             </div>
         </div>
     </div>
@@ -95,16 +105,18 @@
     <div class="row" ng-show="vm.domain.queryScreen === 'A'">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}" ng-mouseenter="vm.openHelpInfo('Approval_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPROVAL_GROUP}}</label>
-                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.query.approvalGroup.approvalGroup" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}">{{vm.vari[0].APPROVAL_GROUP}}</label>
+                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.query.approvalGroup.approvalGroup" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP, 'Approval_Group', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:10')" >
             </div>
         </div>
     </div>
     <div class="row" ng-show="vm.domain.queryScreen === 'A'">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.query.approvalGroup.description" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.query.approvalGroup.description" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:11')" >
             </div>
         </div>
     </div>

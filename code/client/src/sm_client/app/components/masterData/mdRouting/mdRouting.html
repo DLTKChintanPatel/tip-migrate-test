@@ -43,7 +43,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-hide="vm.domain.routingData.routeCode.rstatus != 'I'" ng-click="vm.reactivateRoutingInit()">
+                <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-hide="vm.domain.routingData.routeCode.rstatus != 'I' || vm.domain.routingData.routeCode.planNumber != 0" ng-click="vm.reactivateRoutingInit()">
                     {{vm.vari[0].REACTIVATE}}
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}" ng-disabled="!vm.domain.selectedRouting" ng-click="vm.openAuditHistory()">
@@ -54,42 +54,51 @@
     </div>
     <div class="row">
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}" bng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeCode" readonly name="none" autocomplete="off">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeCode" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:0')" >
         </div>
         <div class="col-md-2">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_REVISION}}" ng-mouseenter="vm.openHelpInfo('Route_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_REVISION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeRev" readonly name="none" autocomplete="off">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_REVISION}}">{{vm.vari[0].ROUTE_REVISION}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeRev" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_REVISION, 'Route_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:1')" >
         </div>
         <div class="col-md-2">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeNumber" readonly name="none" autocomplete="off">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeNumber" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:2')" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}" ng-mouseenter="vm.openHelpInfo('MRP_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MRP_REVISION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.mrpRouteRev" readonly name="none" autocomplete="off">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.mrpRouteRev" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].MRP_REVISION, 'MRP_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:3')" >
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.planNumber" readonly name="none" autocomplete="off">
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.planNumber" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:4')" >
         </div>
     </div>
     <div class="row">
         <div class="col-md-5">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeDesc" readonly name="none" autocomplete="off">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeDesc" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:5')" >
         </div>
         <div class="col-md-2">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}" ng-mouseenter="vm.openHelpInfo('Alternate_Routing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALTERNATE}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.alternate" readonly name="none" autocomplete="off">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.alternate" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:6')" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION}}" ng-mouseenter="vm.openHelpInfo('Host_Organization', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HOST_ORGANIZATION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.hostOrganization" readonly name="none" autocomplete="off">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION}}">{{vm.vari[0].HOST_ORGANIZATION}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.hostOrganization" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].HOST_ORGANIZATION, 'Host_Organization', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:7')" >
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.planRevision" readonly name="none" autocomplete="off">
+            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.planRevision" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].PLAN_REVISION, 'PLAN_REVISION', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:8')" >
         </div>
     </div>
 </div>
@@ -243,6 +252,14 @@
                         <input type="text" class="form-control" readonly ng-model="vm.domain.routingData.routeCode.routeNumber" name="none" autocomplete="off">
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vm.vari[0].OLD_MRP_REVISION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control" readonly ng-model="vm.domain.routingData.routeCode.mrpRouteRev" name="none" autocomplete="off">
+                    </div>
+                </div>
                 <div class="margin-btn-rows">
                     <label>{{ vm.vari[0].COPY_TO }}</label>
                 </div>
@@ -268,6 +285,14 @@
                     </div>
                     <div class="col-sm-7">
                         <input type="text" class="form-control"  ng-model="vm.newRouteCodeNumber" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vm.vari[0].NEW_MRP_REVISION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control"  ng-model="vm.mrpRouteRev" capitalize="true" maxlength="6" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG D005F58D169D315D3230573D65DBF2B3AA39CC708D091AC8C6415153010BB391
+// LINT_TAG ED17F64649C35EA98C0DAD477BBFC844480FB75E7F98DDE174B9DD725075E17
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -9,9 +9,10 @@ import {
     initGridStateStoring
 } from '../../../../../components/grid/grid.controller';
 
-import { openWorkOrderOperationStepsFindForm } from '../../../../common/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.controller';
 import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openAssetNumberFindForm } from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openStepOrderFindForm } from '../../../../common/stepOrderFindForm/stepOrderFindForm.controller';
+import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
 
 class RecordToolUsageController extends ComponentController {
     constructor(recordToolUsageService, dataService, $state, recordToolUsageDomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService) {
@@ -38,6 +39,8 @@ class RecordToolUsageController extends ComponentController {
         this.gridContainer = this.enums.RECORD_TOOL_USAGE_GRID_CONTAINER;
         this.gridGenericName = this.enums.RECORD_TOOL_USAGE_GRID_GENERIC_NAME;
         this.domain.workOrderMRUValues = this.dataService.getMRUList('workOrderMRU');
+        this.findFormLoaded = {};
+        this.watchGtData();
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
@@ -208,25 +211,14 @@ class RecordToolUsageController extends ComponentController {
     openWorkOrderFindForm() {
         angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this);
+        if (this.domain.workOrder != this.domain.oldWorkOrder) {
+            this.domain.workOrderChanged();
+        }
     }
 
     selectWorkOrderFind(data) {
         this.domain.workOrder = data.workOrder;
         angular.element('#WorkOrderFind').modal('hide');
-    }
-
-    openWorkOrderOperationStepsFindForm() {
-        angular.element('#workOrderOperationStepsQuery').modal('show');
-        let findFormParams = {};
-        findFormParams.workOrder = this.domain.workOrder;
-        openWorkOrderOperationStepsFindForm(this, false, findFormParams);
-    }
-
-    workOrderOperationStepsFindFormGridClickOK(data) {
-        this.domain.operationCode = data[0].operationCode;
-        this.domain.stepOrder = data[0].stepOrder;
-        this.domain.subStepOrder = data[0].stepOrderSub;
-        angular.element('#workOrderOperationStepsQuery').modal('hide');
     }
 
     assetNumberFindFormGridClickOK(selectedRows) {
@@ -335,6 +327,95 @@ class RecordToolUsageController extends ComponentController {
                 this.updateAssetList();
             }
         }
+    }
+
+    openWorkOrderOperationStepsFindForm() {
+        if (!this.domain.workOrder) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.openOperationFind();
+        }
+    }
+
+    openOperationFind () {
+        let findFormParams = {};
+        findFormParams.unsetAll = true;
+        findFormParams.filterOpcodeFindForm = "T";
+        findFormParams.workOrder = this.domain.workOrder;
+
+        openOperationFindForm( this, findFormParams);
+        angular.element( '#OperationFind' ).modal( 'show' );
+    }
+
+    openStepSubStepFindForm() {
+        if (this.isNullOrEmpty(this.domain) || this.isNullOrEmpty(this.domain.workOrder)) {
+            let warningMessage = this.getVariMessage('INVALID_OPERATION_ROUTING_COMBINATION');
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.openStepOrderFindForm();
+        }
+    }
+
+    openStepOrderFindForm() {
+        this.findFormLoaded.stepOrder = true;
+        let workOrder = this.domain.workOrder;
+        let operationCode = this.domain.operationCode;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openStepOrderFindForm(this, workOrder, operationCode);
+        }, 0);
+    }
+
+    stepOrderFindFormGridClickOK(selectedRow) {
+        if (selectedRow.length > 0 && selectedRow[0].workOrder) {
+            this.domain.stepOrder = selectedRow[0].stepOrder;
+            this.domain.operationCode = selectedRow[0].operationCode;
+            this.domain.subStepOrder = selectedRow[0].stepOrderSub;
+        }
+    }
+
+    selectOperationFind ( rowData ) {
+        angular.element( '#OperationFind' ).modal( 'hide' );
+        if (rowData && rowData.length > 0) {
+            this.domain.operationCode = rowData[0].operationCode;
+        }
+    }
+
+    validateWorkOrder() {
+        if (this.domain.workOrder && this.domain.workOrder != this.domain.oldWorkOrder) {
+            let params = {
+                "workOrder":    this.domain.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getWorkOrder(params).then(data => {
+                if (data.data.message) {
+                    let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let shouldUpdateWorkOrder = false;
+                    this.domain.workOrderChanged(shouldUpdateWorkOrder);
+                } else {
+                    this.domain.workOrderChanged();
+                }
+            });
+        } else if (!this.domain.workOrder || this.domain.workOrder != this.domain.oldWorkOrder) {
+            this.domain.workOrderChanged();
+        }
+    }
+
+    watchGtData() {
+        this.scope.$watch(() => {
+            return this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
+        }, (newValue, oldValue) => {
+            if (newValue != oldValue) {
+                this.clear();
+            }
+        });
+    }
+
+    clear() {
+        this.domain.clear();
+        this.gridData = [];
+        this.selectedRecordTool = {};
     }
 }
 

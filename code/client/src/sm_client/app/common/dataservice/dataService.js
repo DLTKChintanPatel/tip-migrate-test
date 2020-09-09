@@ -1,5 +1,5 @@
 
-// LINT_TAG 4AD5A634C4B3D82E770F5E761B45904DCC8D8CE0A55E327536905AA3E2FFF56D
+// LINT_TAG 70513659482CC9AFFBA750B4ECBDE753D80241242C2C63A06179B72923AF02C2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5354,6 +5354,10 @@ class DataService {
         return this.doPut('ncGeneral/deleteProcessToDefectCode', params);
     }
 
+    getProgramCode (params) {
+        return this.doPut('/cm/getProgramCode', params);
+    }
+
     getNCProgramList(params) {
         return this.doPut('ncGeneral/getProgramList', params);
     }
@@ -8974,6 +8978,18 @@ class DataService {
 
     getSfeInstructionDataForGroupManagement(params) {
         return this.doPut('sf/getInstructionDataForGroupManagement', params);
+    }
+
+    getSkillLevelListByLoginId(params) {
+        return this.doPut('tm/getSkillLevelListByLoginId', params);
+    }
+
+    getSavedCustomElementDataForSr(params) {
+        return this.doPut('sr/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForSr(params) {
+        return this.doPut('sr/dataCapture/saveData', params);
     }
 
     static factory($q, $http, restService) {

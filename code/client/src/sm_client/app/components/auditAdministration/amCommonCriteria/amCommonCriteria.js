@@ -1,4 +1,4 @@
-// LINT_TAG AF399ABDAE0FBA297BE05B5EF0B9C941CD012FCA7A28BDDCEE088EF63A461F85
+// LINT_TAG 4E8EF7AA664127F5154EAA71C79AD421053D40144D13B9268B43C9F432FA9496
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -16,6 +16,7 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import amCommonCriteriaQuery from './amCommonCriteriaQuery/amCommonCriteriaQuery';
 import amCommonCriteriaList from './amCommonCriteriaList/amCommonCriteriaList';
 import amCommonCriteriaDetail from './amCommonCriteriaDetail/amCommonCriteriaDetail';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let AmCommonCriteria = angular.module( 'app.amcommoncriteria', [
     'ui.router',
@@ -25,7 +26,8 @@ let AmCommonCriteria = angular.module( 'app.amcommoncriteria', [
     'grid',
     amCommonCriteriaQuery.name,
     amCommonCriteriaList.name,
-    amCommonCriteriaDetail.name
+    amCommonCriteriaDetail.name,
+    messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

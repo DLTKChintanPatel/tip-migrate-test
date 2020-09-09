@@ -1,4 +1,4 @@
-// LINT_TAG C06FB4FDCFCCD6B7FA1D9CD461DBD4B09F2608D697CD6FBCA8552CAF74DB8B2C
+// LINT_TAG 5BF97D14BD7F14C3A7CF1886526EE2DD7EE29BD4C6C9E0818CF727D878CF7841
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -54,6 +54,8 @@ class LoginIdController extends ComponentController {
             self.userData = self.dataService.getUser().getUserData();
         });
 
+        this.domain.disablePersonnelId = true;
+        this.triggerDisablePersonnelId();
         this.activate();
         this.getAcPwAdmin();
     }
@@ -96,6 +98,7 @@ class LoginIdController extends ComponentController {
                     self.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
                     self.domain.digitalSignatureAttachmentSettings.attachmentGrp = self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
                     self.convertLoginIdDetailsData(self);
+                    self.triggerDisablePersonnelId();
                     self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);
                     self.domain.loginIdCountryCodeGridData = data.data.countryCodeList;
                     self.domain.preserveLoginIdCountryCodeGridData = angular.copy(self.domain.loginIdCountryCodeGridData);
@@ -148,7 +151,7 @@ class LoginIdController extends ComponentController {
     }
 
     userCanEditPage(menuItem) {
-        return (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != "V" && !this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType == 'E');
+        return (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != "V" && !this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType == 'E' && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit != 0);
     }
 
     firstRecord() {
@@ -638,6 +641,7 @@ class LoginIdController extends ComponentController {
         this.domain.addedAssociationList = [];
         this.domain.deletedAssociationList = [];
         this.domain.currentBusinessUnitDetail = angular.copy(this.domain.preserveCurrentBusinessUnitDetail);
+        this.triggerDisablePersonnelId();
         this.Scope.$broadcast('CANCEL_EDIT_MODE');
     }
 
@@ -645,6 +649,25 @@ class LoginIdController extends ComponentController {
         this.domain.currentSelectedLoginIdRecord = record;
         this.isPersonnelIdRecordModified = null;
         this.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
+    }
+
+    isNullOrEmpty ( field ) {
+        if ( field == '' || field == null ) {
+            return true;
+        }
+        return false;
+    }
+
+    triggerDisablePersonnelId() {
+        if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.loginid) {
+            this.domain.disablePersonnelId = this.isNullOrEmpty(this.domain.currentSelectedLoginIdDetail.personnelId) ? false : true;
+        } else {
+            this.domain.disablePersonnelId = true;
+        }
+    }
+
+    personnelIdInserted() {
+        this.personnelIdValidate();
     }
 
     dataModified() {
@@ -778,7 +801,7 @@ class LoginIdController extends ComponentController {
     personnelIdValidate() {
         if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.personnelId) {
             let params = {
-                "businessUnit": this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
+                "businessUnit": this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit ? this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit : this.userData.businessUnit,
                 "personnelId":  this.domain.currentSelectedLoginIdDetail.personnelId
             };
             this.dataService.validatePersonnelId(params).then(data =>{
@@ -803,7 +826,8 @@ class LoginIdController extends ComponentController {
         this.domain.currentSelectedLoginIdDetail.inspStampId = this.personnelIdRecord.inspStampId ? this.personnelIdRecord.inspStampId : this.domain.currentSelectedLoginIdDetail.inspStampId;
         this.domain.currentBusinessUnitDetail.deptNum = this.personnelIdRecord.deptNum ? this.personnelIdRecord.deptNum : this.domain.currentBusinessUnitDetail.deptNum;
         this.domain.currentBusinessUnitDataModified = this.personnelIdRecord.deptNum ? true : false;
-        this.isPersonnelIdRecordModified = false;
+        this.isPersonnelIdRecordModified = true;
+        this.triggerDisablePersonnelId();
     }
 
     //TODO for Personnel ID FindForm

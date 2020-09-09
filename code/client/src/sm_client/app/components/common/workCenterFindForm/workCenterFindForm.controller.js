@@ -1,4 +1,4 @@
-// LINT_TAG 4CD26240438135582D3D67EE59837AA361F0AC72633E43E1BCAAE0CCD5343A58
+// LINT_TAG BCD5E1B0740EB7A72CDD9551C6BE4175C2A0299F5B9C8416E46522633B180663
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,7 +22,7 @@ class WorkCenterFindFormController {
     }
 
     initialize() {
-        $('#workCenterFormQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#workCenterFormQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#workCenterFormQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#workCenterFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -4,8 +4,10 @@
             <div class="row">
                 <div class="col-lg-8 col-md-12 col-sm-12">
                     <div class="equal-margin has-feedback">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Repair_Number_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPAIR_NUMBER}}</label><span ng-show="vm.domain.newRecord" class="required">*</span>
-                        <input type="text" maxlength="30" id="repairNumber" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase" ng-model="vm.record.repairNumber" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="repairNumber" autocomplete="off">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}">{{vm.vari[0].REPAIR_NUMBER}}</label><span ng-show="vm.domain.newRecord" class="required">*</span>
+                        <input type="text" maxlength="30" id="repairNumber" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
+                        class="form-control uppercase" ng-model="vm.record.repairNumber" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="repairNumber" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].REPAIR_NUMBER, 'Repair_Number_Order', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:0')" >
                     </div>
                 </div>
             </div>
@@ -13,9 +15,11 @@
                 <div class="row">
                     <div class="col-lg-8 col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label><span class="required">*</span>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                            <span class="required">*</span>
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" maxlength="50" id="partNumber" list="partNumberMRUList" class="form-control input" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partNumber" capitalize="true" name="partNumber" autocomplete="off">
+                                <input type="text" maxlength="50" id="partNumber" list="partNumberMRUList" class="form-control input" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partNumber"
+                                capitalize="true" name="partNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:1')">
                                 <datalist id="partNumberMRUList">
                                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                 </datalist>
@@ -29,33 +33,38 @@
                 <div class="row">
                     <div class="col-lg-8 col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
-                            <input type="text" maxlength="20" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partRevision" capitalize="true" name="none" autocomplete="off">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
+                            <input type="text" maxlength="20" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partRevision" capitalize="true"
+                            name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:2')" >
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-lg-8 col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                            <input type="text" maxlength="40" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.serialNumber" capitalize="true" name="none" autocomplete="off">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                            <input type="text" maxlength="40" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.serialNumber" capitalize="true"
+                            name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:3')" >
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-lg-8 col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROBLEM_DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROBLEM_DESCRIPTION}}</label>
-                            <input type="text" maxlength="80" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.problemDescription" name="none" autocomplete="off">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROBLEM_DESCRIPTION}}">{{vm.vari[0].PROBLEM_DESCRIPTION}}</label>
+                            <input type="text" maxlength="80" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.problemDescription" name="none"
+                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROBLEM_DESCRIPTION, 'Description', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:4')" >
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-lg-8 col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER_NUMBER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NUMBER}}">{{vm.vari[0].CUSTOMER_NUMBER}}</label>
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" maxlength="30" class="form-control" ng-disabled="vm.userData.restrictCustomer" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.customerNumber" capitalize="true" name="none" autocomplete="off">
+                                <input type="text" maxlength="30" class="form-control" ng-disabled="vm.userData.restrictCustomer" ng-change="vm.domain.recordIsEdited()"
+                                ng-model="vm.record.customerNumber" capitalize="true" name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_NUMBER, 'Customer', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:5')" >
                                 <span ng-click="vm.openCustomerFind()" style="pointer-events: auto;cursor:pointer; z-index: 20;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -66,86 +75,98 @@
                 <div class="row">
                     <div class="col-lg-8 col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERVICE_REQUEST_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Service_Request_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERVICE_REQUEST_NUMBER}}</label>
-                            <input type="text" maxlength="64" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.serviceRequestNumber" capitalize="true" name="none" autocomplete="off">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERVICE_REQUEST_NUMBER}}">{{vm.vari[0].SERVICE_REQUEST_NUMBER}}</label>
+                            <input type="text" maxlength="64" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.serviceRequestNumber" capitalize="true"
+                            name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SERVICE_REQUEST_NUMBER, 'Service_Request_Number', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:6')" >
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-lg-8 col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUEST_TYPE}}" ng-mouseenter="vm.openHelpInfo('Request_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUEST_TYPE}}</label>
-                            <input type="text" maxlength="90" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.requestType" capitalize="true" name="none" autocomplete="off">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUEST_TYPE}}">{{vm.vari[0].REQUEST_TYPE}}</label>
+                            <input type="text" maxlength="90" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.requestType" capitalize="true" name="none"
+                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REQUEST_TYPE, 'Request_Type', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:7')" >
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CREATED}}" ng-mouseenter="vm.openHelpInfo('Date_Created', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CREATED}}</label>
-                            <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.dateCreated" readonly name="none" autocomplete="off">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_CREATED}}</label>
+                            <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.dateCreated" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_CREATED, 'Date_Created', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:8')" >
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CLOSED}}" ng-mouseenter="vm.openHelpInfo('Date_Closed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CLOSED}}</label>
-                            <input type="date" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.dateClosed">
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-4 col-sm-6">
-                        <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RESOLVE_BY_DATE}}" ng-mouseenter="vm.openHelpInfo('Resolve_By_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESOLVE_BY_DATE}}</label>
-                            <input type="date" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.resolveByDate">
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROMISE_DATE}}" ng-mouseenter="vm.openHelpInfo('Promise_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROMISE_DATE}}</label>
-                            <input type="date" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.promiseDate">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CLOSED}}">{{vm.vari[0].DATE_CLOSED}}</label>
+                            <input type="date" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.dateClosed"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_CLOSED, 'Date_Closed', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:9')" >
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}" ng-mouseenter="vm.openHelpInfo('Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY}}</label><span class="required">*</span>
-                            <input type="text" validate-number class="form-control" id="quantity" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.quantity">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RESOLVE_BY_DATE}}">{{vm.vari[0].RESOLVE_BY_DATE}}</label>
+                            <input type="date" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.resolveByDate"
+                            ng-focus="vm.helpModalListener(vm.vari[0].RESOLVE_BY_DATE, 'Resolve_By_Date', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:10')" >
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}" ng-mouseenter="vm.openHelpInfo('Quantity_Received', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_RECEIVED}}</label>
-                            <input type="text" validate-number class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyReceived">
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-4 col-sm-6">
-                        <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_SHIPPED}}" ng-mouseenter="vm.openHelpInfo('Quantity_Shipped', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_SHIPPED}}</label>
-                            <input type="text" validate-number class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyShipped">
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_IN_WIP}}" ng-mouseenter="vm.openHelpInfo('Quantity_WIP', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_IN_WIP}}</label>
-                            <input type="text" validate-number class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyInWip">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROMISE_DATE}}">{{vm.vari[0].PROMISE_DATE}}</label>
+                            <input type="date" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.promiseDate"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PROMISE_DATE, 'Promise_Date', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:11')" >
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}" ng-mouseenter="vm.openHelpInfo('Unit_of_Measure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
-                            <input type="text" maxlength="3" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.unitOfMeasure" name="none" autocomplete="off">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}">{{vm.vari[0].QUANTITY}}</label><span class="required">*</span>
+                            <input type="text" validate-number class="form-control" id="quantity" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.quantity"
+                            ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY, 'Quantity', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:12')" >
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                            <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}">{{vm.vari[0].QUANTITY_RECEIVED}}</label>
+                            <input type="text" validate-number class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyReceived"
+                            ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_RECEIVED, 'Quantity_Received', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:13')" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_SHIPPED}}">{{vm.vari[0].QUANTITY_SHIPPED}}</label>
+                            <input type="text" validate-number class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyShipped"
+                            ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_SHIPPED, 'Quantity_Shipped', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:14')" >
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_IN_WIP}}">{{vm.vari[0].QUANTITY_IN_WIP}}</label>
+                            <input type="text" validate-number class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.qtyInWip"
+                            ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_IN_WIP, 'Quantity_WIP', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:15')" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
+                            <input type="text" maxlength="3" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.unitOfMeasure" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:16')" >
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                            <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:17')" >
                         </div>
                     </div>
                 </div>

@@ -1,6 +1,7 @@
-// LINT_TAG 99781895AF594D879AFBE06D810A3590AD3C9501B76977F18F758C4B4D883749
+// LINT_TAG F1804E5D2561DBC6E37BAF5A70CB05DE10F650DDF6B970DCDA3852AD7D11CDE6
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
@@ -18,6 +19,7 @@ class GTMasterController extends CodeMaintenanceController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.notificationService = notificationService;
         this.domain.enablePrintLable = false;
+        this.gtTypeDomain = gttypedomain;
 
         if (this.$state.current.name.includes("gtmasteridentification")) {
             this.domain.enablePrintLable = true;
@@ -36,6 +38,7 @@ class GTMasterController extends CodeMaintenanceController {
         }
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
         this.domain.userHasViewAccess = this.getUserHasViewAccess(this);
+        this.domain.userHasViewAccessGtType = this.gtTypeDomain && this.gtTypeDomain.accessType && this.gtTypeDomain.accessType == "V";
         let self = this;
 
         this.getAssetStatusList();
@@ -318,6 +321,76 @@ class GTMasterController extends CodeMaintenanceController {
         }
     }
 
+    getWarnMessageKeyForCheckedOut(warnDeletingCheckedOut, gtStatusCode) {
+        let messageKey = '';
+        if (warnDeletingCheckedOut === 'M') {
+            switch (gtStatusCode) {
+                case 'OC':
+                    messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_CUSTOMER';
+                    break;
+                case 'OE':
+                    messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_BY_EMPLOYEE';
+                    break;
+                case 'OS':
+                    messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_SUPPLIER';
+                    break;
+                case 'TO':
+                    messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT';
+                    break;
+                default:
+                    break;
+            }
+        } else {
+            switch (gtStatusCode) {
+                case 'OC':
+                    messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_CUSTOMER';
+                    break;
+                case 'OE':
+                    messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_BY_EMPLOYEE';
+                    break;
+                case 'OS':
+                    messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_SUPPLIER';
+                    break;
+                case 'TO':
+                    messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT';
+                    break;
+                default:
+                    break;
+            }
+        }
+        return messageKey;
+    }
+
+    isStatusCheckedOut(gtStatusCode) {
+        return [ 'OC', 'OE', 'OS', 'TO' ].includes(gtStatusCode);
+    }
+
+    showWarningBeforDeleting() {
+        let warnDeletingCheckedOut = lodash.get(this.userData, 'gtData.gtTypeObj.warnDeletingCheckedOut');
+        let gtStatusCode = lodash.get(this.domain, 'currentSelectedRecord.gtStatusCode');
+        let outStatus = this.isStatusCheckedOut(gtStatusCode);
+
+        if (warnDeletingCheckedOut === 'M' && outStatus) {
+            let messageKey = this.getWarnMessageKeyForCheckedOut(warnDeletingCheckedOut, gtStatusCode);
+            let message = this.getVariMessage(messageKey);
+            message = message.replace('%1%', this.domain.currentSelectedRecord.toolNum);
+            this.messageDialogBoxService
+                .show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(res => {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.deleteSegment();
+                    }
+                });
+        } else if (warnDeletingCheckedOut === 'P' && outStatus) {
+            let messageKey = this.getWarnMessageKeyForCheckedOut(warnDeletingCheckedOut, gtStatusCode);
+            let message = this.getVariMessage(messageKey);
+            message = message.replace('%1%', this.domain.currentSelectedRecord.toolNum);
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.deleteSegment();
+        }
+    }
+
     deleteSegment() {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -495,7 +568,8 @@ class GTMasterController extends CodeMaintenanceController {
                         if (item) {
                             item.drawRedBorder = true;
                             str = this.vari[0].ENTER_VALID_VARIABLE;
-                            errorMsg += str.replace("%1%", this.vari[0][item.displayLabelID]) + '\n';
+                            let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : item.displayLabelID;
+                            errorMsg += str.replace("%1%", this.vari[0][fieldLabelKey]) + '\n';
                             if (this.focusId == "") {
                                 this.focusId = key;
                             }
@@ -545,6 +619,7 @@ class GTMasterController extends CodeMaintenanceController {
             "commRefNum":     this.vari[0].PROCEDURE_CODE,
             "partNumber":     this.vari[0].PART_NUMBER,
             "toolClass":      this.vari[0].ASSET_CLASSIFICATION,
+            "poNumber":       this.vari[0].PO_NUMBER_PO_LINE_NUMBER_COMBINATION,
         };
         return elementDisplayId;
     }
@@ -576,7 +651,8 @@ class GTMasterController extends CodeMaintenanceController {
             let displayId = key;
             let lookUpElement = this.lookUpUIElementById[key];
             if (lookUpElement) {
-                displayId = this.vari[0][lookUpElement.displayLabelID];
+                let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : lookUpElement.displayLabelID;
+                displayId = this.vari[0][fieldLabelKey];
             } else if ( this.vari[0][this.domain.lookUpField[displayId]]) {
                 displayId = this.vari[0][this.domain.lookUpField[displayId]];
             }
@@ -1507,6 +1583,33 @@ class GTMasterController extends CodeMaintenanceController {
         newGtMasterRecord.recalcCalStatusDate = this.dateToFrmtDate(newGtMasterRecord.recalcCalStatusDate);
         newGtMasterRecord.dateConfirmed = this.dateToFrmtDate(newGtMasterRecord.dateConfirmed);
         newGtMasterRecord.dateModified = this.dateToFrmtDate(newGtMasterRecord.dateModified);
+    }
+
+    getStockRoomLocationsList() {
+        if (!this.domain.gtMaster.stockRoom) {
+            this.domain.gtMaster.stockRoom = this.userData.gtData.stockRoom;
+        }
+        if (!this.domain.gtLocations || this.domain.gtLocations.length == 0 || this.domain.gtLocations[0].gtype != this.domain.gtMaster.gtype || this.domain.gtLocations[0].stockRoom != this.domain.gtMaster.stockRoom) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "status":       "A",
+                "stockRoom":    this.domain.gtMaster.stockRoom,
+                "gtype":        this.domain.gtMaster.gtype
+            };
+            this.dataService.listStockRoomLocation(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessGTMasterIdentification').modal('show');
+                } else {
+                    this.domain.gtLocations = data.data.gtLocationList;
+                    this.domain.gtMaster.gtLocations = data.data.gtLocationList;
+                    this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
+                }
+            });
+        } else {
+            this.domain.gtMaster.gtLocations = this.domain.gtLocations;
+            this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
+        }
     }
 }
 

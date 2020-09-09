@@ -64,26 +64,26 @@
             <div class="modal-body">
                 <div class="row" ng-if="vm.isMassInsert">
                     <div class="col-sm-4">
-                        <label for="hostOrganization" ng-mouseenter="vm.openHelpInfo('Host_Organization', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HOST_ORGANIZATION}}</label><span class="required" ng-if="vm.buRecord.hostOrganizationAslEnabled == 'T'">*</span>
+                        <label for="hostOrganization" >{{vm.vari[0].HOST_ORGANIZATION}}</label><span class="required" ng-if="vm.buRecord.hostOrganizationAslEnabled == 'T'">*</span>
                     </div>
                     <div class="col-sm-8">
-                        <select class="input-sm" id="hostOrganization" ng-model="vm.selectedHostOrganization" ng-options="option.name for option in vm.hostOrganizationList"></select>
+                        <select class="input-sm" id="hostOrganization" ng-model="vm.selectedHostOrganization" ng-options="option.name for option in vm.hostOrganizationList" ng-focus="vm.helpModalListener(vm.vari[0].HOST_ORGANIZATION, 'Host_Organization', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:0')" ></select>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-4">
-                        <label for="routeCode" ng-mouseenter="vm.openHelpInfo('Certified', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CERTIFIED}}</label>
+                        <label for="routeCode">{{vm.vari[0].CERTIFIED}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <select class="input-sm" id="routeCode" ng-model="vm.selectedCertFlag" ng-options="option.key for option in vm.certificationFlagOptions"></select>
+                        <select class="input-sm" id="routeCode" ng-model="vm.selectedCertFlag" ng-options="option.key for option in vm.certificationFlagOptions" ng-focus="vm.helpModalListener(vm.vari[0].CERTIFIED, 'Certified', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:1')" ></select>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-4">
-                        <label for="routeCode" ng-mouseenter="vm.openHelpInfo('Cert_Rev_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CERT_REV_CODE}}</label>
+                        <label for="routeCode" >{{vm.vari[0].CERT_REV_CODE}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="input-sm" ng-model="vm.certRevCode"  name="none" autocomplete="off"/>
+                        <input type="text" class="input-sm" ng-model="vm.certRevCode"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CERT_REV_CODE, 'Cert_Rev_Code', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:2')" />
                     </div>
                 </div>
                 <div class="row">
@@ -135,10 +135,11 @@
                     <br>
                     <div class="row">
                         <div class="col-sm-4">
-                            <label for="routeCode" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                            <label for="routeCode">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partNumberToFind" list="partNumberMRUList" name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partNumberToFind" list="partNumberMRUList"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:3')" />
                             <datalist id="partNumberMRUList">
                                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                             </datalist>
@@ -146,26 +147,29 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-4">
-                            <label for="routeCode" ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_GROUP}}</label>
+                            <label for="routeCode">{{vm.vari[0].PART_GROUP}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partGroupToFind"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partGroupToFind"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:4')" />
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-4">
-                            <label for="routeCode" ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>
+                            <label for="routeCode">{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.commodityCodeToFind"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.commodityCodeToFind"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:5')" />
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-4">
-                            <label for="routeCode" ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}}</label>
+                            <label for="routeCode">{{vm.vari[0].ROUTE_CODE}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.routeCodeToFind"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.routeCodeToFind"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:6')" />
                         </div>
                     </div>
                     <div class="row">

@@ -273,12 +273,14 @@
             </div>
             <div class="modal-body row">
                 <div class="col-md-12">
-                    <input type="radio" value="R" ng-model="vm.createInspOrigin" id="receivingInspectionType">
+                    <input type="radio" value="R" ng-model="vm.createInspOrigin" id="receivingInspectionType"
+                    ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_INSPECTION, 'RECEIVING_INSPECTION', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:0')" >
                     <label for="receivingInspectionType">{{vm.vari[0].RECEIVING_INSPECTION}}</label>
                 </div>
                 <div class="col-md-12">
-                    <input type="radio" value="S" ng-model="vm.createInspOrigin" id="sourceInspectionType">
-                    <label for="sourceInspectionType" ng-mouseenter="vm.openHelpInfo('Source_Inspection', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SOURCE_INSPECTION}}</label>
+                    <input type="radio" value="S" ng-model="vm.createInspOrigin" id="sourceInspectionType" ng-disabled="!vm.canCreateSiModule"
+                    ng-focus="vm.helpModalListener(vm.vari[0].SOURCE_INSPECTION, 'Source_Inspection', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:1')" >
+                    <label for="sourceInspectionType">{{vm.vari[0].SOURCE_INSPECTION}}</label>
                 </div>
             </div>
             <div class="modal-footer">
@@ -315,13 +317,15 @@
                     <div class="col-xs-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label ng-mouseenter="vm.openHelpInfo('Clause_ID_Notes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CLAUSE_ID_NOTES }}</label>
-                                <div id="clauseIdNotesContainer" dx-html-editor="vm.getEditorConfigClauseNote()"></div>
+                                <label>{{ vm.vari[0].CLAUSE_ID_NOTES }}</label>
+                                <div id="clauseIdNotesContainer" dx-html-editor="vm.getEditorConfigClauseNote()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:2')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"></attachmentbar>
+                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"
+                                ng-focus="vm.helpModalListener(vm.vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:3')" ></attachmentbar>
                             </div>
                         </div>
                     </div>
@@ -330,13 +334,15 @@
                     <div class="col-xs-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label ng-mouseenter="vm.openHelpInfo('Notes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
-                                <div id="poLineNotesContainer" dx-html-editor="vm.getEditorConfigLineNotes()"></div>
+                                <label>{{ vm.vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
+                                <div id="poLineNotesContainer" dx-html-editor="vm.getEditorConfigLineNotes()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_ORDER_LINE_NOTES, 'Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:4')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"></attachmentbar>
+                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_ORDER_LINE_NOTES, 'Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:5')" ></attachmentbar>
                             </div>
                         </div>
                     </div>
@@ -345,13 +351,15 @@
                     <div class="col-xs-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label ng-mouseenter="vm.openHelpInfo('Notes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
-                                <div id="poLineHeaderNotesContainer" dx-html-editor="vm.getEditorConfigHeaderNotes()"></div>
+                                <label>{{ vm.vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
+                                <div id="poLineHeaderNotesContainer" dx-html-editor="vm.getEditorConfigHeaderNotes()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:6')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
-                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"></attachmentbar>
+                                <attachmentbar class="dropdown" settings="vm.disableAttachSettings"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:7')" ></attachmentbar>
                             </div>
                         </div>
                     </div>

@@ -1022,6 +1022,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessForChType;
     }
 
     enableDisableFields () {

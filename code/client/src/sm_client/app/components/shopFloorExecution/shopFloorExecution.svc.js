@@ -1,4 +1,4 @@
-// LINT_TAG 4F4B28EDD111A795CAFD134D6D1E1D241D19B771EC34F513527390AE906969C0
+// LINT_TAG D65503FC0032FEB435CDC1A9FDFA0917B0B1E1267D01FE28886D565C30ACE899
 'use strict';
 import $log from 'hlog';
 
@@ -89,6 +89,10 @@ class ShopFloorExecutionService {
 
     getSFEInstructionData(request) {
         return this.dataService.getSFEInstructionData(request).then(result => result.data);
+    }
+
+    getTraceableConfigList ( params ) {
+        return this.dataService.getTraceableConfigList( params ).then( result => result.data );
     }
 
     getOpListGridColumns(lang) {
@@ -434,6 +438,18 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.heatCode;
                     if (options.data.traceByHeatCode === 'T') {
+                        container.css('background-color', '#3693F8');
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'traceCode',
+                "allowEditing": userCanEdit,
+                "caption":      lang.TRACE_CODE,
+                "cellTemplate": function (container, options) {
+                    container[0].innerText = options.data.traceCode;
+                    if (options.data.traceByTraceCode === 'T') {
                         container.css('background-color', '#3693F8');
                     }
                 }

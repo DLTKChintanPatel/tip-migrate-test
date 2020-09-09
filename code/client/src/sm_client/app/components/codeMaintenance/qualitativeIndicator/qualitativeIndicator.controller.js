@@ -25,7 +25,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         // } else {
         //     this.domain.viewOnly = true;
         // }
-        this.domain.viewOnly = false;
+        this.domain.viewOnly = this.userData.menuAccessMap.SRfrmQualitativeIndicator467 != "E";
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

@@ -1,4 +1,4 @@
-// LINT_TAG B728B1EE393B3C664C008A073FC6FDA66239A981828739B61D0D891B4B9A8557
+// LINT_TAG 9F0E01AE9970312454F213044780834C7F85722CA5A37F821309BC1B0612D339
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -9,7 +9,7 @@ import { openContractFindForm } from '../../../../../common/contractFindForm/con
 import { openWorkOrderFindForm } from '../../../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openProgramFindForm } from '../../../../../common/programFindForm/programFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../../common/workCenterFind/workCenterFind.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, gridSelectAll } from './../../../../../grid/grid.controller';
 import GridController from './../../../../../grid/grid.controller';
 
 class OutByEmployeeController extends CheckOutTransactionController {
@@ -157,12 +157,23 @@ class OutByEmployeeController extends CheckOutTransactionController {
     selectWorkOrderFind(rowData) {
         angular.element('#WorkOrderFind').modal('hide');
         this.domain.outByEmployeeInfo.workOrder = rowData.workOrder;
+        this.domain.outByEmployeeInfo.project = rowData.project;
+        this.domain.outByEmployeeInfo.contract = rowData.contract;
         // this.recordIsEdited();
     }
 
     openProgramFindFormModal() {
         angular.element( '#programQuery' ).modal( 'show' );
-        openProgramFindForm( this );
+        let lookupParams = undefined;
+        if (this.domain.gtSetup
+            && this.domain.gtSetup.useProjectToProgram == "T"
+            && this.domain.outByEmployeeInfo.project) {
+            lookupParams = {
+                "useProjectToProgram": "T",
+                "project":             this.domain.outByEmployeeInfo.project,
+            };
+        }
+        openProgramFindForm( this, lookupParams);
     }
 
     programFindFormGridClickOK ( selectedRow ) {
@@ -209,7 +220,12 @@ class OutByEmployeeController extends CheckOutTransactionController {
                         this.domain.employeeCheckedOutTempList[i].calDueDate = this.dateToFrmtDate(this.domain.employeeCheckedOutTempList[i].calDueDate);
                     }
                 }
-                angular.element('#employeeCheckedOutModal').modal('show');
+                if (this.domain.employeeCheckedOutTempList.length == 1) {
+                    this.fetchLabels();
+                } else {
+                    angular.element('#employeeCheckedOutModal').modal('show');
+                    this.printOptionChangedToAll();
+                }
             });
         } else {
             this.domain.employeeCheckedOutTempList = [];
@@ -234,8 +250,15 @@ class OutByEmployeeController extends CheckOutTransactionController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
+            if (this.printSelection == 'A') {
+                e.component.selectAll();
+            }
         };
         return gridConfig;
+    }
+
+    printOptionChangedToAll() {
+        gridSelectAll(this.employeeCheckedOutGridContainer);
     }
 
     getEmployeeCheckedOutColumns(lang) {
@@ -440,6 +463,23 @@ class OutByEmployeeController extends CheckOutTransactionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    setProjectAndContractFromWorkOrder() {
+        if (this.isNullOrEmpty(this.domain.outByEmployeeInfo.workOrder)) {
+            return;
+        }
+
+        let params = {
+            "workOrder":    this.domain.outByEmployeeInfo.workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.gtOutByEmployeeService.getWorkOrder(params).then(data => {
+            if (data.workOrder) {
+                this.domain.outByEmployeeInfo.project = data.workOrder.project;
+                this.domain.outByEmployeeInfo.contract = data.workOrder.contract;
+            }
+        });
     }
 }
 

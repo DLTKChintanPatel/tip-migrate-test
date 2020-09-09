@@ -16,6 +16,7 @@ class AssetRepairDomain {
         this.currentGridResults = [];
         this.repairCodeListFormatted = {};
         this.viewOnly = true;
+        this.gtSetup = {};
     }
 
     createRecord() {

@@ -22,9 +22,10 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_SUPPLIER}}" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_SUPPLIER}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_SUPPLIER}}">{{vm.vari[0].GT_SUPPLIER}}</label>
                         <div ng-hide="vm.userData.restrictSupplier == null">
-                            <select ng-disabled="vm.domain.queryData.toolOptions != 'S'" ng-options="item for item in vm.domain.queryData.supplierList" class="form-control" ng-model="vm.domain.queryData.supplier"></select>
+                            <select ng-disabled="vm.domain.queryData.toolOptions != 'S'" ng-options="item for item in vm.domain.queryData.supplierList" class="form-control"
+                            ng-model="vm.domain.queryData.supplier" ng-focus="vm.helpModalListener(vm.vari[0].GT_SUPPLIER, 'Supplier', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:0')" ></select>
                         </div>
                         <div ng-hide="vm.userData.restrictSupplier != null">
                             <input ng-disabled="vm.domain.queryData.toolOptions != 'S'" type="text" class="form-control" ng-model="vm.domain.queryData.supplier" name="none" autocomplete="off"><span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -35,24 +36,29 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
-                        <select ng-disabled="vm.domain.queryData.toolOptions != 'S'" ng-options="item for item in vm.domain.queryData.siteCodeList" class="form-control" ng-model="vm.domain.queryData.siteCode"></select>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                        <select ng-disabled="vm.domain.queryData.toolOptions != 'S'" ng-options="item for item in vm.domain.queryData.siteCodeList" class="form-control"
+                        ng-model="vm.domain.queryData.siteCode" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:1')" ></select>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                        <input ng-disabled="vm.domain.queryData.toolOptions != 'N'" type="text" class="form-control" ng-model="vm.domain.queryData.stockRoomLocation" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openStockRoomFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                        <input ng-disabled="vm.domain.queryData.toolOptions != 'N'" type="text" class="form-control" ng-model="vm.domain.queryData.stockRoomLocation" capitalize="true"
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:2')" >
+                        <span ng-click="vm.openStockRoomFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.queryData.itemNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openAssetNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                        <input type="text" class="form-control" ng-model="vm.domain.queryData.itemNumber" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:3')" >
+                        <span ng-click="vm.openAssetNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -70,12 +76,14 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_OF_INVENTORY}}</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-mouseenter="vm.openHelpInfo('Date_of_Inventory', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FROM}}</label>
-                                <input type="date" class="form-control" ng-model="vm.domain.queryData.dateOfInventory">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                <input type="date" class="form-control" ng-model="vm.domain.queryData.dateOfInventory"
+                                ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_of_Inventory', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:4')" >
                             </div>
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-mouseenter="vm.openHelpInfo('Date_of_Inventory', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TO}}</label>
-                                <input type="date" class="form-control" ng-model="vm.domain.queryData.dateOfInventoryTo">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                <input type="date" class="form-control" ng-model="vm.domain.queryData.dateOfInventoryTo"
+                                ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_of_Inventory', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:5')" >
                             </div>
                         </div>
                     </fieldset>

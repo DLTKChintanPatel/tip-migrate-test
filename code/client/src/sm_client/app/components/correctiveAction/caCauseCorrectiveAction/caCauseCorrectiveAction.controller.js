@@ -1,4 +1,4 @@
-// LINT_TAG 3AB539399CF973BB1635A9FF6D431240436A502225843FFAA3348F92B174C0B7
+// LINT_TAG 6E68FDF4B3C12C8B8B01DB76AE238938CCB8A72DA9999CD5DD5A6CC7B79F1468
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1059,8 +1059,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.setElementState( "causeDescription", "F", "O", this.caType.mustEnterCauseDesc == "P" ? "T" : "F", this.caType.editCauseDescOnCauseTab );
             this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F", this.caType.editCaDescOnCauseTab );
             this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F", this.caType.editPrevDescOnCauseTab);
-            this.setElementState( "firstPassYield",  this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", "O",  "F");
-            this.setElementState( "firstPassApprovalDate", this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", "O", "F");
+            this.setElementState( "firstPassYield",  this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", this.caType.activateFirstPass == "F" ? "D" : "O",  "F");
+            this.setElementState( "firstPassApprovalDate", this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", this.caType.activateFirstPass == "F" ? "D" : "O", "F");
         }
         this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", "F" );
         setTimeout(() =>{
@@ -1102,56 +1102,58 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     saveData ( cleanup, stopViewUpdate ) {
         return new Promise((resolve, reject) => {
             // if (this.validateRequiredFields()) {
-            this.saveCustomElementsData(this.caLineItem.caLetter);
-            let caLineList = angular.copy(this.caData.calineCaCo);
-            for (var i = 0; i < caLineList.length; i++) {
-                caLineList[i].actionDueDate = this.dateToFrmtDate(caLineList[i].actionDueDate);
-                caLineList[i].firstPassApprovalDate = this.dateToFrmtDate(caLineList[i].firstPassApprovalDate);
-            }
-            let params = {
-                "calineCaCoList": caLineList,
-                "casn":           this.caRecord.casn,
-                "businessUnit":   this.userData.businessUnit,
-                "loginId":        this.userData.loginId
-            };
+            let dataSegmentSaved = this.saveCustomElementsData(this.caLineItem.caLetter);
+            dataSegmentSaved.then(() => {
+                let caLineList = angular.copy(this.caData.calineCaCo);
+                for (var i = 0; i < caLineList.length; i++) {
+                    caLineList[i].actionDueDate = this.dateToFrmtDate(caLineList[i].actionDueDate);
+                    caLineList[i].firstPassApprovalDate = this.dateToFrmtDate(caLineList[i].firstPassApprovalDate);
+                }
+                let params = {
+                    "calineCaCoList": caLineList,
+                    "casn":           this.caRecord.casn,
+                    "businessUnit":   this.userData.businessUnit,
+                    "loginId":        this.userData.loginId
+                };
 
-            this.domain.clearMemoText();
+                this.domain.clearMemoText();
 
-            if (cleanup) {
-                super.saveAndCleanup(params, cleanup);
-            } else {
-                return this.caCauseCorrectiveActionService.saveCaDiscrepancy(params)
-                    .then(data => {
-                        $log.info('Received: ', data);
-                        let message = data.message;
-                        if (message) {
-                            if (message.indexOf("exception") >= 0) {
-                                this.warningMessage = message;
+                if (cleanup) {
+                    super.saveAndCleanup(params, cleanup);
+                } else {
+                    return this.caCauseCorrectiveActionService.saveCaDiscrepancy(params)
+                        .then(data => {
+                            $log.info('Received: ', data);
+                            let message = data.message;
+                            if (message) {
+                                if (message.indexOf("exception") >= 0) {
+                                    this.warningMessage = message;
+                                } else {
+                                    this.warningMessage = this.vari[0][message];
+                                }
+                                angular.element('#warningMessCaCause').modal('show');
+                                reject('unable to save CA discrepancy');
                             } else {
-                                this.warningMessage = this.vari[0][message];
+                                this.domain.setIsCaCreating(false);
+                                this.domain.setIsCaUpdating(false);
+                                this.caData.calineCaCo = data.calineCaCoList;
+                                this.caLineItem = this.getCALine(this.caData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
+                                if (!stopViewUpdate) {
+                                    this.updateViews();
+                                }
+                                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
+                                    this.unlockCa(this.domain.getCaRecord().casn);
+                                }
+                                // this.formatDate();
+                                // this.domain.setCAList(this.caListGridData);
+                                resolve([]);
                             }
-                            angular.element('#warningMessCaCause').modal('show');
-                            reject('unable to save CA discrepancy');
-                        } else {
-                            this.domain.setIsCaCreating(false);
-                            this.domain.setIsCaUpdating(false);
-                            this.caData.calineCaCo = data.calineCaCoList;
-                            this.caLineItem = this.getCALine(this.caData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-                            if (!stopViewUpdate) {
-                                this.updateViews();
-                            }
-                            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-                                this.unlockCa(this.domain.getCaRecord().casn);
-                            }
-                            // this.formatDate();
-                            // this.domain.setCAList(this.caListGridData);
-                            resolve([]);
-                        }
-                    });
-            }
-            // } else {
-            //     reject('validation failed');
-            // }
+                        });
+                }
+                // } else {
+                //     reject('validation failed');
+                // }
+            });
         });
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 68CE0EFFF51CD3E7346EA4FE452D9892D6EAA1B0EF03E8DAA94BB419BD1BE1C
+// LINT_TAG 1025B9FE7CF6B825E4C2F586FCEA62E6FCC5E9D84F4AB909F12536A19C9BC9F3
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -771,9 +771,15 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             this.multiSelectProgramFindForm = false;
             let key = datagrid.getKeyByRowIndex(index);
             if (key) {
+                let gtData = {
+                    "gtype":     this.userData.gtData.gtype,
+                    "stockRoom": this.userData.gtData.stockRoom,
+                    "readOnly":  true
+                };
+
                 datagrid.byKey(key).then(data => {
                     angular.element('#assetNumberQuery').modal('show');
-                    openAssetNumberFindForm(this, false);
+                    openAssetNumberFindForm(this, false, gtData, null);
                 });
             }
         }
@@ -782,7 +788,12 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
     openAssetNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
         this.multiSelectProgramFindForm = true;
-        openAssetNumberFindForm(this, true);
+        let gtData = {
+            "gtype":     this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "readOnly":  true
+        };
+        openAssetNumberFindForm(this, true, gtData, null);
     }
 
     assetNumberFindFormGridClickOK(data) {
@@ -879,6 +890,13 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             }
         }
         return doLogout;
+    }
+
+    updateStdAssetToolNum() {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+            this.domain.recordIsEdited();
+            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
+        }
     }
 }
 

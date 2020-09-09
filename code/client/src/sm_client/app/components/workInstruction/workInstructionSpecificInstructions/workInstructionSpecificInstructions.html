@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-4">
-            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" ng-mouseenter="vm.openHelpInfo('Specific_Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:0')" >{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
         </div>
         <div class="col-md-8">
             <div class="pull-right">
@@ -44,35 +44,35 @@
     <div ng-if="vm.displaySpecInstDetail">
         <div class="row">
             <div class="col-md-4 has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
-                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.operationCode" class="form-control" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" >{{vm.vari[0].OPERATION_CODE}}</label>
+                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.operationCode" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:1')">
                 <span ng-click="vm.openOperationFindForm()" ng-hide="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
-                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrder" class="form-control" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" >{{vm.vari[0].STEP_ORDER}}</label>
+                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrder" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:2')">
             </div>
             <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_STEP_ORDER}}</label>
-                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrderSub" class="form-control" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}" >{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrderSub" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:3')">
             </div>
         </div>
         <div class="row">
             <div class="col-md-4 has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
-                <input type="text" list="partNumberMRUList" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partNumber" class="form-control" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
+                <input type="text" list="partNumberMRUList" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partNumber" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:4')">
                 <datalist id="partNumberMRUList" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0">
                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                 </datalist>
                 <span ng-click="vm.openPartNumber()" ng-hide="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
-                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partRevision" class="form-control" maxlength = "20" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}" >{{vm.vari[0].PART_REVISION}}</label>
+                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partRevision" class="form-control" maxlength = "20" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:5')">
             </div>
             <div class="col-md-4 has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
-                <input type="text" list="workOrderMRUList" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.workOrder" class="form-control" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" >{{vm.vari[0].WORK_ORDER}}</label>
+                <input type="text" list="workOrderMRUList" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.workOrder" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:6')">
                 <datalist id="workOrderMRUList" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0">
                     <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                 </datalist>
@@ -82,19 +82,20 @@
         <div class="row margin-btn-rows">
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback" >
-                    <label ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ROUTE_CODE}}</label>
-                    <input type="text" id="workInstructionSpecificInstructionRouteCode" maxlength="32" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" capitalize="true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.routeCode" class="form-control" name="none" autocomplete="off">
+                    <label >{{ vm.vari[0].ROUTE_CODE}}</label>
+                    <input type="text" id="workInstructionSpecificInstructionRouteCode" maxlength="32" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" capitalize="true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.routeCode" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:7')">
                     <span ng-click="vm.openRouteCodeFindForm()" ng-hide="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="col-md-4 col-sm-4">
-                <label ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ROUTING_NUMBER}}</label>
-                <input type="text" validate-number ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.routeNumber" class="form-control">
+                <label >{{ vm.vari[0].ROUTING_NUMBER}}</label>
+                <input type="text" validate-number ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.routeNumber" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:8')">
             </div>
             <div class="col-md-4 col-sm-4  has-feedback">
                 <label>{{vm.vari[0].PLAN_NUMBER}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" validate-number class="form-control input" ng-model="vm.domain.workInstructions.specificInstructionsHeader.planNumber" ng-disabled="true"  />
+                    <input type="text" validate-number class="form-control input" ng-model="vm.domain.workInstructions.specificInstructionsHeader.planNumber" ng-disabled="true" 
+                    ng-focus="vm.helpModalListener(vm.vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:9')"/>
                 </div>
             </div>
         </div>
@@ -102,7 +103,8 @@
             <div class="col-md-4 col-sm-4  has-feedback">
                 <label>{{vm.vari[0].PLAN_REVISION}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" validate-number class="form-control input" ng-model="vm.domain.workInstructions.specificInstructionsHeader.planRevision" ng-disabled="true" />
+                    <input type="text" validate-number class="form-control input" ng-model="vm.domain.workInstructions.specificInstructionsHeader.planRevision" ng-disabled="true"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PLAN_REVISION, 'PLAN_REVISION', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:10')"/>
                 </div>
             </div>
         </div>

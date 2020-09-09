@@ -653,11 +653,11 @@ class ncDispositionController extends NonconformanceController {
     enableDisableTaskPlanButton () {
         if ( !super.objectIsEmpty( this.ncLineItem ) && this.ncLineItem.detailTaskPlanReq == 'T' ) {
             this.taskPlanEnable = true;
-            if( this.ncLineItem.dispDescription != this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
+            if ( this.ncLineItem.dispDescription != this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
                 this.ncLineItem.dispDescription = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
                 this.ncLineItem.isTextRevised = 'T';
             }
-           
+
             this.ncLineItem.deleteTaskPlans = false;
             this.dataModified();
         } else {
@@ -784,7 +784,10 @@ class ncDispositionController extends NonconformanceController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "numMaxValue":             "99999999",
+                "numMinValue":             "0",
+                "maxlength":               8
             },
             {
                 "id":                      "subtierSupplier",
@@ -1283,7 +1286,7 @@ class ncDispositionController extends NonconformanceController {
         $log.info( "isValidField" );
         if ( this.lookUpUIElementById[element].isRequired && this.isNullOrEmpty( value ) ) {
             this.lookUpUIElementById[element].drawRedBorder = true;
-            this.warningMessage = message + ": " + this.ncLineItem.ncLetter;
+            this.warningMessage = message + ": " + this.ncLineItem.ncLetter + this.ncLineItem.lineNumber;
             this.focusId = element;
             //angular.element( '#warningMessNcDisp' ).modal( 'show' );
             this.displayErrorMessage(this.warningMessage);
@@ -1561,7 +1564,7 @@ class ncDispositionController extends NonconformanceController {
             }
             let overWriteTaskPlan = false;
             promise1 = new Promise((resolve, reject) => {
-                if (this.checkForTaskPlan && this.ncLineItem.nclineDPk) {
+                if (this.checkForTaskPlan && this.ncLineItem.nclineDPk && this.ncLineItem.detailTaskPlanReq == 'T') {
                     let warningMessage = this.vari[0].CLEAR_OVERWRITE_TASK_PLANS;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {

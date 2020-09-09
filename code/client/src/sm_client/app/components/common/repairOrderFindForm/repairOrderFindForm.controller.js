@@ -1,4 +1,4 @@
-// LINT_TAG B13CA438A7221B9B9079CE5ED5946ABE155EA7D4B5368C6E16026882C85F8010
+// LINT_TAG EC6692B65E08495FE282B4805EE9DEC9630BE6464462A0BFB8B3B114FC32F826
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,7 +17,7 @@ class RepairOrderFindFormController {
     }
 
     initialize() {
-        $('#repairOrderQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#repairOrderQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#repairOrderQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#repairOrderQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

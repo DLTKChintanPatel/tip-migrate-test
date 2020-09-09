@@ -2,6 +2,7 @@
 'use strict';
 
 import $log from 'hlog';
+import lodash from 'lodash';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -232,6 +233,12 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                                     cellInfo.setValue(e.value);
                                     self.domain.relationDataEdited = true;
                                 },
+                                "onKeyDown": (e) => {
+                                    if (e.event.keyCode == 9 || e.event.keyCode == 13) {
+                                        let childDmsn = lodash.get(e, 'event.target.value');
+                                        cellInfo.setValue(childDmsn);
+                                    }
+                                }
                             })
                             .appendTo(cellElement);
 
@@ -239,6 +246,20 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                     };
                 }
             });
+        };
+
+        gridConfig.onRowUpdating = (e) => {
+            $log.info('onRowUpdating', e);
+            let d = $.Deferred();
+            e.cancel = d.promise();
+            if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
+                self.getDmDocument(e.newData.childDmsn).then(docTitle => {
+                    e.key.childTitile = docTitle;
+                    d.resolve();
+                });
+            } else {
+                d.resolve();
+            }
         };
 
         gridConfig.onEditorPreparing = (e) => {
@@ -664,11 +685,26 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     }
 
     saveChildRelations() {
-        if (this.hasDuplicateChildRelation()) {
-            this.showWarningMessage("A_DUPLICATE_RECORD_EXISTS_IN_DATABASE");
-        } else {
-            this.saveRelationChanges();
-        }
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.saveEditData().then(() => {
+            if (this.hasDuplicateChildRelation()) {
+                this.showWarningMessage("A_DUPLICATE_RECORD_EXISTS_IN_DATABASE");
+            } else {
+                this.saveRelationChanges();
+            }
+        });
+    }
+
+    getDmDocument(childDmsn) {
+        let params = {
+            "dmsn":         childDmsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getDmDocument(params)
+            .then(result => result.data)
+            .then(data => {
+                return data.docTitle;
+            });
     }
 }
 

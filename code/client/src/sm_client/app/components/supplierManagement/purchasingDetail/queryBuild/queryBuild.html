@@ -5,8 +5,8 @@
             <div class="col-sm-6">
             </div>
             <div class="col-sm-6">
-                <label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                    <input type="checkbox" id="activeStatus"  ng-model="vm.purchaseData.activeStatus">
+                <label >
+                    <input type="checkbox" id="activeStatus"  ng-model="vm.purchaseData.activeStatus" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE_STATUS, 'Active_Status', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:0')">
                     {{vm.vari[0].ACTIVE_STATUS}}
                 </label>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearFields()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CLEAR }}</div></button>
@@ -17,26 +17,26 @@
             <div class="col-sm-12 col-md-6">
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="poNumberSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
+                        <label for="poNumberSearch" style="float:right" >{{vm.vari[0].PO_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="poNumberSearch" ng-model="vm.purchaseData.poNumberSearch" capitalize="true" name="poNumberSearch" autocomplete="off">
+                        <input type="text" class="form-control input-sm" id="poNumberSearch" ng-model="vm.purchaseData.poNumberSearch" capitalize="true" name="poNumberSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:1')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="releaseNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Release_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RELEASE_NUMBER}}</label>
+                        <label for="releaseNumSearch" style="float:right" >{{vm.vari[0].RELEASE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" validate-number step="1" class="form-control input-sm" id="releaseNumSearch" ng-model="vm.purchaseData.releaseNumSearch">
+                        <input type="text" validate-number step="1" class="form-control input-sm" id="releaseNumSearch" ng-model="vm.purchaseData.releaseNumSearch" ng-focus="vm.helpModalListener(vm.vari[0].RELEASE_NUMBER, 'Release_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:2')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="poLineNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                        <label for="poLineNumSearch" style="float:right" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" validate-number step="1" class="form-control input-sm" id="poLineNumSearch" ng-model="vm.purchaseData.poLineNumSearch">
+                        <input type="text" validate-number step="1" class="form-control input-sm" id="poLineNumSearch" ng-model="vm.purchaseData.poLineNumSearch" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:3')">
                     </div>
                 </div>
                 <!-- <div class="col-sm-12">
@@ -49,11 +49,11 @@
                 </div> -->
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="partNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label for="partNumSearch" style="float:right" >{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partNumSearch" list="partNumberMRUList" ng-model="vm.purchaseData.partNumSearch" capitalize="true" name="partNumSearch" autocomplete="off">
+                            <input type="text" class="form-control input-sm" id="partNumSearch" list="partNumberMRUList" ng-model="vm.purchaseData.partNumSearch" capitalize="true" name="partNumSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:4')">
                             <datalist id="partNumberMRUList">
                                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                             </datalist>
@@ -65,35 +65,35 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="altPartNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Alternate_Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALT_PART_NUMBER}}</label>
+                        <label for="altPartNumSearch" style="float:right" >{{vm.vari[0].ALT_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="altPartNumSearch" ng-model="vm.purchaseData.altPartNumSearch" capitalize="true" name="altPartNumSearch" autocomplete="off">
+                        <input type="text" class="form-control input-sm" id="altPartNumSearch" ng-model="vm.purchaseData.altPartNumSearch" capitalize="true" name="altPartNumSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALT_PART_NUMBER, 'Alternate_Part_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:5')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="mfgPartNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Mfg_Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MFG_PART_NUMBER}}</label>
+                        <label for="mfgPartNumSearch" style="float:right" >{{vm.vari[0].MFG_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="mfgPartNumSearch" ng-model="vm.purchaseData.mfgPartNumSearch" capitalize="true" name="mfgPartNumSearch" autocomplete="off">
+                        <input type="text" class="form-control input-sm" id="mfgPartNumSearch" ng-model="vm.purchaseData.mfgPartNumSearch" capitalize="true" name="mfgPartNumSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MFG_PART_NUMBER, 'Mfg_Part_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:6')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="supplierPartNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Supplier_Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
+                        <label for="supplierPartNumSearch" style="float:right" >{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="supplierPartNumSearch" ng-model="vm.purchaseData.supplierPartNumSearch" capitalize="true" name="supplierPartNumSearch" autocomplete="off">
+                        <input type="text" class="form-control input-sm" id="supplierPartNumSearch" ng-model="vm.purchaseData.supplierPartNumSearch" capitalize="true" name="supplierPartNumSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_PART_NUMBER, 'Supplier_Part_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:7')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="supplierSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
+                        <label for="supplierSearch" style="float:right" >{{vm.vari[0].SUPPLIER}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="supplierSearch" ng-change="vm.supplierChanged()" ng-disabled="vm.userData.restrictSupplier" ng-model="vm.purchaseData.supplierSearch" capitalize="true" name="supplierSearch" autocomplete="off">
+                            <input type="text" class="form-control input-sm" id="supplierSearch" ng-change="vm.supplierChanged()" ng-disabled="vm.userData.restrictSupplier" ng-model="vm.purchaseData.supplierSearch" capitalize="true" name="supplierSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:8')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="!vm.userData.restrictSupplier && vm.openSupplierFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -102,19 +102,19 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="siteCodeSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
+                        <label for="siteCodeSearch" style="float:right" >{{vm.vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select class="form-control input-sm" ng-model="vm.purchaseData.siteCodeSearch" ng-disabled="vm.userData.restrictSupplier" ng-options="item for item in vm.siteCodeArray" id="siteCodeSearch"></select>
+                        <select class="form-control input-sm" ng-model="vm.purchaseData.siteCodeSearch" ng-disabled="vm.userData.restrictSupplier" ng-options="item for item in vm.siteCodeArray" id="siteCodeSearch" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:9')"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="partFamily" style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Family', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_FAMILY}}</label>
+                        <label for="partFamily" style="float:right" >{{vm.vari[0].PART_FAMILY}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partFamily" ng-model="vm.purchaseData.partFamily" capitalize="true" name="partFamily" autocomplete="off">
+                            <input type="text" class="form-control input-sm" id="partFamily" ng-model="vm.purchaseData.partFamily" capitalize="true" name="partFamily" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:10')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartFamilyFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -123,11 +123,11 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="partCriticalityCode" style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Criticality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
+                        <label for="partCriticalityCode" style="float:right" >{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partCriticalityCode" ng-model="vm.purchaseData.partCriticalityCode" capitalize="true" name="partCriticalityCode" autocomplete="off">
+                            <input type="text" class="form-control input-sm" id="partCriticalityCode" ng-model="vm.purchaseData.partCriticalityCode" capitalize="true" name="partCriticalityCode" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:11')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartCriticalityFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -136,11 +136,11 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="commodityCode" style="float:right" ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>
+                        <label for="commodityCode" style="float:right" >{{vm.vari[0].COMMODITY_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="commodityCode" ng-model="vm.purchaseData.commodityCode" capitalize="true" name="commodityCode" autocomplete="off">
+                            <input type="text" class="form-control input-sm" id="commodityCode" ng-model="vm.purchaseData.commodityCode" capitalize="true" name="commodityCode" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:12')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openCommodityFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -151,11 +151,11 @@
             <div class="col-sm-12 col-md-6">
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="partGroup" style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_GROUP}}</label>
+                        <label for="partGroup" style="float:right" >{{vm.vari[0].PART_GROUP}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partGroup" ng-model="vm.purchaseData.partGroup" capitalize="true" name="partGroup" autocomplete="off">
+                            <input type="text" class="form-control input-sm" id="partGroup" ng-model="vm.purchaseData.partGroup" capitalize="true" name="partGroup" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:13')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartGroupFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -164,90 +164,90 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="routeCode" style="float:right" ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}}</label>
+                        <label for="routeCode" style="float:right" >{{vm.vari[0].ROUTE_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select class="form-control input-sm" id="routeCode" ng-model="vm.purchaseData.routeCode" ng-options="x for x in vm.queryBuildService.routeCodeList"></select>
+                        <select class="form-control input-sm" id="routeCode" ng-model="vm.purchaseData.routeCode" ng-options="x for x in vm.queryBuildService.routeCodeList" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:14')"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="contractHeader" style="float:right" ng-mouseenter="vm.openHelpInfo('Contract_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT_HEADER}}</label>
+                        <label for="contractHeader" style="float:right" >{{vm.vari[0].CONTRACT_HEADER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="contractHeader" ng-model="vm.purchaseData.contractHeader" capitalize="true" name="contractHeader" autocomplete="off">
+                        <input type="text" class="form-control input-sm" id="contractHeader" ng-model="vm.purchaseData.contractHeader" capitalize="true" name="contractHeader" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_HEADER, 'Contract_Header', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:15')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="contractLineItem" style="float:right" ng-mouseenter="vm.openHelpInfo('Contract_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT_LINE_ITEM}}</label>
+                        <label for="contractLineItem" style="float:right" >{{vm.vari[0].CONTRACT_LINE_ITEM}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" validate-number step="1" class="form-control input-sm" id="contractLineItem" ng-model="vm.purchaseData.contractLineItem">
+                        <input type="text" validate-number step="1" class="form-control input-sm" id="contractLineItem" ng-model="vm.purchaseData.contractLineItem" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_LINE_ITEM, 'Contract_Line_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:16')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="priorityRating" style="float:right" ng-mouseenter="vm.openHelpInfo('Priority_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY_RATING}}</label>
+                        <label for="priorityRating" style="float:right" >{{vm.vari[0].PRIORITY_RATING}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="priorityRating" ng-model="vm.purchaseData.priorityRating" capitalize="true" name="priorityRating" autocomplete="off">
+                        <input type="text" class="form-control input-sm" id="priorityRating" ng-model="vm.purchaseData.priorityRating" capitalize="true" name="priorityRating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_RATING, 'Priority_Rating', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:17')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="planningStatus" style="float:right" ng-mouseenter="vm.openHelpInfo('Planning_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PLANNING_STATUS}}</label>
+                        <label for="planningStatus" style="float:right" >{{vm.vari[0].PLANNING_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="planningStatus" ng-model="vm.purchaseData.planningStatus" name="planningStatus" autocomplete="off">
+                        <input type="text" class="form-control input-sm" id="planningStatus" ng-model="vm.purchaseData.planningStatus" name="planningStatus" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PLANNING_STATUS, 'Planning_Status', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:18')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="dateScheduled" style="float:right" ng-mouseenter="vm.openHelpInfo('Date_Scheduled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_SCHEDULED}}</label>
+                        <label for="dateScheduled" style="float:right" >{{vm.vari[0].DATE_SCHEDULED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="date" class="form-control input-sm" id="dateScheduled" ng-model="vm.purchaseData.dateScheduled">
+                        <input type="date" class="form-control input-sm" id="dateScheduled" ng-model="vm.purchaseData.dateScheduled" ng-focus="vm.helpModalListener(vm.vari[0].DATE_SCHEDULED, 'Date_Scheduled', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:19')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label ng-attr-title="vm.vari[0].PO_LINE_STATUS" class="wrap-lablel" style="float:right" ng-mouseenter="vm.openHelpInfo('PO_Line_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_STATUS}}</label>
+                        <label ng-attr-title="vm.vari[0].PO_LINE_STATUS" class="wrap-lablel" style="float:right" >{{vm.vari[0].PO_LINE_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select type="text" class="form-control input-sm" id="poLineStatus" ng-options="key as value for (key, value) in vm.poLineStatus" ng-model="vm.purchaseData.poLineStatus"></select>
+                        <select type="text" class="form-control input-sm" id="poLineStatus" ng-options="key as value for (key, value) in vm.poLineStatus" ng-model="vm.purchaseData.poLineStatus" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_STATUS, 'PO_Line_Status', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:20')"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="dateOriginallyPromised" style="float:right" ng-mouseenter="vm.openHelpInfo('Date_Originally_Promised', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
+                        <label for="dateOriginallyPromised" style="float:right" >{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="date" class="form-control input-sm" id="dateOriginallyPromised" ng-model="vm.purchaseData.dateOriginallyPromised">
+                        <input type="date" class="form-control input-sm" id="dateOriginallyPromised" ng-model="vm.purchaseData.dateOriginallyPromised" ng-focus="vm.helpModalListener(vm.vari[0].DATE_ORIGINALLY_PROMISED, 'Date_Originally_Promised', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:21')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label ng-attr-title="{{vm.vari[0].PURCHASE_TYPE}}" class="wrap-lablel" style="float:right" ng-mouseenter="vm.openHelpInfo('Purchase_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PURCHASE_TYPE}}</label>
+                        <label ng-attr-title="{{vm.vari[0].PURCHASE_TYPE}}" class="wrap-lablel" style="float:right" >{{vm.vari[0].PURCHASE_TYPE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select type="text" class="form-control input-sm" id="purchaseType" ng-options="key as value for (key, value) in vm.purchaseType" ng-model="vm.purchaseData.purchaseType"></select>
+                        <select type="text" class="form-control input-sm" id="purchaseType" ng-options="key as value for (key, value) in vm.purchaseType" ng-model="vm.purchaseData.purchaseType" ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_TYPE, 'Purchase_Type', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:22')"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="dateProcessed" style="float:right" ng-mouseenter="vm.openHelpInfo('Date_Processed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_PROCESSED}}</label>
+                        <label for="dateProcessed" style="float:right" >{{vm.vari[0].DATE_PROCESSED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="date" class="form-control input-sm" id="dateProcessed" ng-model="vm.purchaseData.dateProcessed">
+                        <input type="date" class="form-control input-sm" id="dateProcessed" ng-model="vm.purchaseData.dateProcessed" ng-focus="vm.helpModalListener(vm.vari[0].DATE_PROCESSED, 'Date_Processed', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:23')">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="dateMrpNeeded" style="float:right" ng-mouseenter="vm.openHelpInfo('Date_MRP_Needs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
+                        <label for="dateMrpNeeded" style="float:right" >{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="date" class="form-control input-sm" id="dateMrpNeeded" ng-model="vm.purchaseData.dateMrpNeeded">
+                        <input type="date" class="form-control input-sm" id="dateMrpNeeded" ng-model="vm.purchaseData.dateMrpNeeded" ng-focus="vm.helpModalListener(vm.vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:24')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -260,14 +260,14 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="{{vm.vari[0].INSPECTION_REQUIRED}}" style="float:right" ng-mouseenter="vm.openHelpInfo('Inspection_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
+                        <label for="{{vm.vari[0].INSPECTION_REQUIRED}}" style="float:right">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div id="inspectionRequired" 
                             dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" 
                             placeholder="" 
-                            
-                            ng-model="vm.purchaseData.inspectionRequired">
+                            ng-model="vm.purchaseData.inspectionRequired"
+                            ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_REQUIRED, 'Inspection_Required', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:25')" >
                         </div>
                     </div>
                 </div>

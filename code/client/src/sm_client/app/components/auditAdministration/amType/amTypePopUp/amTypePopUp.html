@@ -24,7 +24,7 @@
         <div class="col-sm-6 col-sm-offset-2 scheduler-border">
             <div class="tipitem margin-betn-divs">
                 <div class="row margin-btn-rows">
-                    <label class="wrap-lablel col-sm-10 text-right" ng-attr-title="{{vm.vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED}}" ng-mouseenter="vm.openHelpInfo('Force_Pop_Up_Complete', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="wrap-lablel col-sm-10 text-right" ng-attr-title="{{vm.vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED}}">
                         {{vm.vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED }}
                     </label>
                     <div class="col-sm-2">
@@ -34,6 +34,7 @@
                             ng-false-value="'F'"
                             ng-change="vm.dataChanged()"
                             ng-model="vm.domain.currentSelectedRecord.popupComplete"
+                            ng-focus="vm.helpModalListener(vm.vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED, 'Force_Pop_Up_Complete', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:0')" 
                         />     
                     </div>
                 </div>

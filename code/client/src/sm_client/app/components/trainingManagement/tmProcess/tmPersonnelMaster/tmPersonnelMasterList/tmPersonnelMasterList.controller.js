@@ -1,4 +1,4 @@
-// LINT_TAG 3EF9634134BDC2F2A3468323E559D6937AAB870139342235E1AA5397E9A21C2C
+// LINT_TAG F4E65596CBD03987589F26994520BA505CF70BD4BE585ECCA7D8866096159226
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -170,9 +170,12 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                         this.domain.originalGridData[i].nextAssessmentDate = this.frmtDateToDate( this.domain.originalGridData[i].nextAssessmentDate );
                         this.domain.originalGridData[i].dateModified = this.dateToFrmtDateDetailedCorrectHours( this.domain.originalGridData[i].dateModified );
                     }
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = this.domain.originalGridData[0];
+                } else {
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.originalGridData = [];
                 }
-                this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedRecord = this.domain.originalGridData[0];
                 this.tmPersonnelMasterListGridData = this.domain.originalGridData;
                 this.mapSource = new DevExpress.data.DataSource({
                     "store":    this.domain.originalGridData,

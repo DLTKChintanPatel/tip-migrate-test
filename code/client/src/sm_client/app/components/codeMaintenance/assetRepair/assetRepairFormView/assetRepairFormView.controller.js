@@ -1,4 +1,4 @@
-// LINT_TAG 1B79F22FFED52F30709535E569BA6693FC6F48B8CC4180F1122BA741ABB2F61D
+// LINT_TAG 6A048B2D769164AB921B88BF69948781E3AE125AD5462AB8837B947E7F975EFD
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -22,6 +22,7 @@ class assetRepairFormViewController extends AssetRepairController {
         this.domain = assetrepairdomain;
         this.warningMessOkClickAction = null;
         this.DisToolNum = false;
+        this.allowNavigationOnSaveButtonEnabled = false;
         // this.GenerateNc = true;
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
@@ -33,7 +34,7 @@ class assetRepairFormViewController extends AssetRepairController {
             this.updateDateFormatsToJSFormat(this);
         }
 
-        if (this.domain.recordEdited) {
+        if (this.domain.recordEdited && !$stateParams.ncsn) {
             this.record = {
                 "businessUnit": this.userData.businessUnit,
                 "gtype":        this.userData.gtData.gtype
@@ -41,6 +42,9 @@ class assetRepairFormViewController extends AssetRepairController {
         }
 
         if ($stateParams.ncsn) {
+            if (this.domain.recordEdited) {
+                this.record = this.domain.recordToSave;
+            }
             this.updateRecordAndSave($stateParams.ncsn);
         }
 
@@ -73,7 +77,10 @@ class assetRepairFormViewController extends AssetRepairController {
             self.getCommentsText();
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if (self.record.toolNum && self.record.toolNum != "" && self.record.repairStartDate) {
+            if (self.record.ncRequired == 'T' && !self.record.ncsn) {
+                self.warningMessage = self.vari[0].NC_REQUIRED_FOR_ASSET_REPAIR;
+                angular.element('#warningMessassetRepairFormView').modal('show');
+            } else if (self.record.toolNum && self.record.toolNum != "" && self.record.repairStartDate) {
                 self.saveDataAsset(self.record);
             } else if (!self.record.toolNum || self.record.toolNum == "") {
                 self.warningMessage = self.vari[0].PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI;
@@ -94,6 +101,7 @@ class assetRepairFormViewController extends AssetRepairController {
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
+            self.allowNavigationOnSaveButtonEnabled = false;
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.updateDateFormatsToJSFormat(self);
             self.commentAttachmentSetting.attachmentGrp = self.record.attachmentGrp;
@@ -115,17 +123,82 @@ class assetRepairFormViewController extends AssetRepairController {
         } );
 
         $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited ) {
+            if ( self.domain.recordEdited && !self.allowNavigationOnSaveButtonEnabled) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessassetRepairFormView').modal('show');
             }
+            self.allowNavigationOnSaveButtonEnabled = false;
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
 
         this.getCommentsText();
         this.getRepairCodeList();
+    }
+
+    // validateGtype() {
+    //     if (this.record.gtype) {
+    //         if (this.userData.gtData.stockRoomList.findIndex(item => item.gtype == this.record.gtype) == -1) {
+    //             this.warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE;
+    //             this.warningMessOkClickAction = () => {
+    //                 this.record.gtype = this.userData.gtData.gtype;
+    //                 setTimeout(() => {
+    //                     $('#repairGtype').focus();
+    //                 }, 500);
+    //             };
+    //             angular.element('#warningMessassetRepairFormView').modal('show');
+    //         }
+    //     } else {
+    //         this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_TYPE;
+    //         this.warningMessOkClickAction = () => {
+    //             this.record.gtype = this.userData.gtData.gtype;
+    //             setTimeout(() => {
+    //                 $('#repairGtype').focus();
+    //             }, 500);
+    //         };
+    //         angular.element('#warningMessassetRepairFormView').modal('show');
+    //     }
+    // }
+
+    validateAssetNumber() {
+        if (this.record.toolNum) {
+            let params = {
+                "toolNum":      this.record.toolNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getGTMasterRecord(params).then(result => result.data).then(data => {
+                if (data) {
+                    if (this.userData.gtData.stockRoomList.findIndex(item => item.gtype == data.gtype && item.stockRoom == data.stockRoom) == -1) {
+                        this.warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
+                        this.warningMessOkClickAction = () => {
+                            setTimeout(() => {
+                                $('#repairAssetNumber').focus();
+                            }, 100);
+                        };
+                        angular.element('#warningMessassetRepairFormView').modal('show');
+                    } else if (this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T' && (data.gtype != this.userData.gtData.gtype || data.stockRoom != this.userData.gtData.stockRoom)) {
+                        this.warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
+                        this.warningMessOkClickAction = () => {
+                            setTimeout(() => {
+                                $('#repairAssetNumber').focus();
+                            }, 100);
+                        };
+                        angular.element('#warningMessassetRepairFormView').modal('show');
+                    } else {
+                        this.record.gtype = data.gtype;
+                    }
+                } else {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER;
+                    this.warningMessOkClickAction = () => {
+                        setTimeout(() => {
+                            $('#repairAssetNumber').focus();
+                        }, 100);
+                    };
+                    angular.element('#warningMessassetRepairFormView').modal('show');
+                }
+            });
+        }
     }
 
     openLoginIdFindForm() {
@@ -169,18 +242,22 @@ class assetRepairFormViewController extends AssetRepairController {
     openToolNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
         let gtData = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
-            "calStandard": false,
-            "readOnly":    false
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "calStandard":   false,
+            "stockRoomList": this.userData.gtData.stockRoomList,
+            "readOnly":      this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T'
         };
         openAssetNumberFindForm(this, false, gtData, null);
     }
 
     assetNumberFindFormGridClickOK(rows) {
         angular.element('#assetNumberQuery').modal('hide');
-        this.record.toolNum = rows[0].toolNum;
-        this.recordEdited();
+        if (rows && rows.length > 0 && rows[0]) {
+            this.record.toolNum = rows[0].toolNum;
+            this.record.gtype = rows[0].gtype;
+            this.recordEdited();
+        }
     }
 
     commentAttachmentSaveEvent(attachment) {
@@ -204,40 +281,48 @@ class assetRepairFormViewController extends AssetRepairController {
         selfRef.record.repairEndDate = selfRef.frmtDateToDate(selfRef.record.repairEndDate);
     }
 
-    saveDataAsset(record) {
+    saveDataAsset(record, warningAccepted = [], contDespiteFails = false) {
+        if (this.record.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+        }
         let params = {
-            "isNew":             this.domain.newRecord,
+            "isNew":                     this.domain.newRecord,
             //isNew: false,
-            "businessUnit":      this.userData.businessUnit,
-            "toolNum":           this.record.toolNum,
-            "repairStartDate":   this.dateToFrmtDate(this.record.repairStartDate),
-            "repairHrs":         this.record.repairHrs,
-            "repairEndDate":     this.dateToFrmtDate(this.record.repairEndDate),
-            "repairCost":        this.record.repairCost,
-            "repairCode":        this.record.repairCode,
-            "loginid":           this.record.loginid,
-            "repairMtsn":        this.record.repairMtsn,
-            "ncsn":              this.record.ncsn,
-            "repairedBy":        this.record.repairedBy,
-            "repairSn":          this.record.repairSn,
-            "workOrder":         this.record.workOrder,
-            "attachmentGrp":     this.record.attachmentGrp,
-            "gtype":             this.record.gtype,
-            "replaceByToolNum":  this.record.replaceByToolNum,
-            "purchaseOrder":     this.record.purchaseOrder,
-            "ncRequired":        this.record.ncRequired,
-            "replaceAction":     this.record.replaceAction,
-            "isCommentModified": this.record.isCommentModified == "T" ? "T" : "F",
-            "commentText":       this.record.commentText,
-            "stockRoom":         this.userData.gtData.stockRoom
+            "businessUnit":              this.userData.businessUnit,
+            "toolNum":                   this.record.toolNum,
+            "repairStartDate":           this.dateToFrmtDate(this.record.repairStartDate),
+            "repairHrs":                 this.record.repairHrs,
+            "repairEndDate":             this.dateToFrmtDate(this.record.repairEndDate),
+            "repairCost":                this.record.repairCost,
+            "repairCode":                this.record.repairCode,
+            "loginid":                   this.record.loginid,
+            "repairMtsn":                this.record.repairMtsn,
+            "ncsn":                      this.record.ncsn,
+            "repairedBy":                this.record.repairedBy,
+            "repairSn":                  this.record.repairSn,
+            "workOrder":                 this.record.workOrder,
+            "attachmentGrp":             this.record.attachmentGrp,
+            "gtype":                     this.record.gtype,
+            "replaceByToolNum":          this.record.replaceByToolNum,
+            "purchaseOrder":             this.record.purchaseOrder,
+            "ncRequired":                this.record.ncRequired,
+            "replaceAction":             this.record.replaceAction,
+            "isCommentModified":         this.record.isCommentModified == "T" ? "T" : "F",
+            "commentText":               this.record.commentText,
+            "stockRoom":                 this.userData.gtData.stockRoom,
+            "warningAccepted":           warningAccepted,
+            "continueWithoutValidation": contDespiteFails,
         };
 
         this.saveUpdateAssetRepair(params)
             .then(data => {
                 $log.info('saveUpdateAssetRepair: ', data);
+                this.allowNavigationOnSaveButtonEnabled = false;
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessassetRepairFormView').modal('show');
+                } else if (!this.objectIsEmpty(data.failsList)) {
+                    this.validateAssetRepairServerSide(data.failsList);
                 } else {
                     if (this.domain.newRecord == true) {
                         this.domain.originalGridData.push(data.gtrepair);
@@ -308,7 +393,7 @@ class assetRepairFormViewController extends AssetRepairController {
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 550;
+        editorConfig.height = 200;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
@@ -342,7 +427,7 @@ class assetRepairFormViewController extends AssetRepairController {
                 }
             });
         }
-
+        this.domain.recordToSave = this.record;
         let propertyMap = {
             "ncPn":         "partNumber",
             "ncToolNum":    "toolNum",
@@ -396,6 +481,69 @@ class assetRepairFormViewController extends AssetRepairController {
 
     isDisabled() {
         return this.domain.viewOnly || (!this.domain.currentSelectedRecord && !this.domain.newRecord);
+    }
+
+    validateAssetRepairServerSide(fails) {
+        let mapFieldToTools = [];
+        let preventList = [];
+        this.fieldLabels = {
+            "workOrder": this.vari[0].WORK_ORDER,
+        };
+
+        for (let field in fails) {
+            if (fails[field] == this.enums.VALIDATION_TYPE.VALIDATION || fails[field] == this.enums.VALIDATION_TYPE.NULL_ALLOW) {
+                if (!preventList.includes(field)) {
+                    preventList.push(field);
+                }
+                continue;
+            }
+            mapFieldToTools.push(field);
+        }
+
+        if (preventList.length) {
+            let message = this.getVariMessage('ENTER_VALID_VARIABLE');
+            message = message.replace('%1%', preventList.map(field => this.fieldLabels[field]).join(', '));
+            this.domain.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.doFocus(preventList[0]);
+        } else if (mapFieldToTools.length) {
+            let failList = mapFieldToTools;
+            this.showNextWarningMessage(0, failList);
+        }
+    }
+
+    doFocus (id) {
+        if ( id ) { //set focus for validation.
+            $( '#' + id).focus();
+        }
+    }
+
+    ncRequiredChanged() {
+        this.recordEdited();
+        if (this.record.ncRequired == 'T') {
+            this.allowNavigationOnSaveButtonEnabled = true;
+        } else {
+            this.allowNavigationOnSaveButtonEnabled = false;
+        }
+    }
+
+    showNextWarningMessage(index, failList, acceptedWarnings = []) {
+        if (index == failList.length) {
+            this.saveDataAsset(this.record, acceptedWarnings, true);
+            return;
+        }
+        let field = failList[index];
+        let message = "";
+        message = this.getVariMessage('YES_NO_VARIABLE');
+        message = message.replace('%1%', this.fieldLabels[field]);
+
+        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                acceptedWarnings.push(field);
+                this.showNextWarningMessage(index + 1, failList,  acceptedWarnings);
+            } else {
+                this.doFocus(failList[0]);
+            }
+        });
     }
 }
 

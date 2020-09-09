@@ -1,4 +1,4 @@
-// LINT_TAG D707DD41C611FC96DD5F455B574F02579CBDDB70325B7167ABF740DE920A4AB2
+// LINT_TAG 3F5821CC876C8AB1E1B9178C8EC855EF96B4A4FA9CD6131F9EA2BBF09F4CE01C
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -184,9 +184,9 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                                 // },
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
-                                    const currentCritCodes = this.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);
+                                    const currentCritCodes = self.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);
                                     if (currentCritCodes.includes(value)) {
-                                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                                        self.warningMessage = self.vari[0].DUPLICATE_CRITERIA_EXISTS;
                                         angular.element('#partGroupCritWarningModal').modal('show');
                                     } else {
                                         options.data.critCode = value;
@@ -219,10 +219,10 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         };
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            if (e.dataField == "critCode") {
+            if (e.dataField == "critCode" && e.row && e.row.rowType == 'data') {
                 e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
-                    const currentCritCodes = this.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);
+                    const currentCritCodes = self.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);
                     if (currentCritCodes.includes(args.value)) {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                         angular.element('#partGroupCritWarningModal').modal('show');
@@ -233,7 +233,7 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 };
             }
 
-            if (e.dataField == 'critCodeOrder') {
+            if (e.dataField == 'critCodeOrder' && e.row && e.row.rowType == 'data') {
                 e.editorOptions.maxLength = 10;
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.critCodeOrder = args.value;

@@ -1,4 +1,4 @@
-// LINT_TAG CAAE7EAB8342F59D557C68D6C19CF7F4BF13A398F46324F31A4C22C611F90B3C
+// LINT_TAG AE9FA4E6D74B01E217CD864C4B51E7943EDF4A12B7F8F7FA71B476DF9006B8F6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -68,6 +68,87 @@ class ReceivingInspectionController extends ComponentController {
         } else {
             this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
+    }
+
+    // checkAssignTraceCodesActive() {
+    //     return this.$q((resolve, reject) => {
+    //         if (this.domain.riSetup.allowAutoGenTraceCode == 'T') {
+    //             if (this.domain.modifiedRiIdentRec.riRecord.programCode) {
+    //                 let params = {
+    //                     "programCode": this.domain.modifiedRiIdentRec.riRecord.programCode,
+    //                     "businessUnit": this.userData.businessUnit
+    //                 };
+    //                 this.dataService.getProgramCode(params).then(result => result.data).then(data => {
+    //                     if (data.programRecord) {
+    //                         if (data.programRecord.useAutogenTraceInRi == 'T') {
+    //                             resolve(true);
+    //                         } else {
+    //                             resolve(false);
+    //                         }
+    //                     } else {
+    //                         resolve(false);
+    //                     }
+    //                 })
+    //             } else {
+    //                 resolve(true);
+    //             }
+    //         } else {
+    //             resolve(false);
+    //         }
+    //     });
+    // }
+
+    // assignTraceCodes (transactList) {
+    //     return this.checkAssignTraceCodesActive().then(active => {
+    //         if (active) {
+    //             if (this.domain.riSetup.traceCodeMethod == 'L') {
+    //                 let current = 1;
+    //                 for (let item of transactList) {
+    //                     item.traceCode = this.userData.businessUnit + this.domain.modifiedRiIdentRec.riRecord.receiverNum + `000${current}`.slice(-3);
+    //                     current++;
+    //                 }
+    //             } else {
+    //                 let current = this.domain.riSetup.lastShortValueUsed;
+    //                 if (!/^[A-Z]*$/.test(current)) {
+    //                     current = 'AAAAA';
+    //                 }
+    //                 current = this.convertLettersToNumber();
+    //                 for (let item of transactList) {
+    //                     item.traceCode = `AAAAA${this.convertNumberToLetters(current)}`.slice(-5);
+    //                     current++;
+    //                 }
+    //             }
+    //         }
+    //     });
+    // }
+
+    // convertLettersToNumber (letters) {
+    //     let current = 0;
+    //     for (let letter of letters) {
+    //         current = (current * 26) + (letter.charCodeAt() - 'A'.charCodeAt());
+    //     }
+    //     return current;
+    // }
+
+    // convertNumberToLetters (number) {
+    //     let letters = '';
+    //     while (number > 0) {
+    //         let digit = number % 26;
+    //         letters = String.fromCharCode(digit + 'A'.charCodeAt()) + 'A';
+    //         number = Math.floor(number / 26);
+    //     }
+    //     while (letters.length < 5) {
+    //         letters = 'A' + letters;
+    //     }
+    //     return letters;
+    // }
+
+    reinspectRecord() {
+        this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
+        this.criticalView.forEach(obj => {
+            if (obj.bindValue == 'reinspect') obj.isReadOnly = true;
+        });
+        this.assignUILayoutDataSources(this.criticalView);
     }
 
     /**Called when user click on Add Data segment from NC Type setup */
@@ -1125,6 +1206,16 @@ class ReceivingInspectionController extends ComponentController {
                     this.updateLockStatus(data.data.recordLock.lockSn);
                 }
             }
+        });
+    }
+
+    convertDateForRiTransactRecord(riTransactList) {
+        if (!riTransactList || riTransactList.length == 0) {
+            return riTransactList;
+        }
+        return riTransactList.map( (data) => {
+            data.shelfLifeExpire = this.dateToFrmtDateDetailed(new Date( data.shelfLifeExpire));
+            return data;
         });
     }
 }

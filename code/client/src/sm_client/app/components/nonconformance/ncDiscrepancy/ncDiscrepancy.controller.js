@@ -1,4 +1,4 @@
-// LINT_TAG 842A62FFE6585A44C3420328236D1A99025A920FD397181500BF19242ADD4822
+// LINT_TAG F3068D5B8C64680654B4235A90279181C3F89ABE12FBD7C12F4BE8E7DBAE6DFA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -806,6 +806,37 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.loadDefectCodeBasedOnProc();
             } else if ( ncType.useDefToTypeRel == "T" ) {
                 this.loadDefectCodeBasedOnNcType();
+            } else if ( ncType.useFactoryToDef == "T") {
+                this.loadDefectCodeBasedOnFactoryCode();
+            }
+        }
+    }
+
+    loadDefectCodeBasedOnFactoryCode() {
+        let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+        if ( ncType ) {
+            if ( ncType.useFactoryToDef == "T" ) {
+                this.ncData.ncDefectCodes = [];
+                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                if (!this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
+                    let req = {
+                        "businessUnit": this.userData.businessUnit,
+                        "factoryCode":  this.ncRecord.ncFactoryCode
+                    };
+                    this.dataService.getDefectCodeBasedOnFactoryForNc( req )
+                        .then( data =>{
+                            if ( data.data.message ) {
+                                this.warningMessage = data.data.message;
+                                angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                            } else if (data.data.defectCodeList && data.data.defectCodeList.length > 0) {
+                                this.ncData.ncDefectCodes = data.data.defectCodeList;
+                                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                                if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
+                                    this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+                                }
+                            }
+                        } );
+                }
             }
         }
     }
@@ -1226,8 +1257,8 @@ class ncDiscrepancyController extends NonconformanceController {
         ) {
             let msg = this.vari[0].THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED;
             return this.messageDialogBoxService
-                .show(msg, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
-                .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK);
+                .show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
         }
         return Promise.resolve(false);
     }
@@ -1402,7 +1433,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 deferred.reject( "nclines validation failed" );
                 return;
             }
-            if ( this.isRequired( "disposition", this.ncLineItem.disposition, this.vari[0].DISPOSITION_REQUIRED ) ) {
+            if ( this.isRequired( "disposition", this.ncLineItem.disposition, this.vari[0].PREDISPOSITION_REQUIRED ) ) {
                 this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;

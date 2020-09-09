@@ -26,8 +26,9 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.exportClassificationDesc" maxlength="255"  name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.exportClassificationDesc" maxlength="255"  name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b89c8ebfe4e7205048f80136eced19074d9154e2deedc90acfe686fbe51440bc:0')" />
             </div>
         </div>
     </div>

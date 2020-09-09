@@ -85,6 +85,10 @@ class GtProcessController extends ComponentController {
                     angular.element('#gtWarn').modal('show');
                 } else {
                     this.domain.gtType = data.gtType;
+                    this.domain.criteriaTabName = this.domain.gtType && this.domain.gtType.calScreenDesc
+                        ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].CRITERIA) : this.vari[0].TOOL_CRITERIA;
+                    this.domain.resultTabName = this.domain.gtType && this.domain.gtType.calScreenDesc
+                        ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].RESULTS) : this.vari[0].CALIBRATION_RESULTS;
                 }
             });
         }
@@ -173,7 +177,7 @@ class GtProcessController extends ComponentController {
             }
         } else {
             angular.element('#initPmModal').modal('hide');
-            params.prevMaintenanceList = gridGetSelectedRowsDataAll(this.procedureCodeGridContainer);
+            params.processInit.prevMaintenanceList = gridGetSelectedRowsDataAll(this.procedureCodeGridContainer);
             for (let i = 0; i < this.pmTypeList.length; i++) {
                 params.processInit[this.pmTypeList[i].id] = this.pmTypeList[i].selected;
             }
@@ -195,7 +199,10 @@ class GtProcessController extends ComponentController {
                 //     this.reloadData(data.toolCriteria[0]);
                 // }
                 self.scope.$broadcast('GT_PROCESS_CHANGED');
-                //this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
+                if (this.isInit) {
+                    this.isInit = false;
+                    this.navigateToState('app.gtprocess.gtprocesstoolcriteria', {}, true);
+                }
             }
         });
     }

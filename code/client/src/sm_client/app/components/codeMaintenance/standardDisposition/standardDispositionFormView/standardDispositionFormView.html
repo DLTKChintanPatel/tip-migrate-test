@@ -2,28 +2,33 @@
     <div class="row">
         <div class="col-lg-6 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || !vm.domain.newRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.shortDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || !vm.domain.newRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
+                class="form-control" ng-model="vm.record.shortDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:0')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-2 col-md-4 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.loginid" readonly name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.loginid" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:1')" >
             </div>
         </div>
         <div class="col-lg-2 col-md-4 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.ndate" readonly name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.ndate" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:2')">
             </div>
         </div>
         <div class="col-lg-2 col-md-4 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:3')" >
             </div>
         </div>
     </div>
@@ -34,7 +39,8 @@
                     <p>{{vm.vari[0].DM_TEMPLATE_TOOLBAR}}</p>
                     <div class="row">
                         <div class="col-md-12"> 
-                            <attachmentbar class="dropup" settings="vm.dispositionDmAttachSettings" save-parent="vm.saveDispositionDmAttachments(attachmentGrp)"></attachmentbar>
+                            <attachmentbar class="dropup" settings="vm.dispositionDmAttachSettings" save-parent="vm.saveDispositionDmAttachments(attachmentGrp)"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DM_TEMPLATE_TOOLBAR, 'DM_TEMPLATE_TOOLBAR', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:4')" ></attachmentbar>
                         </div>
                     </div>
                 </div>
@@ -42,9 +48,10 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMENTS}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
                 <div id="standardDispositionMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                <attachmentbar class="dropup" settings="vm.standardDispositionAttachSettings" save-parent="vm.saveStandardDispositionAttachments(attachmentGrp)"></attachmentbar>
+                <attachmentbar class="dropup" settings="vm.standardDispositionAttachSettings" save-parent="vm.saveStandardDispositionAttachments(attachmentGrp)"
+                ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:5')" ></attachmentbar>
             </div>
         </div>
     </fieldset>

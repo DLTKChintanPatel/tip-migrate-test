@@ -15,17 +15,18 @@
         <div class="row">
             <div class="col-sm-3">
                 <div class="equal-margin has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Event_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EVENT_LOCATION}}</label>
+                    <label>{{vm.vari[0].EVENT_LOCATION}}</label>
                     <input type="text" capitalize="true" class="form-control" ng-model="vm.domain.queryData.eventLocation"
-                        maxlength='15'  name="none" autocomplete="off"/>
+                        maxlength='15'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].EVENT_LOCATION, 'Event_Location', '37558a054ea8b09b86d04be5ff0f0eb478f228fd7ab2be986b680c73a147fa5c:0')" />
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.eventLocDesc" maxlength='40'  name="none" autocomplete="off"/>
+                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryData.eventLocDesc" maxlength='40'  name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '37558a054ea8b09b86d04be5ff0f0eb478f228fd7ab2be986b680c73a147fa5c:1')"/>
                 </div>
             </div>
         </div>

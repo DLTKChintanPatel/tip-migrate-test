@@ -14,6 +14,19 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.smCurrentRatingService = smCurrentRatingService;
         this.domain = suppliermasterdomain;
         this.suppliermasterSelectedRow = this.domain.getSmRecord();
+
+        if (!this.domain.accessMap.tsCurrentRatings7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { "data": this.warningMessage });
+        } else if (this.domain.accessMap.tsCurrentRatings7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        this.isSmCurrentRatingViewOnly = (!this.userCanEdit); 
+
         this.activate();
         this.initUISortingOptions();
         this.loadSMCurrentRatingData();
@@ -375,6 +388,9 @@ class SmCurrentRatingController extends SupplierMasterController {
         let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
         this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.applyMenuItemAccess();
+        if ( this.isSmCurrentRatingViewOnly ) {
+            this.setScreenViewOnly();
+        }
     }
 
     loadSMCurrentRatingData() {
@@ -433,7 +449,7 @@ class SmCurrentRatingController extends SupplierMasterController {
 
     /**Set screen in view only mode */
     setScreenViewOnly() {
-        this.isSmCommodityViewOnly = true;
+        this.isSmCurrentRatingViewOnly = true;
         let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }

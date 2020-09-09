@@ -42,12 +42,12 @@
                         <div class="col-sm-6">
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label for="supplier" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
+                                    <label for="supplier" >{{vm.vari[0].SUPPLIER}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="supplier" placeholder="" ng-model="vm.supplier" name="supplier" autocomplete="off">
+                                    <input type="text" size="25" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier" name="supplier" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:0')">
                                     <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>    
@@ -55,12 +55,12 @@
                         <div class="col-sm-6">
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label for="canum" ng-mouseenter="vm.openHelpInfo('CA_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_NUMBER}}</label>
+                                    <label for="canum" >{{vm.vari[0].CA_NUMBER}}</label>
                                 </div>
                             </div>    
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="canum" placeholder="" ng-model="vm.canumber" name="canum" autocomplete="off">
+                                    <input type="text" size="25" class="form-control input-sm" id="canum" placeholder="" ng-model="vm.canumber" name="canum" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CA_NUMBER, 'CA_Number', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:1')">
                                     <span ng-click="vm.openCaNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>   
@@ -68,18 +68,18 @@
                     </div>
                     <div class="col-sm-12">
                         <div class="col-sm-6">
-                            <label for="" ng-mouseenter="vm.openHelpInfo('Reference_Document', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REFERENCE_NUMBER}}</label>
-                            <input type="text" size="40" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="" placeholder="" ng-model="vm.refNumber" name="" autocomplete="off">
+                            <label for="" >{{vm.vari[0].REFERENCE_NUMBER}}</label>
+                            <input type="text" size="40" class="form-control input-sm" id="" placeholder="" ng-model="vm.refNumber" name="" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_NUMBER, 'Reference_Document', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:2')">
                         </div>
                         <div class="col-sm-6 ">
-                            <label for="" ng-mouseenter="vm.openHelpInfo('Document_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DOCUMENT_TYPE}}</label>
-                            <select ng-model="vm.docTypes" class="form-control" ng-disabled="!vm.userCanEdit" id="docType" ng-options="codeId for codeId in vm.availableDocTypes"></select>
+                            <label for="" >{{vm.vari[0].DOCUMENT_TYPE}}</label>
+                            <select ng-model="vm.docTypes" class="form-control" id="docType" ng-options="codeId for codeId in vm.availableDocTypes" ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_TYPE, 'Document_Type', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:3')"></select>
                         </div>
                     </div>
                     <div class="col-sm-12">
                         <div class="col-sm-2" style="padding: 5px 5px 5px 15px;">
                             <button class="btn btn-primary btn-md ng-binding" ng-click="vm.clearFilters()">{{vm.vari[0].CLEAR_FILTERS}}</button>
-                            <button class="btn btn-primary btn-md ng-binding" ng-disabled="!vm.userCanEdit" ng-click="vm.applyFilters()">{{vm.vari[0].APPLY}}</button>
+                            <button class="btn btn-primary btn-md ng-binding" ng-click="vm.applyFilters()">{{vm.vari[0].APPLY}}</button>
                         </div>
                         <div class="col-sm-10"></div>
                     </div>

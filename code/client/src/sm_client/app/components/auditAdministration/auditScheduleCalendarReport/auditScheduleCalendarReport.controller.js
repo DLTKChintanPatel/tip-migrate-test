@@ -1,4 +1,4 @@
-// LINT_TAG 454F8AC67A3D62B3A448E84FC9F523943E364D4DB640AEEF5FFD81CFD1B66666
+// LINT_TAG A742A4AF0FFF8011AE2C5B173B81610273908A6A3A6047EF52977C4019DAFCF7
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -89,6 +89,9 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
     }
 
     triggerReport() {
+        if (this.record.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+        }
         let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         console.log(month);
         if (month > 0 && month <= 12) {

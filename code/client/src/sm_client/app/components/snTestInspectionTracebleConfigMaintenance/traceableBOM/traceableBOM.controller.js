@@ -1,4 +1,4 @@
-// LINT_TAG CA7FDCB1BB113A6C7B8A5CA27A5D6AFCC1A1106BAB9E2BB5C992A09E2E4F1E64
+// LINT_TAG B51733AA279DDE72C8A204BA02E69D80A0774E01F2DA58C2AAA83B3531ABE756
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -426,13 +426,18 @@ class TraceableBOMController extends ComponentController {
                 } else {
                     this.domain.currentSelectedRecord = data.upperLevel;
                     this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                    let index = this.domain.traceableBOMUpperListGridData.findIndex(item => {
-                        return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.ulRev == this.domain.currentSelectedRecord.ulRev && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
-                    });
-                    if (this.domain.currentRecordIndex != -1) {
+                    if (this.domain.newRecord) {
+                        let index = this.domain.traceableBOMUpperListGridData.findIndex(item => item.snBomUpperPk == 0);
                         this.domain.traceableBOMUpperListGridData.splice(index, 1, this.domain.currentSelectedRecord);
                     } else {
-                        this.domain.traceableBOMUpperListGridData.push(this.domain.currentSelectedRecord);
+                        let index = this.domain.traceableBOMUpperListGridData.findIndex(item => {
+                            return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.ulRev == this.domain.currentSelectedRecord.ulRev && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+                        });
+                        if (this.domain.currentRecordIndex != -1) {
+                            this.domain.traceableBOMUpperListGridData.splice(index, 1, this.domain.currentSelectedRecord);
+                        } else {
+                            this.domain.traceableBOMUpperListGridData.push(this.domain.currentSelectedRecord);
+                        }
                     }
                     this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.findIndex(item => {
                         return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.ulRev == this.domain.currentSelectedRecord.ulRev && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
@@ -475,9 +480,10 @@ class TraceableBOMController extends ComponentController {
                 const message = this.vari[0][data.message] || data.message;
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let index = this.domain.traceableBOMUpperListGridData.indexOf(this.domain.currentRecordIndex);
+                let index = this.domain.traceableBOMUpperListGridData.indexOf(this.domain.currentSelectedRecord);
                 this.domain.traceableBOMUpperListGridData.splice(index, 1);
-                this.domain.traceableBOMUpperGridResults.splice(this.domain.currentRecordIndex, 1);
+                index = this.domain.traceableBOMUpperGridResults.indexOf(this.domain.currentSelectedRecord);
+                this.domain.traceableBOMUpperGridResults.splice(index, 1);
                 if (this.domain.traceableBOMUpperGridResults.length) {
                     this.domain.currentSelectedRecord = this.domain.traceableBOMUpperGridResults[0];
                     this.domain.currentRecordIndex = 0;

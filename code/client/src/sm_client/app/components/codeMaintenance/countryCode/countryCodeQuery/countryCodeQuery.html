@@ -13,16 +13,18 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Country', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY_CODE}}</label>
-                <input type="text" maxlength="3" class="form-control input-sm" ng-model="vm.domain.queryData.countryCode" capitalize="true" name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].COUNTRY_CODE}}</label>
+                <input type="text" maxlength="3" class="form-control input-sm" ng-model="vm.domain.queryData.countryCode" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_CODE, 'Country', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:0')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY_NAME}}</label>
-                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.queryData.countryName" name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].COUNTRY_NAME}}</label>
+                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.queryData.countryName" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_NAME, 'Description', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:1')"/>
             </div>
         </div>
     </div>

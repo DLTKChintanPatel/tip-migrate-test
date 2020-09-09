@@ -1,4 +1,4 @@
-// LINT_TAG 953690596E9A33DF22122D37508BBD77B9E630F5ADEF3E3E1DE84FBA73522909
+// LINT_TAG 4B7A2F980CBF447BA0F62F802657FB2746961F903A3876AD36471CC1B39697E8
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -20,9 +20,7 @@ class TmSkillLevelController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.tmskilllevelservice = tmskilllevelservice;
         this.vari = this.dataService.returnLanguage();
-        if (!this.domain.tmSetup) {
-            this.getSetupParams();
-        }
+        this.getSetupParams();
         this.messageDialogBoxService = messageDialogBoxService;
         if ( !this.vari ) {
             this.initLanguage( $timeout );

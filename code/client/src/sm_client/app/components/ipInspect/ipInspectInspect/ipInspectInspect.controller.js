@@ -1,11 +1,11 @@
-// LINT_TAG 670E99931C45336217DC8ED6E61A9CE7A5DEE77265D3A91CD9414736226D82A4
+// LINT_TAG 526E667961A740149E60DC92B97ADCD53F888AFDFB044E60F15BFAF925E49077
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import moment from 'moment';
 import lodash from 'lodash';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRowsByIndexes, gridSaveEditData, gridRefresh } from '../../grid/grid.controller';
+import { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, initGridStateStoring, getToolBarConfig, gridGetSelectedRowsDataAll, gridSelectRowsByIndexes, gridSaveEditData, gridRefresh } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -25,6 +25,7 @@ class IpInspectInspectController extends IpInspectController {
         this.state = $state;
         this.ipInspectService = ipInspectInspectService;
         this.ipInspectInspectionGridContainer = 'ipInspectInspectionGridContainer';
+        this.ipInspectInspectionGridGenericName = 'ipInspectInspectionGridGenericName';
         this.ipFaiDetailGridContainer = 'ipFaiDetailGridContainer';
         this.ipToolUsageGridContainer = 'ipToolUsageGridContainer';
         this.RIToolListingGridContainer = this.enums.RI_TOOL_USAGE_GRID_CONTAINER;
@@ -630,6 +631,8 @@ class IpInspectInspectController extends IpInspectController {
             e.component.refresh();
             e.component.repaint();
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.ipInspectInspectionGridContainer, self.ipInspectInspectionGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, self, self.ipInspectInspectionGridContainer, self.ipInspectInspectionGridGenericName, self.gridConfigList, self.vari[0]);
         return gridConfig;
     }
 

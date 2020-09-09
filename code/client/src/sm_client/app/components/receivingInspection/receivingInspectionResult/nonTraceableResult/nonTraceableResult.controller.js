@@ -1,4 +1,4 @@
-// LINT_TAG A59142846B09A01C0D084BFC836B5E1549FE2FCBF0F6B00908AD9B41DE46F97F
+// LINT_TAG 9FA77511E06840DEF1EFCD054A5C7D22D727863F24C5CC6E1A7447E17AABEFB1
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -303,7 +303,7 @@ class NonTraceableResultController extends RIResultController {
             "elementType":     "number",
             "displayLabelID":  "ACCEPTED_QUANTITY_CHANGED",
             "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly,
+            "isReadOnly":      this.fieldReadOnly || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T'),
             "dataSourceName":  "quantities",
             "bindValue":       "qtyAcceptedChanged",
             "ngBlurEventName": "updateNewAcceptedQuantity",
@@ -333,7 +333,7 @@ class NonTraceableResultController extends RIResultController {
             "elementType":     "number",
             "displayLabelID":  "RTV_QUANTITY_CHANGED",
             "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowRtv != 'T',
+            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowRtv != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T'),
             "dataSourceName":  "quantities",
             "bindValue":       "qtyRejectedChanged",
             "ngBlurEventName": "updateNewRejectedQuantity",
@@ -363,7 +363,7 @@ class NonTraceableResultController extends RIResultController {
             "elementType":     "number",
             "displayLabelID":  "NCR_QUANTITY_CHANGED",
             "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowNcr != 'T',
+            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowNcr != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T'),
             "dataSourceName":  "quantities",
             "bindValue":       "qtyMrbChanged",
             "ngBlurEventName": "updateNewMrbQuantity",
@@ -393,7 +393,7 @@ class NonTraceableResultController extends RIResultController {
             "elementType":     "number",
             "displayLabelID":  "SCRAPPED_QUANTITY_CHANGED",
             "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowScrap != 'T',
+            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowScrap != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T'),
             "dataSourceName":  "quantities",
             "bindValue":       "qtyScrapChanged",
             "ngBlurEventName": "updateNewScrapQuantity",
@@ -423,7 +423,7 @@ class NonTraceableResultController extends RIResultController {
             "elementType":     "number",
             "displayLabelID":  "DESTROYED_IN_TEST_QUANTITY_CHANGED",
             "isVisible":       true,
-            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowDestroy != 'T',
+            "isReadOnly":      this.fieldReadOnly || this.domain.riPwAdmin.allowDestroy != 'T' || (this.getInspStatus() === 'C' && this.domain.riPwAdmin.editClosedQty != 'T'),
             "dataSourceName":  "quantities",
             "bindValue":       "qtyDestroyedChanged",
             "ngBlurEventName": "updateNewDestroyedQuantity",

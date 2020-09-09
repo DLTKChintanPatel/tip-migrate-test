@@ -1,4 +1,4 @@
-// LINT_TAG 1AF6EDE37A222E2E92874518F4D01FBC9F225DB38910216A16CB427E5E5FCF73
+// LINT_TAG DB07344599BFB4FCEBAA99ED252379B2F1BB31C88D40498E8BE4C4239213010A
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -410,7 +410,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                 "allowEditing": true,
                 "caption":      lang.TASK_PLAN_TEMPLATE_NAME
             },
-            {
+            /*{
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "allowEditing": false,
@@ -424,7 +424,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                 "allowEditing": false,
                 "caption":      lang.REVISED_BY,
                 "cssClass":     'readonly'
-            }
+            }*/
         ];
         return columns;
     }

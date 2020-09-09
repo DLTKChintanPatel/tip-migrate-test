@@ -2,8 +2,9 @@
     <div id="" class="white-bk">
         <div class="row">
             <div class="col-md-6">
-                <label ng-mouseenter="vm.openHelpInfo('Audit_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUDIT_TYPE}}</label>&nbsp;
-                <input id="desc" type="text" class="form-control" ng-model="vm.domain.auditTypeQuery" name="desc" autocomplete="off">
+                <label >{{vm.vari[0].AUDIT_TYPE}}</label>&nbsp;
+                <input id="desc" type="text" class="form-control" ng-model="vm.domain.auditTypeQuery" name="desc" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TYPE, 'Audit_Type', 'd8110f1ad8107ed6fc472ec20eddcac0e26cd8c40fe4525d52388d583e53abdd:0')">
                 <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px; margin-top: 6px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 <!-- <button class="btn btn-sm btn-default" style="margin-left: -4px;margin-top: -2px;line-height: 1.3;" ng-click="vm.openAuditTypeFind()">
                     <i class="fa fa-ellipsis-v noMargin"></i>
@@ -19,14 +20,15 @@
         </div>
         <div class="row">
             <div class="col-md-6">
-                <label ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
-                <input type="text" validate-number class="form-control" ng-model="vm.domain.sequenceQuery">
+                <label>{{vm.vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
+                <input type="text" validate-number class="form-control" ng-model="vm.domain.sequenceQuery"
+                ng-focus="vm.helpModalListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', 'd8110f1ad8107ed6fc472ec20eddcac0e26cd8c40fe4525d52388d583e53abdd:1')" >
             </div>
         </div>
         <div class="row">
             <div class="col-md-3">
-                <label ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>&nbsp;
-                <input type="date" class="form-control" ng-model="vm.domain.fromQuery">
+                <label >{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>&nbsp;
+                <input type="date" class="form-control" ng-model="vm.domain.fromQuery" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESCALATION_DUE, 'Date_Next_Escalation', 'd8110f1ad8107ed6fc472ec20eddcac0e26cd8c40fe4525d52388d583e53abdd:2')">
             </div>
             <div class="col-md-3">
                 <label>&nbsp;</label>

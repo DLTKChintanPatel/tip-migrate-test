@@ -5,37 +5,47 @@
                 <legend class="scheduler-border">{{vm.vari[0].IDENTIFICATION_TAB}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-5 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Source_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SOURCE_CODE}}</label>
+                        <label>{{vm.vari[0].SOURCE_CODE}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <select ng-model="vm.domain.currentSelectedRecord.dfltSourceCode" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.domain.sourceCodes"></select>
+                        <select ng-model="vm.domain.currentSelectedRecord.dfltSourceCode" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                        ng-options="item for item in vm.domain.sourceCodes"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SOURCE_CODE, 'Source_Code', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:0')" ></select>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-5 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Customer_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER_TYPE}}</label>
+                        <label>{{vm.vari[0].CUSTOMER_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="6" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltCustomerType" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" maxlength="6" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
+                        ng-model="vm.domain.currentSelectedRecord.dfltCustomerType" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_TYPE, 'Customer_Type', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:1')" >
                     </div>
                     <div class="col-sm-3">
-                        <select ng-model="vm.domain.currentSelectedRecord.dfltCustomerTypeDesc" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.customerTypesModified()" ng-options="item for item in vm.domain.customerTypesDetails"></select>                        
+                        <select ng-model="vm.domain.currentSelectedRecord.dfltCustomerTypeDesc" class="form-control" ng-disabled="vm.domain.isScreenReadOnly"
+                        ng-change="vm.customerTypesModified()" ng-options="item for item in vm.domain.customerTypesDetails"
+                        ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_TYPE, 'Customer_Type', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:2')" ></select>                        
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-5 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Lot_Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_QUANTITY}}</label>
+                        <label>{{vm.vari[0].LOT_QUANTITY}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltChLotQty" max="99999999999999" onkeypress="if(this.value.length == 14) return false;">
+                        <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
+                        ng-model="vm.domain.currentSelectedRecord.dfltChLotQty" max="99999999999999" onkeypress="if(this.value.length == 14) return false;"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOT_QUANTITY, 'Lot_Quantity', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:3')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-5 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMPLAINT_QUANTITY}}</label>
+                        <label>{{vm.vari[0].COMPLAINT_QUANTITY}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltChQtyCh" max="99999999999999" onkeypress="if(this.value.length == 14) return false;">
+                        <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
+                        ng-model="vm.domain.currentSelectedRecord.dfltChQtyCh" max="99999999999999" onkeypress="if(this.value.length == 14) return false;"
+                        ng-focus="vm.helpModalListener(vm.vari[0].COMPLAINT_QUANTITY, 'Quantity', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:4')" >
                     </div>
                 </div>
             </fieldset>
@@ -48,35 +58,43 @@
                 <legend class="scheduler-border">{{vm.vari[0].PRODUCT_TAB}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-5 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Manufacturing_Site', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUFACTURING_SITE}}</label>
+                        <label>{{vm.vari[0].MANUFACTURING_SITE}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltManufactureSite" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
+                        ng-model="vm.domain.currentSelectedRecord.dfltManufactureSite" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING_SITE, 'Manufacturing_Site', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:5')" >
                         <span ng-click="vm.openManufacturerFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-5 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Device_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEVICE_TYPE}}</label>
+                        <label>{{vm.vari[0].DEVICE_TYPE}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" maxlength="20" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltDeviceType" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" maxlength="20" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
+                        ng-model="vm.domain.currentSelectedRecord.dfltDeviceType" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_TYPE, 'Device_Type', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:6')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-5 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Model_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MODEL_NUMBER}}</label>
+                        <label>{{vm.vari[0].MODEL_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" maxlength="20" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltProductModelNum" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" maxlength="20" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
+                        ng-model="vm.domain.currentSelectedRecord.dfltProductModelNum" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].MODEL_NUMBER, 'Model_Number', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:7')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-5 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_NUMBER}}</label>
+                        <label>{{vm.vari[0].LOT_NUMBER}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLotNumber" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
+                        ng-model="vm.domain.currentSelectedRecord.dfltLotNumber" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOT_NUMBER, 'Lot_Code', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:8')" >
                     </div>
                 </div>
             </fieldset>
@@ -89,18 +107,22 @@
                 <legend class="scheduler-border">{{vm.vari[0].COMPLAINT_TAB}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-5 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Event_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EVENT_LOCATION}}</label>
+                        <label>{{vm.vari[0].EVENT_LOCATION}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <select ng-model="vm.domain.currentSelectedRecord.dfltEventLocation" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.domain.eventLocations"></select>
+                        <select ng-model="vm.domain.currentSelectedRecord.dfltEventLocation" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                        ng-options="item for item in vm.domain.eventLocations"
+                        ng-focus="vm.helpModalListener(vm.vari[0].EVENT_LOCATION, 'Event_Location', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:9')" ></select>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-5 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Device_Site_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEVICE_SITE_LOCATION}}</label>
+                        <label>{{vm.vari[0].DEVICE_SITE_LOCATION}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltDeviceSiteLoc" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
+                        ng-model="vm.domain.currentSelectedRecord.dfltDeviceSiteLoc" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_SITE_LOCATION, 'Device_Site_Location', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:10')" >
                     </div>
                 </div>
             </fieldset>

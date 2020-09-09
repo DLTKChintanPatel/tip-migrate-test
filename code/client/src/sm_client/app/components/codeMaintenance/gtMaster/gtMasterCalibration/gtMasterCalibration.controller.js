@@ -570,7 +570,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 "displayLabelID":          "DATE_NEXT_CALIBRATION_DUE",
                 "isVisible":               true,
                 "drawRedBorder":           false,
-                "isReadOnly":              false,
+                "isReadOnly":              this.domain.gtType.lockCalDueMaint == 'T',
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "calDueDate",
                 "ngChangeEventName":       "dataModified",

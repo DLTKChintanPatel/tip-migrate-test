@@ -1,4 +1,4 @@
-// LINT_TAG E8576AAE1A0E7C15AB5ED94F1CAD909E8C5234359356997C50521CD396F1EBA5
+// LINT_TAG 7AB735E3DFC6322949A23EEC522E6673E8993143992DD60357E10FF99B7990A2
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2966,6 +2966,9 @@ class TcDetailController extends TraceableConfigurationController {
         if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
             selectedRowData.validateReceiverNumber = false;
         }
+        if ( this.warningMessageYesNo.includes( this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID ) ) {
+            selectedRowData.validateSerialNumber = false;
+        }
 
         this.validateRowChanges();
     }
@@ -2997,6 +3000,9 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
             selectedRowData.receiverNumber = "";
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID ) ) {
+            selectedRowData.llSerialNumber = "";
         }
 
         selectedRowData.isModified = true;
@@ -3403,6 +3409,35 @@ class TcDetailController extends TraceableConfigurationController {
             this.newTcRecord.workOrder = selectedRow.workOrder;
             this.newTcRecord.ulPartNumber = selectedRow.partNumber;
             this.newTcRecord.quantity = 1;
+        }
+    }
+
+    getSerialNumbers() {
+        if (this.newTcRecord.ulSerialNumber) {
+            this.serialAssignListGridData = [];
+            let params = {
+                "internalSn":   this.newTcRecord.ulSerialNumber ? this.newTcRecord.ulSerialNumber.toUpperCase() : "",
+                "partNumber":   this.newTcRecord.ulPartNumber ? this.newTcRecord.ulPartNumber : "",
+                "workOrder":    this.newTcRecord.workOrder ? this.newTcRecord.workOrder : "",
+                "businessUnit": this.userData.businessUnit
+
+            };
+
+            this.dataService.findSerialAssignList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessageTcDetail').modal('show');
+                } else {
+                    if (data.data.serialAssignList.length > 0) {
+                        this.newTcRecord.ulSerialNumber = data.data.serialAssignList[0].serialnum;
+                        this.newTcRecord.workOrder = data.data.serialAssignList[0].workOrder;
+                        this.newTcRecord.ulPartNumber = data.data.serialAssignList[0].partNumber;
+                        this.newTcRecord.quantity = 1;
+                    }
+                }
+            });
+        } else {
+            this.newTcRecord.workOrder = "";
         }
     }
 

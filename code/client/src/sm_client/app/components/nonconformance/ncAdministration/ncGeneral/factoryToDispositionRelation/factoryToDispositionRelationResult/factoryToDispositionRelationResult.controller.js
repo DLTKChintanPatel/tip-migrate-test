@@ -1,4 +1,4 @@
-// LINT_TAG 890EE6985DEDB206A865132C204B66263337982C328A289C69A416F4FF40AD03
+// LINT_TAG 9EEE248BB3418217CD53ECBFD1FF1E1C9BFEEF0D6DC850893F01F9700A7E3CD3
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -362,6 +362,8 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
             this.OperationGridkey.dateModified = this.getCurrentDate();
             this.OperationGridkey.businessUnit = data[0].businessUnit;
             this.OperationGridkey.origBusinessUnit = data[0].businessUnit;
+            this.dispCommentNotes = data.memoText;
+            this.dispCommentAttachSettings.attachmentGrp = data[0].attachmentGrp;
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 2C141A3B99140384093737CA888EB6778122CF765AA043A9BEF2F45D1324CE36
+// LINT_TAG 4628AFB0E7E2068DA2AE9F2EC3A23266C008D5C092B900C6E3E8A6A48E22CA96
 'use strict';
 import $log from 'hlog';
 
@@ -22,7 +22,38 @@ class PurchasingDetailService {
         this.listLoaded = false;
         this.currentlyActive = true;
         this.multipleSelection = false;
+        this.riPwAdmin = {};
+        this.getPwAdmin();
         this.getRiSetupData();
+    }
+
+    objectIsEmpty(obj) {
+        return (!obj || Object.keys(obj).length <= 0);
+    }
+
+    getPwAdmin() {
+        let userData = this.dataService.getUser().getUserData();
+        if (this.objectIsEmpty(this.riPwAdmin)) {
+            let params = {
+                "loginId":      userData.loginId,
+                "businessUnit": userData.businessUnit
+            };
+
+            return this.dataService.getSiPwAdmin(params)
+                .then(data => {
+                    $log.info('get pwadmin: ', data);
+                    if (data.data.message) {
+                        if (this.vari) {
+                            this.vari = this.dataService.returnLanguage();
+                        }
+                        this.$state.go('error', {
+                            "data": this.vari[0][data.message]
+                        });
+                    } else {
+                        this.riPwAdmin = data.data.riPwAdmin;
+                    }
+                });
+        }
     }
 
     getRiSetupData() {

@@ -45,7 +45,7 @@
         <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0) || vm.domain.headerDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable" ng-click="vm.openCopyWizard()">{{vm.vari[0].COPY_WIZARD}}</button>
-            <button class="btn btn-md btn-default" ng-hide="vm.domain.riSetup.enableIpCriteriaImport === 'F' || vm.domain.riPwadmin.allowIpCriteriaImport === 'F'" ng-disabled="vm.domain.createNewDisable" ng-click="vm.importRiCriteria()">{{vm.vari[0].IMPORT_CRITERIA}}</button>
+            <button class="btn btn-md btn-default" ng-hide="vm.domain.riSetup.enableRiCriteriaImport === 'F' || vm.domain.riPwadmin.allowRiCriteriaImport === 'F'" ng-disabled="vm.domain.createNewDisable" ng-click="vm.importRiCriteria()">{{vm.vari[0].IMPORT_CRITERIA}}</button>
             <!-- <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button> -->
         </div>
         <div class="col-md-4 col-sm-4">
@@ -64,42 +64,59 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER}}</label>
-            <input id="partNumber" list="partNumberMRUList" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="partNumber" autocomplete="off" maxlength="50">
+            <label>{{ vm.vari[0].PART_NUMBER}}</label>
+            <input id="partNumber" list="partNumberMRUList" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
+            capitalize="true" name="partNumber" autocomplete="off" maxlength="50" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:0')" >
             <datalist id="partNumberMRUList" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
             </datalist>
             <span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
-            <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_REVISION}}</label>
-            <input type="text" maxlength = "20" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="none" autocomplete="off" maxlength="10">
+            <label>{{ vm.vari[0].PART_REVISION}}</label>
+            <input type="text" maxlength = "20" ng-model="vm.domain.headerData.partRevision" class="form-control"
+            ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="none" autocomplete="off" maxlength="10"
+            ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:1')" >
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUPPLIER}}</label>
-            <input id="supplier" type="text" ng-model="vm.domain.headerData.supplier" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes('main')" name="supplier" autocomplete="off" maxlength="30"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <label>{{ vm.vari[0].SUPPLIER}}</label>
+            <input id="supplier" type="text" ng-model="vm.domain.headerData.supplier" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
+            capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes('main')" name="supplier" autocomplete="off" maxlength="30"
+            ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:2')" >
+            <span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SITE_CODE}}</label>
-            <select type="text" class="form-control" ng-model="vm.domain.headerData.siteCode" ng-options="item for item in vm.domain.siteCodeList"  ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable || !vm.userData.activateSupplierBySiteCode"></select>
+            <label>{{ vm.vari[0].SITE_CODE}}</label>
+            <select type="text" class="form-control" ng-model="vm.domain.headerData.siteCode" ng-options="item for item in vm.domain.siteCodeList"
+            ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable || !vm.userData.activateSupplierBySiteCode"
+            ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:3')" ></select>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label ng-mouseenter="vm.openHelpInfo('Manufacturer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].MANUFACTURER}}</label>
-            <input id="manufacturer" type="text" ng-model="vm.domain.headerData.manufacturer" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="manufacturer" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openHeaderManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <label>{{ vm.vari[0].MANUFACTURER}}</label>
+            <input id="manufacturer" type="text" ng-model="vm.domain.headerData.manufacturer" class="form-control"
+            ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="manufacturer" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:4')" >
+            <span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openHeaderManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PO_NUMBER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.poNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off">
+            <label>{{ vm.vari[0].PO_NUMBER}}</label>
+            <input type="text" ng-model="vm.domain.headerData.poNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
+            capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:5')">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PO_LINE_NUMBER}}</label>
-            <input id="poLine" type="text" validate-number ng-model="vm.domain.headerData.poLine" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" >
+            <label>{{ vm.vari[0].PO_LINE_NUMBER}}</label>
+            <input id="poLine" type="text" validate-number ng-model="vm.domain.headerData.poLine" class="form-control"
+            ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
+            ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:6')" >
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
-            <label ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CUSTOMER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="vm.userData.restrictCustomer || !vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off" maxlength="30"><span ng-click="(!vm.userData.restrictCustomer && vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openHeaderCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <label>{{ vm.vari[0].CUSTOMER}}</label>
+            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control"
+            ng-disabled="vm.userData.restrictCustomer || !vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off" maxlength="30"
+            ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:7')" >
+            <span ng-click="(!vm.userData.restrictCustomer && vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openHeaderCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
 </div>
@@ -221,19 +238,21 @@
                     </br>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CRITERIA_CODE }}</label>
+                            <label>{{vm.vari[0].CRITERIA_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.critCode" capitalize="true"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.critCode" capitalize="true"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CRITERIA_CODE, 'Criteria_Code', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:8')" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                            <label>{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-4">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" list="partNumberMRUListCC" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"/>
+                                <input type="text" list="partNumberMRUListCC" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:9')"/>
                                 <datalist id="partNumberMRUListCC">
                                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                 </datalist>
@@ -241,54 +260,60 @@
                             </div>
                         </div>
                         <div class="col-sm-2">
-                            <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
+                            <label>{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="text" class="form-control input-sm uppercase" maxlength = "20" ng-model="vm.copyWizQuery.partRevision"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" maxlength = "20" ng-model="vm.copyWizQuery.partRevision"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:10')" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
+                            <label>{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.supplier"  ng-blur="vm.validateSupplierAndGetSiteCodes('copyCriteria')" capitalize="true"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.supplier"  ng-blur="vm.validateSupplierAndGetSiteCodes('copyCriteria')"
+                                capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:11')" />
                                 <span ng-click="vm.openCopyCriteriaSupplierFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
+                            <label>{{vm.vari[0].SITE_CODE}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <select type="text" class="form-control" ng-model="vm.copyWizQuery.siteCode" ng-options="item for item in vm.copyWizSiteCodeList"></select>
+                            <select type="text" class="form-control" ng-model="vm.copyWizQuery.siteCode" ng-options="item for item in vm.copyWizSiteCodeList"
+                            ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:12')" ></select>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Manufacturer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUFACTURER}}</label>
+                            <label>{{vm.vari[0].MANUFACTURER}}</label>
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.manufacturer" capitalize="true"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.manufacturer" capitalize="true"  name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:13')" />
                                 <span ng-click="vm.openCopyCriteriaManufacturerFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
+                            <label>{{vm.vari[0].PO_NUMBER}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.poNumber" capitalize="true"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.poNumber" capitalize="true"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:14')" />
                         </div>
                         <div class="col-sm-2">
-                            <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                            <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.copyWizQuery.poLine" />
+                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.copyWizQuery.poLine"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:15')" />
                         </div>
                     </div>
                 </div>
@@ -332,11 +357,12 @@
                     </br>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                            <label>{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-4">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" list="partNumberMRUListNH" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" capitalize="true"  name="none" autocomplete="off"/>
+                                <input type="text" list="partNumberMRUListNH" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" capitalize="true"  name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:16')" />
                                 <datalist id="partNumberMRUListNH">
                                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                 </datalist>
@@ -344,53 +370,59 @@
                             </div>
                         </div>
                         <div class="col-sm-2">
-                            <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
+                            <label>{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="text" maxlength = "20" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partRevision"  name="none" autocomplete="off"/>
+                            <input type="text" maxlength = "20" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partRevision"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:17')" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
+                            <label>{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.supplier" capitalize="true"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.supplier" capitalize="true"  name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:18')" />
                                 <span ng-click="vm.openNewHeaderSupplierFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback" ng-blur="vm.validateSupplierAndGetSiteCodes('newHeaderCriteria')"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>                    </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
+                            <label>{{vm.vari[0].SITE_CODE}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <select type="text" class="form-control" ng-model="vm.newHeaderObj.siteCode" ng-options="item for item in vm.newHeaderSiteCodeList"></select>
+                            <select type="text" class="form-control" ng-model="vm.newHeaderObj.siteCode" ng-options="item for item in vm.newHeaderSiteCodeList"
+                            ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:19')" ></select>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Manufacturer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUFACTURER}}</label>
+                            <label>{{vm.vari[0].MANUFACTURER}}</label>
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.manufacturer" capitalize="true"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.manufacturer" capitalize="true"  name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:20')" />
                                 <span ng-click="vm.openNewHeaderManufacturerFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
+                            <label>{{vm.vari[0].PO_NUMBER}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.poNumber" capitalize="true"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.poNumber" capitalize="true"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:21')" />
                         </div>
                         <div class="col-sm-2">
-                            <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                            <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.newHeaderObj.poLine" />
+                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.newHeaderObj.poLine"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:22')" />
                         </div>
                     </div>
                 </div>

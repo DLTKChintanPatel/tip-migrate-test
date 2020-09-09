@@ -1,4 +1,4 @@
-// LINT_TAG BB6A31D9E384E011E2347D5AD68D561A8DB9B5CD87BAAAD23DA0D96D18B4C606
+// LINT_TAG DDCF58BCF656CFF02B9B842F544127D011BD3926F2BE970400592DA6DB2805C6
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -17,10 +17,6 @@ class chParetoController extends chReportsController {
             {
                 "id":      "NEW",
                 "display": "NEW New,Add Detail"
-            },
-            {
-                "id":      "WC",
-                "display": "WC  Waiting Complaint"
             },
             {
                 "id":      "WE",
@@ -48,7 +44,7 @@ class chParetoController extends chReportsController {
             }
         ];
 
-        this.openStati = [ "NEW", "WC", "WE", "WCA", "WA", "WCL" ];
+        this.openStati = [ "NEW", "WE", "WCA", "WA", "WCL" ];
         this.chTypeListAll = [];
         this.chTypeListActive = [];
         this.chType = [];

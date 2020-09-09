@@ -13,7 +13,7 @@
             <div id="histogramChart"></div>
             <div class="pull-right">
                 <div class="row">
-                    <label ng-mouseenter="vm.openHelpInfo('CP', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CP}}</label>: {{vm.cp}} <label ng-mouseenter="vm.openHelpInfo('CpK', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CPK}}</label>: {{vm.cpk}} <button type="button" class="btn btn-default" id="histogramChartExpand" ng-click="vm.toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                    <label ng-focus="vm.helpModalListener(vm.vari[0].CP, 'CP', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:0')" >{{vm.vari[0].CP}}</label>: {{vm.cp}} <label ng-focus="vm.helpModalListener(vm.vari[0].CPK, 'CpK', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:1')" >{{vm.vari[0].CPK}}</label>: {{vm.cpk}} <button type="button" class="btn btn-default" id="histogramChartExpand" ng-click="vm.toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
         </div>
@@ -30,7 +30,7 @@
             <div id="histogramChartExpanded"></div>
             <div class="pull-right">
                 <div class="row">
-                    <label ng-mouseenter="vm.openHelpInfo('CP', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CP}}</label>: {{vm.cp}} <label ng-mouseenter="vm.openHelpInfo('CpK', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CPK}}</label>: {{vm.cpk}} <button type="button" class="btn btn-primary" id="histogramChartShrink" ng-click="vm.toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                    <label ng-focus="vm.helpModalListener(vm.vari[0].CP, 'CP', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:2')" >{{vm.vari[0].CP}}</label>: {{vm.cp}} <label ng-focus="vm.helpModalListener(vm.vari[0].CPK, 'CpK', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:3')" >{{vm.vari[0].CPK}}</label>: {{vm.cpk}} <button type="button" class="btn btn-primary" id="histogramChartShrink" ng-click="vm.toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
         </div>
@@ -86,22 +86,22 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedPointData.workOrder ? vm.selectedPointData.workOrder : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:4')" >{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedPointData.workOrder ? vm.selectedPointData.workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedPointData.operationCode ? vm.selectedPointData.operationCode : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:5')" >{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedPointData.operationCode ? vm.selectedPointData.operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedPointData.partNumber ? vm.selectedPointData.partNumber : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:6')" >{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedPointData.partNumber ? vm.selectedPointData.partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Machine_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MACHINE}}</label>: {{vm.selectedPointData.machine ? vm.selectedPointData.machine : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].MACHINE, 'Machine_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:7')" >{{vm.vari[0].MACHINE}}</label>: {{vm.selectedPointData.machine ? vm.selectedPointData.machine : ''}}
                     </div>
                 </div>
                 <div class="row">
@@ -111,7 +111,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>: {{vm.selectedPointData.sessionDate ? vm.selectedPointData.sessionDate : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:8')" >{{vm.vari[0].REVISION}}</label>: {{vm.selectedPointData.sessionDate ? vm.selectedPointData.sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
@@ -142,22 +142,22 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedSubgroupData.workOrder ? vm.selectedSubgroupData.workOrder : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:9')" >{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedSubgroupData.workOrder ? vm.selectedSubgroupData.workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedSubgroupData.operationCode ? vm.selectedSubgroupData.operationCode : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:10')" >{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedSubgroupData.operationCode ? vm.selectedSubgroupData.operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedSubgroupData.partNumber ? vm.selectedSubgroupData.partNumber : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:11')" >{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedSubgroupData.partNumber ? vm.selectedSubgroupData.partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Machine_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MACHINE}}</label>: {{vm.selectedSubgroupData.machine ? vm.selectedSubgroupData.machine : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].MACHINE, 'Machine_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:12')" >{{vm.vari[0].MACHINE}}</label>: {{vm.selectedSubgroupData.machine ? vm.selectedSubgroupData.machine : ''}}
                     </div>
                 </div>
                 <div class="row">
@@ -167,7 +167,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>: {{vm.selectedSubgroupData.sessionDate ? vm.selectedSubgroupData.sessionDate : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:13')" >{{vm.vari[0].REVISION}}</label>: {{vm.selectedSubgroupData.sessionDate ? vm.selectedSubgroupData.sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
@@ -177,12 +177,12 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('XBar', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].XBAR}}</label>: {{vm.selectedSubgroupData.xbar != null && vm.selectedSubgroupData.xbar != undefined ? vm.selectedSubgroupData.xbar : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].XBAR, 'XBar', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:14')" >{{vm.vari[0].XBAR}}</label>: {{vm.selectedSubgroupData.xbar != null && vm.selectedSubgroupData.xbar != undefined ? vm.selectedSubgroupData.xbar : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('XBar_Bar', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].XBARBAR}}</label>: {{vm.selectedSubgroupData.xbarBar != null && vm.selectedSubgroupData.xbarBar != undefined ? vm.selectedSubgroupData.xbarBar : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].XBARBAR, 'XBar_Bar', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:15')" >{{vm.vari[0].XBARBAR}}</label>: {{vm.selectedSubgroupData.xbarBar != null && vm.selectedSubgroupData.xbarBar != undefined ? vm.selectedSubgroupData.xbarBar : ''}}
                     </div>
                 </div>
             </div>
@@ -203,22 +203,22 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedSubgroupData.workOrder ? vm.selectedSubgroupData.workOrder : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:16')" >{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedSubgroupData.workOrder ? vm.selectedSubgroupData.workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedSubgroupData.operationCode ? vm.selectedSubgroupData.operationCode : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:17')" >{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedSubgroupData.operationCode ? vm.selectedSubgroupData.operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedSubgroupData.partNumber ? vm.selectedSubgroupData.partNumber : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:18')" >{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedSubgroupData.partNumber ? vm.selectedSubgroupData.partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Machine_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MACHINE}}</label>: {{vm.selectedSubgroupData.machine ? vm.selectedSubgroupData.machine : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].MACHINE, 'Machine_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:19')" >{{vm.vari[0].MACHINE}}</label>: {{vm.selectedSubgroupData.machine ? vm.selectedSubgroupData.machine : ''}}
                     </div>
                 </div>
                 <div class="row">
@@ -228,7 +228,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>: {{vm.selectedSubgroupData.sessionDate ? vm.selectedSubgroupData.sessionDate : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:20')" >{{vm.vari[0].REVISION}}</label>: {{vm.selectedSubgroupData.sessionDate ? vm.selectedSubgroupData.sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
@@ -238,12 +238,12 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Range_local_SPC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RANGE}}</label>: {{vm.selectedSubgroupData.range != null && vm.selectedSubgroupData.range != undefined ? vm.selectedSubgroupData.range : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].RANGE, 'Range_local_SPC', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:21')" >{{vm.vari[0].RANGE}}</label>: {{vm.selectedSubgroupData.range != null && vm.selectedSubgroupData.range != undefined ? vm.selectedSubgroupData.range : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('RBar', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RBAR}}</label>: {{vm.selectedSubgroupData.rbar != null && vm.selectedSubgroupData.rbar != undefined ? vm.selectedSubgroupData.rbar : ''}}
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].label, 'RBar', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:22')" >{{vm.vari[0].RBAR}}</label>: {{vm.selectedSubgroupData.rbar != null && vm.selectedSubgroupData.rbar != undefined ? vm.selectedSubgroupData.rbar : ''}}
                     </div>
                 </div>
             </div>

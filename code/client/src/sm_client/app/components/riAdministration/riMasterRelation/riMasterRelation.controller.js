@@ -1,4 +1,4 @@
-// LINT_TAG 3729E00BB83C187736E5C0A2C5234BFBB8DDDB2EA468312B12B15E7EB17F2C14
+// LINT_TAG 3AE4410DFD2F6EC57B12792C802082FAC90965EF212A8EBC7D5BE2F81CFC1AB0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -36,7 +36,29 @@ class RiMasterRelationController extends ComponentController {
             this.domain.riSetup = null;
             this.domain.partInformationList = null;
         }
+        this.getPwAdmin();
         this.getRiSetup();
+    }
+
+    getPwAdmin() {
+        if (this.objectIsEmpty(this.domain.riPwAdmin)) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            return this.dataService.getSiPwAdmin(params)
+                .then(data => {
+                    $log.info('get pwadmin: ', data);
+                    if (data.data.message) {
+                        this.$state.go('error', {
+                            "data": this.getVariMessage(data.message)
+                        });
+                    } else {
+                        this.domain.riPwAdmin = data.data.riPwAdmin;
+                    }
+                });
+        }
     }
 
     getRiSetup () {

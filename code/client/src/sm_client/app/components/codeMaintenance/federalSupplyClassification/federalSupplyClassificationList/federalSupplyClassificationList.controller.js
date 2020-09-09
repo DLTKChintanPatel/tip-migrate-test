@@ -1,4 +1,4 @@
-// LINT_TAG 4A1EF832E9EA6E01EC363511936B925FC59DDBFC6BCB09CE5D8F3D727C5AD622
+// LINT_TAG FBE1135D80096C944A7A395E0E74FA11E2E57D8B5475432ED77699174F148C13
 'use strict';
 import $log from 'hlog';
 import FederalSupplyClassificationController from '../federalSupplyClassification.controller';
@@ -49,7 +49,9 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superContentReady(e);
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {

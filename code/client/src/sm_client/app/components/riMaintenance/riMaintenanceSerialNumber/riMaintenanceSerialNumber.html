@@ -10,51 +10,54 @@
                     <div class="col-md-8 col-sm-8">
                         <div class="row form-group">
                             <div class="col-md-4 text-right">
-                                <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.partNumber" readonly name="none" autocomplete="off">
+                                <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.partNumber" readonly name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:0')" >
                             </div>
                         </div>
                         <div class="row form-group">
                             <div class="col-md-4 text-right">
-                                <label ng-attr-title="{{vm.vari[0].LOT_QTY}}" ng-mouseenter="vm.openHelpInfo('Lot_Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_QTY}}</label>
+                                <label ng-attr-title="{{vm.vari[0].LOT_QTY}}">{{vm.vari[0].LOT_QTY}}</label>
                             </div>
                             <div class="col-md-3">
-                                <input type="text" class="form-control input-width" readonly ng-model="vm.serialNumberParams.lotQty" name="none" autocomplete="off">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.serialNumberParams.lotQty" name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].LOT_QTY, 'Lot_Quantity', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:1')" >
                             </div>
                             <div class="col-md-2 text-right">
                                 <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}">{{vm.vari[0].TOTAL_SNS}}</label>
                             </div>
                             <div class="col-md-3">
-                                <input type="text" class="form-control input-width" readonly ng-model="vm.serialNumberParams.numberOfSn" name="none" autocomplete="off">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.serialNumberParams.numberOfSn" name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SNS, 'TOTAL_SNS', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:2')" >
                             </div>
                         </div>
                         <div class="row form-group">
                             <div class="col-md-4 text-right">
-                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}" ng-mouseenter="vm.openHelpInfo('SN_Pattern_Format', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                             </div>
                             <div class="col-md-8">
                                 <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control input-width" ng-model="vm.serialNumberParams.serialPattern"
-                                    capitalize="true" name="none" autocomplete="off">
+                                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:3')" >
                             </div>
                         </div>
                         <div class="row form-group">
                             <div class="col-md-4 text-right">
-                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Starting_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-8">
                                 <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control input-width" ng-model="vm.serialNumberParams.startSerialNum"
-                                    capitalize="true" name="none" autocomplete="off">
+                                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:4')" >
                             </div>
                         </div>
                         <div class="row form-group">
                             <div class="col-md-4 text-right">
-                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Ending_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-8">
                                 <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control input-width" ng-model="vm.serialNumberParams.endSerialNum"
-                                    capitalize="true" name="none" autocomplete="off">
+                                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:5')" >
                             </div>
                         </div>
                         <div ng-show="vm.invalidSerialRange" class="alert alert-danger">

@@ -1,4 +1,4 @@
-// LINT_TAG BC9A047968BB35FBE1F6D6F0D759D01871B4861B654EDFC1E8CFBB386A8A334F
+// LINT_TAG D28992A0E68718B19CC06FD804A6AF195059CD1657921945701D370935271448
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -27,19 +27,16 @@ class CheckOutTransactionController extends ComponentController {
         // this.preventDefaultGridContainer = this.enums.PREVENT_DEFAULT_GRID_CONTAINER;
         // this.preventDefaultGridConfig = this.getPreventDefaultGridConfig();
         this.domain.clearTab();
-        if (this.name != 'checkOutTransaction') {
-            this.focusId('checkOutTransactionRequestEmployee');
-        } else {
-            if (!this.domain.transactionDate) {
-                this.checkOutTransactionService.getCurrentDBTime().then(data => {
-                    if (data.message) {
-                        this.domain.transactionDate = new Date();
-                    } else {
-                        this.domain.transactionDate = new Date(data.currentDate);
-                    }
-                    this.resetScreenData();
-                });
-            }
+        this.focusId('gtTransactionOutAssetNumber');
+        if (this.name == 'checkOutTransaction' && !this.domain.transactionDate) {
+            this.checkOutTransactionService.getCurrentDBTime().then(data => {
+                if (data.message) {
+                    this.domain.transactionDate = new Date();
+                } else {
+                    this.domain.transactionDate = new Date(data.currentDate);
+                }
+                this.resetScreenData();
+            });
         }
         if (this.userData.gtData) {
             this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
@@ -47,9 +44,7 @@ class CheckOutTransactionController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        if (this.objectIsEmpty(this.domain.gtSetup) || this.domain.gtSetup.gtType) {
-            this.getGtType();
-        }
+        this.getGtType();
 
         this.getAssetStatusList();
         this.getDateOfExpectedReturn();
@@ -207,7 +202,7 @@ class CheckOutTransactionController extends ComponentController {
                 if (this.domain.invalidPassword) {
                     this.promptForPassword();
                 }
-            } else {
+            } else if (this.domain.gtSetup.employeeValidateTrans === 'T') {
                 let params = {
                     "loginId":      this.domain.header.loginId,
                     "businessUnit": this.userData.businessUnit
@@ -702,7 +697,7 @@ class CheckOutTransactionController extends ComponentController {
     //     }
     // }
 
-    checkOutTransactionData(warningAccepted = [], contDespiteFails = false) {
+    checkOutTransactionData(warningAccepted = [], contDespiteFails = false, assetValidationAccepted = false) {
         // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
         // let commentsText = $('#checkInTransactionMemo2').html();
         // this.domain.selectedRows = this.domain.selectedRows.map(item => {
@@ -713,17 +708,18 @@ class CheckOutTransactionController extends ComponentController {
         if (this.isScreenDataValid()) {
             // this.updateCommentsWithHtml();
             let params = {
-                "transactionToolList": this.domain.selectedRows.map(row => row.toolNum),
-                "gtType":              this.userData.gtData.gtype,
-                "stockRoom":           this.userData.gtData.stockRoom,
-                "employee":            this.domain.header.loginId,
-                "warningAccepted":     warningAccepted,
-                "businessUnit":        this.userData.businessUnit,
-                "employeeScreenInfo":  this.domain.screenName == "OutByEmployee" ? this.domain.outByEmployeeInfo : null,
-                "supplierScreenInfo":  this.domain.screenName == "OutToSupplier" ? this.domain.outToSupplierInfo : null,
-                "customerScreenInfo":  this.domain.screenName == "OutToCustomer" ? this.domain.outToCustomerInfo : null,
-                "transferScreenInfo":  this.domain.screenName == "OutToTransfer" ? this.domain.outToTransferInfo : null,
-                "continueCheckOut":    contDespiteFails
+                "transactionToolList":     this.domain.selectedRows.map(row => row.toolNum),
+                "gtType":                  this.userData.gtData.gtype,
+                "stockRoom":               this.userData.gtData.stockRoom,
+                "employee":                this.domain.header.loginId,
+                "warningAccepted":         warningAccepted,
+                "businessUnit":            this.userData.businessUnit,
+                "employeeScreenInfo":      this.domain.screenName == "OutByEmployee" ? this.domain.outByEmployeeInfo : null,
+                "supplierScreenInfo":      this.domain.screenName == "OutToSupplier" ? this.domain.outToSupplierInfo : null,
+                "customerScreenInfo":      this.domain.screenName == "OutToCustomer" ? this.domain.outToCustomerInfo : null,
+                "transferScreenInfo":      this.domain.screenName == "OutToTransfer" ? this.domain.outToTransferInfo : null,
+                "continueCheckOut":        contDespiteFails,
+                "assetValidationAccepted": assetValidationAccepted
             };
 
             let response = this.checkOutTransactionDataResponse(params);
@@ -884,7 +880,7 @@ class CheckOutTransactionController extends ComponentController {
             "workOrder":           this.vari[0].WORK_ORDER,
             "project":             this.vari[0].PROJECT,
             "contract":            this.vari[0].CONTRACT,
-            "programCode":         this.vari[0].PROGRAM_CODE,
+            "programCode":         this.vari[0].PROJECT_TO_PROGRAM_RELATION, // since only validation for program code is relation with project
             "supplier":            this.vari[0].SUPPLIER,
             "supplierAndSiteCode": this.vari[0].SUPPLIER_SITE_COMBINATION,
             "supplierAndPoNum":    this.vari[0].SUPPLIER_PO_NUM_COMBINATION,
@@ -1035,12 +1031,12 @@ class CheckOutTransactionController extends ComponentController {
             //     });
             // }
         } else {
-            this.domain.header.toolNum = dataList[0].toolNum;
             this.domain.transactionTreeData = dataList ? dataList : [];
             this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         }
         this.setCheckOutCommentsAccessByScreen(true);
         angular.element('#assetNumberQuery').modal('hide');
+        this.focusId('gtTransactionOutAssetNumber');
     }
 
     setCheckOutCommentsAccessByScreen(accessType) {
@@ -1193,6 +1189,14 @@ class CheckOutTransactionController extends ComponentController {
 
     printLabel() {
         this.$scope.$broadcast('GT_TRANSACTION_PRINT_LABELS');
+    }
+
+    keypressOnAssetNumber(keyEvent) {
+        if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
+            this.createRecord();
+            this.domain.header.toolNum = "";
+            this.focusId('gtTransactionOutAssetNumber');
+        }
     }
 }
 

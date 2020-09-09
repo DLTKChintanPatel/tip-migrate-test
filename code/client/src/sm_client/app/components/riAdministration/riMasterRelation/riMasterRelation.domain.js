@@ -33,6 +33,7 @@ class IpTypeParamsDomain {
         this.manufacturerDisabled = true;
         // this.criteriaStatusList = [];
         this.partInformationList = [];
+        this.riPwAdmin = {};
     }
 
     clear () {

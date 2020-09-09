@@ -317,7 +317,7 @@ class AuditIdentificationController extends AuditProcessController {
             }
         };
         //Disable drag and drop when user not webAdmin
-        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration ) {
+        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };

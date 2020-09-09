@@ -1,4 +1,4 @@
-// LINT_TAG 234E4ABB6CE8AF04A9DF4AA6926DF728A1C849EDB19B58D314FB7C6E4567A494
+// LINT_TAG B1BE1E84074DD05A0BC035FE3BDDDB6342C434CDEF227F9551AD4D5F39C0CFB3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -82,6 +82,7 @@ class ComplaintHandlingController extends ComponentController {
         this.domain.isChUpdating = false;
         this.domain.isChCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
+        this.domain.userHasViewAccessForChType = this.getUserHasViewAccessForChType(this);
 
         this.setReassignButton();
 
@@ -2944,6 +2945,10 @@ class ComplaintHandlingController extends ComponentController {
                 }
             }
         });
+    }
+
+    getUserHasViewAccessForChType(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.CHfrmChType506) && thisScope.userData.menuAccessMap.CHfrmChType506.accessType == 'V');
     }
 }
 

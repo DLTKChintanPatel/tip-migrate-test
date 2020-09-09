@@ -5,22 +5,26 @@
             <input type="text" id="planningApprovalType" maxlength="50" class="form-control" ng-model="vm.record.planningApprovalType" ng-disabled="vm.disabledState.approvalType" ng-change="vm.valueChanged()" capitalize="true">
         </div>
         <div class="col-md-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" maxlength="240" ng-model="vm.record.planningApprovalDesc" ng-disabled="vm.disabledState.approvalDesc" ng-change="vm.valueChanged()">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+            <input type="text" class="form-control" maxlength="240" ng-model="vm.record.planningApprovalDesc" ng-disabled="vm.disabledState.approvalDesc" ng-change="vm.valueChanged()"
+            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:0')" >
         </div>
     </div>
     <div class="row">
         <div class="col-md-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled="true" >
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled="true"
+            ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:1')" >
         </div>
         <div class="col-md-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.whoModified" ng-disabled="true" >
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.whoModified" ng-disabled="true"
+            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:2')" >
         </div>
         <div class="col-md-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.dateModifiedValue" ng-disabled="true" >
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.dateModifiedValue" ng-disabled="true"
+            ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:3')" >
         </div>
     </div>
 </div>

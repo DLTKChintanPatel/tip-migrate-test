@@ -30,20 +30,22 @@
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_GROUP}}</label>
+                    <label>{{ vm.vari[0].PART_GROUP}}</label>
                 </div>    
                 <div class="col-md-5">
-                    <input type="text"  class="form-control" ng-model="vm.domain.currentSelectedPartGroupRecord.partGroup" readonly name="none" autocomplete="off">
+                    <input type="text"  class="form-control" ng-model="vm.domain.currentSelectedPartGroupRecord.partGroup" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', '44a6d8e881e9af71ab67018c38b5dc5bdcbb90806d0c516dcd6b850b461c4837:0')" >
                 </div>
             </div>
         </div>
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DESCRIPTION}}</label>
+                    <label>{{ vm.vari[0].DESCRIPTION}}</label>
                 </div>    
                 <div class="col-md-7"><!--ng-model=""-->
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedPartGroupRecord.partGroupDesc" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedPartGroupRecord.partGroupDesc" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '44a6d8e881e9af71ab67018c38b5dc5bdcbb90806d0c516dcd6b850b461c4837:1')" >
                 </div >
             </div>
         </div>

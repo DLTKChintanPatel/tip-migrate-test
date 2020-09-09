@@ -12,20 +12,20 @@
             <div class="col-md-6 col-sm-12">
                 <div class="row equal-margin">
                     <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CODE}}" ng-mouseenter="vm.openHelpInfo('DM_Type_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_ESCALATION_QUERY_TYPE_CODE}}</label>
-                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.dmTypeCode" capitalize="true"
-                             name="none" autocomplete="off"><span ng-click="vm.openDmTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
-                            class="form-control-feedback">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CODE}}">{{vm.vari[0].DM_ESCALATION_QUERY_TYPE_CODE}}</label>
+                        <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.dmTypeCode" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DM_ESCALATION_QUERY_TYPE_CODE, 'DM_Type_Code', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:0')">
+                            <span ng-click="vm.openDmTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_NUMBER}}" ng-mouseenter="vm.openHelpInfo('DM_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_NUMBER}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_NUMBER}}">{{vm.vari[0].DM_NUMBER}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.dmsn"  name="none" autocomplete="off"><span
-                            ng-click="vm.openDmNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
-                            class="form-control-feedback">
+                            ng-click="vm.openDmNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DM_NUMBER, 'DM_Number', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:1')">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
@@ -33,21 +33,23 @@
                 <div class="row equal-margin" style="margin-top:5px">
                     <div class="col-xs-12 col-sm-12 col-lg-10 col-md-10">
                         <div class="has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_AWARE}}" ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_AWARE}}" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:2')" >{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
                             <div class="row equal-margin">
                                 <div class="col-sm-1">
                                     <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
                                 </div>
                                 <div class="col-sm-5">
                                     <input type="date" class="form-control" ng-change="vm.dateChanged('nextEscDateFrom')"
-                                        ng-model="vm.domain.queryData.nextEscDateFrom" />
+                                        ng-model="vm.domain.queryData.nextEscDateFrom"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'DATE_FROM', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:3')"/>
                                 </div>
                                 <div class="col-sm-1">
                                     <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
                                 </div>
                                 <div class="col-sm-5" style="padding-left: 0 !important;">
                                     <input type="date" class="form-control" ng-change="vm.dateChanged('nextEscDateTo')"
-                                        ng-model="vm.domain.queryData.nextEscDateTo" />
+                                        ng-model="vm.domain.queryData.nextEscDateTo"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'DATE_TO', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:4')"/>
                                 </div>
                             </div>
                         </div>

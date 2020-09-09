@@ -5,20 +5,23 @@
                 <div class="col-md-12">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM}}" ng-mouseenter="vm.openHelpInfo('Program', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROGRAM}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.programCode">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM}}">{{vm.vari[0].PROGRAM}}</label>
+                            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.programCode"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM, 'Program', '38382f34727bb8dbc44a4d894f7b2435efc91cc724417492f734c01f844f3a17:0')" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.queryData.programDesc">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.queryData.programDesc"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '38382f34727bb8dbc44a4d894f7b2435efc91cc724417492f734c01f844f3a17:1')" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.queryData.loginId">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.queryData.loginId"
+                            ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '38382f34727bb8dbc44a4d894f7b2435efc91cc724417492f734c01f844f3a17:2')" >
                         </div>
                     </div>
                 </div>

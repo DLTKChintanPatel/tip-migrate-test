@@ -1,4 +1,4 @@
-// LINT_TAG E0E846E7A08C23FF4EB821B743A48346FC6F42A1ED62C17E8B34D5FD963F0BC7
+// LINT_TAG 591D6238F104F1E3E3F6E6C652354A0F6C6EAE39D44FD3F6055DDA9F4F861DAC
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -292,6 +292,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
+        this.domain.siteCodeList = [];
         this.critRecord = {};
         this.critRecord.attachmentGrp = 0;
         this.critRecord.attachmentGrpTemplate = 0;

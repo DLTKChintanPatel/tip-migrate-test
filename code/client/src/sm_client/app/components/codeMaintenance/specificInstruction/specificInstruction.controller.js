@@ -1,4 +1,4 @@
-// LINT_TAG BCF256CFF4FFA1C0859528C0456E9DE2BD17CCB5B98CBA06CDC083A54D7C8A4B
+// LINT_TAG 84DFAB907876F298F4D46877D477A3B0CE66CF35BEACE9C518BF058C39791F40
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -281,7 +281,7 @@ class SpecificInstructionController extends ComponentController {
             state = "app.operationcode.operationcodequery";
         }
         this.$state.go( state,
-            { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null) });
+            { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null),"accessType": this.domain.accessType });
     }
 
     showWarningMessage(msg, decision) {

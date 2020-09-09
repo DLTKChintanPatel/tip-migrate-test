@@ -1,4 +1,4 @@
-// LINT_TAG 60E7F71B91C6B112A295A79067444FA65B562D2A967E663BD46D78BFEB5FCCA3
+// LINT_TAG 7EC77F2133CDBF0D3D79BEE2741EC0151E9D7C4147CA5BEA974A18370C3EE6A4
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -366,45 +366,51 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     saveData ( cleanup ) {
-        this.saveCustomElementsData(this.caLineItem.caLetter);
-        let caClosureList = angular.copy( this.caData.caClosure );
-        for ( var i = 0; i < caClosureList.length; i++ ) {
-            caClosureList[i].revisedDate = this.dateToFrmtDate( caClosureList[i].revisedDate );
-        }
-        let params = {
-            "calineClsList": caClosureList,
-            "casn":          this.caRecord.casn,
-            "businessUnit":  this.userData.businessUnit,
-            "loginId":       this.userData.loginId
-        };
-
-        this.domain.clearMemoText();
-
-        if ( cleanup ) {
-            return super.saveAndCleanup( params, cleanup );
-        } else {
-            return this.caClosureService.saveCaClosure( params )
-                .then( data => {
-                    $log.info( 'Received: ', data );
-                    let message = data.message;
-                    if ( message ) {
-                        if ( message.indexOf( "exception" ) >= 0 ) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
-                        angular.element( '#warningMessCaClo' ).modal( 'show' );
-                    } else {
-                        this.caData.caClosure = data.calineClsList;
-                        this.resetMemoTextFlags();
-                        this.domain.setIsCaCreating(false);
-                        this.domain.setIsCaUpdating(false);
-                        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-                            this.unlockCa(this.domain.getCaRecord().casn);
-                        }
-                    }
-                } );
-        }
+        return new Promise((resolve, reject) => {
+            let dataSegmentSaved = this.saveCustomElementsData(this.caLineItem.caLetter);
+            dataSegmentSaved.then(() => {
+                let caClosureList = angular.copy( this.caData.caClosure );
+                for ( var i = 0; i < caClosureList.length; i++ ) {
+                    caClosureList[i].revisedDate = this.dateToFrmtDate( caClosureList[i].revisedDate );
+                }
+                let params = {
+                    "calineClsList": caClosureList,
+                    "casn":          this.caRecord.casn,
+                    "businessUnit":  this.userData.businessUnit,
+                    "loginId":       this.userData.loginId
+                };
+    
+                this.domain.clearMemoText();
+    
+                if ( cleanup ) {
+                    return super.saveAndCleanup( params, cleanup );
+                } else {
+                    return this.caClosureService.saveCaClosure( params )
+                        .then( data => {
+                            $log.info( 'Received: ', data );
+                            let message = data.message;
+                            if ( message ) {
+                                if ( message.indexOf( "exception" ) >= 0 ) {
+                                    this.warningMessage = message;
+                                } else {
+                                    this.warningMessage = this.vari[0][message];
+                                }
+                                angular.element( '#warningMessCaClo' ).modal( 'show' );
+                                reject('unable to save CA Closure');
+                            } else {
+                                this.caData.caClosure = data.calineClsList;
+                                this.resetMemoTextFlags();
+                                this.domain.setIsCaCreating(false);
+                                this.domain.setIsCaUpdating(false);
+                                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
+                                    this.unlockCa(this.domain.getCaRecord().casn);
+                                }
+                                resolve([]);
+                            }
+                        } );
+                }
+            });
+        });
     }
 
     clickPrevious () {

@@ -3,14 +3,16 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Clause_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLAUSE_ID}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.query.clauseCode" name="none" autocomplete="off"/>
+                    <label>{{vm.vari[0].CLAUSE_ID}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.query.clauseCode" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].CLAUSE_ID, 'Clause_ID', '43cfb18d2dd5fc5549d79ce0564b17955c79220be3d9cc171d9c1c979541dc08:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.query.clauseDesc" name="none" autocomplete="off"/>
+                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.query.clauseDesc" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '43cfb18d2dd5fc5549d79ce0564b17955c79220be3d9cc171d9c1c979541dc08:1')" />
                 </div>
             </div>
         </div>

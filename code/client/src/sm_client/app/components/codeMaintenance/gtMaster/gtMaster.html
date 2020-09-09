@@ -129,7 +129,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSegment()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.showWarningBeforDeleting()">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -167,14 +167,20 @@
                             <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.processReport.reportOption" value="currentRecord" />
-                                        {{vm.vari[0].CURRENT_RECORD}}</label>
+                                    <label>
+                                        <input type="radio" ng-model="vm.processReport.reportOption" value="currentRecord"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].CURRENT_RECORD, 'Report_Option', 'c26160b5789fc0d87642a902ec929d3862a1b5926ba09f7175c72a27eb778e00:0')" />
+                                        {{vm.vari[0].CURRENT_RECORD}}
+                                    </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.processReport.reportOption" value="allRecordsInCurrentQuery" />
-                                        {{vm.vari[0].ALL_RECORD_IN_CURRENT_QUERY}}</label>
+                                    <label>
+                                        <input type="radio" ng-model="vm.processReport.reportOption" value="allRecordsInCurrentQuery"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].ALL_RECORD_IN_CURRENT_QUERY, 'Report_Option', 'c26160b5789fc0d87642a902ec929d3862a1b5926ba09f7175c72a27eb778e00:1')"/>
+                                        {{vm.vari[0].ALL_RECORD_IN_CURRENT_QUERY}}
+                                    </label>
                                 </div>
                             </div>
                         </fieldset>
@@ -183,9 +189,11 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label ng-mouseenter="vm.openHelpInfo('Show_SQL_Query', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}
-                                        <input type="checkbox"
-                                            ng-model="vm.processReport.showSqlQueryOnReport" /></label>
+                                    <label>
+                                        {{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}
+                                        <input type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c26160b5789fc0d87642a902ec929d3862a1b5926ba09f7175c72a27eb778e00:2')"/>
+                                    </label>
                                 </div>
                             </div>
                         </div>

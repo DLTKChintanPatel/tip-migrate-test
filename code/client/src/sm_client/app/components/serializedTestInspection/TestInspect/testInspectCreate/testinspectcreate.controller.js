@@ -1,4 +1,4 @@
-// LINT_TAG FB826130ABE4E0E15E518903BDE7079447EBBE8A3D9DC9A5765B8141438480C
+// LINT_TAG DA1DE3345E15B26FC9E14ED2520B78503273836D90E00F4A7D99B68DE24C75CC
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -11,11 +11,11 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 // import { openUidForm } from '../../../common/uidForm/uidForm.controller';
 
 class TetsInspectionCreateController extends TestInspectController {
-    constructor(testInspectCreateService, dataService, $state, domain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
-        super('testinspectcreate', dataService, domain, testInspectCreateService, $state, $stateParams, $q, $scope);
+    constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
+        super('testinspectcreate', dataService, testinpectdomain, testInspectCreateService, $state, $stateParams, $q, $scope);
         this.vari = this.dataService.returnLanguage();
         this.shopToolsGridData = [];
-        this.domain = domain;
+        this.domain = testinpectdomain;
         this.timeout = $timeout;
         this.dataObject = {};
         this.userData = this.dataService.getUser().getUserData();
@@ -41,6 +41,16 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.inspectionViewOnly = false;
         }
+        this.loadSnSetup();
+    }
+
+    loadSnSetup() {
+        this.dataService.getSnSetup().then(results => {
+            let data = results.data;
+            if (data.snSetup) {
+                this.domain.snSetup = data.snSetup;
+            }
+        });
     }
 
     initProperties() {
@@ -81,6 +91,9 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.defectQty = 0;
         this.toggleSerialWorkOrder(true);
         this.validations = this.testInspectService.getValidationOjbect();
+        this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' } ];
+        this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' });
+        this.dataObject.defectCodeDesc = 'No Defect';
     }
 
     initMiscObjects() {
@@ -183,7 +196,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.workOrder = data.workOrder;
         this.dataObject.workOrderpartRevision = data.partRevision;
         this.lastWorkOrder = this.dataObject.workOrder;
-        this.openWorkOrderOperationStepFindForm();
+        // this.openWorkOrderOperationStepFindForm();
     }
 
     toggleSerialWorkOrder(value) {
@@ -257,6 +270,21 @@ class TetsInspectionCreateController extends TestInspectController {
                     self.dataObject.defectCodeList = data.data.defectCodesList;
                     self.operation = data.data.gOperation;
                     this.updateDataGripdDefectCodeDropDown();
+                    if (self.dataObject.defectCodeList.length > 0) {
+                        this.dataObject.selectedDefectCode = JSON.stringify(self.dataObject.defectCodeList[0]);
+                        this.selectDefectCode();
+                    } else {
+                        let params1 = {
+                            'businessUnit': this.userData.businessUnit,
+                        };
+                        this.dataService.getTestInspectionSetup(params1).then(results => {
+                            this.dataObject.defectCodeList = results.data.defectCodeList;
+                            if (results.data.defectCodeList.length > 0) {
+                                this.dataObject.selectedDefectCode = JSON.stringify(results.data.defectCodeList[0]);
+                                this.selectDefectCode();
+                            }
+                        });
+                    }
                     this.lastOperationCode = this.dataObject.operationCode;
                 }
             });
@@ -272,6 +300,9 @@ class TetsInspectionCreateController extends TestInspectController {
             angular.element('#warningMess').modal('show');
         } else if (this.warnAboutMultipleSerialsForFailChain()) {
             this.warningMessage = 'The defect code selected requires that a fail chain be generated, however, a fail chain transaction cannot be generated on more than one serial number. If a failure chain is needed, then perform this operation on a single serial number.';
+            angular.element('#warningMess').modal('show');
+        } else if (!this.dataObject.inspQty) {
+            this.warningMessage = this.vari[0].INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO;
             angular.element('#warningMess').modal('show');
         } else {
             this.preDoTestInspectComplete();
@@ -303,7 +334,7 @@ class TetsInspectionCreateController extends TestInspectController {
             return this.dataObject.component.some(item => item.failChainRequired);
         } else {
             let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
-            return tempCode.forceFailChain === 'T';
+            return tempCode && tempCode.forceFailChain === 'T';
         }
     }
 
@@ -344,7 +375,8 @@ class TetsInspectionCreateController extends TestInspectController {
     setBaseParams() {
         let componentArr = this.dataObject.component;
         if (!this.isMultiple) {
-            this.componentDetails.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode;
+            let selectedDefectCode = JSON.parse(this.dataObject.selectedDefectCode);
+            this.componentDetails.defectCode = selectedDefectCode ? selectedDefectCode.defectCode : null;
             this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [ this.componentDetails ];
         }
@@ -533,13 +565,59 @@ class TetsInspectionCreateController extends TestInspectController {
             return this.dataObject.component.some(item => item.ncRequired);
         } else {
             let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
-            return tempCode.forceNcCreation === 'T';
+            return tempCode && tempCode.forceNcCreation === 'T';
         }
     }
 
     showSerials() {
         this.loadSerials();
         //angular.element("#serialCompletionModal").modal("show");
+    }
+
+    getSelectedSerials() {
+        if (this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "" && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
+            let params = {
+                "workOrder":      this.dataObject.workOrder,
+                "businessUnit":   this.userData.businessUnit,
+                "operation":      this.dataObject.operationCode,
+                "stepOrder":      this.dataObject.stepOrder,
+                "subStepOrder":   this.dataObject.stepOrderSub,
+                "startingSerial": this.dataObject.startingSerial,
+                "endingSerial":   this.dataObject.endingSerial,
+                "partNumber":     this.dataObject.partNumber
+            };
+
+            this.dataService.getGSerialAssignRecords(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element("#warningMess").modal("show");
+                } else {
+                    if (data.data.gSerialSelectedList) {
+                        this.dataObject.selectedSerials = data.data.gSerialSelectedList;
+                        this.dataObject.inspQty = this.dataObject.selectedSerials.length;
+                        let reinspect = false;
+                        if (data.data.gSerialUnassigned && data.data.gSerialUnassigned.length > 0) {
+                            for (var i = 0; i < data.data.gSerialSelectedList.length; i++) {
+                                if (!data.data.gSerialUnassigned.includes(data.data.gSerialSelectedList[i])) {
+                                    reinspect = true;
+                                }
+                            }
+                        }
+                        if (reinspect && this.domain.snSetup && this.domain.snSetup.setRetstReinspct == "T") {
+                            this.isRetest = true;
+                            this.disableRetestCheckbox = this.domain.snSetup.alwRetstReinspct == "T" ? true : false;
+                        } else {
+                            this.disableRetestCheckbox = false;
+                            this.isRetest = false;
+                        }
+                    }
+                }
+            });
+        } else {
+            this.getWorkOrder();
+            this.disableRetestCheckbox = false;
+            this.isRetest = false;
+        }
     }
 
     loadSerials() {
@@ -773,7 +851,7 @@ class TetsInspectionCreateController extends TestInspectController {
         let params = {};
         params.operator = this.dataObject.loginId ? this.dataObject.loginId : "";
         params.operationCode = this.dataObject.operationCode ? this.dataObject.operationCode : "";
-        params.serialNumber = (this.dataObject.serialNumberList && this.dataObject.serialNumberList[0] ) ? this.dataObject.serialNumberList[0] : "";
+        params.serialNumber = (this.dataObject.serialNumberList && this.dataObject.startingSerial ) ? this.dataObject.startingSerial : "";
         params.partNumber = this.dataObject.partNumber ? this.dataObject.partNumber : "";
         params.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode ? JSON.parse(this.dataObject.selectedDefectCode).defectCode : "";
         params.defectDesc = JSON.parse(this.dataObject.selectedDefectCode).defLongDesc ? JSON.parse(this.dataObject.selectedDefectCode).defLongDesc : "";
@@ -1848,7 +1926,7 @@ class TetsInspectionCreateController extends TestInspectController {
 
     setRetestReinspect(serials) {
         if (this.dataObject.snSetup) {
-            this.testInspectService.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject, this.domain.currentOperationInfo.woOperationStepRecord).then(result => {
+            this.testInspectService.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject).then(result => {
                 this.isRetest = result;
             });
         } else {
@@ -1857,9 +1935,9 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     getWorkOrder() {
-        if (this.dataObject.serialNumberList && this.dataObject.serialNumberList[0] && this.dataObject.partNumber) {
+        if (this.dataObject.startingSerial && this.dataObject.partNumber) {
             let params = {
-                'serialNumber': this.dataObject.serialNumberList[0],
+                'serialNumber': this.dataObject.startingSerial,
                 'partNumber':   this.dataObject.partNumber,
                 'businessUnit': this.userData.businessUnit
             };
@@ -1875,6 +1953,7 @@ class TetsInspectionCreateController extends TestInspectController {
                     } else {
                         this.workOrder = data.gWorkOrders;
                         this.dataObject.workOrder = data.gWorkOrders.workOrder;
+                        this.getSelectedSerials();
                         if (!this.dataObject.isSerialOnly) {
                             this.openWorkOrderOperationStepFindForm();
                         }
@@ -2049,7 +2128,16 @@ class TetsInspectionCreateController extends TestInspectController {
             angular.element('#validationWarningMess').modal('show');
         } else {
             this.dataObject.workOrderpartRevision = workOrderRecord.partRevision;
-            this.openWorkOrderOperationStepFindForm();
+            this.workOrder = workOrderRecord;
+            // this.openWorkOrderOperationStepFindForm();
+        }
+    }
+
+    validateInspQty() {
+        if (this.workOrder && this.dataObject.inspQty > this.workOrder.orderQty) {
+            this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_WO_QTY;
+            angular.element('#warningMess').modal('show');
+            this.dataObject.inspQty = this.workOrder.orderQty;
         }
     }
 

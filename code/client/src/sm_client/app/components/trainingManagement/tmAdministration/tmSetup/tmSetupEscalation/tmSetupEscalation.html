@@ -11,8 +11,8 @@
                 <div class="row">
                     <div class="col-md-4">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WARN_USER_SUPERVISOR}}" ng-mouseenter="vm.openHelpInfo('Warn_User_local_TM', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WARN_USER_SUPERVISOR}}</label>
-                            <input type="text" validate-number ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-model="vm.domain.currentSelectedRecord.escNotify" ng-change="vm.dataChanged()">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WARN_USER_SUPERVISOR}}" >{{vm.vari[0].WARN_USER_SUPERVISOR}}</label>
+                            <input type="text" validate-number ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-model="vm.domain.currentSelectedRecord.escNotify" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].WARN_USER_SUPERVISOR, 'Warn_User_local_TM', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:0')">
                         </div>
                     </div>
                 </div>
@@ -24,8 +24,8 @@
                 <div class="row">
                     <div class="col-md-4">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ESCALATION}}" ng-mouseenter="vm.openHelpInfo('Escalation_local_TM', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ESCALATION}}</label>
-                            <input type="text" validate-number ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-keydown="($event.keyCode >= 96 && $event.keyCode <=105) || $event.keyCode == 189" ng-model="vm.domain.currentSelectedRecord.escOverdue" ng-change="vm.validateNumberLen('Escalation')">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ESCALATION}}" >{{vm.vari[0].ESCALATION}}</label>
+                            <input type="text" validate-number ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-keydown="($event.keyCode >= 96 && $event.keyCode <=105) || $event.keyCode == 189" ng-model="vm.domain.currentSelectedRecord.escOverdue" ng-change="vm.validateNumberLen('Escalation')" ng-focus="vm.helpModalListener(vm.vari[0].ESCALATION, 'Escalation_local_TM', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:1')">
                         </div>
                     </div>
                 </div>
@@ -60,8 +60,8 @@
         <div class="row">
             <div class="col-md-3">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}" ng-mouseenter="vm.openHelpInfo('Class_Min_Registration_Notification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}</label>
-                    <input type="text" ng-disabled="!vm.domain.setScreenAccess()" class="form-control" capitalize="true" ng-model="vm.domain.currentSelectedRecord.trainingCoordinatorId" ng-change="vm.dataChanged()" name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}" >{{vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}</label>
+                    <input type="text" ng-disabled="!vm.domain.setScreenAccess()" class="form-control" capitalize="true" ng-model="vm.domain.currentSelectedRecord.trainingCoordinatorId" ng-change="vm.dataChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO, 'Class_Min_Registration_Notification', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:2')">
                     <span ng-click="vm.domain.setScreenAccess() && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; top: 21px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -74,20 +74,20 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SEND_CLASS_ABSENCE_NOTIFICATIONS_TO}}">{{vm.vari[0].SEND_CLASS_ABSENCE_NOTIFICATIONS_TO}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.absenceNotificationTo" value="U" ng-change="vm.dataChanged()"/>
-                            <label ng-mouseenter="vm.openHelpInfo('Send_Class_Absence_Notification_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USER}}</label>
+                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.absenceNotificationTo" value="U" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].USER, 'Send_Class_Absence_Notification_to', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:3')"/>
+                            <label >{{vm.vari[0].USER}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.absenceNotificationTo" value="S" ng-change="vm.dataChanged()"/>
-                            <label ng-mouseenter="vm.openHelpInfo('Send_Class_Absence_Notification_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPERVISOR }}</label>
+                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.absenceNotificationTo" value="S" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Send_Class_Absence_Notification_to', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:4')"/>
+                            <label >{{vm.vari[0].SUPERVISOR }}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.absenceNotificationTo" value="B" ng-change="vm.dataChanged()"/>
-                            <label ng-mouseenter="vm.openHelpInfo('Send_Class_Absence_Notification_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BOTH }}</label>
+                            <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.absenceNotificationTo" value="B" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].BOTH, 'Send_Class_Absence_Notification_to', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:5')"/>
+                            <label >{{vm.vari[0].BOTH }}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -96,8 +96,8 @@
         <div class="row">
             <div class="col-md-3">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}" ng-mouseenter="vm.openHelpInfo('Number_of_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}</label>
-                    <input type="text" validate-number ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.daysToSkillExpire" ng-change="vm.dataChanged()">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}" >{{vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}</label>
+                    <input type="text" validate-number ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.daysToSkillExpire" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS, 'Number_of_Days', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:6')">
                 </div>
             </div>
         </div>

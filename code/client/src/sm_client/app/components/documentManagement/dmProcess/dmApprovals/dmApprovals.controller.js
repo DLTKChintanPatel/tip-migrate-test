@@ -1,4 +1,4 @@
-// LINT_TAG 22EE52643983ED3DDC9183CB64B414CF5C5D173C708DB7816CDAA0D6A110BA36
+// LINT_TAG 79894103E901B4BC3CEBD61EC306E810CFADF9283C3FA42C267FB97A2FC7BDA0
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -322,6 +322,10 @@ class DmApprovalsController extends dmProcessController {
                 disable = true;
             }
         } else {
+            disable = true;
+        }
+
+        if (this.domain.pwAdmin.apprOverride != "T") {
             disable = true;
         }
 

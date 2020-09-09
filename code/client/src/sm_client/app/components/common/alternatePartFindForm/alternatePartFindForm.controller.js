@@ -1,4 +1,4 @@
-// LINT_TAG 64196457236F9DBC5266DABB62B766E4304E75731684E1ADF72140675288A0AC
+// LINT_TAG A3C34963C5AF724C46BBF539F441F1EF53AB3FCDDEBA63DCAA4E9728C910B901
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -23,7 +23,7 @@ class AlternatePartFindFormController {
         this.$compile = $compile;
         ffo = this;
 
-        $('#alternatePartQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#alternatePartQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#alternatePartQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#alternatePartQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

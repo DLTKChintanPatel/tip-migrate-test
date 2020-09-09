@@ -1,4 +1,4 @@
-// LINT_TAG 6296DDF3B24CB0C677D756BEA615C623D072924DE2F01AFE9FCE966668EC2E7E
+// LINT_TAG 62273212ADE4F9689AC3D54DCC00BDC5E3F1EA372F491968076787C73699E888
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -67,6 +67,9 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.operationToCommonCritListGridData = data.criteriaList;
+                    for (let item of this.operationToCommonCritListGridData) {
+                        item.critDesc = item.description;
+                    }
                     this.originalGridData = angular.copy(this.operationToCommonCritListGridData);
                     this.refreshMapSource();
                     this.relationDataEdited = false;

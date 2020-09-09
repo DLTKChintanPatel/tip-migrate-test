@@ -32,36 +32,33 @@
             <div class="hidden-xs" style="display: inline-block;">
                 <a class="open-detail" data-toggle="modal" data-target="#ChHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
             </div>
-
-            <div class="pull-right">
-                <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedChsn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedChsn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.createCh()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-click="vm.deleteWarning()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('CH', vm.chsn)" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
-                <!-- future report button -->
-                <button class="btn" title="Report" ng-click="vm.processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                <!-- <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
-                <!-- <button class="btn" title="Download" ng-click="vm.downloadDailyActivity()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
-            </div>
         </h4>
-    </div> </br>
+    </div>
 
     <div class = "row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignChPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseCh()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showChSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].CREATE_NC}}" ng-disabled="!vm.allowNcCreate()" ng-click="vm.ncCreateClick()">{{vm.vari[0].CREATE_NC}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].CREATE_CA}}" ng-disabled="!vm.allowCaCreate()" ng-click="vm.caCreateClick()">{{vm.vari[0].CREATE_CA}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-disabled="vm.domain.isChUpdating" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
+            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" ng-click="vm.reassignChPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
+            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseCh()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
+            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showChSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
+            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vm.vari[0].CREATE_NC}}" ng-disabled="!vm.allowNcCreate()" ng-click="vm.ncCreateClick()">{{vm.vari[0].CREATE_NC}}</button>
+            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vm.vari[0].CREATE_CA}}" ng-disabled="!vm.allowCaCreate()" ng-click="vm.caCreateClick()">{{vm.vari[0].CREATE_CA}}</button>
+            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
+            <button class="btn btn-sm btn-primary noMargin" type="button" name="button" ng-click="vm.onDoneClick()" ng-disabled="vm.domain.isChUpdating" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
+            <button class="btn btn-primary noMargin" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedChsn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedChsn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
+            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.createCh()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-click="vm.deleteWarning()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('CH', vm.chsn)" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
+            <!-- future report button -->
+            <button class="btn" title="Report" ng-click="vm.processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <!-- <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
+            <!-- <button class="btn" title="Download" ng-click="vm.downloadDailyActivity()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
         </div>
     </div>
 
@@ -316,10 +313,11 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="col-md-1">
-                        <label for="chSubscriptionChsn" ng-attr-title="{{vm.vari[0].CHSN}}" ng-mouseenter="vm.openHelpInfo('CH_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHSN}}</label>
+                        <label for="chSubscriptionChsn" ng-attr-title="{{vm.vari[0].CHSN}}">{{vm.vari[0].CHSN}}</label>
                     </div>
                     <div class="col-md-2">
-                        <input type="text" id="chSubscriptionChsn" class="form-control input-sm" ng-model="vm.chSubscriptionChsn" readonly name="chSubscriptionChsn" name="chSubscriptionChsn" autocomplete="off"/>
+                        <input type="text" id="chSubscriptionChsn" class="form-control input-sm" ng-model="vm.chSubscriptionChsn" readonly name="chSubscriptionChsn"
+                        name="chSubscriptionChsn" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CHSN, 'CH_Number', 'e07e5dac29a9e50a280f510e05a4789da694db9b2b88eec27e5041fab805d4c3:0')"/>
                     </div>
                     <div class="col-md-9">
                         <div class="pull-right">

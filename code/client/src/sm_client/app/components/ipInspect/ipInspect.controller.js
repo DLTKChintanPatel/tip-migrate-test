@@ -1,4 +1,4 @@
-// LINT_TAG 9BE92D7DA7EFC95C2B38A95508B8F962231A9F0842C18B54850CC8DFA28238EE
+// LINT_TAG B06B57D6A290E5376F002E7B4ACAEC1CED6235460AFD99C79DAB5D61EB680F2E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1155,6 +1155,9 @@ class IpInspectController extends ComponentController {
                         } else if ( data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT" ) {
                             this.ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
                             angular.element( "#inspectionWarning" ).modal( "show" );
+                        } else {
+                            let warningMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
                         self.setLookupObj( self.lookUpCreateElementById );

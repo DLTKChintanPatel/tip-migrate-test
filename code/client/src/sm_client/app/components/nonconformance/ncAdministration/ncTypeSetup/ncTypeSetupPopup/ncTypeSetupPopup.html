@@ -1,24 +1,29 @@
 <div class="container-fluid white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-offset-5 col-md-2">
-            <label ng-mouseenter="vm.openHelpInfo('Must_Complete', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].MUST_COMPLETE }}</label>
+            <label ng-focus="vm.helpModalListener(vm.vari[0].MUST_COMPLETE, 'Must_Complete', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:0')" >{{ vm.vari[0].MUST_COMPLETE }}</label>
         </div>
         <div class="col-md-2">
-            <label ng-mouseenter="vm.openHelpInfo('Automatically_display_popup', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].AUTO_DISPLAY }}</label>
+            <label ng-focus="vm.helpModalListener(vm.vari[0].AUTO_DISPLAY, 'Automatically_display_popup', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:1')" >{{ vm.vari[0].AUTO_DISPLAY }}</label>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label ng-mouseenter="vm.openHelpInfo('PreDisposition', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PREDISPOSITION }}</label>
+            <label>{{ vm.vari[0].PREDISPOSITION }}</label>
         </div>
         <div class="col-md-3">
-            <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.typePrePopup" ng-options="option.dllFormSn as option.formDesc for option in vm.popupListforWPD" ng-change="vm.popupModified()"/>
+            <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.typePrePopup"
+            ng-options="option.dllFormSn as option.formDesc for option in vm.popupListforWPD" ng-change="vm.popupModified()"
+            ng-focus="vm.helpModalListener(vm.vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:2')" ></select>
         </div>
         <div class="col-md-2">
-            <input type="checkbox" ng-model="vm.domain.ncType.frcCmpltPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"><label ng-mouseenter="vm.openHelpInfo('PreDisposition', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREDISPOSITION}}</label>
+            <input type="checkbox" ng-model="vm.domain.ncType.frcCmpltPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
+            ng-focus="vm.helpModalListener(vm.vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:3')" ng-focus="vm.helpModalListener(vm.vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:4')" >
+            <label>{{vm.vari[0].PREDISPOSITION}}</label>
         </div>
         <div class="col-md-2">
-            <input type="checkbox" ng-model="vm.domain.ncType.frcDsplyPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+            <input type="checkbox" ng-model="vm.domain.ncType.frcDsplyPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
+            ng-focus="vm.helpModalListener(vm.vari[0].PREDISPOSITION, 'PreDisposition', 'ee76145f7c050e7a8a3f63e3c312a18f15167ef8002aba2ff29d0b2235ff5e5e:5')" >
         </div>
     </div>
 </div>

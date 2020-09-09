@@ -2,41 +2,46 @@
     <div class="row">
         <div class="col-sm-3">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Event_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EVENT_LOCATION}}</label>
+                <label>{{vm.vari[0].EVENT_LOCATION}}</label>
                 <input id="eventLocation" capitalize="true" type="text" class="form-control" ng-model="vm.record.eventLocation"
-                    ng-disabled='!vm.domain.newRecord' ng-change="vm.valueChanged()" maxlength='15'  name="eventLocation" autocomplete="off"/>
+                    ng-disabled='!vm.domain.newRecord' ng-change="vm.valueChanged()" maxlength='15'  name="eventLocation" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].EVENT_LOCATION, 'Event_Location', '7cc2f6d958bd33ffe55de5d0c837e3ae1f92a58f144610b9987086e75345f017:0')"/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                <label>{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.eventLocDesc" ng-disabled='vm.isFieldReadOnly()'
-                    ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"/>
+                    ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '7cc2f6d958bd33ffe55de5d0c837e3ae1f92a58f144610b9987086e75345f017:1')"/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true'
-                    ng-change="vm.valueChanged()" maxlength='3'  name="none" autocomplete="off"/>
+                    ng-change="vm.valueChanged()" maxlength='3'  name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '7cc2f6d958bd33ffe55de5d0c837e3ae1f92a58f144610b9987086e75345f017:2')"/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '7cc2f6d958bd33ffe55de5d0c837e3ae1f92a58f144610b9987086e75345f017:3')">
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" >
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7cc2f6d958bd33ffe55de5d0c837e3ae1f92a58f144610b9987086e75345f017:4')">
             </div>
         </div>
     </div>

@@ -14,43 +14,56 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>
                 <div class="row">
                     <div class="col-sm-3 col-md-3">
-                        <div id="appliesToAM" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToAM"></div>
-                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">AM</label>
+                        <div id="appliesToAM" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToAM"
+                        ng-focus="vm.helpModalListener('AM', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:0')" ></div>
+                        <label>AM</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <div id="appliesToCA" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToCA"></div>
-                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">CA</label>
+                        <div id="appliesToCA" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToCA"
+                        ng-focus="vm.helpModalListener('CA', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:1')" ></div>
+                        <label>CA</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <div id="appliesToCH" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToCH"></div>
-                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">CH</label>
+                        <div id="appliesToCH" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToCH"
+                        ng-focus="vm.helpModalListener('CH', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:2')" ></div>
+                        <label>CH</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <div id="appliesToDM" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToDM"></div>
-                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">DM</label>
+                        <div id="appliesToDM" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToDM"
+                        ng-focus="vm.helpModalListener('DM', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:3')" ></div>
+                        <label>DM</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <div id="appliesToGT" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToGT"></div>
-                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">GT</label>
+                        <div id="appliesToGT" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToGT"
+                        ng-focus="vm.helpModalListener('GT', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:4')" ></div>
+                        <label>GT</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <div id="appliesToIP" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToIP"></div>
-                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">IP</label>
+                        <div id="appliesToIP" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToIP"
+                        ng-focus="vm.helpModalListener('IP', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:5')" ></div>
+                        <label>IP</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <div id="appliesToNC" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToNC"></div>
-                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">NC</label>
+                        <div id="appliesToNC" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToNC"
+                        ng-focus="vm.helpModalListener('NC', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:6')" ></div>
+                        <label>NC</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <div id="appliesToRI" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToRI"></div>
-                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">RI</label>
+                        <div id="appliesToRI" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToRI"
+                        ng-focus="vm.helpModalListener('RI', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:7')" ></div>
+                        <label>RI</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3">
+                        <div id="appliesToSR" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToSR"></div>
+                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SR_MODULE}}</label>
                     </div>
                 </div>
                 <hr style="background: #ddd; height: 2px; margin: 5px 0;">
                 <div class="row">
                     <div class="col-sm-4 col-md-4">
-                        <div id="appliesToOperation" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToOperation"></div>
-                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">Operation</label>
+                        <div id="appliesToOperation" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToOperation"
+                        ng-focus="vm.helpModalListener('Operation', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:8')" ></div>
+                        <label>Operation</label>
                     </div>
                 </div>
             </fieldset>
@@ -78,9 +91,9 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <div dx-check-box="{value: true}" ng-model="vm.domain.active"></div><label
-                    ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                    {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box="{value: true}" ng-model="vm.domain.active"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" ></div>
+                <label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
             </div>

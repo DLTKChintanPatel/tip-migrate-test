@@ -6,15 +6,16 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AUTO_LINK_ACCQUIRED_DOCUMENT}}">{{vm.vari[0].AUTO_LINK_ACCQUIRED_DOCUMENT}}</legend>
                     <div class="row equal-margin">
                         <div class="col-xs-8">
-                            <label ng-attr-title="{{vm.vari[0].O_OFF}}" ng-mouseenter="vm.openHelpInfo('Auto_Link_Acquired_Doc_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].O_OFF}}</label><br>
-                            <label ng-attr-title="{{vm.vari[0].A_AUDIT_MODULE}}" ng-mouseenter="vm.openHelpInfo('Auto_Link_Acquired_Doc_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].A_AUDIT_MODULE}}</label><br>
-                            <label ng-attr-title="{{vm.vari[0].R_RECEIVING_INSPECTION}}" ng-mouseenter="vm.openHelpInfo('Auto_Link_Acquired_Doc_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].R_RECEIVING_INSPECTION}}</label><br>
-                            <label ng-attr-title="{{vm.vari[0].P_PO_PO_LINE}}" ng-mouseenter="vm.openHelpInfo('Auto_Link_Acquired_Doc_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].P_PO_PO_LINE}}</label>
+                            <label ng-attr-title="{{vm.vari[0].O_OFF}}" ng-focus="vm.helpModalListener(vm.vari[0].O_OFF, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:0')" >{{vm.vari[0].O_OFF}}</label><br>
+                            <label ng-attr-title="{{vm.vari[0].A_AUDIT_MODULE}}" ng-focus="vm.helpModalListener(vm.vari[0].A_AUDIT_MODULE, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:1')" >{{vm.vari[0].A_AUDIT_MODULE}}</label><br>
+                            <label ng-attr-title="{{vm.vari[0].R_RECEIVING_INSPECTION}}" ng-focus="vm.helpModalListener(vm.vari[0].R_RECEIVING_INSPECTION, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:2')" >{{vm.vari[0].R_RECEIVING_INSPECTION}}</label><br>
+                            <label ng-attr-title="{{vm.vari[0].P_PO_PO_LINE}}" ng-focus="vm.helpModalListener(vm.vari[0].P_PO_PO_LINE, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:3')" >{{vm.vari[0].P_PO_PO_LINE}}</label>
                         </div>
                         <div class="col-xs-4">
-                            <label ng-attr-title="{{vm.vari[0].MODULE}}" ng-mouseenter="vm.openHelpInfo('Auto_Link_Acquired_Doc_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MODULE}}</label>
+                            <label ng-attr-title="{{vm.vari[0].MODULE}}">{{vm.vari[0].MODULE}}</label>
                             <select class="form-control pull-right" ng-model="vm.domain.dmType.autoLinkDoc" ng-change="vm.domain.setEditedDMType('autoLinkDoc', vm.domain.dmType.autoLinkDoc);"
-                                ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions" />
+                                ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"
+                                ng-focus="vm.helpModalListener(vm.vari[0].MODULE, 'Auto_Link_Acquired_Doc_GB', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:4')" />
                         </div>
                     </div>
 
@@ -26,9 +27,10 @@
                     <div class="active-box" style="display: inline-block;">
                         <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                             ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.usingNcTrace"
-                            ng-change="vm.domain.setEditedDMType('usingNcTrace', vm.domain.dmType.usingNcTrace);" />
+                            ng-change="vm.domain.setEditedDMType('usingNcTrace', vm.domain.dmType.usingNcTrace);"
+                            ng-focus="vm.helpModalListener(vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE, 'Is_NC_Trace_Used_within_GT_mod', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:5')" />
                     </div>
-                    <label class "ng-binding" ng-attr-title="{{vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}" ng-mouseenter="vm.openHelpInfo('Is_NC_Trace_Used_within_GT_mod', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}</label>
+                    <label class "ng-binding" ng-attr-title="{{vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}">{{vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}</label>
                 </div>
             </fieldset>
         </div>

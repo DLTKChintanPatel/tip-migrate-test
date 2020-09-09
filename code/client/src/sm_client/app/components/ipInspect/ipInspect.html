@@ -59,19 +59,19 @@
 
 <div class="row">
     <div class="col-sm-2 text-right">
-        <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}} :</label>
+        <label ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:0')" >{{vm.vari[0].WORK_ORDER}} :</label>
     </div>
     <div class="col-sm-2">
         <label>{{vm.domain.ipSelectRow.workOrder}}</label>
     </div>
     <div class="col-sm-2 text-right">
-        <label ng-mouseenter="vm.openHelpInfo('Inspection_Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPQTY}} :</label>
+        <label ng-focus="vm.helpModalListener(vm.vari[0].INSPQTY, 'Inspection_Quantity', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:1')" >{{vm.vari[0].INSPQTY}} :</label>
     </div>
     <div class="col-sm-2">
         <label>{{vm.domain.ipSelectRow.lotQty}}</label>
     </div>
     <div class="col-sm-2 text-right">
-        <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}} :</label>
+        <label ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:2')" >{{vm.vari[0].PART_NUMBER}} :</label>
     </div>
     <div class="col-sm-2">
         <label>{{vm.domain.ipSelectRow.partNumber}}</label>
@@ -80,19 +80,19 @@
 
 <div class="row">
     <div class="col-sm-2 text-right">
-        <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}} :</label>
+        <label ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:3')" >{{vm.vari[0].OPERATION_CODE}} :</label>
     </div>
     <div class="col-sm-2">
         <label>{{vm.domain.ipSelectRow.operationCode}}</label>
     </div>
     <div class="col-sm-2 text-right">
-        <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}} :</label>
+        <label ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:4')" >{{vm.vari[0].STEP_ORDER}} :</label>
     </div>
     <div class="col-sm-2">
         <label>{{vm.domain.ipSelectRow.stepOrder}}</label>
     </div>
     <div class="col-sm-2 text-right">
-        <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_STEP_ORDER}} :</label>
+        <label ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:5')" >{{vm.vari[0].SUB_STEP_ORDER}} :</label>
     </div>
     <div class="col-sm-2">
         <label>{{vm.domain.ipSelectRow.stepOrderSub}}</label>
@@ -206,26 +206,29 @@
                         <div class="col-sm-9">
                             <div class="row">
                                 <div class="col-sm-4">
-                                    <label ng-mouseenter="vm.openHelpInfo('Date_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CODE}}</label>
+                                    <label>{{vm.vari[0].DATE_CODE}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input id="tDateCode" type="text" class="form-control input-sm uppercase" ng-model="vm.dateCode"  name="tDateCode" autocomplete="off"/>
+                                    <input id="tDateCode" type="text" class="form-control input-sm uppercase" ng-model="vm.dateCode"  name="tDateCode" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:6')" />
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-4">
-                                    <label ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
+                                    <label>{{vm.vari[0].LOT_CODE}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input id="tLotCode" type="text" class="form-control input-sm uppercase" ng-model="vm.lotCode"  name="tLotCode" autocomplete="off"/>
+                                    <input id="tLotCode" type="text" class="form-control input-sm uppercase" ng-model="vm.lotCode"  name="tLotCode" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:7')" />
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-4">
-                                    <label ng-mouseenter="vm.openHelpInfo('Heat_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HEAT_CODE}}</label>
+                                    <label>{{vm.vari[0].HEAT_CODE}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input id="tHeatCode" type="text" class="form-control input-sm uppercase" ng-model="vm.heatCode"  name="tHeatCode" autocomplete="off"/>
+                                    <input id="tHeatCode" type="text" class="form-control input-sm uppercase" ng-model="vm.heatCode"  name="tHeatCode" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:8')"/>
                                 </div>
                             </div>
                         </div>
@@ -361,7 +364,7 @@
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.getIpInspectMessage()}}
-                <label ng-mouseenter="vm.openHelpInfo('Prevent_Processing_if_Prior_Ops', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><u>{{vm.vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+                <label ng-focus="vm.helpModalListener(vm.vari[0].INCOMPLETE_OPERATIONS, 'Prevent_Processing_if_Prior_Ops', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:9')" ><u>{{vm.vari[0].INCOMPLETE_OPERATIONS}}</u></label>
                 <div class="row">
                     <div class="col-sm-12">
                         <tipgrid id="incompOpGridContainerIpInspect"></tipgrid>
@@ -453,51 +456,57 @@
                     <div class="col-md-7 col-sm-7">
                         <div class="row">
                             <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.partNumber" readonly name="none" autocomplete="off">
+                                <input type="text" class="form-control input-width" ng-model="vm.partNumber" readonly name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:10')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].LOT_QTY}}" ng-mouseenter="vm.openHelpInfo('Lot_Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_QTY}}</label>
+                                <label ng-attr-title="{{vm.vari[0].LOT_QTY}}">{{vm.vari[0].LOT_QTY}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control input-width" readonly ng-model="vm.newRec.lotQty" name="none" autocomplete="off">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.newRec.lotQty" name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].LOT_QTY, 'Lot_Quantity', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:11')">
                             </div>
                             <div class="col-sm-3">
                                 <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}">{{vm.vari[0].TOTAL_SNS}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control input-width" readonly ng-model="vm.numberOfSn" name="none" autocomplete="off">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.numberOfSn" name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SNS, 'TOTAL_SNS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:12')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}" ng-mouseenter="vm.openHelpInfo('SN_Pattern_Format', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.serialPattern"
-                                    capitalize="true" name="none" autocomplete="off">
+                                    capitalize="true" name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:13')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Starting_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.startSerialNum"
-                                    capitalize="true" name="none" autocomplete="off">
+                                    capitalize="true" name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:14')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Ending_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.endSerialNum"
-                                    capitalize="true" name="none" autocomplete="off">
+                                    capitalize="true" name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:15')" >
                             </div>
                         </div>
                         <div ng-show="vm.invalidSerialRange" class="alert alert-danger">
@@ -608,28 +617,32 @@
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
                                     <input type="radio" ng-model="vm.processReport.reportOption"
-                                        ng-change="" value="selectedCurIp" />
+                                        ng-change="" value="selectedCurIp"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION, 'PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:16')" />
                                     <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
                                     <input type="radio" ng-model="vm.processReport.reportOption"
-                                        ng-change="vm.printAll()" value="listOfAllIp" />
+                                        ng-change="vm.printAll()" value="listOfAllIp"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY, 'PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:17')" />
                                     <label>{{vm.vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
                                     <input type="radio" ng-model="vm.processReport.reportOption"
-                                        ng-change="" value="allIpInCq" />
+                                        ng-change="" value="allIpInCq"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY, 'PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:18')" />
                                     <label>{{vm.vari[0].PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:10px">
                                 <div class="col-sm-12">
                                     <input type="radio" ng-model="vm.processReport.reportOption"
-                                        ng-change="" value="selectedIp" />
+                                        ng-change="" value="selectedIp"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS, 'PRINT_SELECTED_IN_PROCESS_INSPECTIONS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:19')" />
                                     <label>{{vm.vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS}}</label>
                                 </div>
                             </div>
@@ -641,11 +654,11 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label ng-mouseenter="vm.openHelpInfo('Include_Insp_Crit_on_Report', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}</label>
+                                        <label>{{vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}</label>
                                         <input type="checkbox" ng-model="vm.processReport.includeInspectionCriteria"
                                             ng-disabled="vm.processReport.reportOption == 'listOfAllIp' || vm.processReport.reportLayout =='abbreviatedSummeryReport'"
                                             ng-change="vm.criteriaCheckboxChnage()"
-                                        />
+                                            ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT, 'Include_Insp_Crit_on_Report', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:20')"/>
                                     </div>
                                 </div>
                             </div>
@@ -655,7 +668,8 @@
                                         <label>{{vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}</label>
                                         <input type="checkbox"
                                             ng-model="vm.processReport.includeDetailedManagementResult"
-                                            ng-disabled="vm.processReport.includeInspectionCriteria == false || vm.processReport.reportOption == 'listOfAllIp'" />
+                                            ng-disabled="vm.processReport.includeInspectionCriteria == false || vm.processReport.reportOption == 'listOfAllIp'"
+                                            ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:21')"/>
                                     </div>
                                 </div>
                             </div>
@@ -667,7 +681,8 @@
                                             <div class="col-sm-12">
                                                 <input type="radio" ng-model="vm.processReport.measurements"
                                                     ng-change="vm.measurementOptionChange('criteria')" value="printWithCriteria"
-                                                    ng-disabled="vm.processReport.includeDetailedManagementResult == false || vm.processReport.reportOption == 'listOfAllIp'" />
+                                                    ng-disabled="vm.processReport.includeDetailedManagementResult == false || vm.processReport.reportOption == 'listOfAllIp'" 
+                                                    ng-focus="vm.helpModalListener(vm.vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:22')"/>
                                                 <label>{{vm.vari[0].PRINT_WITH_CRITERIA}}</label>
                                             </div>
                                         </div>
@@ -675,7 +690,8 @@
                                             <div class="col-sm-12">
                                                 <input type="radio" ng-model="vm.processReport.measurements"
                                                     ng-change="vm.measurementOptionChange('completeList')" value="printAsComplete"
-                                                     ng-disabled="vm.processReport.includeDetailedManagementResult == false || vm.processReport.reportOption == 'listOfAllIp'" />
+                                                    ng-disabled="vm.processReport.includeDetailedManagementResult == false || vm.processReport.reportOption == 'listOfAllIp'" 
+                                                    ng-focus="vm.helpModalListener(vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:23')"/>
                                                 <label>{{vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}</label>
                                             </div>
                                         </div>
@@ -693,15 +709,17 @@
                                 <div class="col-sm-12">
                                     <input type="radio" ng-model="vm.processReport.reportLayout"
                                         ng-change="vm.reportLayoutSet()" value="standardInspectionReport"
-                                        ng-disabled="vm.processReport.reportOption == 'listOfAllIp'" />
-                                    <label ng-mouseenter="vm.openHelpInfo('Standard_Inspection_Report', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STANDARD_INSPECTION_REPORT}}</label>
+                                        ng-disabled="vm.processReport.reportOption == 'listOfAllIp'"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_INSPECTION_REPORT, 'Standard_Inspection_Report', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:24')" />
+                                    <label>{{vm.vari[0].STANDARD_INSPECTION_REPORT}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:30px">
                                 <div class="col-sm-12">
                                     <input type="radio" ng-model="vm.processReport.reportLayout"
                                         ng-change="vm.reportLayoutSet()" value="abbreviatedSummeryReport"
-                                        ng-disabled="vm.processReport.reportOption == 'listOfAllIp'" />
+                                        ng-disabled="vm.processReport.reportOption == 'listOfAllIp'"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].ABBREVIATED_SUMMARY_FOR_REPORT, 'ABBREVIATED_SUMMARY_FOR_REPORT', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:25')" />
                                     <label>{{vm.vari[0].ABBREVIATED_SUMMARY_FOR_REPORT}}</label>
                                 </div>
                             </div>
@@ -715,30 +733,33 @@
                                     <div class="pull-right">
                                         <div class="row">
                                             <div class="pull-right">
-                                                <label ng-mouseenter="vm.openHelpInfo('Print_Related_Attachments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                                                <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
                                                 <input type="checkbox"
                                                     ng-model="vm.processReport.printRelatedAttachments"
-                                                    ng-disabled="vm.processReport.reportOption == 'listOfAllIp'" />
+                                                    ng-disabled="vm.processReport.reportOption == 'listOfAllIp'"
+                                                    ng-focus="vm.helpModalListener(vm.vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:26')" />
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="pull-right">
-                                                <label ng-mouseenter="vm.openHelpInfo('Include_Graphic_Image_on_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                                <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
                                                 <input type="checkbox"
-                                                    ng-model="vm.processReport.includeGraphicImageOnHeader" />
+                                                    ng-model="vm.processReport.includeGraphicImageOnHeader"
+                                                    ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:27')" />
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="pull-right">
                                                 <label>{{vm.vari[0].INCLUDE_TOOL_NUMBER_LIST}}</label>
                                                 <input type="checkbox" ng-model="vm.processReport.includeToolNumberList"
-                                                    ng-disabled="vm.processReport.reportOption == 'listOfAllIp'" />
+                                                    ng-disabled="vm.processReport.reportOption == 'listOfAllIp'"/>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="pull-right">
-                                                <label ng-mouseenter="vm.openHelpInfo('Show_SQL_Query', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                                                <input type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport" />
+                                                <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                                                <input type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport"
+                                                ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:28')" />
                                             </div>
                                         </div>
                                     </div>

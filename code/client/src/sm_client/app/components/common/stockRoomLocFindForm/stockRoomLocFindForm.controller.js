@@ -25,7 +25,7 @@ class StockRoomLocFindFormController {
     }
 
     initialize() {
-        $('#stockRoomFamilyQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#stockRoomFamilyQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#stockRoomFamilyQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#stockRoomFamilyQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -54,6 +54,7 @@ class StockRoomLocFindFormController {
             "gtype":        this.userData.gtData.gtype,
             "stockRoom":    this.userData.gtData.stockRoom,
             "businessUnit": this.userData.businessUnit,
+            "status":       "A"
         };
         this.dataService.listStockRoomLocation(params).then(data => {
             if (data.data.message) {
