@@ -1,8 +1,7 @@
-// LINT_TAG E4ECE10E296BC091559945ACA89777DEABC3238122ECE1FC56C41DEEE0D47250
+// LINT_TAG 465E166431BAB165D5C74CAB6A0CC715B7C37075C807BB838CB5D2617204B16A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.AmType;
-
 import com.tiptech.tipqadatamodel.dto.AmProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
@@ -11,15 +10,17 @@ import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
-
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmDeleteScheduledAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPwadminDTO;
 import com.tiptech.tipqaservices.dto.AmReactivateScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmReverseAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmReverseAuditResponseDTO;
@@ -54,22 +55,20 @@ import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.AmObjectiveCommentsRequestDTO;
-import com.tiptech.tipqaservices.dto.AmObjectiveCommentsResponseDTO;
-import com.tiptech.tipqaservices.dto.AmPwadminDTO;
-
-import java.util.List;
-import javax.servlet.http.HttpServletRequest;
 import org.junit.AfterClass;
+import org.junit.BeforeClass;
+import org.junit.Test;
+import org.springframework.http.ResponseEntity;
+import org.springframework.mock.web.MockHttpServletRequest;
+
+import javax.servlet.http.HttpServletRequest;
+import java.util.List;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.springframework.http.ResponseEntity;
-import org.springframework.mock.web.MockHttpServletRequest;
 
 /**
  *
@@ -85,7 +84,7 @@ public class AuditControllerTest {
 
     private final String testGetAuditIdentification = "testGetAuditIdentification";
     private final String testQueryAuditList = "testQueryAuditList";
-    private final String testGetAuditList = "testGetAuditList";
+    //private final String testGetAuditList = "testGetAuditList";
     private final String testGetAuditResult = "testGetAuditResult";
     private final String testUpdateCriteria = "testUpdateCriteria";
     private final String testSaveAuditRecord = "testSaveAuditRecord";
@@ -2144,7 +2143,7 @@ public class AuditControllerTest {
      * removed
      */
     //@Ignore
-    @Test
+    /*@Test
     public void testGetAuditList() {
         try {
             //Arrange
@@ -2159,7 +2158,7 @@ public class AuditControllerTest {
         } catch (AssertionError e) {
             fail(testGetAuditList + emptyRequest + testFailed + e);
         }
-    }
+    }*/
 
 
 }
