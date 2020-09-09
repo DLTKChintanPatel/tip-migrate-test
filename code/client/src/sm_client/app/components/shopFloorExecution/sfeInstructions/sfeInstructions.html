@@ -26,22 +26,22 @@
                     <div style='display:inline-block' ng-attr-title="{{vm.ncrQty}}">{{vm.ncrQty}}</div>
                     <div style="display: inline-block;">&ensp;|&ensp;</div>
                     <div style='display:inline-block' ng-attr-title="{{vm.vari[0].SCRAP_QTY}}">{{vm.vari[0].SCRAP_QTY}} : &nbsp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.scrapQty}}">{{vm.scrapQty}}</div>
+                    <div style='display:inline-block' ng-attr-title="{{vm.domain.scrapQty}}">{{vm.domain.scrapQty}}</div>
                 </div>
                 <div class="row">
                     <div class="col-md-3">
-                        <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0 || !vm.workOrderSerializable" ng-disabled = "vm.disableSelectSerialButton()" ng-click="vm.selectSerialClicked()"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0 || !vm.domain.workOrderSerializable" ng-disabled = "vm.disableSelectSerialButton()" ng-click="vm.selectSerialClicked()"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
                     </div>
                     <div class="col-md-3">
                         <div class = "row">
                             <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
-                                <label ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0 || !vm.workOrderSerializable" class="ng-binding wrap-lablel"> <strong>{{vm.vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
-                                <input ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0 || !vm.workOrderSerializable" type="text" ng-model="vm.viewSerialValue" ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"
+                                <label ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0 || !vm.domain.workOrderSerializable" class="ng-binding wrap-lablel"> <strong>{{vm.vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
+                                <input ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0 || !vm.domain.workOrderSerializable" type="text" ng-model="vm.viewSerialValue" ng-disabled="!vm.domain.workOrderSerializable || vm.domain.sfeViewOnly"
                                     class="form-control"
                                     capitalize = "true">
                             </div>
                             <div class="col-sm-1" style="margin-left: -10px; margin-top: 20px">
-                                <button ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0 || !vm.workOrderSerializable" class="btn btn-md btn-default " ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"  ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
+                                <button ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0 || !vm.domain.workOrderSerializable" class="btn btn-md btn-default " ng-disabled="!vm.domain.workOrderSerializable || vm.domain.sfeViewOnly"  ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
                             </div>
                         </div>
                     </div>
@@ -75,7 +75,7 @@
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-disabled="vm.orderQty == 1 || vm.isBatchRecordEdited || vm.domain.sfeViewOnly">
+                            <button class="btn" title="New" ng-click="vm.createBatchClicked()" ng-disabled="vm.domain.orderQty == 1 || vm.domain.isBatchRecordEdited || vm.domain.sfeViewOnly">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInstCustomElementsData()" ng-disabled="vm.disableSaveInstDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -83,15 +83,15 @@
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}" >{{vm.vari[0].WO_QUANTITY}}</label>
-                            <input type="text" id="woQty" class="form-control" ng-model="vm.orderQty" readonly ng-focus="vm.helpModalListener(vm.vari[0].WO_QUANTITY, 'Work_Order_Qty', '29670ff7c3e280b8ca69cf14bde0c4ec0a6c5fc179353777f6c6ac1123cc595b:0')"/>
+                            <input type="text" id="woQty" class="form-control" ng-model="vm.domain.orderQty" readonly ng-focus="vm.helpModalListener(vm.vari[0].WO_QUANTITY, 'Work_Order_Qty', '29670ff7c3e280b8ca69cf14bde0c4ec0a6c5fc179353777f6c6ac1123cc595b:0')"/>
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
-                            <input type="text" validate-number id="workingQty" class="form-control" ng-model="vm.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
+                            <input type="text" validate-number id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
-                            <input type="text" id="batchNumber" class="form-control" ng-model="vm.currentSelectedBatch.batchNumber" readonly/>
+                            <input type="text" id="batchNumber" class="form-control" ng-model="vm.domain.currentSelectedBatch.batchNumber" readonly/>
                         </div>
                     </div> 
                     <div class="row">

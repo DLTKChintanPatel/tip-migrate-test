@@ -7442,6 +7442,10 @@ class DataService {
         return this.doPut('interface/testDbConnection', params);
     }
 
+    testRestConnection(params) {
+        return this.doPut('interface/testRestConnection', params);
+    }
+
     testSoapMethod(params) {
         return this.doPut('interface/testSoapMethod', params);
     }
