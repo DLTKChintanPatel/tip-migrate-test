@@ -9723,3 +9723,4 @@ PLANT_CODE = Plant (Factory Code)
 SEPARATE_WITH_SEMICOLON = Separate With Semicolon
 NUMBER_OF_LICENSED_USERS = Number of Licensed Users
 MODULE_LICENSE = Module License
+CA_NOT_FOUND=CA does not exist in the Database.

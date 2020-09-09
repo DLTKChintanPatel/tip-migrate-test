@@ -33,6 +33,9 @@
         <property name="notiTempltReassigned" type="string">
             <column name="NOTI_TEMPLT_REASSIGNED" length="100" default="'Default CH Notification Template'"/>
         </property>
+        <property name="allowAssociationExistingCa" type="string">
+            <column name="ALLOW_ASSOCIATION_EXISTING_CA" length="1"/>
+        </property>
     </class>
 
   <database-object>
