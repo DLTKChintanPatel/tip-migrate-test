@@ -1,4 +1,4 @@
-// LINT_TAG B4D2B544525A6C60BDA93B569695235B6DE23E5370378712CBC31D5B80B6EF33
+// LINT_TAG A48F0198191DCCB9E637F0C85547EA0DCEE45384B79F3154FD63BC2990DE441B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2046,7 +2046,7 @@ public class BusinessUnitHelperDAO {
             long gAgentsPk = 0L;
             long agentOptionsPk = 0L;
 
-            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "SAPTOPQA", agentType[i]);
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "SAPTOQA", agentType[i]);
             if(!isNull(agentSettings)){
                 gAgentsPk = agentSettings.getAgentPk();
             }
