@@ -1,4 +1,4 @@
-// LINT_TAG 8DD75095F41D854FDBB4AF2B1ECCF0B228C970904B370BC083B071191376D594
+// LINT_TAG FB89B8BECFD47ED259AC56AF1B9F2970BD6C3A075D91EBD2CC3417CAC7C93660
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -589,7 +589,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!agentOptions.organizationID.isEmpty()) {
                         List<String> organizationIDs = Arrays.asList(organizationID.split(";"));
                         organizationIDs = new ArrayList<>(organizationIDs);
-                        if(!agentOptions.masterItemOrganization.isEmpty()) {
+                        if(agentOptions.masterItemOrganization != null && !agentOptions.masterItemOrganization.isEmpty()) {
                             organizationIDs.add(agentOptions.masterItemOrganization);
                         }
                         query.setParameterList("warehouseFilters", organizationID.split(";"));
@@ -4579,7 +4579,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     StgReceiver stgReceiver = new StgReceiver();
                     stgReceiver.setrStatus("A");
 
-                    hostRecordDate = (Date) queryResult[0];
+                    //hostRecordDate = (Date) queryResult[0];
+                    List<Date> hostRecordDateList = new ArrayList<>();
+                    hostRecordDateList.add((Date) queryResult[0]);
                     if(!isSalesOrder) {
                         BigDecimal releaseNum = (BigDecimal) queryResult[6];
                         BigDecimal lineNumber = (BigDecimal) queryResult[4];
@@ -4590,6 +4592,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgReceiver.setPoNumber((String) queryResult[3]);
                         stgReceiver.setLineNumber(isNull(lineNumber) ? null : lineNumber.longValue());
                         stgReceiver.setInspOrigin("R");
+                        hostRecordDateList.add((Date) queryResult[10]);
                     } else {
                         stgReceiver.setReleaseNum( Long.parseLong(queryResult[5].toString()));
                         BigDecimal orderNumber = (BigDecimal) queryResult[3];
@@ -4598,7 +4601,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgReceiver.setLineNumber(lineNumber.longValue());
                         stgReceiver.setInspOrigin("I");
                         stgReceiver.setStepOrder(BigDecimal.ZERO.longValue());
+                        hostRecordDateList.add((Date) queryResult[9]);
                     }
+
+                    hostRecordDate = dateUtils.getGreatestDate(hostRecordDateList);
 
                     stgReceiver.setReceiptNum((String) queryResult[1]);
                     String receiverNum = (String) queryResult[2];

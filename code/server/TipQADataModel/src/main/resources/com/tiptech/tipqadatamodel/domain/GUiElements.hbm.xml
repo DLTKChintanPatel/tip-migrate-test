@@ -70,6 +70,12 @@
         <property name="appliesToGT" type="string">
             <column name="APPLIES_TO_GT" length="1" not-null="true" />
         </property>
+        <property name="appliesToSR" type="string">
+            <column name="APPLIES_TO_SR" length="1" not-null="true" default="'F'">
+                <comment>Applies To SR : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the SR module. When false it is not used in
+                    SR module.</comment>
+            </column>
+        </property>
         <property name="dataCaptureLevel" type="string">
             <column name="DATA_CAPTURE_LEVEL" length="1"/>
         </property>

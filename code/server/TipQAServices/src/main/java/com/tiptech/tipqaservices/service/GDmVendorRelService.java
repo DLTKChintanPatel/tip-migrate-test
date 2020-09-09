@@ -1,4 +1,4 @@
-// LINT_TAG A874607D0832737AF49FBA034716B8DD2430D2C465BE3682674836BA98040BE8
+// LINT_TAG 158278693C6A159F23A6820CED70DEF9A66918702F338067AA9637F3553B23EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestDTO;
@@ -44,11 +46,14 @@ public class GDmVendorRelService {
     @Autowired
     private UserInfo userInfo;
 
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
     public GDmVendorRelResponseDTO saveOrUpdateGDmVendorRel(GDmVendorRelRequestDTO req) throws Exception, Throwable {
         GDmVendorRelResponseDTO response = new GDmVendorRelResponseDTO();
         String success = "";
         GDmVendorRel gDmVendorRel = null;
-
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         for (GDmVendorRel gDmVendorRelObj : req.getDmVendorRelList()) {
             GVendor vednor = StringHelper.isNullorEmpty(gDmVendorRelObj.getSupplier()) ? null : gVendorDAO.getGVendor(gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getBusinessUnit());
             if(vednor == null){
@@ -56,8 +61,12 @@ public class GDmVendorRelService {
                 return response;
             }
             if (StringHelper.isNullorEmpty(gDmVendorRelObj.getSiteCode())) {
-                response.setMessage("SITE_CODE_IS_NOT_VALID");
-                return response;
+                if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+                    response.setMessage("SITE_CODE_IS_NOT_VALID");
+                    return response;
+                } else {
+                    gDmVendorRelObj.setSiteCode("N/A");
+                }
             }
             gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(), gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getSiteCode(), gDmVendorRelObj.getBusinessUnit());
             if (gDmVendorRel != null && gDmVendorRelObj.getGDmVendorRelPk() == 0) {

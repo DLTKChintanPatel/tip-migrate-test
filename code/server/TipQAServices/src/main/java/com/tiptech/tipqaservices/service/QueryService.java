@@ -1,4 +1,4 @@
-// LINT_TAG 7E48936AF5EF8C26266B7DC1FD6CBD5DF6D3309C4AEE198079F097677666BF63
+// LINT_TAG 3FEAD803B9C9D05093673187EFA38C64232724798F270FEADCE8D6EBCF337B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QJoin;
@@ -41,6 +40,17 @@ import com.tiptech.tipqaservices.dto.QuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.time.DateUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -56,16 +66,6 @@ import java.util.Set;
 import java.util.Stack;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.lang3.time.DateUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
 
 /**
  *
@@ -646,6 +646,11 @@ public class QueryService {
                 jtext = jtext.replace("%1%", tName);
                 jtext = jtext.replace("%2%", parts[2]);
                 jtext = jtext.replace("%3%", parts[3]);
+                if(jtext.contains("%4%")) {
+                    String tName2 = "CTAB" + Integer.toString(varCnt) + "_2";
+                    String selectQuery = getSelectQueryForSrCustomData(parts, tName, tName2);
+                    jtext = jtext.replaceAll("%4%", selectQuery);
+                }
                 join.setJoinText(jtext);
                 joins.addJoin(join);
                 newSelect.setDbField(tName + "." + parts[1]);
@@ -1370,5 +1375,19 @@ public class QueryService {
             sql.append("(").append(crit).append(")");
             isFirst = false;
         }
+    }
+
+    private String getSelectQueryForSrCustomData(String[] parts, String tName, String tName2) {
+        String selectQuery = "( SELECT MAX(%5%.REVISION) FROM SR_CUSTOM_DATA %5%" +
+                " WHERE %1%.V_NUMBER = %5%.V_NUMBER" +
+                " AND %1%.BUSINESS_UNIT = %5%.BUSINESS_UNIT" +
+                " AND %5%.ELEMENT_ID = %2% " +
+                " AND %5%.SCREEN_NAME = '%3%' )";
+
+        selectQuery = selectQuery.replaceAll("%1%", tName);
+        selectQuery = selectQuery.replaceAll("%2%", parts[2]);
+        selectQuery = selectQuery.replaceAll("%3%", parts[3]);
+        selectQuery = selectQuery.replaceAll("%5%", tName2);
+        return selectQuery;
     }
 }

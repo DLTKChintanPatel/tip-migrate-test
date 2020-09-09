@@ -1,4 +1,4 @@
-// LINT_TAG 3E2DFBFCB78891D07FECF66DD3EAC4842B3B838732896D14D1A104A6AE91BCC8
+// LINT_TAG 6EACD26EE59C6018811B9F848BE00A8AC5E816E1D85F5D7A0632AB36C8418764
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,8 @@ import java.util.Date;
  * @author SriHarsha
  */
 public class GtTstStationRequestDTO extends BaseDTO {
-    
+
+    private long gtTstStationPk;
     private long gtMasterPk;
     private String toolNum;
     private String subToolNum;
@@ -347,5 +348,12 @@ public class GtTstStationRequestDTO extends BaseDTO {
     public void setIsDeleted(boolean isDeleted) {
         this.isDeleted = isDeleted;
     }
-    
+
+    public long getGtTstStationPk() {
+        return gtTstStationPk;
+    }
+
+    public void setGtTstStationPk(long gtTstStationPk) {
+        this.gtTstStationPk = gtTstStationPk;
+    }
 }

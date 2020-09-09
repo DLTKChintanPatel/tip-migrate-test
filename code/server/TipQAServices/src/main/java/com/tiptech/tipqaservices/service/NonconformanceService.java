@@ -1,4 +1,4 @@
-// LINT_TAG A3E726ED9A05C92FB7A5414F4B707D65E387943E3EB915853717AB8C90B8C8A0
+// LINT_TAG DDF1C7A81FC8C5193CB379017D30AE49BFEC13B09CA400AAFEFD483998B27325
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2482,6 +2482,11 @@ public class NonconformanceService {
                     req.setNonconformance(nonconformanceDAO.getNonconformance(newNcsn, req.getBusinessUnit()));
                     doMrbUploadCreate(ncRecord); // rjw 4/30/18: WR-II-35481-0169.04
 
+                    //Update child ncsn for parent
+                    if(!isNullorEmpty(ncRecord.getModLinkFrom()) && ncRecord.getModLinkFrom().equals(EnumTypes.MODULE_NAME.NC.toString()) && req.isIsNcCreating()){
+                        saveNcFailChainNcsn(ncRecord, newNcsn, req.getParentLineNumber(), req.getParentNcLetter());
+                    }
+
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
                     createNcFromAnyModule(req,ncRecord);
 
@@ -2663,6 +2668,18 @@ public class NonconformanceService {
             }
         }
         return scrapQty;
+    }
+
+    private void saveNcFailChainNcsn(Nonconform ncRecord, long newNcsn, long ncline, String ncletter) {
+        //get parent document
+        Nonconform parentNc = nonconformanceDAO.getNonconformance(ncRecord.getNcReferenceDoc(), ncRecord.getBusinessUnit());
+        if (parentNc != null) {
+            NclineD nclineD =nonconformanceDAO.getNclineD(parentNc.getNcsn(), parentNc.getBusinessUnit(), ncletter, ncline);
+            if(nclineD != null) {
+                nclineD.setChildDocNcsn(newNcsn);
+                nonconformanceDAO.saveOrUpdate(nclineD);
+            }
+        }
     }
 
     private void saveNcFailChain(Nonconform ncRecord, boolean fromInterface) {
@@ -7078,13 +7095,13 @@ public class NonconformanceService {
                                     List<String> businessUnits = new ArrayList<>();
                                     businessUnits.add(riRecord.getBusinessUnit());
                                     trans.setTraceCode(receivingInspectionService.generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
-                                    latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
+                                    latestLongTraceCode = (latestLongTraceCode + 1) % (10 * 10 * 10); // wrap around three decimal digits
                                 } else {
                                     Long latestShortTraceCode = receivingInspectionService.parseShortTraceCode(riSetup.getLastShortValueUsed());
                                     if(isNull(latestShortTraceCode)) {
                                         latestShortTraceCode = 0L;
                                     }
-                                    latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                                    latestShortTraceCode = (latestShortTraceCode + 1) % (26 * 26 * 26 * 26 * 26); // wrap around five base-26 (A-Z) digits
                                     trans.setTraceCode(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
                                     riSetup.setLastShortValueUsed(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
                                     riSetupDAO.saveOrUpdate(riSetup);

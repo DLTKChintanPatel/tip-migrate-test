@@ -1,4 +1,4 @@
-// LINT_TAG 9D5F2390362AAAE89A9B9052F99D1555765FB5754A3B3D5D76E23161E0864E8F
+// LINT_TAG 94BAD7AFA8C533F49560B4AA8D996BB8F86CC5D2A34D701E90E0BDBF95A0F408
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,6 +129,9 @@ public class CustomerDAO {
         if (!StringHelper.isNullorEmpty(req.getAppliesToFracas())) {
             sql.append("  AND (G_CUSTOMER.APPLIES_TO_FRACAS = :appliesToFracas) \n");
         }
+        if (req.getSiteId() != null) {
+            sql.append("  AND (G_CUSTOMER_SITES.SITE_ID = :siteId) \n");
+        }
         sql.append(" ORDER BY G_CUSTOMER.CUSTOMER_NAME ASC \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -158,6 +161,9 @@ public class CustomerDAO {
         }
         if (!StringHelper.isNullorEmpty(req.getAppliesToFracas())) {
             query.setParameter("appliesToFracas", req.getAppliesToFracas());
+        }
+        if (req.getSiteId() != null) {
+            query.setParameter("siteId", req.getSiteId());
         }
 
         List<Object[]> queryList = query.list();

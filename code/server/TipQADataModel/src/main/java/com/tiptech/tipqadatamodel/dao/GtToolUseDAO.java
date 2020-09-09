@@ -1,4 +1,4 @@
-// LINT_TAG FB621A41EB03D73EF6185872F1A7B3BA9902B6FDFBAB520A8B1F71EA0336EEF9
+// LINT_TAG B25B22576D5D20C6B6C081518F175AAAEBD164FD8641C7BE9E53596F58C5B27D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,17 +11,9 @@ import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.GtTransUseInfoObj;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransUseInfoObj;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -30,6 +22,16 @@ import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -355,6 +357,29 @@ public class GtToolUseDAO extends BaseDAO{
         
         return isSuccess;
     }
+
+    public boolean saveOrUpdateAssetUsageRecord(GtMasterUsage gtMasterUsage) {
+        Transaction tx = null;
+        Boolean isSuccess = false;
+
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(gtMasterUsage);
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+
+        return isSuccess;
+    }
     
     
     
@@ -365,7 +390,7 @@ public class GtToolUseDAO extends BaseDAO{
         sql.append(" FROM GT_TOOL_USE   ");
         sql.append(" WHERE BUSINESS_UNIT IN (:businessUnitList)  ");
         sql.append(" AND TOOL_NUM = (:toolNum)  ");
-        sql.append(" AND BUSTOOL_NUM_STATUS = 'O'; ");
+        sql.append(" AND TOOL_NUM_STATUS = 'O'; ");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -412,11 +437,44 @@ public class GtToolUseDAO extends BaseDAO{
     
     public List<GtTransUseInfoObj> getGtToolUseForTranferIn(String toolNum,String businessUnit, String inToolType, String inStockRoom , List<String> businessUnitList, String requestingEmployee){
         StringBuilder sql = new StringBuilder(3000);
-        
-        sql.append(" SELECT GT_TRANS_USE.*,\n" +
-                "       GT_MASTER.TOOL_NUM_DESC,\n" +
-                "       GT_MASTER.PART_NUMBER,\n" +
-                "       GT_MASTER.PART_REVISION,\n" +
+        sql.append("SELECT GT_TRANS_USE.TOOL_NUM, ");
+        sql.append("GT_TRANS_USE.GTYPE, ");
+        sql.append("GT_TRANS_USE.TOOL_NUM_STATUS, ");
+        sql.append("GT_TRANS_USE.OUT_EMPLOYEE, ");
+        sql.append("GT_TRANS_USE.OUT_DATE, ");
+        sql.append("GT_TRANS_USE.OUT_LOCATION, ");
+        sql.append("GT_TRANS_USE.OUT_STOCK_ROOM, ");
+        sql.append("GT_TRANS_USE.OUT_QTY, ");
+        sql.append("GT_TRANS_USE.TRANS_USE_OUT_MTSN, ");
+        sql.append("GT_TRANS_USE.IN_EMPLOYEE, ");
+        sql.append("GT_TRANS_USE.IN_DATE, ");
+        sql.append("GT_TRANS_USE.IN_LOCATION, ");
+        sql.append("GT_TRANS_USE.IN_STOCK_ROOM, ");
+        sql.append("GT_TRANS_USE.IN_QTY, ");
+        sql.append("GT_TRANS_USE.TRANS_USE_IN_MTSN, ");
+        sql.append("GT_TRANS_USE.TRANS_USE_SN, ");
+        sql.append("GT_TRANS_USE.TOOL_USE_GROUP, ");
+        sql.append("GT_TRANS_USE.BUSINESS_UNIT, ");
+        sql.append("GT_TRANS_USE.OUT_TOOL_TYPE, ");
+        sql.append("GT_TRANS_USE.IN_TOOL_TYPE, ");
+        sql.append("GT_TRANS_USE.PARENT_TOOL_NUM, ");
+        sql.append("GT_TRANS_USE.GT_TRANS_USE_PK, ");
+        sql.append("GT_TRANS_USE.GT_STATUS_CODE, ");
+        sql.append("GT_TRANS_USE.IN_PRIMARY_LOC_CONTACT, ");
+        sql.append("GT_TRANS_USE.IN_SECONDARY_LOC_CONTACT, ");
+        sql.append("GT_TRANS_USE.IN_ALTERNATE_LOC_CONTACT, ");
+        sql.append("GT_TRANS_USE.IN_PRIMARY_GT_LOC_CONTACT, ");
+        sql.append("GT_TRANS_USE.IN_SECONDARY_GT_LOC_CONTACT, ");
+        sql.append("GT_TRANS_USE.IN_ALTERNATE_GT_LOC_CONTACT, ");
+        sql.append("GT_TRANS_USE.OUT_PRIMARY_LOC_CONTACT, ");
+        sql.append("GT_TRANS_USE.OUT_SECONDARY_LOC_CONTACT, ");
+        sql.append("GT_TRANS_USE.OUT_ALTERNATE_LOC_CONTACT, ");
+        sql.append("GT_TRANS_USE.OUT_PRIMARY_GT_LOC_CONTACT, ");
+        sql.append("GT_TRANS_USE.OUT_SECONDARY_GT_LOC_CONTACT, ");
+        sql.append("GT_TRANS_USE.OUT_ALTERNATE_GT_LOC_CONTACT, ");
+        sql.append("       GT_MASTER.TOOL_NUM_DESC,\n");
+        sql.append("       GT_MASTER.PART_NUMBER,\n" );
+        sql.append("       GT_MASTER.PART_REVISION,\n" +
                 "       GT_MASTER.CAL_DUE_DATE,\n" +
                 "       GT_MASTER.UNIT_OF_MEASURE,\n" +
                 "       GT_MASTER.LOCATION,\n" +

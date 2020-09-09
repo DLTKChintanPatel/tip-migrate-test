@@ -1,4 +1,4 @@
-// LINT_TAG 9286A881518A765D5EEE6B1D527FBD5C673496F17785C1133B47FEF9A1B19409
+// LINT_TAG 2F3FBE04FA7763A3F8515734535802BC0C3A0C0E730223FB4B4E47B009E153E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,12 +9,10 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtCustTransResDTO;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtCustTransRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.Query;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -23,7 +21,14 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+
+import javax.persistence.Query;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 @Repository(value = "GtCustTransDAO")
 @Transactional
@@ -360,5 +365,27 @@ public class GtCustTransDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         return session.get(GtCustTrans.class, gtCustTransPk);
     }
-  
+
+    public GtCustTrans getCustTrans(String toolNum, List<String> buList, String toolNumStatus) {
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtCustTrans> criteria = builder.createQuery(GtCustTrans.class);
+        Root<GtCustTrans> root = criteria.from(GtCustTrans.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("toolNum"), toolNum));
+        predicates.add(builder.equal(root.get("toolNumStatus"), toolNumStatus));
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GtCustTrans> rlist = session.createQuery(criteria).getResultList();
+        GtCustTrans retval = null;
+        if (!rlist.isEmpty()) {
+            retval = rlist.get(0);
+        }
+        return retval;
+    }
 }

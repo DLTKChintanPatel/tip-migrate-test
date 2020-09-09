@@ -1,4 +1,4 @@
-// LINT_TAG B94A995DD20AFFA24359295695055E0C7E0FF93391F50349EE005B628BC41571
+// LINT_TAG A2EF20A973719CBD1E7ACD463F68CBDE22DDA0A490D171F0B301BEAAA0F9312F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
@@ -77,7 +78,6 @@ import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtReverseRequestDTO;
@@ -115,6 +115,7 @@ import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO
 import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -266,10 +267,11 @@ public class GageAndToolController {
             if (request != null && request.validate()) {
                 response = gageAndToolService.saveTransactionInFromSupplier(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new SaveGtTransactionInFromSupplierResponseDTO();
-            response.setMessage(e.getMessage());
+            String msg = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(msg);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -282,10 +284,11 @@ public class GageAndToolController {
             if (request != null && request.validate()) {
                 response = gageAndToolService.saveTransactionInFromCustomer(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new SaveGtTransactionInFromCustomerResponseDTO();
-            response.setMessage(e.getMessage());
+            String msg = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(msg);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -298,10 +301,11 @@ public class GageAndToolController {
             if (request != null && request.validate()) {
                 response = gageAndToolService.checkInTransactionInByEmployee(request);
             }
-        } catch(Exception e){
+        } catch(Throwable e){
             logger.error(e.getMessage(), e);
             response = new GtTransactionInByEmployeeResponseDTO();
-            response.setMessage(e.getMessage());
+            String msg = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(msg);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -314,10 +318,11 @@ public class GageAndToolController {
             if (request != null && request.validate()) {
                 response = gageAndToolService.saveGtTransactionInTransferIn(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new SaveGtTransactionInTransferInResponseDTO();
-            response.setMessage(e.getMessage());
+            String msg = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(msg);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

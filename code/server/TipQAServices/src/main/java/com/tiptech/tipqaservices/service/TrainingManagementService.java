@@ -1,4 +1,4 @@
-// LINT_TAG 3EB71F304E8E058644FDE9E9A3BA7CAA0232E45ADD46B5757A1A6B65889C07D7
+// LINT_TAG A620B9297CE87C8D3DEB514CA2BB2A3FAE81E319BBA2CA24777E880298307040
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,8 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SkillLevelListByLogInIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SkillLevelListByLoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
@@ -720,7 +722,7 @@ public class TrainingManagementService {
     }
 
     public boolean isValidClassSchedule(TmClassSchedule classSchedule, TmClassListResponseDTO response) {
-        if(!trainingManagementDAO.checkDuplicateForClassSchedule(classSchedule.getPersonnelId(), classSchedule.getTrainingClassSn())){
+        if(!trainingManagementDAO.checkDuplicateForClassSchedule(classSchedule.getPersonnelId(), classSchedule.getTrainingClassSn(), classSchedule.getClassScheduleSn(), classSchedule.getBusinessUnit(), classSchedule.getTmClassSchedulePk())){
             response.setMessage("DUPLICATE_PERSONNEL_ID_EXIST");
             return false;
         }
@@ -735,7 +737,7 @@ public class TrainingManagementService {
 
     private boolean isValidDateComplete(TmClassScheduleDTO tmClassScheduleDTO, TmTrainingClass tmTrainingClassOld) {
         boolean response = true;
-        if(tmTrainingClassOld != null && tmTrainingClassOld.getDateCompleted() == null && "T".equals(tmClassScheduleDTO.getTestingReq())) {
+        if(tmTrainingClassOld != null && tmTrainingClassOld.getDateCompleted() == null && tmClassScheduleDTO.getDateCompleted() != null && "T".equals(tmClassScheduleDTO.getTestingReq())) {
             List<TmSchedulingDTO> tmSchedulingDTOList = tmClassScheduleDTO.getTmSchedulingDTO();
             for(TmSchedulingDTO tmSchedulingDTO : tmSchedulingDTOList) {
                 if("P".equals(tmSchedulingDTO.getAttendance())
@@ -1526,7 +1528,7 @@ public class TrainingManagementService {
             tmPersonnelBum.setInstructor("F"); 
         }
         BeanUtils.copyProperties(tmPersonnel , tmPersonnelDTO);
-        String[] ignorProps = {"allowBuAccess", "tmPersonnelBumPk"};
+        String[] ignorProps = {"tmPersonnelBumPk"};
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelBum, ignorProps);
         TmPersonnelBumAudit tmPersonnelBumAudit =  new TmPersonnelBumAudit();
         trainingManagementDAO.saveUpdateObject(tmPersonnelBum);
@@ -1778,6 +1780,17 @@ public class TrainingManagementService {
                 tmClassScheduleDTO.getSkillLevel(), tmClassScheduleDTO.getBusinessUnit());
         tmClassScheduleDTO.setTmSchedulingDTO(scheduleResult);
         response.setTmClassScheduleDTO(tmClassScheduleDTO);
+        return response;
+    }
+
+    public SkillLevelListByLoginIdResponseDTO getSkillLevelListByLoginId(SkillLevelListByLogInIdRequestDTO req) {
+        SkillLevelListByLoginIdResponseDTO response = new SkillLevelListByLoginIdResponseDTO();
+        if(req.getLoginId() != null) {
+            List<GSkillsToEmp> skillLevelRelations = inspSkillLevelDAO.getSkillLevelRelationListByLoginId(req.getLoginId(), req.getBusinessUnit());
+            if(skillLevelRelations != null && skillLevelRelations.size() > 0) {
+                response.setSkillLevelsByLoginId(skillLevelRelations);
+            }
+        }
         return response;
     }
 }

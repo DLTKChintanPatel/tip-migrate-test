@@ -1,4 +1,4 @@
-// LINT_TAG E592A048E864E1CF95C0919699E0C65DE737AF5B018A63AB733E711895AED417
+// LINT_TAG 6B7968DA10D59BA9CCB64209277C0C24900C9850C5204FF123BF504FB55DCAA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -591,8 +591,6 @@ public class DMDocumentService {
             }
         } else {
             attachUpdateReq.setStoreDoc( "T" );
-            attachUpdateReq.setDmsn(req.getDmsn());
-            attachUpdateReq.setDmsnBusinessUnit(req.getDmsnBusinessUnit());
             attachUpdateReq.setDocRev( req.getDocRev() );
         }
 
@@ -608,6 +606,8 @@ public class DMDocumentService {
         attachUpdateReq.setStoreFile( "T" );
         attachUpdateReq.setModuleType( req.getModuleType() );
         attachUpdateReq.setLoginId(userInfo.getLoginId());
+        attachUpdateReq.setDmsn(req.getDmsn());
+        attachUpdateReq.setDmsnBusinessUnit(req.getDmsnBusinessUnit());
         AttachmentResponseDTO attachUpdateResponse;
         try {
             attachUpdateResponse = attachmentsDAO.updateAttachment( attachUpdateReq );
@@ -824,10 +824,9 @@ public class DMDocumentService {
                 if(!isNullorEmpty(req.getUseHistory()) && ("T").equals(req.getUseHistory())){
                     dmType2.setDmTypePk(0l);
                 }
-                    Long commentsMtsnToSave = ((dmType != null && dmType.getCommentsMtsn() != null) ?
-                     dmType.getCommentsMtsn() : 0L);
+//                    Long commentsMtsnToSave = ((dmType != null && dmType.getCommentsMtsn() != null) ? dmType.getCommentsMtsn() : 0L);
                     long savedComments = memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(),
-                            commentsMtsnToSave);
+                            0L);
                 dmType2.setCommentsMtsn(savedComments);
                 DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType2);
                 dmType1.setDmType(dmType3);

@@ -1,4 +1,4 @@
-// LINT_TAG 146F3ABA49D8357CE6F02A229D7D1582AD77ECCBBF8A760D1C474C95E0E9B948
+// LINT_TAG 182544C60639448E9877F86AF175B3DA56FA88C1B389B384363881868C4147AD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -66,6 +66,7 @@ import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.SaveLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLoginIdResponseDTO;
 import static java.util.Objects.isNull;
@@ -457,6 +458,13 @@ public class AccessControlService {
                     if(!isNull(personnelListValid.getPersonnelIdList()) && personnelListValid.getPersonnelIdList().size() > 0){
                         personnelListWithLoginId = tmPersonnelDAO.getTmPersonnelRecordList(
                                 businessUnitList, "DO_NOT_CARE", acIdsDTO.getLoginid(), null, null, null, null, null, null, null, null, null, null);
+                        if(personnelListWithLoginId.getPersonnelIdList().size() <= 0 && !isNullorEmpty(acIdsDTO.getPersonnelId())){
+                            personnelListWithLoginId = personnelListValid;
+                            if(!isNullorEmpty(personnelListWithLoginId.getPersonnelIdList().get(0).getLoginId())){
+                                isValid = false;
+                                errorMessage = PropertyUtil.getString("PERSONAL_ALREADY_ASSIGNED").replace("%1%", personnelListWithLoginId.getPersonnelIdList().get(0).getLoginId());
+                            }
+                        }
                         if(isNull(request.getIsPersonnelIdRecordModified()) || !request.getIsPersonnelIdRecordModified()){
                             if(!isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0 && ( isNullorEmpty(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId()) || !personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId().equals(acIdsDTO.getPersonnelId()))){  //NOPMD
                                 isValid = false;
@@ -584,14 +592,16 @@ public class AccessControlService {
 
                     acIdsToSave.setDateModified(dateUtils.getCurrentDBDate());
                     acIdsToSave.setWhoModified(userInfo.getLoginId());
+                    if(!isNull(request.getIsPersonnelIdRecordModified()) && request.getIsPersonnelIdRecordModified() && !isNull(personnelListWithLoginId) && !isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0){
+                        acIdsToSave.setPersonnelId(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId());
+                        personnelListWithLoginId.getPersonnelIdList().get(0).setLoginId(acIdsToSave.getLoginid());
+                        this.saveTmPersonnelRelatedData(personnelListWithLoginId);
+                    }
 
                     if(createNew) {
                         accessControlDAO.saveLoginIdWithSecurityGroups(acIdsToSave, request.getSecurityGroups());
                     } else {
                         accessControlDAO.saveOrUpdateLoginId(acIdsToSave, createNew);
-                    }
-                    if(!isNull(request.getIsPersonnelIdRecordModified()) && request.getIsPersonnelIdRecordModified() && !isNull(personnelListWithLoginId) && !isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0){
-                        this.saveTmPersonnelRelatedData(personnelListWithLoginId);
                     }
                     
                     acIdsDTO = new AcIdsDTO();
@@ -805,7 +815,7 @@ public class AccessControlService {
     
     private void saveTmPersonnelRelatedData(PersonnelIdFindFormResponseListDTO personnelListWithLoginId) throws SQLException{
         TmPersonnel tmPersonnel = tmPersonnelDAO.getTmPersonnelRecordByPk(personnelListWithLoginId.getPersonnelIdList().get(0).getTmPersonnelPk());
-        tmPersonnel.setLoginid("");
+        tmPersonnel.setLoginid(personnelListWithLoginId.getPersonnelIdList().get(0).getLoginId());
         tmPersonnel.setRevision(tmPersonnel.getRevision() + 1);
         tmPersonnel.setWhoModified(userInfo.getLoginId());
         tmPersonnel.setDateModified(dateUtils.getCurrentDBDate());

@@ -1,7 +1,7 @@
 <project>
     <shortName>TIPWEB</shortName>
     <fullName>TIPWEB</fullName>
-    <version>10.0.0-TIPWEB.12</version>
+    <version>10.0.0-TIPWEB.14</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
@@ -209,8 +209,7 @@
                     <windowsIcon></windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
                 </shortcut>
-
-				<shortcut>
+                <shortcut>
                     <comment></comment>
                     <exec>${installdir}/SQLViewUtilty.jar</exec>
                     <icon></icon>
@@ -324,11 +323,8 @@
                             <action>allow</action>
                             <files>${installdir}/*;${installdir}/dbupdater/*</files>
                             <permissions>file_read_data file_write_data file_execute</permissions>
-                            <users>S-1-1-0</users>
                         </setWindowsACL>
-                    </actionList>
-                    <actionList>
-                        <changePermissions permissions="0777" files="${installdir}/dbupdater/*"/>
+                        <changePermissions files="${installdir}/dbupdater/*" permissions="0777"/>
                     </actionList>
                 </folder>
                 <folder>
@@ -353,11 +349,8 @@
                             <action>allow</action>
                             <files>${installdir}/*;${installdir}/cleandbtool/*</files>
                             <permissions>file_read_data file_write_data file_execute</permissions>
-                            <users>S-1-1-0</users>
                         </setWindowsACL>
-                    </actionList>
-                    <actionList>
-                        <changePermissions permissions="0777" files="${installdir}/cleandbtool/*"/>
+                        <changePermissions files="${installdir}/cleandbtool/*" permissions="0777"/>
                     </actionList>
                 </folder>
                 <folder>
@@ -373,7 +366,7 @@
                         <changePermissions files="${installdir}/domainXmlFiles/*" permissions="0777"/>
                     </actionList>
                 </folder>
-				<folder>
+                <folder>
                     <destination>${installdir}/TipQAWeb/</destination>
                     <name>TipQAWeb</name>
                     <platforms>all</platforms>
@@ -383,7 +376,7 @@
                             <files>${installdir}/*;${installdir}/TipQAWeb/*</files>
                             <permissions>file_read_data file_write_data file_execute</permissions>
                         </setWindowsACL>
-                        <changePermissions permissions="0777" files="${installdir}/TipQAWeb/*"/>
+                        <changePermissions files="${installdir}/TipQAWeb/*" permissions="0777"/>
                     </actionList>
                 </folder>
             </folderList>
@@ -460,35 +453,6 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </fileExists>
             </ruleList>
         </setInstallerVariable>
-        <showQuestion>
-            <default>yes</default>
-            <text>A previous installation of TIPWEB has been detected.  It will be uninstalled before installing this version of TIPWEB.  Do you wish to continue?  No will abort this installation process.</text>
-            <variable>uninstallPreviousVersion</variable>
-            <ruleList>
-                <isTrue>
-                    <value>${previousInstallDetected}</value>
-                </isTrue>
-            </ruleList>
-        </showQuestion>
-        <runProgram program="${pre_installdir}\uninstall.exe">
-            <programArguments>--mode unattended</programArguments>
-            <ruleList>
-                <isTrue>
-                    <value>${uninstallPreviousVersion}</value>
-                </isTrue>
-            </ruleList>
-        </runProgram>
-        <exit>
-            <exitCode>1</exitCode>
-            <ruleList>
-                <isFalse>
-                    <value>${uninstallPreviousVersion}</value>
-                </isFalse>
-                <isTrue>
-                    <value>${previousInstallDetected}</value>
-                </isTrue>
-            </ruleList>
-        </exit>
     </preInstallationActionList>
     <readyToInstallActionList>
         <setInstallerVariable>
@@ -629,6 +593,9 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <logic>less_or_equal</logic>
                     <text>${env(JRE_HOME)}</text>
                 </compareTextLength>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </addEnvironmentVariable>
         <unzip>
@@ -642,13 +609,26 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </unzip>
-		<unzip>
+        <unzip>
             <addToUninstaller>0</addToUninstaller>
             <destinationDirectory>${installdir}\TipQAWeb/</destinationDirectory>
             <explanation>Unzipping TipQAWeb</explanation>
             <zipFile>${installdir}\TipQAWeb.war</zipFile>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </unzip>
         <createDirectory>
             <path>${securityConfigLocation}</path>
@@ -668,6 +648,9 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </createDirectory>
         <createDirectory>
@@ -688,10 +671,24 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </createDirectory>
+        <setInstallerVariableFromRegEx>
+            <name>metadataFilePath</name>
+            <pattern>\\</pattern>
+            <substitution>/</substitution>
+            <text>${metadataFilePath}</text>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </setInstallerVariableFromRegEx>
         <writeFile>
-            <path>${securityConfigLocation}\system.properties</path>
+            <path>${tomcatDir}\webapps\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -704,6 +701,9 @@ THIRD_PARTY_AUTHENTICATION = TRUE
 SAML_AUTHENTICATION = FALSE
 THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 saml.metadata.url = ${metadataUrl}
+saml.metadata.filepath = ${metadataFilePath}
+saml.metadata.preference = ${metadataOption}
+application.base.url = ${baseUrl}
 #SMTP configuration for email notification
 SMTP_HOST = ${smtpHost}
 SMTP_PORT = ${smtpPort}
@@ -745,10 +745,13 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${securityConfigLocation}\system.properties</path>
+            <path>${tomcatDir}\webapps\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -762,6 +765,9 @@ SAML_AUTHENTICATION = TRUE
 #Uncomment below line and enter URL if third party authentication is enabled
 #THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
 saml.metadata.url = ${metadataUrl}
+saml.metadata.filepath = ${metadataFilePath}
+saml.metadata.preference = ${metadataOption}
+application.base.url = ${baseUrl}
 #SMTP configuration for email notification
 SMTP_HOST = ${smtpHost}
 SMTP_PORT = ${smtpPort}
@@ -803,10 +809,13 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${securityConfigLocation}\system.properties</path>
+            <path>${tomcatDir}\webapps\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -820,6 +829,9 @@ SAML_AUTHENTICATION = FALSE
 #Uncomment below line and enter URL if third party authentication is enabled
 #THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
 saml.metadata.url = ${metadataUrl}
+saml.metadata.filepath = ${metadataFilePath}
+saml.metadata.preference = ${metadataOption}
+application.base.url = ${baseUrl}
 #SMTP configuration for email notification
 SMTP_HOST = ${smtpHost}
 SMTP_PORT = ${smtpPort}
@@ -861,6 +873,9 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </writeFile>
         <copyFile>
@@ -882,10 +897,13 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </copyFile>
         <writeFile>
-            <path>${securityConfigTomcatLocation}\system.properties</path>
+            <path>${tomcatDir}\webapps\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -899,6 +917,9 @@ SAML_AUTHENTICATION = TRUE
 #Uncomment below line and enter URL if third party authentication is enabled
 #THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
 saml.metadata.url = ${metadataUrl}
+saml.metadata.filepath = ${metadataFilePath}
+saml.metadata.preference = ${metadataOption}
+application.base.url = ${baseUrl}
 #SMTP configuration for email notification
 SMTP_HOST = ${smtpHost}
 SMTP_PORT = ${smtpPort}
@@ -940,10 +961,13 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${securityConfigTomcatLocation}\system.properties</path>
+            <path>${tomcatDir}\webapps\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -956,6 +980,9 @@ THIRD_PARTY_AUTHENTICATION = TRUE
 SAML_AUTHENTICATION = FALSE
 THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 saml.metadata.url = ${metadataUrl}
+saml.metadata.filepath = ${metadataFilePath}
+saml.metadata.preference = ${metadataOption}
+application.base.url = ${baseUrl}
 #SMTP configuration for email notification
 SMTP_HOST = ${smtpHost}
 SMTP_PORT = ${smtpPort}
@@ -997,10 +1024,13 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
-            <path>${securityConfigTomcatLocation}\system.properties</path>
+            <path>${tomcatDir}\webapps\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
 WORKORDER_ID_PREFIX_TO_SKIP = 0
@@ -1013,6 +1043,9 @@ THIRD_PARTY_AUTHENTICATION = FALSE
 SAML_AUTHENTICATION = FALSE
 #THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 saml.metadata.url = ${metadataUrl}
+saml.metadata.filepath = ${metadataFilePath}
+saml.metadata.preference = ${metadataOption}
+application.base.url = ${baseUrl}
 #SMTP configuration for email notification
 SMTP_HOST = ${smtpHost}
 SMTP_PORT = ${smtpPort}
@@ -1054,6 +1087,9 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
@@ -1124,6 +1160,9 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
@@ -1141,6 +1180,9 @@ SAML_AUTHENTICATION = TRUE
 #Uncomment below line and enter URL if third party authentication is enabled
 #THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
 saml.metadata.url = ${metadataUrl}
+saml.metadata.filepath = ${metadataFilePath}
+saml.metadata.preference = ${metadataOption}
+application.base.url = ${baseUrl}
 #SMTP configuration for email notification
 SMTP_HOST = ${smtpHost}
 SMTP_PORT = ${smtpPort}
@@ -1195,6 +1237,9 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
@@ -1266,6 +1311,9 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
@@ -1283,6 +1331,9 @@ SAML_AUTHENTICATION = TRUE
 #Uncomment below line and enter URL if third party authentication is enabled
 #THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
 saml.metadata.url = ${metadataUrl}
+saml.metadata.filepath = ${metadataFilePath}
+saml.metadata.preference = ${metadataOption}
+application.base.url = ${baseUrl}
 #SMTP configuration for email notification
 SMTP_HOST = ${smtpHost}
 SMTP_PORT = ${smtpPort}
@@ -1324,6 +1375,9 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
@@ -1381,6 +1435,9 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </writeFile>
         <writeFile>
@@ -1438,6 +1495,9 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </writeFile>
         <createDirectory>
@@ -1458,6 +1518,9 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </createDirectory>
         <deleteFile>
@@ -1478,42 +1541,130 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </deleteFile>
         <setInstallerVariableFromScriptOutput>
             <exec>${java_executable}</exec>
             <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword}</execArgs>
             <name>dbPassword</name>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </setInstallerVariableFromScriptOutput>
         <setInstallerVariableFromRegEx>
             <name>dbPassword</name>
             <pattern>&amp;</pattern>
             <substitution>\&amp;amp;</substitution>
             <text>${dbPassword}</text>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
             <name>dbPassword</name>
             <pattern>&gt;</pattern>
             <substitution>\&amp;gt;</substitution>
             <text>${dbPassword}</text>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
             <name>dbPassword</name>
             <pattern>&lt;</pattern>
             <substitution>\&amp;lt;</substitution>
             <text>${dbPassword}</text>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
             <name>dbPassword</name>
             <pattern>'</pattern>
             <substitution>\&amp;apos;</substitution>
             <text>${dbPassword}</text>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariableFromRegEx>
             <name>dbPassword</name>
             <pattern>"</pattern>
             <substitution>\&amp;quot;</substitution>
             <text>${dbPassword}</text>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </setInstallerVariableFromRegEx>
+        <setInstallerVariableFromRegEx>
+            <name>keyStorePassword</name>
+            <pattern>&amp;</pattern>
+            <substitution>\&amp;amp;</substitution>
+            <text>${keyStorePassword}</text>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </setInstallerVariableFromRegEx>
+        <setInstallerVariableFromRegEx>
+            <name>keyStorePassword</name>
+            <pattern>&gt;</pattern>
+            <substitution>\&amp;gt;</substitution>
+            <text>${keyStorePassword}</text>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </setInstallerVariableFromRegEx>
+        <setInstallerVariableFromRegEx>
+            <name>keyStorePassword</name>
+            <pattern>&lt;</pattern>
+            <substitution>\&amp;lt;</substitution>
+            <text>${keyStorePassword}</text>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </setInstallerVariableFromRegEx>
+        <setInstallerVariableFromRegEx>
+            <name>keyStorePassword</name>
+            <pattern>'</pattern>
+            <substitution>\&amp;apos;</substitution>
+            <text>${keyStorePassword}</text>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </setInstallerVariableFromRegEx>
+        <setInstallerVariableFromRegEx>
+            <name>keyStorePassword</name>
+            <pattern>"</pattern>
+            <substitution>\&amp;quot;</substitution>
+            <text>${keyStorePassword}</text>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </setInstallerVariableFromRegEx>
         <setInstallerVariable>
             <name>mssqlPort</name>
@@ -1525,6 +1676,9 @@ hibernate.c3p0.idle_test_period = 3000
                     <value1>${mssqlPort}</value1>
                     <value2></value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </setInstallerVariable>
         <setInstallerVariable>
@@ -1537,6 +1691,9 @@ hibernate.c3p0.idle_test_period = 3000
                     <value1>${oraclePort}</value1>
                     <value2></value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </setInstallerVariable>
         <setInstallerVariable>
@@ -1549,6 +1706,9 @@ hibernate.c3p0.idle_test_period = 3000
                     <value1>${instanceName}</value1>
                     <value2></value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </setInstallerVariable>
         <setInstallerVariable>
@@ -1560,6 +1720,9 @@ hibernate.c3p0.idle_test_period = 3000
                     <value1>${oracleType}</value1>
                     <value2>servicename</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </setInstallerVariable>
         <addTextToFile>
@@ -1606,6 +1769,9 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </addTextToFile>
         <addTextToFile>
@@ -1653,10 +1819,18 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </addTextToFile>
         <deleteFile>
             <path>${installdir}\apache-tomcat-9.0.34-windows-x64.zip</path>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </deleteFile>
         <deleteFile>
             <path>${installdir}\weblogic_users_READ_ME.rtf</path>
@@ -1667,6 +1841,9 @@ hibernate.c3p0.idle_test_period = 3000
                     <value1>weblogic</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </deleteFile>
         <deleteFile>
@@ -1678,6 +1855,9 @@ hibernate.c3p0.idle_test_period = 3000
                     <value1>wildfly</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </deleteFile>
         <showInfo>
@@ -1698,6 +1878,9 @@ hibernate.c3p0.idle_test_period = 3000
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </showInfo>
         <showInfo>
@@ -1708,6 +1891,9 @@ hibernate.c3p0.idle_test_period = 3000
                     <value1>tomcat</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </showInfo>
         <showInfo>
@@ -1739,6 +1925,9 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <negate>1</negate>
                     <text>${tomcatPort2}</text>
                 </compareTextLength>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </showInfo>
         <substitute>
@@ -1753,6 +1942,9 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </compareValues>
                 <isFalse>
                     <value>${useHttps}</value>
+                </isFalse>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
                 </isFalse>
             </ruleList>
             <substitutionList>
@@ -1780,6 +1972,9 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
             <substitutionList>
                 <substitution>
@@ -1817,6 +2012,9 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
             <substitutionList>
                 <substitution>
@@ -1834,6 +2032,11 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
 &lt;/security-constraint&gt;
 &lt;/web-app&gt;
 </value>
+                    <ruleList>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                    </ruleList>
                 </substitution>
             </substitutionList>
         </substitute>
@@ -1858,6 +2061,9 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
             <substitutionList>
                 <substitution>
@@ -1869,6 +2075,11 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                enableLookups="false" redirectPort="${sslPort}" acceptCount="100"
                connectionTimeout="20000" disableUploadTimeout="true" /&gt;
 </value>
+                    <ruleList>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                    </ruleList>
                 </substitution>
             </substitutionList>
         </substitute>
@@ -1882,6 +2093,9 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </runProgram>
         <runProgram>
@@ -1895,6 +2109,9 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </runProgram>
         <startWindowsService>
@@ -1919,6 +2136,9 @@ The installer found Java at = ${javaw_executable}</text>
                     <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </startWindowsService>
         <actionGroup>
@@ -2103,11 +2323,19 @@ The installer found Java at = ${javaw_executable}</text>
                     <value1>tomcat</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </actionGroup>
         <setWindowsACL>
             <action>allow</action>
             <files>${installdir}/*</files>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </setWindowsACL>
     </postInstallationActionList>
     <preUninstallationActionList>
@@ -2136,24 +2364,59 @@ The installer found Java at = ${javaw_executable}</text>
     <postUninstallationActionList>
         <deleteFile>
             <path>${catalinaDir}\TIPEncryptor.class</path>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </deleteFile>
         <deleteFile>
             <path>${catalinaDir}\TipQAWeb.xml</path>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </deleteFile>
         <deleteFile>
             <path>${tomcatDir}\webapps\TipQAWeb</path>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </deleteFile>
         <deleteFile>
             <path>${tomcatDir}\TipQA\system.properties.READ_ME.rtf</path>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </deleteFile>
         <deleteFile>
             <path>${tomcatDir}\TipQA\system.properties</path>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </deleteFile>
-		<deleteFile>
+        <deleteFile>
             <path>${installDir}\TipQAWeb</path>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </deleteFile>
         <deleteFile>
             <path>${installDir}</path>
+            <ruleList>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </deleteFile>
     </postUninstallationActionList>
     <enableDebugger>1</enableDebugger>
@@ -2181,6 +2444,9 @@ The installer found Java at = ${javaw_executable}</text>
                 <isTrue>
                     <value>${useHttps}</value>
                 </isTrue>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </showText>
         <showText>
@@ -2196,6 +2462,9 @@ The installer found Java at = ${javaw_executable}</text>
                 <isTrue>
                     <value>${useHttps}</value>
                 </isTrue>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </showText>
         <showText>
@@ -2210,6 +2479,9 @@ The installer found Java at = ${javaw_executable}</text>
                 </compareText>
                 <isFalse>
                     <value>${useHttps}</value>
+                </isFalse>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
                 </isFalse>
             </ruleList>
         </showText>
@@ -2226,6 +2498,9 @@ The installer found Java at = ${javaw_executable}</text>
                 </compareText>
                 <isFalse>
                     <value>${useHttps}</value>
+                </isFalse>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
                 </isFalse>
             </ruleList>
         </showText>
@@ -2274,6 +2549,85 @@ The installer found Java at = ${javaw_executable}</text>
                     <value>none</value>
                 </option>
             </optionList>
+            <postShowPageActionList>
+                <showQuestion>
+                    <default>no</default>
+                    <run>0</run>
+                    <text>A previous installation of TIPWEB has been detected.  Do you want to update current installation files and keep your configuration as is? 
+Yes to stop windows service if it is already running and continue with update. 
+No to continue for new installation. 
+</text>
+                    <variable>onlyReplaceWarfile</variable>
+                    <ruleList>
+                        <isTrue>
+                            <value>${previousInstallDetected}</value>
+                        </isTrue>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </showQuestion>
+                <showQuestion>
+                    <default>yes</default>
+                    <text>A previous installation of TIPWEB has been detected.  It will be uninstalled before installing this version of TIPWEB.  Do you wish to continue?  
+No will abort this installation process.</text>
+                    <variable>uninstallPreviousVersion</variable>
+                    <ruleList>
+                        <isTrue>
+                            <value>${previousInstallDetected}</value>
+                        </isTrue>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                    </ruleList>
+                </showQuestion>
+                <runProgram>
+                    <program>${pre_installdir}\uninstall.exe</program>
+                    <programArguments>--mode unattended</programArguments>
+                    <ruleList>
+                        <isTrue>
+                            <value>${uninstallPreviousVersion}</value>
+                        </isTrue>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                    </ruleList>
+                </runProgram>
+                <exit>
+                    <exitCode>1</exitCode>
+                    <ruleList>
+                        <isFalse>
+                            <value>${uninstallPreviousVersion}</value>
+                        </isFalse>
+                        <isTrue>
+                            <value>${previousInstallDetected}</value>
+                        </isTrue>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                    </ruleList>
+                </exit>
+            </postShowPageActionList>
         </choiceParameter>
         <directoryParameter>
             <name>tomcatDir</name>
@@ -2293,6 +2647,9 @@ The installer found Java at = ${javaw_executable}</text>
                     <value1>tomcat</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </directoryParameter>
         <directoryParameter>
@@ -2322,6 +2679,9 @@ The installer found Java at = ${javaw_executable}</text>
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </directoryParameter>
         <directoryParameter>
@@ -2347,6 +2707,9 @@ The installer found Java at = ${javaw_executable}</text>
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </directoryParameter>
         <directoryParameter>
@@ -2399,6 +2762,26 @@ The installer found Java at = ${javaw_executable}</text>
                     <value>oracle</value>
                 </option>
             </optionList>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
         </choiceParameter>
         <parameterGroup>
             <name>DatabaseSetup</name>
@@ -2542,6 +2925,9 @@ The installer found Java at = ${javaw_executable}</text>
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </parameterGroup>
         <booleanParameter>
@@ -2563,6 +2949,9 @@ The installer found Java at = ${javaw_executable}</text>
                     <text>tomcat</text>
                     <value>${autoInstall}</value>
                 </compareText>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </booleanParameter>
         <parameterGroup>
@@ -2642,6 +3031,9 @@ The installer found Java at = ${javaw_executable}</text>
                 <isTrue>
                     <value>${useHttps}</value>
                 </isTrue>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </parameterGroup>
         <booleanParameter>
@@ -2666,6 +3058,9 @@ The installer found Java at = ${javaw_executable}</text>
                 <isTrue>
                     <value>${useHttps}</value>
                 </isTrue>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </booleanParameter>
         <stringParameter>
@@ -2696,6 +3091,9 @@ The installer found Java at = ${javaw_executable}</text>
                     <condition>cannot_bind</condition>
                     <port>8080</port>
                 </portTest>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </stringParameter>
         <stringParameter>
@@ -2719,6 +3117,9 @@ The installer found Java at = ${javaw_executable}</text>
                     <text>complete</text>
                     <value>${autoInstall}</value>
                 </compareText>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </stringParameter>
         <choiceParameter>
@@ -2779,6 +3180,9 @@ The installer found Java at = ${javaw_executable}</text>
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </choiceParameter>
         <stringParameter>
@@ -2797,13 +3201,16 @@ The installer found Java at = ${javaw_executable}</text>
                     <value1>thirdparty</value1>
                     <value2>${authenticationProvider}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </stringParameter>
         <stringParameter>
-            <name>metadataUrl</name>
-            <title>Enter Saml Metadata URL</title>
+            <name>baseUrl</name>
+            <title>Enter base URL of application</title>
             <description></description>
-            <explanation>Example: http://youridp.com/saml/metadata</explanation>
+            <explanation>Example: https://tipqa.tiptech.com</explanation>
             <value></value>
             <default></default>
             <allowEmptyValue>0</allowEmptyValue>
@@ -2815,8 +3222,107 @@ The installer found Java at = ${javaw_executable}</text>
                     <value1>saml</value1>
                     <value2>${authenticationProvider}</value2>
                 </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </stringParameter>
+        <choiceParameter>
+            <name>metadataOption</name>
+            <title>Choose metadata preference</title>
+            <description></description>
+            <explanation></explanation>
+            <value></value>
+            <default>useMetadataUrl</default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <displayType>radiobuttons</displayType>
+            <insertAfter>baseUrl</insertAfter>
+            <ordering>default</ordering>
+            <width>40</width>
+            <optionList>
+                <option>
+                    <description></description>
+                    <image></image>
+                    <text>Use metadata URL</text>
+                    <value>useMetadataUrl</value>
+                </option>
+                <option>
+                    <description></description>
+                    <image></image>
+                    <text>Use metadata from File (Recommended for ADFS)</text>
+                    <value>useMetadataFile</value>
+                </option>
+            </optionList>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>saml</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </choiceParameter>
+        <stringParameter>
+            <name>metadataUrl</name>
+            <title>Enter Saml Metadata URL</title>
+            <description></description>
+            <explanation>Example: https://youridp.com/saml/metadata</explanation>
+            <value></value>
+            <default></default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <insertAfter>metadataOption</insertAfter>
+            <width>40</width>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>saml</value1>
+                    <value2>${authenticationProvider}</value2>
+                </compareValues>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>useMetadataUrl</value1>
+                    <value2>${metadataOption}</value2>
+                </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </stringParameter>
+        <fileParameter>
+            <name>metadataFilePath</name>
+            <title>Select metadata file</title>
+            <description></description>
+            <explanation>Example: C:\Users\administrator\config\metadata\FederationMetadata.xml</explanation>
+            <value></value>
+            <default></default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <insertAfter>metadataOption</insertAfter>
+            <mustBeWritable>0</mustBeWritable>
+            <mustExist>0</mustExist>
+            <width>40</width>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>saml</value1>
+                    <value2>${authenticationProvider}</value2>
+                </compareValues>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>useMetadataFile</value1>
+                    <value2>${metadataOption}</value2>
+                </compareValues>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+            </ruleList>
+        </fileParameter>
         <parameterGroup>
             <name>smtpConfig</name>
             <title>SMTP Configuration</title>
@@ -2889,6 +3395,9 @@ The installer found Java at = ${javaw_executable}</text>
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </parameterGroup>
         <parameterGroup>
@@ -2963,6 +3472,9 @@ The installer found Java at = ${javaw_executable}</text>
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
             </ruleList>
         </parameterGroup>
     </parameterList>

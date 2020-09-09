@@ -1,4 +1,4 @@
-// LINT_TAG E4B8C896336D585CF916C9639451163EA2570468C6A55A91CD32ED86A37CC9DE
+// LINT_TAG C77876ABC1BD73601A390D0B7C94A2335B5DBCC5615BA0B7782167F558A45316
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6603,30 +6603,23 @@ public class InterfaceToTipQaDataService {
                 riTransact.setHostSerialLotSubKey(stgSerialNum.getHostSerialLotSubKey());
 
                 if("T".equals(riSetup.getAllowAutoGenTraceCode())) {
-//                    GProgramCode program = programDAO.getProgram(receiver.getProgramCode(), buList);
-                    boolean proceed = true;
-//                    if(!isNull(program) && !"T".equals(program.getUseAutogenTraceInRi())) {
-//                        proceed = false;
-//                    }
-                    if(proceed) {
-                        if ("L".equals(riSetup.getTraceCodeMethod())) {
-                            long latestLongTraceCode = receivingInspectionService.getLatestLongTraceCode(receiver.getReceiverNum(), businessUnit, oldList);
-                            if(isNullorEmpty(riTransact.getTraceCode()) && riTransact.getRiTransactSn() == 0) {
-                                riTransact.setTraceCode(receivingInspectionService.generateLongTraceCode(receiver.getReceiverNum(), businessUnit, latestLongTraceCode));
-                                latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
-                            }
-                        } else {
-                            Long latestShortTraceCode = receivingInspectionService.parseShortTraceCode(riSetup.getLastShortValueUsed());
-                            if(isNull(latestShortTraceCode)) {
-                                latestShortTraceCode = 0L;
-                            }
-                            if(isNullorEmpty(riTransact.getTraceCode()) && riTransact.getRiTransactSn() == 0) {
-                                latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
-                                riTransact.setTraceCode(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
-                            }
-                            riSetup.setLastShortValueUsed(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
-                            riSetupDAO.saveOrUpdate(riSetup);
+                    if ("L".equals(riSetup.getTraceCodeMethod())) {
+                        long latestLongTraceCode = receivingInspectionService.getLatestLongTraceCode(receiver.getReceiverNum(), businessUnit, oldList);
+                        if(isNullorEmpty(riTransact.getTraceCode()) && riTransact.getRiTransactSn() == 0) {
+                            riTransact.setTraceCode(receivingInspectionService.generateLongTraceCode(receiver.getReceiverNum(), businessUnit, latestLongTraceCode));
+                            latestLongTraceCode = (latestLongTraceCode + 1) % (10 * 10 * 10); // wrap around three decimal digits
                         }
+                    } else {
+                        Long latestShortTraceCode = receivingInspectionService.parseShortTraceCode(riSetup.getLastShortValueUsed());
+                        if(isNull(latestShortTraceCode)) {
+                            latestShortTraceCode = 0L;
+                        }
+                        if(isNullorEmpty(riTransact.getTraceCode()) && riTransact.getRiTransactSn() == 0) {
+                            latestShortTraceCode = (latestShortTraceCode + 1) % (26 * 26 * 26 * 26 * 26); // wrap around five base-26 (A-Z) digits
+                            riTransact.setTraceCode(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
+                        }
+                        riSetup.setLastShortValueUsed(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
+                        riSetupDAO.saveOrUpdate(riSetup);
                     }
                 }
 

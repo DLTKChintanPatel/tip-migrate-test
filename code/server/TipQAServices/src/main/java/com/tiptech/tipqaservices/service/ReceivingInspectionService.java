@@ -1,4 +1,4 @@
-// LINT_TAG 96094A5CB775688D714EC4A2E901A6E8D4D0722263B2E1BA124B4EFB08B4A5B8
+// LINT_TAG 27833E9219105BCF12B1730E8D89547D190ADCAF02AA537F59D9E636C31A4745
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4484,7 +4484,7 @@ public class ReceivingInspectionService {
                     for(RiTransact rt : req.getTransactList()) {
                         if(isNullorEmpty(rt.getTraceCode()) && rt.getRiTransactSn() == 0) {
                             rt.setTraceCode(generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
-                            latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
+                            latestLongTraceCode = (latestLongTraceCode + 1) % (10 * 10 * 10); // wrap around three decimal digits
                         }
                     }
                 } else {
@@ -4494,7 +4494,7 @@ public class ReceivingInspectionService {
                     }
                     for(RiTransact rt : req.getTransactList()) {
                         if(isNullorEmpty(rt.getTraceCode()) && rt.getRiTransactSn() == 0) {
-                            latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                            latestShortTraceCode = (latestShortTraceCode + 1) % (26 * 26 * 26 * 26 * 26); // wrap around five base-26 (A-Z) digits
                             rt.setTraceCode(generateShortTraceCode(latestShortTraceCode));
                         }
                     }
@@ -4525,7 +4525,7 @@ public class ReceivingInspectionService {
             Long dtoTraceCode = parseLongTraceCode(receiverNum, businessUnit, dto.getTraceCode());
             if ((dto.getRiTransactSn() > riTransactSn) && !isNull(dtoTraceCode)) {
                 riTransactSn = dto.getRiTransactSn();
-                current = (dtoTraceCode + 1) % 1000;
+                current = (dtoTraceCode + 1) % (10 * 10 * 10); // wrap around three decimal digits
             }
         }
         return current;
@@ -5463,16 +5463,13 @@ public class ReceivingInspectionService {
                     businessUnits.add(riRecord.getBusinessUnit());
                     List<RiTransactDTO> oldList = receivingDAO.getOldRiTransactList(session, riRecord.getReceiverNum(), businessUnits);
                     long latestLongTraceCode = getLatestLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), oldList);
-                    if(isNullorEmpty(newTransact.getTraceCode()) && newTransact.getRiTransactSn() == 0) {
-                        newTransact.setTraceCode(generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
-                        latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
-                    }
+                    newTransact.setTraceCode(generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
                 } else {
                     Long latestShortTraceCode = parseShortTraceCode(riSetup.getLastShortValueUsed());
                     if(isNull(latestShortTraceCode)) {
                         latestShortTraceCode = 0L;
                     }
-                    latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                    latestShortTraceCode = (latestShortTraceCode + 1) % (26 * 26 * 26 * 26 * 26); // wrap around five base-26 (A-Z) digits
                     newTransact.setTraceCode(generateShortTraceCode(latestShortTraceCode));
                     riSetup.setLastShortValueUsed(generateShortTraceCode(latestShortTraceCode));
                     session.saveOrUpdate(riSetup);
@@ -8383,8 +8380,19 @@ public class ReceivingInspectionService {
                 return false;
             }
             boolean shouldBypassValidationCheck = "T".equals(gWarehouse.getAutoCompleteReceiver());
+            if(!shouldBypassValidationCheck) {
+                boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
+                boolean partCertified = !isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()),
+                        "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
+                List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(),
+                        riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
+                boolean sourceInspected = !matchedSourceInspections.isEmpty();
+                boolean lotSkippable = isLotSkippable(riRecord, gBusinessUnit);
+                if(!(supplierCertified && partCertified && sourceInspected && lotSkippable)) {
+                    return false;
+                }
+            }
             return completeAndCloseReceiver(riRecord, gBusinessUnit, automationLogs, isFromInterface, shouldBypassValidationCheck);
-
         }
         return false;
     }
@@ -8475,7 +8483,7 @@ public class ReceivingInspectionService {
                         shouldProcessAutomation = true;
                     } else if("P".equals(riSetup.getUseSupOrPnCert()) && !partNonCertified) {
                         shouldProcessAutomation = true;
-                    } else if("B".equals(riSetup.getUseSupOrPnCert()) && supplierCertified && !partNonCertified) {
+                    } else if("B".equals(riSetup.getUseSupOrPnCert()) && (supplierCertified || !partNonCertified)) {
                         shouldProcessAutomation = true;
                     }
                 }
@@ -8730,5 +8738,22 @@ public class ReceivingInspectionService {
         return partNonCertified;
     }
 
+    public boolean isLotSkippable(RiRecord riRecord, GBusinessUnit gBusinessUnit) {
+        RiSetup riSetup = riSetupDAO.getSiConfig(gBusinessUnit.getBusinessUnit());
+        boolean skippable = false;
+        if("T".equals(riSetup.getSkipactive())) {
+            RiMaster riMaster = getRiMaster(riRecord, riSetup, riRecord.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+            if (riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster != null && "T".equals(riMaster.getUseAsSkipLot())
+                    && riMaster.getQualLotsReq() != null && riMaster.getQualLotsReq() > -1) {
+                Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
+                Long lotsSkipped = riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0;
+                Long skipLots = riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0;
+                if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots) {
+                    skippable = true;
+                }
+            }
+        }
+        return skippable;
+    }
 
 }

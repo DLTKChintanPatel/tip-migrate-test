@@ -1,3 +1,4 @@
+// LINT_TAG 8C27B2FF5292DA364382C76A2018DD5485DBC42F8A3E3FE3CD481368BFC4EEA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,7 @@ public class GetGSerialAssignRecordsResponseDTO extends BaseDTO{
     private List<GSerialAssign> gSerialAssignList;
     private boolean serializedWorkOrder;
     private List<String> gSerialUnassigned;
+    private List<String> gSerialSelectedList;
 
     public List<String> getgSerialUnassigned() {
         return gSerialUnassigned;
@@ -41,8 +43,12 @@ public class GetGSerialAssignRecordsResponseDTO extends BaseDTO{
     public void setSerializedWorkOrder(boolean serializedWorkOrder) {
         this.serializedWorkOrder = serializedWorkOrder;
     }
-    
-    
-    
-    
+
+    public List<String> getgSerialSelectedList() {
+        return gSerialSelectedList;
+    }
+
+    public void setgSerialSelectedList(List<String> gSerialSelectedList) {
+        this.gSerialSelectedList = gSerialSelectedList;
+    }
 }

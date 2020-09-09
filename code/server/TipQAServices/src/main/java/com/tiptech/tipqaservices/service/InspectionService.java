@@ -1,4 +1,4 @@
-// LINT_TAG 6852EC40ECB71DC3466DA0D6C620B2394622B47652262ACF56E6873E7D8E3ACA
+// LINT_TAG 19F4569D5C50F06A60FD447F68942A813D1DBF988956F7A7A4087801B207B617
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -869,6 +869,16 @@ public class InspectionService {
                 return response;
             }
         }
+
+        if (!isNullorEmpty(req.getIpRec().getWorkOrder()) && !isNullorEmpty(req.getIpRec().getPartNumber()) && !isNullorEmpty(req.getIpRec().getOperationCode())) {
+            ipDuplicateDTO duplicateIP = checkForDuplicateIP(req);
+            if (!isNullorEmpty(duplicateIP.getDuplicateWarning())) {
+                response.setDuplicateWarning(duplicateIP);
+                response.setMessage("DUPLICATE_WARNING");
+                return response;
+            }
+        }
+
         IPInspectRecord reqRec = req.getIpRec();
         if ( reqRec.getBusinessUnit() == null ) {
             reqRec.setBusinessUnit( userInfo.getBusinessUnit() );
@@ -2142,6 +2152,10 @@ public class InspectionService {
             if ( "T".equals( ipType.getUseDefIfnoCrit() ) ) {
                 // this will use the MBU if there is one, otherwise the BU
                 int idx = buList.size() - 1;
+                // for standalone business unit
+                if (buList.get(idx) == null || buList.get(idx).isEmpty()) {
+                    idx = 0;
+                }
                 List<IpCriteriaIntfc> defaultCriteriaList = inspectionDAO.getDefaultCriteria( buList.get( idx ), ipRec.getIptype() );
                 criteriaDTOList.addAll( loadDefaultCriteria( defaultCriteriaList, lotQty, ipType, buList.get( 0 ), ipRec.getPartNumber(), ipRec.getOperationCode() ) );
             } else {
@@ -2965,13 +2979,15 @@ public class InspectionService {
                         ipTransact = new IpTransact();
                         BeanUtils.copyProperties( ipTransact, ipRecord );
                     }
-                    
+
                     ipTransact.setDateTransact( currentDBDate );
                     ipTransact.setMrpStatus( "A" );
                     ipTransact.setWhoResp(req.getInspBy() );
                     ipTransact.setUidConfirmed( "F" );
                     ipTransact.setQuantity( ipRecord.getLotQty() );
-                    transactionDAO.saveIpTransact( ipTransact );
+                    //should be writing sn record not ip transact record -- piggy backing off serialized write sn record.
+                    writeSnTestInspectRecord( ipRecord, ipTransact );
+                    //transactionDAO.saveIpTransact( ipTransact );
                     writeWoUpdates = true;
                 }
             }
@@ -5911,5 +5927,22 @@ public class InspectionService {
         response.setSuccess(true);
 
         return response;
+    }
+
+    private ipDuplicateDTO checkForDuplicateIP(IPInspectionResponseDTO req) {
+        ipDuplicateDTO warning = new ipDuplicateDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getIpRec().getBusinessUnit());
+        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), null, null, req.getIpRec().getPartNumber(), null);
+        if (ipList.isEmpty()) {
+            return warning;
+        }
+        boolean open = false;
+        for (IPInspectRecord exRec : ipList) {
+            open |= (!exRec.getInspStatus().equals("C"));
+        }
+        if (open || req.getIpRec().getReinspect().equals("F")) {
+            warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
+        }
+        return warning;
     }
 }

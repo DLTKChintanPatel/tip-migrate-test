@@ -1,4 +1,4 @@
-// LINT_TAG 7BD7A8122BE4734586BB6F542B1D57F572031D1A2AEE928DB8F02EE4F4F87686
+// LINT_TAG 76295379E110779055FE24E68A32756916D570554D4D8A91BD523B89C57366ED
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -91,6 +91,7 @@ public class AcIdsDAO extends BaseDAO {
             }
 
             sqlQuery.addEntity(AcIds.class);
+            sqlQuery.setMaxResults(1);
             acIds = (AcIds) sqlQuery.uniqueResult();
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);

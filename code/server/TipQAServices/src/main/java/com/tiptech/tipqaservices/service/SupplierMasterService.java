@@ -1,4 +1,4 @@
-// LINT_TAG 5C8C0AC702F397D773A5E7E3412717C8F1F6F2A357A5B57A1316C5586467685A
+// LINT_TAG F10662000A0770A7A9E9954FF4ED4F2428FC76862C5A76808876A5E4AE16A385
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -171,6 +171,8 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -342,6 +344,9 @@ public class SupplierMasterService {
     @Autowired
     private ItemDAO itemDAO;
 
+    @Autowired
+    private ValidationService validationService;
+
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
         columns.add("G_VENDOR_SITES.ENTID_D_CAGE_CODE");
@@ -393,10 +398,12 @@ public class SupplierMasterService {
                         String join = " LEFT JOIN SR_PART_NUMBER_STATUS ON G_VENDOR.V_NUMBER = SR_PART_NUMBER_STATUS.SUPPLIER_NUMBER AND G_VENDOR.BUSINESS_UNIT = SR_PART_NUMBER_STATUS.BUSINESS_UNIT ";
                         joins.add(join);
                     }
-                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_C_HIST ")) {
+
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN SR_PN_CERT ")) {
                         String join = " LEFT JOIN SR_PN_CERT ON G_VENDOR.V_NUMBER = SR_PN_CERT.SUPPLIER_NUMBER AND SR_PN_CERT.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ";
                         joins.add(join);
                     }
+
                     break;
                 default:
                     break;
@@ -465,6 +472,7 @@ public class SupplierMasterService {
         columns.add("SR_PART_NUMBER_STATUS.PART_NUMBER");
         columns.add("SR_PN_CERT.PART_NUMBER");
         String key = "QBSMpartNumber";
+
         queryService.textSpecial(columns, sql, curr, variables, key);
     }
 
@@ -552,7 +560,7 @@ public class SupplierMasterService {
 
         GVendor smRecord = null;
         GVendor originalSmRecord = new GVendor();
-
+        SrSetup srSetup = srSetupDAO.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
         if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
             smRecord = gVendorDAO.getGVendor( request.getVNumber(), request.getBusinessUnit() );
             if ( smRecord == null ) {
@@ -589,6 +597,24 @@ public class SupplierMasterService {
             }
             smRecord = new GVendor();
             canSave = true;
+        }
+
+        if(!request.isAcceptWarning() && !isNull(srSetup) && !(ValidationType.Off.equals(ValidationType.fromString(srSetup.getVendorTypeValidate())))) {
+            ValidationType supplierTypeValidationType = ValidationType.fromString(srSetup.getVendorTypeValidate());
+            ResultAndMessage supplierTypeResultAndMessage = validationService.validateSupplierType(request.getVType(),
+                    request.getBusinessUnit(),
+                    supplierTypeValidationType);
+            boolean isSupplierTypeValid = supplierTypeResultAndMessage.isIsSuccessful();
+            if(!isSupplierTypeValid) {
+                if(supplierTypeResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")) {
+                    response.setMessage("INVALID_SUPPLIER_TYPE");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                } else {
+                    response.setMessage("DO_YOU_WISH_TO_CONTINUE_WITH_INVALID_SUPPLIER_TYPE");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                }
+                return response;
+            }
         }
 
         if ( ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) ) && isNullorEmpty( response.getMessage() ) ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 63B1EECEF55CDB92E098330AC966B233EC0DABC19534D090C2D78E2F1AD7895
+// LINT_TAG 7326A51B7431FBA902F28FFA42E5DEDDEFA411A30FAA191209BBA2E31529733B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -807,6 +807,32 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.setMaxResults(1);
 
         GRouteCode routeCodeObj = (GRouteCode) cr.uniqueResult();   
+        return routeCodeObj;
+    }
+
+    //Not plan specific (ignoring mrpRouteRev here)
+    public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber,
+                                   long planNumber, long planRevision, String alternate ){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GRouteCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("routeCode", routeCode));
+        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
+        cr.add(Restrictions.eq("routeNumber", routeNumber));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("planNumber", planNumber));
+        cr.add(Restrictions.eq("planRevision", planRevision));
+
+        if (!StringHelper.isNullorEmpty(alternate)) {
+            cr.add(Restrictions.eq("alternate", alternate));
+        } else {
+            cr.add(Restrictions.isNull("alternate"));
+        }
+ 
+        cr.addOrder(Order.desc("routeRev"));
+        cr.setMaxResults(1);
+
+        GRouteCode routeCodeObj = (GRouteCode) cr.uniqueResult();
         return routeCodeObj;
     }
     

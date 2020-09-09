@@ -1,4 +1,4 @@
-// LINT_TAG 203FAE70EEB29FE4AC46F859A8F200DABBA4094033DD21114DD01717C70C9CCB
+// LINT_TAG CE2F621B44FB291AFEF03986CCC8DC075EFA136B7CB08DC182D01DAF5B260572
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -164,7 +164,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
     
     public ManufacturingPlanDTO getActiveMfgPlanDTOByPartNumber(
-            String partNumber, String partRevision, String alternate, String mrpRouteRev,
+            String partNumber, String partRevision, String alternate, String mrpRouteRev, long gManufacturingPlanPk,
             List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
         addManufacturingPlanDTOSelectString(sql);
@@ -200,6 +200,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         } else {
             sql.append("        AND G_MANUFACTURING_PLAN.MRP_ROUTE_REV IS NULL ");
         }
+
+        if(gManufacturingPlanPk > 0) {
+            sql.append("        AND G_MANUFACTURING_PLAN.G_MANUFACTURING_PLAN_PK = :gManufacturingPlanPk ");
+        }
+
         sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = 'A'");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -212,6 +217,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         if(!isNullorEmpty(mrpRouteRev)) {
             query.setParameter("mrpRouteRev", mrpRouteRev);
         }
+
+        if(gManufacturingPlanPk > 0) {
+            query.setParameter("gManufacturingPlanPk", gManufacturingPlanPk);
+        }
+
         query.setParameterList("businessUnitList", businessUnitList);
         
         Object[] queryResponse = (Object[]) query.uniqueResult();
@@ -288,7 +298,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
     
      private void addManufacturingPlanDTOSelectString(StringBuilder sql) {
-        sql.append("SELECT G_MANUFACTURING_PLAN.G_MANUFACTURING_PLAN_PK,");
+        sql.append("SELECT DISTINCT G_MANUFACTURING_PLAN.G_MANUFACTURING_PLAN_PK,");
         sql.append("        G_MANUFACTURING_PLAN.PLAN_NUMBER,");
         sql.append("        G_MANUFACTURING_PLAN.PLAN_REVISION,");
         sql.append("        G_MANUFACTURING_PLAN.PART_NUMBER,");

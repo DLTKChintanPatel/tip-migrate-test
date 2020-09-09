@@ -1,4 +1,4 @@
-// LINT_TAG 1FD1167F27CC2AB526E55F42221EA9E9BE778279601ADED29A056A13483B8BF5
+// LINT_TAG 90F93A214718A27389A645D2C7C997FCF9160B73E3337C8FE0EBFCFB0FF3FB99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,14 +129,7 @@ import com.tiptech.tipqaservices.service.CorrectiveActionReportService;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqadatamodel.aspect.LoggableList;
-import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
-import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaSupplierRecoveryDataDTO;
-import com.tiptech.tipqadatamodel.dto.caSupplierRecoverySaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

@@ -1,4 +1,4 @@
-// LINT_TAG 9D27E2003CE005826B4B3BF67B1FB5C1B558891238DFFB43AECA3DACD69268D3
+// LINT_TAG B0393EC5420F8FD98B626D0392AC505987B8F3FC326A312962C1F08B3A70C247
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,7 +135,7 @@ public class DmTaskCodeService {
         memoRequestDTO.setBusinessUnit(businessUnit);
         memoRequestDTO.setMtsn(taskPlanMtsn);
         memoRequestDTO.setrStatus(RStatus);
-        memoResponseDTO = memoService.getMemoText(memoRequestDTO, businessUnit, true);
+        memoResponseDTO = memoService.getMemoText(memoRequestDTO, businessUnit, false);
         memoText = memoResponseDTO.getText();
         
         return memoText;

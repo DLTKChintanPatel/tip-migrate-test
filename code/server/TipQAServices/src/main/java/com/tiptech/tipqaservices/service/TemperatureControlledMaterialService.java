@@ -1,16 +1,17 @@
-// LINT_TAG 2B2210D52115748E44DF5AC9E06C0508C614983025BF13DD24EA18DD11CB3CC8
+// LINT_TAG DB2D9A087825C9579D37319C9776FE503EE8DAACF199D78D57F9B634E92BA523
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -21,19 +22,17 @@ import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BondingMaterialLabel;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
+import com.tiptech.tipqadatamodel.dto.ImMaterialAllocationTransactionInDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
-import com.tiptech.tipqadatamodel.dto.ImMaterialAllocationTransactionInDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
@@ -50,6 +49,18 @@ import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import javax.servlet.ServletContext;
 import java.io.File;
 import java.io.IOException;
 import java.security.InvalidParameterException;
@@ -62,20 +73,11 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import static java.util.Objects.isNull;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
-import javax.servlet.ServletContext;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.BeanUtils;
-import org.springframework.context.annotation.Scope;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Service(value = "TemperatureControlledMaterialService")
 @Scope("singleton")
@@ -147,7 +149,7 @@ public class TemperatureControlledMaterialService {
         imSetup.setBusinessUnit(req.getBusinessUnit());
         imSetup.setRevisedBy(userInfo.getLoginId());
         imSetup.setRevisionDate(dateUtils.getCurrentDBDate());
-        if (!StringHelper.isNullorEmpty(req.getCommentText())) {
+        if (!isNullorEmpty(req.getCommentText())) {
             imSetup.setCommentsMtsn(memoService.saveMemoHtml("TCM", req.getBusinessUnit(), req.getCommentText(), null));
         }
         temperatureControlledMaterialDAO.saveObject(imSetup);
@@ -207,7 +209,7 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(false);
                     break;
                 }
-                if ("T".equals(invStatus.getPreReleaseState()) && StringHelper.isNullorEmpty(record.getPreReleaseNumber())) {
+                if ("T".equals(invStatus.getPreReleaseState()) && isNullorEmpty(record.getPreReleaseNumber())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED");
                     response.setErrorValue(invStatus.getTitle());
@@ -367,7 +369,7 @@ public class TemperatureControlledMaterialService {
                                 .findFirst()
                                 .orElse(null);
                         if (expirSupOverride != null) {
-                            if (!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
+                            if (!isNullorEmpty(expirSupOverride.getComments())) {
                                 long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
                                 expirSupOverride.setOverrideMtsn(mtsn);
                             }
@@ -467,7 +469,7 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(false);
                     break;
                 }
-                if ("T".equals(invStatus.getPreReleaseState()) && StringHelper.isNullorEmpty(record.getPreReleaseNumber())) {
+                if ("T".equals(invStatus.getPreReleaseState()) && isNullorEmpty(record.getPreReleaseNumber())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED");
                     response.setErrorValue(invStatus.getTitle());
@@ -534,6 +536,16 @@ public class TemperatureControlledMaterialService {
     public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(SaveTcmTransactionInRecordRequestDTO req, boolean canOverride) throws SQLException {
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
+
+        if(req.isValidateAssetNumber()) {
+            ValidateResponseDTO dto = validateAssetNumber(req.getToolNum(), req.getBusinessUnit());
+            if(!dto.isValid()) {
+                TcmTransactionSnListResponseDTO response = new TcmTransactionSnListResponseDTO();
+                response.setMessage(dto.getMessage());
+                return response;
+            }
+        }
+
         List<IMInventoryTransactionRecordDTO> records = req.getInventoryList();
         List<String> completedInventoryRecords = new ArrayList<>();
         List<Long> transactionSnList = new ArrayList<>();
@@ -545,7 +557,7 @@ public class TemperatureControlledMaterialService {
         for (IMInventoryTransactionRecordDTO record : records) {
 
             //Cooler Expiration Date Update 
-            if (!StringHelper.isNullorEmpty(req.getTransactionType()) && !StringHelper.isNullorEmpty(req.getStorageType())
+            if (!isNullorEmpty(req.getTransactionType()) && !isNullorEmpty(req.getStorageType())
                     && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)
                     && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
                 List<ImMaterialAllocationTransactionInDTO> materialAllocationRecordData = tcmInventoryDAO.getMaterialAllocationByInventoryNumberExt(record.getInventoryItemNumber(), req.getBusinessUnit());
@@ -645,7 +657,7 @@ public class TemperatureControlledMaterialService {
                                 .findFirst()
                                 .orElse(null);
                         if (expirSupOverride != null) {
-                            if (!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
+                            if (!isNullorEmpty(expirSupOverride.getComments())) {
                                 long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
                                 expirSupOverride.setOverrideMtsn(mtsn);
                             }
@@ -818,8 +830,8 @@ public class TemperatureControlledMaterialService {
                 label.setManufacturer(bondingMaterialInfo.getSupplier() + "-" + bondingMaterialInfo.getSiteCode());
             }
         }
-        label.setPartNumber(StringHelper.isNullorEmpty(bondingMaterialInfo.getPartNumber()) ? "-" : bondingMaterialInfo.getPartNumber());
-        label.setInventoryItemNumber(StringHelper.isNullorEmpty(bondingMaterialInfo.getInventoryItemNumber()) ? "-" : bondingMaterialInfo.getInventoryItemNumber());
+        label.setPartNumber(isNullorEmpty(bondingMaterialInfo.getPartNumber()) ? "-" : bondingMaterialInfo.getPartNumber());
+        label.setInventoryItemNumber(isNullorEmpty(bondingMaterialInfo.getInventoryItemNumber()) ? "-" : bondingMaterialInfo.getInventoryItemNumber());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateOfInventory = "-";
         if (!isNull(bondingMaterialInfo.getDateOfInventory())) {
@@ -834,18 +846,18 @@ public class TemperatureControlledMaterialService {
         }
         label.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate);
         label.setExpirationDate(roomTemperatureExpirationDate);
-        label.setContainer(StringHelper.isNullorEmpty(bondingMaterialInfo.getContainer()) ? "-" : bondingMaterialInfo.getContainer());
-        label.setDescription(StringHelper.isNullorEmpty(bondingMaterialInfo.getPartDesc()) ? "-" : bondingMaterialInfo.getPartDesc());
+        label.setContainer(isNullorEmpty(bondingMaterialInfo.getContainer()) ? "-" : bondingMaterialInfo.getContainer());
+        label.setDescription(isNullorEmpty(bondingMaterialInfo.getPartDesc()) ? "-" : bondingMaterialInfo.getPartDesc());
         Date printDate = dateUtils.getCurrentDBDate();
         label.setDate(df.format(printDate));
-        label.setPreReleaseNumber(StringHelper.isNullorEmpty(bondingMaterialInfo.getPreReleaseNumber()) ? "-" : bondingMaterialInfo.getPreReleaseNumber());
-        label.setReceiverDisposition(StringHelper.isNullorEmpty(bondingMaterialInfo.getReceiverDisposition()) ? "-" : bondingMaterialInfo.getReceiverDisposition());
+        label.setPreReleaseNumber(isNullorEmpty(bondingMaterialInfo.getPreReleaseNumber()) ? "-" : bondingMaterialInfo.getPreReleaseNumber());
+        label.setReceiverDisposition(isNullorEmpty(bondingMaterialInfo.getReceiverDisposition()) ? "-" : bondingMaterialInfo.getReceiverDisposition());
         String dateReceiverComplete = "-";
         if(bondingMaterialInfo.getDateReceiverCompleted() != null){
             dateReceiverComplete = df.format(bondingMaterialInfo.getDateReceiverCompleted());
         }
         label.setDateReceiverCompleted(dateReceiverComplete);
-        label.setInspectedBy(StringHelper.isNullorEmpty(bondingMaterialInfo.getInspectedBy()) ? "-" : bondingMaterialInfo.getInspectedBy());
+        label.setInspectedBy(isNullorEmpty(bondingMaterialInfo.getInspectedBy()) ? "-" : bondingMaterialInfo.getInspectedBy());
         String inTransactionDate = "-";
         if(bondingMaterialInfo.getInDate() != null){
             inTransactionDate = df.format(bondingMaterialInfo.getInDate());
@@ -862,7 +874,7 @@ public class TemperatureControlledMaterialService {
             shelfLifeExpirationDate = df.format(bondingMaterialInfo.getShelfLifeExpirationDate());
         }
         label.setShelfLifeExpirationDate(shelfLifeExpirationDate);
-        label.setCertificateNumber(StringHelper.isNullorEmpty(bondingMaterialInfo.getCertificateNumber()) ? "-" : bondingMaterialInfo.getCertificateNumber());
+        label.setCertificateNumber(isNullorEmpty(bondingMaterialInfo.getCertificateNumber()) ? "-" : bondingMaterialInfo.getCertificateNumber());
         Double minimumWarmUpMinutues = 0.0;
         if (bondingMaterialInfo.getMinimumWarmUpMinutes() != null) {
             minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpMinutes().doubleValue();
@@ -921,5 +933,45 @@ public class TemperatureControlledMaterialService {
             }
         }
         return response;
+    }
+
+    public ValidateResponseDTO validateAssetNumber(String assetNumber, String businessUnit) {
+        ValidateResponseDTO response = new ValidateResponseDTO();
+        response.setValid(true);
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(businessUnit), businessUnitList);
+        if(("T".equals(imSetup.getReqToolNum()) || ValidationType.Validation.getText().equals(imSetup.getToolNumValidate())) && isNullorEmpty(assetNumber)) {
+            response.setValid(false);
+            response.setMessage("TOOL_NUM_REQUIRED");
+            return response;
+        } else if(ValidationType.Off.getText().equals(imSetup.getToolNumValidate())) {
+            return response;
+        } else if(ValidationType.NullAllow.getText().equals(imSetup.getToolNumValidate())) {
+            if(isNullorEmpty(assetNumber)) {
+                return response;
+            } else {
+                if(isNull(gtMasterDAO.getGtMaster(businessUnit, assetNumber))) {
+                    response.setValid(false);
+                    if("T".equals(imSetup.getReqToolNum())) {
+                        response.setMessage("ASSET_NUMBER_INVALID");
+                    } else {
+                        response.setMessage("ASSET_NUMBER_INVALID_AND_NOT_EMPTY");
+                    }
+                }
+                return response;
+            }
+        } else if(ValidationType.Lookup.getText().equals(imSetup.getToolNumValidate())) {
+            if(isNull(gtMasterDAO.getGtMaster(businessUnit, assetNumber))) {
+                response.setValid(false);
+                response.setMessage("ASSET_NUMBER_WARN");
+            }
+            return response;
+        } else {
+            if(isNull(gtMasterDAO.getGtMaster(businessUnit, assetNumber))) {
+                response.setValid(false);
+                response.setMessage("ASSET_NUMBER_INVALID");
+            }
+            return response;
+        }
     }
 }

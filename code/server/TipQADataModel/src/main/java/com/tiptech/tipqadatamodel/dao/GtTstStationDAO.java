@@ -1,4 +1,4 @@
-// LINT_TAG 78E4C7BB9C7410E1C6C20D58DD8D19B8CBAD31D59AF3DAE2081A0709495525E7
+// LINT_TAG 8066BE3F8A3261245AF3854346BF0D4365A3C71B30F4FD8077C6F4EA44D3F2AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,7 +37,7 @@ public class GtTstStationDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GtTstStation> getGtTstStation(List<String> businessUnits, GtTstStationRequestDTO req) {
+    public List<GtTstStation> getGtTstStation(List<String> buList, GtTstStationRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtTstStation.class);
 
@@ -48,7 +48,7 @@ public class GtTstStationDAO extends BaseDAO {
                 cr.add(Restrictions.eq("toolNum", req.getToolNum()));
             }
 
-            cr.add(Restrictions.in("businessUnit", businessUnits));
+            cr.add(Restrictions.in("businessUnit", buList));
 
         }
         List<GtTstStation> list = cr.list();
@@ -56,18 +56,6 @@ public class GtTstStationDAO extends BaseDAO {
 
     }
     
-    public GtTstStation getGtTstStation(List<String> businessUnits, String toolNum) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtTstStation.class);
-       
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.like("toolNum", toolNum));
-
-    
-        GtTstStation gtTstStation = (GtTstStation) cr.uniqueResult();
-        return gtTstStation;
-    }
-
     public GtTstStation getGtTstStation(String businessUnit, String toolNum, String subToolNum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtTstStation.class);
@@ -139,6 +127,17 @@ public class GtTstStationDAO extends BaseDAO {
         }
         auditTrail.setTestStationAuditTrailList(result);
         return auditTrail;
+    }
+
+    public boolean alreadyExistInTstStation(String businessUnit, String toolNum, String subToolNum) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "subToolNum", subToolNum));
+        conditions.add(new QueryCondition(ConditionType.NOT_IN, "toolNum", toolNum));
+
+        List<GtTstStation> gtTstStationList = queryList(GtTstStation.class, conditions);
+
+        return gtTstStationList.size() > 0;
     }
     
 }

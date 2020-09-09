@@ -1,4 +1,4 @@
-// LINT_TAG EB3C50410967E4322ABD4CE084F3710C16F26877628E9EFABF3277EC05D4881F
+// LINT_TAG 8FA4A6DD2C72A646840544F7BCE507E98520A596C945D296CFAE910148F7F7D7
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -78,18 +78,18 @@ public final class PropertyUtil {
     
     private static void initSystemProperties(String contextPath) throws FileNotFoundException, IOException {
         if (systemProperties == null) {
-            String propertyFilesDir = contextPath + File.separator + "WEB-INF" + File.separator;
-            File systemPropFileToLoad = new File(propertyFilesDir + "system.properties");
-            FileInputStream fileInput = null;
+            String propertyFilesDir1 = contextPath + File.separator + "WEB-INF" + File.separator;
+            File systemPropFileToLoad1 = new File(propertyFilesDir1 + "system.properties");
+            FileInputStream fileInput1 = null;
             JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
             JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
             jrPropertiesUtil.setProperty("net.sf.jasperreports.awt.ignore.missing.font", "true");
-            if (systemPropFileToLoad.isFile() && systemPropFileToLoad.exists() && systemPropFileToLoad.canRead()) {
-                fileInput = new FileInputStream(systemPropFileToLoad);
+            if (systemPropFileToLoad1.isFile() && systemPropFileToLoad1.exists() && systemPropFileToLoad1.canRead()) {
+                fileInput1 = new FileInputStream(systemPropFileToLoad1);
                 systemProperties = new Properties();
-                systemProperties.load(fileInput);
-                fileInput.close();
-                fileInput = null;
+                systemProperties.load(fileInput1);
+                fileInput1.close();
+                fileInput1 = null;
 
                 /** Setting the system properties -- starts */
                 Iterator sysPropIter = systemProperties.entrySet().iterator();
@@ -101,6 +101,24 @@ public final class PropertyUtil {
 
             } else {
                 logger.error("We DO NOT have the permission to read the system property file OR it does NOT exist");
+            }
+            String propertyFilesDir2 = contextPath.split("TipQAWeb")[0];
+            File systemPropFileToLoad2 = new File(propertyFilesDir2 + "system.properties");
+            FileInputStream fileInput2 = null;
+            if (systemPropFileToLoad2.isFile() && systemPropFileToLoad2.exists() && systemPropFileToLoad2.canRead()) {
+                fileInput2 = new FileInputStream(systemPropFileToLoad2);
+                systemProperties.load(fileInput2);
+                fileInput2.close();
+                fileInput2 = null;
+                /** Setting the system properties -- starts */
+                Iterator sysPropIter = systemProperties.entrySet().iterator();
+                while (sysPropIter.hasNext()) {
+                    Map.Entry<String, String> pair = (Map.Entry<String, String>) sysPropIter.next();
+                    System.setProperty(pair.getKey(), pair.getValue());
+                }
+                /** Setting the system properties -- ends */
+            } else {
+                logger.error("We DO NOT have the permission to read the system property file to override or file does not exist");
             }
         }
     }

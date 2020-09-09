@@ -1,3 +1,4 @@
+// LINT_TAG D2CA9FC1ED41978D66E92BBBC1BFD215131777895A08228DC15FDFC4D5860B44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +19,7 @@ import java.util.Date;
 public class GtTransUseInfoObj{
     private String toolNum;
     private String gtype;
+    private String stockRoom;
     private String toolNumStatus;
     private String outEmployee;
     private String businessUnit;
@@ -37,6 +39,8 @@ public class GtTransUseInfoObj{
     private Date lastCalDate;
     private String testStationNum;
     private String parentIdExpr;
+    private String inToolType;
+    private String inStockRoom;
 
     public GtTransUseInfoObj(Object[] element) {
         this.toolNum = (String)element[0];
@@ -44,6 +48,8 @@ public class GtTransUseInfoObj{
         this.toolNumStatus = (String)element[2];
         this.outEmployee = (String)element[3];
         this.businessUnit = (String)element[17];
+        this.setInToolType((String)element[19]);
+        this.setInStockRoom((String)element[12]);
         this.outDate = (Date)element[4];
         this.toolNumDesc = (String)element[35]; 
         this.partNumber = (String)element[36];
@@ -178,8 +184,28 @@ public class GtTransUseInfoObj{
         this.testStationNum = testStationNum;
     }
 
-   
-    
-    
-    
+
+    public String getStockRoom() {
+        return stockRoom;
+    }
+
+    public void setStockRoom(String stockRoom) {
+        this.stockRoom = stockRoom;
+    }
+
+    public String getInToolType() {
+        return inToolType;
+    }
+
+    public void setInToolType(String inToolType) {
+        this.inToolType = inToolType;
+    }
+
+    public String getInStockRoom() {
+        return inStockRoom;
+    }
+
+    public void setInStockRoom(String inStockRoom) {
+        this.inStockRoom = inStockRoom;
+    }
 }
