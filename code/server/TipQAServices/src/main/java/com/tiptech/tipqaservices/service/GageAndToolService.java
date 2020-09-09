@@ -1,4 +1,4 @@
-// LINT_TAG BC5EB92CE8A2A20EB9ADF6894B0BE36FAD992A5B4BC4337C752E9F77480EAF7
+// LINT_TAG 8F146D108A16E0189E58087097856B7B79F0A8520F8339F63C1A3862D8289AB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -213,6 +213,8 @@ import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -2830,9 +2832,9 @@ public class GageAndToolService {
     public GtCalibStdToolSaveUpdateRequestDTO saveUpdateDeleteCalibStdTools(GtCalibStdToolSaveUpdateRequestDTO req) throws Exception{
         GtCalibStdToolSaveUpdateRequestDTO response = new GtCalibStdToolSaveUpdateRequestDTO();
         List<GtCalStdUsed> gtCalStdUsedList = req.getStdToolUsedList();
-        String errorMessage = this.validateAllStdTools(gtCalStdUsedList, req.getInspType());
-        if(!isNullorEmpty(errorMessage)){
-            response.setMessage(errorMessage);
+        List<String> errorMessages = this.validateAllStdTools(gtCalStdUsedList, req.getInspType(), false);
+        if(!errorMessages.isEmpty()){
+            response.setMessage(errorMessages.get(0));
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
@@ -2893,13 +2895,16 @@ public class GageAndToolService {
         return response;
     }
     
-    private String validateAllStdTools(List<GtCalStdUsed> gtCalStdUsedList, String inspType) throws SQLException{
+    private List<String> validateAllStdTools(List<GtCalStdUsed> gtCalStdUsedList, String inspType, boolean fullValidate) throws SQLException{
+        List<String> errorMessages = new ArrayList<>();
         String errorMessage = "";
         Date today = dateUtils.getCurrentDBDate();
         if(gtCalStdUsedList != null && !gtCalStdUsedList.isEmpty()){
             String failureType = "";
             String listOfFailedTools = "";
-            HashMap<String, GtMaster> toolMap = new HashMap<>();
+            HashMap<String, Pair<GtCalStdUsed, GtMaster>> toolMap = new HashMap<>();
+            HashMap<String, Pair<GtCalStdUsed, GtMaster>> toolMap1 = new HashMap<>();
+            HashMap<String, Pair<GtCalStdUsed, GtMaster>> toolMap2 = new HashMap<>();
             for(GtCalStdUsed record : gtCalStdUsedList){
                 GtMaster toolRecord = toolDAO.getToolNumber(record.getToolNum(), record.getBusinessUnit());
                 if(isNull(toolRecord)){
@@ -2912,66 +2917,96 @@ public class GageAndToolService {
                     }
                 }
                 else {
-                    toolMap.put(toolRecord.getToolNum(), toolRecord);
+                    toolMap.put(toolRecord.getToolNum(), new ImmutablePair<GtCalStdUsed, GtMaster>(record, toolRecord));
                 }
                   
             }
-            
-            if(isNullorEmpty(failureType) && isNullorEmpty(listOfFailedTools)){
-                for(String tool : toolMap.keySet()){
-                    GtMaster gtMaster = toolMap.get(tool);
-                    if(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString().equals(inspType)){
-                        if(!isNull(gtMaster.getCalDueDate()) && gtMaster.getCalDueDate().before(today)){
-                            if(listOfFailedTools.length() == 0){
-                                listOfFailedTools = listOfFailedTools + tool;
-                                failureType = "STD_TOOL_DUE_DATE_FAILED=";
-                            }
-                            else{
-                                listOfFailedTools = listOfFailedTools + ", " + tool;
-                            }
-                        }
-                    }
-                    else{
-                        List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(toolMap.get(tool).getBusinessUnit(), tool, 0);
-                        for(GtPreventMaintenance gtPreventMaintenance : resultList){
-                            if(!isNull(gtPreventMaintenance.getPmDueDate()) && gtPreventMaintenance.getPmDueDate().before(today)){
-                                if(listOfFailedTools.length() == 0){
-                                    listOfFailedTools = listOfFailedTools + tool;
-                                    failureType = "STD_TOOL_DUE_DATE_FAILED=";
-                                }
-                                else{
-                                    listOfFailedTools = listOfFailedTools + ", " + tool;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            
-            if(isNullorEmpty(failureType) && isNullorEmpty(listOfFailedTools)){
-                for(String tool : toolMap.keySet()){
-                    GtMaster gtMaster = toolMap.get(tool);
-                    if(!isNullorEmpty(gtMaster.getGtStatusCode())){
-                        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
-                        GtStatus gtStatus = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
-                        if(!isNull(gtStatus) && "T".equals(gtStatus.getPreventModUsage())){
-                            if(listOfFailedTools.length() == 0){
-                                listOfFailedTools = listOfFailedTools + tool;
-                                failureType = "STD_TOOL_DUE_DATE_FAILED=";
-                            }
-                            else{
-                                listOfFailedTools = listOfFailedTools + ", " + tool;
-                            }
-                        }
-                    }
-                }
-            }
-            
+
             if(!listOfFailedTools.isEmpty()){
                 errorMessage = failureType + listOfFailedTools;
+                errorMessages.add(errorMessage);
+                errorMessage = "";
+                failureType = "";
+                listOfFailedTools = "";
+                if(!fullValidate) {
+                    return errorMessages;
+                }
+            }
+
+            for(String tool : toolMap.keySet()){
+                Pair<GtCalStdUsed, GtMaster> pair = toolMap.get(tool);
+                GtMaster gtMaster = pair.getRight();
+                if(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString().equals(inspType)){
+                    if(!isNull(gtMaster.getCalDueDate()) && gtMaster.getCalDueDate().before(today)){
+                        if(listOfFailedTools.length() == 0){
+                            listOfFailedTools = listOfFailedTools + tool;
+                            failureType = "STD_TOOL_DUE_DATE_FAILED=";
+                        }
+                        else{
+                            listOfFailedTools = listOfFailedTools + ", " + tool;
+                        }
+                    } else {
+                        toolMap1.put(tool, pair);
+                    }
+                }
+                else{
+                    List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), tool, 0);
+                    boolean failed = false;
+                    for(GtPreventMaintenance gtPreventMaintenance : resultList){
+                        if(!failed && !isNull(gtPreventMaintenance.getPmDueDate()) && gtPreventMaintenance.getPmDueDate().before(today)){
+                            if(listOfFailedTools.length() == 0){
+                                listOfFailedTools = listOfFailedTools + tool;
+                                failureType = "STD_TOOL_DUE_DATE_FAILED=";
+                            }
+                            else{
+                                listOfFailedTools = listOfFailedTools + ", " + tool;
+                            }
+                            failed = true;
+                        }
+                    }
+                    if(!failed) {
+                        toolMap1.put(tool, pair);
+                    }
+                }
+            }
+
+            for(String tool : toolMap1.keySet()){
+                Pair<GtCalStdUsed, GtMaster> pair = toolMap1.get(tool);
+                GtMaster gtMaster = pair.getRight();
+                if(!isNullorEmpty(gtMaster.getGtStatusCode())){
+                    List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
+                    GtStatus gtStatus = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
+                    if(!isNull(gtStatus) && "T".equals(gtStatus.getPreventModUsage())) {
+                        if (listOfFailedTools.length() == 0) {
+                            listOfFailedTools = listOfFailedTools + tool;
+                            failureType = "STD_TOOL_DUE_DATE_FAILED=";
+                        } else {
+                            listOfFailedTools = listOfFailedTools + ", " + tool;
+                        }
+                    } else {
+                        toolMap2.put(tool, pair);
+                    }
+                } else {
+                    toolMap2.put(tool, pair);
+                }
+            }
+
+            if(!listOfFailedTools.isEmpty()){
+                errorMessage = failureType + listOfFailedTools;
+                errorMessages.add(errorMessage);
+                if(!fullValidate) {
+                    return errorMessages;
+                }
+            }
+
+            for(int i = gtCalStdUsedList.size() - 1; i >= 0; i--) {
+                if(!toolMap2.containsKey(gtCalStdUsedList.get(i).getToolNum())) {
+                    gtCalStdUsedList.remove(i);
+                }
             }
         }
-        return errorMessage;
+
+        return errorMessages;
     }
 
     
@@ -3548,13 +3583,30 @@ public class GageAndToolService {
         //generate toolCriteria a num results - on init find criteria else check for newly created
         if(req.isIsInit()){
             logger.info("saveUpdateGtProcess: generateGtCalRecord");
+            List<GtCalStdUsed> gtCalStdUsedList = this.initGtCalStdUsed(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), isFromInterface);
+            String inspType;
+            if ("C".equals(req.getProcessInit().getCalType())) {
+                inspType = EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString();
+            } else if ("P".equals(req.getProcessInit().getCalType()))  {
+                inspType = EnumTypes.GT_RECORD_TYPE.PREVENTIVE_MAINTENANCE.toString();
+            } else {
+                response.setMessage("INVALID_INSPECTION_TYPE");
+                return response;
+            }
+            List<String> errorMessages = this.validateAllStdTools(gtCalStdUsedList, inspType, true);
+            if(!errorMessages.isEmpty()){
+                response.setWarning(errorMessages);
+            }
             calRecord = generateGtCalRecord(gtMaster, req.getProcessInit());
             if(isNull(calRecord)){
                 response.setMessage("NO_CRITERIA_ON_FILE");
                 return response;
             }
             else{
-                this.insertGtStdUsedToGtCalStdUsed(calRecord.getGtsn(), calRecord.getBusinessUnit(), calRecord.getToolNum(), isFromInterface);
+                for(GtCalStdUsed gtCalStdUsed : gtCalStdUsedList) {
+                    gtCalStdUsed.setGtsn(calRecord.getGtsn());
+                    gstCalStdUsedDAO.updateGtCalStdUsedRecord(gtCalStdUsed, true);
+                }
             }
         } else {
             if(!isNull(req.getToolCriteria())){
@@ -5089,25 +5141,46 @@ public class GageAndToolService {
         response.setGtCalRecord(calRec);
         return response;
     }
-     
-     private void insertGtStdUsedToGtCalStdUsed(long gtsn, String businessUnit, String toolNumber, boolean isFromInterface) throws SQLException{
-         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
-         String loginId = isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId();
-         List<GtStdUsed> gtStdUsedList = gtStdUsedDAO.getGtStdUsed(businessUnits, toolNumber);
-         for(GtStdUsed gtStdUsed: gtStdUsedList){
-             GtCalStdUsed gtCalStdUsed = new GtCalStdUsed();
-             gtCalStdUsed.setAutoLoad("T");
-             gtCalStdUsed.setBusinessUnit(gtStdUsed.getBusinessUnit());
-             gtCalStdUsed.setWhoModified(loginId);
-             gtCalStdUsed.setDateModified(dateUtils.getCurrentDBDate());
-             gtCalStdUsed.setToolNum(gtStdUsed.getStdToolNum());
-             gtCalStdUsed.setGtCalStdUsedPk(0);
-             gtCalStdUsed.setGtsn(gtsn);
-             gtCalStdUsed.setAppliesToInspection("F");
-             gtCalStdUsed.setDateUsed(null);
-             gstCalStdUsedDAO.updateGtCalStdUsedRecord(gtCalStdUsed, true);
-         }
-     }
+
+    private List<GtCalStdUsed> initGtCalStdUsed(String businessUnit, String toolNumber, boolean isFromInterface) throws SQLException{
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        String loginId = isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId();
+        List<GtStdUsed> gtStdUsedList = gtStdUsedDAO.getGtStdUsed(businessUnits, toolNumber);
+        List<GtCalStdUsed> gtCalStdUsedList = new ArrayList<>();
+        for(GtStdUsed gtStdUsed: gtStdUsedList){
+            GtCalStdUsed gtCalStdUsed = new GtCalStdUsed();
+            gtCalStdUsed.setAutoLoad("T");
+            gtCalStdUsed.setBusinessUnit(gtStdUsed.getBusinessUnit());
+            gtCalStdUsed.setWhoModified(loginId);
+            gtCalStdUsed.setDateModified(dateUtils.getCurrentDBDate());
+            gtCalStdUsed.setToolNum(gtStdUsed.getStdToolNum());
+            gtCalStdUsed.setGtCalStdUsedPk(0);
+//            gtCalStdUsed.setGtsn(gtsn);
+            gtCalStdUsed.setAppliesToInspection("F");
+            gtCalStdUsed.setDateUsed(null);
+            gtCalStdUsedList.add(gtCalStdUsed);
+        }
+        return gtCalStdUsedList;
+    }
+
+//    private void insertGtStdUsedToGtCalStdUsed(long gtsn, String businessUnit, String toolNumber, boolean isFromInterface) throws SQLException{
+//         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+//         String loginId = isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId();
+//         List<GtStdUsed> gtStdUsedList = gtStdUsedDAO.getGtStdUsed(businessUnits, toolNumber);
+//         for(GtStdUsed gtStdUsed: gtStdUsedList){
+//             GtCalStdUsed gtCalStdUsed = new GtCalStdUsed();
+//             gtCalStdUsed.setAutoLoad("T");
+//             gtCalStdUsed.setBusinessUnit(gtStdUsed.getBusinessUnit());
+//             gtCalStdUsed.setWhoModified(loginId);
+//             gtCalStdUsed.setDateModified(dateUtils.getCurrentDBDate());
+//             gtCalStdUsed.setToolNum(gtStdUsed.getStdToolNum());
+//             gtCalStdUsed.setGtCalStdUsedPk(0);
+//             gtCalStdUsed.setGtsn(gtsn);
+//             gtCalStdUsed.setAppliesToInspection("F");
+//             gtCalStdUsed.setDateUsed(null);
+//             gstCalStdUsedDAO.updateGtCalStdUsedRecord(gtCalStdUsed, true);
+//         }
+//    }
     
      public ReportResponseDTO csvTransactionOutCsvGenerate(String fileName, GtTransactionOutCvsDTO req){
         ArrayList<CSVField> header = new ArrayList<>();
