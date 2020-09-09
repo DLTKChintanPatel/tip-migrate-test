@@ -1,4 +1,4 @@
-// LINT_TAG 8962ACEB286A54DC81D2C97A2C0B971FA55749A829F8B28091318F5AA606D761
+// LINT_TAG FE65EE4C6B819AE11F6FC04ED31DD7F198D081EAEEBD47D945504CA3361AFBBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,7 +98,6 @@ import com.tiptech.tipqadatamodel.dto.AuditTypeHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
@@ -706,6 +705,13 @@ public class AuditService {
     
     public AuditListResponseDTO queryAuditList(QueryRequestDTO req) throws Throwable {
         AuditListResponseDTO response = new AuditListResponseDTO();
+
+        GSetup setup = gSetupDAO.getGSetup();
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
         
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
@@ -727,7 +733,11 @@ public class AuditService {
         String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
         
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer());
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer(), maxplus);
+        if (!tempList.isEmpty() && max > 0 && tempList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
         List<AuditListResultDTO> resultList = new ArrayList<>();
         
         for(AuditListResultDTO audit: tempList){
@@ -766,20 +776,23 @@ public class AuditService {
                 audit.setIsAuditViewOnly(Boolean.FALSE);
             }
         }
+        while (max > 0 && resultList.size() > max) {
+            resultList.remove(max);
+        }
         response.setAuditResponseDTO(resultList); 
         
         return response;
     }
     
     // TODO Remove
-    public AuditListResponseDTO getAuditList() throws Exception {
+    /*public AuditListResponseDTO getAuditList() throws Exception {
         AuditListResponseDTO response = new AuditListResponseDTO();
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, null, userInfo.getRestrictCustomer());
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, null, userInfo.getRestrictCustomer(), maxplus);
         List<AuditListResultDTO> resultList = new ArrayList<>();
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
@@ -824,7 +837,7 @@ public class AuditService {
         }
         response.setAuditResponseDTO(resultList); 
         return response;
-    }
+    }*/
     
     public AmTypeListResponseDTO getAvailableAmTypeForView(ViewableAuditTypeListRequestDTO req) {
         
@@ -1069,9 +1082,9 @@ public class AuditService {
         return amResultList;
     }
      
-    private List<CriteriaRowOrderResponseDTO> getProcessByCriteria(String critCode, long amsn, List<String> businessUnits){
-        return auditDAO.getProcessByCriteria(critCode, amsn, businessUnits);
-    }
+//    private List<CriteriaRowOrderResponseDTO> getProcessByCriteria(String critCode, long amsn, List<String> businessUnits){
+//        return auditDAO.getProcessByCriteria(critCode, amsn, businessUnits);
+//    }
     
     private AmResult getAmResultRecord(UpdateCriteriaRequestDTO request){
         AmResult amResult = auditDAO.getCriteriaByCritSn (request.getAmsn(), request.getCritSn(), request.getCritCode(), request.getCritType(), request.getBusinessUnit());
@@ -1457,6 +1470,7 @@ public class AuditService {
             }       
 
             boolean result = notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "", false, "", "");
+            logger.debug(result);
 //            if(result &&  "T".equals(amType.getResetEscIfReassign())){ // we should reset the next esc date not clear. This operation has been done in above before saving the amRecord
 //                 amRecord.setNextEscDate(null);
 //                 amRecord.setLastEscLoginid(null);
@@ -2960,6 +2974,7 @@ public class AuditService {
     }
     
     private List<CriteriaDetailsResponseDTO> generateResponseForPreview(List<AmResult> amResultCriteriaList, List<String> businessUnits){
+        logger.debug(businessUnits);
         List<CriteriaDetailsResponseDTO> criteriaList = new ArrayList<>();
         for(AmResult amResult : amResultCriteriaList){
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
