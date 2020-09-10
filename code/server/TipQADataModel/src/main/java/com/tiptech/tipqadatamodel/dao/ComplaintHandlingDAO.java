@@ -1,4 +1,4 @@
-// LINT_TAG AC1C629411DB5BDEBFAB15481873FF4A614647CFAB3C3AA641D5B09834D05A1D
+// LINT_TAG F85CD0E2E5246253FAD84D45FFA4126AE4D77B6E0CFB519F9651B5974AC825B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1091,7 +1091,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
     }
 
     public List<ChListDTO> queryChList(List<String> buList, String customer, List<String> chTypesViewable,
-                                       QueryOptionsDTO qOptions) {
+                                       QueryOptionsDTO qOptions, int limit) {
         List<ChListDTO> response = new ArrayList<>();
 
         Session session = sessionFactory.getCurrentSession();
@@ -1214,6 +1214,9 @@ public class ComplaintHandlingDAO extends BaseDAO {
         logger.debug(sql.toString());
 
         NativeQuery query = session.createNativeQuery(sql.toString());
+        if(limit > 0L) {
+            query.setMaxResults(limit);
+        }
 
         query.setParameterList("buList", buList);
         query.setParameterList("typeList", chTypesViewable);

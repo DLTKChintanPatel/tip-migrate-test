@@ -1,10 +1,12 @@
-// LINT_TAG D542C3C2859F424D699F849F25D1303631E858BDFA3DA7E990F2C922150FF627
+// LINT_TAG D84902CD7970A6083D5C337EF8B62654FC39F1F32DA6927B49D2807C20F82166
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
@@ -12,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.IPInspectionListDTO;
@@ -44,6 +47,9 @@ public class IPInspectionListingService {
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
     
     @Autowired
     private InspectionDAO inspectionDAO;
@@ -257,6 +263,13 @@ public class IPInspectionListingService {
     public InspectListResponseDTO queryIPInspectList(QueryRequestDTO req) throws Throwable {
         InspectListResponseDTO response = new InspectListResponseDTO();
 
+        GSetup setup = gSetupDAO.getGSetup();
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
+
         IpPwadmin ipPwadmin = securityDAO.getIpPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit() );
         
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
@@ -328,13 +341,21 @@ public class IPInspectionListingService {
             qOptions.getCriteria().add(sb.toString());
         }
         
-        List<IPInspectRecord> tlist = inspectionDAO.queryIpList(buList, qOptions, req.getrStatus());
+        List<IPInspectRecord> tlist = inspectionDAO.queryIpList(buList, qOptions, req.getrStatus(), maxplus);
+        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
         
         List<IPInspectRecord> reslist = new ArrayList<>();
         for(IPInspectRecord rec : tlist) {
             if(!exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
                 reslist.add(rec);
             }
+        }
+
+        while (max > 0 && reslist.size() > max) {
+            reslist.remove(max);
         }
         
         response.setRecords(reslist);

@@ -1,4 +1,4 @@
-// LINT_TAG 5E7496193C5E4FD6727EE3431C42682F96BF7205B4281618CD10EF1AFD3A3AEF
+// LINT_TAG 32B57DA1EE1EE3E06902324A6007733C7E04C6D4565FD0C8A76F5C8AC7E6A08A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -101,6 +101,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -139,7 +140,9 @@ public class ReceivingInspectionController {
         } catch (Throwable e) {
             response = new RIListResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG FBE7734AE8C49FE4344CE0A36CA91C24BFB4F6A540422CD6F1ED25CBB951D747
+// LINT_TAG B4E4A311DA418AE83D2636E9B6B6351015CE346FD11127211179DD671D635130
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
@@ -7,16 +7,17 @@ import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
@@ -36,8 +37,6 @@ import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
@@ -45,13 +44,14 @@ import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import org.junit.AfterClass;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockHttpServletRequest;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *
@@ -66,7 +66,7 @@ public class CorrectiveActionControllerTest {
     private final String expHTTPCode = "500";
 
     private final String testQueryCAList = "testQueryCAList";
-    private final String testGetCAList = "testGetCAList";
+    //private final String testGetCAList = "testGetCAList";
     private final String testGetCAApprovalsList = "testGetCAApprovalsList";
     private final String testGetCA = "testGetCA";
     private final String testGetCaTypes = "testGetCaTypes";
@@ -164,7 +164,7 @@ public class CorrectiveActionControllerTest {
      * Test of getCAList method, of class CorrectiveActionController.
      */
     //@Ignore
-    @Test
+    /*@Test
     public void testGetCAList() {
         try {
             //Arrange
@@ -181,13 +181,13 @@ public class CorrectiveActionControllerTest {
         } catch (AssertionError e) {
             fail(testGetCAList + nullRequest + testFailed + e);
         }
-    }
+    }*/
 
     /**
      * Test of getCAList method, of class CorrectiveActionController.
      */
     //@Ignore
-    @Test
+    /*@Test
     public void testGetCAList_EmptyRequest() {
         try {
             //Arrange
@@ -205,7 +205,7 @@ public class CorrectiveActionControllerTest {
         } catch (AssertionError e) {
             fail(testGetCAList + emptyRequest + testFailed + e);
         }
-    }
+    }*/
 
     /**
      * Test of getCAApprovalsList method, of class CorrectiveActionController.

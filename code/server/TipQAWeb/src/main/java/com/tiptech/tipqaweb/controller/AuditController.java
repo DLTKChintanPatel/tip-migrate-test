@@ -1,4 +1,4 @@
-// LINT_TAG 526130DAA5E74DADE9B6B02AD6BB9D480C900313B823C15C896E5F76CC842E70
+// LINT_TAG 623A04285458899E876B204A499DAB65679A29E3DFC8C1D7CF53DF23796A2A07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,6 +118,7 @@ import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -207,7 +208,9 @@ public class AuditController {
             response = new AuditListResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

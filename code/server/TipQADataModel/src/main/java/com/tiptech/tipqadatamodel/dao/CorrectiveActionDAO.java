@@ -1,4 +1,4 @@
-// LINT_TAG 713002D1A3396E1AA3B91C5801313505DB67C621D0B1AEBEF9C921984E757DD0
+// LINT_TAG 31CB9F8660D163BB99B8629AC1DC7876C3E05E734B317C6089712DB788773871
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -584,7 +584,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     }
     
-    public List<CAListResultDTO> getCAList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> caTypes, QueryOptionsDTO qOptions) {
+    public List<CAListResultDTO> getCAList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> caTypes, QueryOptionsDTO qOptions, int limit) {
 
         List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
         List<SelectDTO> selects = qOptions.getSelects();
@@ -777,6 +777,10 @@ public class CorrectiveActionDAO extends BaseDAO {
 
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
+            if(limit > 0L) {
+                query.setMaxResults(limit);
+            }
+
             if (suppliers != null && !suppliers.isEmpty() ) {
                 query.setParameterList("caSupplier", suppliers);
             }

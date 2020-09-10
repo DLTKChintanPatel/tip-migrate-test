@@ -1,4 +1,4 @@
-// LINT_TAG 3BA8F47C28F518F294E65AE561DBDCD14016D2ECE4AA7B9F91536806E0F60B8
+// LINT_TAG 7365BCCAB18CC2FA8758C715D7AB3C7F47492C4AF1B5B530FE5C25ABACE26D07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,23 +51,12 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
-import java.util.Map;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
@@ -77,6 +66,18 @@ import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -199,7 +200,7 @@ public class AuditDAO extends BaseDAO{
         sql.append("   AND (AM_RECORD.BUSINESS_UNIT = :businessUnit)");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("amSn", amSn);
         query.setParameter("businessUnit", businessUnit);
         Object[] response = (Object[]) query.uniqueResult();
@@ -284,7 +285,7 @@ public class AuditDAO extends BaseDAO{
         String sql = " SELECT CA_TYPE FROM AM_TYPE_CA_TYPE_REL WHERE AM_TYPE = :amType AND BUSINESS_UNIT = :businessUnit";
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql);
+        NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("amType", amType);
         query.setParameter("businessUnit", businessUnit);
         
@@ -678,7 +679,7 @@ public class AuditDAO extends BaseDAO{
                 + "BUSINESS_UNIT = :businessUnit \n"
                 + "AND R_STATUS = 'A' ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);           
         List<Object[]> queryResponse = query.list();
         List<String> response = new ArrayList<String>();
@@ -769,7 +770,7 @@ public class AuditDAO extends BaseDAO{
         
         Session session = sessionFactory.getCurrentSession();
         
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         if(limit > 0L) {
             query.setMaxResults(limit);
         }
@@ -913,7 +914,7 @@ public class AuditDAO extends BaseDAO{
             
             Session session = sessionFactory.getCurrentSession();
             System.out.println(sql.toString());
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             if(suppliers.isEmpty()){
                 suppliers.add("");
             }
@@ -1038,7 +1039,7 @@ public class AuditDAO extends BaseDAO{
         sql.append(" ORDER BY AM_COMM_CRIT.CRIT_REV desc \n");
         
          Session session = sessionFactory.getCurrentSession();
-         SQLQuery query = session.createSQLQuery(sql.toString());
+         NativeQuery query = session.createNativeQuery(sql.toString());
         
         if(!StringHelper.isNullorEmpty(critCode)){
            query.setParameter("critCode", critCode);
@@ -1095,7 +1096,7 @@ public class AuditDAO extends BaseDAO{
 //        sql.append("order by ama.crit_code_order ");
 //        
 //        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sql.toString())
+//        NativeQuery query = session.createNativeQuery(sql.toString())
 //                .addScalar("AM_AUDIT_TO_CRIT_PK", StandardBasicTypes.LONG)
 //                .addScalar("AUDIT_TYPE_CODE", StandardBasicTypes.STRING)
 //                .addScalar("CRIT_CODE", StandardBasicTypes.STRING)
@@ -1293,7 +1294,7 @@ public class AuditDAO extends BaseDAO{
                 + " WHERE (R_STATUS = :rStatus) AND (BUSINESS_UNIT IN (:businessUnits)) \n"
                 + " ORDER BY PF_CODE ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("rStatus", "A");
         query.setParameterList("businessUnits", businessUnits);
         List<Object[]> queryResult = query.list();
@@ -1336,7 +1337,7 @@ public class AuditDAO extends BaseDAO{
                 "         AND (AM_COMM_CRIT.BUSINESS_UNIT IN (:businessUnits))\n" +
                 "ORDER BY MyOrder");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("critCode", critCode);
         query.setParameter("amsn", amsn);
         query.setParameterList("businessUnits", businessUnits);
@@ -1408,7 +1409,7 @@ public class AuditDAO extends BaseDAO{
                     "        FROM AM_AUDIT_TO_PN\n" +
                     " WHERE AMSN = :amsn AND BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("amsn", amSn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResponse = query.list();
@@ -1442,7 +1443,7 @@ public class AuditDAO extends BaseDAO{
         
                     
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString()).addScalar("C", StandardBasicTypes.LONG);
+        NativeQuery query = session.createNativeQuery(sql.toString()).addScalar("C", StandardBasicTypes.LONG);
         query.setParameter("atc", auditTypeCode);
         query.setParameter("businessUnit", bu);
         long result = (Long) query.uniqueResult();
@@ -1774,7 +1775,7 @@ public class AuditDAO extends BaseDAO{
            
             Session session = sessionFactory.getCurrentSession();
             System.out.println(sql.toString());
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             if(!isNull(request.getAmSn()) && request.getAmSn() != 0){
                 query.setParameter("amSn", request.getAmSn());
             }
@@ -2160,7 +2161,7 @@ public class AuditDAO extends BaseDAO{
          sql.append("AND BUSINESS_UNIT = :businessUnit \n");
          
          Session session = sessionFactory.getCurrentSession();
-         SQLQuery query = session.createSQLQuery(sql.toString());
+         NativeQuery query = session.createNativeQuery(sql.toString());
             
          query.setParameter("amsn", amsn);
          query.setParameter("businessUnit", businessUnit);
@@ -2176,7 +2177,7 @@ public class AuditDAO extends BaseDAO{
          sql.append("AND BUSINESS_UNIT = :businessUnit \n");
          
          Session session = sessionFactory.getCurrentSession();
-         SQLQuery query = session.createSQLQuery(sql.toString());
+         NativeQuery query = session.createNativeQuery(sql.toString());
             
          query.setParameter("amsn", amsn);
          query.setParameter("businessUnit", businessUnit);
@@ -2407,7 +2408,7 @@ public class AuditDAO extends BaseDAO{
         }
          
          Session session = sessionFactory.getCurrentSession();
-         SQLQuery query = session.createSQLQuery(sql.toString());
+         NativeQuery query = session.createNativeQuery(sql.toString());
          
                   
         if(req.getAmSn()!= null){
@@ -2567,7 +2568,7 @@ public class AuditDAO extends BaseDAO{
         }
            
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("auditType", req.getAuditType());
@@ -2679,7 +2680,7 @@ public class AuditDAO extends BaseDAO{
         }
               
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("auditType", req.getAuditType());
@@ -2764,7 +2765,7 @@ public class AuditDAO extends BaseDAO{
         }
            
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("auditType", req.getAuditType());
@@ -3039,7 +3040,7 @@ public class AuditDAO extends BaseDAO{
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("auditType", req.getAuditType());
@@ -3216,7 +3217,7 @@ public class AuditDAO extends BaseDAO{
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("auditType", req.getAuditType());
@@ -3388,7 +3389,7 @@ public class AuditDAO extends BaseDAO{
         
  
          Session session = sessionFactory.getCurrentSession();
-         SQLQuery query = session.createSQLQuery(sql.toString());
+         NativeQuery query = session.createNativeQuery(sql.toString());
         
         if(!StringHelper.isNullorEmpty(critCode)){
            query.setParameter("critCode", critCode);
@@ -3530,7 +3531,7 @@ public class AuditDAO extends BaseDAO{
         }         
  
          Session session = sessionFactory.getCurrentSession();
-         SQLQuery query = session.createSQLQuery(sql.toString());
+         NativeQuery query = session.createNativeQuery(sql.toString());
         
         if(!StringHelper.isNullorEmpty(critCode)){
            query.setParameter("critCode", critCode);
@@ -3758,7 +3759,7 @@ public class AuditDAO extends BaseDAO{
         }
         sql.append(" ORDER BY AM_RECORD.AMSN ASC \n");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("businessUnitList", businessUnitList);
         

@@ -1,4 +1,4 @@
-// LINT_TAG 1911BAA41FE9B2556ED25DFC6FD229CA0C52240A3D802EFB5B05C7783E7CD73A
+// LINT_TAG 5B34C7A49B1014B56E1277A18C2A98AD82A8A5A133F6CE6C6632B847DD6FB0C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -703,10 +703,7 @@ public class DMDocumentDAO extends BaseDAO {
 
     }
     
-    public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions) {
-        return getDmDocumentList(buList, dmTypes, qOptions, null);
-    }
-    public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions, List<String> supplierList) {
+    public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions, List<String> supplierList, int limit) {
 
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -838,6 +835,10 @@ public class DMDocumentDAO extends BaseDAO {
         logger.debug(sql.toString());
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
+        if(limit > 0L) {
+            query.setMaxResults(limit);
+        }
+
         query.setParameterList("dmTypes", dmTypes);
         query.setParameterList("buList", buList);
 
