@@ -11,6 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
+DECLARE @zcnt int
 DECLARE @cht CURSOR;
 DECLARE @lastBu NVARCHAR(3);
 DECLARE @lastType NVARCHAR(2);
@@ -34,9 +35,15 @@ Begin
 	-- ----------------------------------------------------------------------
 		  
 	BEGIN
-        set @cnt = 0;
-        set @lastBu = '';
-        set @lastType = '';
+      set @cnt = 0;
+      set @lastBu = '';
+      set @lastType = '';
+      set @zcnt = 0;
+      
+      select @cnt = count(1) from Z_GLOBAL_ID where name = 'CH_TYPE_KEY';
+      if @cnt < 1
+      BEGIN
+
         
 		SET @cht = CURSOR FOR
 			select BUSINESS_UNIT, CH_TYPE, CH_TYPE_PK FROM CH_TYPE ORDER BY BUSINESS_UNIT, CH_TYPE
@@ -64,6 +71,9 @@ Begin
         
         set @cnt += 1;
         INSERT INTO Z_GLOBAL_ID VALUES ('CH_TYPE_KEY', @cnt);
+        
+      END
+      
 	END
 
 	-- ----------------------------------------------------------------------
