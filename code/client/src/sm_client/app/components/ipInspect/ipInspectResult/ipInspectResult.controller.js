@@ -913,7 +913,7 @@ class IpInspectResultController extends IpInspectController {
         $log.info( "completionsClick openQuantity: ", this.quantities.openQuantity );
         if ( this.quantities.openQuantity < 1 ) {
             if (ignoreRequiredToolValidation || this.domain.ipSetup.toolNumbersEntered === 'N'
-                    || this.validateRequiredTools()) {
+                || this.validateRequiredTools(false)) {
                 if ( this.completionValidations() == true ) {
                     //check Open nc's then save
                     this.checkOpenNc();
@@ -929,30 +929,67 @@ class IpInspectResultController extends IpInspectController {
     }
 
     //Validate required tools usage
-    validateRequiredTools() {
+    validateRequiredTools(warnContinue) {
         let isValid = true;
+        let toolNumberReqiureValid = true;
         let ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
         let critRequiredTools = angular.copy(this.domain.inspectDetails.critRequiredTools);
         let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
-        this.reqToolSatisfied(ipToolUsageData, critRequiredTools, specificCriteriaList);
-        let unSatisfiedRequiredTools = critRequiredTools.filter(item => item.req_satisfied == false);
-        if (unSatisfiedRequiredTools.length > 0) {
-            let criteriaCodes = unSatisfiedRequiredTools.map(item => item.critCode).join(", ");
-            if (this.domain.ipSetup.toolNumbersEntered == 'P') {
-                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
-                warningMessage = warningMessage.replace("%1%", criteriaCodes);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (this.domain.ipSetup.toolNumbersEntered == 'M') {
-                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
-                warningMessage = warningMessage.replace("%1%", criteriaCodes);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                    .then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.completionsClick(true);
+
+        if (!warnContinue) {
+            this.critListMessage = "";
+            this.warnMessage = "";
+            let validateToolsEntered = this.domain.ipSetup.toolNumbersEntered ? this.domain.ipSetup.toolNumbersEntered : null;
+            for (let i = 0; i < specificCriteriaList.length; i++) {
+                if (specificCriteriaList[i].toolNumbersRequired == "T") {
+                    let toolUsedCount = 0;
+                    for (let j = 0; j < this.inspectionData.ipToolUsageData.length; j++) {
+                        if (this.inspectionData.ipToolUsageData[j].critSn == specificCriteriaList[i].critSN) {
+                            toolUsedCount++;
                         }
-                    });
+                    }
+                    if (specificCriteriaList[i].minimumNumberToolsRequired && toolUsedCount < specificCriteriaList[i].minimumNumberToolsRequired) {
+                        //criteria.SerialNumber, in case we need to include the SN
+                        this.critListMessage += this.vari[0].CRITERIA_CODE + ": " + specificCriteriaList[i].critCode + ", " +
+                            this.vari[0].DESCRIPTION + ": " + specificCriteriaList[i].critDesc + "\n";
+                    }
+                }
             }
-            isValid = false;
+            if (this.critListMessage && validateToolsEntered) {
+                if (validateToolsEntered == "M") {
+                    this.warningMessage = this.vari[0].CRITERIA_MINIMUM_TOOLS_WARN;
+                    angular.element('#validateToolsWarnModal').modal("show");
+                } else if (validateToolsEntered == "P") {
+                    this.warningMessage = this.vari[0].CRITERIA_MINIMUM_TOOLS_PREVENT;
+                    angular.element('#validateToolsPreventModal').modal("show");
+                    // this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                }
+                toolNumberReqiureValid = false;
+                isValid = false;
+            }
+        }
+        
+        if (toolNumberReqiureValid) {
+            this.reqToolSatisfied(ipToolUsageData, critRequiredTools, specificCriteriaList);
+            let unSatisfiedRequiredTools = critRequiredTools.filter(item => item.req_satisfied == false);
+            if (unSatisfiedRequiredTools.length > 0) {
+                let criteriaCodes = unSatisfiedRequiredTools.map(item => item.critCode).join(", ");
+                if (this.domain.ipSetup.toolNumbersEntered == 'P') {
+                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
+                    warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (this.domain.ipSetup.toolNumbersEntered == 'M') {
+                    let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
+                    warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.completionsClick(true);
+                            }
+                        });
+                }
+                isValid = false;
+            }
         }
         return isValid;
     }
