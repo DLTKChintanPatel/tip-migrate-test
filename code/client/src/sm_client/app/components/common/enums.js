@@ -1,5 +1,5 @@
 
-// LINT_TAG 1E97896A9063F43D227CAD7C3E33793CB9751707A2C27089D88E63CDBBA9214F
+// LINT_TAG 6B30BEEAE4B4F220C26666CB7FAA4A8489298DC881653815377335F29BB75AF5
 'use strict';
 
 class Enums {
@@ -1385,6 +1385,10 @@ class Enums {
         this.HISTORY_ROUTE_CODE_GENERIC_NAME = "historyRouteCodeGenericName";
         this.HISTORY_OP_STEPS_GRID_CONTAINER = "historyOpStepsGridContainer";
         this.HISTORY_OP_STEPS_GENERIC_NAME = "historyOpStepsGenericName";
+
+        //APQ Process Report Type
+        this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "apqProcessReportTypeListGridContainer";
+        this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "apqProcessReportTypeListGridGenericName";
     }
 }
 

@@ -1,5 +1,5 @@
 
-// LINT_TAG 963E022468B61EAC7C25BF956D2084A9CB217E4312F6C2C6106855C12C00F81A
+// LINT_TAG 41967688DE639E648675F97AE118264884B411FE1C1B10B5B26D27DC5789B783
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8990,6 +8990,18 @@ class DataService {
 
     saveCustomElementDataForSr(params) {
         return this.doPut('sr/dataCapture/saveData', params);
+    }
+
+    getApqProcessReportList(params) {
+        return this.doPut('apq/getApqProcessReportList', params);
+    }
+
+    updateSaveApqProcessReportRecord(params) {
+        return this.doPut('apq/updateSaveApqProcessReportRecord', params);
+    }
+
+    deleteApqProcessReportRecord(params) {
+        return this.doPut('apq/deleteApqProcessReportRecord', params);
     }
 
     static factory($q, $http, restService) {

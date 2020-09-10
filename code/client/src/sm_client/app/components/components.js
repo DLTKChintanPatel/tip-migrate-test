@@ -1,4 +1,4 @@
-// LINT_TAG 45A154EAED42E258E8892C79366E39CA069BDF48B1E8CDAEEC6FC6E85AE34092
+// LINT_TAG FB10E01924F2A7F113393E1EB8001BF9A766A9DB1B43C2932E89D32D4D658A1C
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -31,6 +31,7 @@ import './serializedTestInspection/snModuleSetup/snProcReportType/snProcReportTy
 import './serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
+import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
 import './ncvoid/ncvoid';
@@ -250,6 +251,7 @@ export default angular.module('app.components', [
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',
+    apqProcessReportType.name,
     'app.ncreports',
     error.name,
     'angularjs-dropdown-multiselect',
