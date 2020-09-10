@@ -1,4 +1,4 @@
-// LINT_TAG A1B7931DE7018C7416E52B8E41F0C82FF241EEF94D431D14BDFE9093339FDA67
+// LINT_TAG B6163154E222445AF5116C6475C6E5758B65A9DACC007CBC133FEDE016215B0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -265,6 +265,8 @@ public class SupplierMasterDAO {
             sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 56
             sql.append("G_VENDOR_SITES.SITE_CODE");      // 57
         }
+
+        sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n");
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -323,6 +325,8 @@ public class SupplierMasterDAO {
             sql.append("AND ROWNUM <= 1) \n ");
         }
         sql.append(") SR_STAT \n");
+        sql.append(" INNER JOIN G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR_SITES.V_NUMBER ");
+        sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT \n");
 
         if (qOptions.getJoins() != null) {
             for (String join : qOptions.getJoins()) {
@@ -429,6 +433,9 @@ public class SupplierMasterDAO {
                 supplier.setSiteCode((String)item[57]);
                 startIndexForAdditionalFields = 58;
             }
+
+            supplier.setDateLastSurveyed((item[startIndexForAdditionalFields] != null) ? (Date) item[startIndexForAdditionalFields] : null);
+            startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
             
             getRatingInfo(supplier, buInfo);
             
