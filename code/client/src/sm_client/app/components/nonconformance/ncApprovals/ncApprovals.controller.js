@@ -1,4 +1,4 @@
-// LINT_TAG 93449A926D9BDD69A5634F1E7883734C180B6C27C331F17974AD6BEBA325C437
+// LINT_TAG E049674DD21AF42551224A64D5100C871710E97984C8FA40C83479F1594DAF09
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -533,6 +533,9 @@ class NcApprovalsController extends NonconformanceController {
                 if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
+                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                        this.warningMessage = data.message;
                         angular.element( '#warningMessNcAppr' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;

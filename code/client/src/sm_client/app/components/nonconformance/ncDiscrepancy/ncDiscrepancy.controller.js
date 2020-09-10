@@ -1,4 +1,4 @@
-// LINT_TAG 4F9A46EE95971067D77527F3959EBF2EFF39C7CCA66671B37702F93F93B02F2F
+// LINT_TAG BCA8D768284502B56ABAA38673945C408FA8B4D5FDFD4318A4113BEA214A1C24
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2060,6 +2060,9 @@ class ncDiscrepancyController extends NonconformanceController {
                                 this.processToNextStatus(isAutoClose);
                             }
                         });
+                    } else if (data.message && data.message.includes(self.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                        self.warningMessage = data.message;
+                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                     } else {
                         self.warningMessage = self.vari[0][data.message];
                         if ( !self.warningMessage ) {

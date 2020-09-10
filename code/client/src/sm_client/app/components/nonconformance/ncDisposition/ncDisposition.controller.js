@@ -1,4 +1,4 @@
-// LINT_TAG D20714D022A12FAD0B99FBB0AA050A938F12A5AEA26589507EA3F2E77024286C
+// LINT_TAG 10B9F7D966324E60507175D844A4977E53D004BC5372AC159E0A149F2D1ECBE8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2322,6 +2322,9 @@ class ncDispositionController extends NonconformanceController {
                         self.warningMessage = self.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     }
                     //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                    self.displayErrorMessage(self.warningMessage);
+                } else if (data.message && data.message.includes(self.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                    self.warningMessage = data.message;
                     self.displayErrorMessage(self.warningMessage);
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
