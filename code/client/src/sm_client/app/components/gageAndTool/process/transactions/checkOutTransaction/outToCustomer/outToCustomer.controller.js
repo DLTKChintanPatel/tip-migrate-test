@@ -1,10 +1,11 @@
-// LINT_TAG 6BAB86D1335861B7696D8C5521A46A528BAE9542AB22B0F0FD18D06E74D1D3DB
+// LINT_TAG 8D17D26FCEB1A49DDAB3F77DEEDE4EF98FB6EEA2782BA418DB47B3BC8F67B157
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
 import { openCustomerFindForm } from '../../../../../common/customerFindForm/customerFindForm.controller';
 import { openContractFindForm } from '../../../../../common/contractFindForm/contractFindForm.controller';
 import { openProgramFindForm } from '../../../../../common/programFindForm/programFindForm.controller';
+import { showInfoDrilldown } from '../../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class OutToCustomerController extends CheckOutTransactionController {
     constructor(checkOutTransactionService, dataService, $state, checkOutTransactionDomain,
@@ -115,6 +116,17 @@ class OutToCustomerController extends CheckOutTransactionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit":   this.userData.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown(this, caption, params);
+        }
     }
 }
 
