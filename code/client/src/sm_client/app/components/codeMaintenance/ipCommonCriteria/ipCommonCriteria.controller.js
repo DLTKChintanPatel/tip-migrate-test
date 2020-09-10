@@ -1,10 +1,10 @@
-// LINT_TAG 892522880C0EECAE12272ED7D9E0DB0A34ADDDA2252BB7832572C161EA81BB1F
+// LINT_TAG 7B8514BCF2D75E4C0634AF9D8EB26621D6B1DE18EADA218AB2B102026FD4C071
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class IpCommonCriteriaController extends ComponentController {
-    constructor ( name, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout) {
+    constructor ( name, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super( name, dataService, $state, $q, $scope );
         this.domain = ipcommoncriteriadomain;
         this.ipCommonCriteriaService = ipCommonCriteriaService;
@@ -16,6 +16,7 @@ class IpCommonCriteriaController extends ComponentController {
         this.domain.requiredToolsList = [];
         this.domain.requiredToolChanged = false;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService =  messageDialogBoxService;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -55,6 +56,7 @@ class IpCommonCriteriaController extends ComponentController {
         this.updateButtons();
         this.updateHeaderInfo( record );
         this.updateTextRevision();
+        this.checkCustomTolerance();
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
@@ -146,6 +148,7 @@ class IpCommonCriteriaController extends ComponentController {
 
     createNewCrit () {
         this.domain.doCreateNew = true;
+        this.displayToleranceWarning = false;
         this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
         this.$state.go('app.ipcommoncriteria.ipcommoncriteriadetail');
     }
@@ -287,7 +290,68 @@ class IpCommonCriteriaController extends ComponentController {
                 return;
             }
             this.domain.userAcceptedWarnings = [];
-            return this.saveDataToDb();
+            this.checkCustomTolerance(true);
+        }
+    }
+
+    checkCustomTolerance(saveToDb) {
+        let record = {};
+        if (saveToDb == true || (this.domain.modifiedCritRecord && this.domain.modifiedCritRecord.toleranceType)) {
+            record = this.domain.modifiedCritRecord;
+        } else {
+            record = this.domain.selectedListRow;
+        }
+        if (record.toleranceType == "C") {
+            if (!this.domain.customDataEdited) {
+                let params = {
+                    "moduleFk":   record.ipCommCritPk,
+                    "moduleRev":  record.critRev,
+                    "moduleName": "IPC",
+                };
+                if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+                    return this.dataService.getAllCustomElements(params).then(data => {
+                        let message = data.data.message;
+                        if (message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (!data.data.elements || data.data.elements.length == 0) {
+                                this.customToleranceWarning(saveToDb, false, record);
+                            } else {
+                                this.customToleranceWarning(saveToDb, true, record);
+                            }
+                        }
+                    });
+                } else {
+                    this.customToleranceWarning(saveToDb, false, record);
+                }
+            } else {
+                this.customToleranceWarning(saveToDb, true, record);
+            }
+        } else {
+            this.customToleranceWarning(saveToDb, true, record);
+        }
+    }
+
+    customToleranceWarning(saveToDb, hasElement, record) {
+        if (hasElement) {
+            if (saveToDb) {
+                this.saveDataToDb();
+            }
+            this.displayToleranceWarning = false;
+        } else {
+            this.displayToleranceWarning = true;
+            if (saveToDb && record.isApprovedByModified && record.isApprovedByModified == 'T') {
+                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (saveToDb) {
+                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveDataToDb();
+                        }
+                    });
+            }
         }
     }
 

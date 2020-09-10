@@ -1,4 +1,4 @@
-// LINT_TAG 9F1273F0E873C170668FDE27BBD23AB8A87F65A25A41F7BC50FC096F0E5F707B
+// LINT_TAG 15A38DC8A26FADD4D35965FB7CD495F5B02163BB0068500E00BC85E0039D5238
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -658,6 +658,9 @@ class ncClosureController extends NonconformanceController {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL);
                         angular.element('#warningMess').modal('show');
+                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                        this.ncScope.$emit("SET_WARNING_MESS", data.message);
+                        angular.element( '#warningMess' ).modal( 'show' );
                     } else {
                         this.userAcceptedAllWarnings = false;
                         this.warningMessage = this.vari[0][data.message];
