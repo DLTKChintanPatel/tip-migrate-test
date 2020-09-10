@@ -1,4 +1,4 @@
-// LINT_TAG 1B1FD2250B0CBD56581F7A59EF1142C87B875F50E96118B4C14A2ED488EC9EC9
+// LINT_TAG 468A6133D04288728E35665C9E79E54504960D60DAD872D590E8F3CCFD4B484F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2813,6 +2813,17 @@ public class CorrectiveActionService extends BaseDAO {
                 && !userAcceptedWarnings && isNullorEmpty(aCorrect.getCustomerCanumber())) {
             validation = ValidationType.Lookup;
             fails.put("customerCanumber", validation.getText());
+        }
+
+        boolean validateNewCaRecord = (!userAcceptedWarnings && "NEW".equals(aCorrect.getCaStatus()));
+        if (validateNewCaRecord && "MP".contains(aType.getCustDueDateValidate()) && aCorrect.getCustomerDueDate() == null) {
+            validation = "M".equals(aType.getCustDueDateValidate()) ? ValidationType.Lookup : ValidationType.Validation;
+            fails.put("customerDueDate", validation.getText());
+        }
+
+        if (validateNewCaRecord && "MP".contains(aType.getDateSubmitToCustValidate()) && aCorrect.getDateSubmitToCust() == null) {
+            validation = "M".equals(aType.getDateSubmitToCustValidate()) ? ValidationType.Lookup : ValidationType.Validation;
+            fails.put("dateSubmitToCust", validation.getText());
         }
 
 //        validation = ValidationType.fromString(aType.getWoValidate());
