@@ -1,4 +1,4 @@
-// LINT_TAG ADCF2D21FA24528694A68B632F8AECFC6D74F7003948470AC55A19C3972B5D1A
+// LINT_TAG E5468497E0FC6623FF594A17553B1F4D6B0633D507D2195C3AC09980469B0B68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,7 +100,7 @@ public class TipQaCommodityAgent implements TipQaCommodity {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Commodity interface to staging",true);
-            response = interfaceSAPToTipQaDAO.processAgentCommodity(agentInfo, commodity, logId);
+          //  response = interfaceSAPToTipQaDAO.processAgentCommodity(agentInfo, commodity, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface to staging",true);
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);

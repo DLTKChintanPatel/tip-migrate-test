@@ -1,4 +1,4 @@
-// LINT_TAG 74DA355224A55BF8337995655E007A3F0799323E45EE61E2250A6F473517C09F
+// LINT_TAG B50F2788E8C2B213A8E412A4E25FFA34645DD509255FAAFA20A18161609DCF99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,8 +20,8 @@ public class SAPOptions {
     @JsonProperty("SAPSystems")
     public List<SAPSystems> sapSystems;
 
-    @JsonProperty("CurrentSystem")
-    public String currentSystem;
+    @JsonProperty("CurrentSystemId")
+    public int currentSystemId;
 
     @JsonProperty("OverwriteSettings")
     public List<OverwriteSettings> overwriteSettings;
@@ -40,5 +40,8 @@ public class SAPOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
-    
+
+    @JsonProperty("plantCodes")
+    public String plantCodes;
+
 }

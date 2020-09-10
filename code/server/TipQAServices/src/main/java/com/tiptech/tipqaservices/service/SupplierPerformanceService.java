@@ -1,4 +1,4 @@
-// LINT_TAG BC6CC3F0FF8FF86E6FE63CD770181697EE9F6578284AA2C90A4942DC09931A58
+// LINT_TAG 255346694B3376D61E23A97ED1AE3338823996F82D5113AEB3C7EA48DDCAA976
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,9 +78,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
-import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -169,7 +166,19 @@ public class SupplierPerformanceService {
     
     @Autowired
     private AgentLog agentLog;
-            
+
+    private static <T> List<T> makeUniqueList(List<T> list) {
+        List<String> uniqueStrings = new ArrayList<>();
+        List<T> uniqueList = new ArrayList<>();
+        for(T item : list) {
+            if(!uniqueStrings.contains(item.toString())) {
+                uniqueList.add(item);
+                uniqueStrings.add(item.toString());
+            }
+        }
+        return uniqueList;
+    }
+
     private List<SpSupplierSearch> getSupplierCollection(SupplierPerformanceRequestDTO request,
             List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth) {
 
@@ -224,15 +233,16 @@ public class SupplierPerformanceService {
             }
         }
         logger.debug("distinctSupplier1: "+nonNullSuppliers.size());
-        List<SpSupplierSearch> distinctSuppliers = nonNullSuppliers.stream().filter(distinctByKey(s -> s.toString())).collect(Collectors.toList());
+        List<SpSupplierSearch> distinctSuppliers = makeUniqueList(nonNullSuppliers);
         logger.debug("distinctSupplier2: "+nonNullSuppliers.size());
         return distinctSuppliers;
     }
-    
-    private static <T> Predicate<T> distinctByKey(Function<? super T, Object> keyExtractor) {
-        Map<Object, Boolean> map = new ConcurrentHashMap<>();
-        return t -> map.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
-    }
+
+// I am not sure how this was ever supposed to work. -tab
+//    private static <T> Predicate<T> distinctByKey(Function<? super T, Object> keyExtractor) {
+//        Map<Object, Boolean> map = new ConcurrentHashMap<>();
+//        return t -> map.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
+//    }
     
     public SupplierPerformanceResponseDTO calculateSupplierRating(SupplierPerformanceRequestDTO request) throws Exception {
         

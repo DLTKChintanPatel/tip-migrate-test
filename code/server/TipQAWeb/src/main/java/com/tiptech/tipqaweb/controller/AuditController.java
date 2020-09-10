@@ -1,4 +1,4 @@
-// LINT_TAG 28E624BA6496CC966C829C664545BC1329295BFA70B2C5F0B0BE599DB1E896FD
+// LINT_TAG 526130DAA5E74DADE9B6B02AD6BB9D480C900313B823C15C896E5F76CC842E70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -213,7 +213,7 @@ public class AuditController {
     }
     
     // TODO Remove
-    @RequestMapping(value = "/audit/getAuditList", method = RequestMethod.PUT)
+    /*@RequestMapping(value = "/audit/getAuditList", method = RequestMethod.PUT)
     public @ResponseBody AuditListResponseDTO getAuditList(){
         AuditListResponseDTO response = null;
         try {
@@ -227,7 +227,7 @@ public class AuditController {
             response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
-    }
+    }*/
     
     @LoggableProcessScreen
     @RequestMapping(value = "/audit/getAuditResult", method = RequestMethod.PUT)

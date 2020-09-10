@@ -1,4 +1,4 @@
-// LINT_TAG B4053952D5F8008146E63CE2B2D27C3872B300A70B347E3907DF2C995CA99E68
+// LINT_TAG B125A5F069AAC341D2892B675ECCD8F44F114ED0D59B660CA26E658107B4146B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.MrpVersionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RefreshSendAndCompleteResponseAndBUDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SAPAgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -48,6 +49,7 @@ import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
 import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceDeltekToTipQaService;
+import com.tiptech.tipqaservices.service.InterfaceSAPToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService;
 import com.tiptech.tipqaservices.service.InterfaceService;
 import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
@@ -109,6 +111,9 @@ public class InterfaceController {
 
     @Autowired
     ProcessAgentService processAgentService;
+
+    @Autowired
+    InterfaceSAPToTipQaService interfaceSAPToTipQaService;
     
     @RequestMapping(value = "/interface/getProfile", method = RequestMethod.PUT)
     public @ResponseBody
@@ -211,6 +216,20 @@ public class InterfaceController {
             if (request != null && request.validate()) {
                 response = interfaceService.testDbConnection(request);
             }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.toString());
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "/interface/testRestConnection", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO testRestConnection(@RequestBody RestConnectionRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            response = interfaceService.testRestConnection(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -463,6 +482,9 @@ public class InterfaceController {
                 } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())
                         && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue())) {
                     processHandlerService = interfaceToTipQaService;
+                } else if(request.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())
+                        && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
+                    processHandlerService = interfaceSAPToTipQaService;
                 }
 
                 processAgentService.processAgentRunOnce(request, processHandlerService);
