@@ -1,4 +1,4 @@
-// LINT_TAG 6EA0FEA742D156F131DEAA9FDA3D22A8DF740064C1E3B58CB64F1F01EF05CA09
+// LINT_TAG 3A43E59E1ED26A985B94A89651C133D5ED96987213B4F4F19772A31B5F800B26
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -334,6 +334,7 @@ class CorrectiveActionFindFormController {
 
     partNumberFindFormGridClickOK(rows) {
         this.findForm.partNumber = this.singleValueFromArray(rows, 'partNumber');
+        this.findForm.partCriticalityCode = this.singleValueFromArray(rows, 'partCriticalityCode');
         this.handleOK('partNumberQuery');
     }
 

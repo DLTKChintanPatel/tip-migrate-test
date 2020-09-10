@@ -99,7 +99,7 @@ class ChVoidComplaintQueryController extends ChVoidComplaintController {
 
     selectAllOpenStatus() {
         if (this.domain.toggleBtn == 1) {
-            this.domain.queryData.selectedStatus = ["NEW", "WC", "WE", "WCA", "WA", "WCL"];
+            this.domain.queryData.selectedStatus = ["NEW", "WE", "WCA", "WA", "WCL"];
             this.domain.toggleBtn = 0;
         } else {
             this.domain.queryData.selectedStatus = [];

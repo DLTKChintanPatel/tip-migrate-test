@@ -1,4 +1,4 @@
-// LINT_TAG 3F1DF3724602E62FD75E82992F6BAC09373F9FC6E257A88ADB0C81879C78485E
+// LINT_TAG D20714D022A12FAD0B99FBB0AA050A938F12A5AEA26589507EA3F2E77024286C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3154,6 +3154,10 @@ class ncDispositionController extends NonconformanceController {
                     self.isFirstLoad = true;
                 }
                 self.enableDisableFields();
+
+                if (!this.canEditThisRecord(this.ncRecord)) {
+                    this.setScreenViewOnly(false);
+                }
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked

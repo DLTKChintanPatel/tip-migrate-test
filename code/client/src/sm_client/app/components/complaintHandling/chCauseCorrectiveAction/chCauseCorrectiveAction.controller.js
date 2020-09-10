@@ -1,4 +1,4 @@
-// LINT_TAG 4966BBE9DE491363B8DD7A483BAB06D7E632A718F30C1B6C86CE2A9A6CA0073C
+// LINT_TAG 26158F1686ED349C11C1DEAD8C03EE1F5273784C83A1BB2AB7D8E5AB5C9FEA2
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -977,6 +977,10 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                     if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) ) ) {
                         this.setScreenViewOnly();
                     }
+                }
+
+                if (!this.canEditThisRecord(this.chRecord)) {
+                    this.setScreenViewOnly();
                 }
 
                 if (this.chRecord && this.chRecord.chsn > 0) {

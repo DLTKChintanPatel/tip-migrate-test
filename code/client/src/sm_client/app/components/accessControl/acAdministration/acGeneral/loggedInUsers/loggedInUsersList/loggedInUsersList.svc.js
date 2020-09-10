@@ -1,4 +1,4 @@
-// LINT_TAG A3B85D3A425798B1B6B884F1B27EDB61713B6D5BB532170391DA33B7E65FA3B8
+// LINT_TAG F109E9A607BBF86028FC105459330EE3385CC742AEF01BB7C2AAB4F2420C4A33
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,16 @@ class loggedInUsersListListService {
                 "alignment": "center",
                 "dataField": 'loginId',
                 "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": "center",
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": "center",
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
             },
             {
                 "alignment": "center",

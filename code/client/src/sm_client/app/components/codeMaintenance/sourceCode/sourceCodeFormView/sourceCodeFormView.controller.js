@@ -30,6 +30,16 @@ class SourceCodeFormViewController extends SourceCodeController {
         });
     }
 
+    isFieldReadOnly() {
+        return this.domain.screenReadOnly ||
+            (this.domain.newRecord == false &&
+                (this.objectIsEmpty(this.domain.currentSelectedRecord) ||
+                    this.domain.currentSelectedRecord.rstatus != 'A' ||
+                    this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
+                )
+            );
+    }
+
     getNewSourceCodeRecord() {
         return {
             "businessUnit": this.userData.businessUnit,

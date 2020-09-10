@@ -1,4 +1,4 @@
-// LINT_TAG 7D080396AF2EDDA15BF3A49E1EA93BE94F88355E37DE00C263147AD95797C6
+// LINT_TAG 24F120269BFDCA34CC35914B725E1170F2E74AC6E4DBCA8E61AA405EE9263231
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2666,6 +2666,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 this.enableDisableFields();
                 $('#commentsText').attr('contenteditable', !this.lookUpUIElementById["commentsText"].isReadOnly);
                 $('#eventProblemDescription').attr('contenteditable', !this.lookUpUIElementById["eventProblemDescription"].isReadOnly);
+
+                if (!this.canEditThisRecord(this.chRecord)) {
+                    this.setScreenViewOnly();
+                }
+
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
                         if (!this.objectIsEmpty(data)) {

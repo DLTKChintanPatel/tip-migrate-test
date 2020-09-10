@@ -1,4 +1,4 @@
-// LINT_TAG F3068D5B8C64680654B4235A90279181C3F89ABE12FBD7C12F4BE8E7DBAE6DFA
+// LINT_TAG 4F9A46EE95971067D77527F3959EBF2EFF39C7CCA66671B37702F93F93B02F2F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2762,6 +2762,10 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.creatingNC = true;
                         this.clickAdd();
                     }
+                }
+
+                if (!this.canEditThisRecord(this.ncRecord)) {
+                    this.setScreenViewOnly(false);
                 }
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {

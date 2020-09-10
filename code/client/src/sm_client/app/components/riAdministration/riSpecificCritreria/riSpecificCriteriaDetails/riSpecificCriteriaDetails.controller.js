@@ -1,4 +1,4 @@
-// LINT_TAG 65701C4D46289C8177F062AD21B963634040B8BE4D92D08706F9B3C343508725
+// LINT_TAG ED493196F00F8A303554428139F2F2F385F8ECF811A3D19849F6FC1AB7676E86
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -389,10 +389,19 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
+                this.critRecord.allowAttributeSpecs = 'F';
+                this.critRecord.machineCapable = 'F';
+                this.resetMachineData(this.critRecord);
             }
         }
 
         this.dataChanged();
+    }
+
+    resetMachineData(rec) {
+        rec.machineDataTestName = null;
+        rec.machineDataRetrievalMethod = "S";
+        rec.machineDataDeviceId = null;
     }
 
     loadDescriptionListsData () {
@@ -825,6 +834,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     setDfltMachineDataTestName() {
         if (this.critRecord && this.isNullOrEmpty(this.critRecord.machineDataTestName) && this.critRecord.machineCapable == "T") {
             this.critRecord.machineDataTestName = ( !this.isNullOrEmpty(this.critRecord.critCode) && !this.isNullOrEmpty(this.critRecord.critSn) ) ? this.critRecord.critCode + " - " + this.critRecord.critSn : "";
+        } else if (this.critRecord && this.critRecord.machineCapable != "T") {
+            this.resetMachineData(this.critRecord);
         }
         this.dataChanged();
     }

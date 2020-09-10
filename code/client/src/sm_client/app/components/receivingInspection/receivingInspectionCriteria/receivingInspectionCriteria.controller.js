@@ -1,4 +1,4 @@
-// LINT_TAG 33770C8C7253E101F0E60E9757CB77FDA1DDB09E09B46F5FAC54BAD9979E7A20
+// LINT_TAG 3D6E4C18BD898EB49DC8B07CE55713C7611A7BF7B98ABE287DB511DEC9DB7A3C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -443,7 +443,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "viewingDoc":          false
         };
         this.resultAttachSettings = {
-            "isViewOnly":          !this.validatedCriteria,
+            "isViewOnly":          !this.validatedCriteria || (this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord.inspStatus != 'W'),
             "moduleType":          "RI",
             "canInsertAttachment": this.validatedCriteria,
             "maxAttachmentSize":   0,
@@ -454,7 +454,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "viewingDoc":          false
         };
         this.instructionEditAttachSettings = {
-            "isViewOnly":          !this.validatedCriteria,
+            "isViewOnly":          !this.validatedCriteria || (this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord.inspStatus != 'W'),
             "moduleType":          "RI",
             "canInsertAttachment": this.validatedCriteria,
             "maxAttachmentSize":   0,
@@ -512,7 +512,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     getListGridConfig(self) {
         self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain);
+        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain, !(this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord.inspStatus != 'W'));
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode": 'infinite'
@@ -3467,11 +3467,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     getResultRemarksEditingState() {
-        return (this.getInspStatus() != 'C') && !this.fieldReadOnly;
+        let canEdit = true;
+        if (this.domain.riIdentRec.riRecord.inspStatus != 'W') {
+            canEdit = this.domain.riPwAdmin.insertCriteria == 'T';
+        }
+        return (this.getInspStatus() != 'C') && !this.fieldReadOnly && canEdit;
     }
 
     getInsTextEditingState() {
-        return (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly;
+        let canEdit = true;
+        if (this.domain.riIdentRec.riRecord.inspStatus != 'W') {
+            canEdit = this.domain.riPwAdmin.insertCriteria == 'T';
+        }
+        return (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly && canEdit;
     }
 
     expandCriteriaGrid() {

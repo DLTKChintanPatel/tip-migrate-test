@@ -1,4 +1,4 @@
-// LINT_TAG B1BE1E84074DD05A0BC035FE3BDDDB6342C434CDEF227F9551AD4D5F39C0CFB3
+// LINT_TAG 263122BA08E64B0BB8A7A1121F0902E0F3BE07A38EE0EBDA2307D1790EDC1F6D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2949,6 +2949,12 @@ class ComplaintHandlingController extends ComponentController {
 
     getUserHasViewAccessForChType(thisScope) {
         return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.CHfrmChType506) && thisScope.userData.menuAccessMap.CHfrmChType506.accessType == 'V');
+    }
+
+    canEditThisRecord(record) {
+        let setup = this.domain.getChData().chTypeObject;
+        let currentLoginId = this.userData.loginId;
+        return !(record && setup && currentLoginId && record.chStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.chWhoResp);
     }
 }
 

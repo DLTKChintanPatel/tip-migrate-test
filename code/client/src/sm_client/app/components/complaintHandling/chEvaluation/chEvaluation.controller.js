@@ -1,4 +1,4 @@
-// LINT_TAG 203ED73E8E9E5DC7FC3F849C1D54F1781E08F1AEC0A28AB258FB7843249EB112
+// LINT_TAG 8F15C1DCFFFDA946199FDC40BAE2761A71CD2C80CA2B3701FE6C6C137AC1DEB3
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -8,6 +8,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openDefectCodeFindForm } from '../../common/defectCodeFindForm/defectCodeFindForm.controller';
+import { openCorrectiveActionFindForm } from "../../common/correctiveActionFindForm/correctiveActionFindForm.controller";
 
 class ChEvaluationController extends ComplaintHandlingController {
     constructor ( chEvaluationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService ) {
@@ -366,6 +367,17 @@ class ChEvaluationController extends ComplaintHandlingController {
         }, 0);
     }
 
+    openCaNumberFindForm() {
+        openCorrectiveActionFindForm(this, 'CA', null);
+    }
+
+    correctiveActionFindFormGridClickOK ( row ) {
+        if ( row && row.casn && this.chEvaluation.casn != row.casn) {
+            this.chEvaluation.casn = row.casn;
+            this.dataModified();
+        }
+    }
+
     defaultUiFields () {
         this.CHDrawerView = [
 
@@ -531,13 +543,15 @@ class ChEvaluationController extends ComplaintHandlingController {
             },
             {
                 "id":                    "casn",
-                "elementType":           "input",
+                "elementType":           "searchableinput",
                 "displayLabelID":        "CANUMBER",
                 "isVisible":             true,
                 "isReadOnly":            true,
                 "dataSourceName":        "chEvaluation",
                 "bindValue":             "casn",
-                "externalLinkEventName": "navigateToCorrectiveAction"
+                "ngChangeEventName":     "dataModified",
+                "externalLinkEventName": "navigateToCorrectiveAction",
+                "ngClickEventName":      "openCaNumberFindForm"
             },
             {
                 "id":             "caStatus",
@@ -681,6 +695,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.setElementState("costWorkType", "F", "O", this.chType.forceCostWorkType);
             this.setElementState("defectCode", "F", "O", this.chType.reqDefectCode);
             this.setElementState("returnAuthNumber", "F", "O", this.chType.reqRmaNumber);
+            this.setElementState("casn", this.chType.chTypeExt.allowAssociationExistingCa == "T" ? "F" : "T", "O", "F");
             if ( this.chRecord ) {
                 this.isChNonTraceable = this.chRecord.chSerials == 'F';
                 let ncFieldsVisible = this.isChNonTraceable ? "O" : "D";
@@ -1002,6 +1017,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             let chEvaluationList = angular.copy( this.chData.chEvaluation );
             for ( let i = 0; i < chEvaluationList.length; i++ ) {
                 chEvaluationList[i].dateActualReturn = this.dateToFrmtDate( chEvaluationList[i].dateActualReturn );
+                chEvaluationList[i].canRemoveCa = true;
             }
 
             let params = {
@@ -1023,11 +1039,16 @@ class ChEvaluationController extends ComplaintHandlingController {
                             this.warningMessage = this.getVariMessage(message);
                             angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                         } else {
-                            self.chData.chEvaluation = data.chEvaluation;
+                            let casn = this.chEvaluation.casn;
+                            let chProductComplaint = this.getChProductComplaint(this.scope.currentNumber);
+                            chProductComplaint.product.casn = casn;
+
                             self.chEvaluation = self.getChEvaluation( self.scope.currentNumber );
+                            self.chEvaluation.casn = casn;
                             self.resetMemoTextFlags();
                             // this.checkModifyChEvaluation();   //TODO - Need to implement
                             self.dataLoading = true;
+                            this.updateCaDocument();
                             this.chDataWasSaved();
                             this.textLoadedSet.clear();
                             this.investTextLoadedSet.clear();
@@ -1607,6 +1628,11 @@ class ChEvaluationController extends ComplaintHandlingController {
                 }
                 this.enableDisableFields();
                 $('#commentsText').attr('contenteditable', !this.lookUpUIElementById["commentsText"].isReadOnly);
+
+                if (!this.canEditThisRecord(this.chRecord)) {
+                    this.setScreenViewOnly();
+                }
+
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
                         if (!this.objectIsEmpty(data)) {
@@ -2021,6 +2047,7 @@ class ChEvaluationController extends ComplaintHandlingController {
     getCaDetails() {
         let chProductComplaint = this.getChProductComplaint(this.scope.currentNumber);
         this.chEvaluation.casn = chProductComplaint.product.casn;
+        this.originalCasn = chProductComplaint.product.casn;
         if (this.chEvaluation.casn) {
             let params = {
                 "casn":         this.chEvaluation.casn,
@@ -2065,6 +2092,54 @@ class ChEvaluationController extends ComplaintHandlingController {
         if (row && row.ncsn) {
             this.$state.go('app.nonconformance.ncidentification', { "ncsn": row.ncsn, "stateToReturn": this.$state.current.name });
         }
+    }
+
+    updateCaDocument() {
+        if (this.originalCasn !== this.chEvaluation.casn) {
+            if (this.originalCasn) {
+                this.deleteCaDocument(this.originalCasn);
+            }
+            if (this.chEvaluation.casn) {
+                this.insertCaDocument(this.chEvaluation.casn);
+            }
+        }
+    }
+
+    getCaLinkageDocumentParams(casn) {
+        let params = {
+            'linkedDocument': {
+                'casn':         casn,
+                'modLinkFrom':  'CH',
+                'modLinkSn':    this.chRecord.chsn,
+                'modLinkNum':   this.chRecord.chnumber,
+                'ismaster':     'F',
+                'businessUnit': this.userData.businessUnit
+            },
+            'businessUnit': this.userData.businessUnit
+        };
+        return params;
+    }
+
+    insertCaDocument(casn) {
+        let params = this.getCaLinkageDocumentParams(casn);
+        this.dataService.updateSaveCaLinkedDocument(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessChDiscrep').modal('show');
+                }
+            });
+    }
+
+    deleteCaDocument(casn) {
+        let params = this.getCaLinkageDocumentParams(casn);
+        this.dataService.deleteCaLinkedDocument(params.linkedDocument)
+            .then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessChDiscrep').modal('show');
+                }
+            });
     }
 }
 

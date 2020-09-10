@@ -1,4 +1,4 @@
-// LINT_TAG 2C7846E9FA354DDA7D5A94F36E3D338C8E246574E33519A210CECD5CC807B5F8
+// LINT_TAG A841A90D7D40F7F712222B42F336CBD85285B887408ED166C34D8276F354EEA2
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -17,9 +17,8 @@ class AmPartGroupListController extends PartGroupToCommonRelationController {
         this.userData = this.dataService.getUser().getUserData();
         this.domain.isPartGroupRelationActive = true;
         this.amPartGroupListGridConfig = this.getGridConfig();
-        this.amPartGroupListGridData = this.domain.getPartGroupListForUI();
         this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.amPartGroupListGridData,
+            "store":    this.domain.amPartGroupListGridData,
             "paginate": false
         });
 
@@ -67,16 +66,17 @@ class AmPartGroupListController extends PartGroupToCommonRelationController {
             }
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.partGroupList = this.mapSource.store()._array;
+            this.domain.partGroupList = this.mapSource.store()._array.slice();
             // dataGrid.filter(filter);
-            let self_ = this;
             if (filter || sortOptions) {
                 this.mapSource.load()
-                    .done(function (items) {
+                    .done(items => {
                         $log.info('My filtered datasource', items);
-
-                        self_.domain.partGroupList = items;
+                        this.domain.partGroupList = items;
+                        this.domain.setCurrentPartGroupData(this.domain.currentPartGroupData);
                     });
+            } else {
+                this.domain.setCurrentPartGroupData(this.domain.currentPartGroupData);
             }
         };
         let superOnRowScroll = gridConfig.onRowScroll;
@@ -105,7 +105,6 @@ class AmPartGroupListController extends PartGroupToCommonRelationController {
 
     updateHeaderInfo(data) {
         if (data) {
-            this.domain.currentPartGroupRecordIndex = this.domain.partGroupListForUI.indexOf(data);
             $("#partGroup").val(data.partGroup);
             $("#partGroupDesc").val(data.partGroupDesc);
         }

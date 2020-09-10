@@ -37,6 +37,16 @@ class CostWorkTypeFormViewController extends CostWorkTypeController {
         };
     }
 
+    isFieldReadOnly() {
+        return this.domain.screenReadOnly ||
+            (this.domain.newRecord == false &&
+                (this.objectIsEmpty(this.domain.currentSelectedRecord) ||
+                    this.domain.currentSelectedRecord.rstatus != 'A' ||
+                    this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
+                )
+            );
+    }
+
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);

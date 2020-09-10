@@ -1,4 +1,4 @@
-// LINT_TAG DCF46E05D3FCDE9D4B6F431E102A367A12FD02D6D07709307AD15CB3D132413F
+// LINT_TAG 3FE45604C2715665EF724BAC6F7EEE00D26DA0CA3455F84BE2F279C344F09405
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -1222,6 +1222,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
         this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
         this.domain.inspectDetails.ipRec.partDesc = rowData[0].partDesc;
         this.domain.inspectDetails.ipRec.partRevision = rowData[0].partRevision;
+        this.domain.inspectDetails.ipRec.partCriticalityCode = rowData[0].partCriticalityCode;
     }
 
     openProgramFind () {

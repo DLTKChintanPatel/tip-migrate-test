@@ -1,4 +1,4 @@
-// LINT_TAG 6B772E8A25A86007C0E2BA301289219E6D6EECA1EB7A5FD6DB75FA6C460BE4F
+// LINT_TAG 6ACE1A18C25B846877F4528C119E5AA4C5DA7E5E46739C7762B8E5057950B554
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -539,6 +539,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
+                this.critRecord.allowAttributeSpecs = 'F';
+                this.critRecord.machineCapable = 'F';
+                this.resetMachineData(this.critRecord);
             }
         }
 
@@ -921,8 +924,16 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     setDfltMachineDataTestName() {
         if (this.critRecord && this.isNullOrEmpty(this.critRecord.machineDataTestName) && this.critRecord.machineCapable == "T") {
             this.critRecord.machineDataTestName = ( !this.isNullOrEmpty(this.critRecord.critCode) ) ? 'IP - ' + this.critRecord.critCode : "";
+        } else if (this.critRecord && this.critRecord.machineCapable != "T") {
+            this.resetMachineData(this.critRecord);
         }
         this.dataChanged();
+    }
+
+    resetMachineData(rec) {
+        rec.machineDataTestName = null;
+        rec.machineDataRetrievalMethod = "S";
+        rec.machineDataDeviceId = null;
     }
 
     createNewCrit () {

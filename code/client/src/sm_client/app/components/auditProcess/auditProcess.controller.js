@@ -1,4 +1,4 @@
-// LINT_TAG C38A3DB2DD5F332EF76278595E3CDC1B7AD98EE1C7FDB2338A5BFFDC3224EF00
+// LINT_TAG 8EE10BCC96316F97518F8DE049EAF960AE352D73E925C3FF8733085F09CF43B7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1297,6 +1297,12 @@ class AuditProcessController extends ComponentController {
                 }
             }
         });
+    }
+
+    canEditThisRecord(record) {
+        let setup = this.domain.amPwadmin;
+        let currentLoginId = this.userData.loginId;
+        return !(record && setup && currentLoginId && setup.alwAssignedToEditOnly == 'T' && currentLoginId != record.whoModified);
     }
 }
 

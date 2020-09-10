@@ -1,4 +1,4 @@
-// LINT_TAG 6E68FDF4B3C12C8B8B01DB76AE238938CCB8A72DA9999CD5DD5A6CC7B79F1468
+// LINT_TAG 42EDCB2EB079A0E1DB9BB7295B712CAF28890325060B87493604FF4670069CF1
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1819,6 +1819,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     this.canEditWithoutReverse = canEditWithoutReverse;
                     this.setIsStatusViewOnly(!this.canEditThisStatus);
                     if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                        this.setScreenViewOnly();
+                    }
+
+                    if (!this.canEditThisRecord(this.caRecord)) {
                         this.setScreenViewOnly();
                     }
                 }

@@ -43,6 +43,13 @@
                         ng-focus="vm.helpModalListener(vm.vari[0].USE_CH_TYPE_TO_CA_TYPE_RELATION, 'Use_CH_Type', '48669c065a63a0f959e7dd1ba82514d0d102158d6cad6658694abd770340de3a:3')" ></div>
                     </div>
                 </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-right">
+                        <label>{{vm.vari[0].NCTYPE_ALLOW_CA_ASSOCIATION}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}"
+                             ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chTypeExt.allowAssociationExistingCa"></div>
+                    </div>
+                </div>
             </fieldset>
         </div>
     </div>

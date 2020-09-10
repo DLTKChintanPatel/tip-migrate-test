@@ -1,4 +1,4 @@
-// LINT_TAG 7EC77F2133CDBF0D3D79BEE2741EC0151E9D7C4147CA5BEA974A18370C3EE6A4
+// LINT_TAG E7D6EAD920C3DC6FCC81B569B2D05B2043702410267BFA794E1658E4D5B17FBD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -379,9 +379,9 @@ class CaClosureController extends CorrectiveActionController {
                     "businessUnit":  this.userData.businessUnit,
                     "loginId":       this.userData.loginId
                 };
-    
+
                 this.domain.clearMemoText();
-    
+
                 if ( cleanup ) {
                     return super.saveAndCleanup( params, cleanup );
                 } else {
@@ -730,6 +730,10 @@ class CaClosureController extends CorrectiveActionController {
                     this.uiConfigSetup(); //Only for CaType maintenance
                 } else if (this.caRecord) {
                     if (((this.caRecord.caStatus && this.caRecord.caStatus != 'WCL') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA)) || this.caData.recordAlreadyLocked) {
+                        this.setScreenViewOnly();
+                    }
+
+                    if (!this.canEditThisRecord(this.caRecord)) {
                         this.setScreenViewOnly();
                     }
                 }

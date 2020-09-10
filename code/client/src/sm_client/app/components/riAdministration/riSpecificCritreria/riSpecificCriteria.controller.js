@@ -1,4 +1,4 @@
-// LINT_TAG E48C4A55EFBAF1ED02636263A605C92C06FF3E746401E5662C722BE5F31BF3C3
+// LINT_TAG EF6CF7FE5157344D62FC90E745EA39722E01CF1FEFC8DF18A98C36B3E5A9204D
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -24,6 +24,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.clickedHeaderValuesYes = false;
 
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         // this.rispecificcriteriadomain = rispecificcriteriadomain
@@ -334,6 +335,8 @@ class RiSpecificCriteriaController extends ComponentController {
                     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                     angular.element("#specCriteriaYesNoParentWarningModal").modal("show");
                     return;
+                } else {
+                    this.clickedHeaderValuesYes = false;
                 }
             }
             if (this.checkIfInspectionTypesSelected()) {
@@ -428,7 +431,6 @@ class RiSpecificCriteriaController extends ComponentController {
     deleteWarning() {
         this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element("#specCriteriaYesNoParentWarningModal").modal("show");
-        this.softWarningMessageClickYes = this.deleteRecord;
     }
 
     deleteRecord() {
@@ -584,6 +586,12 @@ class RiSpecificCriteriaController extends ComponentController {
     softWarningMessageClickYes() {
         switch (this.warningYesNoMessage) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+                this.clickedHeaderValuesYes = true;
+                this.saveRecord();
+                break;
+            case this.vari[0].DELETE_RECORD_CONFIRM:
+                this.deleteRecord();
+                break;
             case this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED:
                 break;
             case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
@@ -712,7 +720,7 @@ class RiSpecificCriteriaController extends ComponentController {
         if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.poNumber)
             && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision)
             && this.isEmptyOrNull(this.domain.headerData.supplier) && this.isEmptyOrNull(this.domain.headerData.manufacturer)
-            && this.isEmptyOrNull(this.domain.headerData.siteCode))) {
+            && this.isEmptyOrNull(this.domain.headerData.siteCode) && !this.clickedHeaderValuesYes)) {
             return true;
         }
         return false;

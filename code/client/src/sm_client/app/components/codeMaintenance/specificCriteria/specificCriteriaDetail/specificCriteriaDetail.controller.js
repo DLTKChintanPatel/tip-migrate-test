@@ -1,4 +1,4 @@
-// LINT_TAG 51C9340E017500318EB2A6B1C085D9BF78136963AFC1D09B25569C1A8E51F004
+// LINT_TAG F474921C4BF1684AD12318D0401345D2E73E462D8ACC951DE70D30AEE1797BC6
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -450,6 +450,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
+                this.critRecord.allowAttributeSpecs = 'F';
+                this.critRecord.machineCapable = 'F';
+                this.resetMachineData(this.critRecord);
             }
         }
 
@@ -832,8 +835,16 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     setDfltMachineDataTestName() {
         if (this.critRecord && this.isNullOrEmpty(this.critRecord.machineDataTestName) && this.critRecord.machineCapable == "T") {
             this.critRecord.machineDataTestName = ( !this.isNullOrEmpty(this.critRecord.critCode) && !this.isNullOrEmpty(this.critRecord.critSn) ) ? this.critRecord.critCode + " - " + this.critRecord.critSn : "";
+        } else if (this.critRecord && this.critRecord.machineCapable != "T") {
+            this.resetMachineData(this.critRecord);
         }
         this.dataChanged();
+    }
+
+    resetMachineData(rec) {
+        rec.machineDataTestName = null;
+        rec.machineDataRetrievalMethod = "S";
+        rec.machineDataDeviceId = null;
     }
 
     createNewCrit (isFromCopyHeader) {
