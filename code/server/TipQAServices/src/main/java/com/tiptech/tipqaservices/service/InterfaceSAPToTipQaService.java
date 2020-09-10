@@ -1,5 +1,9 @@
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceSAPToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
@@ -24,9 +28,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-//import org.json.simple.JSONArray;
-//import org.json.simple.JSONObject;
-//import org.json.simple.parser.JSONParser;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpStatus;
@@ -178,16 +179,17 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
 
-//    private JSONArray getHostRecords(InterfaceRestService restService, String url) throws Exception {
-//        ResponseEntity<String> restResponse = restService.get(url);
-//        HttpStatus responseStatus = restResponse.getStatusCode();
-//        if(responseStatus != HttpStatus.OK) {
-//            //TODO add log if necessary.
-//            return new JSONArray();
-//        }
-//        JSONObject jsonObject = (JSONObject) ((JSONObject) jsonParser.parse(restResponse.getBody())).get("d");
-//        return (JSONArray) jsonObject.get("results");
-//    }
+    private ArrayNode getHostRecords(InterfaceRestService restService, String url) throws Exception {
+        ResponseEntity<String> restResponse = restService.get(url);
+        HttpStatus responseStatus = restResponse.getStatusCode();
+        if(responseStatus != HttpStatus.OK) {
+            //TODO add log if necessary.
+            return new ArrayNode(JsonNodeFactory.instance);
+        }
+        ObjectMapper objectMapper = new ObjectMapper();
+        JsonNode response = objectMapper.readTree(restResponse.getBody()).get("d");
+        return (ArrayNode) response.get("results");
+    }
 
     @Override
     Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -236,19 +238,19 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-//    private StgCommCode populateCommodityFromJSON(JSONObject commodityObject, AgentInfoDTO agentInfo) {
-//        StgCommCode stgCommCode = new StgCommCode();
-//        stgCommCode.generateDefaultValues(agentInfo);
-//        stgCommCode.setCommRefNum((String) commodityObject.get("Matkl"));
-//        String longText = (String) commodityObject.get("Wgbez60");
-//        if(isNullorEmpty(longText)) {                                           //if long text is null populate with short text
-//            stgCommCode.setCommDesc((String) commodityObject.get("Wgbez"));
-//        } else {
-//            stgCommCode.setCommDesc(longText);
-//        }
-//        stgCommCode.setHostLastImportDate(dateUtils.getCurrentDBDate());
-//        return stgCommCode;
-//    }
+    private StgCommCode populateCommodityFromJSON(JsonNode commodityObject, AgentInfoDTO agentInfo) {
+        StgCommCode stgCommCode = new StgCommCode();
+        stgCommCode.generateDefaultValues(agentInfo);
+        stgCommCode.setCommRefNum(commodityObject.get("Matkl").asText());
+        String longText = commodityObject.get("Wgbez60").asText();
+        if(isNullorEmpty(longText)) {                                           //if long text is null populate with short text
+            stgCommCode.setCommDesc(commodityObject.get("Wgbez").asText());
+        } else {
+            stgCommCode.setCommDesc(longText);
+        }
+        stgCommCode.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        return stgCommCode;
+    }
 
 //    private StgCustomer populateCustomerFromJSON(JSONObject customerObject, AgentInfoDTO agentInfo) {
 //        StgCustomer stgCustomer = new StgCustomer();
@@ -257,32 +259,32 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 //        return stgCustomer;
 //    }
 
-//    @Override
-//    Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId) throws Exception {
-//        Boolean response = false;
-//        List<AgentLogDTO> logs = new ArrayList<>();
-//        try {
-//            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
-//            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.COMMODITY);
-//            InterfaceRestService restService = getSAPRestService(agentInfo);
-//            JSONArray hostCommodity = getHostRecords(restService, url);
-//            for(Object commodityObject : hostCommodity) {
-//                StgCommCode stgCommCode = populateCommodityFromJSON((JSONObject) commodityObject, agentInfo);
-//                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-//                        "Commodity record: " + stgCommCode.getCommRefNum(), logs);
-//                response = stgCommCodeDAO.saveCommodityCode(stgCommCode, true, logId, agentInfo, logs);
-//            }
-//        } catch (Exception ex) {
-//            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-//            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-//                    "InterfaceSAPToTipQaService.processAgentCommodity Exception: " + ex.getMessage(), logs, stackTrace);
-//            logger.error("InterfaceSAPToTipQaService.processAgentCommodity Exception ", ex);
-//        } finally {
-//            agentLog.pushAgentLog(logs, true);
-//            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
-//        }
-//        return response;
-//    }
+    @Override
+    Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
+            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.COMMODITY);
+            InterfaceRestService restService = getSAPRestService(agentInfo);
+            ArrayNode hostCommodity = getHostRecords(restService, url);
+            for(JsonNode commodityObject : hostCommodity) {
+                StgCommCode stgCommCode = populateCommodityFromJSON(commodityObject, agentInfo);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Commodity record: " + stgCommCode.getCommRefNum(), logs);
+                response = stgCommCodeDAO.saveCommodityCode(stgCommCode, true, logId, agentInfo, logs);
+            }
+        } catch (Exception ex) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceSAPToTipQaService.processAgentCommodity Exception: " + ex.getMessage(), logs, stackTrace);
+            logger.error("InterfaceSAPToTipQaService.processAgentCommodity Exception ", ex);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
+        }
+        return response;
+    }
 
 //    @Override
 //    Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId) throws Exception {
