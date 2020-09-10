@@ -1,4 +1,4 @@
-// LINT_TAG B86B2DCFE6986D509E0E9502C46900F063A6CCEED3DE91FFCF6E24C9FCED4C70
+// LINT_TAG 75A1A34EC1AAC09FFC77B2569055211A2BDBDCFDE204A4086E3DE335B4A21CC3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -187,8 +187,19 @@ class GtProcessController extends ComponentController {
             $log.info("saveUpdateGtProcess: ", data);
             data = data.data;
             if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if (data.warning && data.warning.length > 0) {
+                    let warnings = [];
+                    for (let warning of data.warning) {
+                        if (warning && warning.includes("STD_TOOL_INVALID_FAILED=")) {
+                            warnings.push(this.formatFailedValidation(warning, this.vari[0].FOLLOWING_TOOLS_ARE_INVALID_PLEASE_ENTER_VALID_TOOL_NUM));
+                        } else if (warning && warning.includes("STD_TOOL_DUE_DATE_FAILED=")) {
+                            warnings.push(this.formatFailedValidation(warning, this.vari[0].STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE));
+                        }
+                    }
+                    this.messageDialogBoxService.show(warnings.join("\n"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
                 self.domain.toolCriteria = data.toolCriteria;
                 self.domain.selectedGtProcessData = data;
                 self.domain.gtCalRecord = data.gtCalRecord;
@@ -205,6 +216,14 @@ class GtProcessController extends ComponentController {
                 }
             }
         });
+    }
+
+    formatFailedValidation(message, warningLangValue) {
+        let failedValueString = message.split("=")[1];
+        let errorMessage = "";
+        errorMessage = warningLangValue;
+        errorMessage = errorMessage.replace("%1%", failedValueString);
+        return errorMessage;
     }
 
     reloadData(crit) {

@@ -1,4 +1,4 @@
-// LINT_TAG 43A680B5AEE34064866B24877BF0F706A54A4CB3F789D8C87ED2F60078E08911
+// LINT_TAG 572E116FCE7C55447AA72AE54C746F858D538B1075BBA75CABC50F4BA060137A
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -289,6 +289,21 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.defaultPreloadDataCaptureInfo();
         this.setDfltMachineDataTestName();
         this.dataChanged();
+    }
+
+    changeMeasurementReq() {
+        if (this.domain.selectedListRow.measurementReq != "T") {
+            this.domain.selectedListRow.allowAttributeSpecs = 'F';
+            this.domain.selectedListRow.machineCapable = 'F';
+            this.resetMachineData(this.domain.selectedListRow);
+        }
+        this.dataChanged();
+    }
+
+    resetMachineData(rec) {
+        rec.machineDataTestName = null;
+        rec.machineDataRetrievalMethod = "S";
+        rec.machineDataDeviceId = null;
     }
 
     loadDescriptionListsData () {
@@ -721,7 +736,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     setDfltMachineDataTestName() {
         if (this.domain.selectedListRow && this.isNullOrEmpty(this.domain.selectedListRow.machineDataTestName) && this.domain.selectedListRow.machineCapable == "T") {
             this.domain.selectedListRow.machineDataTestName = ( !this.isNullOrEmpty(this.domain.selectedListRow.critCode) ) ? 'RI - ' + this.domain.selectedListRow.critCode : "";
+        } else if (this.domain.selectedListRow && this.domain.selectedListRow.machineCapable != "T") {
+            this.resetMachineData(this.domain.selectedListRow);
         }
+        this.dataChanged();
     }
 
     createNewCrit () {
@@ -918,7 +936,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision > 0) {
             let power = Math.pow(10, precision);
             newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
-        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0){
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0) {
             let power = Math.pow(10, 6);
             newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
         }
