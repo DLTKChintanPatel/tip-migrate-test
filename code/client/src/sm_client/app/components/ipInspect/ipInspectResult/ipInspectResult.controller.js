@@ -931,7 +931,7 @@ class IpInspectResultController extends IpInspectController {
     //Validate required tools usage
     validateRequiredTools(warnContinue) {
         let isValid = true;
-        let toolNumberReqiureValid = true;
+        let toolNumberRequiredValid = true;
         let ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
         let critRequiredTools = angular.copy(this.domain.inspectDetails.critRequiredTools);
         let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
@@ -964,12 +964,12 @@ class IpInspectResultController extends IpInspectController {
                     angular.element('#validateToolsPreventModal').modal("show");
                     // this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 }
-                toolNumberReqiureValid = false;
+                toolNumberRequiredValid = false;
                 isValid = false;
             }
         }
         
-        if (toolNumberReqiureValid) {
+        if (toolNumberRequiredValid) {
             this.reqToolSatisfied(ipToolUsageData, critRequiredTools, specificCriteriaList);
             let unSatisfiedRequiredTools = critRequiredTools.filter(item => item.req_satisfied == false);
             if (unSatisfiedRequiredTools.length > 0) {
