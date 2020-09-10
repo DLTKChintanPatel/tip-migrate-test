@@ -1,4 +1,4 @@
-// LINT_TAG 996AF608BC8DF64A7BE75FAA47C4A9E9051AD0D7CC7F98E553C6707BEF2734AC
+// LINT_TAG 8703F4C896146F93875892BB141C716230E8F614DC2364E5EFF13C2E05119A2D
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -372,6 +372,11 @@ class AuditIdentificationController extends AuditProcessController {
                 this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
                 this.applyMenuItemAccess();
                 this.enableDisableFields();
+
+                if (!this.canEditThisRecord(this.auditIdentificationData.amRecord)) {
+                    this.setScreenViewOnly();
+                }
+
                 if (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn > 0) {
                     // Need this for buttons as well as screen read only status...
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked

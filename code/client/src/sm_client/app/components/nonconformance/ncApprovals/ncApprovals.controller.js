@@ -1,4 +1,4 @@
-// LINT_TAG B25D317B325862CF3002C68C769925F5AE972363EC0987B1C31DDCACADA13983
+// LINT_TAG 93449A926D9BDD69A5634F1E7883734C180B6C27C331F17974AD6BEBA325C437
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -84,6 +84,10 @@ class NcApprovalsController extends NonconformanceController {
 
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
+        }
+
+        if (!this.canEditThisRecord(this.ncRecord)) {
+            this.setScreenViewOnly(false);
         }
 
         this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
@@ -766,7 +770,7 @@ class NcApprovalsController extends NonconformanceController {
                                 //alert('Admin as approver');
                                 this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
                                 angular.element( '#markAsApproval' ).modal( 'show' );
-                            } else if(this.userData.loginId !== 'admin') {
+                            } else if (this.userData.loginId !== 'admin') {
                                 var url = "https://tiptech.oktapreview.com/app/tiptechnologiesdev832756_tipqaweb_1/exk8d0s6n2AApW4jC0h7/sso/saml"; //This will be changed dynamically in futrue.
                                 //alert(this.userData.loginId);
                                 let params = 'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=600,height=600,left=600,top=400';

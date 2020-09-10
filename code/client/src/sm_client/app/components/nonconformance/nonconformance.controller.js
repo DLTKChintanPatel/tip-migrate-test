@@ -1,4 +1,4 @@
-// LINT_TAG 15770DB73E666E8D4F56850B351A8A006D1C2C789F552A388564CF732DA74DED
+// LINT_TAG 34BECAAA3A2CF02FA84C43892E4C78D887720DF28AD058BE77C347D00B47C8BC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -174,8 +174,8 @@ class NonconformanceController extends ComponentController {
     }
 
     initModals () {
-        $('#ncSubscriptionModal').find('.modal-content').resizable({minWidth: 600, handles: 'e'});
-        $('#workflowModal').find('.modal-content').resizable({minWidth: 600, handles: 'e'});
+        $('#ncSubscriptionModal').find('.modal-content').resizable({ "minWidth": 600, "handles": 'e' });
+        $('#workflowModal').find('.modal-content').resizable({ "minWidth": 600, "handles": 'e' });
     }
 
     getPwadmin() {
@@ -4241,6 +4241,12 @@ class NonconformanceController extends ComponentController {
                 }
             }
         });
+    }
+
+    canEditThisRecord(record) {
+        let setup = this.domain.ncData.ncTypeObject;
+        let currentLoginId = this.userData.loginId;
+        return !(record && setup && currentLoginId && record.ncStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.ncWhoResp);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG E5E399F37ED45A49F8F4898A1010FBBE178DA086099A51598C9E46D4FAFF4169
+// LINT_TAG 9665E57E27A9E7F5F43C03F19C0702F0384989043F2B0F48338E31686E9BCFBD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1107,6 +1107,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
+                }
+
+                if (!this.canEditThisRecord(this.ncRecord)) {
+                    this.setScreenViewOnly(false);
                 }
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {

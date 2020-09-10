@@ -1,4 +1,4 @@
-// LINT_TAG 70E94DE6F9A70F2D594293376045F8FF94247A73A3D10EB2AB9283B1CE4298D3
+// LINT_TAG AD39C7491C89C38B0A67BFF30822E9C07601C5C35FC3B1DE1B8C4361363ACC1F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -459,7 +459,7 @@ class NcIdentificationController extends NonconformanceController {
             'ui-floating': true,
             "helper":      'clone',
 
-            "receive":     () => {
+            "receive": () => {
                 this.receiving = true;
             },
             "stop": () => {
@@ -2204,6 +2204,11 @@ class NcIdentificationController extends NonconformanceController {
                         this.lookUpUIElementById['dueDate'].isReadOnly = this.isDueDateReadOnly();
                     }
                 }
+
+                if (!this.canEditThisRecord(this.ncRecord)) {
+                    this.setScreenViewOnly(false);
+                }
+
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {

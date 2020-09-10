@@ -1,4 +1,4 @@
-// LINT_TAG 81A6182935E084261F0C1AA74FF400FA5E03C372A8B1584D9F26FF3F0C3BAFA1
+// LINT_TAG 9F1273F0E873C170668FDE27BBD23AB8A87F65A25A41F7BC50FC096F0E5F707B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -997,6 +997,11 @@ class ncClosureController extends NonconformanceController {
                 } else {
                     this.setScreenViewOnly();
                 }
+
+                if (!this.canEditThisRecord(this.ncRecord)) {
+                    this.setScreenViewOnly();
+                }
+
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {

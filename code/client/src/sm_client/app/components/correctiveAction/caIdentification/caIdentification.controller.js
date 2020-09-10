@@ -1,4 +1,4 @@
-// LINT_TAG 6BB90AF47473FB9DFF28A349B78BC51B917F93FF2BE0D6C9AA501B39384D4789
+// LINT_TAG 34AB89267FFB7F475A5163BC36F4628C4D6A90FB8677468CBEE1EF4545061778
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2152,6 +2152,10 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
                     this.setIsStatusViewOnly(!this.canEditThisStatus);
                     if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                        this.setScreenViewOnly();
+                    }
+
+                    if (!this.canEditThisRecord(this.caRecord)) {
                         this.setScreenViewOnly();
                     }
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 8D96FFB27B97BE38B968F2BFEDB07B05ACCD0CD4F3D8197F31FE241FCD5CBCDD
+// LINT_TAG 6A2D644172A7DCB94FF31B7A7EE046C001536F429F6500D0E7A901D5689EACD0
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1002,6 +1002,10 @@ class CaFollowUpController extends CorrectiveActionController {
                     this.setIsStatusViewOnly(!this.canEditThisStatus);
                     this.canEditWithoutReverse = canEditWithoutReverse;
                     if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                        this.setScreenViewOnly();
+                    }
+
+                    if (!this.canEditThisRecord(this.caRecord)) {
                         this.setScreenViewOnly();
                     }
                 }
