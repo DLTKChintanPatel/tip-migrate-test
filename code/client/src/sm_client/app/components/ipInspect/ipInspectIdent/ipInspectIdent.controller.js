@@ -1,4 +1,4 @@
-// LINT_TAG 1BB338AFC176BA7DE00F6CC9CBDFCDFA26DD4590817A8E19D622C8E143F562C3
+// LINT_TAG 267A228381305FE228C505990DA7A0D51BE0586F9D741A38079A0146E7B54882
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1395,6 +1395,7 @@ class IpInspectIdentController extends IpInspectController {
             this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
             this.domain.inspectDetails.ipRec.partDesc = rowData[0].partDesc;
             this.domain.inspectDetails.ipRec.partRevision = rowData[0].partRevision;
+            this.domain.inspectDetails.ipRec.partCriticalityCode = rowData[0].partCriticalityCode;
             this.valChanged();
         }
     }

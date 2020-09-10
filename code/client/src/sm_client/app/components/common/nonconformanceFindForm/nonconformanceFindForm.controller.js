@@ -1,4 +1,4 @@
-// LINT_TAG 34932DC6AFED5757444A5CD8AF03B88A6E4121E7445208A61030B20D4BA5ACE1
+// LINT_TAG EB84FD6B88839B50151F8A387E595D0097E7CE459E9A295F5D6C58866B69D1B3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -361,6 +361,7 @@ class NonconformanceFindFormController {
     partNumberFindFormGridClickOK (rowsData) {
         angular.element('#partNumberQuery').modal('hide');
         this.findForm.partNumber = rowsData[0].partNumber;
+        this.findForm.partCriticalityCode = rowsData[0].partCriticalityCode;
         this.handleOK('partNumberQuery');
     }
 
