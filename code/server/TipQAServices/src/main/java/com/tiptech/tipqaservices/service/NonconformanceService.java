@@ -1,4 +1,4 @@
-// LINT_TAG DDF1C7A81FC8C5193CB379017D30AE49BFEC13B09CA400AAFEFD483998B27325
+// LINT_TAG 6C7212343960145E8580C585FC42AF7B4F947B7C5D1BA0445F3F122D4544361C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -255,6 +255,7 @@ import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.math.RoundingMode;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -3904,7 +3905,64 @@ public class NonconformanceService {
              res.setMessage("Unassigned serial numbers found");
         }
         return res;
-     }
+    }
+
+    public String checkCaNumberNeeded(Nonconform nonconformObj, NcTypeHistDTO ncTypeHistObj, List<String> businessUnitList) {
+        String ncStatus = nonconformObj.getNcStatus().toUpperCase();
+
+        if("T".equals(ncTypeHistObj.getEnablePartCostEvaluation())
+                && ncStatus.equals(ncTypeHistObj.getRequireScrapCaAtStatus())
+                && !isNull(nonconformObj.getNcPnCost())
+                && !isNull(ncTypeHistObj.getPartCost())) {
+            boolean needsCa = false;
+            List<Ncline> ncLines = nonconformanceDAO.getNclines(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit());
+            for (Ncline line : ncLines) {
+                if(isNullorEmpty(line.getCanumber())) {
+                    if ("WD".equals(ncStatus) || "WA".equals(ncStatus) || "WCL".equals(ncStatus) || ("WCA".equals(ncStatus) && "T".equals(ncTypeHistObj.getMoveCcaToCls()))) {
+                        List<NcLineDataDTO> ncLinesD = nonconformanceLineDAO.getOrderedNCLineDispositionsByLetter(nonconformObj.getNcsn(), line.getNcLetter(), nonconformObj.getBusinessUnit());
+                        for (NcLineDataDTO lineD : ncLinesD) {
+                            GDispCodes disp = dispositionCodesDAO.getDisposition(lineD.getDisposition(), businessUnitList);
+                            if (!isNull(disp) && ("S").equals(disp.getMrpDisCode())) {
+                                if ("PP".equals(ncTypeHistObj.getPieceCostUsed())) {
+                                    if (nonconformObj.getNcPnCost().compareTo(ncTypeHistObj.getPartCost()) >= 0) {
+                                        needsCa = true;
+                                        break;
+                                    }
+                                } else if ("TP".equals(ncTypeHistObj.getPieceCostUsed()) && nonconformObj.getNcPnCost().multiply(lineD.getLineQty()).compareTo(ncTypeHistObj.getPartCost()) >= 0) {
+                                    needsCa = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if(needsCa) {
+                            break;
+                        }
+                    } else {
+                        GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
+                        if (!isNull(disp) && ("S").equals(disp.getMrpDisCode())) {
+                            if ("PP".equals(ncTypeHistObj.getPieceCostUsed())) {
+                                if (nonconformObj.getNcPnCost().compareTo(ncTypeHistObj.getPartCost()) >= 0) {
+                                    needsCa = true;
+                                    break;
+                                }
+                            } else if ("TP".equals(ncTypeHistObj.getPieceCostUsed()) && nonconformObj.getNcPnCost().multiply(line.getLineQty()).compareTo(ncTypeHistObj.getPartCost()) >= 0) {
+                                needsCa = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            if(needsCa) {
+                StringBuilder sb = new StringBuilder();
+                sb.append(PropertyUtil.getString("THE_VALUE_OF_A_PART_BEING_SCRAPPED_EXCEEDS").replace("%1%", ncTypeHistObj.getPartCost().setScale(2, RoundingMode.HALF_EVEN).toString()));
+                sb.append("\n\n");
+                sb.append(PropertyUtil.getString("A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE"));
+                return sb.toString();
+            }
+        }
+        return null;
+    }
 
     public NcProcessToNextStatusResponseDTO processToNextNcState(NcProcessToNextStatusRequestDTO req) throws Exception {
         NcProcessToNextStatusResponseDTO response = new NcProcessToNextStatusResponseDTO();
@@ -3931,9 +3989,17 @@ public class NonconformanceService {
         NcTypeHistDTO ncTypeHistObj = ncTypeDAO.getNcTypeHistRecord(nonconformObj.getNcType(), nonconformObj.getNcTypeRev().longValue(), businessUnitList);
         AcIdsBum acIdsBumObj = businessUnitDAO.getAcIdsBum(req.getLoginId(), req.getBusinessUnit());
         List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncTypeHistObj.getTypeCode(), ncTypeHistObj.getUseCcToTypeRel());
-        
+
         NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformObj.getNcStatus().toUpperCase());
-        if (NonconformanceStatus.CLS.equals(originalStatus)) { 
+
+        String caMessage = checkCaNumberNeeded(nonconformObj, ncTypeHistObj, businessUnitList);
+
+        if(!isNullorEmpty(caMessage)) {
+            response.setMessage(caMessage);
+            return response;
+        }
+
+        if (NonconformanceStatus.CLS.equals(originalStatus)) {
             this.performClosingRitualsForLinkedRecords(req, nonconformObj, response, businessUnitList);
             return response; // always return if status is closed
         }
@@ -6254,6 +6320,13 @@ public class NonconformanceService {
         NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         NcTypeHistDTO ncTypeHistObj = ncTypeDAO.getNcTypeHistRecord(nonconformObj.getNcType(), nonconformObj.getNcTypeRev().longValue(), businessUnitList);
+
+        String caMessage = checkCaNumberNeeded(nonconformObj, ncTypeHistObj, businessUnitList);
+
+        if(!isNullorEmpty(caMessage)) {
+            response.setMessage(caMessage);
+            return response;
+        }
 
         NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformObj.getNcStatus().toUpperCase());
         NonconformanceStatus finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, originalStatus, ncPwadmin);
