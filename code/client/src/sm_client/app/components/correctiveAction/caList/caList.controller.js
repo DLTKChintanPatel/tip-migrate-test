@@ -1,4 +1,4 @@
-// LINT_TAG 84428DDE3DD267557D05E8846862A2B0EB0D02A8F5BB209B215C506260C68B06
+// LINT_TAG E15AAA8F02F99FB8E53140B92CCA83486F4D21BE5BA609012D713B99129653F0
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -412,9 +412,12 @@ class CaListController extends CorrectiveActionController {
             .then( data => {
                 $log.info(`queryCAList received: ${new Date().getTime() - this.domain.startMs}`);
                 $log.info( 'loadCAList Received: ', data );
-                if ( data.data.message ) {
+                if ( data.data.message && data.data.messageType != "INFO" ) {
                     this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    if (data.data.message) {
+                        self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                     $log.info( "loadCAList.messageType: " + data.data.messageType );
                     this.caListGridData = data.data.caresponseDTO ? data.data.caresponseDTO : [];
                     this.buildAdditionalGridColumns(this);

@@ -1,4 +1,4 @@
-// LINT_TAG 5B4316929837E95DEE798F4F246704D2DC37BD536964E00A6287BD925B91E02F
+// LINT_TAG 1DC5DA9F295C46A134BFFEB8E354EAA5359AAB825DAC4E61B42BBAE0B3763C65
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -329,9 +329,13 @@ class IpInspectListController extends IpInspectController {
         var self = this;
         if (params.queryType && params.conditions) {
             this.ipListService.queryIpList(params).then(data => {
-                if (data.message) {
-                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                $log.info("queryIpList result: ", data);
+                if (data.message && data.messageType != "INFO") {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    if (data.message) {
+                        self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                     self.domain.ipInspectListGridData = data.records;
                     self.domain.ipMapSource = new DevExpress.data.DataSource({
                         "store":    self.domain.ipInspectListGridData,

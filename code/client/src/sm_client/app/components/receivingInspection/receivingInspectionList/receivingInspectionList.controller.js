@@ -1,4 +1,4 @@
-// LINT_TAG B42156281851511A3D2EEF7CEF3557C4EAE286468B7559A0869F387AEDD1BC39
+// LINT_TAG DFED49A82F6FD5A2D974554F796C317A0BF90A9E75DDEB1A8D7B8931BBD44AB8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -140,10 +140,12 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         this.receivingInspectionListService.queryRIList(params).then( data => {
             $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info("queryRIList result: ", data);
-            if ( data.message ) {
-                let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            if ( data.message && data.messageType != "INFO") {
+                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if (data.message) {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                }
                 if (this.passedQuery) {
                     this.passedQuery = null;
                 }

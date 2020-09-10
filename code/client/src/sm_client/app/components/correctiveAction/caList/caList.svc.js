@@ -1,4 +1,4 @@
-// LINT_TAG 50726CAE969F0494C9743791FDD3F269DBEBA53365F3085F4F2C968D150B575E
+// LINT_TAG 2826265DD693414F962AE744C09B390341E1520CF72281B0A44D29C9E2B70290
 'use strict';
 
 class caListService {
@@ -7,17 +7,17 @@ class caListService {
     }
 
     // TODO Remove
-    getCAListData () {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            "loginId":        userData.loginId,
-            "supplier":       userData.restrictSupplier,
-            "suppliers":      userData.suppliers,
-            "businessUnit":   userData.businessUnit,
-            "securityGroups": userData.securityGroups
-        };
-        return this.dataService.getCAList( request ).then( result => result.data );
-    }
+    // getCAListData () {
+    //     let userData = this.dataService.getUser().getUserData();
+    //     let request = {
+    //         "loginId":        userData.loginId,
+    //         "supplier":       userData.restrictSupplier,
+    //         "suppliers":      userData.suppliers,
+    //         "businessUnit":   userData.businessUnit,
+    //         "securityGroups": userData.securityGroups
+    //     };
+    //     return this.dataService.getCAList( request ).then( result => result.data );
+    // }
 
     getCaTypeList () {
         let userData = this.dataService.getUser().getUserData();

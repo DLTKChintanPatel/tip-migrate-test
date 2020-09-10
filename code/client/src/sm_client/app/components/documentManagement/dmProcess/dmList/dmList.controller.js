@@ -1,4 +1,4 @@
-// LINT_TAG C1BA6B4367288DCF16B3A56AA2FBF08353771E7E1C5A88020B6E8D4452C3A17F
+// LINT_TAG 2E07FF91B81CEA29FF9E857E939CCC00DD68413A6273A51B9D11446666201D4D
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -281,9 +281,12 @@ class dmListController extends dmProcessController {
                     $log.info(`queryDmDocument received: ${new Date().getTime() - this.domain.startMs}`);
                     $log.info('loadDmListGrid Received: ', data);
                     getGridInstance(this.dmListGridContainer).beginUpdate();
-                    if (data.data.message) {
-                        self.$state.go('error', { "data": data.data.message });
+                    if (data.data.message && data.data.messageType != "INFO") {
+                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        if (data.data.message) {
+                            self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
                         self.dmListGridData = data.data.resultList ? data.data.resultList : [];
                         self.pivotGridConfig = updatePivotGridConfig(self.dmListGridData);
                         self.mapSource = new DevExpress.data.DataSource({

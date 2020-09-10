@@ -1,5 +1,5 @@
 
-// LINT_TAG 963E022468B61EAC7C25BF956D2084A9CB217E4312F6C2C6106855C12C00F81A
+// LINT_TAG 33F2A12C7DA752E7B2A1926203E62BCC396D743F25AC77C657D535A1BB841B44
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2111,9 +2111,9 @@ class DataService {
 
     //Corrective Action
     // TODO Remove
-    getCAList(params) {
-        return this.doPut('ca/list', params);
-    }
+    // getCAList(params) {
+    //     return this.doPut('ca/list', params);
+    // }
 
     queryCAList(params) {
         return this.doPut('ca/queryCAList', params);

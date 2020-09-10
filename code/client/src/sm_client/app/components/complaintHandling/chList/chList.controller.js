@@ -1,4 +1,4 @@
-// LINT_TAG 798A8207C254644441267E74ED9BDC348AB03875C91B6E5A5F31B34F70172D37
+// LINT_TAG 2FC12DED3705EE41836C60AE7C0F8BCED6CF87C2B897B0900AD6239AE0687EFF
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -477,9 +477,12 @@ class ChListController extends ComplaintHandlingController {
                     $log.info(`queryChList received: ${new Date().getTime() - this.domain.startMs}`);
                     $log.info('loadChListGrid Received: ', data);
                     getGridInstance(this.chListGridContainer).beginUpdate();
-                    if (data.data.message) {
-                        self.$state.go('error', { "data": data.data.message });
+                    if (data.data.message && data.data.messageType != "INFO") {
+                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        if (data.data.message) {
+                            self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
                         self.chListGridData = data.data.chList ? data.data.chList : [];
                         self.buildAdditionalGridColumns(self);
                         self.pivotGridConfig = updatePivotGridConfig(self.chListGridData);
@@ -503,7 +506,6 @@ class ChListController extends ComplaintHandlingController {
                     // var dataGrid = getGridInstance(self.chListGridContainer);
                     // dataGrid.refresh();
                     getGridInstance(this.chListGridContainer).endUpdate();
-                    $log.info('RESULTS: ', data);
                 });
         }
     }
