@@ -1297,7 +1297,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     disableCustomFunction() {
-        return this.domain.selectedListRow.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true;
+        return this.domain.selectedListRow.toleranceType == 'C' ? (this.isScreenReadOnly  ? true : false) : true;
     }
 
     initializeCustomDataVariables() {
@@ -1625,6 +1625,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "appliesToCH":        'F',
             "appliesToRI":        'T',
             "appliesToIP":        'F',
+            "appliesToSR":        'F',
             "dataCaptureLevel":   'O'
         };
     }

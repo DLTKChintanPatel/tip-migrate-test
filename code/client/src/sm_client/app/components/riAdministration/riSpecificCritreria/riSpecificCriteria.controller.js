@@ -115,6 +115,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
         this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
         this.updateHeaderInfo(record);
+        this.checkCustomTolerance(false);
         this.critCodeScope.$broadcast('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
@@ -363,7 +364,7 @@ class RiSpecificCriteriaController extends ComponentController {
                 return;
             }
             this.domain.userAcceptedWarnings = [];
-            return this.saveDataToDb();
+            this.checkCustomTolerance(true);
         }
     }
 
@@ -1434,6 +1435,67 @@ class RiSpecificCriteriaController extends ComponentController {
 
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    checkCustomTolerance(saveToDb) {
+        let record = {};
+        if (saveToDb == true || (this.domain.modifiedCritRecord && this.domain.modifiedCritRecord.toleranceType)) {
+            record = this.domain.modifiedCritRecord;
+        } else {
+            record = this.domain.selectedListRow;
+        }
+        if (record.toleranceType == "C") {
+            if (!this.domain.customDataEdited) {
+                let params = {
+                    "moduleFk":   record.riCriteriaPk,
+                    "moduleRev":  record.critRev,
+                    "moduleName": "RIS",
+                };
+                if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+                    return this.dataService.getAllCustomElements(params).then(data => {
+                        let message = data.data.message;
+                        if (message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (!data.data.elements || data.data.elements.length == 0) {
+                                this.customToleranceWarning(saveToDb, false, record);
+                            } else {
+                                this.customToleranceWarning(saveToDb, true, record);
+                            }
+                        }
+                    });
+                } else {
+                    this.customToleranceWarning(saveToDb, false, record);
+                }
+            } else {
+                this.customToleranceWarning(saveToDb, true, record);
+            }
+        } else {
+            this.customToleranceWarning(saveToDb, true, record);
+        }
+    }
+
+    customToleranceWarning(saveToDb, hasElement, record) {
+        if (hasElement) {
+            if (saveToDb) {
+                this.saveDataToDb();
+            }
+            this.displayToleranceWarning = false;
+        } else {
+            this.displayToleranceWarning = true;
+            if (saveToDb && record.isApprovedByModified && record.isApprovedByModified == 'T') {
+                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (saveToDb) {
+                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveDataToDb();
+                        }
+                    });
+            }
+        }
     }
 }
 

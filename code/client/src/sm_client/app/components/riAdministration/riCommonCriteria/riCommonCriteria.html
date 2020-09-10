@@ -1,7 +1,7 @@
 
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-8 col-sm-12">
+        <div class="col-md-7 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
                     <label style="float:right">{{ vm.vari[0].COMMON_CRITERIA_CODE}}</label>
@@ -19,7 +19,12 @@
                 </div>
             </div>
         </div>
-        <div class=" col-md-4  col-sm-12">
+        <div class="col-md-2 col-sm-2">
+            <div style="text-align: center; color: red;" ng-hide="vm.displayToleranceWarning != true">
+                <h4>{{vm.vari[0].CUSTOM_DATA_NOT_DEFINED}}</h4>
+            </div>
+        </div>
+        <div class=" col-md-3  col-sm-12">
             <div id="navBar">
                 <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
