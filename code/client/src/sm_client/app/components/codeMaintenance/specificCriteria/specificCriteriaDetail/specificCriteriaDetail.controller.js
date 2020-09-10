@@ -1,4 +1,4 @@
-// LINT_TAG E7D041C960B10B25FA6409B9BEE8BC27B0E29F5CE40BC8B657148545F640AACB
+// LINT_TAG 51C9340E017500318EB2A6B1C085D9BF78136963AFC1D09B25569C1A8E51F004
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1470,7 +1470,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     disableCustomFunction() {
-        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true : true;
+        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.isScreenReadOnly  ? true : false) : true : true;
     }
 
     loadCustomElements() {
@@ -1539,6 +1539,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "appliesToCH":        'F',
             "appliesToRI":        'F',
             "appliesToIP":        'T',
+            "appliesToSR":        "F",
             "dataCaptureLevel":   'O'
         };
     }

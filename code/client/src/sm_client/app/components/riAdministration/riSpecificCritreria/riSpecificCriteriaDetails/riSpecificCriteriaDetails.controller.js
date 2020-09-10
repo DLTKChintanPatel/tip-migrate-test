@@ -1,4 +1,4 @@
-// LINT_TAG 51C1FE94D65717F84EB17D6B455931034850D0EA824608393816CF68D778B2F8
+// LINT_TAG 65701C4D46289C8177F062AD21B963634040B8BE4D92D08706F9B3C343508725
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1034,7 +1034,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision > 0) {
             let power = Math.pow(10, precision);
             newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
-        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0){
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0) {
             let power = Math.pow(10, 6);
             newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
         }
@@ -1427,7 +1427,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     disableCustomFunction() {
-        return this.critRecord ? this.critRecord.toleranceType == 'C' ? (this.rispecificcriteriadomain.saveDataDisable ? false : true) : true : true;
+        return this.critRecord ? this.critRecord.toleranceType == 'C' ?  (this.isScreenReadOnly  ? true : false) : true : true;
     }
 
     initializeCustomDataVariables() {
@@ -1759,6 +1759,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "appliesToCH":        'F',
             "appliesToRI":        'T',
             "appliesToIP":        'F',
+            "appliesToSR":        'F',
             "dataCaptureLevel":   'O'
         };
     }

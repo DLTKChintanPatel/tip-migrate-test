@@ -1,4 +1,4 @@
-// LINT_TAG EDAFB46C1A1DE7AF7D7C20EFBB97C05728A9CCE811666AF98A10EB424D830DF0
+// LINT_TAG D88DAE42D1520E509DDE06C5C6220FBE49DDDC4E8814DA05C1FC6F78C5A5C4CE
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
-    constructor ( ipCommonCriteriaReviewService, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'ipCommonCriteriaReview', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( ipCommonCriteriaReviewService, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'ipCommonCriteriaReview', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -17,7 +17,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         this.ipcommoncriteriadomain = ipcommoncriteriadomain;
 
         var self = this;
-
+        this.messageDialogBoxService =  messageDialogBoxService;
         $scope.$on( 'tip:logout', () => {
             $log.info( "ipCommonCriteriaReview tip:logout" );
             self.removeOrAddListeners( false );
