@@ -1,5 +1,5 @@
 
-// LINT_TAG 70513659482CC9AFFBA750B4ECBDE753D80241242C2C63A06179B72923AF02C2
+// LINT_TAG 963E022468B61EAC7C25BF956D2084A9CB217E4312F6C2C6106855C12C00F81A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1673,9 +1673,9 @@ class DataService {
 
     // Audit Management server calls
     // TODO Remove this call
-    getAuditList(params) {
-        return this.doPut('audit/getAuditList', params);
-    }
+    // getAuditList(params) {
+    //     return this.doPut('audit/getAuditList', params);
+    // }
 
     queryAuditList(params) {
         return this.doPut('audit/queryAuditList', params);

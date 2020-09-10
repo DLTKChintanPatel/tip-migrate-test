@@ -12,7 +12,7 @@ import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/d
 
 class IpCommonCriteriaListController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaDetailService, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile ) {
-        super( 'ipCommonCriteriaDetail', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+        super( 'ipCommonCriteriaDetail', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$compile = $compile;
@@ -1364,7 +1364,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     disableCustomFunction() {
-        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true : true;
+        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.isScreenReadOnly  ? true : false) : true : true;
     }
 
     initializeCustomDataVariables() {
@@ -1635,6 +1635,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "appliesToCH":        'F',
             "appliesToRI":        'T',
             "appliesToIP":        'F',
+            "appliesToSR":        'F',
             "dataCaptureLevel":   'O'
         };
     }

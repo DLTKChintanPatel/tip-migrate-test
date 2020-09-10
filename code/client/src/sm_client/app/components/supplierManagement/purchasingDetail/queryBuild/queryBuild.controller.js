@@ -1,4 +1,4 @@
-// LINT_TAG B4F50081BA1143238C3D8DE4002FE6CBEBAB5D610C6A9B67A3C46E412E7969AE
+// LINT_TAG A731F6B4BDF2FF666D0CFA4C683C8E39074EF427B915DF0A39EE35319434017B
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -125,6 +125,7 @@ class QueryBuildController extends PurchasingDetailController {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
             this.purchaseData.partNumSearch = rowData[0].partNumber;
+            this.purchaseData.partCriticalityCode = rowData[0].partCriticalityCode || '';
         }
     }
 

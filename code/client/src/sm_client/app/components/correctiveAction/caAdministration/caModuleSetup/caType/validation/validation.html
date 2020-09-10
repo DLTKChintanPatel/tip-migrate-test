@@ -84,6 +84,30 @@
                         </div>
                     </div>
                 </div>
+                <div class="row equal-margin">
+                    <div class="col-md-12">
+                        <div class="pull-left">
+                            <label>{{vm.vari[0].REQUIRE_CUSTOMER_DUE_DATE}}</label>
+                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.custDueDateValidate" 
+                                ng-change="vm.dataModified()"
+                                ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:block"
+                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_CUSTOMER_DUE_DATE, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:2')" >
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-md-12">
+                        <div class="pull-left">
+                            <label>{{vm.vari[0].REQUIRE_DATE_SUBMITTED_TO_CUSTOMER}}</label>
+                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.dateSubmitToCustValidate" 
+                                ng-change="vm.dataModified()"
+                                ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:block"
+                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_DATE_SUBMITTED_TO_CUSTOMER, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:2')" >
+                            </select>
+                        </div>
+                    </div>
+                </div>
                 <!-- DDD: Commeting cause UI Config has these -->
                 <!-- <div class="row equal-margin">
                     <div class="col-sm-12 text-right">

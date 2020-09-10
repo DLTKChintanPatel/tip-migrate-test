@@ -1,4 +1,4 @@
-// LINT_TAG B06B57D6A290E5376F002E7B4ACAEC1CED6235460AFD99C79DAB5D61EB680F2E
+// LINT_TAG 218762CAA83FE643BC038C9C675A113CD5D553C9ACDFA67D44E1277AF55301EB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1874,6 +1874,7 @@ class IpInspectController extends ComponentController {
                     if (this.newRec) {
                         this.newRec.partDesc = this.domain.part.partDesc ? this.domain.part.partDesc : null;
                         this.newRec.partRevision = this.domain.part.partRevision ? this.domain.part.partRevision : null;
+                        this.newRec.partCriticalityCode = this.domain.part.partCriticalityCode ? this.domain.part.partCriticalityCode : null;
                     }
                 }
             } );

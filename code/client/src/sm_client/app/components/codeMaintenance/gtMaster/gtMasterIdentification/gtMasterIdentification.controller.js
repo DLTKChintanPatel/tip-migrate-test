@@ -1,4 +1,4 @@
-// LINT_TAG C70FF4159D68C7C44466BAC6A08547BF325D6325C88D70C6526E69517A0FE233
+// LINT_TAG DCA7CA2EECF2C0DEEA61220EE8CB8D8CE527FB035F9797BA3E55FFC81DE975B9
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -1754,6 +1754,8 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "isDrilldown":             true,
+                "drilldownClickEventName": "customerDrillDownOpen",
                 "maxlength":               "30"
             },
             {
@@ -2294,6 +2296,10 @@ class GTMasterIdentificationController extends GTMasterController {
 
     drilldownTechnician() {
         this.showInfoDrilldownFrom(this.domain.gtMaster.technician, this.vari[0].GT_TECHNICIAN, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    customerDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.domain.gtMaster.owningOrganization, this.vari[0].CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {

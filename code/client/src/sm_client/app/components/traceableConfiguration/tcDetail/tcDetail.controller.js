@@ -1,4 +1,4 @@
-// LINT_TAG 7AB735E3DFC6322949A23EEC522E6673E8993143992DD60357E10FF99B7990A2
+// LINT_TAG F247F9DAF8A95345F837A8FD25BCAA16A75706DADA93CD253CE63EF87E14573E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3321,6 +3321,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.currentLowerRecord.traceByShelfLife = selectedRows[0].traceByShelfLife;
                 this.currentLowerRecord.traceByUid = selectedRows[0].traceByUid;
                 this.currentLowerRecord.traceByInventoryItemNumber = selectedRows[0].traceByInventoryItemNumber;
+                this.currentLowerRecord.partCriticality = selectedRows[0].partCriticalityCode;
                 this.lowerEditingStart = true;
                 this.enableApplyChanges = true;
                 this.lowerLevelPartNumberEditingStart = true;
@@ -3333,6 +3334,7 @@ class TcDetailController extends TraceableConfigurationController {
                     let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
                     dataGrid.saveEditData().then(() => {
                         this.lowerLevelToSet.llPartNumber = selectedRows[0].partNumber;
+                        this.lowerLevelToSet.partCriticalityCode = selectedRows[0].partCriticalityCode;
                         this.lowerLevelToSet.isModified = true;
                         this.tcDetailService.updateTraceByFields(this.lowerLevelToSet).then(() => {
                             dataGrid.refresh();

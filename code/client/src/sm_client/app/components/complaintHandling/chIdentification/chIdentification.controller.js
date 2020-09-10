@@ -1,4 +1,4 @@
-// LINT_TAG 123DA86F6B10E0E1675A55B413A9C0F10DEB5A23138BD3E392A1964B8FBA46B4
+// LINT_TAG 6FED3459B9D414780E236F242E5FA2F2F83421FA5A04E8D30F78C384FFF30497
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1186,6 +1186,11 @@ class ChIdentificationController extends ComplaintHandlingController {
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
+
+                if (!this.canEditThisRecord(this.chRecord)) {
+                    this.setScreenViewOnly();
+                }
+
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.chRecord.chsn).then( data => {

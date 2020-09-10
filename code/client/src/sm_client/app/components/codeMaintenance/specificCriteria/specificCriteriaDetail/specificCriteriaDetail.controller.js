@@ -1481,7 +1481,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     disableCustomFunction() {
-        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true : true;
+        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.isScreenReadOnly  ? true : false) : true : true;
     }
 
     loadCustomElements() {
@@ -1550,6 +1550,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "appliesToCH":        'F',
             "appliesToRI":        'F',
             "appliesToIP":        'T',
+            "appliesToSR":        "F",
             "dataCaptureLevel":   'O'
         };
     }
