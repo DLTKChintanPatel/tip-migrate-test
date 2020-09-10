@@ -1,4 +1,4 @@
-// LINT_TAG E44D25AE1DA3FF3560D7F607088212BBD0E2F883779B1B04721CCFAEF710E759
+// LINT_TAG 908A9FFBF04502E889E778E3D3726757B0B5CB940C00C6454AB5F34D529313F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2023,21 +2023,29 @@ public class InterfaceCronsService extends InterfaceERPService {
         req.setLogId(logId);
         // need reverse list. Calculate old to new.
         Collections.reverse(reqList);
+        SupplierPerformanceDateListDTO temp = new SupplierPerformanceDateListDTO();
         try {
             interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
             if (req != null && req.validate()) {
+                temp = reqList.get(0);
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Starting Month = " + temp.getRatingMonth() + " Year = " + temp.getRatingYear());
                 for(SupplierPerformanceDateListDTO dates : reqList) {
+                    if(!temp. equals(dates)){
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Completed Month = " + temp.getRatingMonth() + " Year = " + temp.getRatingYear() + ". " + "Starting Month = " + dates.getRatingMonth() + " Year = " + dates.getRatingYear());
+                    }
                     req.setRatingMonth(dates.getRatingMonth());
                     req.setRatingYear(dates.getRatingYear());
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Supplier Performance Calculating for " + dates.getRatingMonth() + "/" + dates.getRatingYear() + ".", logs);
                     supplierPerformanceService.calculateSupplierRating(req);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Supplier Performance Calculated for " + dates.getRatingMonth() + "/" + dates.getRatingYear() + ".", logs);
+                    temp = dates;
                     response = true;
                 }
             }
         } catch (Exception e) {
             interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
         } finally {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Completed Month = " + temp.getRatingMonth() + " Year = " + temp.getRatingYear() + ". No additional periods to process", logs);
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed SR Monthly Result");
         }

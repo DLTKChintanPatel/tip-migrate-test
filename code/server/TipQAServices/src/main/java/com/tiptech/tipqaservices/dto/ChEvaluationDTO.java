@@ -1,4 +1,4 @@
-// LINT_TAG BE359838961852B7DD84C166B611556F0CA68A606D3B0E7197123FF960CD2D5C
+// LINT_TAG 8149689E7DF845D1B710901938D4B0099A474D2A02C22AE7CD460FA77C3FA0B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,8 @@ public class ChEvaluationDTO {
     // Other
     private String ncStatus;
     private String ncnumber;
+    private Long casn;
+    private boolean canRemoveCa;
 
     public long getChsn() {
         return chsn;
@@ -279,5 +281,21 @@ public class ChEvaluationDTO {
 
     public void setNcnumber(String ncnumber) {
         this.ncnumber = ncnumber;
+    }
+
+    public Long getCasn() {
+        return casn;
+    }
+
+    public void setCasn(Long casn) {
+        this.casn = casn;
+    }
+
+    public boolean isCanRemoveCa() {
+        return canRemoveCa;
+    }
+
+    public void setCanRemoveCa(boolean canRemoveCa) {
+        this.canRemoveCa = canRemoveCa;
     }
 }

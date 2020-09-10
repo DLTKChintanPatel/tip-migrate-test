@@ -1,4 +1,4 @@
-// LINT_TAG 5A3C14E77F82C259050E29E2E47C5E86C0E8470CA93A61D40491149F98C961C
+// LINT_TAG C019C95ED9F5C3D8D9862090E1FFFC8D67F6499CB52F71895DAF2E6881BAE6F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1446,7 +1446,7 @@ public class ComplaintHandlingService {
         return response;
     }
     
-    private void saveEvaluation(List<ChEvaluationDTO> chEvaluationList, List<ChEvaluation> chEvaluationListFromDb, List<ChEvaluationStd> chEvaluationStdListFromDb, long chsn, Date now, String loginId, String businessUnit) throws IllegalAccessException, InvocationTargetException {
+    private void saveEvaluation(List<ChEvaluationDTO> chEvaluationList, List<ChEvaluation> chEvaluationListFromDb, List<ChEvaluationStd> chEvaluationStdListFromDb, long chsn, Date now, String loginId, String businessUnit) throws Exception {
        if(chEvaluationList != null){
             for(ChEvaluationDTO chEvaluation: chEvaluationList){
                 ChEvaluation chEvaluationUpdate = null;
@@ -1497,6 +1497,20 @@ public class ComplaintHandlingService {
 //                if (!canSave) {
 //                    chEvaluationResponse.add(chEvaluationUpdate);
 //                }
+                if(chEvaluation.isCanRemoveCa() || chEvaluation.getCasn() != null) {
+                    if(chEvaluation.getCasn() != null) {
+                        Correct correctiveActionRecord = correctiveActionDAO.getCaRecords(chEvaluation.getBusinessUnit(), chEvaluation.getCasn());
+                        if (correctiveActionRecord == null) {
+                            throw new Exception("CA_NOT_FOUND");
+                        }
+                    }
+                    ChProduct chProduct = complaintHandlingDAO.getChProduct(chEvaluation.getChsn(),chEvaluation.getChLetter(), chEvaluation.getBusinessUnit());
+                    if(chProduct != null) {
+                        chProduct.setCasn(chEvaluation.getCasn());
+                        complaintHandlingDAO.updateChProduct(chProduct);
+                    }
+                }
+
                 if (!canSave) {
                     continue;
                 }
@@ -3857,6 +3871,7 @@ public class ComplaintHandlingService {
         chTypeExt.setNotiTempltEscalation(chType.getChTypeExt().getNotiTempltEscalation());
         chTypeExt.setNotiTempltReassigned(chType.getChTypeExt().getNotiTempltReassigned());
         chTypeExt.setNotiTempltWarnUser(chType.getChTypeExt().getNotiTempltWarnUser());
+        chTypeExt.setAllowAssociationExistingCa(chType.getChTypeExt().getAllowAssociationExistingCa());
         chType.setChTypeExt(chTypeExt);
         chTypeExt.setChType(chType);
         if (chType.getChTypeKey() == null || chType.getChTypeKey() == 0) {

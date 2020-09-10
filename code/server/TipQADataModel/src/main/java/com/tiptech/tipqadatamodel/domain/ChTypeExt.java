@@ -1,4 +1,4 @@
-// LINT_TAG BF19202C075BB7D318DEEF4CE8A2A1ABD534580A6D76885E8E45394DD340154E
+// LINT_TAG D381E284FE6AE47C7A95DDA20FF9D5E9EE555FE2209F736136C6027397F523D9
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -14,6 +14,7 @@ public class ChTypeExt{
     private String notiTempltWarnUser;
     private String notiTempltReassigned;
     private long typeRev;
+    private String allowAssociationExistingCa;
     
     @JsonIgnore
     private ChType chType;
@@ -90,5 +91,13 @@ public class ChTypeExt{
 
     public void setNotiTempltReassigned(String notiTempltReassigned) {
         this.notiTempltReassigned = notiTempltReassigned;
+    }
+
+    public String getAllowAssociationExistingCa() {
+        return allowAssociationExistingCa;
+    }
+
+    public void setAllowAssociationExistingCa(String allowAssociationExistingCa) {
+        this.allowAssociationExistingCa = allowAssociationExistingCa;
     }
 }

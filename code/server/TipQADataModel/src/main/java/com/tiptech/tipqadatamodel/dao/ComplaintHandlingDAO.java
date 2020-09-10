@@ -1,4 +1,4 @@
-// LINT_TAG D6F0137B5A3E03FEE46064355CF43A6C44F2AD3C0DA1A873E89BA0EA99EEB5B0
+// LINT_TAG AC1C629411DB5BDEBFAB15481873FF4A614647CFAB3C3AA641D5B09834D05A1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3255,5 +3255,16 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append(" ORDER BY CHSNCount DESC, COMPLAINT_CODE ");
         request.setGroupBy("complaintCode");
         return sql.toString();
+    }
+
+    public ChProduct getChProduct(Long chsn, String chLetter, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChProduct> criteria = builder.createQuery(ChProduct.class);
+        Root<ChProduct> root = criteria.from(ChProduct.class);
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("chLetter"), chLetter));
+        return (ChProduct) session.createQuery(criteria).uniqueResult();
     }
 }

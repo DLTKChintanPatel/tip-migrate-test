@@ -1,4 +1,4 @@
-// LINT_TAG E92522C7BA09FE35AE363AC9C0B5AF6B5B6EF6BCAB01D66D0633C35004D65A40
+// LINT_TAG F10662000A0770A7A9E9954FF4ED4F2428FC76862C5A76808876A5E4AE16A385
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -398,10 +398,12 @@ public class SupplierMasterService {
                         String join = " LEFT JOIN SR_PART_NUMBER_STATUS ON G_VENDOR.V_NUMBER = SR_PART_NUMBER_STATUS.SUPPLIER_NUMBER AND G_VENDOR.BUSINESS_UNIT = SR_PART_NUMBER_STATUS.BUSINESS_UNIT ";
                         joins.add(join);
                     }
+
                     if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN SR_PN_CERT ")) {
                         String join = " LEFT JOIN SR_PN_CERT ON G_VENDOR.V_NUMBER = SR_PN_CERT.SUPPLIER_NUMBER AND SR_PN_CERT.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ";
                         joins.add(join);
                     }
+
                     break;
                 default:
                     break;
@@ -470,6 +472,7 @@ public class SupplierMasterService {
         columns.add("SR_PART_NUMBER_STATUS.PART_NUMBER");
         columns.add("SR_PN_CERT.PART_NUMBER");
         String key = "QBSMpartNumber";
+
         queryService.textSpecial(columns, sql, curr, variables, key);
     }
 

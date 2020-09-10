@@ -1,4 +1,4 @@
-// LINT_TAG CA18BF0888900C56E0B19A37CED2F9B230B0AFF4E88F15D5E40E93A34DDBC0A4
+// LINT_TAG 5553778FF5A6C73DE19657078BCB740830B4BF7DE70BA56DE7C6BEE90301B6C3
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -19,6 +19,7 @@ public class GtProcessResponseDTO extends BaseDTO{
     private List<GtResultToolUsage> gtToolUsage;
     private GtCalRecord gtCalRecord;
     private List<GOperationStatus> operationStatusList;
+    private List<String> warning;
 
     public List<GtResultToolUsage> getGtToolUsage() {
         return gtToolUsage;
@@ -59,5 +60,12 @@ public class GtProcessResponseDTO extends BaseDTO{
     public void setOperationStatusList(List<GOperationStatus> operationStatusList) {
         this.operationStatusList = operationStatusList;
     }
-     
+
+    public List<String> getWarning() {
+        return warning;
+    }
+
+    public void setWarning(List<String> warning) {
+        this.warning = warning;
+    }
 }

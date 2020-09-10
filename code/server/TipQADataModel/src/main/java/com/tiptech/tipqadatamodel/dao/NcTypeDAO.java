@@ -1,4 +1,4 @@
-// LINT_TAG DC5BE2C278BC5E0DC82AF3A5E35E2BEC1218D5D79F3406ABA87749FB26E0B72E
+// LINT_TAG 87216EF6F521837822687C408953CC10DDFBFBCA816B25A65D45B6A8477642F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -348,9 +348,9 @@ public class NcTypeDAO extends BaseDAO {
     public List<TaskPlanTemplateForNcTypeDTO> getTaskPlanTemplateListForNcType(String typeCode, List<String> businessUnits){
         StringBuilder sql = new StringBuilder(2048);
         
-        sql.append("SELECT TE.NC_TYPE_TASK_PLAN_TEMPLATE_PK, TE.NC_TYPE, TE.TEMPLATE_NAME, TE.DISPOSITION, TE.BUSINESS_UNIT, TU.WHO_MODIFIED, TU.DATE_MODIFIED");
-        sql.append(" FROM NC_TYPE_TASK_PLAN_TEMPLATE TE LEFT JOIN NC_TASK_PLAN_TEMPLATE_UPPER TU ON TE.TEMPLATE_NAME = TU.TEMPLATE_NAME");
-        sql.append(" AND TE.BUSINESS_UNIT = TU.BUSINESS_UNIT");
+        sql.append("SELECT TE.NC_TYPE_TASK_PLAN_TEMPLATE_PK, TE.NC_TYPE, TE.TEMPLATE_NAME, TE.DISPOSITION, TE.BUSINESS_UNIT,");
+        sql.append(" TE.WHO_MODIFIED, TE.DATE_MODIFIED");
+        sql.append(" FROM NC_TYPE_TASK_PLAN_TEMPLATE TE");
         sql.append(" WHERE TE.NC_TYPE = :ncType AND TE.BUSINESS_UNIT IN (:businessUnits)");
         
         Session session = sessionFactory.getCurrentSession();
@@ -432,6 +432,8 @@ public class NcTypeDAO extends BaseDAO {
                 actualRelation.setDisposition(relation.getDisposition());
                 actualRelation.setTemplateName(relation.getTemplateName());
                 actualRelation.setBusinessUnit(relation.getBusinessUnit());
+                actualRelation.setWhoModified(relation.getWhoModified());
+                actualRelation.setDateModified(relation.getDateModified());
                 session.save(actualRelation);
             }
             else{
@@ -441,6 +443,8 @@ public class NcTypeDAO extends BaseDAO {
                 if(actualRelation != null) {
                     actualRelation.setDisposition(relation.getDisposition());
                     actualRelation.setTemplateName(relation.getTemplateName());
+                    actualRelation.setWhoModified(relation.getWhoModified());
+                    actualRelation.setDateModified(relation.getDateModified());
                     session.update(actualRelation);
                 }
             }

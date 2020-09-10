@@ -1689,6 +1689,7 @@ public class ShopFloorService {
             transCurr.setDateCodeQuantity( 1L );
             transCurr.setPassFail( "P" );
             transCurr.setLineQty( 0L );
+            transCurr.setLastOperation(op);
             transCurr.setOpcodeRevision( opRev );
             transCurr.setAccepted( "F" );
             transCurr.setStepOrder( stepOrder );

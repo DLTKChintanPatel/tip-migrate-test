@@ -1,4 +1,4 @@
-// LINT_TAG 4349D6905CA6C96197826777BDDFE91E16B77060DA5C202FE8C53D13D92703E9
+// LINT_TAG 63DCA92084F747947247D8C5475B8E6E2D65A689E3E3BA40F2DCD9242BD785CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -781,6 +781,7 @@ public class BusinessUnitService {
             businessUnitHelperDao.insertDefaultMsDaxOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
             businessUnitHelperDao.insertDefaultOracleInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
             businessUnitHelperDao.insertDefaultOracleOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            businessUnitHelperDao.insertDefaultSapInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
             businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
             businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
         }

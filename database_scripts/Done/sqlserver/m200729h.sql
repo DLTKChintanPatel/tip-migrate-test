@@ -25,7 +25,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
-	set @ex = dbo.columnExists('SN_CUSTOM_DATA', 'ELEMENT_SPEC_INPUT_TYPE');
+	set @ex = dbo.columnExists('CH_TYPE', 'CH_TYPE_KEY');
 	if @ex < 1
 	begin
 		ALTER TABLE CH_TYPE ADD CH_TYPE_KEY NUMERIC(10,0) NULL CONSTRAINT CH_TYPE_KEY_DEFAULT DEFAULT 0;
