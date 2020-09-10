@@ -1,4 +1,4 @@
-// LINT_TAG A843189B462C7CE0046AA5FB5F904C59EF9C3A029BFB081E3EF4B8DD9423595A
+// LINT_TAG D279D018811E7A6C36EF4A2366F43544EDB700E52A6FBE1E7E6DDAB40DDC8F24
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
@@ -8,10 +8,6 @@ import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -24,6 +20,11 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -77,6 +78,99 @@ public class NonconformanceLineDao extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
         sqlQuery.setParameter("NCSN", ncsn);
+        sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
+
+        List<Object[]> queryResponseList = sqlQuery.list();
+        List<NcLineDataDTO> ncLineDispList = new ArrayList<>();
+        NcLineDataDTO ncLineData;
+
+        for (Object[] queryRow : queryResponseList) {
+            ncLineData = new NcLineDataDTO();
+
+            ncLineData.setNcsn((BigDecimal) queryRow[0]);
+            ncLineData.setNcLetter((String) queryRow[1]);
+            ncLineData.setLineNumber((BigDecimal) queryRow[2]);
+            ncLineData.setCauseCode((String) queryRow[3]);
+            ncLineData.setDisposition((String) queryRow[4]);
+            ncLineData.setLoginid((String) queryRow[5]);
+            ncLineData.setLineQty((BigDecimal) queryRow[6]);
+            ncLineData.setDispMtsn((BigDecimal) queryRow[7]);
+            ncLineData.setDresp((String) queryRow[8]);
+            ncLineData.setNdate((Date) queryRow[9]);
+            ncLineData.setDispPn((String) queryRow[10]);
+            ncLineData.setDispPnSn((String) queryRow[11]);
+            ncLineData.setChildDocNcsn((BigDecimal) queryRow[12]);
+            ncLineData.setNcLetterOrd((BigDecimal) queryRow[13]);
+            ncLineData.setPopupComplete((String) queryRow[14]);
+            ncLineData.setAttachmentGrp((BigDecimal) queryRow[15]);
+            ncLineData.setBusinessUnit((String) queryRow[16]);
+            ncLineData.setCostOfQuality((BigDecimal) queryRow[17]);
+            ncLineData.setRevision((BigDecimal) queryRow[18]);
+            ncLineData.setIsTextRevised((String) queryRow[19]);
+            ncLineData.setRouteCode((String) queryRow[20]);
+            ncLineData.setIsPopupRevised((String) queryRow[21]);
+            ncLineData.setIsAttachmentRevised((String) queryRow[22]);
+            ncLineData.setDetailTaskPlanReq((String) queryRow[23]);
+            ncLineData.setIsLetterDeleted((String) queryRow[24]);
+            ncLineData.setReferenceDesignator((String) queryRow[25]);
+            ncLineData.setInvestigationMtsn((BigDecimal) queryRow[26]);
+            ncLineData.setAttachmentGrpInvestigation((BigDecimal) queryRow[27]);
+            ncLineData.setIsInvestTextRevised((String) queryRow[28]);
+            ncLineData.setIsInvestAttachmentRevised((String) queryRow[29]);
+            ncLineData.setSplitToNcnumber((String) queryRow[30]);
+            ncLineData.setNclinePk((BigDecimal) queryRow[31]);
+            ncLineData.setSubTierSupplier((String) queryRow[32]);
+
+            ncLineData.setNcnumber((String) queryRow[33]);
+            ncLineData.setNcWhoResp((String) queryRow[34]);
+            ncLineData.setNcStatus((String) queryRow[35]);
+
+            ncLineDispList.add(ncLineData);
+        }
+        return ncLineDispList;
+    }
+
+    /**
+     * This method retrieves the records from NCLINE_D and NONCONFORM tables for
+     * the given NCSN and Business Unit
+     *
+     * @param ncsn
+     * @param businessUnit
+     * @return
+     */
+    public List<NcLineDataDTO> getOrderedNCLineDispositionsByLetter(long ncsn, String ncLetter, String businessUnit) {
+
+        if (ncsn <= 0 || StringHelper.isNullorEmpty(businessUnit)) {
+            throw new IllegalArgumentException(
+                    "The provided arguments are invalid. NCSN: " + ncsn + ", Business Unit: " + businessUnit);
+        }
+
+        StringBuilder queryBuff = new StringBuilder(500);
+        queryBuff.append(" SELECT ND.NCSN, ND.NC_LETTER, ND.LINE_NUMBER,");
+        queryBuff.append(" ND.CAUSE_CODE, ND.DISPOSITION, ND.LOGINID,");
+        queryBuff.append(" ND.LINE_QTY, ND.DISP_MTSN, ND.DRESP, ND.NDATE,");
+        queryBuff.append(" ND.DISP_PN, ND.DISP_PN_SN, ND.CHILD_DOC_NCSN, ND.NC_LETTER_ORD,");
+        queryBuff.append(" ND.POPUP_COMPLETE, ND.ATTACHMENT_GRP, ND.BUSINESS_UNIT,");
+        queryBuff.append(" COST_OF_QUALITY, ND.REVISION, ND.IS_TEXT_REVISED,");
+        queryBuff.append(" ND.ROUTE_CODE, ND.IS_POPUP_REVISED, ND.IS_ATTACHMENT_REVISED,");
+        queryBuff.append(" ND.DETAIL_TASK_PLAN_REQ, ND.IS_LETTER_DELETED, ND.REFERENCE_DESIGNATOR,");
+        queryBuff.append(" ND.INVESTIGATION_MTSN, ND.ATTACHMENT_GRP_INVESTIGATION,");
+        queryBuff.append(" ND.IS_INVEST_TEXT_REVISED, ND.IS_INVEST_ATTACHMENT_REVISED,");
+        queryBuff.append(" ND.SPLIT_TO_NCNUMBER, ND.NCLINE_D_PK, ND.SUBTIER_SUPPLIER,");
+        queryBuff.append(" NONCONFORM.NCNUMBER, NONCONFORM.NC_WHO_RESP, NONCONFORM.NC_STATUS");
+        queryBuff.append(" FROM NCLINE_D ND, NONCONFORM");
+        queryBuff.append(" WHERE ");
+        queryBuff.append(" (ND.NCSN = :NCSN)");
+        queryBuff.append(" AND (ND.NC_LETTER = :NC_LETTER)");
+        queryBuff.append(" AND (ND.BUSINESS_UNIT = :BUSINESS_UNIT)");
+        queryBuff.append(" AND (ND.NCSN = NONCONFORM.NCSN)");
+        queryBuff.append(" AND (ND.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT)");
+        queryBuff.append(" ORDER BY NC_LETTER_ORD, LINE_NUMBER");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
+        sqlQuery.setParameter("NCSN", ncsn);
+        sqlQuery.setParameter("NC_LETTER", ncLetter);
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
 
         List<Object[]> queryResponseList = sqlQuery.list();
