@@ -1,4 +1,4 @@
-// LINT_TAG D522E3484A6753505CC363F607F1A9EAD4792AEF38D025895B345444360E65A4
+// LINT_TAG 85528EF4DCEAF634337E7923798A51117E845C37E6B4188A20B58CFE475CA209
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ public class QueryUserSavedResponseDTO extends BaseDTO {
             newQ.setqDefault(q.getqDefault());
             newQ.setqType(q.getqType());
             newQ.setSavePublic(q.getSavePublic());
+            newQ.setBusinessUnit(q.getBusinessUnit());
             queries.add(newQ);
         }
     }
