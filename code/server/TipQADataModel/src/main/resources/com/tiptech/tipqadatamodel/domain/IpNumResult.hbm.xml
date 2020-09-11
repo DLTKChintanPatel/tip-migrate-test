@@ -88,6 +88,13 @@
     <property name="displayNumber" type="java.lang.Long">
       <column name="DISPLAY_NUMBER" precision="10" scale="0"/>
     </property>
+    <!-- -->
+    <property name="dateCapture" type="timestamp">
+      <column length="7" name="DATE_CAPTURE"/>
+    </property>
+    <property name="dataCollection" type="string">
+      <column length="50" name="DATA_COLLECTION"/>
+    </property>
   </class>
 
   <database-object>

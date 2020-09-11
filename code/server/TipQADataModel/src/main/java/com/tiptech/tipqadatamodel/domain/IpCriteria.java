@@ -1,4 +1,4 @@
-// LINT_TAG 6662D0EB984EE85B2002D1330F9AAE2D26FDCDB38F96131C7CA46D136CF7152B
+// LINT_TAG E71FD90BABBACBA5C95F9E3D19F5B135FD4C964BB76C9F70AD9CFEC7CA1C17ED
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -118,9 +118,36 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
      private String machineDataRetrievalMethod;
      private String machineDataDeviceId;
      private String machineDataTestName;
+     private String validateAlphanumVal;
+     private String alphaNumericTarget;
+     private String configurationReportable;
      // Non DB field
      private String error;
-     
+
+    public String getConfigurationReportable() {
+        return configurationReportable;
+    }
+
+    public void setConfigurationReportable(String configurationReportable) {
+        this.configurationReportable = configurationReportable;
+    }
+
+    public String getAlphaNumericTarget() {
+        return alphaNumericTarget;
+    }
+
+    public void setAlphaNumericTarget(String alphaNumericTarget) {
+        this.alphaNumericTarget = alphaNumericTarget;
+    }
+
+    public String getValidateAlphanumVal() {
+        return validateAlphanumVal;
+    }
+
+    public void setValidateAlphanumVal(String validateAlphanumVal) {
+        this.validateAlphanumVal = validateAlphanumVal;
+    }
+
     public IpCriteria() {
         super();
     }
