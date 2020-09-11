@@ -1,0 +1,44 @@
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.advproductauality.apqList">{{vm.vari[0].ADV_PRODUCT_QUALITY}}</a>
+        </li>
+    </ul>
+</div>
+<div>
+    <h4 class="row header-contents" style="margin: 0px;">
+        <div class="hidden-xs" style="display: inline-block;">
+            <span class="left-menu-icon">
+                <img src="images/icons/adv_product_complaint.png" title="Adv Product Quality">
+            </span>
+        </div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].APQ_NUMBER}}">{{vm.vari[0].APQ_NUMBER}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.apqnumber}}">{{vm.apqnumber}}</div>
+        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.apqStatus]}}">{{vm.apqStatus}}</div>
+        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.apqWhoResp}}">{{vm.apqWhoResp}}</div>
+        <div class="hidden-xs" style="display: inline-block;">
+            <a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+        </div>
+        
+    </h4>
+
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="apqList" role="presentation" ui-sref-active="active" style="max-width:7em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqlist" aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].LIST}}
+                    </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+
+</div>
