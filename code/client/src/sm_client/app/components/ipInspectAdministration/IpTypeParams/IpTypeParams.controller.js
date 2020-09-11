@@ -1,4 +1,4 @@
-// LINT_TAG D8CC3E599692DB89129AF2C619F89F186E2D9DF02C2D16DD2665C0F5010AC751
+// LINT_TAG 159CCF49206E8D7322EEC7F65A05C5AC131310E5074A07A4F256EC85B88DD9C0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -29,6 +29,20 @@ class IpTypeParamsController extends ComponentController {
         }, {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
+        } ];
+
+        this.validateOptions = [ {
+            "id":   'O',
+            "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
+        }, {
+            "id":   'L',
+            "name": this.vari[0].L_TO_TURN_LOOKUPS_ON
+        }, {
+            "id":   'V',
+            "name": this.vari[0].V_TO_TURN_VALIDATIONS_ON
+        }, {
+            "id":   'N',
+            "name": this.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
         } ];
 
         let self = this;

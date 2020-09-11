@@ -121,6 +121,25 @@
             </fieldset>
         </div>
     </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-9 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATIONS_ROUTINGS}}">{{vm.vari[0].TOOL_USAGE_CONTROL}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12 col-sm-12 col-xs-12 ">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-8 col-sm-8 col-xs-8">
+                                <label style="float:right">{{vm.vari[0].ASSET_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-4 col-sm-4 col-xs-4 ">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.gageValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-options="type.id as type.name for type in vm.validateOptions" ng-change="vm.dataChanged()">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+            </fieldset>
+        </div>
+    </div>
 </div>
 
 <!-- Warning Modal -->
