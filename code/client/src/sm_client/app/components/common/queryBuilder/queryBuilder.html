@@ -62,7 +62,7 @@
                             <label for="cb1">{{vm.lang[vm.qbContext.addCol.showLine.display]}}</label>
                         </div>
                         <div style="display:inline-block" ng-if="vm.qbContext.addCol.showTrace.display">
-                            <input id="cb2" type="checkbox" ng-model="vm.qbContext.addCol.showTrace.val" ng-disabled="!vm.qbContext.addCol.showLine.val" />
+                            <input id="cb2" type="checkbox" ng-model="vm.qbContext.addCol.showTrace.val" ng-disabled="vm.qbContext.addCol.showLine && !vm.qbContext.addCol.showLine.val" />
                             <label for="cb2">{{vm.lang[vm.qbContext.addCol.showTrace.display]}}</label>
                         </div>
                         <div style="display:inline-block" ng-if="vm.qbContext.addCol.limitToLevelOne.display">
