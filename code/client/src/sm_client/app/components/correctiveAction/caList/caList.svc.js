@@ -1,4 +1,4 @@
-// LINT_TAG 2826265DD693414F962AE744C09B390341E1520CF72281B0A44D29C9E2B70290
+// LINT_TAG E9CFBE7F9BAE0CABE9624EF6814973A7F11178D5303F0BD5E1761D96332CE22C
 'use strict';
 
 class caListService {
@@ -644,6 +644,12 @@ class caListService {
                 "dataField": 'owner',
                 "dataType":  'string',
                 "caption":   lang.OWNER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processDateAppr',
+                "dataType":  "date",
+                "caption":   lang.DATE_APPROVED
             }
         ];
     }
