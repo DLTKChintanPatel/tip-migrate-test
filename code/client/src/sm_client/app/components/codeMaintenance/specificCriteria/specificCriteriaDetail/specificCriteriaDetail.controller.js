@@ -1,4 +1,4 @@
-// LINT_TAG 378A63A238978E96C9F1BF3F25774487E2F29CEE3D96761639C29AFCE9E40613
+// LINT_TAG 74977234DF6A385CB1CF07030BF83559C45F578A9149C26FF74A4F14D5ECE6A1
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -900,6 +900,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.businessUnit = this.userData.businessUnit;
         this.critRecord.machineCapable = "F";
         this.critRecord.machineDataRetrievalMethod = "S";
+        this.critRecord.validateAlphanumVal = "F";
+        this.critRecord.alphaNumericTarget = null;
+        this.critRecord.configurationReportable = "F";
         this.dateExpires = null;
         this.critRecord.critDate = null;
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;

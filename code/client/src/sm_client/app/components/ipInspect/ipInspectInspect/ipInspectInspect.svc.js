@@ -1,4 +1,4 @@
-// LINT_TAG 52B480D65F8FE032D3C7AC2D19BAA096F29C36D89C7D8EA7BE6C9789DB5D37AB
+// LINT_TAG E245349CA5297D6BCB21A243B1F5AC214517A1FFB1ABED73BECD064965BFB59C
 'use strict';
 import $log from 'hlog';
 
@@ -523,6 +523,30 @@ class ipInspectInspectService {
                         container[0].innerText = '';
                     }
                 }
+            },
+            {
+                "id":           'dataCollection',
+                "alignment":    'center',
+                "dataField":    'dataCollection',
+                "caption":      lang.DATA_COLLECTION,
+                "cellTemplate": function (container, options) {
+                    container[0].innerText = options.data.dataCollection;
+                    if (options.data.measurementType == 'V'
+                            && options.data.toleranceType == 'A'
+                            && options.data.validateAlphanumVal == 'T'
+                            && options.data.dataCollection
+                            && options.data.alphaNumericTarget
+                            && options.data.dataCollection != options.data.alphaNumericTarget) {
+                        container.css('background-color', 'red');
+                    }
+                }
+            },
+            {
+                "id":        'dateCapture',
+                "alignment": 'center',
+                "dataField": 'dateCapture',
+                "dataType":  'date',
+                "caption":   lang.DATA_CAPTURE
             },
             // {
             //     alignment: "center",
