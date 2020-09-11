@@ -1,4 +1,4 @@
-// LINT_TAG 1F93F12F3163A471BA2658852BFA4C8AF71789CADC66E6139A6C439CECA2DBA5
+// LINT_TAG 15805D53B0CD8808DD267BA42ADE1C292D0A43A5D067A91C6D6695553BE6F258
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1623,7 +1623,7 @@ class IpInspectInspectController extends IpInspectController {
             this.focusId = "txtToolNumber";
             if ( !validation.validated ) {
                 this.toolNumEntry.toolBeingValidated = false;
-                let warningMessage = validation.message;
+                let warningMessage = validation.message.replace('%1%', this.toolNumEntry.toolNum);
                 if ( validation.askToContinue ) {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
