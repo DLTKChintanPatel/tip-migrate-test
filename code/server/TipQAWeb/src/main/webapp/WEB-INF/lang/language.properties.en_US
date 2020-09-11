@@ -9736,3 +9736,5 @@ CUSTOM_DATA_NOT_DEFINED = Custom Data Not Defined
 NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL = No required customer data calculation exists for this Criteria. Record cannot be marked as Ready for Approval
 THE_VALUE_OF_A_PART_BEING_SCRAPPED_EXCEEDS = The value of a part being scrapped exceeds $ %1%.
 A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE = A Corrective Action Document is required before processing of this Nonconformance can continue.
+UNSAVED_QUERIES = You have unused Queries. Closing this form could prevent any changes you made from being saved. Are you sure you want to close this form?
+FAILURE_CHAIN_REQUIRED = Failure Chain required for this disposition code. You must create a NC to go with this disposition. Could not save changes to this record.

@@ -1,4 +1,4 @@
-// LINT_TAG 9C0DE5BB58A5A43AC121C9A991CE40879FB2FC75DD25442D5421338FE6DFE3FC
+// LINT_TAG AACFC1F137DD3613510BA0591F5BA95F7FAA32BD07F987DCC79C070741033D0D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -483,7 +483,7 @@ public class NonconformanceListDAO extends BaseDAO {
     }
     
 
-    public List<NcSQMListDTO> getListNc(List<String> suppliers, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions) {
+    public List<NcSQMListDTO> getListNc(List<String> suppliers, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit) {
 
         logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
 
@@ -627,6 +627,10 @@ public class NonconformanceListDAO extends BaseDAO {
 
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
+            if(limit > 0L) {
+                query.setMaxResults(limit);
+            }
+
             if (suppliers != null && !suppliers.isEmpty()) {
                 query.setParameterList("supplier", suppliers);
             }

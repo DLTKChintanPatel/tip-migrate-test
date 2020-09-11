@@ -1,4 +1,4 @@
-// LINT_TAG 90F93A214718A27389A645D2C7C997FCF9160B73E3337C8FE0EBFCFB0FF3FB99
+// LINT_TAG 7CA7AE481B309B6E33506B4F5270692B784F8A0EA20B255A877FE8919A6FBEC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupResponse;
+import com.tiptech.tipqadatamodel.dto.CaReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaSupplierRecoveryDataDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateDeleteRequestDTO;
@@ -81,7 +82,6 @@ import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportListResponseDTO;
@@ -129,8 +129,8 @@ import com.tiptech.tipqaservices.service.CorrectiveActionReportService;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqadatamodel.dto.CaReportRequestDTO;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -194,22 +194,19 @@ public class CorrectiveActionController {
             if (req != null && req.validate()) {
                 response = correctiveActionService.queryCAList(req);
             }
-        } catch (NullPointerException n) {
-            n.printStackTrace();
-            response = new CaListResponseDTO();
-            response.setMessage("Null Pointer Exception");
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new CaListResponseDTO();
             //System.out.println(req.toString());
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
 
     // TODO Remove
-    @RequestMapping(value = "/ca/list", method = RequestMethod.PUT)
+    /*@RequestMapping(value = "/ca/list", method = RequestMethod.PUT)
     public @ResponseBody
     CaListResponseDTO getCAList(@RequestBody CaListRequestDTO req) {
         CaListResponseDTO response = null;
@@ -224,7 +221,7 @@ public class CorrectiveActionController {
             response.setMessage(e.getMessage());
         }
         return response;
-    }
+    }*/
 
     @RequestMapping(value = "ca/ApprovalsList", method = RequestMethod.PUT)
     public @ResponseBody

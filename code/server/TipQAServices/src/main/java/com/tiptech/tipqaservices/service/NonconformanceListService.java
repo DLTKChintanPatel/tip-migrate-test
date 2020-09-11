@@ -1,11 +1,13 @@
-// LINT_TAG 6D8578FCA6B8C1E47C0D1BA80F6407FD7DC90C367138ADB4A4887E65733144A7
+// LINT_TAG 82B27CFD76A47D198BF77360687E3288653CD819A25A6DFA09160C0B48980F1F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
@@ -15,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
@@ -60,6 +63,9 @@ public class NonconformanceListService {
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
     
     @Autowired
     private QueryService queryService;
@@ -949,6 +955,13 @@ public class NonconformanceListService {
         logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
         
         if(!isNull(ignoreSupplierRestriction)) {}
+
+        GSetup setup = gSetupDAO.getGSetup();
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
         
         NcSQMListResponseDTO response = new NcSQMListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
@@ -983,7 +996,13 @@ public class NonconformanceListService {
         String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
-        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);        
+        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(),
+                userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
+                maxplus);
+        if (!tempNcRecords.isEmpty() && max > 0 && tempNcRecords.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
 
         //Filtering with export license
@@ -1054,6 +1073,11 @@ public class NonconformanceListService {
         
         NcPwadmin ncPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), NcPwadmin.class);
         response.setNcPwadmin(ncPwAdmin);
+
+        while (max > 0 && ncRecords.size() > max) {
+            ncRecords.remove(max);
+        }
+
         response.setNcList(ncRecords); 
         logger.debug("queryList done: " + Long.toString(System.currentTimeMillis()));
         

@@ -1,4 +1,4 @@
-// LINT_TAG 560D9DCD84567F23A46766416C927ABDEC952C0FD0857341CB03E84D1B20BC91
+// LINT_TAG 173F4AFAA336D34F62ECF33FB0733372B1E690EBA2C29BB2CABE950B3BDDF33E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,10 +81,8 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -1383,7 +1381,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, String customer, QueryOptionsDTO qOptions, String def1, String def2, String rStatus) throws Exception {
+    public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, String customer, QueryOptionsDTO qOptions, String def1, String def2, String rStatus, int limit) throws Exception {
         List<ReceivingInspectionRecordDTO> results = new ArrayList<>();
 
         String defVal = def1 == null ? "N/A" : def1;
@@ -1566,6 +1564,9 @@ public class ReceivingDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        if(limit > 0L) {
+            query.setMaxResults(limit);
+        }
 
         query.setParameter("busUnit", buList.get(0));
         query.setParameterList("buList", buList);
@@ -1582,24 +1583,13 @@ public class ReceivingDAO extends BaseDAO {
             query.setParameter(key, dates.get(key));
         }
 
-        boolean useRiTransact = StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN RI_TRANSACT ");
         List<Object[]> queryResponse = query.list();
-        Set<Long> risnSet = new HashSet<Long>();
         Date d = dateUtils.getCurrentDBDate();
         for(Object item[] : queryResponse) {
             ReceivingInspectionRecordDTO dto = new ReceivingInspectionRecordDTO();
 
             dto.setReceiverNum((String)item[0]);
             dto.setRisn(((BigDecimal)item[1]).longValue());
-
-            if(!useRiTransact) {
-                if (risnSet.contains(dto.getRisn())) {
-                    continue;
-                }
-
-                risnSet.add(dto.getRisn());
-            }
-            
             dto.setInspOrigin((String)item[2]);
             dto.setInspStatus((String)item[3]);
             dto.setInspPriority((String)item[4]);

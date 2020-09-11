@@ -1,4 +1,4 @@
-// LINT_TAG B152B85C9BD757DCEE9D3EAD4CAFB660D934463823EC3AE84528A9DE54FCC81C
+// LINT_TAG 78E2E18145673B7FF1C2C74BDDE56CABDB434B1D5CF8DF57E874E1EB78B440D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,6 +129,7 @@ import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -198,7 +199,8 @@ public class ComplaintHandlingController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ChListResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         logger.debug("queryListNc end: " + Long.toString(System.currentTimeMillis()));

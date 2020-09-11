@@ -1,4 +1,4 @@
-// LINT_TAG 742D3D527180D728C0637FFB2A4970374FF2DA30D3B7DB4D078BC6746AE0774A
+// LINT_TAG 9339694A2124A7B3960542E32D40CAB0D926DD1C097265837BD20C0047F0940D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSubtiersDAO;
@@ -66,6 +67,7 @@ import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
@@ -333,6 +335,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private GAutoLevelDAO gAutoLevelDAO;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
 
     @Autowired
     private ItemMasterService itemMasterService;
@@ -1150,6 +1155,13 @@ public class ReceivingInspectionService {
         RIListResponseDTO response = new RIListResponseDTO();
         String skippable = req.getSkippable();
 
+        GSetup setup = gSetupDAO.getGSetup();
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
+
         RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());//BAD
 
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -1249,18 +1261,37 @@ public class ReceivingInspectionService {
             qOptions.getCriteria().add(sb.toString());
         }
 
-        List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus());
+        List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus(), maxplus);
+        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
+        // clear dups
+        List<ReceivingInspectionRecordDTO> dedupList = new LinkedList<>();
+        Map<Long,Integer> pkSet = new HashMap<>();
+        int idx = 0;
+        for(ReceivingInspectionRecordDTO item : tlist) {
+            if (!pkSet.containsKey(item.getRiRecordPk()) ) {
+                pkSet.put(item.getRiRecordPk(), idx++);
+                dedupList.add(item);
+            }
+        }
 
         List<ExportItemDTO<ReceivingInspectionRecordDTO>> explist = new ArrayList<>();
 
-        for(ReceivingInspectionRecordDTO rec : tlist) {
+        for(ReceivingInspectionRecordDTO rec : dedupList) {
             if(skippable != null && !skippable.equals(rec.getSkippable())) {
                 continue;
             }
             explist.add(new ExportItemDTO<>(rec.getPartNumber(), rec.getProprietary(), rec.getCountryCode(), rec));
         }
 
-        response.setRiRecords(exportLicenseSvc.filterExportUnrestricted(explist));
+        List<ReceivingInspectionRecordDTO> resultList = exportLicenseSvc.filterExportUnrestricted(explist);
+
+        while (max > 0 && resultList.size() > max) {
+            resultList.remove(max);
+        }
+        response.setRiRecords(resultList);
 
         return response;
     }

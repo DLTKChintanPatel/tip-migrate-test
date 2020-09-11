@@ -1,4 +1,4 @@
-// LINT_TAG 468A6133D04288728E35665C9E79E54504960D60DAD872D590E8F3CCFD4B484F
+// LINT_TAG B8658E4A935BDBFCF8FDAC980DD072A350A13CE02F68AAECF16DF27A68319608
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -73,6 +74,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -162,7 +164,6 @@ import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
@@ -339,6 +340,9 @@ public class CorrectiveActionService extends BaseDAO {
     private FactoryDAO factoryDAO;
 
     @Autowired
+    private GSetupDAO gSetupDAO;
+
+    @Autowired
     private WorkOrderDAO workOrderDAO;
 
     @Autowired
@@ -414,7 +418,7 @@ public class CorrectiveActionService extends BaseDAO {
     }
 
     // TODO Remove
-    public CaListResponseDTO getCAList(CaListRequestDTO request) throws Exception {
+    /*public CaListResponseDTO getCAList(CaListRequestDTO request) throws Exception {
         CaListResponseDTO response = new CaListResponseDTO();
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -478,7 +482,7 @@ public class CorrectiveActionService extends BaseDAO {
         response.setCAResponseDTO(caRecords);
         response.setCaPwadmin(caPwAdmin);
         return response;
-    }
+    }*/
 
     private void appToFracas(StringBuilder sql) {
         sql.append("((EXISTS (SELECT CASN FROM CALINE_CA_CO \n");
@@ -684,14 +688,20 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CaListResponseDTO queryCAList(QueryRequestDTO request) throws Throwable {
         CaListResponseDTO response = new CaListResponseDTO();
+
+        GSetup setup = gSetupDAO.getGSetup();
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
+
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
 
         if (!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
-
-
 
         //Project access
         String cond = projectAccess.createProjectSQL("CORRECT.CA_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
@@ -701,7 +711,11 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus);
+        if (!tempCaRecords.isEmpty() && max > 0 && tempCaRecords.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
         List<CAListResultDTO> caRecords = new ArrayList<>();
 
         List<ExportItemDTO<CAListResultDTO>> expitems = new ArrayList<>();
@@ -764,8 +778,14 @@ public class CorrectiveActionService extends BaseDAO {
             HashSet<Object> seen = new HashSet<>();
             caRecords.removeIf(e -> !seen.add(e.getCasn()));  
         }
+
+        while (max > 0 && caRecords.size() > max) {
+            caRecords.remove(max);
+        }
         response.setCAResponseDTO(caRecords);
+
         response.setCaPwadmin(caPwAdmin);
+
         return response;
     }
 
