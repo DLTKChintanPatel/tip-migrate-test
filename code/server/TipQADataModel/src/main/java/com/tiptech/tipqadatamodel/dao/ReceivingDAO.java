@@ -1,4 +1,4 @@
-// LINT_TAG 6D94CED2AFBDCB46B9E0CDBD58838F13A3B63741468CD79DF19C7C64D837318E
+// LINT_TAG 560D9DCD84567F23A46766416C927ABDEC952C0FD0857341CB03E84D1B20BC91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -1581,6 +1582,7 @@ public class ReceivingDAO extends BaseDAO {
             query.setParameter(key, dates.get(key));
         }
 
+        boolean useRiTransact = StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN RI_TRANSACT ");
         List<Object[]> queryResponse = query.list();
         Set<Long> risnSet = new HashSet<Long>();
         Date d = dateUtils.getCurrentDBDate();
@@ -1589,12 +1591,14 @@ public class ReceivingDAO extends BaseDAO {
 
             dto.setReceiverNum((String)item[0]);
             dto.setRisn(((BigDecimal)item[1]).longValue());
-            
-            if(risnSet.contains(dto.getRisn())) {
-                continue;
+
+            if(!useRiTransact) {
+                if (risnSet.contains(dto.getRisn())) {
+                    continue;
+                }
+
+                risnSet.add(dto.getRisn());
             }
-            
-            risnSet.add(dto.getRisn());
             
             dto.setInspOrigin((String)item[2]);
             dto.setInspStatus((String)item[3]);

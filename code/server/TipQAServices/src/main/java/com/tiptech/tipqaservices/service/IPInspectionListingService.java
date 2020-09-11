@@ -1,4 +1,4 @@
-// LINT_TAG D542C3C2859F424D699F849F25D1303631E858BDFA3DA7E990F2C922150FF627
+// LINT_TAG 3C2327250FCFC9F50C332B9DAB7ADCAA5A34A434BF7481BC0D057595C84D52B4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -253,13 +254,78 @@ public class IPInspectionListingService {
             specialHandlingJoins(qOptions);
         }
     }
-    
+
+    private void addShowTrace(QueryOptionsDTO qOptions) {
+        List<SelectDTO> selects = qOptions.getSelects();
+        SelectDTO dto;
+
+        // add fields to select
+        // We'll be inserting starting at the beginning
+        int i = 0;
+        dto = new SelectDTO();
+        dto.setDbField("IP_TRANSACT.QUANTITY");
+        dto.setSelectAs("QUANTITY");
+        dto.setDisplayKey("QUANTITY");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("IP_TRANSACT.SERIAL_NUM");
+        dto.setSelectAs("SERIAL_NUM");
+        dto.setDisplayKey("SERIAL_NUMBER");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("IP_TRANSACT.LOT_CODE");
+        dto.setSelectAs("LOT_CODE");
+        dto.setDisplayKey("LOT_CODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("IP_TRANSACT.HEAT_CODE");
+        dto.setSelectAs("HEAT_CODE");
+        dto.setDisplayKey("HEAT_CODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("IP_TRANSACT.DATE_CODE");
+        dto.setSelectAs("DATE_CODE");
+        dto.setDisplayKey("DATE_CODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("IP_TRANSACT.IP_TRANSACT_SN");
+        dto.setSelectAs("IP_TRANSACT_SN");
+        dto.setDisplayKey("IP_TRANSACT_SN");
+        selects.add(i, dto);
+    }
+
+    private void addShowTraceJoins(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+
+        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN IP_TRANSACT ")) {
+            String join = "LEFT JOIN IP_TRANSACT ON IP_TRANSACT.IPSN = IP_RECORD.IPSN AND IP_TRANSACT.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT";
+            joins.add(join);
+        }
+    }
+
+
     public InspectListResponseDTO queryIPInspectList(QueryRequestDTO req) throws Throwable {
         InspectListResponseDTO response = new InspectListResponseDTO();
 
         IpPwadmin ipPwadmin = securityDAO.getIpPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit() );
         
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+
+        // handle showTrace
+        if(req.getShowTrace() != null && req.getShowTrace()) {
+            addShowTrace(qOptions);
+            addShowTraceJoins(qOptions);
+        }
 
         if (ipPwadmin == null || !"T".equals(ipPwadmin.getAllowViewEditInspections())) {
             StringBuilder sb = new StringBuilder();
