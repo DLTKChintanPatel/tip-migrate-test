@@ -33,9 +33,16 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="apqList" role="presentation" ui-sref-active="active" style="max-width:7em">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqlist" aria-controls="tab_disposition" role="tab">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqlist" 
+                    aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].LIST}}
-                    </a>
+                </a>
+            </li>
+            <li id="apqidentification" role="presentation" ui-sref-active="active" style="max-width:7em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqidentification" 
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].IDENTIFICATION}}
+                </a>
             </li>
         </ul>
         <ui-view></ui-view>

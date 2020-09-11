@@ -1,0 +1,1397 @@
+// LINT_TAG D19AFFC05EFA70E9AA80E25073FDB80F173DDC947C8BF1F536A9748AE2AA5899
+'use strict';
+import $log from 'hlog';
+import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
+    gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
+import AdvProductQualityController from '../advProductQuality.controller';
+import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
+import { openComplaintFindForm } from '../../common/complaintFindForm/complaintFindForm.controller';
+import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
+import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
+import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openNonconformanceFindForm } from '../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
+import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
+import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
+import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
+import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+
+class ApqIdentificationController extends AdvProductQualityController {
+    constructor(apqIdentificationService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super('apqIdentification', dataService, advProductQualityDomain, apqIdentificationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+        this.state = $state;
+        this.fromState = $stateParams.fromState;
+        this.scope = $scope;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.compile = $compile;
+        this.location = $location;
+        this.apqIdentificationService = apqIdentificationService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.isFromUIConfig = false;
+        this.findFormLoaded = {};
+        this.caRecord = {};
+        this.initializeUILayout();
+    }
+
+    initializeUILayout() {
+        this.loadUILayout().then(()=> {
+            this.initUISortingOptions();
+            this.assignUILayoutDataSources(this.adminDrawerView);
+            this.assignUILayoutDataSources(this.criticalView);
+            this.assignUILayoutDataSources(this.partView);
+            this.assignUILayoutDataSources(this.standardView);
+            let combinedArrayOfAllSection = [ this.adminDrawerView, this.criticalView, this.partView, this.standardView ];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            // this.loadCustomElementsData();
+            if (this.isFromRiUIConfig) {
+                this.uiConfigSetup();
+            }
+        });
+    }
+
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+        this.setTypeCodes();
+    }
+
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [ this.adminDrawerView, this.criticalView, this.partView, this.standardView ];
+        super.activateTypeCodeSetup(combinedArrayOfAllSection);
+    }
+
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [ this.adminDrawerView, this.criticalView, this.partView, this.standardView ];
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateRiSetup);
+    }
+
+    // setTypeCodes() {
+    //     let self = this;
+    //     if (!self.domain.riSetup.riSetupPk) {
+    //         this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+    //     }
+    //     if (self.lookUpUIElementById) {
+    //         self.lookUpUIElementById.siteCode.isLocked = self.domain.riSetup.lockSiteCode == 'T' ? true : false;
+    //         self.lookUpUIElementById.poNumber.isLocked = self.domain.riSetup.lockPoFld == 'T' ? true : false;
+    //         self.lookUpUIElementById.lineNumber.isLocked = self.domain.riSetup.lockPoLineFld == 'T' ? true : false;
+    //         self.lookUpUIElementById.wdsProject.isLocked = self.domain.riSetup.lockProjectFld == 'T' ? true : false;
+    //         self.lookUpUIElementById.contract.isLocked = self.domain.riSetup.lockContractFld == 'T' ? true : false;
+
+    //         self.lookUpUIElementById.supplier.validationType = self.domain.riSetup.supplierValidate;
+    //         self.lookUpUIElementById.poNumber.validationType = self.domain.riSetup.poNumberValidate;
+    //         self.lookUpUIElementById.commRefNum.validationType = self.domain.riSetup.commCodeValidate;
+    //         self.lookUpUIElementById.wdsProject.validationType = self.domain.riSetup.projectValidate;
+    //         self.lookUpUIElementById.contract.validationType = self.domain.riSetup.contractValidate;
+    //         self.lookUpUIElementById.partGroup.validationType = self.domain.riSetup.partGroupValidate;
+    //         self.lookUpUIElementById.hostOrderNumber.validationType = self.domain.riSetup.hostOrderNumValidate;
+    //         self.lookUpUIElementById.factoryCode.validationType = self.domain.riSetup.factoryValidate;
+    //         self.lookUpUIElementById.programCode.validationType = self.domain.riSetup.programValidate;
+    //         self.lookUpUIElementById.location.validationType = self.domain.riSetup.locationValidate;
+    //         self.lookUpUIElementById.warehouse.validationType = self.domain.riSetup.warehouseValidate;
+    //         self.lookUpUIElementById.supplierPartNumber.validationType = self.domain.riSetup.supplierPartNumValidate;
+    //         self.lookUpUIElementById.manufacturer.validationType = self.domain.riSetup.manufactrValidate;
+    //         self.lookUpUIElementById.salesOrderNumber.validationType = self.domain.riSetup.salesOrdNumValidate;
+    //         self.lookUpUIElementById.salesOrderLineNumber.validationType = self.domain.riSetup.salesOrdLineNumValidate;
+    //         self.lookUpUIElementById.mfgProcessRef.validationType = self.domain.riSetup.manProcessRefValidate;
+    //         self.lookUpUIElementById.mfgPartNumber.validationType = self.domain.riSetup.manPartNumValidate;
+    //         self.lookUpUIElementById.partFamily.validationType = self.domain.riSetup.partFamilyValidate;
+
+    //         // applies to SI
+    //         self.lookUpUIElementById.location.appliesToSi = self.domain.riSetup.appliesToSiLoc == 'T' ? true : false;
+    //         self.lookUpUIElementById.manufacturer.appliesToSi = self.domain.riSetup.appliesToSiMan == 'T' ? true : false;
+    //         self.lookUpUIElementById.factoryCode.appliesToSi = self.domain.riSetup.appliesToSiFac == 'T' ? true : false;
+    //         self.lookUpUIElementById.wdsProject.appliesToSi = self.domain.riSetup.appliesToSiProj == 'T' ? true : false;
+    //         self.lookUpUIElementById.supplier.appliesToSi = self.domain.riSetup.appliesToSiSup == 'T' ? true : false;
+    //         self.lookUpUIElementById.poNumber.appliesToSi = self.domain.riSetup.appliesToSiPoNumber == 'T' ? true : false;
+    //         self.lookUpUIElementById.programCode.appliesToSi = self.domain.riSetup.appliesToSiProgram == 'T' ? true : false;
+    //         self.lookUpUIElementById.partFamily.appliesToSi = self.domain.riSetup.appliesToSiPartFamily == 'T' ? true : false;
+    //         self.lookUpUIElementById.contract.appliesToSi = self.domain.riSetup.appliesToSiContract == 'T' ? true : false;
+    //     }
+    // }
+
+    // updateRiSetup(scope) {
+    //     let self = scope;
+    //     if (!self.isFromRiUIConfig) {
+    //         self.setTypeCodes();
+    //         return;
+    //     }
+    //     if (self.userData.isWebAdmin) {
+    //         self.updateCustomElementsValidations(self);
+    //         self.caType.contractValidate = self.lookUpUIElementById.caContract.validationType;
+    //         self.caType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
+    //         self.caType.factryCdValidate = self.lookUpUIElementById.caFactoryCode.validationType;
+    //         self.caType.locationValidate = self.lookUpUIElementById.caLocation.validationType;
+    //         self.caType.lockBuyerFld = self.lookUpUIElementById.caBuyer.isLocked ? "T" : "F";
+    //         self.caType.lockContractFld = self.lookUpUIElementById.caContract.isLocked ? "T" : "F";
+    //         self.caType.lockCustomerNumber = self.lookUpUIElementById.customerNumber.isLocked ? "T" : "F";
+    //         self.caType.lockLocationFld = self.lookUpUIElementById.caLocation.isLocked ? "T" : "F";
+    //         self.caType.lockPlannerFld = self.lookUpUIElementById.planner.isLocked ? "T" : "F";
+    //         self.caType.lockPnFld = self.lookUpUIElementById.caPn.isLocked ? "T" : "F";
+    //         self.caType.lockPoFld = self.lookUpUIElementById.caPo.isLocked ? "T" : "F";
+    //         self.caType.lockPoLineFld = self.lookUpUIElementById.caLn.isLocked ? "T" : "F";
+    //         self.caType.lockProgramFld = self.lookUpUIElementById.caProgramcode.isLocked ? "T" : "F";
+    //         self.caType.lockProjectFld = self.lookUpUIElementById.caProject.isLocked ? "T" : "F";
+    //         self.caType.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? "T" : "F";
+    //         self.caType.lockSupplierFld = self.lookUpUIElementById.caSupplier.isLocked ? "T" : "F";
+    //         self.caType.lockWorkCntrFld = self.lookUpUIElementById.workCenter.isLocked ? "T" : "F";
+    //         self.caType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
+    //         self.caType.forceCaSummary = self.lookUpUIElementById.caSummary.forceRequired ? "T" : "F";
+    //         self.caType.pnValidate = self.lookUpUIElementById.caPn.validationType;
+    //         self.caType.programValidate = self.lookUpUIElementById.caProgramcode.validationType;
+    //         self.caType.projectValidate = self.lookUpUIElementById.caProject.validationType;
+    //         self.caType.snValidate = self.lookUpUIElementById.caSupplier.validationType;
+    //         self.caType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
+    //         self.caType.wcValidate = self.lookUpUIElementById.workCenter.validationType;
+    //         self.caType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
+    //         self.caType.dateSubmitToCustValidate = self.lookUpUIElementById.dateSubmitToCust.validationType;
+    //         self.caType.forceCaDateIdentified = self.lookUpUIElementById.dateIdentified.forceRequired ? "T" : "F";
+    //         self.caType.forceLotQty = self.lookUpUIElementById.caLotQty.forceRequired ? "T" : "F";
+    //         self.caType.forceInspectQty = self.lookUpUIElementById.caQtyInsp.forceRequired ? "T" : "F";
+    //         self.caType.forceNcQty = self.lookUpUIElementById.caQtyNc.forceRequired ? "T" : "F";
+    //         self.caType.poNumberValidate = self.lookUpUIElementById.caPo.validationType;
+    //         self.caType.ownerValidate = self.lookUpUIElementById.owner.validationType;
+    //         self.caTypeDomain.recordEdited = true;
+    //         self.caTypeDomain.saveDataDisable = false;
+    //         if (self.caType.poNumberValidate === 'V') {
+    //             self.lookUpUIElementById.caPo.isRequired = true;
+    //             self.lookUpUIElementById.caLn.isRequired = true;
+    //             self.lookUpUIElementById.releaseNum.isRequired = true;
+    //         } else {
+    //             self.lookUpUIElementById.caPo.isRequired = false;
+    //             self.lookUpUIElementById.caLn.isRequired = false;
+    //             self.lookUpUIElementById.releaseNum.isRequired = false;
+    //         }
+    //     }
+    // }
+
+    loadUILayout() {
+        let self = this;
+        this.defaultUiFields();
+        return new Promise((resolve, reject) => {
+            resolve();
+            // this.loadCustomElements().then(() => {
+            //     let params = {
+            //         "loginId":      this.userData.loginId,
+            //         "screenName":   this.name,
+            //         "typeCode":     'RI',
+            //         "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+            //         "businessUnit": this.userData.businessUnit
+            //     };
+            //     super.loadUILayout(params).then(result => {
+            //         if (result && angular.isString(result.layoutObject)) {
+            //             let uiLayoutObj = angular.fromJson(result.layoutObject);
+            //             this.domain.uiLayout = result;
+            //             if (uiLayoutObj) {
+            //                 $log.info("Loading custom layout from server");
+            //                 this.processUILayoutString(uiLayoutObj);
+            //             }
+            //         } else {
+            //             if (result && result.message) {
+            //                 $log.warn("Error from server on uiLoad: ", result.message);
+            //             }
+            //         }
+            //         resolve([]);
+            //     });
+            // });
+        });
+    }
+
+    processUILayoutString(uiLayoutObj) {
+        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView ]);
+        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView ]);
+        if (uiLayoutObj.adminDrawerView) {
+            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+        }
+        if (uiLayoutObj.partView) {
+            this.partView = this.mergeUiLayout(uiLayoutObj.partView, this.partView, allSavedElements, allDefaultElements);
+        }
+        if (uiLayoutObj.criticalView) {
+            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+        }
+    }
+
+    // saveConfiguration() {
+    //     // this.riParametersDomain.stateController.saveChanges(true).then(success => {
+    //     //     if (success) {
+    //     // this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+
+    //     this.updateRecordsToElementsRelation();
+
+    //     let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+    //     let partView = this.getViewWithoutDataSources(this.partView);
+    //     let criticalView = this.getViewWithoutDataSources(this.criticalView);
+
+    //     let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView };
+    //     let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+
+    //     let params = {
+    //         "loginId":      this.userData.loginId,
+    //         "screenName":   this.name,
+    //         "typeCode":     'RI',
+    //         "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+    //         "businessUnit": this.userData.businessUnit,
+    //         "layoutObject": uiLayoutString
+    //     };
+    //     $log.info("UI Layout save obj:", params);
+    //     super.saveUILayout(params).then(result => {
+    //         if (result.message) {
+    //             this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+    //             angular.element('#warningMessRiIdent').modal('show');
+    //         }
+    //         this.initializeUILayout();
+    //     });
+    //     //     }
+    //     // });
+    // }
+
+    initUISortingOptions() {
+        let self = this;
+        this.sortableOptionsAdminDrawer = {
+            "connectWith": '#APQIdentificationParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.adminDrawerView.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateRIIdentification(self);
+                }
+                this.updating = false;
+            }
+        };
+        this.sortableOptionsCriticalView = {
+            "connectWith": '#APQIdentificationParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.criticalView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateRIIdentification(self);
+                }
+                this.updating = false;
+            }
+        };
+        this.sortableOptionspartView = {
+            "connectWith": '#APQIdentificationParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.partView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateRIIdentification(self);
+                }
+                this.updating = false;
+            }
+        };
+        this.sortableOptionsStandardView = {
+            "connectWith": '#APQIdentificationParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.partView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateRIIdentification(self);
+                }
+                this.updating = false;
+            }
+        };
+        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited) {
+            this.sortableOptionsRIDrawer = {
+                "disabled": true
+            };
+            this.sortableOptionsCriticalView = {
+                "disabled": true
+            };
+            this.sortableOptionspartView = {
+                "disabled": true
+            };
+            this.sortableOptionsStandardView = {
+                "disabled": true
+            };
+        }
+    }
+
+    updateRIIdentification(self) {
+        console.log('updateRiIdentifciation');
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let partView = this.getViewWithoutDataSources(this.partView);
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+
+        let uiLayout = {
+            "adminDrawerView": adminDrawerView,
+            "partView":        partView,
+            "criticalView":    criticalView,
+        };
+        let uiLayoutString = angular.toJson(uiLayout);
+        self.riParametersDomain.identificationUILayout = uiLayoutString;
+        self.riParametersDomain.identificationUILayoutChanged = true;
+        self.riParametersDomain.recordIsEdited = true;
+    }
+
+    defaultUiFields() {
+        this.adminDrawerView = [];
+        this.criticalView = [
+            {
+                "id":                      "caSummary",
+                "elementType":             "textareaForTextSummary",
+                "displayLabelID":          "CA_SUMMARY",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "maxlength":               '255',
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caSummary",
+                "ngChangeEventName":       "dataModified",
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   true,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "isSummaryElement":        true
+            },
+            {
+                "id":                      "caPo",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PO_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caPo",
+                "ngBlurEventName":         "lookUpPO",
+                "ngChangeEventName":       "updateReleaseNum",
+                "ngClickEventName":        "openPoNumberFindForm",
+                "maxlength":               20,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
+
+            },
+            {
+                "id":                      "caLn",
+                "elementType":             "number",
+                "displayLabelID":          "PO_LINE_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caLn",
+                "ngBlurEventName":         "lookUpPO",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "releaseNum",
+                "elementType":             "number",
+                "displayLabelID":          "RELEASE_NUM",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "releaseNum",
+                "ngBlurEventName":         "lookUpPO",
+                "ngChangeEventName":       "dataModified",
+                "minimum":                 0,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "caSupPn",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "SUPPLIER_PART_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caSupPn",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openSupPartFindForm",
+                "maxlength":               50,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "caSupplier",
+                "elementType":             this.userData.restrictSupplier ? "dropdown" : "searchableinput",
+                "displayLabelID":          "SUPPLIER",
+                "isVisible":               true,
+                "isRequired":              true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caSupplier",
+                "dropdownselection":       "supplierList",
+                "ngChangeEventName":       "onSupplierChange",
+                "ngClickEventName":        "openCaSupplierFindForm",
+                "maxlength":               30,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "isDrilldown":             true,
+                "drilldownClickEventName": "supplierDrillDownOpen"
+            },
+            {
+                "id":                      "siteCode",
+                "elementType":             "dropdown",
+                "displayLabelID":          "SITE_CODE",
+                "isVisible":               true,
+                "isRequired":              true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "siteCode",
+                "dropdownselection":       "siteCodeList",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "caDateCreat",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_CREATED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caDateCreat",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "mfgPartNumber",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "MFG_PART_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "mfgPartNumber",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openMfgPartFindForm",
+                "maxlength":               50,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            }
+        ];
+        this.partView = [
+            {
+                "id":                      "caPn",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PART_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caPn",
+                "ngClickEventName":        "openPartNumberFindForm",
+                "ngChangeEventName":       "dataModified",
+                "ngBlurEventName":         "lookupPartNumber",
+                "maxlength":               50,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "isDrilldown":             true,
+                "drilldownClickEventName": "partNumberDrillDownOpen"
+            },
+            {
+                "id":                      "partDescription",
+                "elementType":             "input",
+                "displayLabelID":          "PART_DESCRIPTION",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "partDescription",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "caPnRev",
+                "elementType":             "input",
+                "displayLabelID":          "PART_REVISION",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caPnRev",
+                "maxlength":               20,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "caCommodity",
+                "elementType":             "input",
+                "displayLabelID":          "COMMODITY_CODE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caCommodity",
+                "maxlength":               81,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "caModelNumber",
+                "elementType":             "input",
+                "displayLabelID":          "CA_MODEL_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caModelNumber",
+                "maxlength":               50,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "caPartCriticality",
+                "elementType":             "dropdown",
+                "displayLabelID":          "PART_CRITICALITY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "dropdownselection":       "partCriticalityList",
+                "bindValue":               "caPartCriticality",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "mslLevel",
+                "elementType":             "input",
+                "displayLabelID":          "MOISTURE_SENSITIVITY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "mslLevel",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "productGroup",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PRODUCT_GROUP",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "productGroup",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openProductGroupFindForm",
+                "maxlength":               16,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+            },
+            {
+                "id":                      "productSubgroup",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PRODUCT_SUB_GROUP",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "productSubgroup",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openProductSubGroupFindForm",
+                "maxlength":               10,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "alternate",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "ALTERNATE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "alternate",
+                "ngChangeEventName":       "dataModified",
+                "maxlength":               40,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            }
+        ];
+        this.standardView = [
+            {
+                "id":                      "caContract",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "CONTRACT",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caContract",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openContractFindForm",
+                "maxlength":               130,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
+            },
+            {
+                "id":                      "caProject",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PROJECT",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caProject",
+                "ngClickEventName":        "projectFindForm",
+                "ngChangeEventName":       "dataModified",
+                "maxlength":               50,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
+            },
+            {
+                "id":                      "caPriority",
+                "elementType":             "input",
+                "displayLabelID":          "PRIORITY_RATING",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caPriority",
+                "ngChangeEventName":       "dataModified",
+                "maxlength":               30,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "caProgramcode",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PROGRAM_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caProgramcode",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openProgramFindForm",
+                "maxlength":               20,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
+            },
+            {
+                "id":                      "caDrawNum",
+                "elementType":             "input",
+                "displayLabelID":          "DRAWING_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caDrawNum",
+                "ngChangeEventName":       "dataModified",
+                "maxlength":               20,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "caDrawRev",
+                "elementType":             "input",
+                "displayLabelID":          "DRAWING_REVISION",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caDrawRev",
+                "ngChangeEventName":       "dataModified",
+                "maxlength":               10,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "planner",
+                "elementType":             "input",
+                "displayLabelID":          "PLANNER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "planner",
+                "ngChangeEventName":       "dataModified",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownPlanner",
+                "maxlength":               12,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "caBuyer",
+                "elementType":             "input",
+                "displayLabelID":          "BUYER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caBuyer",
+                "ngChangeEventName":       "dataModified",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownBuyer",
+                "maxlength":               13,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "caInspector",
+                "elementType":             "input",
+                "displayLabelID":          "AUTHOR",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caInspector",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownCaInspector",
+                "ngChangeEventName":       "dataModified",
+                "maxlength":               8,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "whoModified",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "REVISED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "whoModified",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownWhoModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "dateModified",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_REVISED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "dateModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "customerNumber",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "CUSTOMER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "customerNumber",
+                "ngClickEventName":        "openCustomerFindForm",
+                "ngChangeEventName":       "dataModified",
+                "maxlength":               30,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
+            },
+            {
+                "id":                      "salesOrderNumber",
+                "elementType":             "input",
+                "displayLabelID":          "SALES_ORDER_NUM",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "salesOrderNumber",
+                "ngChangeEventName":       "dataModified",
+                "maxlength":               20,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "salesOrderLineNumber",
+                "elementType":             "input",
+                "displayLabelID":          "SALES_ORDER_LINE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "salesOrderLineNumber",
+                "ngChangeEventName":       "dataModified",
+                "maxlength":               10,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            }
+        ];
+        // if (this.isViewOnlyUIConfig()) {
+        //     this.disableValidationIcons(this.adminDrawerView);
+        //     this.disableValidationIcons(this.criticalView);
+        //     this.disableValidationIcons(this.partView);
+        //     this.disableValidationIcons(this.standardView);
+        // }
+    }
+
+    openPoNumberFindForm() {
+        this.findFormLoaded.poNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#poNumberQuery').modal('show');
+            openPoNumberFindForm(this, true);
+        }, 0);
+    }
+
+    poNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#poNumberQuery').modal('hide');
+        if (this.caRecord) {
+            this.caRecord.caPo = selectedRow[0].poNumber;
+            this.caRecord.caLn = selectedRow[0].poLine;
+            this.caRecord.releaseNum = selectedRow[0].releaseNum;
+            this.caRecord.caCommodity = selectedRow[0].commodity;
+            this.caRecord.productGroup = selectedRow[0].partGroup;
+            this.caRecord.caPn = selectedRow[0].partNumber;
+            this.caRecord.caSupplier = selectedRow[0].supplier;
+            this.caRecord.siteCode = selectedRow[0].siteCode;
+            this.loadPartNumberDetails(this.caRecord.caPn);
+            this.updateSiteCode();
+            this.dataModified();
+            this.focusId = "caPo";
+            this.doFocus();
+        }
+    }
+    openSupPartFindForm() {
+        this.findFormLoaded.alternatePart = true;
+        setTimeout(() => {
+            this.focusId = 'caSupPn';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.caRecord.caPn, this.identScope);
+        }, 0);
+    }
+
+    openMfgPartFindForm() {
+        this.findFormLoaded.alternatePart = true;
+        setTimeout(() => {
+            this.focusId = 'mfgPartNumber';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.caRecord.caPn);
+        }, 0);
+    }
+
+    alternatePartGridClickOK(selectedRow) {
+        angular.element('#alternatePartQuery').modal('hide');
+        if (this.caRecord) {
+            if (this.focusId == 'caSupPn') {
+                this.caRecord.caSupPn = selectedRow.supplierPartNumber;
+                this.dataModified();
+                this.focusId = "caSupPn";
+                this.doFocus();
+            } else if (this.focusId == 'mfgPartNumber') {
+                this.caRecord.mfgPartNumber = selectedRow.mfgPartNumber;
+                this.dataModified();
+                this.focusId = "mfgPartNumber";
+                this.doFocus();
+            }
+        }
+    }
+
+    openPartNumberFindForm() {
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
+            this.partInfoFromItemMaster(selectedRow[0]);
+        }
+        this.dataModified();
+        this.focusId = "caPn";
+        this.doFocus();
+    }
+
+    openProductGroupFindForm() {
+        this.findFormLoaded.productGroup = true;
+        setTimeout(() => {
+            angular.element('#productGroupQuery').modal('show');
+            openProductGroupFindForm(this);
+        }, 0);
+    }
+
+    productGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#productGroupQuery').modal('hide');
+        if (this.caRecord) {
+            this.caRecord.productGroup = selectedRow[0].productGroup;
+            this.dataModified();
+            this.focusId = "productGroup";
+            this.doFocus();
+        }
+    }
+
+    openProductSubGroupFindForm() {
+        this.findFormLoaded.productSubGroup = true;
+        setTimeout(() => {
+            angular.element('#productSubGroupQuery').modal('show');
+            openProductSubGroupFindForm(this);
+        }, 0);
+    }
+
+    productSubGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#productSubGroupQuery').modal('hide');
+        if (this.caRecord) {
+            this.caRecord.productSubgroup = selectedRow[0].productSubgroup;
+            this.dataModified();
+            this.focusId = "productSubgroup";
+            this.doFocus();
+        }
+    }
+    openContractFindForm() {
+        this.findFormLoaded.contract = true;
+        setTimeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
+    }
+
+    contractFindFormGridClickOK(selectedRow) {
+        angular.element('#contractQuery').modal('hide');
+        if (this.caRecord) {
+            this.caRecord.caContract = selectedRow[0].contract;
+            if (selectedRow[0].project) {
+                this.caRecord.caProject = selectedRow[0].project;
+            }
+            this.dataModified();
+            this.focusId = "caContract";
+            this.doFocus();
+        }
+    }
+
+    projectFindForm() {
+        this.findFormLoaded.project = true;
+        setTimeout(() => {
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this);
+        }, 0);
+    }
+
+    projectFindFormGridClickOK(projectRowData) {
+        angular.element('#projectQuery').modal('hide');
+        if (this.caRecord) {
+            this.caRecord.caProject = projectRowData[0].project;
+            this.caRecord.caPriority = projectRowData[0].priorityRating;
+            if (projectRowData[0].contract) {
+                this.caRecord.caContract = projectRowData[0].contract;
+            }
+            this.dataModified();
+            this.focusId = "caProject";
+            this.doFocus();
+        }
+    }
+
+    openProgramFindForm() {
+        let findFormParams = {};
+        findFormParams.moduleType = "CA";
+        findFormParams.useContractToProgram = "F";
+        findFormParams.contract = "";
+        findFormParams.useProjectToProgram = this.caType.useProjectToProgram;
+        findFormParams.project = this.caRecord.caProject ? this.caRecord.caProject : '';
+        this.findFormLoaded.program = true;
+        setTimeout(() => {
+            angular.element('#programQuery').modal('show');
+            openProgramFindForm(this, findFormParams);
+        }, 0);
+    }
+
+    programFindFormGridClickOK(programRowData) {
+        angular.element('#programQuery').modal('hide');
+        if (this.caRecord) {
+            this.caRecord.caProgramcode = programRowData[0].programCode;
+            this.dataModified();
+            this.focusId = "caProgramcode";
+            this.doFocus();
+        }
+    }
+
+    openCustomerFindForm() {
+        this.findFormLoaded.customer = true;
+        setTimeout(() => {
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
+    }
+
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element('#customerQuery').modal('hide');
+        if (this.caRecord) {
+            this.caRecord.customerNumber = selectedRow[0].customer;
+            this.dataModified();
+            this.focusId = "customerNumber";
+            this.doFocus();
+        }
+    }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show");
+        openZoomMemoForm(this);
+    }
+
+    openLoginIdFindForm() {
+        this.findFormLoaded.workSupervisor = true;
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (this.findFormLoaded.workSupervisor) {
+            this.caRecord.workSupervisor = rows[0].loginId;
+            this.findFormLoaded.workSupervisor = false;
+        } else if (this.findFormLoaded.owner) {
+            this.caRecord.owner = rows[0].loginId;
+            this.findFormLoaded.owner = false;
+            this.isOwnerValid = true;
+        }
+        this.dataModified();
+    }
+
+    loadPartNumberDetails(partNumber) {
+        if (partNumber) {
+            let params = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.partInfoFromItemMaster(data.data.itemMaster);
+                }
+            });
+        }
+    }
+
+    partInfoFromItemMaster(rec) {
+        if (this.caRecord) {
+            this.caRecord.caBuyer = rec.partBuyer;
+            this.caRecord.planner = rec.partPlanner;
+            this.caRecord.caPn = rec.partNumber;
+            this.caRecord.partDescription = rec.partDesc;
+            this.caRecord.caPnRev = rec.partRevision;
+            this.caRecord.caCommodity = rec.commRefNum;
+            this.caRecord.caModelNumber = rec.modelNumber;
+            this.caRecord.caPartCriticality = rec.partCriticalityCode;
+            // this.caRecord.partFamily = rec.partFamily;
+            this.caRecord.mslLevel = rec.mslLevel;
+            // this.caRecord.unitOfMeasure = rec.unitOfMeasure;
+            this.caRecord.productGroup = rec.partGroup;
+            this.caRecord.productSubgroup = rec.productSubgroup;
+            this.caRecord.caEndItemSn = rec.endingSerialNumber;
+            this.caRecord.caDrawNum = rec.drawingNumber;
+        }
+    }
+
+    openFactoryFindForm() {
+        this.findFormLoaded.factory = true;
+        setTimeout(() => {
+            angular.element('#factoryQuery').modal('show');
+            openFactoryFindForm(this, "CA");
+        }, 0);
+    }
+
+    factoryFindFormGridClickOK(factoryRowData) {
+        angular.element('#factoryQuery').modal('hide');
+        if (this.caRecord) {
+            this.caRecord.caFactoryCode = factoryRowData[0].factoryCode;
+            this.dataModified();
+            this.focusId = "caFactoryCode";
+            this.doFocus();
+        }
+    }
+
+    openLocationFindForm() {
+        let findFormParams = {};
+        findFormParams.moduleType = "CA";
+        this.findFormLoaded.location = true;
+        setTimeout(() => {
+            angular.element('#locationQuery').modal('show');
+            openLocationFindForm(this, findFormParams);
+        }, 0);
+    }
+
+    locationFindFormGridClickOK(RowData) {
+        angular.element('#locationQuery').modal('hide');
+        if (this.caRecord) {
+            this.caRecord.caLocation = RowData[0].locateCode;
+            this.dataModified();
+            this.focusId = "caLocation";
+            this.doFocus();
+        }
+    }
+
+    getWorkOrder() {
+        if (this.caRecord.workOrder) {
+            let params = {
+                "workOrder":    this.caRecord.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.caIdentificationService.getWorkOrder(params).then(data => {
+                if (data.workOrder) {
+                    this.caRecord.caPn = data.workOrder.partNumber;
+                    this.caRecord.caProject = data.workOrder.project;
+                    // this.caRecord.caQtyNc = data.workOrder.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
+                    this.lookupPartNumber();
+                }
+            });
+        }
+    }
+
+    lookupPartNumber () {
+        if (this.caRecord && this.caRecord.caPn) {
+            let params = {
+                "partNumber":   this.caRecord.caPn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.caIdentificationService.getItemMaster(params).then(data => {
+                if (data.itemMaster) {
+                    this.partInfoFromItemMaster(data.itemMaster);
+                }
+                this.dataModified();
+            });
+        } else {
+            this.partInfoFromItemMaster({});
+        }
+    }
+
+    drilldownSupervisor() {
+        if (this.caRecord) {
+            this.viewInfoDrilldown(this.caRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }
+    }
+
+    drilldownBuyer() {
+        this.viewInfoDrilldown(this.caRecord.caBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+    }
+
+    drilldownPlanner() {
+        this.viewInfoDrilldown(this.caRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+    }
+
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.caRecord.caSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.caRecord.siteCode);
+    }
+
+    partNumberDrillDownOpen() {
+        this.viewInfoDrilldown(this.caRecord.caPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+    }
+
+    ownerDrillDownOpen() {
+        this.viewInfoDrilldown(this.caRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    //Author
+    drilldownCaInspector() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.caRecord.caInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
+    }
+
+    drilldownWhoModified() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
+    }
+}
+
+export default ApqIdentificationController;
