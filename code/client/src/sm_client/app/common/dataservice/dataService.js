@@ -1,5 +1,5 @@
 
-// LINT_TAG 33F2A12C7DA752E7B2A1926203E62BCC396D743F25AC77C657D535A1BB841B44
+// LINT_TAG C557FE58E1B53F579D26CA7081DE837B56FB6C052EEC1DB24E3506BE28495812
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2998,6 +2998,10 @@ class DataService {
 
     getNcTaskPlanTemplateList(params) {
         return this.doPut('nc/getNcTaskPlanTemplateList', params);
+    }
+
+    getConfirmationChildNcSaving(params) {
+        return this.doPut('nc/confirmChildNcSave', params);
     }
 
     saveNcDisposition(params) {
