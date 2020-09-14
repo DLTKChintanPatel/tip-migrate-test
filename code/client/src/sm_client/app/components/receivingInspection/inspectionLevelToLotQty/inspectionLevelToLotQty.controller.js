@@ -1,4 +1,4 @@
-// LINT_TAG FEE488948E3E809A1E73A348210483D8EA36827922B96C41AD1554DA8DC60800
+// LINT_TAG 906A5B732714FBFA3947B6E563D9B41D61CDED79124640D1BE587B3380652E91
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,6 +35,7 @@ class InspectionLevelToLotQtyController extends ComponentController {
                 this.springlogout();
             }
         });
+        this.validateUnAuthorizedAccess("MDfrmInspLevelToLotQty953", "NOT_AUTHORIZED");
     }
 
     setRecord(record) {

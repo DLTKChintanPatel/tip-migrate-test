@@ -1,4 +1,4 @@
-// LINT_TAG 373E9EC8D8DEC95D9F6215D44AF85439A4A5D57A56B7C73BC0BA96B8CACB705D
+// LINT_TAG 2F1D430A95D5914690B04F7C9EABBD0DAA76D435B6FB082ED609A31559A4E003
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -36,6 +36,19 @@ class OperationCodeController extends ComponentController {
 
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
+        }
+
+        let mdMenuAccess = this.userData &&  this.userData.menuAccessMap.MDfrmOperation953
+            ? this.userData.menuAccessMap.MDfrmOperation953.accessType : "N";
+
+        let sfeMenuAccess = this.userData && this.userData.menuAccessMap.SFEfrmGOperation828
+            ? this.userData.menuAccessMap.SFEfrmGOperation828.accessType : "N";
+
+        //As operation code menu item can be accessed from both sfe and md
+        //that's why if both the access is restricted, then redirect to the error state
+        if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go( 'error', { "data": this.warningMessage } );
         }
 
         $scope.$on('UPDATE_LANG', function (event, arg) {

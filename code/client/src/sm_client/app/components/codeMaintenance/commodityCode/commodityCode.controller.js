@@ -1,4 +1,4 @@
-// LINT_TAG 67EAE79A21598E4E2CEE09FD83E269B72FB43F62636B807B510C6FAF1288BCB2
+// LINT_TAG FF9BC54D599F95FC38A1829E9786869072DD4A7DC8042F5DD6754DBA14B3FC91
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -21,6 +21,7 @@ class CommodityCodeController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        this.validateUnAuthorizedAccess("MDfrmCommodity953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

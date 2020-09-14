@@ -1,4 +1,4 @@
-// LINT_TAG 923AA635DC7759CE8021309DE5C8307A75F89A03D513472B0A07A7FBFE9180F1
+// LINT_TAG 88402D4E1713C97162A3BF7C00E20AF38D7B72E835E654D0BD25BE796ED77345
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,8 @@ class ContractToLocationRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.MDfrmContractToLocation953.accessType == "V" || !this.userData.menuAccessMap.MDfrmContractToLocation953.accessType ) {
+        this.validateUnAuthorizedAccess("MDfrmContractToLocation953", "NOT_AUTHORIZED");
+        if ( this.userData.menuAccessMap.MDfrmContractToLocation953.accessType == "V" ) {
             this.domain.screenIsViewOnly = true;
         } else {
             this.domain.screenIsViewOnly = false;
