@@ -1,24 +1,25 @@
-// LINT_TAG A7309EC718EB8F2ADB93F8882309AF4F9B27D1FC436909771D3A5A501BB78B51
+// LINT_TAG FE8A0140A4251787A515C79D523F1FEDC38B509D71F9078884CEF1F8AA5BA567
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SFEQueryDAO;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.dto.QSavedQueryDTO;
-import com.tiptech.tipqaservices.dto.SFQueryGetSavedResponseDTO;
-import com.tiptech.tipqaservices.dto.SFQuerySaveMachineRequestDTO;
-import com.tiptech.tipqaservices.dto.SFQueryMachineResponseDTO;
 import com.tiptech.tipqaservices.dto.QuerySaveRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySaveResponseDTO;
+import com.tiptech.tipqaservices.dto.SFQueryGetSavedResponseDTO;
+import com.tiptech.tipqaservices.dto.SFQueryMachineResponseDTO;
+import com.tiptech.tipqaservices.dto.SFQuerySaveMachineRequestDTO;
 import com.tiptech.tipqaservices.dto.SFQuerySetupResponseDTO;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -56,7 +57,7 @@ public class SFEQueryService {
             logger.debug("saveUserQuery cleared: " + Integer.toString( cnt ) );
         }
         
-        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions(), req.getSavePublic());
+        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions(), req.getSavePublic(), userInfo.getBusinessUnit());
         response.setId(sq.getId());
         
         return response;
@@ -104,7 +105,7 @@ public class SFEQueryService {
         
         SFQueryGetSavedResponseDTO response = new SFQueryGetSavedResponseDTO();
         
-        List<QSavedQuery> wolist = queryDAO.getSavedQueries( userInfo.getLoginId(), "SFE_WO" );
+        List<QSavedQuery> wolist = queryDAO.getSavedQueries( userInfo.getLoginId(), "SFE_WO", userInfo.getBusinessUnit() );
         List<QSavedQueryDTO> woDtoList = new ArrayList<>();
         for ( QSavedQuery rec : wolist ) {
             QSavedQueryDTO dto = new QSavedQueryDTO();
@@ -112,7 +113,7 @@ public class SFEQueryService {
             woDtoList.add( dto );
         }
         
-        List<QSavedQuery> tilist = queryDAO.getSavedQueries( userInfo.getLoginId(), "SFE_TI" );
+        List<QSavedQuery> tilist = queryDAO.getSavedQueries( userInfo.getLoginId(), "SFE_TI", userInfo.getBusinessUnit() );
         List<QSavedQueryDTO> tiDtoList = new ArrayList<>();
         for ( QSavedQuery rec : tilist ) {
             QSavedQueryDTO dto = new QSavedQueryDTO();
