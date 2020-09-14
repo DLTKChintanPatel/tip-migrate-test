@@ -1,15 +1,12 @@
-// LINT_TAG 66B7993306EADAF05819C0BC003946EB352309A30BCE2275396D44D986AA16DB
+// LINT_TAG 606F8E5CDB725AB81840F351D13B51EA32E003A03416245B818703496CB8E391
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
     gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
 import AdvProductQualityController from '../advProductQuality.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
-import { openComplaintFindForm } from '../../common/complaintFindForm/complaintFindForm.controller';
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
-import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
-import { openNonconformanceFindForm } from '../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
@@ -18,11 +15,6 @@ import { openProductGroupFindForm } from '../../common/productGroupFindForm/prod
 import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
-import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
-import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
-import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
-import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
@@ -1022,13 +1014,9 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.apqRecord.apqPo = selectedRow[0].poNumber;
             this.apqRecord.apqLn = selectedRow[0].poLine;
             this.apqRecord.releaseNum = selectedRow[0].releaseNum;
-            this.apqRecord.apqCommodity = selectedRow[0].commodity;
-            this.apqRecord.productGroup = selectedRow[0].partGroup;
             this.apqRecord.apqPn = selectedRow[0].partNumber;
-            this.apqRecord.apqSupplier = selectedRow[0].supplier;
-            this.apqRecord.siteCode = selectedRow[0].siteCode;
             this.loadPartNumberDetails(this.apqRecord.apqPn);
-            this.updateSiteCode();
+            // this.updateSiteCode();
             this.dataModified();
             this.focusId = "apqPo";
             this.doFocus();
@@ -1084,6 +1072,23 @@ class ApqIdentificationController extends AdvProductQualityController {
         this.dataModified();
         this.focusId = "apqPn";
         this.doFocus();
+    }
+
+    partInfoFromItemMaster(rec) {
+        if (this.apqRecord) {
+            this.apqRecord.apqPn = rec.partNumber;
+            this.apqRecord.partDescription = rec.partDesc;
+            this.apqRecord.apqPnRev = rec.partRevision;
+            this.apqRecord.apqCommodity = rec.commRefNum;
+            this.apqRecord.apqModelNumber = rec.modelNumber;
+            this.apqRecord.apqPartCriticality = rec.partCriticalityCode;
+            this.apqRecord.apqMslLevel = rec.apqMslLevel;
+            this.apqRecord.productGroup = rec.partGroup;
+            this.apqRecord.productSubgroup = rec.productSubgroup;
+            this.apqRecord.apqDrawNum = rec.drawingNumber;
+            this.apqRecord.planner = rec.partPlanner;
+            this.apqRecord.apqBuyer = rec.partBuyer;
+        }
     }
 
     openProductGroupFindForm() {
@@ -1166,10 +1171,10 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     openProgramFindForm() {
         let findFormParams = {};
-        findFormParams.moduleType = "CA";
+        findFormParams.moduleType = "APQ";
         findFormParams.useContractToProgram = "F";
         findFormParams.contract = "";
-        findFormParams.useProjectToProgram = this.caType.useProjectToProgram;
+        // findFormParams.useProjectToProgram = this.caType.useProjectToProgram; //TODO: set from apqType
         findFormParams.project = this.apqRecord.apqProject ? this.apqRecord.apqProject : '';
         this.findFormLoaded.program = true;
         setTimeout(() => {
@@ -1245,78 +1250,21 @@ class ApqIdentificationController extends AdvProductQualityController {
         }
     }
 
-    partInfoFromItemMaster(rec) {
-        if (this.apqRecord) {
-            this.apqRecord.apqBuyer = rec.partBuyer;
-            this.apqRecord.planner = rec.partPlanner;
-            this.apqRecord.apqPn = rec.partNumber;
-            this.apqRecord.partDescription = rec.partDesc;
-            this.apqRecord.apqPnRev = rec.partRevision;
-            this.apqRecord.apqCommodity = rec.commRefNum;
-            this.apqRecord.apqModelNumber = rec.modelNumber;
-            this.apqRecord.apqPartCriticality = rec.partCriticalityCode;
-            // this.apqRecord.partFamily = rec.partFamily;
-            this.apqRecord.apqMslLevel = rec.apqMslLevel;
-            // this.apqRecord.unitOfMeasure = rec.unitOfMeasure;
-            this.apqRecord.productGroup = rec.partGroup;
-            this.apqRecord.productSubgroup = rec.productSubgroup;
-            this.apqRecord.caEndItemSn = rec.endingSerialNumber;
-            this.apqRecord.apqDrawNum = rec.drawingNumber;
-        }
-    }
-
-    openFactoryFindForm() {
-        this.findFormLoaded.factory = true;
+    openSupplierFindForm() {
+        this.findFormLoaded.supplier = true;
         setTimeout(() => {
-            angular.element('#factoryQuery').modal('show');
-            openFactoryFindForm(this, "CA");
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
         }, 0);
     }
 
-    factoryFindFormGridClickOK(factoryRowData) {
-        angular.element('#factoryQuery').modal('hide');
+    supplierFindFormGridClickOK(supplierRowData) {
         if (this.apqRecord) {
-            this.apqRecord.caFactoryCode = factoryRowData[0].factoryCode;
-            this.dataModified();
-            this.focusId = "caFactoryCode";
+            this.apqRecord.apqSupplier = supplierRowData.supplierNumber;
+            this.apqRecord.siteCode = supplierRowData.siteCode;
+            this.focusId = "apqSupplier";
             this.doFocus();
-        }
-    }
-
-    openLocationFindForm() {
-        let findFormParams = {};
-        findFormParams.moduleType = "CA";
-        this.findFormLoaded.location = true;
-        setTimeout(() => {
-            angular.element('#locationQuery').modal('show');
-            openLocationFindForm(this, findFormParams);
-        }, 0);
-    }
-
-    locationFindFormGridClickOK(RowData) {
-        angular.element('#locationQuery').modal('hide');
-        if (this.apqRecord) {
-            this.apqRecord.caLocation = RowData[0].locateCode;
             this.dataModified();
-            this.focusId = "caLocation";
-            this.doFocus();
-        }
-    }
-
-    getWorkOrder() {
-        if (this.apqRecord.workOrder) {
-            let params = {
-                "workOrder":    this.apqRecord.workOrder,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.caIdentificationService.getWorkOrder(params).then(data => {
-                if (data.workOrder) {
-                    this.apqRecord.apqPn = data.workOrder.partNumber;
-                    this.apqRecord.apqProject = data.workOrder.project;
-                    // this.apqRecord.caQtyNc = data.workOrder.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
-                    this.lookupPartNumber();
-                }
-            });
         }
     }
 
