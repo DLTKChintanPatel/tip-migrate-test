@@ -1,4 +1,4 @@
-// LINT_TAG 6EF59F5D8FF5969E62E18220FE21BF183F748AD6A6544D0E9D9DCD8BD6A6D99B
+// LINT_TAG 29BF8AD38A80534B9DE9432CB5F6D38728165F51AADB4506031946E6212355A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1145,6 +1145,20 @@ public class NonconformanceController {
             response.setMessage(e.getMessage());
         }
         return response;
+    }
+
+    @RequestMapping(value = "/nc/confirmChildNcSave", method = RequestMethod.PUT)
+    public @ResponseBody
+    NclineDListDTO confirmationOfChildNcSave(@RequestBody NclineDListDTO req) {
+        NclineDListDTO res = null;
+        try{
+            res = nonconformanceService.creationOfChildNcNeeded(req);
+        } catch(Exception ex) {
+            res = new NclineDListDTO();
+            logger.error(ex.getMessage(), ex);
+            res.setMessage(ex.getMessage());
+        }
+        return res;
     }
     
     @RequestMapping(value = "/nc/saveDisposition", method = RequestMethod.PUT)

@@ -1,4 +1,4 @@
-// LINT_TAG DC1AC119872CEBC95ADCA2277F20F8429E403B57280C140C1FA76CC20C2BFF46
+// LINT_TAG A726CD56A825D68E6DDF486116BD2E86030962F8987F021C244029BCFE19F819
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -87,6 +87,11 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private BigDecimal rejectQty;
     private String causeCode;
     private String referenceLocation;
+    private Date dateCapture;
+    private String dataCollection;
+    private String validateAlphanumVal;
+    private String alphaNumericTarget;
+    private String configurationReportable;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -650,7 +655,47 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     public void setReferenceLocation(String referenceLocation) {
         this.referenceLocation = referenceLocation;
     }
-    
+
+    public Date getDateCapture() {
+        return dateCapture;
+    }
+
+    public void setDateCapture(Date dateCapture) {
+        this.dateCapture = dateCapture;
+    }
+
+    public String getDataCollection() {
+        return dataCollection;
+    }
+
+    public void setDataCollection(String dataCollection) {
+        this.dataCollection = dataCollection;
+    }
+
+    public String getValidateAlphanumVal() {
+        return validateAlphanumVal;
+    }
+
+    public void setValidateAlphanumVal(String validateAlphanumVal) {
+        this.validateAlphanumVal = validateAlphanumVal;
+    }
+
+    public String getAlphaNumericTarget() {
+        return alphaNumericTarget;
+    }
+
+    public void setAlphaNumericTarget(String alphaNumericTarget) {
+        this.alphaNumericTarget = alphaNumericTarget;
+    }
+
+    public String getConfigurationReportable() {
+        return configurationReportable;
+    }
+
+    public void setConfigurationReportable(String configurationReportable) {
+        this.configurationReportable = configurationReportable;
+    }
+
     @Override
     public String toString() {
         StringBuilder strBuilder = new StringBuilder(100);

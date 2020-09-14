@@ -1,4 +1,4 @@
-// LINT_TAG 19F4569D5C50F06A60FD447F68942A813D1DBF988956F7A7A4087801B207B617
+// LINT_TAG 8E7F018E63C5E9A8620C52A020CBF941BFD7A5B84C316AC2102C71BB662B2C46
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3115,6 +3115,8 @@ public class InspectionService {
 //                        ipr.setPiece(inspectionSaveCritDTO.getPiece());
                         ipr.setAttribute( inspectionSaveCritDTO.getAttribute() );
                         ipr.setMeasure( inspectionSaveCritDTO.getMeasure() );
+                        ipr.setDataCollection( inspectionSaveCritDTO.getDataCollection() );
+                        ipr.setDateCapture( inspectionSaveCritDTO.getDateCapture() );
                         ipr.setWhoModified(req.getWhoModified() );
                         ipr.setDateModified( currentDBDate );
                         inspectionDAO.saveIpNumResult( ipr );
@@ -5627,12 +5629,12 @@ public class InspectionService {
             if ("V".equals(ipCriteriaData.getMeasurementType())){
                 ipCriteriaData.setMeasure(new BigDecimal(measurementData.getMeasure()));
             }
-            
+
             inspectionCriteriaList.add(ipCriteriaData);
         }
-        
+
         inspectionData.setIpCrit(inspectionCriteriaList);
-        
+
         inspectionData.setIsCriteriaRowSaving(true);
         
         this.saveInspectionRow(inspectionData);
