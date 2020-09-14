@@ -1836,6 +1836,7 @@ public class GageAndToolService {
                     gtToolUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
                 }
                 gtToolUse.setGtStatusCode("IE");
+                gtMaster.setStatusCodeLogin(request.getEmployee());
                 gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
                 gtMaster.setStockRoom(transaction.getInStockRoom());
                 gtMaster.setLocation(transaction.getLocation()); 
@@ -3169,6 +3170,7 @@ public class GageAndToolService {
                     }
 
                     gtMaster.setCalStatus("C");
+                    gtMaster.setLastCalBy(gtCalRecordFromReq.getEndLoginid());
                     gtMaster.setDateModified(today);
                     gtMaster.setWhoModified(userInfo.getLoginId());
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
@@ -3538,7 +3540,7 @@ public class GageAndToolService {
         gtCalRecordFromReq.setPmComplete("T");
         gtMaster.setPmStatus("C");
         gtMaster.setDateModified(today);
-        gtMaster.setLastPmBy(userInfo.getLoginId());
+        gtMaster.setLastPmBy(gtCalRecordFromReq.getEndLoginid());
         gtMaster.setWhoModified(userInfo.getLoginId());
         gtMaster.setToolNumRev(gtMaster.getToolNumRev()+1);
         gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
