@@ -1,4 +1,4 @@
-// LINT_TAG 57418E85E799AFBFA42728E24DB8009BF0494FAC03D8972A3A0498F4BD56CCFA
+// LINT_TAG E42993F795085C6D524C9DFA35BA64EE6EEB271F1AF4CBDAE8D671C0487EF5F
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -14,6 +14,7 @@ class ApqClosureController extends AdvProductQualityController {
         this.caRecord = {};
         this.scope = {};
         this.caLineItem = {};
+        this.apqRecord = {};
         this.isCaViewOnly = false;
         this.isFromUIConfig = false;
         this.defaultContacts = [];
@@ -100,9 +101,7 @@ class ApqClosureController extends AdvProductQualityController {
     }
 
     defaultUiFields () {
-        this.adminDrawerView = [
-
-        ];
+        this.adminDrawerView = [];
         this.generalView = [
             {
                 "id":                      "revisedBy",
@@ -110,7 +109,7 @@ class ApqClosureController extends AdvProductQualityController {
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSourceName":          "caLineItem",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "revisedBy",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
                 "isDrilldown":             true,
@@ -127,7 +126,7 @@ class ApqClosureController extends AdvProductQualityController {
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSourceName":          "caLineItem",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "revisedDate",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
                 "isLockIconVisible":       false,
@@ -137,13 +136,13 @@ class ApqClosureController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "apqpDocComplete",
+                "id":                      "apqDocumentCompleted",
                 "elementType":             "checkbox",
                 "displayLabelID":          "APQP_DOCUMENT_COMPLETE",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSourceName":          "caLineItem",
-                "bindValue":               "apqpDocComplete",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqDocumentCompleted",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -160,7 +159,7 @@ class ApqClosureController extends AdvProductQualityController {
                 "isReadOnly":              false,
                 "attachmentSettingsName":  "closureAttachSettings",
                 "attachmentSaveEventName": "saveClosureAttachments",
-                "dataSourceName":          "caLineItem",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "closureComment",
                 "width":                   "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
                 "ngChangeEventName":       "updateClosureComment",
@@ -185,14 +184,7 @@ class ApqClosureController extends AdvProductQualityController {
     drilldownRevisedBy () {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
-    }
-
-    drilldownTeamRecognizedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            this.viewInfoDrilldown( this.apqRecord.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
         }, 0);
     }
 
@@ -281,13 +273,6 @@ class ApqClosureController extends AdvProductQualityController {
     saveClosureAttachments ( attachmentGrp ) {
         this.caLineItem.attachmentGrp = attachmentGrp;
         this.caLineItem.isAttachmentRevised = 'T';
-        this.dataModified();
-    }
-
-    setResetTeamRecognition () {
-        let today = new Date();
-        this.caLineItem.teamRecognized === 'T' ? this.caLineItem.dateTeamRecognized = this.dateToFrmtDate( today ) : this.caLineItem.dateTeamRecognized = null;
-        this.caLineItem.teamRecognized === 'T' ? this.caLineItem.teamRecognizedBy = this.userData.loginId : this.caLineItem.teamRecognizedBy = null;
         this.dataModified();
     }
 

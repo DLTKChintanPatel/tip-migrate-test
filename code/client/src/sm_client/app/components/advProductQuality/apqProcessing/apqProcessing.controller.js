@@ -1,4 +1,4 @@
-// LINT_TAG 57A386A6CB797C78C0ABAA8C0038C8C9292BBF4F38E027E36895CDA3F7F23D46
+// LINT_TAG 2D9012E874B8FFBEF5C0A4ED7A2F18BD99A2FAD759E2D9B58847AF45DC835F7A
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -18,7 +18,7 @@ class ApqProcessingController extends AdvProductQualityController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.isFromUIConfig = false;
         this.findFormLoaded = {};
-        this.caRecord = {};
+        this.apqRecord = {};
         this.initializeUILayout();
     }
 
@@ -306,15 +306,15 @@ class ApqProcessingController extends AdvProductQualityController {
         this.partView = [];
         this.standardView = [
             {
-                "id":                      "dateDue",
+                "id":                      "dueDate",
                 "elementType":             "date",
                 "displayLabelID":          "DATE_DUE",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "dateDue",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "dueDate",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -323,15 +323,15 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "dateExtended",
+                "id":                      "apqExtension",
                 "elementType":             "date",
                 "displayLabelID":          "DATE_EXTENDED",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "dateExtended",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqExtension",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -346,7 +346,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isVisible":               true,
                 "isRequired":              false,
                 "isReadOnly":              false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "scheduleStatus",
                 "dropdownselection":       "scheduleStatusList",
                 "ngChangeEventName":       "dataModified",
@@ -357,15 +357,15 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "categoryCode",
+                "id":                      "category",
                 "elementType":             "dropdown",
                 "displayLabelID":          "CATEGORY_CODE",
                 "isVisible":               true,
                 "isRequired":              false,
                 "isReadOnly":              false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "categoryCode",
-                "dropdownselection":       "categoryCodeList",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "category",
+                "dropdownselection":       "categoryList",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -381,7 +381,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownWhoModified",
@@ -399,7 +399,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "dateModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -415,7 +415,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "owner",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               10,
@@ -472,15 +472,15 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "riskAssessmentCompleteBy",
+                "id":                      "riskCompletedBy",
                 "elementType":             "input",
                 "displayLabelID":          "RISK_ASSESSMENT_COMPLETED_BY",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "riskAssessmentCompleteBy",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "riskCompletedBy",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -495,7 +495,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isVisible":               true,
                 "isRequired":              true,
                 "isReadOnly":              false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "riskAssessmentLevel",
                 "dropdownselection":       "riskAssessmentLevelList",
                 "ngChangeEventName":       "dataModified",
@@ -506,15 +506,15 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "dateRiskAssessmentCompleted",
+                "id":                      "dateRiskCompleted",
                 "elementType":             "date",
                 "displayLabelID":          "DATE_RISK_ASSESSMENT_COMPLETED",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "dateRiskAssessmentCompleted",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "dateRiskCompleted",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -523,13 +523,13 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "riskAssessmentCompleted",
+                "id":                      "riskCompleted",
                 "elementType":             "checkbox",
                 "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
-                "bindValue":               "riskAssessmentCompleted",
+                "bindValue":               "riskCompleted",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,

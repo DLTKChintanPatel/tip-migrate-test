@@ -1,4 +1,4 @@
-// LINT_TAG D19AFFC05EFA70E9AA80E25073FDB80F173DDC947C8BF1F536A9748AE2AA5899
+// LINT_TAG 66B7993306EADAF05819C0BC003946EB352309A30BCE2275396D44D986AA16DB
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -39,7 +39,7 @@ class ApqIdentificationController extends AdvProductQualityController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.isFromUIConfig = false;
         this.findFormLoaded = {};
-        this.caRecord = {};
+        this.apqRecord = {};
         this.initializeUILayout();
     }
 
@@ -53,7 +53,7 @@ class ApqIdentificationController extends AdvProductQualityController {
             let combinedArrayOfAllSection = [ this.adminDrawerView, this.criticalView, this.partView, this.standardView ];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             // this.loadCustomElementsData();
-            if (this.isFromRiUIConfig) {
+            if (this.isFromUIConfig) {
                 this.uiConfigSetup();
             }
         });
@@ -121,35 +121,35 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     // updateRiSetup(scope) {
     //     let self = scope;
-    //     if (!self.isFromRiUIConfig) {
+    //     if (!self.isFromUIConfig) {
     //         self.setTypeCodes();
     //         return;
     //     }
     //     if (self.userData.isWebAdmin) {
     //         self.updateCustomElementsValidations(self);
-    //         self.caType.contractValidate = self.lookUpUIElementById.caContract.validationType;
+    //         self.caType.contractValidate = self.lookUpUIElementById.apqContract.validationType;
     //         self.caType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
     //         self.caType.factryCdValidate = self.lookUpUIElementById.caFactoryCode.validationType;
     //         self.caType.locationValidate = self.lookUpUIElementById.caLocation.validationType;
-    //         self.caType.lockBuyerFld = self.lookUpUIElementById.caBuyer.isLocked ? "T" : "F";
-    //         self.caType.lockContractFld = self.lookUpUIElementById.caContract.isLocked ? "T" : "F";
+    //         self.caType.lockBuyerFld = self.lookUpUIElementById.apqBuyer.isLocked ? "T" : "F";
+    //         self.caType.lockContractFld = self.lookUpUIElementById.apqContract.isLocked ? "T" : "F";
     //         self.caType.lockCustomerNumber = self.lookUpUIElementById.customerNumber.isLocked ? "T" : "F";
     //         self.caType.lockLocationFld = self.lookUpUIElementById.caLocation.isLocked ? "T" : "F";
     //         self.caType.lockPlannerFld = self.lookUpUIElementById.planner.isLocked ? "T" : "F";
-    //         self.caType.lockPnFld = self.lookUpUIElementById.caPn.isLocked ? "T" : "F";
-    //         self.caType.lockPoFld = self.lookUpUIElementById.caPo.isLocked ? "T" : "F";
-    //         self.caType.lockPoLineFld = self.lookUpUIElementById.caLn.isLocked ? "T" : "F";
-    //         self.caType.lockProgramFld = self.lookUpUIElementById.caProgramcode.isLocked ? "T" : "F";
-    //         self.caType.lockProjectFld = self.lookUpUIElementById.caProject.isLocked ? "T" : "F";
+    //         self.caType.lockPnFld = self.lookUpUIElementById.apqPn.isLocked ? "T" : "F";
+    //         self.caType.lockPoFld = self.lookUpUIElementById.apqPo.isLocked ? "T" : "F";
+    //         self.caType.lockPoLineFld = self.lookUpUIElementById.apqLn.isLocked ? "T" : "F";
+    //         self.caType.lockProgramFld = self.lookUpUIElementById.apqProgramcode.isLocked ? "T" : "F";
+    //         self.caType.lockProjectFld = self.lookUpUIElementById.apqProject.isLocked ? "T" : "F";
     //         self.caType.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? "T" : "F";
-    //         self.caType.lockSupplierFld = self.lookUpUIElementById.caSupplier.isLocked ? "T" : "F";
+    //         self.caType.lockSupplierFld = self.lookUpUIElementById.apqSupplier.isLocked ? "T" : "F";
     //         self.caType.lockWorkCntrFld = self.lookUpUIElementById.workCenter.isLocked ? "T" : "F";
     //         self.caType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
     //         self.caType.forceCaSummary = self.lookUpUIElementById.caSummary.forceRequired ? "T" : "F";
-    //         self.caType.pnValidate = self.lookUpUIElementById.caPn.validationType;
-    //         self.caType.programValidate = self.lookUpUIElementById.caProgramcode.validationType;
-    //         self.caType.projectValidate = self.lookUpUIElementById.caProject.validationType;
-    //         self.caType.snValidate = self.lookUpUIElementById.caSupplier.validationType;
+    //         self.caType.pnValidate = self.lookUpUIElementById.apqPn.validationType;
+    //         self.caType.programValidate = self.lookUpUIElementById.apqProgramcode.validationType;
+    //         self.caType.projectValidate = self.lookUpUIElementById.apqProject.validationType;
+    //         self.caType.snValidate = self.lookUpUIElementById.apqSupplier.validationType;
     //         self.caType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
     //         self.caType.wcValidate = self.lookUpUIElementById.workCenter.validationType;
     //         self.caType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
@@ -158,17 +158,17 @@ class ApqIdentificationController extends AdvProductQualityController {
     //         self.caType.forceLotQty = self.lookUpUIElementById.caLotQty.forceRequired ? "T" : "F";
     //         self.caType.forceInspectQty = self.lookUpUIElementById.caQtyInsp.forceRequired ? "T" : "F";
     //         self.caType.forceNcQty = self.lookUpUIElementById.caQtyNc.forceRequired ? "T" : "F";
-    //         self.caType.poNumberValidate = self.lookUpUIElementById.caPo.validationType;
+    //         self.caType.poNumberValidate = self.lookUpUIElementById.apqPo.validationType;
     //         self.caType.ownerValidate = self.lookUpUIElementById.owner.validationType;
     //         self.caTypeDomain.recordEdited = true;
     //         self.caTypeDomain.saveDataDisable = false;
     //         if (self.caType.poNumberValidate === 'V') {
-    //             self.lookUpUIElementById.caPo.isRequired = true;
-    //             self.lookUpUIElementById.caLn.isRequired = true;
+    //             self.lookUpUIElementById.apqPo.isRequired = true;
+    //             self.lookUpUIElementById.apqLn.isRequired = true;
     //             self.lookUpUIElementById.releaseNum.isRequired = true;
     //         } else {
-    //             self.lookUpUIElementById.caPo.isRequired = false;
-    //             self.lookUpUIElementById.caLn.isRequired = false;
+    //             self.lookUpUIElementById.apqPo.isRequired = false;
+    //             self.lookUpUIElementById.apqLn.isRequired = false;
     //             self.lookUpUIElementById.releaseNum.isRequired = false;
     //         }
     //     }
@@ -184,7 +184,7 @@ class ApqIdentificationController extends AdvProductQualityController {
             //         "loginId":      this.userData.loginId,
             //         "screenName":   this.name,
             //         "typeCode":     'RI',
-            //         "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+            //         "typeRev":      this.isFromUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
             //         "businessUnit": this.userData.businessUnit
             //     };
             //     super.loadUILayout(params).then(result => {
@@ -238,7 +238,7 @@ class ApqIdentificationController extends AdvProductQualityController {
     //         "loginId":      this.userData.loginId,
     //         "screenName":   this.name,
     //         "typeCode":     'RI',
-    //         "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+    //         "typeRev":      this.isFromUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
     //         "businessUnit": this.userData.businessUnit,
     //         "layoutObject": uiLayoutString
     //     };
@@ -357,7 +357,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 this.updating = false;
             }
         };
-        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited) {
+        if (this.userData.isWebAdmin == false || !this.isFromUIConfig || this.riParametersDomain.recordIsEdited) {
             this.sortableOptionsRIDrawer = {
                 "disabled": true
             };
@@ -394,16 +394,16 @@ class ApqIdentificationController extends AdvProductQualityController {
         this.adminDrawerView = [];
         this.criticalView = [
             {
-                "id":                      "caSummary",
+                "id":                      "apqSummary",
                 "elementType":             "textareaForTextSummary",
-                "displayLabelID":          "CA_SUMMARY",
+                "displayLabelID":          "APQ_SUMMARY",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "isRequired":              false,
+                "isRequired":              true,
                 "drawRedBorder":           false,
                 "maxlength":               '255',
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caSummary",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqSummary",
                 "ngChangeEventName":       "dataModified",
                 "zoomMemoEventName":       "openZoomMemoForm",
                 "isLockIconVisible":       false,
@@ -414,15 +414,15 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isSummaryElement":        true
             },
             {
-                "id":                      "caPo",
+                "id":                      "apqPo",
                 "elementType":             "searchableinput",
                 "displayLabelID":          "PO_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caPo",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqPo",
                 "ngBlurEventName":         "lookUpPO",
                 "ngChangeEventName":       "updateReleaseNum",
                 "ngClickEventName":        "openPoNumberFindForm",
@@ -435,15 +435,15 @@ class ApqIdentificationController extends AdvProductQualityController {
 
             },
             {
-                "id":                      "caLn",
+                "id":                      "apqLn",
                 "elementType":             "number",
                 "displayLabelID":          "PO_LINE_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caLn",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqLn",
                 "ngBlurEventName":         "lookUpPO",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       true,
@@ -459,7 +459,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "releaseNum",
                 "ngBlurEventName":         "lookUpPO",
                 "ngChangeEventName":       "dataModified",
@@ -471,15 +471,15 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "caSupPn",
+                "id":                      "apqSupPn",
                 "elementType":             "searchableinput",
                 "displayLabelID":          "SUPPLIER_PART_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caSupPn",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqSupPn",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openSupPartFindForm",
                 "maxlength":               50,
@@ -490,17 +490,17 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "caSupplier",
+                "id":                      "apqSupplier",
                 "elementType":             this.userData.restrictSupplier ? "dropdown" : "searchableinput",
                 "displayLabelID":          "SUPPLIER",
                 "isVisible":               true,
                 "isRequired":              true,
                 "isReadOnly":              false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caSupplier",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqSupplier",
                 "dropdownselection":       "supplierList",
                 "ngChangeEventName":       "onSupplierChange",
-                "ngClickEventName":        "openCaSupplierFindForm",
+                "ngClickEventName":        "openSupplierFindForm",
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -517,7 +517,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isVisible":               true,
                 "isRequired":              true,
                 "isReadOnly":              false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "siteCode",
                 "dropdownselection":       "siteCodeList",
                 "ngChangeEventName":       "dataModified",
@@ -528,15 +528,15 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "caDateCreat",
+                "id":                      "apqDateCreat",
                 "elementType":             "date",
                 "displayLabelID":          "DATE_CREATED",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caDateCreat",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqDateCreat",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -552,7 +552,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "mfgPartNumber",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openMfgPartFindForm",
@@ -566,15 +566,15 @@ class ApqIdentificationController extends AdvProductQualityController {
         ];
         this.partView = [
             {
-                "id":                      "caPn",
+                "id":                      "apqPn",
                 "elementType":             "searchableinput",
                 "displayLabelID":          "PART_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caPn",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqPn",
                 "ngClickEventName":        "openPartNumberFindForm",
                 "ngChangeEventName":       "dataModified",
                 "ngBlurEventName":         "lookupPartNumber",
@@ -595,7 +595,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "partDescription",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -604,15 +604,15 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "caPnRev",
+                "id":                      "apqPnRev",
                 "elementType":             "input",
                 "displayLabelID":          "PART_REVISION",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caPnRev",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqPnRev",
                 "maxlength":               20,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -621,15 +621,15 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "caCommodity",
+                "id":                      "apqCommodity",
                 "elementType":             "input",
                 "displayLabelID":          "COMMODITY_CODE",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caCommodity",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqCommodity",
                 "maxlength":               81,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -638,15 +638,15 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "caModelNumber",
+                "id":                      "apqModelNumber",
                 "elementType":             "input",
                 "displayLabelID":          "CA_MODEL_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caModelNumber",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqModelNumber",
                 "maxlength":               50,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -655,16 +655,16 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "caPartCriticality",
+                "id":                      "apqPartCriticality",
                 "elementType":             "dropdown",
                 "displayLabelID":          "PART_CRITICALITY",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "dropdownselection":       "partCriticalityList",
-                "bindValue":               "caPartCriticality",
+                "bindValue":               "apqPartCriticality",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -672,15 +672,15 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "mslLevel",
+                "id":                      "apqMslLevel",
                 "elementType":             "input",
                 "displayLabelID":          "MOISTURE_SENSITIVITY",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "mslLevel",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqMslLevel",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -694,7 +694,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "productGroup",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openProductGroupFindForm",
@@ -712,7 +712,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "productSubgroup",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openProductSubGroupFindForm",
@@ -730,7 +730,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "alternate",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               40,
@@ -743,14 +743,14 @@ class ApqIdentificationController extends AdvProductQualityController {
         ];
         this.standardView = [
             {
-                "id":                      "caContract",
+                "id":                      "apqContract",
                 "elementType":             "searchableinput",
                 "displayLabelID":          "CONTRACT",
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caContract",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqContract",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openContractFindForm",
                 "maxlength":               130,
@@ -761,15 +761,15 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": true
             },
             {
-                "id":                      "caProject",
+                "id":                      "apqProject",
                 "elementType":             "searchableinput",
                 "displayLabelID":          "PROJECT",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caProject",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqProject",
                 "ngClickEventName":        "projectFindForm",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               50,
@@ -780,14 +780,14 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": true
             },
             {
-                "id":                      "caPriority",
+                "id":                      "apqPriority",
                 "elementType":             "input",
                 "displayLabelID":          "PRIORITY_RATING",
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caPriority",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqPriority",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               30,
                 "isLockIconVisible":       false,
@@ -797,15 +797,15 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "caProgramcode",
+                "id":                      "apqProgramcode",
                 "elementType":             "searchableinput",
                 "displayLabelID":          "PROGRAM_CODE",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caProgramcode",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqProgramcode",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openProgramFindForm",
                 "maxlength":               20,
@@ -816,15 +816,15 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": true
             },
             {
-                "id":                      "caDrawNum",
+                "id":                      "apqDrawNum",
                 "elementType":             "input",
                 "displayLabelID":          "DRAWING_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caDrawNum",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqDrawNum",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               20,
                 "isLockIconVisible":       false,
@@ -834,15 +834,15 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "caDrawRev",
+                "id":                      "apqDrawRev",
                 "elementType":             "input",
                 "displayLabelID":          "DRAWING_REVISION",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caDrawRev",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqDrawRev",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               10,
                 "isLockIconVisible":       false,
@@ -859,7 +859,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "planner",
                 "ngChangeEventName":       "dataModified",
                 "isDrilldown":             true,
@@ -872,15 +872,15 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "caBuyer",
+                "id":                      "apqBuyer",
                 "elementType":             "input",
                 "displayLabelID":          "BUYER",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caBuyer",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqBuyer",
                 "ngChangeEventName":       "dataModified",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownBuyer",
@@ -892,17 +892,17 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "caInspector",
+                "id":                      "apqInspector",
                 "elementType":             "input",
                 "displayLabelID":          "AUTHOR",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caInspector",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqInspector",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownCaInspector",
+                "drilldownClickEventName": "drilldownApqInspector",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               8,
                 "isLockIconVisible":       false,
@@ -919,7 +919,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownWhoModified",
@@ -937,7 +937,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "dateModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -952,7 +952,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              true,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "customerNumber",
                 "ngClickEventName":        "openCustomerFindForm",
                 "ngChangeEventName":       "dataModified",
@@ -971,7 +971,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "salesOrderNumber",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               20,
@@ -989,7 +989,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "caRecord",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "salesOrderLineNumber",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               10,
@@ -1018,28 +1018,28 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     poNumberFindFormGridClickOK(selectedRow) {
         angular.element('#poNumberQuery').modal('hide');
-        if (this.caRecord) {
-            this.caRecord.caPo = selectedRow[0].poNumber;
-            this.caRecord.caLn = selectedRow[0].poLine;
-            this.caRecord.releaseNum = selectedRow[0].releaseNum;
-            this.caRecord.caCommodity = selectedRow[0].commodity;
-            this.caRecord.productGroup = selectedRow[0].partGroup;
-            this.caRecord.caPn = selectedRow[0].partNumber;
-            this.caRecord.caSupplier = selectedRow[0].supplier;
-            this.caRecord.siteCode = selectedRow[0].siteCode;
-            this.loadPartNumberDetails(this.caRecord.caPn);
+        if (this.apqRecord) {
+            this.apqRecord.apqPo = selectedRow[0].poNumber;
+            this.apqRecord.apqLn = selectedRow[0].poLine;
+            this.apqRecord.releaseNum = selectedRow[0].releaseNum;
+            this.apqRecord.apqCommodity = selectedRow[0].commodity;
+            this.apqRecord.productGroup = selectedRow[0].partGroup;
+            this.apqRecord.apqPn = selectedRow[0].partNumber;
+            this.apqRecord.apqSupplier = selectedRow[0].supplier;
+            this.apqRecord.siteCode = selectedRow[0].siteCode;
+            this.loadPartNumberDetails(this.apqRecord.apqPn);
             this.updateSiteCode();
             this.dataModified();
-            this.focusId = "caPo";
+            this.focusId = "apqPo";
             this.doFocus();
         }
     }
     openSupPartFindForm() {
         this.findFormLoaded.alternatePart = true;
         setTimeout(() => {
-            this.focusId = 'caSupPn';
+            this.focusId = 'apqSupPn';
             angular.element('#alternatePartQuery').modal('show');
-            openAlternatePartFindForm(this, this.caRecord.caPn, this.identScope);
+            openAlternatePartFindForm(this, this.apqRecord.apqPn, this.identScope);
         }, 0);
     }
 
@@ -1048,20 +1048,20 @@ class ApqIdentificationController extends AdvProductQualityController {
         setTimeout(() => {
             this.focusId = 'mfgPartNumber';
             angular.element('#alternatePartQuery').modal('show');
-            openAlternatePartFindForm(this, this.caRecord.caPn);
+            openAlternatePartFindForm(this, this.apqRecord.apqPn);
         }, 0);
     }
 
     alternatePartGridClickOK(selectedRow) {
         angular.element('#alternatePartQuery').modal('hide');
-        if (this.caRecord) {
-            if (this.focusId == 'caSupPn') {
-                this.caRecord.caSupPn = selectedRow.supplierPartNumber;
+        if (this.apqRecord) {
+            if (this.focusId == 'apqSupPn') {
+                this.apqRecord.apqSupPn = selectedRow.supplierPartNumber;
                 this.dataModified();
-                this.focusId = "caSupPn";
+                this.focusId = "apqSupPn";
                 this.doFocus();
             } else if (this.focusId == 'mfgPartNumber') {
-                this.caRecord.mfgPartNumber = selectedRow.mfgPartNumber;
+                this.apqRecord.mfgPartNumber = selectedRow.mfgPartNumber;
                 this.dataModified();
                 this.focusId = "mfgPartNumber";
                 this.doFocus();
@@ -1082,7 +1082,7 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.partInfoFromItemMaster(selectedRow[0]);
         }
         this.dataModified();
-        this.focusId = "caPn";
+        this.focusId = "apqPn";
         this.doFocus();
     }
 
@@ -1096,8 +1096,8 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     productGroupFindFormGridClickOK(selectedRow) {
         angular.element('#productGroupQuery').modal('hide');
-        if (this.caRecord) {
-            this.caRecord.productGroup = selectedRow[0].productGroup;
+        if (this.apqRecord) {
+            this.apqRecord.productGroup = selectedRow[0].productGroup;
             this.dataModified();
             this.focusId = "productGroup";
             this.doFocus();
@@ -1114,8 +1114,8 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     productSubGroupFindFormGridClickOK(selectedRow) {
         angular.element('#productSubGroupQuery').modal('hide');
-        if (this.caRecord) {
-            this.caRecord.productSubgroup = selectedRow[0].productSubgroup;
+        if (this.apqRecord) {
+            this.apqRecord.productSubgroup = selectedRow[0].productSubgroup;
             this.dataModified();
             this.focusId = "productSubgroup";
             this.doFocus();
@@ -1131,13 +1131,13 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
-        if (this.caRecord) {
-            this.caRecord.caContract = selectedRow[0].contract;
+        if (this.apqRecord) {
+            this.apqRecord.apqContract = selectedRow[0].contract;
             if (selectedRow[0].project) {
-                this.caRecord.caProject = selectedRow[0].project;
+                this.apqRecord.apqProject = selectedRow[0].project;
             }
             this.dataModified();
-            this.focusId = "caContract";
+            this.focusId = "apqContract";
             this.doFocus();
         }
     }
@@ -1152,14 +1152,14 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
-        if (this.caRecord) {
-            this.caRecord.caProject = projectRowData[0].project;
-            this.caRecord.caPriority = projectRowData[0].priorityRating;
+        if (this.apqRecord) {
+            this.apqRecord.apqProject = projectRowData[0].project;
+            this.apqRecord.apqPriority = projectRowData[0].priorityRating;
             if (projectRowData[0].contract) {
-                this.caRecord.caContract = projectRowData[0].contract;
+                this.apqRecord.apqContract = projectRowData[0].contract;
             }
             this.dataModified();
-            this.focusId = "caProject";
+            this.focusId = "apqProject";
             this.doFocus();
         }
     }
@@ -1170,7 +1170,7 @@ class ApqIdentificationController extends AdvProductQualityController {
         findFormParams.useContractToProgram = "F";
         findFormParams.contract = "";
         findFormParams.useProjectToProgram = this.caType.useProjectToProgram;
-        findFormParams.project = this.caRecord.caProject ? this.caRecord.caProject : '';
+        findFormParams.project = this.apqRecord.apqProject ? this.apqRecord.apqProject : '';
         this.findFormLoaded.program = true;
         setTimeout(() => {
             angular.element('#programQuery').modal('show');
@@ -1180,10 +1180,10 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     programFindFormGridClickOK(programRowData) {
         angular.element('#programQuery').modal('hide');
-        if (this.caRecord) {
-            this.caRecord.caProgramcode = programRowData[0].programCode;
+        if (this.apqRecord) {
+            this.apqRecord.apqProgramcode = programRowData[0].programCode;
             this.dataModified();
-            this.focusId = "caProgramcode";
+            this.focusId = "apqProgramcode";
             this.doFocus();
         }
     }
@@ -1198,8 +1198,8 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     customerFindFormGridClickOK(selectedRow) {
         angular.element('#customerQuery').modal('hide');
-        if (this.caRecord) {
-            this.caRecord.customerNumber = selectedRow[0].customer;
+        if (this.apqRecord) {
+            this.apqRecord.customerNumber = selectedRow[0].customer;
             this.dataModified();
             this.focusId = "customerNumber";
             this.doFocus();
@@ -1221,10 +1221,10 @@ class ApqIdentificationController extends AdvProductQualityController {
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
         if (this.findFormLoaded.workSupervisor) {
-            this.caRecord.workSupervisor = rows[0].loginId;
+            this.apqRecord.workSupervisor = rows[0].loginId;
             this.findFormLoaded.workSupervisor = false;
         } else if (this.findFormLoaded.owner) {
-            this.caRecord.owner = rows[0].loginId;
+            this.apqRecord.owner = rows[0].loginId;
             this.findFormLoaded.owner = false;
             this.isOwnerValid = true;
         }
@@ -1246,22 +1246,22 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     partInfoFromItemMaster(rec) {
-        if (this.caRecord) {
-            this.caRecord.caBuyer = rec.partBuyer;
-            this.caRecord.planner = rec.partPlanner;
-            this.caRecord.caPn = rec.partNumber;
-            this.caRecord.partDescription = rec.partDesc;
-            this.caRecord.caPnRev = rec.partRevision;
-            this.caRecord.caCommodity = rec.commRefNum;
-            this.caRecord.caModelNumber = rec.modelNumber;
-            this.caRecord.caPartCriticality = rec.partCriticalityCode;
-            // this.caRecord.partFamily = rec.partFamily;
-            this.caRecord.mslLevel = rec.mslLevel;
-            // this.caRecord.unitOfMeasure = rec.unitOfMeasure;
-            this.caRecord.productGroup = rec.partGroup;
-            this.caRecord.productSubgroup = rec.productSubgroup;
-            this.caRecord.caEndItemSn = rec.endingSerialNumber;
-            this.caRecord.caDrawNum = rec.drawingNumber;
+        if (this.apqRecord) {
+            this.apqRecord.apqBuyer = rec.partBuyer;
+            this.apqRecord.planner = rec.partPlanner;
+            this.apqRecord.apqPn = rec.partNumber;
+            this.apqRecord.partDescription = rec.partDesc;
+            this.apqRecord.apqPnRev = rec.partRevision;
+            this.apqRecord.apqCommodity = rec.commRefNum;
+            this.apqRecord.apqModelNumber = rec.modelNumber;
+            this.apqRecord.apqPartCriticality = rec.partCriticalityCode;
+            // this.apqRecord.partFamily = rec.partFamily;
+            this.apqRecord.apqMslLevel = rec.apqMslLevel;
+            // this.apqRecord.unitOfMeasure = rec.unitOfMeasure;
+            this.apqRecord.productGroup = rec.partGroup;
+            this.apqRecord.productSubgroup = rec.productSubgroup;
+            this.apqRecord.caEndItemSn = rec.endingSerialNumber;
+            this.apqRecord.apqDrawNum = rec.drawingNumber;
         }
     }
 
@@ -1275,8 +1275,8 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     factoryFindFormGridClickOK(factoryRowData) {
         angular.element('#factoryQuery').modal('hide');
-        if (this.caRecord) {
-            this.caRecord.caFactoryCode = factoryRowData[0].factoryCode;
+        if (this.apqRecord) {
+            this.apqRecord.caFactoryCode = factoryRowData[0].factoryCode;
             this.dataModified();
             this.focusId = "caFactoryCode";
             this.doFocus();
@@ -1295,8 +1295,8 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     locationFindFormGridClickOK(RowData) {
         angular.element('#locationQuery').modal('hide');
-        if (this.caRecord) {
-            this.caRecord.caLocation = RowData[0].locateCode;
+        if (this.apqRecord) {
+            this.apqRecord.caLocation = RowData[0].locateCode;
             this.dataModified();
             this.focusId = "caLocation";
             this.doFocus();
@@ -1304,16 +1304,16 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     getWorkOrder() {
-        if (this.caRecord.workOrder) {
+        if (this.apqRecord.workOrder) {
             let params = {
-                "workOrder":    this.caRecord.workOrder,
+                "workOrder":    this.apqRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.caIdentificationService.getWorkOrder(params).then(data => {
                 if (data.workOrder) {
-                    this.caRecord.caPn = data.workOrder.partNumber;
-                    this.caRecord.caProject = data.workOrder.project;
-                    // this.caRecord.caQtyNc = data.workOrder.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
+                    this.apqRecord.apqPn = data.workOrder.partNumber;
+                    this.apqRecord.apqProject = data.workOrder.project;
+                    // this.apqRecord.caQtyNc = data.workOrder.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
                     this.lookupPartNumber();
                 }
             });
@@ -1321,9 +1321,9 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     lookupPartNumber () {
-        if (this.caRecord && this.caRecord.caPn) {
+        if (this.apqRecord && this.apqRecord.apqPn) {
             let params = {
-                "partNumber":   this.caRecord.caPn,
+                "partNumber":   this.apqRecord.apqPn,
                 "businessUnit": this.userData.businessUnit
             };
             this.caIdentificationService.getItemMaster(params).then(data => {
@@ -1338,43 +1338,43 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     drilldownSupervisor() {
-        if (this.caRecord) {
-            this.viewInfoDrilldown(this.caRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        if (this.apqRecord) {
+            this.viewInfoDrilldown(this.apqRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
     }
 
     drilldownBuyer() {
-        this.viewInfoDrilldown(this.caRecord.caBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.viewInfoDrilldown(this.apqRecord.apqBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
 
     drilldownPlanner() {
-        this.viewInfoDrilldown(this.caRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.viewInfoDrilldown(this.apqRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     supplierDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.caRecord.caSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.caRecord.siteCode);
+        this.showInfoDrilldownFrom(this.apqRecord.apqSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.apqRecord.siteCode);
     }
 
     partNumberDrillDownOpen() {
-        this.viewInfoDrilldown(this.caRecord.caPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+        this.viewInfoDrilldown(this.apqRecord.apqPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
     ownerDrillDownOpen() {
-        this.viewInfoDrilldown(this.caRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.apqRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     //Author
-    drilldownCaInspector() {
+    drilldownApqInspector() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown(this.caRecord.caInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.apqRecord.apqInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
     drilldownWhoModified() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown(this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.apqRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
