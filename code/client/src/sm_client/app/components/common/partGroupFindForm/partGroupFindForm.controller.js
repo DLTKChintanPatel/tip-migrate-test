@@ -1,13 +1,15 @@
-// LINT_TAG B399FD870AD574AF93067D97A463564F45C3E3CB9CD41B3C0984262367EB19F6
+// LINT_TAG 30BEB5766FC016EA27615D44A3F452E5D3A4E67ECE42ED0B2BDBC72B7A933CC0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var modalScope = {};
 
 class PartGroupFindFormController {
     constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'partGroupFindForm';
+        modalScope = this;
         this.timeout = $timeout;
         this.dataService = dataService;
         this.partGroupListGridContainer = 'partGroupListGridContainer';
@@ -70,6 +72,11 @@ class PartGroupFindFormController {
             superOnContentReady(e);
             var dataGrid = getGridInstance(this.partGroupListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
+            if (this.multi) {
+                e.component.option( 'selection.mode', 'multiple' );
+            } else {
+                e.component.option( 'selection.mode', 'single' );
+            }
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.partGroupRowData = e.component.getSelectedRowsData(0)[0];
@@ -117,6 +124,9 @@ class PartGroupFindFormController {
 
     partGroupGridClickCancel() {
         this.clearFields();
+        if (parentScope.partGroupFindFormClickCancel) {
+            parentScope.partGroupFindFormClickCancel();
+        }
     }
 
     clearFields() {
@@ -125,8 +135,9 @@ class PartGroupFindFormController {
     }
 }
 
-export function openPartGroupFindForm(pageScope) {
+export function openPartGroupFindForm(pageScope, multi = true) {
     angular.element('#fpgroupQuery').trigger('click');
+    modalScope.multi = multi;
     parentScope = pageScope;
 }
 

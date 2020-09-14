@@ -1,4 +1,4 @@
-// LINT_TAG 48C2942451733348B4020A4411FB438B19AD78355635608714A2A811DDF5BFAD
+// LINT_TAG 4D00096E01ED004FC9E965B6A585718C8C6A5FBF231C463C3E83A24C5CF9E41E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -15,6 +15,7 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openPersonnelIdFindForm } from '../../common/personnelIdFindForm/personnelIdFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openProcedureCodeFindForm } from '../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
@@ -2251,6 +2252,27 @@ class QueryBuilderController extends ComponentController {
     }
     partNumberFindFormClickCancel() {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
+        qbc.landCancel();
+    }
+
+    partGroupFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.partGroup = true;
+        qbc.$timeout( () => {
+            angular.element( '#partGroupQuery' ).modal( 'show' );
+            openPartGroupFindForm(qbc, multi);
+        });
+    }
+
+    partGroupFindFormGridClickOK(rows) {
+        angular.element( '#partGroupQuery' ).modal( 'hide' );
+        let res = rows.map(item => {
+            return item.partGroup;
+        }).join();
+        qbc.setFindValue(res);
+    }
+    partGroupFindFormClickCancel() {
         qbc.landCancel();
     }
 
