@@ -1,4 +1,4 @@
-// LINT_TAG F4A03EB706B02349070F224554CD03F564F393991072D2D8636EC0AF13C1AFB9
+// LINT_TAG 899DCEC62680D3D246F0B1C57114B49A48159B5B517C25C975A29A4B9AE67D6A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -17,6 +17,7 @@ class DataSegmentController extends ComponentController {
         this.dataSegmentService = datasegmentservice;
         this.vari = this.dataService.returnLanguage();
 
+        this.validateUnAuthorizedAccess("MDfrmDataSegments953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
             if (this.domain.accessType != "E") {

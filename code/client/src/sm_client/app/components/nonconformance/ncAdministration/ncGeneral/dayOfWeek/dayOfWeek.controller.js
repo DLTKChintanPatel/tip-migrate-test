@@ -1,4 +1,4 @@
-// LINT_TAG 399FF5EB2A2EDC90190E42CF6F691A290DE4B19BAEBD446284FD9EDE4ED2559A
+// LINT_TAG 35EF68DED0CF285752C1C1403BC869F7314FBF9BF374965053FE2EE44969F687
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -15,7 +15,8 @@ class DayOfWeekController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
 
-        if (this.userData.menuAccessMap.MDfrmDayOfWeek953.accessType == "V" || !this.userData.menuAccessMap.MDfrmDayOfWeek953.accessType) {
+        this.validateUnAuthorizedAccess("MDfrmDayOfWeek953", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.MDfrmDayOfWeek953.accessType == "V") {
             this.screenIsViewOnly = true;
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8DC52E79D6CF07483C41438AB68DF44E0F38FC8ADA39003C0D697DD989EEE749
+// LINT_TAG 26A814AD569B0C800335009CC9552BFFEF77F80359A3A4C0AFD2E4CD03276821
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -19,6 +19,7 @@ class FactoryCodeController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        this.validateUnAuthorizedAccess("MDfrmFactory953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

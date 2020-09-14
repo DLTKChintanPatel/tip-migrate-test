@@ -1,4 +1,4 @@
-// LINT_TAG 60AE82D5D46591967F74D4882043A244EC8E1BDEB4A83823520595AA6613C98D
+// LINT_TAG 2A0244751E1750235C1BBDC4DCE3BF7480992B649F0CB692D8F8B3E7498881D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -19,6 +19,7 @@ class FracasController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        this.validateUnAuthorizedAccess("MDfrmFracasIdentifier953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 3981955B5548C55986AC0D16767255F2FDA9BD9041874E561A1F68DD1EB44143
+// LINT_TAG 265459C9F111C963EC1A927E6A27EF741CD6E45DB759ECEDAF3DC107A3F1B70B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -45,6 +45,7 @@ class FindingCodeController extends CodeMaintenanceController {
     }
 
     setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmFinding953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap.MDfrmFinding953 && this.userData.menuAccessMap.MDfrmFinding953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.RStatus != "I") {
             this.domain.isScreenReadOnly = false;
         } else {

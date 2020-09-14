@@ -1,4 +1,4 @@
-// LINT_TAG 950DB7CE29F53AF83F493C231CDF808FE9A66F388ABA350776B6A2E44FD8139
+// LINT_TAG FE651485F36A9B92F1F4C49F4BDDA04CA668ACB12738AD35D8EB0FB7E4C6C5EF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1349,12 +1349,12 @@ class AppController extends ComponentController {
         return (this.userData &&
             this.userData.menuAccessMap &&
             (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) &&
-                this.userData.menuAccessMap[menuItem].menuItem != 'N'));
+                this.userData.menuAccessMap[menuItem].accessType != 'N'));
     }
 
     userCanViewPageForGt(menuItem) {
         // $log.info( "userCanViewPage: ", menuItem );
-        return (!this.objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap[menuItem]) && this.userData.gtData.gtAccessMap[menuItem].menuItem != 'N');
+        return (!this.objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap[menuItem]) && this.userData.gtData.gtAccessMap[menuItem].accessType != 'N');
     }
 
     userCanEditPageForGt(menuItem) {
@@ -4783,7 +4783,7 @@ class AppController extends ComponentController {
                                         "name":       lang.FRACAS_IDENTIFIER,
                                         "url":        "app.codemaintenance.fracas.fracasquery",
                                         "parentName": "app.codemaintenance.fracas",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmFracasIdentifier953 ? this.userData.menuAccessMap.MDfrmFracasIdentifier953.accessType : "N"
                                     },
                                     {
                                         "name":       lang.LOCATION_CODE,
