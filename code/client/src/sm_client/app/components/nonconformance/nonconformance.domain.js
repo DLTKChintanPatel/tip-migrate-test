@@ -1,4 +1,4 @@
-// LINT_TAG A3AFC8668F052E55FA91E0725FD6EB60C4ABEE8F8846FCC5A720BADAA8BA13C9
+// LINT_TAG A75EFC79D92613021386FACB9B8F9901E8A8C90F8395D8B91D82ECAC014D155E
 'use strict';
 import $log from 'hlog';
 
@@ -43,6 +43,8 @@ class NonconformanceDomain {
             "partRevision": 'PART_REVISION',
             "lotResult":    'INSPECTORS_REMARKS'
         };
+        this.dispositionNeedsToBeSaved = false;
+        this.childNcNotSaved = false;
     }
 
     dumpToLog () {
@@ -72,6 +74,8 @@ class NonconformanceDomain {
         this.ncTypeObject = null;
         this.failedLinkedRecMessage = "";
         this.hasCanumber = false;
+        this.dispositionNeedsToBeSaved = false;
+        this.childNcNotSaved = false;
         this.clearMemoText();
     }
 

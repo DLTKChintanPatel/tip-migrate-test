@@ -1,4 +1,4 @@
-// LINT_TAG DFED49A82F6FD5A2D974554F796C317A0BF90A9E75DDEB1A8D7B8931BBD44AB8
+// LINT_TAG 285E6E74ABBEC6AE710EAE2842CC2C1CF1FA8509C4DE604FA776EFC184408A58
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -42,13 +42,16 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         });
         this.receivingInspectionGridConfig = this.getListGridConfig(this);
 
+        this.addCol = {};
+        this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
         this.queryArg = {
             "queryType":    'RI',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.handleQuery,
             "autoLoad":     true,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         if (this.passedQuery) {
@@ -156,6 +159,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     "paginate": false
                 });
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
+                    self.buildAdditionalGridColumns();
                     self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0];
                     self.domain.currentRIIndex = 0;
                     self.changeSelectedRow();
@@ -172,6 +176,71 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.receivingInspectionGridContainer);
         dataGrid.selectRows([ this.domain.currentSelectedRI ], false);
+    }
+
+    buildAdditionalGridColumns(self) {
+        if (!self) {
+            self = this;
+        }
+
+        let dataGrid = getGridInstance(self.receivingInspectionGridContainer);
+
+        let addon;
+        if (self.domain.receivingInspectionListData && self.domain.receivingInspectionListData[0] && self.domain.receivingInspectionListData[0].additionalFields) {
+            addon = self.domain.receivingInspectionListData[0].additionalFields;
+        }
+
+        if (!addon) {
+            return;
+            // addon = [];
+        }
+
+        let columns = self.receivingInspectionListService.getListGridColumns(self.vari[0]);
+        let state = dataGrid.state();
+
+        // dataGrid.beginUpdate();
+
+        for (let i = 0; i < addon.length; i++) {
+            if (addon[i].displayName == 'RI_TRANSACT_SN') {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.getVariMessage(addon[i].displayName);
+            let type = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            columns.push(column);
+        }
+
+        dataGrid.option("columns", columns);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            if (addon[i].displayName == 'RI_TRANSACT_SN') {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+            }
+        }
+        // dataGrid.endUpdate();
     }
 
     getListGridConfig(self) {
