@@ -1,4 +1,4 @@
-// LINT_TAG 58AD2BABA9400093CF870C75E251C343243BC5467265FA0CC6234C0C76F912C3
+// LINT_TAG 1F6B94840443FE087186130618EBEBEFD97EF1C9EB69E23D7F0ED6BEBC97AC21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -515,7 +515,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "ORG_ABBRV_CD, " +
                 "WAREHOUSE, " +
                 "WHSE_ID, " +
-                "WORK_ORDER_TYPE FROM ");
+                "WORK_ORDER_TYPE, " +
+                "BOM_MEMO_TEXT FROM ");
         sql.append(viewName);
         sql.append(" WHERE 1=1 ");
         if (!isNull(workOrder)) {

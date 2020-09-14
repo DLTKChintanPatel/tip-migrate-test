@@ -131,6 +131,9 @@
         <property name="hostWorkOrderPriority" type="java.lang.Long">
             <column name="HOST_WORK_ORDER_PRIORITY" precision="10" scale="0"/>
         </property>
+        <property name="workOrderNoteMtsn" type="java.lang.Long">
+            <column name="WORK_ORDER_NOTE_MTSN" precision="10" scale="0"/>
+        </property>
     </class>
 
   <database-object>
