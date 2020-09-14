@@ -13,7 +13,7 @@
         </id>
         <property name="apqsn" type="long">
             <column name="APQSN" precision="10" scale="0" not-null="true">
-                <comment>The APQ number which excludes the Alpha characters and left most zeros in a CA number, i.e.:
+                <comment>The APQ number which excludes the Alpha characters and left most zeros in a APQ number, i.e.:
                     APQ number IS00000456 would show a
                     456.
                 </comment>

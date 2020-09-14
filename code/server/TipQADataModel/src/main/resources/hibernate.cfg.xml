@@ -844,5 +844,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnAssetCustomData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrCustomData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApqRecord.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqRecordHist.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
