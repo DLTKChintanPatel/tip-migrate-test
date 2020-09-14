@@ -1,0 +1,33 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="APQProcessingParentId" class="white-bk">
+        <div class="row" style="margin-left: 0px;margin-right: 0px">
+            <!-- <div class="col-sm-8">
+                <div class="pull-right">
+                    <button class="btn btn-sm btn-primary" type="button" name="button" 
+                        ng-hide="!vm.isFromUIConfig || vm.userData.menuAccessMap.CHfrmChType506.accessType != 'E'"
+                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                </div>
+            </div> -->
+        </div>
+
+        <!-- <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer"
+            elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
+        <div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" 
+                ng-if="vm.isFromUIConfig || (vm.standardView && vm.standardView.length > 0)">
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.standardView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRiskAssessmentView" ng-model="vm.riskAssessmentView"
+                ng-if="vm.isFromUIConfig || (vm.riskAssessmentView && vm.riskAssessmentView.length > 0)">
+                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.riskAssessmentView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin"></div>
+    </div>
+</div>
