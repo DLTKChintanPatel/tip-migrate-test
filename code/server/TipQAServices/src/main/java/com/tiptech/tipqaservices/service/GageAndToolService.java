@@ -1,4 +1,4 @@
-// LINT_TAG 8F146D108A16E0189E58087097856B7B79F0A8520F8339F63C1A3862D8289AB8
+// LINT_TAG 30DFE13FA0BBB9A6CE823E960C6E719C06D877FBBB03A313F69D5CFDF2C66C42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,7 @@ import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIssuedToUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
@@ -1039,6 +1040,24 @@ public class GageAndToolService {
                     }
                     logger.error(e.getMessage());
                     throw (e);
+                }
+                if(req.getFromCopyWizard() != null && "T".equals(req.getFromCopyWizard()) && req.getSourceToolNum() != null) {
+                    GtPreventMaintenanceRequestDTO prevMaintReq = new GtPreventMaintenanceRequestDTO();
+                    prevMaintReq.setToolNum(req.getSourceToolNum());
+                    prevMaintReq.setBusinessUnit(req.getBusinessUnit());
+                    List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+                    List<GtPreventMaintenance> gtPreventMaintenance = gtPreventMaintenanceDAO.getGtPreventMaintenance(businessUnits, prevMaintReq);
+                    if(gtPreventMaintenance != null && gtPreventMaintenance.size() > 0) {
+                        String[] ignoredProperties = {"gtPreventMaintenancePk", "toolNum", "gtPmSn", "lastPmDate", "pmDueDate", "pmCalUses", "pmTotalNumUses", "intervalsQtyToDate", "pmLastIntervalCompleted"};
+                         for(GtPreventMaintenance prevMaint : gtPreventMaintenance) {
+                            GtPreventMaintenance newPrevMaint = new GtPreventMaintenance();
+                            BeanUtils.copyProperties(prevMaint, newPrevMaint, ignoredProperties);
+                            newPrevMaint.setToolNum(req.getToolNum());
+                            newPrevMaint.setWhoModified("System");
+                            newPrevMaint.setDateModified(now);
+                            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newPrevMaint, true);
+                        }
+                    }
                 }
             } else {
                 if(gtMaster == null) {
