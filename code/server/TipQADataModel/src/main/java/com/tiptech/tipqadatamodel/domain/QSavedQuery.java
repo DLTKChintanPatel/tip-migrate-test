@@ -1,4 +1,4 @@
-// LINT_TAG D2C069E9284552A6F52E394DD31DE0820952C3FD5C6573B92FEE12E57D5955A2
+// LINT_TAG BEED774207ECDFAFDF2627E2BB69247B62383B9208E7BD9705D040201AE6D088
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,13 +24,12 @@ public class QSavedQuery extends DomainBase {
     private String qDefault;
     private String conditions;
     private String savePublic;
-    private String businessUnit;
     
     public QSavedQuery() {
         this.savePublic = "F";
     }
     
-    public QSavedQuery(long id, String ownerId, String name, String qType, String qDefault, String conditions, String businessUnit) {
+    public QSavedQuery(long id, String ownerId, String name, String qType, String qDefault, String conditions) {
         this.id = id;
         this.ownerId = ownerId;
         this.name = name;
@@ -38,7 +37,6 @@ public class QSavedQuery extends DomainBase {
         this.qDefault = qDefault;
         this.conditions = conditions;
         this.savePublic = "F";
-        this.businessUnit = businessUnit;
     }
 
     public long getId() {
@@ -95,13 +93,5 @@ public class QSavedQuery extends DomainBase {
 
     public void setSavePublic(String savePublic) {
         this.savePublic = savePublic;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
     }
 }

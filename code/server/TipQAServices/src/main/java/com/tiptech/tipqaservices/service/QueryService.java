@@ -1,4 +1,4 @@
-// LINT_TAG 50DE3E9F2A3845971D74CD1FBA56F39C0C9766CCF1AE9A17D5772B414880711
+// LINT_TAG 3FEAD803B9C9D05093673187EFA38C64232724798F270FEADCE8D6EBCF337B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -151,7 +151,7 @@ public class QueryService {
         for (LoginIdSecurityGroupDTO elem : secGroups) {
             secGroupPkList.add(elem.getAcIdSecGrpPk());
         }
-        List<QSavedQuery> tlist = queryDAO.getPrivateAndPublicQueries(userInfo.getLoginId(), req.getQueryType(), secGroupPkList, userInfo.getBusinessUnit());
+        List<QSavedQuery> tlist = queryDAO.getPrivateAndPublicQueries(userInfo.getLoginId(), req.getQueryType(), secGroupPkList);
 
         Collections.sort(tlist, new Comparator() {
             @Override
@@ -177,7 +177,7 @@ public class QueryService {
     }
 
     public QSavedQuery getUserDefaultQuery(String queryType) {
-        QSavedQuery temp = queryDAO.getDefaultQuery(userInfo.getLoginId(), queryType, userInfo.getBusinessUnit());
+        QSavedQuery temp = queryDAO.getDefaultQuery(userInfo.getLoginId(), queryType);
         return temp;
     }
 
@@ -185,7 +185,7 @@ public class QueryService {
         QuerySaveResponseDTO response = new QuerySaveResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         
-        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions(), req.getSavePublic(), userInfo.getBusinessUnit());
+        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions(), req.getSavePublic());
         List<QSavedQuerySecGrpRel> existingSecGroups = queryDAO.getActiveQSavedQuerySecGrpRelList(sq.getId());
         List<Long> updatedSecGroups = req.getSecurityGroups();
         if ("T".equals(req.getSavePublic())) {

@@ -1,4 +1,4 @@
-// LINT_TAG EEEBA203F06DFE01E7966E0AAC30194C703F938475C9FE36313680109ED8FCBE
+// LINT_TAG 8EDFC0231E92D4D184D366977044F08BD9D2A0E14DC4B8C92D94A22C4BB5566D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,6 @@ public class QSavedQueryDTO {
     private String qMachine;
     private String savePublic;
     private String conditions;
-    private String businessUnit;
     private List<QSavedQuerySecGrpRel> securityGroups;
 
     public QSavedQueryDTO () {
@@ -99,13 +98,5 @@ public class QSavedQueryDTO {
 
     public void setSavePublic(String savePublic) {
         this.savePublic = savePublic;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
     }
 }
