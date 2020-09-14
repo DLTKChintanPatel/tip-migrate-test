@@ -1,4 +1,4 @@
-// LINT_TAG E1587399AC4A9A530F489C1693A79AE1F5BC786171057C21256D7575560B26C7
+// LINT_TAG C6C6EBFA60C036E5EC6F1799C9C9D796325BC265C3EB25E7A6D6002307204BBD
 
 import ComponentController from '../components.controller';
 
@@ -8,6 +8,12 @@ class AdvProductQualityController extends ComponentController {
         this.domain = advProductQualityDomain;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
+    }
+
+    loadCustomElements() {
+        return new Promise((res, rej) => {
+            res();
+        });
     }
 }
 
