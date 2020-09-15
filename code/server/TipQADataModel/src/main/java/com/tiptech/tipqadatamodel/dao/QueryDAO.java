@@ -1,4 +1,4 @@
-// LINT_TAG 4A1DCE2D4A19EB0D6F1A78FBF700A4E3D8BA0CA09018089777BE5E7D9AC2A918
+// LINT_TAG 1F1E7613DB524A54B4AF8C32DA7B91434F0BDE2043F5771BD445E64312B18AF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -956,7 +956,7 @@ public class QueryDAO extends BaseDAO {
         sb.append(" LEFT JOIN Q_SAVED_QUERY_SEC_GRP_REL b ON \n");
         sb.append(" ( a.ID = b.Q_SAVED_QUERY_ID ) \n");
         sb.append(" WHERE a.Q_TYPE = :qType \n");
-        sb.append(" AND a.BUSINESS_UNIT = :businessUnit \n");
+        sb.append(" AND ((a.BUSINESS_UNIT = :businessUnit) OR (a.BUSINESS_UNIT IS NULL)) \n");
         sb.append(" AND ((a.SAVE_PUBLIC = 'T' AND b.R_STATUS = 'A' AND b.AC_SECURITY_GROUP_PK IN :secGroupIdList \n)");
         sb.append(" OR a.OWNER_ID = :login)");
         NativeQuery query = session.createNativeQuery(sb.toString());
