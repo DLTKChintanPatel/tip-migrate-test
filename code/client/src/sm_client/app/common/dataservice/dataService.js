@@ -1,5 +1,5 @@
 
-// LINT_TAG C557FE58E1B53F579D26CA7081DE837B56FB6C052EEC1DB24E3506BE28495812
+// LINT_TAG B1758B6A0863B2786B2F1AE4B3210CB5BD2A23B6C12F754004705622CD7A1C1C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6308,11 +6308,11 @@ class DataService {
 
     //DM Task Code
     //query
-    getDMTaskCode(params) {
+    getMDTaskCode(params) {
         return this.doPut("dm/getDMTaskCode", params);
     }
     //Update
-    updateDMTaskCode(params) {
+    updateMDTaskCode(params) {
         return this.doPut("dm/updateDMTaskCode", params);
     }
     //Task code list
