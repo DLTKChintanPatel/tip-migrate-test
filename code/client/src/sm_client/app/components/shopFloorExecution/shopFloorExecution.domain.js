@@ -1,4 +1,4 @@
-// LINT_TAG 2F35ED56D5CD6D15C19DD4149000F9627BCAB76BE2608DABB1A0AB71FB327705
+// LINT_TAG 5BD979829B74E20D36560EBCEDAB95197D1DCDF7FB53DC93352FF866CBF6710C
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -21,6 +21,9 @@ class ShopFloorExecutionDomain {
         this.currentTestInspection = {};
         this.ncType = {};
         this.ncSerailMasterList = {};
+        this.failedOpSerialNumbers = {};
+        this.openNcSerialNumbers = {};
+        this.failedPreReleaseMaterialSerialNumbers = {};
         this.isNcNonTraceble = false;
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
