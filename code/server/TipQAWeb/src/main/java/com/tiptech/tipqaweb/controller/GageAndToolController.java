@@ -1,4 +1,4 @@
-// LINT_TAG A2EF20A973719CBD1E7ACD463F68CBDE22DDA0A490D171F0B301BEAAA0F9312F
+// LINT_TAG A8FD9E953289403C2F6ACA63EAAE1C2FA7E732CA6E1B705AC668AED51A99944C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1460,6 +1460,20 @@ public class GageAndToolController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/validateGtMaster", method = RequestMethod.PUT)
+    public GtMasterResponseDTO validateGtMaster(@RequestBody GtMasterRequestDTO request) {
+        GtMasterResponseDTO response = null;
+        try {
+            response = gageAndToolService.validateGtMaster(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtMasterResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

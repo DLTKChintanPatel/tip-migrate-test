@@ -1,4 +1,4 @@
-// LINT_TAG 30DFE13FA0BBB9A6CE823E960C6E719C06D877FBBB03A313F69D5CFDF2C66C42
+// LINT_TAG B863792B95B13055A26249BB5C7E39A2E583E09E9FA662BB28775B737313CB59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5533,5 +5533,25 @@ public class GageAndToolService {
             return "ENTER_VALID_LOCATION_CODE";
         }
         return null;
+    }
+
+    public GtMasterResponseDTO validateGtMaster(GtMasterRequestDTO req) throws Exception {
+        GtMasterResponseDTO response = new GtMasterResponseDTO();
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+
+        if(gtMaster != null && req.isIsNew()) {
+            response.setMessage("DUPLICATE_GTMASTER");
+            return response;
+        }
+        gtMaster = new GtMaster();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GtType gtType = gtTypeDao.getGtType(req.getGtype(), req.getBusinessUnit(), buList);
+
+        String resp = validateGtMasterData(req, gtType, req.isUserAcceptedAllWarnings());
+        if (!("".equals(resp))) {
+            response.setMessage(resp);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 }
