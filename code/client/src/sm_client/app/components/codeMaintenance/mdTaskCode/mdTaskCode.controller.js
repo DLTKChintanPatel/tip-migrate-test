@@ -3,17 +3,17 @@
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
-class DMTaskCodeController extends CodeMaintenanceController {
-    constructor(name, dataService, dmTaskCodeDomain, dmTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, dmTaskCodeDomain, $state, $stateParams, $q, $scope, $timeout);
-        this.domain = dmTaskCodeDomain;
+class MDTaskCodeController extends CodeMaintenanceController {
+    constructor(name, dataService, mdTaskCodeDomain, mdTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, mdTaskCodeDomain, $state, $stateParams, $q, $scope, $timeout);
+        this.domain = mdTaskCodeDomain;
         this.Scope = $scope;
         this.$state = $state;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.timeout = $timeout;
         this.userData = this.dataService.getUser().getUserData();
-        this.dmTaskCodeService = dmTaskCodeService;
+        this.mdTaskCodeService = mdTaskCodeService;
         this.vari = this.dataService.returnLanguage();
 
         if ( !this.vari ) {
@@ -39,15 +39,25 @@ class DMTaskCodeController extends CodeMaintenanceController {
             }
         });
 
-        if (!this.$state.previousState.name.includes("app.dmtaskcode")) {
+        if ($stateParams.module && $stateParams.module != this.domain.fromModule) {
             this.domain.clear();
+            this.domain.fromModule = $stateParams.module;
+            this.setDefaultFieldValues();
         }
 
         this.setAccess();
     }
 
+    setDefaultFieldValues() {
+        if (this.domain.fromModule == 'DM') {
+            this.domain.queryData.appliesToDM = true;
+        } else if (this.domain.fromModule == 'APQ') {
+            this.domain.queryData.appliesToAPQ = true;
+        }
+    }
+
     setAccess() {
-        if (this.userData.menuAccessMap.DMfrmGTaskCodes649 && this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmGTaskCodes953 && this.userData.menuAccessMap.MDfrmGTaskCodes953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -91,7 +101,7 @@ class DMTaskCodeController extends CodeMaintenanceController {
     }
 
     disableAdd() {
-        return this.domain.recordEdited || this.userData.menuAccessMap.DMfrmGTaskCodes649 == null || this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType != 'E';
+        return this.domain.recordEdited || this.userData.menuAccessMap.MDfrmGTaskCodes953 == null || this.userData.menuAccessMap.MDfrmGTaskCodes953.accessType != 'E';
     }
 
     disableDelete() {
@@ -143,7 +153,7 @@ class DMTaskCodeController extends CodeMaintenanceController {
             "isNew":        false
         };
 
-        this.dmTaskCodeService.updateSaveDmTaskCode(params).then(data => {
+        this.mdTaskCodeService.updateSaveMdTaskCode(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -173,7 +183,7 @@ class DMTaskCodeController extends CodeMaintenanceController {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.Scope.$broadcast('RECORD_CHANGED');
-        this.$state.go('app.dmtaskcode.dmtaskcodeformview');
+        this.$state.go('app.codemaintenance.mdtaskcode.mdtaskcodeformview');
     }
 
     cancelChanges() {
@@ -195,4 +205,4 @@ class DMTaskCodeController extends CodeMaintenanceController {
     }
 }
 
-export default DMTaskCodeController;
+export default MDTaskCodeController;
