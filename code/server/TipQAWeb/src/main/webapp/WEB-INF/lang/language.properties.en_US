@@ -9744,4 +9744,9 @@ ALPHA_NUMERIC_TARGET = Alpha-Numeric Target
 CONFIGURATION_REPORTABLE = Configuration Reportable
 DATA_COLLECTION = Data Collection
 DATA_CAPTURE_REVISION = Data Capture Revision
+ADVANCE_PRODUCT_QUALITY_PLANNING = Advance Product Quality Planning
+ADV_PRODUCT_QUALITY = Adv. Product Quality
+RISK_ASSESMENT_REQUIRED = Risk Assessment Required
+APPLIES_TO_APQ = Applies To APQ
+MISSING_VALID_VARIABLE_IN_THE_ORIGINAL_RECORD = Missing a valid %1% in the original %2% record
 
