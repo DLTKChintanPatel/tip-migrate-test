@@ -1,5 +1,5 @@
 
-// LINT_TAG B1758B6A0863B2786B2F1AE4B3210CB5BD2A23B6C12F754004705622CD7A1C1C
+// LINT_TAG B28DE2E2BB3CB800C1D53326CB804C2A64AFE3F3E5A855AFDE783D4085AD9ED2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8994,6 +8994,10 @@ class DataService {
 
     saveCustomElementDataForSr(params) {
         return this.doPut('sr/dataCapture/saveData', params);
+    }
+
+    validateGtMaster(params) {
+        return this.doPut('gt/validateGtMaster', params);
     }
 
     static factory($q, $http, restService) {
