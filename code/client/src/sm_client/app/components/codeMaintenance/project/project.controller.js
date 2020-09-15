@@ -1,4 +1,4 @@
-// LINT_TAG 104B2316CF96DAFC7DA8158B71236F25E416165F68CC328F06094D6834B05877
+// LINT_TAG 6ACD21A6CD3CA3E7A408EFE7795CD9495FF3B43A2DB2C58EA8E30C64744ABECA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -36,6 +36,7 @@ class ProjectController extends ComponentController {
         });
 
         this.domain.screenReadOnly = true;
+        this.validateUnAuthorizedAccess("MDfrmProject953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap["MDfrmProject953"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }

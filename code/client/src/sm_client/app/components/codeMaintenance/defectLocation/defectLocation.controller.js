@@ -1,4 +1,4 @@
-// LINT_TAG DD04421E7999702E17715AF6440FCD8B54B1E84CF0EB445595592F937EBAB3C6
+// LINT_TAG A9B1E3D81E2DE1895B5C3F04A4451CEE103103FD8E845B316C85F560101D5A29
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -19,6 +19,7 @@ class DefectLocationController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        this.validateUnAuthorizedAccess("MDfrmDefectLocation953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

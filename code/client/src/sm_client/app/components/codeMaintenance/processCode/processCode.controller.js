@@ -1,4 +1,4 @@
-// LINT_TAG 2B9C94FF48E2B1B1980CDA65B16EA60CC326B9D9DDEA5056E747C74FAC191FC0
+// LINT_TAG 508B9AAFD9ED797506D1036FE7B2E6202F81BFA5F8D74BC5ACD13460BD6F0979
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -19,6 +19,7 @@ class ProcessCodeController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        this.validateUnAuthorizedAccess("MDfrmProcess953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

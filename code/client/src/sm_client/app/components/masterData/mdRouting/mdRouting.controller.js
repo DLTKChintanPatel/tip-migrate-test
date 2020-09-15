@@ -1,4 +1,4 @@
-// LINT_TAG 80A07FC39B7E94835940F1610611455B19EC6F3650A794BC94FD93B9802AED5B
+// LINT_TAG C3B614A54726BAF3A7E4617D3A1985B6BA9BF1BC38313320700D50808D9F2C33
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -39,14 +39,9 @@ class mdRoutingController extends masterDataController {
             }
         } );
 
-        if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953.accessType ) {
+        this.validateUnAuthorizedAccess("MDfrmRouting953", "NOT_AUTHORIZED_ROUTING");
+        if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V") {
             this.domain.screenIsViewOnly = true;
-            if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-                this.$state.go( 'error', { "data": this.warningMessage } );
-            } else if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" ) {
-                //Do nothing
-            }
         }
 
         if (!this.$state.previousState.name.includes("app.masterdata.mdrouting")) {

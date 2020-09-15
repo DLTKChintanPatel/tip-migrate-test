@@ -1,4 +1,4 @@
-// LINT_TAG 8314878BD3304EABC231CDD68F111B7D4EFF12B4116B226A9C6FB06E64B9E144
+// LINT_TAG 9B35842CC34E178EFCB6A986C1E68ADA194F6C056646E29FBD7AE38A10651EEE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,6 +40,7 @@ class InspectionLevelController extends ComponentController {
         }
 
         this.domain.screenReadOnly = true;
+        this.validateUnAuthorizedAccess("MDfrmInspectionLevel953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap["MDfrmInspectionLevel953"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }

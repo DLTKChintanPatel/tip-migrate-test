@@ -1,4 +1,4 @@
-// LINT_TAG E1531BB0B5EF63F4BD1B029E1B99593991B5ED0896CF09581F8631FA1C13840C
+// LINT_TAG F5B3403594DEB6B5AB415546F1A849866CB6456B1C16BE41A9EC55DA6AA2A8C3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,8 @@ class ProcessToDefectRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.MDfrmProcessToDefect953.accessType == "V" || !this.userData.menuAccessMap.MDfrmProcessToDefect953.accessType ) {
+        this.validateUnAuthorizedAccess("MDfrmProcessToDefect953", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.MDfrmProcessToDefect953.accessType == "V") {
             this.domain.screenIsViewOnly = true;
         } else {
             this.domain.screenIsViewOnly = false;

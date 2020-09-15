@@ -1,4 +1,4 @@
-// LINT_TAG 7DEEFC57B2A961894EF0C018BB928A25336FAA9E2B77AB660233DA0BEFCB8155
+// LINT_TAG B92DC16FE31A0D593DEEFADF24F6F8CCA5458BD5011FB595C376E352655B9F4D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -19,6 +19,7 @@ class BinLocationController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        this.validateUnAuthorizedAccess("MDfrmBinLocation953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 614E7D389359D959BCD4756FD9411046596173B0E22B65846D5BD8DCF33768C2
+// LINT_TAG F3B56DE54294E1695001F6CFE212F0FFC679B6EAA5F324C65E83FA15CEF38792
 /**
  * Base controller class
  */
@@ -2213,6 +2213,15 @@ class ComponentController {
                 map = null;
                 currentElement = "";      //If this is not here when the user gets focus of something, leaves the page, and comes back, they will not be able to
             });                                                     //create a listiner right off the bat without gaining focus of something else before it.
+        }
+    }
+
+    validateUnAuthorizedAccess(menuItem, errorMsg) {
+        let accessType = this.userData && this.userData.menuAccessMap[menuItem]
+            ? this.userData.menuAccessMap[menuItem].accessType : "N";
+        if (accessType == "N") {
+            let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { "data": message });
         }
     }
 }
