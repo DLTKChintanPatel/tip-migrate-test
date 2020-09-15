@@ -1,9 +1,9 @@
-// LINT_TAG 8E2C4F5CA4EF3206F8533813902F0227022FD8F84222C2A78BAB079CC7D25C04
+// LINT_TAG A58067D16EA6C3F0AE6C6F4CE208269D579E96C4B2B0040A7FA7481A1F177FFA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { getGridInstance, gridGetSelectedRowsDataAll } from '../grid/grid.controller';
+import { getGridInstance, gridGetSelectedRowsDataAll, gridDoubleClick } from '../grid/grid.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
 import { openCustomerFindForm } from '../common/customerFindForm/customerFindForm.controller';
@@ -283,7 +283,27 @@ class SerialAssignController extends ComponentController {
             self.canUnAssign = ( self.canEditThisPage && !self.rejectedItemMasterControl && self.snPwadmin.allowSnUnassign == "T" && selectedRows.selectedRowsData.length > 0 );
             self.canAutoCustAssign = ( self.canEditThisPage && !self.rejectedItemMasterControl && self.snPwadmin.allowAutoCustSnAssign == "T" && self.customerPart && self.customerPart.autoGenSerialNumber == 'S' && self.customerPart.autoAssignSerial != 'T' && selectedRows.selectedRowsData.length > 0 );
         };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (gridDoubleClick(e)) {
+                this.openTcTraceability(e.data);
+            }
+        };
         return gridConfig;
+    }
+
+    openTcTraceability(selectedRow) {
+        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.SNfrmSnConfiguration5 && this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != 'N') {
+            let params = {
+                "serialNum":  selectedRow.serialNum,
+                "partNumber": selectedRow.partNumber,
+                "snSetup":    this.snSetup,
+                "snPwadmin":  this.snPwadmin,
+                "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType
+            };
+
+            this.$state.go( 'app.traceableconfiguration.tcdetail', params );
+        }
     }
 
     getRangeGrid ( lang ) {
