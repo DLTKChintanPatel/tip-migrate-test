@@ -2,6 +2,8 @@
 package com.tiptech.tipqadatamodel.domain;
 
 
+import java.util.Date;
+
 public class ApqType extends DomainBase {
     private String type;
     private long typeRev;
@@ -63,6 +65,8 @@ public class ApqType extends DomainBase {
     private String programValidate;
     private String ownerValidate;
     private String businessUnit;
+    private Date dateModified;
+    private String whoModified;
     private long apqTypePk;
 
     public String getType() {
@@ -551,5 +555,21 @@ public class ApqType extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
     }
 }
