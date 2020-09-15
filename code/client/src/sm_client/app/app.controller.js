@@ -1,4 +1,4 @@
-// LINT_TAG 1CA71A008AABCAE45B0FCF2C3C80129184105128442531976F35FA36678FCF1C
+// LINT_TAG AD81BEF3C64B88AD53389A6E6BAA119F956E06DAAB13B7581126105974A0C87F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2884,11 +2884,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.DMfrmGKeyword649 ? this.userData.menuAccessMap.DMfrmGKeyword649.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('DMfrmGTaskCodes649'),
+                                        "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),
                                         "name":       lang.TASK_CODE,
-                                        "url":        "app.dmtaskcode.dmtaskcodequery",
-                                        "parentName": "app.dmtaskcode",
-                                        "accessType": this.userData && this.userData.menuAccessMap.DMfrmGTaskCodes649 ? this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType : "N"
+                                        "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
+                                        "parentName": "app.codemaintenance.mdtaskcode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGTaskCodes953 ? this.userData.menuAccessMap.MDfrmGTaskCodes953.accessType : "N",
+                                        "module":     "DM"
                                     },
                                 ]
                             },
@@ -4919,6 +4920,14 @@ class AppController extends ComponentController {
                                         "parentName": "app.codemaintenance.workordertype",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmGWorkOrderType188 ? this.userData.menuAccessMap.NCfrmGWorkOrderType188.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),
+                                        "name":       lang.TASK_CODE,
+                                        "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
+                                        "parentName": "app.codemaintenance.mdtaskcode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGTaskCodes953 ? this.userData.menuAccessMap.MDfrmGTaskCodes953.accessType : "N",
+                                        "module":     "MD"
+                                    }
                                 ]
                             }
                         ]
@@ -5236,13 +5245,14 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('APQAccessKey'),
-                                    //     "name":       lang.APQ_PROCESS,
-                                    //     "url":        "app.....",
-                                    //     "parentName": "app.....",
-                                    //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
-                                    // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),
+                                        "name":       lang.TASK_CODE,
+                                        "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
+                                        "parentName": "app.codemaintenance.mdtaskcode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGTaskCodes953 ? this.userData.menuAccessMap.MDfrmGTaskCodes953.accessType : "N",
+                                        "module":     "APQ"
+                                    }
                                 ]
                             },
                             {

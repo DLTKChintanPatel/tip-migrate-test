@@ -1,7 +1,7 @@
 // LINT_TAG F3D5FB0D20F17AC9833AE53B1E958723ADBB0D935A6F5E14FFCDD5B8BD18D86A
 'use strict';
 
-class dmTaskCodeListService {
+class mdTaskCodeListService {
     constructor(dataService) {
         this.dataService = dataService;
     }
@@ -21,6 +21,11 @@ class dmTaskCodeListService {
             "alignment": 'center',
             "dataField": 'appliesToDM',
             "caption":   lang.APPLIES_TO_DM
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'appliesToAPQ',
+            "caption":   lang.APPLIES_TO_APQ
         },
         {
             "alignment":    'center',
@@ -60,16 +65,26 @@ class dmTaskCodeListService {
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang.BUSINESS_UNIT
-        }
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'header',
+            "caption":   lang.HEADER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'riskAssesmentRequired',
+            "caption":   lang.RISK_ASSESMENT_REQUIRED
+        },
         ];
         return columns;
     }
 
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new dmTaskCodeListService(dataService);
+        return new mdTaskCodeListService(dataService);
     }
 }
 
-dmTaskCodeListService.factory.$inject = [ 'dataService' ];
-export default dmTaskCodeListService;
+mdTaskCodeListService.factory.$inject = [ 'dataService' ];
+export default mdTaskCodeListService;
