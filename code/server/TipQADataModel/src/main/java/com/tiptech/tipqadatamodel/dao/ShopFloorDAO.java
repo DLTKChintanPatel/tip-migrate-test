@@ -1,4 +1,4 @@
-// LINT_TAG 8F6FE412CD907482B6AAC4DBB54F78A85B107FD719853B42BE88F33FCB1868E2
+// LINT_TAG 37EADE0EC24C9AFBE3ACB0C9EF70265BC89BB84D0495AEAB658427C60A535B0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
@@ -36,7 +37,6 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
@@ -76,7 +76,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -1675,7 +1674,9 @@ public class ShopFloorDAO extends BaseDAO {
         Criteria ca = session.createCriteria(SnTransCurrAudit.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
         ca.add(Restrictions.eq("workOrder", workOrder));
-        ca.add(Restrictions.in("serialnum", serialNumbers));
+        if(serialNumbers.size() > 0) {
+            ca.add(Restrictions.in("serialnum", serialNumbers));
+        }
         ca.addOrder(Order.desc("revision"));
         List<SnTransCurrAudit> records = ca.list();
         return records;
@@ -2338,7 +2339,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     
-     public boolean saveOrUpdateSpecificInstructionList ( List<SnSpecInstructions> specificInstructions, HashMap<String, List<SnTransSpecInstRel>> snTransSpecListToUpdate) {
+     public boolean saveOrUpdateSpecificInstructionList ( List<SnSpecInstructions> specificInstructions, Map<String, List<SnTransSpecInstRel>> snTransSpecListToUpdate) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         boolean isSuccess = false;
