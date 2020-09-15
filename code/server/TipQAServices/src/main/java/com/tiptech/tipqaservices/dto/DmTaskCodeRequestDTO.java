@@ -1,4 +1,4 @@
-// LINT_TAG CFEB25DC6BEC22CB71B7D4A7D141140570CA75B86D6C8CAFE95E703037DFDD83
+// LINT_TAG A65D5E3CC9D1E143D433758B520000E80A9BBBA37BA40F7F8B78526D2263FEA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,33 @@ public class DmTaskCodeRequestDTO extends RequestDTO {
      private boolean newRecord;
      private boolean isDeleted;
      private boolean isUpdate;
+     private String appliesToAPQ;
+     private String header;
+     private String riskAssesmentRequired;
+
+    public String getAppliesToAPQ() {
+        return appliesToAPQ;
+    }
+
+    public void setAppliesToAPQ(String appliesToAPQ) {
+        this.appliesToAPQ = appliesToAPQ;
+    }
+
+    public String getHeader() {
+        return header;
+    }
+
+    public void setHeader(String header) {
+        this.header = header;
+    }
+
+    public String getRiskAssesmentRequired() {
+        return riskAssesmentRequired;
+    }
+
+    public void setRiskAssesmentRequired(String riskAssesmentRequired) {
+        this.riskAssesmentRequired = riskAssesmentRequired;
+    }
 
     public long getDmTaskCodePk() {
         return dmTaskCodePk;
