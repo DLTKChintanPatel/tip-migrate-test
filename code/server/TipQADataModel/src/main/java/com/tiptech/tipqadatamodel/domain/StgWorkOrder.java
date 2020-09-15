@@ -1,4 +1,4 @@
-// LINT_TAG 946B2E99A405D46C6752F5B68DBC28B5BA5BAB7103400FBDECB1D8BFA6EFA89A
+// LINT_TAG B0B2CAB5C4702CEEE3FB1812B88123DEF7EE95638D96DCC19DB9B102E3925254
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
@@ -6,7 +6,7 @@ import java.util.Date;
 
 public class StgWorkOrder extends StgMasterBase {
 
-    private Long workOrderId;
+    private long workOrderId;
     private String workOrder;
     private String partNumber;
     private BigDecimal orderQty;
@@ -44,11 +44,11 @@ public class StgWorkOrder extends StgMasterBase {
         super();
     }
 
-    public Long getWorkOrderId() {
+    public long getWorkOrderId() {
         return workOrderId;
     }
 
-    public void setWorkOrderId(Long workOrderId) {
+    public void setWorkOrderId(long workOrderId) {
         this.workOrderId = workOrderId;
     }
 
