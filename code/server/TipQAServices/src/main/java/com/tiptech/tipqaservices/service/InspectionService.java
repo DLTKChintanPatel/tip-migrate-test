@@ -1,4 +1,4 @@
-// LINT_TAG 19F4569D5C50F06A60FD447F68942A813D1DBF988956F7A7A4087801B207B617
+// LINT_TAG F6CFE2CB412799B72876A6C47E5BA685C215121C0C5D35645B231843D15A8B78
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1760,6 +1760,8 @@ public class InspectionService {
         }
         ipNumResult.setMeasurementType( dto.getMeasurementType() );
         ipNumResult.setDisplayNumber( displayNum );
+        ipNumResult.setDataCollection(dto.getDataCollection());
+        ipNumResult.setDateCapture(dto.getDateCapture());
 
         if ( StringUtils.isNotEmpty(serial) ) {
             ipNumResult.setSerialNum( serial );
@@ -1986,6 +1988,9 @@ public class InspectionService {
                     inspectionCriteriaDTO.setMachineDataDeviceId(ipCriteria.getMachineDataDeviceId());
                     inspectionCriteriaDTO.setMachineDataRetrievalMethod(ipCriteria.getMachineDataRetrievalMethod());
                     inspectionCriteriaDTO.setReferenceLocation(ipCriteria.getReferenceLocation());
+                    inspectionCriteriaDTO.setValidateAlphanumVal(ipCriteria.getValidateAlphanumVal());
+                    inspectionCriteriaDTO.setAlphaNumericTarget(ipCriteria.getAlphaNumericTarget());
+                    inspectionCriteriaDTO.setConfigurationReportable(ipCriteria.getConfigurationReportable());
                 }
                 
             } else {  //Common Criteria. 
@@ -3115,6 +3120,8 @@ public class InspectionService {
 //                        ipr.setPiece(inspectionSaveCritDTO.getPiece());
                         ipr.setAttribute( inspectionSaveCritDTO.getAttribute() );
                         ipr.setMeasure( inspectionSaveCritDTO.getMeasure() );
+                        ipr.setDataCollection( inspectionSaveCritDTO.getDataCollection() );
+                        ipr.setDateCapture( inspectionSaveCritDTO.getDateCapture() );
                         ipr.setWhoModified(req.getWhoModified() );
                         ipr.setDateModified( currentDBDate );
                         inspectionDAO.saveIpNumResult( ipr );
@@ -5627,12 +5634,12 @@ public class InspectionService {
             if ("V".equals(ipCriteriaData.getMeasurementType())){
                 ipCriteriaData.setMeasure(new BigDecimal(measurementData.getMeasure()));
             }
-            
+
             inspectionCriteriaList.add(ipCriteriaData);
         }
-        
+
         inspectionData.setIpCrit(inspectionCriteriaList);
-        
+
         inspectionData.setIsCriteriaRowSaving(true);
         
         this.saveInspectionRow(inspectionData);

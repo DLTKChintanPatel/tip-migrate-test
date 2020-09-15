@@ -1,4 +1,4 @@
-// LINT_TAG C5BAA9C2999F1F9D1C135CEE29FAB9204617B54360E24832A90211818318C5C6
+// LINT_TAG D964D90426B5A0086DA69993831472D25DCDE6ABC779915A939755B59FC23FB3
 package com.tiptech.tipqadatamodel.domain.facade;
 
 public interface IpCriteriaIntfc extends CriteriaIntfc{   
@@ -34,5 +34,17 @@ public interface IpCriteriaIntfc extends CriteriaIntfc{
     public String getReferenceLocation();
     
     public void setReferenceLocation(String referenceLocation);
+
+    public String getValidateAlphanumVal();
+
+    public void setValidateAlphanumVal(String validateAlphanumVal);
+
+    public String getAlphaNumericTarget();
+
+    public void setAlphaNumericTarget(String alphaNumericTarget);
+
+    public String getConfigurationReportable();
+
+    public void setConfigurationReportable(String configurationReportable);
 }
 
