@@ -1,5 +1,5 @@
 
-// LINT_TAG 1264C6F5CC392FFA603708CD44BFEF33C61E1520BFB641AFF603F90EA186C283
+// LINT_TAG D0C212BC4C3FC43978EAD8523D85F3CAC7CB6603D05EED72220E3EA51539BF8A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9002,6 +9002,14 @@ class DataService {
 
     getApqTypeList(params) {
         return this.doPut('apq/getApqTypeList', params);
+    }
+
+    getSavedCustomElementDataForApq(params) {
+        return this.doPut('apq/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForApq(params) {
+        return this.doPut('apq/dataCapture/saveData', params);
     }
 
     static factory($q, $http, restService) {
