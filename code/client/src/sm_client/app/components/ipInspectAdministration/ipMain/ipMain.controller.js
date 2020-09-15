@@ -224,6 +224,65 @@ class IpMainController extends ComponentController {
             });
         }
     }
+
+    reverseIP() {
+        if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
+            if (this.domain.inspectDetails.ipRec.inspStatus == "C") {
+                this.messageDialogBoxService.show("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.statusChange("S");
+                    }
+                });
+                return;
+            } else if (this.domain.inspectDetails.ipRec.inspStatus == "S") {
+                if (this.domain.inspectDetails.ipRec.qtyAccepted > 0 || this.domain.inspectDetails.ipRec.qtyScrap > 0 || this.domain.inspectDetails.ipRec.qtyMrb > 0) {
+                    this.domain.ipInspectMessage = this.vari[0].QUANTITY_OPEN_MUST_BE_EQUAL_TO_INSPECTION_QTY;
+                    angular.element( '#ipInspectParentWarn' ).modal( 'show' );
+                    return;
+                } else if (this.domain.inspectDetails.ipRec.qtyAccepted == 0 && this.domain.inspectDetails.ipRec.qtyScrap == 0 && this.domain.inspectDetails.ipRec.qtyMrb == 0) {
+                    this.domain.ipInspectYesNoMessage = this.vari[0].REVERSE_TO_W_WARNING;
+                    this.messageDialogBoxService.show("REVERSE_TO_W_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.statusChange("W");
+                        }
+                    });
+                    return;
+                }
+            }
+        }
+    }
+
+    statusChange(ipStatusChange) {
+        if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
+            let params = {
+                "ipRecordNewStatus": ipStatusChange,
+                "ipsn":              this.domain.inspectDetails.ipRec.ipsn,
+                "businessUnit":      this.domain.inspectDetails.ipRec.businessUnit
+            };
+            this.dataService.reverseInspectionRecord(params).then(data =>{
+                if (data.data.message) {
+                    this.domain.ipInspectMessage = data.data.message;
+                    angular.element( '#ipInspectParentWarn' ).modal( 'show' );
+                } else {
+                    if (this.$state.current.name.includes("shopfloorexecution.sfeipinspect")) {
+                        this.$state.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
+                    } else if (this.$state.current.name.includes("app.ipinspect")) {
+                        this.domain.ipSelectRow.inspStatus = ipStatusChange;
+                        this.domain.inspectDetails.ipRec.inspStatus = ipStatusChange;
+                        this.$state.go( "app.ipinspect.ipinspectident", {},  { "reload": 'app.ipinspect.ipinspectident' } );
+                    } else if (this.$state.current.name.includes("app.ipmain")) {
+                        this.domain.ipSelectRow.inspStatus = ipStatusChange;
+                        this.domain.inspectDetails.ipRec.inspStatus = ipStatusChange;
+                        this.$state.go( "app.ipmain.ipmainident", {},  { "reload": 'app.ipmain.ipmainident' } );
+                    }
+                }
+            });
+        }
+    }
+
+    getIpInspectMessage () {
+        return this.domain.ipInspectMessage;
+    }
 }
 
 export default IpMainController;

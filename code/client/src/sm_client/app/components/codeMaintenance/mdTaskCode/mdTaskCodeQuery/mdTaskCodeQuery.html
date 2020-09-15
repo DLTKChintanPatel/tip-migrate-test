@@ -1,4 +1,4 @@
-<div class="white-bk" style="padding:20px">
+<div class="white-bk" style="padding:20px" ng-enter="vm.queryData()">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right flex-box">
@@ -27,11 +27,34 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-12 col-sm-12">
+        <div class="col-md-2 col-sm-3">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <div id="header" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.header"></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].HEADER}}">{{vm.vari[0].HEADER}}</label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2 col-sm-3">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <div id="riskAssesmentRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.riskAssesmentRequired"></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}">{{vm.vari[0].RISK_ASSESMENT_REQUIRED}}</label>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-md-2 col-sm-3">
             <div class="equal-margin form-group-checkbox pl128 active-box">
                 <div id="appliesToDmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDM"
                 ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:3')" ></div>&nbsp;
                 <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
+            </div>
+        </div>
+        <div class="col-md-2 col-sm-3">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <div id="appliesToApqViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAPQ" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:3')" ></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_APQ}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
             </div>
         </div>
     </div>

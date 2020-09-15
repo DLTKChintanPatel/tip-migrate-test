@@ -3,13 +3,14 @@
 import $log from 'hlog';
 
 const AP = new WeakMap();
-class DMTaskCodeDomain {
+class MDTaskCodeDomain {
     constructor () {
         this.clear();
     }
 
     clear(){
         AP.set( this, {} );
+        this.fromModule = null;
         this.recordEdited = false;
         this.newRecord = false;
         this.currentSelectedRecord = {};
@@ -31,12 +32,12 @@ class DMTaskCodeDomain {
     }
 
     dumpToLog () {
-        $log.info( 'DMTaskCodeDomain ', AP.get( this ) );
+        $log.info( 'MDTaskCodeDomain ', AP.get( this ) );
     }   
 
     static factory () {
-        return new DMTaskCodeDomain();
+        return new MDTaskCodeDomain();
     }
 }
 
-export default DMTaskCodeDomain;
+export default MDTaskCodeDomain;

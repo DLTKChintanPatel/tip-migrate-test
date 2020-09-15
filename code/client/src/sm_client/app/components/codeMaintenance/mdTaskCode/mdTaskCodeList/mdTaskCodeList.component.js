@@ -1,9 +1,9 @@
 // LINT_TAG FDDE696EB1E58F9538A2698D88F9191054A989606F27C453BA0FACD95CA11801
 'use strict';
-import template from './dmTaskCodeList.html!text';
-import controller from './dmTaskCodeList.controller';
+import template from './mdTaskCodeList.html!text';
+import controller from './mdTaskCodeList.controller';
 
-let dmTaskCodeListComponent = function(){
+let mdTaskCodeListComponent = function(){
 	return {
 		template,
 		controller,
@@ -14,4 +14,4 @@ let dmTaskCodeListComponent = function(){
 	};
 };
 
-export default dmTaskCodeListComponent;
+export default mdTaskCodeListComponent;

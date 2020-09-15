@@ -1,4 +1,4 @@
-// LINT_TAG 48C2942451733348B4020A4411FB438B19AD78355635608714A2A811DDF5BFAD
+// LINT_TAG E0FB379692EA8DE19DCD297B9F7A5CE1CAFD3BD8C626F7289E9ECDAE015ED262
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -602,6 +602,7 @@ class QueryBuilderController extends ComponentController {
             if (this.qbContext.barCodeHandleMethod && typeof (this.qbContext.barCodeHandleMethod) == 'function') {
                 this.qbContext.barCodeHandleMethod.bind(this)();
             }
+            this.quickFind();
         };
 
         this.quickFindView.push(column);

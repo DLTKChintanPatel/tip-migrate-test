@@ -1,7 +1,7 @@
 // LINT_TAG F1AB286808F675F9C159441C433932FE3ED1C9787C0A68BEE56843AD4CE7B475
 'use strict';
 import $log from 'hlog';
-import DMTaskCodeController from '../dmTaskCode.controller'
+import MDTaskCodeController from '../mdTaskCode.controller'
 import GridController from './../../../grid/grid.controller';
 import { 
     getGridInstance, 
@@ -10,14 +10,14 @@ import {
     gridDoubleClick 
 } from './../../../grid/grid.controller';
 
-class DMTaskCodeListController extends DMTaskCodeController {
-    constructor(dmTaskCodeListService, dataService, $state, dmTaskCodeDomain, $stateParams, $q, $scope, $timeout, $location, dmTaskCodeService, messageDialogBoxService) {
-        super('dmTaskCodeList', dataService, dmTaskCodeDomain, dmTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+class MDTaskCodeListController extends MDTaskCodeController {
+    constructor(mdTaskCodeListService, dataService, $state, mdTaskCodeDomain, $stateParams, $q, $scope, $timeout, $location, mdTaskCodeService, messageDialogBoxService) {
+        super('mdTaskCodeList', dataService, mdTaskCodeDomain, mdTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
-        this.dmTaskCodeListService = dmTaskCodeListService;
+        this.mdTaskCodeListService = mdTaskCodeListService;
         this.parentScope = $scope.$parent.$parent.vm;
 
         this.taskCodeGridContainer = this.enums.TASK_CODE_GRID_CONTAINER;
@@ -43,7 +43,7 @@ class DMTaskCodeListController extends DMTaskCodeController {
 
     getListGridConfigs(self){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.dmTaskCodeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.mdTaskCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -108,7 +108,7 @@ class DMTaskCodeListController extends DMTaskCodeController {
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                this.$state.go('app.dmtaskcode.dmtaskcodeformview');
+                this.$state.go('app.codemaintenance.mdtaskcode.mdtaskcodeformview');
             } else {
                 this.domain.currentSelectedRecord = e.data
                 this.setAccess();
@@ -121,4 +121,4 @@ class DMTaskCodeListController extends DMTaskCodeController {
     }
 }
 
-export default DMTaskCodeListController;
+export default MDTaskCodeListController;
