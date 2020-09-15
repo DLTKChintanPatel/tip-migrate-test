@@ -1,4 +1,4 @@
-// LINT_TAG B3FAF17BBCD68734ACB1413140D792E23AE92E98B776A9C1A5AF6652BEAB2E10
+// LINT_TAG A20C1CEDC6BE0762F8DB5651BEEEDFDF12CCD5F9731E1CCCFB4CF85183ECD13F
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,11 @@ const AP = new WeakMap();
 class AdvProductQualityDomain {
     constructor () {
         AP.set( this, {} );
+        this.init();
+    }
+
+    init() {
+        this.apqType = {};
     }
 
     clear () {

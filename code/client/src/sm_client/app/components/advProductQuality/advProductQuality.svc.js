@@ -1,9 +1,29 @@
-// LINT_TAG 9D9EDB290F684CB9F8EF1C8D4670C4BEC8D7CB4F9C2B3327D211ADD13FDA4459
+// LINT_TAG 3C1F62755773A10E54F58F30770946308BA49ACFF03B5DB3F7D78CB8E94FFFD2
 'use strict';
 
 class AdvProductQualityService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    getAllCustomElements(params) {
+        return this.dataService.getAllCustomElements(params).then(result => result.data);
+    }
+
+    getSavedCustomElementDataForApq(params) {
+        return this.dataService.getSavedCustomElementDataForApq(params).then(result => result.data);
+    }
+
+    getMemoText(params) {
+        return this.dataService.getMemoText(params).then(result => result.data);
+    }
+
+    saveCustomElementDataForApq(params) {
+        return this.dataService.saveCustomElementDataForApq(params).then(result => result.data);
+    }
+
+    updateRecordsToElementsRelation(params) {
+        return this.dataService.updateRecordsToElementsRelation(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

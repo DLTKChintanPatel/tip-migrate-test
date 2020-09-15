@@ -1,4 +1,4 @@
-// LINT_TAG 1637CF759BED12470FF1DC433EA26974801153026A3AA9BB3DEFDEF8B3699B30
+// LINT_TAG 8717DF773A7F98A5620CB634E5AB54CBF31D9DDAFC31A495B0A6C5F6275B585B
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -149,34 +149,29 @@ class ApqIdentificationController extends AdvProductQualityController {
     // }
 
     loadUILayout() {
-        let self = this;
         this.defaultUiFields();
-        return new Promise((resolve, reject) => {
-            resolve();
-            // this.loadCustomElements().then(() => {
-            //     let params = {
-            //         "loginId":      this.userData.loginId,
-            //         "screenName":   this.name,
-            //         "typeCode":     'RI',
-            //         "typeRev":      this.isFromUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
-            //         "businessUnit": this.userData.businessUnit
-            //     };
-            //     super.loadUILayout(params).then(result => {
-            //         if (result && angular.isString(result.layoutObject)) {
-            //             let uiLayoutObj = angular.fromJson(result.layoutObject);
-            //             this.domain.uiLayout = result;
-            //             if (uiLayoutObj) {
-            //                 $log.info("Loading custom layout from server");
-            //                 this.processUILayoutString(uiLayoutObj);
-            //             }
-            //         } else {
-            //             if (result && result.message) {
-            //                 $log.warn("Error from server on uiLoad: ", result.message);
-            //             }
-            //         }
-            //         resolve([]);
-            //     });
-            // });
+        return this.loadCustomElements().then(() => {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     this.domain.apqType.type,
+                "typeRev":      this.domain.apqType.apqsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            return super.loadUILayout(params).then(result => {
+                if (result && angular.isString(result.layoutObject)) {
+                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+                    this.domain.uiLayout = result;
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        this.processUILayoutString(uiLayoutObj);
+                    }
+                } else {
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
+                    }
+                }
+            });
         });
     }
 
