@@ -1,4 +1,4 @@
-// LINT_TAG 606F8E5CDB725AB81840F351D13B51EA32E003A03416245B818703496CB8E391
+// LINT_TAG 1637CF759BED12470FF1DC433EA26974801153026A3AA9BB3DEFDEF8B3699B30
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -36,19 +36,51 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     initializeUILayout() {
-        this.loadUILayout().then(()=> {
+        this.loadUILayout().then(() => {
             this.initUISortingOptions();
             this.assignUILayoutDataSources(this.adminDrawerView);
             this.assignUILayoutDataSources(this.criticalView);
             this.assignUILayoutDataSources(this.partView);
             this.assignUILayoutDataSources(this.standardView);
-            let combinedArrayOfAllSection = [ this.adminDrawerView, this.criticalView, this.partView, this.standardView ];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
+            this.enableDisableField();
             // this.loadCustomElementsData();
             if (this.isFromUIConfig) {
                 this.uiConfigSetup();
             }
         });
+    }
+
+    getCombinedArrayOfAllSection() {
+        return [ this.adminDrawerView, this.criticalView, this.partView, this.standardView ];
+    }
+
+    /** Disable and enable field based on APQ type */
+    enableDisableField() {
+        if (this.domain.apqType) {
+            this.setElementState("apqSummary");
+            this.setElementState("apqPo", this.domain.apqType.lockPoFld, this.domain.apqType.poNumberValidate);
+            this.setElementState("apqLn", this.domain.apqType.lockPoLineFld, this.domain.apqType.poNumberValidate);
+            this.setElementState("apqSupplier", this.domain.apqType.lockSupplierFld, this.domain.apqType.snValidate);
+            this.setElementState("siteCode", this.domain.apqType.lockSiteCode, this.domain.apqType.poNumberValidate);
+            this.setElementState("apqPn", this.domain.apqType.lockPnFld, this.domain.apqType.pnValidate);
+            this.setElementState("apqContract", this.domain.apqType.lockContractFld, this.domain.apqType.contractValidate);
+            this.setElementState("apqProject", this.domain.apqType.lockProjectFld, this.domain.apqType.projectValidate);
+            this.setElementState("apqProgramcode", this.domain.apqType.lockProgramFld, this.domain.apqType.programValidate);
+            this.setElementState("planner", this.domain.apqType.lockPlannerFld, this.domain.apqType.poNumberValidate);
+            this.setElementState("apqBuyer", this.domain.apqType.lockBuyerFld, this.domain.apqType.poNumberValidate);
+            this.setElementState("customerNumber", this.domain.apqType.lockCustomerNumber, this.domain.apqType.customerNumberValidate);
+        }
+    }
+
+    setElementState(element, readOnlyValue, validateValue) {
+        let uiElement = this.lookUpUIElementById[element];
+        if (!uiElement) {
+            return;
+        }
+        uiElement.isReadOnly = (readOnlyValue == 'T');
+        uiElement.validationType = validateValue;
+        uiElement.isRequired = validateValue == 'V';
     }
 
     uiConfigSetup() {
@@ -58,65 +90,15 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.adminDrawerView, this.criticalView, this.partView, this.standardView ];
-        super.activateTypeCodeSetup(combinedArrayOfAllSection);
+        super.activateTypeCodeSetup(this.getCombinedArrayOfAllSection());
     }
 
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.adminDrawerView, this.criticalView, this.partView, this.standardView ];
-        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateRiSetup);
+        super.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateRiSetup);
     }
-
-    // setTypeCodes() {
-    //     let self = this;
-    //     if (!self.domain.riSetup.riSetupPk) {
-    //         this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
-    //     }
-    //     if (self.lookUpUIElementById) {
-    //         self.lookUpUIElementById.siteCode.isLocked = self.domain.riSetup.lockSiteCode == 'T' ? true : false;
-    //         self.lookUpUIElementById.poNumber.isLocked = self.domain.riSetup.lockPoFld == 'T' ? true : false;
-    //         self.lookUpUIElementById.lineNumber.isLocked = self.domain.riSetup.lockPoLineFld == 'T' ? true : false;
-    //         self.lookUpUIElementById.wdsProject.isLocked = self.domain.riSetup.lockProjectFld == 'T' ? true : false;
-    //         self.lookUpUIElementById.contract.isLocked = self.domain.riSetup.lockContractFld == 'T' ? true : false;
-
-    //         self.lookUpUIElementById.supplier.validationType = self.domain.riSetup.supplierValidate;
-    //         self.lookUpUIElementById.poNumber.validationType = self.domain.riSetup.poNumberValidate;
-    //         self.lookUpUIElementById.commRefNum.validationType = self.domain.riSetup.commCodeValidate;
-    //         self.lookUpUIElementById.wdsProject.validationType = self.domain.riSetup.projectValidate;
-    //         self.lookUpUIElementById.contract.validationType = self.domain.riSetup.contractValidate;
-    //         self.lookUpUIElementById.partGroup.validationType = self.domain.riSetup.partGroupValidate;
-    //         self.lookUpUIElementById.hostOrderNumber.validationType = self.domain.riSetup.hostOrderNumValidate;
-    //         self.lookUpUIElementById.factoryCode.validationType = self.domain.riSetup.factoryValidate;
-    //         self.lookUpUIElementById.programCode.validationType = self.domain.riSetup.programValidate;
-    //         self.lookUpUIElementById.location.validationType = self.domain.riSetup.locationValidate;
-    //         self.lookUpUIElementById.warehouse.validationType = self.domain.riSetup.warehouseValidate;
-    //         self.lookUpUIElementById.supplierPartNumber.validationType = self.domain.riSetup.supplierPartNumValidate;
-    //         self.lookUpUIElementById.manufacturer.validationType = self.domain.riSetup.manufactrValidate;
-    //         self.lookUpUIElementById.salesOrderNumber.validationType = self.domain.riSetup.salesOrdNumValidate;
-    //         self.lookUpUIElementById.salesOrderLineNumber.validationType = self.domain.riSetup.salesOrdLineNumValidate;
-    //         self.lookUpUIElementById.mfgProcessRef.validationType = self.domain.riSetup.manProcessRefValidate;
-    //         self.lookUpUIElementById.mfgPartNumber.validationType = self.domain.riSetup.manPartNumValidate;
-    //         self.lookUpUIElementById.partFamily.validationType = self.domain.riSetup.partFamilyValidate;
-
-    //         // applies to SI
-    //         self.lookUpUIElementById.location.appliesToSi = self.domain.riSetup.appliesToSiLoc == 'T' ? true : false;
-    //         self.lookUpUIElementById.manufacturer.appliesToSi = self.domain.riSetup.appliesToSiMan == 'T' ? true : false;
-    //         self.lookUpUIElementById.factoryCode.appliesToSi = self.domain.riSetup.appliesToSiFac == 'T' ? true : false;
-    //         self.lookUpUIElementById.wdsProject.appliesToSi = self.domain.riSetup.appliesToSiProj == 'T' ? true : false;
-    //         self.lookUpUIElementById.supplier.appliesToSi = self.domain.riSetup.appliesToSiSup == 'T' ? true : false;
-    //         self.lookUpUIElementById.poNumber.appliesToSi = self.domain.riSetup.appliesToSiPoNumber == 'T' ? true : false;
-    //         self.lookUpUIElementById.programCode.appliesToSi = self.domain.riSetup.appliesToSiProgram == 'T' ? true : false;
-    //         self.lookUpUIElementById.partFamily.appliesToSi = self.domain.riSetup.appliesToSiPartFamily == 'T' ? true : false;
-    //         self.lookUpUIElementById.contract.appliesToSi = self.domain.riSetup.appliesToSiContract == 'T' ? true : false;
-    //     }
-    // }
 
     // updateRiSetup(scope) {
     //     let self = scope;
-    //     if (!self.isFromUIConfig) {
-    //         self.setTypeCodes();
-    //         return;
-    //     }
     //     if (self.userData.isWebAdmin) {
     //         self.updateCustomElementsValidations(self);
     //         self.caType.contractValidate = self.lookUpUIElementById.apqContract.validationType;
@@ -199,16 +181,17 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     processUILayoutString(uiLayoutObj) {
-        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView ]);
-        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView ]);
-        if (uiLayoutObj.adminDrawerView) {
-            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
-        }
-        if (uiLayoutObj.partView) {
-            this.partView = this.mergeUiLayout(uiLayoutObj.partView, this.partView, allSavedElements, allDefaultElements);
-        }
-        if (uiLayoutObj.criticalView) {
-            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView ]);
+        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView, this.standardView ]);
+        let viewList = [ 'adminDrawerView', 'partView', 'criticalView', 'standardView' ];
+        viewList.forEach(item => {
+            this.mergeUiLayout(item, allSavedElements, allDefaultElements);
+        });
+    }
+
+    mergeUiLayout(viewName, allSavedElements, allDefaultElements) {
+        if (uiLayoutObj[viewName]) {
+            this[viewName] = super.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
         }
     }
 
@@ -246,9 +229,8 @@ class ApqIdentificationController extends AdvProductQualityController {
     //     // });
     // }
 
-    initUISortingOptions() {
-        let self = this;
-        this.sortableOptionsAdminDrawer = {
+    getSortableOptionsProperties(viewName) {
+        return {
             "connectWith": '#APQIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
@@ -257,7 +239,10 @@ class ApqIdentificationController extends AdvProductQualityController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.adminDrawerView.map(function (i) {
+                    this[viewName].map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
                         return i.id;
                     });
                     this.receiving = false;
@@ -266,107 +251,40 @@ class ApqIdentificationController extends AdvProductQualityController {
             },
             "stop": () => {
                 if (this.updating) {
-                    self.updateRIIdentification(self);
+                    this.updateApqIdentification(this);
                 }
                 this.updating = false;
             }
+        };
+    }
+
+    disableSortableOptions() {
+        this.sortableOptionsAdminDrawer = {
+            "disabled": true
         };
         this.sortableOptionsCriticalView = {
-            "connectWith": '#APQIdentificationParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
-            "receive":     () => {
-                this.receiving = true;
-            },
-            "update": () => {
-                if (this.receiving) {
-                    this.criticalView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                        }
-                        return i.id;
-                    });
-                    this.receiving = false;
-                }
-                this.updating = true;
-            },
-            "stop": () => {
-                if (this.updating) {
-                    self.updateRIIdentification(self);
-                }
-                this.updating = false;
-            }
+            "disabled": true
         };
-        this.sortableOptionspartView = {
-            "connectWith": '#APQIdentificationParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
-            "receive":     () => {
-                this.receiving = true;
-            },
-            "update": () => {
-                if (this.receiving) {
-                    this.partView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                        }
-                        return i.id;
-                    });
-                    this.receiving = false;
-                }
-                this.updating = true;
-            },
-            "stop": () => {
-                if (this.updating) {
-                    self.updateRIIdentification(self);
-                }
-                this.updating = false;
-            }
+        this.sortableOptionsPartView = {
+            "disabled": true
         };
         this.sortableOptionsStandardView = {
-            "connectWith": '#APQIdentificationParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
-            "receive":     () => {
-                this.receiving = true;
-            },
-            "update": () => {
-                if (this.receiving) {
-                    this.partView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                        }
-                        return i.id;
-                    });
-                    this.receiving = false;
-                }
-                this.updating = true;
-            },
-            "stop": () => {
-                if (this.updating) {
-                    self.updateRIIdentification(self);
-                }
-                this.updating = false;
-            }
+            "disabled": true
         };
-        if (this.userData.isWebAdmin == false || !this.isFromUIConfig || this.riParametersDomain.recordIsEdited) {
-            this.sortableOptionsRIDrawer = {
-                "disabled": true
-            };
-            this.sortableOptionsCriticalView = {
-                "disabled": true
-            };
-            this.sortableOptionspartView = {
-                "disabled": true
-            };
-            this.sortableOptionsStandardView = {
-                "disabled": true
-            };
+    }
+
+    initUISortingOptions() {
+        this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
+        this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
+        this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
+        this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
+        if (!this.isWebAdminAndFromUiConfig() || this.riParametersDomain.recordIsEdited) {
+            this.disableSortableOptions();
         }
     }
 
-    updateRIIdentification(self) {
-        console.log('updateRiIdentifciation');
+    updateApqIdentification(self) {
+        console.log('updateApqIdentification');
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
         let partView = this.getViewWithoutDataSources(this.partView);
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
@@ -632,7 +550,7 @@ class ApqIdentificationController extends AdvProductQualityController {
             {
                 "id":                      "apqModelNumber",
                 "elementType":             "input",
-                "displayLabelID":          "CA_MODEL_NUMBER",
+                "displayLabelID":          "APQ_MODEL_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
@@ -1314,16 +1232,12 @@ class ApqIdentificationController extends AdvProductQualityController {
     //Author
     drilldownApqInspector() {
         this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown(this.apqRecord.apqInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }, 0);
+        this.viewInfoDrilldown(this.apqRecord.apqInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownWhoModified() {
         this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown(this.apqRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }, 0);
+        this.viewInfoDrilldown(this.apqRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
