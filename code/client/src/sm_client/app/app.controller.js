@@ -1,4 +1,4 @@
-// LINT_TAG AD81BEF3C64B88AD53389A6E6BAA119F956E06DAAB13B7581126105974A0C87F
+// LINT_TAG DABC2D34C31164C87BD07DACE79C8063F41F60A2EBBE57C34081CFEE496DB75A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5277,6 +5277,13 @@ class AppController extends ComponentController {
                                     //     "parentName": "app.....",
                                     //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
                                     // }
+                                    {
+                                        "isVisible":  true,
+                                        "name":       lang.APQ_TYPE,
+                                        "url":        "app.apqtype.apqtypelist",
+                                        "parentName": "app.apqtype",
+                                        "accessType": "E"
+                                    },
                                 ]
                             }
                         ]
