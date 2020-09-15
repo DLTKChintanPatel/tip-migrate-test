@@ -1,4 +1,4 @@
-// LINT_TAG FFDE87410981AB5C47D610421062820CE59A4781D9E80041232AFA2C7322153A
+// LINT_TAG 19698F82C0175FF420011D436363AD2F61901FC8C8AEB41B3307F918E09A7C4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -17,7 +17,8 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
 
-        this.screenIsViewOnly = this.userData.menuAccessMap.MDfrmGDllCodesMaint953.accessType == "V" || !this.userData.menuAccessMap.MDfrmGDllCodesMaint953.accessType;
+        this.validateUnAuthorizedAccess("MDfrmGDllCodesMaint953", "NOT_AUTHORIZED");
+        this.screenIsViewOnly = this.domain.accessType == "V";
     }
 
     activate() {

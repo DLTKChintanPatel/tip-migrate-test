@@ -1,4 +1,4 @@
-// LINT_TAG 81FB0AB5FBA500FAC88F0EC539B0C1C3BF4FB086DF1C539F4F5A19F31E68A677
+// LINT_TAG 33738A1BE314658F673D2AD0FBAA84FE9C2BF16E5B39BBCEFB9830BBB1D072B7
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -18,6 +18,7 @@ class WorkCenterController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        this.validateUnAuthorizedAccess("NCfrmGWorkCenter188", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

@@ -10,7 +10,7 @@
             </div>
         </div>
     </div>
-    <div class="row">
+    <div class="row" ng-enter="vm.triggerReport()">
         <div class="col-md-2 col-lg-2" style="height: -webkit-fill-available">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}">{{vm.vari[0].AUDIT_TYPE}}</label>
             <select ng-model="vm.record.auditType" style="height:inherit" multiple class="form-control" ng-options="x.auditTypeCode for x in vm.auditTypes"

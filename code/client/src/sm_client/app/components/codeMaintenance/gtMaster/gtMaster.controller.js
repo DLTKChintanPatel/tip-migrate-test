@@ -1,4 +1,4 @@
-// LINT_TAG F1804E5D2561DBC6E37BAF5A70CB05DE10F650DDF6B970DCDA3852AD7D11CDE6
+// LINT_TAG 4517E7938F6F091C00402BAEACA33D167A74813D0D5A837D3C1B3A9CDA505C36
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -972,6 +972,8 @@ class GTMasterController extends CodeMaintenanceController {
             newGtMasterRecord.toolNum = this.domain.copyWizardNewRecordAssetNumber.toUpperCase();
             newGtMasterRecord.isNew = true;
             newGtMasterRecord.calStatus = "N";
+            newGtMasterRecord.fromCopyWizard = "T";
+            newGtMasterRecord.sourceToolNum = this.domain.currentSelectedRecord.toolNum;
             this.changeDateFormatForSaving(newGtMasterRecord);
             this.domain.copyWizardNewRecordList.push(newGtMasterRecord);
             let warningMessage = this.vari[0].ASSET_HAS_BEEN_ADDED_IN_QUEUE_TO_BE_COPIED;

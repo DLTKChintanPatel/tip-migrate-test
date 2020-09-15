@@ -1,4 +1,4 @@
-// LINT_TAG B51733AA279DDE72C8A204BA02E69D80A0774E01F2DA58C2AAA83B3531ABE756
+// LINT_TAG CCD73730B77460DCD4746A7022DA5B9FCCE96AC8755551AE4CA6C2A017057FF2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -90,6 +90,7 @@ class TraceableBOMController extends ComponentController {
             }
         } );
 
+        this.validateUnAuthorizedAccess("SNfrmSnBOM5", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG D0AA47B27630B31A2C7124438565D4D36043A698E78591270B57029E94C36D4A
+// LINT_TAG 45D2C73CA61425A7D03FF634CA3614324DB16C1B4C32C0E51CD9424CADD01177
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -41,6 +41,7 @@ class SampleMethodToSampleSizeController extends ComponentController {
         }
 
         this.domain.screenReadOnly = true;
+        this.validateUnAuthorizedAccess("MDfrmSampleMethodToSize953", "NOT_AUTHORIZED");
         if (this.domain.accessType == 'E') {
             this.domain.screenReadOnly = false;
         }

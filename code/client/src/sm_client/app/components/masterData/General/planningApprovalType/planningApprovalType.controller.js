@@ -1,4 +1,4 @@
-// LINT_TAG 3F7FD577FEF2A60B60C57D334B5171E200C0F9DEBE9E2549BC6F3B38267B3EDD
+// LINT_TAG 20EC5383BC5CD9E62154B13A377360AE586C712ED4FC887A840D189E6D2309EB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -42,7 +42,8 @@ class PlanningApprovalTypeController extends ComponentController {
             }
         });
 
-        if ( this.userData.menuAccessMap.MDfrmPlanningApprovalType953.accessType == "V" || !this.userData.menuAccessMap.MDfrmPlanningApprovalType953.accessType ) {
+        this.validateUnAuthorizedAccess("MDfrmPlanningApprovalType953", "NOT_AUTHORIZED");
+        if ( this.userData.menuAccessMap.MDfrmPlanningApprovalType953.accessType == "V" ) {
             this.domain.screenIsViewOnly = true;
         }
     }

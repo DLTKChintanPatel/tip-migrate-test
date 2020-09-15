@@ -1,4 +1,4 @@
-// LINT_TAG 1DC5DA9F295C46A134BFFEB8E354EAA5359AAB825DAC4E61B42BBAE0B3763C65
+// LINT_TAG 1229987D9C4860EC8DD300256C15AEB0932AD1E7C05BDCD20087C2F2FE286E59
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -61,13 +61,16 @@ class IpInspectListController extends IpInspectController {
             this.autoLoad = (this.domain.ipInspectListGridData.length > 0 || this.passedQuery ) ? false : true;
             this.domain.externalDomain = null;
             this.domain.locus = 'IP';
+            this.addCol = {};
+            this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
             this.queryArg = {
                 "queryType":    'IP',
                 "accessName":   '',
                 "useDefault":   true,
                 "loadFunction": this.loadIPListGrid,
                 "autoLoad":     this.autoLoad,
-                "ctx":          this
+                "ctx":          this,
+                "addCol":       this.addCol
             };
 
             if (this.passedQuery) {
@@ -172,6 +175,71 @@ class IpInspectListController extends IpInspectController {
         return doLogout;
     }
 
+    buildAdditionalGridColumns(self) {
+        if (!self) {
+            self = this;
+        }
+
+        let dataGrid = getGridInstance(self.gridContainer);
+
+        let addon;
+        if (self.domain.ipInspectListGridData && self.domain.ipInspectListGridData[0] && self.domain.ipInspectListGridData[0].additionalFields) {
+            addon = self.domain.ipInspectListGridData[0].additionalFields;
+        }
+
+        if (!addon) {
+            return;
+            // addon = [];
+        }
+
+        let columns = this.ipListService.getIpInspectListColumns(this.vari[0]);
+        let state = dataGrid.state();
+
+        // dataGrid.beginUpdate();
+
+        for (let i = 0; i < addon.length; i++) {
+            if (addon[i].displayName == 'IP_TRANSACT_SN') {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.getVariMessage(addon[i].displayName);
+            let type = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            columns.push(column);
+        }
+
+        dataGrid.option("columns", columns);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            if (addon[i].displayName == 'IP_TRANSACT_SN') {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+            }
+        }
+        // dataGrid.endUpdate();
+    }
+
     getListGridConfig ( lang ) {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -234,12 +302,12 @@ class IpInspectListController extends IpInspectController {
                         $log.info( 'My filtered datasource', items );
                         self.domain.currentIpGridResults = items;
                         self.domain.currentIpRecordIndex = self.domain.currentIpGridResults.findIndex( item => {
-                            return item.ipsn == self.domain.ipSelectRow.ipsn;
+                            return self.domain.ipSelectRow && item.ipsn == self.domain.ipSelectRow.ipsn;
                         });
                     } );
             } else {
                 self.domain.currentIpRecordIndex = self.domain.currentIpGridResults.findIndex( item => {
-                    return item.ipsn == self.domain.ipSelectRow.ipsn;
+                    return self.domain.ipSelectRow && item.ipsn == self.domain.ipSelectRow.ipsn;
                 });
             }
         };
@@ -342,6 +410,7 @@ class IpInspectListController extends IpInspectController {
                         "paginate": false
                     });
                     if (self.domain.ipInspectListGridData.length > 0) {
+                        self.buildAdditionalGridColumns();
                         self.domain.ipSelectRow = null;
                         self.domain.currentIpRecordIndex = 0;
                         self.firstLoad = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 8B79BE2B1AF4BD76FAA3DDE8F428AD3FEE9CDFFBF5231AF5A6835817A8AA61D6
+// LINT_TAG A14FB7BB447C90F6C4D9D0C8CF18C8C729AB17EE2420F2424DB30E8E02B9C7B2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13,12 +13,14 @@ class ProjectToProgramRelationController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.Scope = $scope;
-        if ( this.userData.menuAccessMap.MDfrmProjectToProgram953.accessType == "V" || !this.userData.menuAccessMap.MDfrmProjectToProgram953.accessType ) {
+        this.vari = this.dataService.returnLanguage();
+
+        this.validateUnAuthorizedAccess("MDfrmProjectToProgram953", "NOT_AUTHORIZED");
+        if ( this.userData.menuAccessMap.MDfrmProjectToProgram953.accessType == "V"  ) {
             this.domain.screenIsViewOnly = true;
         } else {
             this.domain.screenIsViewOnly = false;
         }
-        this.vari = this.dataService.returnLanguage();
     }
 
     getProjectData(projectData, onClick) {
