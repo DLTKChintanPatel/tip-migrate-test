@@ -293,7 +293,7 @@ class SerialAssignController extends ComponentController {
     }
 
     openTcTraceability(selectedRow) {
-        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.SNfrmSnConfiguration5 && this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != 'N') {
+        if (selectedRow.configCreated == 'T' && this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.SNfrmSnConfiguration5 && this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType != 'N') {
             let params = {
                 "serialNum":  selectedRow.serialNum,
                 "partNumber": selectedRow.partNumber,
