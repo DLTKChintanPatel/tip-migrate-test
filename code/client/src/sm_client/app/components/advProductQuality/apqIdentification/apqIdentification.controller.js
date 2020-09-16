@@ -1,4 +1,4 @@
-// LINT_TAG 8717DF773A7F98A5620CB634E5AB54CBF31D9DDAFC31A495B0A6C5F6275B585B
+// LINT_TAG 3330FB6B70E17A15FD6DBCFEE7E7075DA4913B1076FEA0D9783C5078F4FDB943
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -19,7 +19,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class ApqIdentificationController extends AdvProductQualityController {
-    constructor(apqIdentificationService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+    constructor(apqIdentificationService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, apqTypeDomain) {
         super('apqIdentification', dataService, advProductQualityDomain, apqIdentificationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.state = $state;
         this.fromState = $stateParams.fromState;
@@ -29,10 +29,21 @@ class ApqIdentificationController extends AdvProductQualityController {
         this.location = $location;
         this.apqIdentificationService = apqIdentificationService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.isFromUIConfig = false;
         this.findFormLoaded = {};
         this.apqRecord = {};
+        this.stateName = $state.current.name;
+        this.isFromUIConfig = false;
+        if (this.stateName.includes('apqtypeuiconfig')) {
+            this.isFromUIConfig = true;
+            this.domain.clear();
+            this.apqRecord = {};
+            this.apqTypeDomain = apqTypeDomain;
+            this.setScreenViewOnly();
+            this.domain.apqType = this.apqTypeDomain.currentSelectedRecord;
+        }
         this.initializeUILayout();
+        let displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("APQIdentificationParentId", displayAdminPane);
     }
 
     initializeUILayout() {
@@ -46,6 +57,7 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.enableDisableField();
             // this.loadCustomElementsData();
             if (this.isFromUIConfig) {
+                this.setScreenViewOnly();
                 this.uiConfigSetup();
             }
         });
@@ -86,7 +98,6 @@ class ApqIdentificationController extends AdvProductQualityController {
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
-        this.setTypeCodes();
     }
 
     activateTypeCodeSetup() {
@@ -94,59 +105,49 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     assignTypeCodeChangeEvent() {
-        super.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateRiSetup);
+        super.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateApqType);
     }
 
-    // updateRiSetup(scope) {
-    //     let self = scope;
-    //     if (self.userData.isWebAdmin) {
-    //         self.updateCustomElementsValidations(self);
-    //         self.caType.contractValidate = self.lookUpUIElementById.apqContract.validationType;
-    //         self.caType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
-    //         self.caType.factryCdValidate = self.lookUpUIElementById.caFactoryCode.validationType;
-    //         self.caType.locationValidate = self.lookUpUIElementById.caLocation.validationType;
-    //         self.caType.lockBuyerFld = self.lookUpUIElementById.apqBuyer.isLocked ? "T" : "F";
-    //         self.caType.lockContractFld = self.lookUpUIElementById.apqContract.isLocked ? "T" : "F";
-    //         self.caType.lockCustomerNumber = self.lookUpUIElementById.customerNumber.isLocked ? "T" : "F";
-    //         self.caType.lockLocationFld = self.lookUpUIElementById.caLocation.isLocked ? "T" : "F";
-    //         self.caType.lockPlannerFld = self.lookUpUIElementById.planner.isLocked ? "T" : "F";
-    //         self.caType.lockPnFld = self.lookUpUIElementById.apqPn.isLocked ? "T" : "F";
-    //         self.caType.lockPoFld = self.lookUpUIElementById.apqPo.isLocked ? "T" : "F";
-    //         self.caType.lockPoLineFld = self.lookUpUIElementById.apqLn.isLocked ? "T" : "F";
-    //         self.caType.lockProgramFld = self.lookUpUIElementById.apqProgramcode.isLocked ? "T" : "F";
-    //         self.caType.lockProjectFld = self.lookUpUIElementById.apqProject.isLocked ? "T" : "F";
-    //         self.caType.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? "T" : "F";
-    //         self.caType.lockSupplierFld = self.lookUpUIElementById.apqSupplier.isLocked ? "T" : "F";
-    //         self.caType.lockWorkCntrFld = self.lookUpUIElementById.workCenter.isLocked ? "T" : "F";
-    //         self.caType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
-    //         self.caType.forceCaSummary = self.lookUpUIElementById.caSummary.forceRequired ? "T" : "F";
-    //         self.caType.pnValidate = self.lookUpUIElementById.apqPn.validationType;
-    //         self.caType.programValidate = self.lookUpUIElementById.apqProgramcode.validationType;
-    //         self.caType.projectValidate = self.lookUpUIElementById.apqProject.validationType;
-    //         self.caType.snValidate = self.lookUpUIElementById.apqSupplier.validationType;
-    //         self.caType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
-    //         self.caType.wcValidate = self.lookUpUIElementById.workCenter.validationType;
-    //         self.caType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
-    //         self.caType.dateSubmitToCustValidate = self.lookUpUIElementById.dateSubmitToCust.validationType;
-    //         self.caType.forceCaDateIdentified = self.lookUpUIElementById.dateIdentified.forceRequired ? "T" : "F";
-    //         self.caType.forceLotQty = self.lookUpUIElementById.caLotQty.forceRequired ? "T" : "F";
-    //         self.caType.forceInspectQty = self.lookUpUIElementById.caQtyInsp.forceRequired ? "T" : "F";
-    //         self.caType.forceNcQty = self.lookUpUIElementById.caQtyNc.forceRequired ? "T" : "F";
-    //         self.caType.poNumberValidate = self.lookUpUIElementById.apqPo.validationType;
-    //         self.caType.ownerValidate = self.lookUpUIElementById.owner.validationType;
-    //         self.caTypeDomain.recordEdited = true;
-    //         self.caTypeDomain.saveDataDisable = false;
-    //         if (self.caType.poNumberValidate === 'V') {
-    //             self.lookUpUIElementById.apqPo.isRequired = true;
-    //             self.lookUpUIElementById.apqLn.isRequired = true;
-    //             self.lookUpUIElementById.releaseNum.isRequired = true;
-    //         } else {
-    //             self.lookUpUIElementById.apqPo.isRequired = false;
-    //             self.lookUpUIElementById.apqLn.isRequired = false;
-    //             self.lookUpUIElementById.releaseNum.isRequired = false;
-    //         }
-    //     }
-    // }
+    updateApqType(scope) {
+        let self = scope;
+        if (self.userData.isWebAdmin) {
+            // self.updateCustomElementsValidations(self);
+            self.apqTypeDomain.recordEdited = true;
+            self.apqTypeDomain.saveDataDisable = false;
+            self.domain.apqType.lockPoFld = self.lookUpUIElementById.apqPo.isLocked ? "T" : "F";
+            self.domain.apqType.lockPoLineFld = self.lookUpUIElementById.apqLn.isLocked ? "T" : "F";
+            self.domain.apqType.lockSupplierFld = self.lookUpUIElementById.apqSupplier.isLocked ? "T" : "F";
+            self.domain.apqType.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? "T" : "F";
+            self.domain.apqType.lockPnFld = self.lookUpUIElementById.apqPn.isLocked ? "T" : "F";
+            self.domain.apqType.lockContractFld = self.lookUpUIElementById.apqContract.isLocked ? "T" : "F";
+            self.domain.apqType.lockProjectFld = self.lookUpUIElementById.apqProject.isLocked ? "T" : "F";
+            self.domain.apqType.lockProgramFld = self.lookUpUIElementById.apqProgramcode.isLocked ? "T" : "F";
+            self.domain.apqType.lockPlannerFld = self.lookUpUIElementById.planner.isLocked ? "T" : "F";
+            self.domain.apqType.lockBuyerFld = self.lookUpUIElementById.apqBuyer.isLocked ? "T" : "F";
+            self.domain.apqType.lockCustomerNumber = self.lookUpUIElementById.customerNumber.isLocked ? "T" : "F";
+
+            self.domain.apqType.poNumberValidate = self.lookUpUIElementById.apqPo.validationType;
+            self.domain.apqType.poNumberValidate = self.lookUpUIElementById.apqLn.validationType;
+            self.domain.apqType.snValidate = self.lookUpUIElementById.apqSupplier.validationType;
+            self.domain.apqType.poNumberValidate = self.lookUpUIElementById.siteCode.validationType;
+            self.domain.apqType.pnValidate = self.lookUpUIElementById.apqPn.validationType;
+            self.domain.apqType.contractValidate = self.lookUpUIElementById.apqContract.validationType;
+            self.domain.apqType.projectValidate = self.lookUpUIElementById.apqProject.validationType;
+            self.domain.apqType.programValidate = self.lookUpUIElementById.apqProgramcode.validationType;
+            self.domain.apqType.poNumberValidate = self.lookUpUIElementById.planner.validationType;
+            self.domain.apqType.poNumberValidate = self.lookUpUIElementById.apqBuyer.validationType;
+            self.domain.apqType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
+            // if (self.caType.poNumberValidate === 'V') {
+            //     self.lookUpUIElementById.apqPo.isRequired = true;
+            //     self.lookUpUIElementById.apqLn.isRequired = true;
+            //     self.lookUpUIElementById.releaseNum.isRequired = true;
+            // } else {
+            //     self.lookUpUIElementById.apqPo.isRequired = false;
+            //     self.lookUpUIElementById.apqLn.isRequired = false;
+            //     self.lookUpUIElementById.releaseNum.isRequired = false;
+            // }
+        }
+    }
 
     loadUILayout() {
         this.defaultUiFields();
@@ -273,7 +274,7 @@ class ApqIdentificationController extends AdvProductQualityController {
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        if (!this.isWebAdminAndFromUiConfig() || this.riParametersDomain.recordIsEdited) {
+        if (!this.isWebAdminAndFromUiConfig()) {
             this.disableSortableOptions();
         }
     }
@@ -283,16 +284,24 @@ class ApqIdentificationController extends AdvProductQualityController {
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
         let partView = this.getViewWithoutDataSources(this.partView);
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let standardView = this.getViewWithoutDataSources(this.standardView);
 
         let uiLayout = {
             "adminDrawerView": adminDrawerView,
             "partView":        partView,
             "criticalView":    criticalView,
+            "standardView":    standardView
         };
         let uiLayoutString = angular.toJson(uiLayout);
-        self.riParametersDomain.identificationUILayout = uiLayoutString;
-        self.riParametersDomain.identificationUILayoutChanged = true;
-        self.riParametersDomain.recordIsEdited = true;
+        self.apqTypeDomain.identificationUILayout = uiLayoutString;
+        self.apqTypeDomain.identificationUILayoutChanged = true;
+        self.apqTypeDomain.recordEdited = true;
+        self.apqTypeDomain.saveDataDisable = false;
+    }
+
+    /* Set all fields of the scrren in view only mode */
+    setScreenViewOnly() {
+        super.setScreenViewOnly(this.getCombinedArrayOfAllSection());
     }
 
     defaultUiFields() {
