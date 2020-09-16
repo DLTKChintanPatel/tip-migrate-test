@@ -1,4 +1,4 @@
-// LINT_TAG 218762CAA83FE643BC038C9C675A113CD5D553C9ACDFA67D44E1277AF55301EB
+// LINT_TAG E64FE23F7968B130C6B388BFD3DA59917D55F33F0C8C572059062BADBF9D4086
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3324,17 +3324,22 @@ class IpInspectController extends ComponentController {
                         this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
-                let serialNum = '';
-                for (let i = 0; i < data.data.serialNumbers.length; i++) {
-                    serialNum = data.data.serialNumbers[i];
-                    let serialNumObj = {
-                        "serialNum": serialNum
-                    };
-                    serialsList.push(serialNumObj);
-                    this.disOkRemoveSerialBtn = false;
+                if (data.data.serialNumbers.length + this.numberOfSn <= this.newRec.lotQty) {
+                    let serialNum = '';
+                    for (let i = 0; i < data.data.serialNumbers.length; i++) {
+                        serialNum = data.data.serialNumbers[i];
+                        let serialNumObj = {
+                            "serialNum": serialNum
+                        };
+                        serialsList.push(serialNumObj);
+                        this.disOkRemoveSerialBtn = false;
+                    }
+                    this.traceBySerialGridData = angular.copy(serialsList);
+                    this.numberOfSn = this.traceBySerialGridData.length;
+                } else {
+                    this.invalidSerialRange = true;
+                    this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
                 }
-                this.traceBySerialGridData = angular.copy(serialsList);
-                this.numberOfSn = this.traceBySerialGridData.length;
             }
         });
     }
