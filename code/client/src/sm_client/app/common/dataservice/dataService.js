@@ -1,5 +1,5 @@
 
-// LINT_TAG D0C212BC4C3FC43978EAD8523D85F3CAC7CB6603D05EED72220E3EA51539BF8A
+// LINT_TAG B28DE2E2BB3CB800C1D53326CB804C2A64AFE3F3E5A855AFDE783D4085AD9ED2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8994,6 +8994,10 @@ class DataService {
 
     saveCustomElementDataForSr(params) {
         return this.doPut('sr/dataCapture/saveData', params);
+    }
+
+    validateGtMaster(params) {
+        return this.doPut('gt/validateGtMaster', params);
     }
 
     saveOrUpdateApqType(params) {
