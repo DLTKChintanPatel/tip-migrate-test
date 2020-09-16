@@ -1,4 +1,4 @@
-// LINT_TAG DABC2D34C31164C87BD07DACE79C8063F41F60A2EBBE57C34081CFEE496DB75A
+// LINT_TAG 26307875904C2AAF9E48C4E3CCDB44EFD211BC88072A9AE8216BE698B8C9708
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5215,8 +5215,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  true, //this.userCanViewPage('APQAccessKey'),
                                         "name":       lang.ADV_PRODUCT_QUALITY,
-                                        "url":        "app.....",
-                                        "parentName": "app.....",
+                                        "url":        "app.advproductquality.apqlist",
+                                        "parentName": "app.advproductquality",
                                         "accessType": "E"
                                     }
                                 ]

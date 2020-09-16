@@ -1,4 +1,4 @@
-// LINT_TAG 2E6FDB12A1A31D61710EB378C87CBCD48A50CA754BA04D27A7B5970C0B1BA9E9
+// LINT_TAG DB09945A07BA95D9A0BA4E9125547C6AD04FAE405F7074A38BBAA393E935B858
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
 
@@ -9,6 +9,7 @@ class AdvProductQualityController extends ComponentController {
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
         this.advProductQualityService = advProductQualityService;
+        this.messageDialogBoxService = messageDialogBoxService;
     }
 
     isWebAdminAndFromUiConfig() {

@@ -1,4 +1,4 @@
-// LINT_TAG FBD24F80BC2DF5B9EB5BCD7EE3EC717F12DE334BE7B9E2EFFA3BA2B5F97A53B9
+// LINT_TAG 53C53E96177B506AA67802762BA0FE4C5E21D1CB8702DCA557C62938B0CFD770
 'use strict';
 
 import angular from 'angular';
@@ -17,8 +17,9 @@ import apqTypeList from './apqTypeList/apqTypeList';
 // import apqTypeComments from './apqTypeComments/apqTypeComments';
 // import apqTypeVoidRevisionReassignment from './apqTypeVoidRevisionReassignment/apqTypeVoidRevisionReassignment';
 // import apqTypeRelations from './apqTypeRelations/apqTypeRelations';
-import apqTypeRelApprovalGroup from './apqTypeRelations/apqTypeRelApprovalGroup/apqTypeRelApprovalGroup';
+// import apqTypeRelApprovalGroup from './apqTypeRelations/apqTypeRelApprovalGroup/apqTypeRelApprovalGroup';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
+import apqTypeUiConfig from './uiConfig/uiConfig';
 
 let apqType = angular.module('app.apqType', [
     'ui.router',
@@ -30,6 +31,7 @@ let apqType = angular.module('app.apqType', [
     // apqTypeRelations.name,
     // apqTypeRelApprovalGroup.name,
     messageDialogBox.name,
+    apqTypeUiConfig.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
