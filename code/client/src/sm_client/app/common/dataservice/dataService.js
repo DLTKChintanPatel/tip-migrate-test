@@ -1,5 +1,5 @@
 
-// LINT_TAG B28DE2E2BB3CB800C1D53326CB804C2A64AFE3F3E5A855AFDE783D4085AD9ED2
+// LINT_TAG 2661E36284B331D4CD29094B5689CF11F4901E91B3016F245703B7258D0E9988
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8998,6 +8998,10 @@ class DataService {
 
     validateGtMaster(params) {
         return this.doPut('gt/validateGtMaster', params);
+    }
+
+    getTmTrainingClassHist(params) {
+        return this.doPut('tm/getTmTrainingClassHist', params);
     }
 
     static factory($q, $http, restService) {
