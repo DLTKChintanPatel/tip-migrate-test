@@ -1,4 +1,4 @@
-// LINT_TAG 485D3D0B3D25C82C75FD910730717D47B2D8AFCC177E2891E202DA6B08CDCAE2
+// LINT_TAG 9F8B4AAAEF03AA8B78CDF1BAE2E6ED1C903343D3A40B2BE87EE2BADD91B4AAA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,7 +82,10 @@ public class DmTaskCodeDAO extends BaseDAO{
             String taskDesc,
             String taskPlanCompletion,
             String appliesToDM,
-            String rStatus) {
+            String rStatus,
+            String appliesToAPQ,
+            String header,
+            String riskAssesmentRequired) {
         
         //Session session = sessionFactory.getCurrentSession();
         Session session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
@@ -116,6 +119,19 @@ public class DmTaskCodeDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(appliesToDM)) {
             cr.add(Restrictions.eq("appliesToDM", appliesToDM));
         }
+
+        if (!StringHelper.isNullorEmpty((appliesToAPQ))) {
+            cr.add(Restrictions.eq("appliesToAPQ", appliesToAPQ));
+        }
+
+        if (!StringHelper.isNullorEmpty((header))) {
+            cr.add(Restrictions.eq("header", header));
+        }
+
+        if (!StringHelper.isNullorEmpty((riskAssesmentRequired))) {
+            cr.add(Restrictions.eq("riskAssesmentRequired", riskAssesmentRequired));
+        }
+
         cr.addOrder(Order.asc("taskCode"));
         }catch (Exception ex) {
             logger.error("Unable to load all fields from the database.", ex);

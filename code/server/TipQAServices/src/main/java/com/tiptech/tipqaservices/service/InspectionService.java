@@ -1,4 +1,4 @@
-// LINT_TAG 8E7F018E63C5E9A8620C52A020CBF941BFD7A5B84C316AC2102C71BB662B2C46
+// LINT_TAG F6CFE2CB412799B72876A6C47E5BA685C215121C0C5D35645B231843D15A8B78
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1760,6 +1760,8 @@ public class InspectionService {
         }
         ipNumResult.setMeasurementType( dto.getMeasurementType() );
         ipNumResult.setDisplayNumber( displayNum );
+        ipNumResult.setDataCollection(dto.getDataCollection());
+        ipNumResult.setDateCapture(dto.getDateCapture());
 
         if ( StringUtils.isNotEmpty(serial) ) {
             ipNumResult.setSerialNum( serial );
@@ -1986,6 +1988,9 @@ public class InspectionService {
                     inspectionCriteriaDTO.setMachineDataDeviceId(ipCriteria.getMachineDataDeviceId());
                     inspectionCriteriaDTO.setMachineDataRetrievalMethod(ipCriteria.getMachineDataRetrievalMethod());
                     inspectionCriteriaDTO.setReferenceLocation(ipCriteria.getReferenceLocation());
+                    inspectionCriteriaDTO.setValidateAlphanumVal(ipCriteria.getValidateAlphanumVal());
+                    inspectionCriteriaDTO.setAlphaNumericTarget(ipCriteria.getAlphaNumericTarget());
+                    inspectionCriteriaDTO.setConfigurationReportable(ipCriteria.getConfigurationReportable());
                 }
                 
             } else {  //Common Criteria. 
