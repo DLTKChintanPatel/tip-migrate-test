@@ -1,4 +1,4 @@
-// LINT_TAG D62D0F439086662E0900A03FEA17EF914F063D3147EE2E4F3568CB7AF8065949
+// LINT_TAG FEBD4139F3539EC7ECB3D9F53DDBDFA7466C524C1EA21DC14BE3A7069CC4FE62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -615,7 +615,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrder.setWorkOrderStatus(StringHelper.getStringValueFromQueryResult(queryResult[17], "REL"));
         stgWorkOrder.setWarehouse(Objects.toString(queryResult[23], null));
         stgWorkOrder.setWorkOrderType(StringHelper.getStringValueFromQueryResult(queryResult[25], "P"));
-        stgWorkOrder.setWorkOrderNoteMtsn(memoService.saveMemo("G", businessUnit, Objects.toString(queryResult[26]), 0L));
+        stgWorkOrder.setWorkOrderNoteMtsn(memoService.saveMemo("G", businessUnit, Objects.toString(queryResult[26], null), 0L));
     }
 
     public Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent

@@ -1,4 +1,4 @@
-// LINT_TAG 9215CAEE49ABB93AE8442A5A414AF5FD5D7851B03954B0D4402CC294F6635232
+// LINT_TAG 3A6073B51ADB5DAE77A94DA1B4507B116F3132852FC34B51912709C3CF2D26B9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -332,9 +332,9 @@ public class SecurityDAO extends BaseDAO {
      */
     public MenuAccessDataDTO getMenuAccess(List securityGroupList, String businessUnit, List<String> modules, List<Long> gtsnGroup) {
         if (modules == null || modules.isEmpty()) {
-            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA", 
-                    "NC", "RI", "SFE", "SN", "MD", 
-                    "AC", "SPC", "TM","TCM"));
+            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA",
+                    "NC", "RI", "SFE", "SN", "MD",
+                    "AC", "SPC", "TM","TCM", "APQ"));
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
@@ -1353,6 +1353,7 @@ public class SecurityDAO extends BaseDAO {
         modulePropertyMap.put("tmTrace", "TM");
         modulePropertyMap.put("mdAccess", "MD");
         modulePropertyMap.put("tcmAccess", "TCM");
+        modulePropertyMap.put("apqAccess", "APQ");
 
         return modulePropertyMap;
     }

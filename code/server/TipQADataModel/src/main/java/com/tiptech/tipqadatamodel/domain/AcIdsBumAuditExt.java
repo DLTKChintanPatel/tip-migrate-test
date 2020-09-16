@@ -1,4 +1,4 @@
-// LINT_TAG A224B6E206ACF64C699B59C3859CB230AE88B4119BAB9C38FD8FE9CC9CA75C05
+// LINT_TAG 7AF3687577676FA1FD1F6AE3722597D8480094E6B6C8BA2FB2CB48DD0FEA4CE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,11 +18,13 @@ public class AcIdsBumAuditExt extends DomainBase {
     private String mdAccess;
     private String tcmAccess;
     private String dmViewerOnly;
+    private String apqAccess;
 
     public AcIdsBumAuditExt() {
         super();
         this.mdAccess = "F";
         this.tcmAccess = "F";
+        this.apqAccess = "F";
         this.dmViewerOnly = "F";
     }
 
@@ -82,9 +84,17 @@ public class AcIdsBumAuditExt extends DomainBase {
         this.dmViewerOnly = dmViewerOnly;
     }
 
+    public String getApqAccess() {
+        return apqAccess;
+    }
+
+    public void setApqAccess(String apqAccess) {
+        this.apqAccess = apqAccess;
+    }
+
     @Override
     public String toString() {
-        return "AcIdsBumAuditExt{" + /*"acIdsBumAuditExtPk=" + acIdsBumAuditExtPk +*/ ", loginid=" + loginid + ", businessUnit=" + businessUnit + ", revision=" + revision + ", mdAccess=" + mdAccess + ", tcmAccess=" + tcmAccess + '}';
+        return "AcIdsBumAuditExt{" + /*"acIdsBumAuditExtPk=" + acIdsBumAuditExtPk +*/ ", loginid=" + loginid + ", businessUnit=" + businessUnit + ", revision=" + revision + ", mdAccess=" + mdAccess + ", tcmAccess=" + tcmAccess + ", apqAccess=" + apqAccess + '}';
     }
 
     @Override
@@ -95,6 +105,7 @@ public class AcIdsBumAuditExt extends DomainBase {
         hash = 53 * hash + (int) (this.revision ^ (this.revision >>> 32));
         hash = 53 * hash + Objects.hashCode(this.mdAccess);
         hash = 53 * hash + Objects.hashCode(this.tcmAccess);
+        hash = 53 * hash + Objects.hashCode(this.apqAccess);
         return hash;
     }
 
@@ -123,6 +134,9 @@ public class AcIdsBumAuditExt extends DomainBase {
             return false;
         }
         if (!Objects.equals(this.tcmAccess, other.tcmAccess)) {
+            return false;
+        }
+        if (!Objects.equals(this.apqAccess, other.apqAccess)) {
             return false;
         }
         return true;
