@@ -1,4 +1,4 @@
-// LINT_TAG 2DA38A2A5DB66C9ED9DBBE9F9D38E11B4F14FA5C6EE9ABD62541086012C27411
+// LINT_TAG 77640F00854AD230D041D4670BD073E0DEAD747EC91AE9768DE4B64CDC586494
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1104,11 +1104,15 @@ public class ItemDAO extends BaseDAO {
     }
 
     public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount) {
-        return findPartNumberList(buList, request, maxRecordCount, null);
+        return findPartNumberList(buList, request, maxRecordCount, null, sessionFactory.getCurrentSession());
+    }
+
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, String restrictSupplier) {
+        return findPartNumberList(buList, request, maxRecordCount, restrictSupplier, sessionFactory.getCurrentSession());
     }
 
     @Transactional
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, String restrictSupplier) {
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, String restrictSupplier, Session session) {
         String partNumber = request.getPartNumber();
         if(request.isIsTypeAhead()){
             partNumber = partNumber + "%";  //When using with auto complete text box
@@ -1118,7 +1122,6 @@ public class ItemDAO extends BaseDAO {
         String routeCode = request.getRouteCode();
         String altMfgPart = request.getAltMfgPart();
         
-        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GItemMaster.class);
         cr.add(Restrictions.in("businessUnit", buList));
 //        if (!isNullorEmpty(restrictSupplier)) {
