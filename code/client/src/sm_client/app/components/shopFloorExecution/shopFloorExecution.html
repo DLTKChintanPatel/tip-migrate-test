@@ -889,7 +889,7 @@
                     <div class="col-sm-5">
                         <label>{{vm.vari[0].UNASSIGNED}}</label>
                         <select style="width:100%" id="unassignedSerial" size="15" multiple >
-                            <option ng-repeat="options in vm.domain.serialNumbers" value="{{options}}" ng-class="{ 'red-bg' : vm.domain.scrapStatusBySerial[options] }" ng-disabled="vm.domain.scrapStatusBySerial[options]">{{options}}</option>
+                            <option ng-repeat="options in vm.domain.serialNumbers" value="{{options}}" ng-class="{ 'red-bg' : vm.domain.scrapStatusBySerial[options] || vm.domain.failedPreReleaseMaterialSerialNumbers[options] || vm.domain.failedOpSerialNumbers[options] || vm.domain.openNcSerialNumbers[options] }" ng-disabled="vm.domain.scrapStatusBySerial[options]">{{options}}</option>
                         </select>
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
@@ -919,7 +919,7 @@
                         <input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
                     </div>
                 </div>
-				<div class="red-color" ng-if="vm.hasDestroyedSerial">
+				<div class="red-color" ng-if="vm.hasDestroyedSerial && !(vm.domain.failedPreReleaseMaterialSerialNumbers.keys().length > 0 || vm.domain.failedOpSerialNumbers.keys().length > 0 || vm.domain.openNcSerialNumbers.keys().length > 0)">
                     <label>{{vm.vari[0].RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
                 </div>
             </div>
