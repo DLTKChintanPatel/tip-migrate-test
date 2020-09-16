@@ -1,4 +1,4 @@
-// LINT_TAG 905A37BB1013A5CAD92535419F1D7A63F6A0B3DE5581A233E330C37B6EF2C44A
+// LINT_TAG 1EED4BABF2142E7B9B1F8E9656EA4F74880A8D33525E7E81AF67570BE4CFD1FF
 'use strict';
 import $log from 'hlog';
 
@@ -40,15 +40,16 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
     }
 
     openAssetFindForm(dataField) {
+        angular.element("#assetNumberQuery").modal("show");
         let gtData = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
-            "calStandard": true,
-            "readOnly":    false
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "stockRoomList": this.userData.gtData.stockRoomList,
+            "calStandard":   true,
+            "readOnly":      true
         };
         openAssetNumberFindForm(this, false, gtData, null);
         this.assetNumberFindFormDataField = dataField;
-        angular.element('#assetNumberQuery').modal('show');
     }
 
     assetNumberFindFormGridClickOK(assetNumberObj) {
