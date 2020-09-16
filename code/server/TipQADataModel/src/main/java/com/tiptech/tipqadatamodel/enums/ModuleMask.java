@@ -1,4 +1,4 @@
-// LINT_TAG 232B011B3A46E49140585E719FD2A2B9C657E0A07B1A884AA99B8C7330856A41
+// LINT_TAG C389014F091EA67B5FB3CDE412F667C2707C92CA76E6A187358145657677DD34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,8 +25,9 @@ public enum ModuleMask {
     SPR (0x200000, "SOFTWARE_PROBLEM_REPORTING"),
     SR  (0x400000, "SUPPLIER_RATING"),
     TM  (0x800000, "TRAINING_MANAGEMENT"),
-    TCM  (0x1000000, "TEMPERATURE_CONTROLLED_MATERIAL");
-    
+    TCM  (0x1000000, "TEMPERATURE_CONTROLLED_MATERIAL"),
+    APQ  (0x2000000, "ADVANCE_PRODUCT_QUALITY");
+
     private long mask;
     private String displayKey;
     

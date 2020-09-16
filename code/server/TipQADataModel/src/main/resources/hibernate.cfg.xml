@@ -843,5 +843,13 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GUiAssetSpecData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnAssetCustomData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrCustomData.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqRecord.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqRecordHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqType.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqTypeHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqMemoText.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqMemoHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqCritAttach.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
