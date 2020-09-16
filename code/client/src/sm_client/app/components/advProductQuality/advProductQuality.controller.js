@@ -1,7 +1,7 @@
-// LINT_TAG DB09945A07BA95D9A0BA4E9125547C6AD04FAE405F7074A38BBAA393E935B858
+// LINT_TAG 18FAA255A712E3C56FBF0E4E57B5A37F0F2FC41BC48EF5F02BADC67D773DD1C6
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
-
+import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 class AdvProductQualityController extends ComponentController {
     constructor ( name, dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super( name, dataService, $state, $q, $scope, advProductQualityDomain);
@@ -44,6 +44,19 @@ class AdvProductQualityController extends ComponentController {
         }
     }
 
+    updateCustomElementsValidations(self) {
+        if (self.lookUpUIElementById) {
+            for (let key in self.lookUpUIElementById) {
+                if (self.lookUpUIElementById[key].isCustomElement) {
+                    if (self.lookUpUIElementById[key].isRequired != self.lookUpUIElementById[key].forceRequired) {
+                        self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
+                        self.isCustomElementUpdated = true;
+                    }
+                }
+            }
+        }
+    }
+
     /**Call this function for each custom element */
     prepareElementToDisplay(elementToView, isReadOnly) {
         elementToView.id = elementToView.elementId;
@@ -53,6 +66,14 @@ class AdvProductQualityController extends ComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        if (this.isFromUIConfig) {
+            elementToView.isRequiredIconVisible = true;
+            elementToView.forceRequired = elementToView.isRequired;
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateApqType(this);
+            };
+        }
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }

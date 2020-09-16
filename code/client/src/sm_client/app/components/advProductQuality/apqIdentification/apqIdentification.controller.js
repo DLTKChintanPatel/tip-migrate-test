@@ -1,4 +1,4 @@
-// LINT_TAG 3330FB6B70E17A15FD6DBCFEE7E7075DA4913B1076FEA0D9783C5078F4FDB943
+// LINT_TAG CE1AD084242F4C8FE4F18E71E224F305D447E06CA8A95D62584A44395B589EA2
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -111,7 +111,7 @@ class ApqIdentificationController extends AdvProductQualityController {
     updateApqType(scope) {
         let self = scope;
         if (self.userData.isWebAdmin) {
-            // self.updateCustomElementsValidations(self);
+            self.updateCustomElementsValidations(self);
             self.apqTypeDomain.recordEdited = true;
             self.apqTypeDomain.saveDataDisable = false;
             self.domain.apqType.lockPoFld = self.lookUpUIElementById.apqPo.isLocked ? "T" : "F";
@@ -181,11 +181,11 @@ class ApqIdentificationController extends AdvProductQualityController {
         let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView, this.standardView ]);
         let viewList = [ 'adminDrawerView', 'partView', 'criticalView', 'standardView' ];
         viewList.forEach(item => {
-            this.mergeUiLayout(item, allSavedElements, allDefaultElements);
+            this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
     }
 
-    mergeUiLayout(viewName, allSavedElements, allDefaultElements) {
+    mergeUiLayout(viewName, uiLayoutObj, allSavedElements, allDefaultElements) {
         if (uiLayoutObj[viewName]) {
             this[viewName] = super.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
         }
