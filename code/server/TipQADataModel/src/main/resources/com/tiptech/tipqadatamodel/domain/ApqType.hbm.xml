@@ -416,7 +416,25 @@
                 <comment>Revised By: The Login ID of the person who made the revision.</comment>
             </column>
         </property>
-
+        <property name="autoAssignAuthorWa" type="string">
+            <column length="1" name="AUTO_ASSIGN_AUTHOR_WA" not-null="true">
+                <comment>The parameter indicates if the document will be automatically assigned to the Author at a status of WA.</comment>
+            </column>
+        </property>
+        <property name="autoAssignAuthorWcl" type="string">
+            <column length="1" name="AUTO_ASSIGN_AUTHOR_WCL" not-null="true">
+                <comment>The parameter indicates if the document will be automatically assigned to the Author at a status of WCL.</comment>
+            </column>
+        </property>
+        <property name="typeOrder" type="java.lang.Long">
+            <column name="TYPE_ORDER" precision="10" scale="0">
+                <comment>Display Order (Global): The display order field is used to indicate the sequencial listing of the data element that will be presented to the
+                    user</comment>
+            </column>
+        </property>
+        <property name="useEmailForApq" type="string">
+            <column name="USE_EMAIL_FOR_APQ" length="1" not-null="true"/>
+        </property>
     </class>
 
     <database-object>
