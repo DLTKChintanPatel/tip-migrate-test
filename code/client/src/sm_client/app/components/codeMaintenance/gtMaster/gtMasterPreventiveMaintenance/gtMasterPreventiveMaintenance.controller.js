@@ -1,4 +1,4 @@
-// LINT_TAG 69B006384827B9C37092FEF466786A1B356EF21B6BD59F5D947254F8CBAAA9FD
+// LINT_TAG 317E28A05281424A9F6FC52A808B483C8EB4A0EB5BADCD13075FA7A60E18E88B
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -517,7 +517,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             } else if (e.dataField == "pmIntervalFrequency") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.pmIntervalFrequency = args.value;
-                    e.row.data.pmIntervalsDue = args.value;
+                    e.row.data.pmIntervalsDue = args.value + e.rowdata.pmFrequency;
                     self.dataModified();
                 };
             } else if (e.dataField == "pmIntervalsDue") {

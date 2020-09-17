@@ -1,4 +1,4 @@
-// LINT_TAG 7D5D6FF65FE75EF70E1AC2D009CD853C156C49FE773963A1CDB7F62F740A2EAB
+// LINT_TAG 56F384402788B36A5137B27E177878F23ECBE7A487AF9C899944720E757C0051
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -50,12 +50,13 @@ class RiMaintenanceSerialNumberController extends RiMaintenanceController {
 
     addSerialsFromFile () {
         this.invalidSerialRange = false;
+        let lotQty = this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.lotQty : this.domain.currentSelectedRI.lotQty;
         this.getSerialsFromFile().then((serials) => {
             if (serials.length) {
                 let params = {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": this.RISerialData.map(item => item.beginningSn),
-                    "quantity":              this.domain.currentSelectedRI.lotQty,
+                    "quantity":              lotQty,
                     "serialPattern":         this.serialNumberParams.serialPattern,
                     "moduleType":            'RI',
                     "partNumber":            this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.partNumber : this.domain.currentSelectedRI.partNumber,
@@ -109,11 +110,12 @@ class RiMaintenanceSerialNumberController extends RiMaintenanceController {
 
     generateSerialNums() {
         // TODO:
+        let lotQty = this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.lotQty : this.domain.currentSelectedRI.lotQty;
         let params = {
             "serialPattern":  this.serialNumberParams.serialPattern,
             "startingSerial": this.serialNumberParams.startSerialNum,
             "endingSerial":   this.serialNumberParams.endSerialNum,
-            "quantity":       this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.lotQty : this.domain.currentSelectedRI.lotQty,
+            "quantity":       lotQty,
             "moduleType":     "RI",
             "checkDupPnSn":   this.domain.riSetup.checkDupPnSn,
             "businessUnit":   this.domain.currentSelectedRI.businessUnit
@@ -161,15 +163,20 @@ class RiMaintenanceSerialNumberController extends RiMaintenanceController {
                 }
             } else {
                 let serialsList = data.data.serialNumbers;
-                this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
-                    return {
-                        "beginningSn":  row,
-                        "endingSn":     this.serialNumberParams.endingSerial,
-                        "businessUnit": this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.businessUnit : this.domain.currentSelectedRI.businessUnit
-                    };
-                }));
-                this.serialNumberParams.numberOfSn = this.RISerialData.length;
-                this.invalidInput = false;
+                if (serialsList.length + this.serialNumberParams.numberOfSn <= lotQty) {
+                    this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
+                        return {
+                            "beginningSn":  row,
+                            "endingSn":     this.serialNumberParams.endingSerial,
+                            "businessUnit": this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.businessUnit : this.domain.currentSelectedRI.businessUnit
+                        };
+                    }));
+                    this.serialNumberParams.numberOfSn = this.RISerialData.length;
+                    this.invalidInput = false;
+                } else {
+                    this.invalidSerialRange = true;
+                    this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
+                }
             }
         });
     }

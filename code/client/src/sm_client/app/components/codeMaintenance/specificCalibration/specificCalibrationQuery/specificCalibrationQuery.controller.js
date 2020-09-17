@@ -1,4 +1,4 @@
-// LINT_TAG D26EE0C93927200F1AFF67D60ACE8E4C00649633D00D677A916180B05675AADA
+// LINT_TAG C9280EA561DE6282B61507447B45FEFDAFB57311E4EEC3A1FA960A03A19877B
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -148,11 +148,12 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
     }
 
     openAssetFindFormQuery() {
-        angular.element('#assetNumberQuery').modal('show');
+        angular.element("#assetNumberQuery").modal("show");
         let gtData = {
-            "gtype":     this.userData.gtData.gtype,
-            "stockRoom": this.userData.gtData.stockRoom,
-            "readOnly":  false
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "stockRoomList": this.userData.gtData.stockRoomList,
+            "readOnly":      true
         };
         openAssetNumberFindForm(this, false, gtData, null);
     }
