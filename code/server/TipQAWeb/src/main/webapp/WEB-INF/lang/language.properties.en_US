@@ -9743,6 +9743,12 @@ VALIDATE = Validate
 ALPHA_NUMERIC_TARGET = Alpha-Numeric Target
 CONFIGURATION_REPORTABLE = Configuration Reportable
 DATA_COLLECTION = Data Collection
+<<<<<<< HEAD
+=======
+SHOW_PROCESSING = Show Processing
+ADV_PRODUCT_QUALITY = Adv Product Quality
+APQ_NUMBER = APQ Number
+>>>>>>> enosis/APQ/TWJ-1742
 DATA_CAPTURE_REVISION = Data Capture Revision
 ADVANCE_PRODUCT_QUALITY_PLANNING = Advance Product Quality Planning
 ADV_PRODUCT_QUALITY = Adv. Product Quality
@@ -9757,3 +9763,13 @@ SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY = Serial Numbers m
 SHOW_PROCESSING = Show Processing
 ADV_PRODUCT_QUALITY = Adv Product Quality
 APQ_NUMBER = APQ Number
+APQ_TYPE = APQ Type
+APQ_TYPE_SETUP = APQ Type Setup
+APQ_TYPE_LIST = APQ Type List
+ENTER_APQ_TYPE = Enter a APQ Type
+PROCESS_REPORT = Process Report
+WP_ONLY = WP
+SEND_EMAILS_WITH_APQ_REASSIGNMENTS = Send Emails with APQ Reassignments
+WP_STAR = WP*
+ESCALATATION_TEMPLATE = Escalation Template
+FIELD_ALSO_APPLIES_TO_APQ_TASK_PLANNING_ESCALATION = * \= Field also applies to APQ Task Planning Escalation

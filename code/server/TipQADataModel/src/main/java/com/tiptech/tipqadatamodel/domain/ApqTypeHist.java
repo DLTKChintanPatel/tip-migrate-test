@@ -1,11 +1,17 @@
-// LINT_TAG 30F5AC43478B2466ECF15A7498745A8DFA18379CB99E4AED43A912788344ADD6
+// LINT_TAG 5F6FBC560B0923252229E3B173082025AAA55FF922E3C79C233A386976C063FD
 
 package com.tiptech.tipqadatamodel.domain;
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.util.Date;
 
 public class ApqTypeHist extends DomainBase {
+    private long apqTypePk;
     private String type;
     private long typeRev;
     private String typeDesc;
@@ -65,11 +71,24 @@ public class ApqTypeHist extends DomainBase {
     private String customerNumberValidate;
     private String programValidate;
     private String ownerValidate;
-    private long apqTypePk;
-    private long apqTypeHistPk;
     private String businessUnit;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private String whoModified;
+    private Long typeOrder;
+    private String autoAssignAuthorWa;
+    private String autoAssignAuthorWcl;
+    private String useEmailForApq;
+    private long apqTypeHistPk;
+
+    public long getApqTypePk() {
+        return apqTypePk;
+    }
+
+    public void setApqTypePk(long apqTypePk) {
+        this.apqTypePk = apqTypePk;
+    }
 
     public String getType() {
         return type;
@@ -543,22 +562,6 @@ public class ApqTypeHist extends DomainBase {
         this.ownerValidate = ownerValidate;
     }
 
-    public long getApqTypePk() {
-        return apqTypePk;
-    }
-
-    public void setApqTypePk(long apqTypePk) {
-        this.apqTypePk = apqTypePk;
-    }
-
-    public long getApqTypeHistPk() {
-        return apqTypeHistPk;
-    }
-
-    public void setApqTypeHistPk(long apqTypeHistPk) {
-        this.apqTypeHistPk = apqTypeHistPk;
-    }
-
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -581,5 +584,45 @@ public class ApqTypeHist extends DomainBase {
 
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
+    }
+
+    public Long getTypeOrder() {
+        return typeOrder;
+    }
+
+    public void setTypeOrder(Long typeOrder) {
+        this.typeOrder = typeOrder;
+    }
+
+    public String getAutoAssignAuthorWa() {
+        return autoAssignAuthorWa;
+    }
+
+    public void setAutoAssignAuthorWa(String autoAssignAuthorWa) {
+        this.autoAssignAuthorWa = autoAssignAuthorWa;
+    }
+
+    public String getAutoAssignAuthorWcl() {
+        return autoAssignAuthorWcl;
+    }
+
+    public void setAutoAssignAuthorWcl(String autoAssignAuthorWcl) {
+        this.autoAssignAuthorWcl = autoAssignAuthorWcl;
+    }
+
+    public String getUseEmailForApq() {
+        return useEmailForApq;
+    }
+
+    public void setUseEmailForApq(String useEmailForApq) {
+        this.useEmailForApq = useEmailForApq;
+    }
+
+    public long getApqTypeHistPk() {
+        return apqTypeHistPk;
+    }
+
+    public void setApqTypeHistPk(long apqTypeHistPk) {
+        this.apqTypeHistPk = apqTypeHistPk;
     }
 }
