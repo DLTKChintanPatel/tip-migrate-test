@@ -1,4 +1,4 @@
-// LINT_TAG D82B4789CB7FE7F5E618507892E4AE9F56B193B97E2E465445EE3B28FE8C0687
+// LINT_TAG 8D2761CB907A99ED056349A7DBC0E87CF5C50A1E6A7C0B30BB5A09808DC01F1A
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../gageRR.controller';
@@ -119,7 +119,13 @@ class GageRRQueryController extends GageRRController {
 
     openAssetNumberFindFormModal() {
         angular.element("#assetNumberQuery").modal("show");
-        openAssetNumberFindForm(this, false, null, null);
+        let gtData = {
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "stockRoomList": this.userData.gtData.stockRoomList,
+            "readOnly":      true
+        };
+        openAssetNumberFindForm(this, false, gtData, null);
     }
 
     assetNumberFindFormGridClickOK(selectedRows) {

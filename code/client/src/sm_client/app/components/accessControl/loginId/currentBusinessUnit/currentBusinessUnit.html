@@ -146,6 +146,13 @@
                             ng-focus="vm.helpModalListener('TCM', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:20')" ></div>
                             <label>TCM</label>
                         </div>
+                        <div class="col-sm-2 col-md-2">
+                            <!-- TODO: Need to update licenseInfo for APQ -->
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.licenseInfo.tcm'}}" ng-change="vm.currentBusinessUnitDataChanged()"
+                            ng-model="vm.domain.currentBusinessUnitDetail.apqAccessValue"
+                            ng-focus="vm.helpModalListener('APQ', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:20')" ></div>
+                            <label>APQ</label>
+                        </div>
                     </div>
                 </div>
             </div>
