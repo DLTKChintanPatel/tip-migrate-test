@@ -134,5 +134,6 @@ Insert into Q_CHOICE (OP_ID,Q_ORDER,Q_VALUE,DISPLAY_KEY) values ('299',2,'I','IN
 Insert into Q_CHOICE (OP_ID,Q_ORDER,Q_VALUE,DISPLAY_KEY) values ('302',1,'IN','IN');
 Insert into Q_CHOICE (OP_ID,Q_ORDER,Q_VALUE,DISPLAY_KEY) values ('302',2,'OUT','OUT');
 Insert into Q_CHOICE (OP_ID,Q_ORDER,Q_VALUE,DISPLAY_KEY) values ('172',7,'VD','VD');
+delete from Q_CHOICE where OP_ID = 264 and Q_VALUE = 'WC';
 Commit;
 Exit;
