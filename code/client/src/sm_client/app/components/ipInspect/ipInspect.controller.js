@@ -1,4 +1,4 @@
-// LINT_TAG E64FE23F7968B130C6B388BFD3DA59917D55F33F0C8C572059062BADBF9D4086
+// LINT_TAG 948C9455CA1351A1D97CB3A3D0E828468D62CD914BB76915D84667439509E81E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1159,11 +1159,26 @@ class IpInspectController extends ComponentController {
                             let warningMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
+                    } else if (data.message == "TRACEABLE_WARNING") {
+                        let ipType = this.getIPType( this.newRec.typeCode );
+                        let validationType = "P";
+                        if (ipType.ipTypeExt) {
+                            validationType = ipType.ipTypeExt.invokeTraceabilityControlIp;
+                        }
+                        if (validationType == "P") {
+                            let warningMessage = data.traceableWarningMessage;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.setIpInspectYesNoMessage(data.traceableWarningMessage);
+                            this.ynSelect = "traceableWarn";
+                            angular.element( '#warningMessYesNo' ).modal( 'show' );
+                        }
                     } else {
                         self.setLookupObj( self.lookUpCreateElementById );
                         self.handleValidationErrors( data.message );
                     }
                 } else {
+                    this.domain.ipDto.userAcceptedWarnings = [];
                     angular.element( "#ipCreateModal" ).modal( "hide" );
                     if (data.ipRec) {
                         let idx = -1;
@@ -1327,6 +1342,10 @@ class IpInspectController extends ComponentController {
                 this.domain.ipDto.faiIpsn = this.faiRecs[0].ipsn;
                 this.newRec.iptype = 'F';
                 this.headerText ();
+                break;
+            case "traceableWarn":
+                this.domain.ipDto.userAcceptedWarnings.push("TRACEABLE_WARNING");
+                this.continueSaveNewIpRecord();
                 break;
             default: {
                 var self = this;
