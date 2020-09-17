@@ -1,4 +1,4 @@
-// LINT_TAG F30E4244E8B0562841C374E5827FB2E3FB9B4CF6D32906E25D373730026906E0
+// LINT_TAG 6A40632ADC347D649DD7599F25379F02FF7459D7FCE0A68486EEEAAF552ADD03
 'use strict';
 
 class genericNotificationTemplateService {
@@ -195,7 +195,11 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'Supplier Number', 'displayValue': 'Supplier Number' },
                 { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
                 { 'displayKey': 'PO Number', 'displayValue': 'PO Number' },
-                { 'displayKey': 'Project', 'displayValue': 'Project' }
+                { 'displayKey': 'Project', 'displayValue': 'Project' },
+                { 'displayKey': 'Owner', 'displayValue': 'Owner' },
+                { 'displayKey': 'Date Due', 'displayValue': 'Date Due' },
+                { 'displayKey': 'Date Extended', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'Category Code', 'displayValue': 'Category Code' }
             ];
         }
         return [];
