@@ -1,4 +1,4 @@
-// LINT_TAG 39FA2626BF69921B79FF8778B1614A0D6E8092BC436DDDAFB6808312A777F4C4
+// LINT_TAG A735693F70C0BF40018707FF5B9568C1419F3958EA79BC5B9E81BC624BA3EB5F
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -305,14 +305,19 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
                 }
             } else {
                 let serialsList = data.data.serialNumbers;
-                this.rangeGridData = this.rangeGridData.concat(serialsList.map(row => {
-                    return {
-                        "beginningSn": this.serialNumberParams.endingSerial,
-                        "serialNum":   row,
-                    };
-                }));
-                this.serialNumberParams.numberOfSn = this.rangeGridData.length;
-                this.invalidInput = false;
+                if (serialsList.length + this.serialNumberParams.numberOfSn <= this.domain.inspectDetails.ipRec.lotQty) {
+                    this.rangeGridData = this.rangeGridData.concat(serialsList.map(row => {
+                        return {
+                            "beginningSn": this.serialNumberParams.endingSerial,
+                            "serialNum":   row,
+                        };
+                    }));
+                    this.serialNumberParams.numberOfSn = this.rangeGridData.length;
+                    this.invalidInput = false;
+                } else {
+                    this.invalidSerialRange = true;
+                    this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
+                }
             }
         });
     }

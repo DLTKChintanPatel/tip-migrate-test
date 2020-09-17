@@ -1,4 +1,4 @@
-// LINT_TAG 2520A6AEDA33AC921967661FE2231F1989F68A805F565E10B65226BAE35FCF7C
+// LINT_TAG 6A40632ADC347D649DD7599F25379F02FF7459D7FCE0A68486EEEAAF552ADD03
 'use strict';
 
 class genericNotificationTemplateService {
@@ -184,6 +184,22 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'Removed Data', 'displayValue': 'Removed Data' },
                 { 'displayKey': 'Sysdate', 'displayValue': 'Sysdate' },
                 { 'displayKey': 'Current User', 'displayValue': 'Current User' }
+            ];
+        }
+        if (moduleType == 'APQ') {
+            return [
+                { 'displayKey': 'APQ Number', 'displayValue': 'APQ Number' },
+                { 'displayKey': 'APQ Type', 'displayValue': 'APQ Type' },
+                { 'displayKey': 'APQ Status', 'displayValue': 'APQ Status' },
+                { 'displayKey': 'Date Created', 'displayValue': 'Date Created' },
+                { 'displayKey': 'Supplier Number', 'displayValue': 'Supplier Number' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'PO Number', 'displayValue': 'PO Number' },
+                { 'displayKey': 'Project', 'displayValue': 'Project' },
+                { 'displayKey': 'Owner', 'displayValue': 'Owner' },
+                { 'displayKey': 'Date Due', 'displayValue': 'Date Due' },
+                { 'displayKey': 'Date Extended', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'Category Code', 'displayValue': 'Category Code' }
             ];
         }
         return [];

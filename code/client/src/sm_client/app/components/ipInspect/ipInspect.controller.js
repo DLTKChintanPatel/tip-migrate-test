@@ -1,4 +1,4 @@
-// LINT_TAG 218762CAA83FE643BC038C9C675A113CD5D553C9ACDFA67D44E1277AF55301EB
+// LINT_TAG 272C6E3FA8C0E303D41494649867402BD546A4589B9B8AB194F636CF83E4DD50
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -55,6 +55,7 @@ class IpInspectController extends ComponentController {
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = false;
         this.workOrderLotInteg = false;
+        this.showLimitedRecord = true;
         this.aa = true;
         $log.info( "IPAccess: ", this.domain.IPAccess );
 
@@ -1005,7 +1006,24 @@ class IpInspectController extends ComponentController {
         }
         self.ipInspectGridConfig = self.getIpGridConfig( self.getIPInspectGridColumns( self.vari[0] ) );
         self.ncGridConfig = self.getNcGridConfig( self.getNCGridColumns( self.vari[0] ) );
+        this.loadNcIpHistoryData(true, self);
+    }
 
+    getAllHistory(self) {
+        this.showLimitedRecord = false;
+        this.loadNcIpHistoryData(this.showLimitedRecord, self);
+    }
+
+    getLimitedHistory(self) {
+        this.showLimitedRecord = true;
+        this.loadNcIpHistoryData(this.showLimitedRecord, self);
+    }
+
+    loadNcIpHistoryData(showLimitedRecord, self) {
+        let promises = [];
+        this.ipInspectGridData = [];
+        this.ncGridData = [];
+        let ncStatus = showLimitedRecord ? null : 'CLS';
         let partNumber = null;
         if (self.newRec && self.newRec.partNumber) {
             partNumber = self.newRec.partNumber;
@@ -1014,9 +1032,6 @@ class IpInspectController extends ComponentController {
         }  else if (this.domain.ipSelectRow && this.domain.ipSelectRow.partNumber) {
             partNumber = this.domain.ipSelectRow.partNumber;
         }
-        let promises = [];
-        this.ipInspectGridData = [];
-        this.ncGridData = [];
 
         if (partNumber) {
             if ( this.displayIPInspectList ) {
@@ -1027,7 +1042,7 @@ class IpInspectController extends ComponentController {
                 promises.push(prom);
             }
             if ( this.displayNCList ) {
-                let prom = this.dataService.getNCListForPartNumber( partNumber ).then( data1 => {
+                let prom = this.dataService.getNCListForPartNumber( partNumber, showLimitedRecord, ncStatus ).then( data1 => {
                     self.ncGridData = data1.data.nonconformanceList;
                     $log.info("ncGridData", self.ncGridData);
                 });
@@ -1036,7 +1051,7 @@ class IpInspectController extends ComponentController {
             Promise.all(promises).then( () => {
                 if ( self.displayIPInspectList || self.displayNCList ) {
                     angular.element( "#historyModal" ).modal( "show" );
-                //self.refreshHistoryGrids(self);
+                    // self.refreshHistoryGrids(self);
                 } else {
                     self.navigateToTab();
                 }
@@ -1159,11 +1174,26 @@ class IpInspectController extends ComponentController {
                             let warningMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
+                    } else if (data.message == "TRACEABLE_WARNING") {
+                        let ipType = this.getIPType( this.newRec.typeCode );
+                        let validationType = "P";
+                        if (ipType.ipTypeExt) {
+                            validationType = ipType.ipTypeExt.invokeTraceabilityControlIp;
+                        }
+                        if (validationType == "P") {
+                            let warningMessage = data.traceableWarningMessage;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.setIpInspectYesNoMessage(data.traceableWarningMessage);
+                            this.ynSelect = "traceableWarn";
+                            angular.element( '#warningMessYesNo' ).modal( 'show' );
+                        }
                     } else {
                         self.setLookupObj( self.lookUpCreateElementById );
                         self.handleValidationErrors( data.message );
                     }
                 } else {
+                    this.domain.ipDto.userAcceptedWarnings = [];
                     angular.element( "#ipCreateModal" ).modal( "hide" );
                     if (data.ipRec) {
                         let idx = -1;
@@ -1327,6 +1357,10 @@ class IpInspectController extends ComponentController {
                 this.domain.ipDto.faiIpsn = this.faiRecs[0].ipsn;
                 this.newRec.iptype = 'F';
                 this.headerText ();
+                break;
+            case "traceableWarn":
+                this.domain.ipDto.userAcceptedWarnings.push("TRACEABLE_WARNING");
+                this.continueSaveNewIpRecord();
                 break;
             default: {
                 var self = this;
@@ -3324,17 +3358,22 @@ class IpInspectController extends ComponentController {
                         this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
-                let serialNum = '';
-                for (let i = 0; i < data.data.serialNumbers.length; i++) {
-                    serialNum = data.data.serialNumbers[i];
-                    let serialNumObj = {
-                        "serialNum": serialNum
-                    };
-                    serialsList.push(serialNumObj);
-                    this.disOkRemoveSerialBtn = false;
+                if (data.data.serialNumbers.length + this.numberOfSn <= this.newRec.lotQty) {
+                    let serialNum = '';
+                    for (let i = 0; i < data.data.serialNumbers.length; i++) {
+                        serialNum = data.data.serialNumbers[i];
+                        let serialNumObj = {
+                            "serialNum": serialNum
+                        };
+                        serialsList.push(serialNumObj);
+                        this.disOkRemoveSerialBtn = false;
+                    }
+                    this.traceBySerialGridData = angular.copy(serialsList);
+                    this.numberOfSn = this.traceBySerialGridData.length;
+                } else {
+                    this.invalidSerialRange = true;
+                    this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
                 }
-                this.traceBySerialGridData = angular.copy(serialsList);
-                this.numberOfSn = this.traceBySerialGridData.length;
             }
         });
     }
