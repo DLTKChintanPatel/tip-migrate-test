@@ -9755,3 +9755,6 @@ UNABLE_TO_COMPLETE_OPEN_NC_SERIAL_NUMBERS = Unable to complete Serial Numbers (%
 TRAINING_CLASS_AUDIT_TRAIL = Training Class Audit Trail
 SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY = Serial Numbers must be less than or equal to the Lot Quantity
 INVOKE_TRACEABILITY_CONTROL_IP = Invoke Traceability Control in In-Process Inspection
+ALL_HISTORY = All History
+LIMIT_HISTORY = Limit History
+OPEN_CLOSED_HISTORY_RECORDS = The following is History of all Open and Closed Records within the past 365 days

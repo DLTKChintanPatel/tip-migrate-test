@@ -1,3 +1,4 @@
+// LINT_TAG 6518C7DE472676FACDBC838651C8E5C2A37B880773625CE9737CB7C5441900A3
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
 
@@ -17,6 +18,8 @@ public class NonconformanceListRequestDTO extends BaseDTO {
     private Long ipsn;
     private List<String> serialsList;
     private String serialNumber;
+    private boolean showLimitedRecord;
+    private String ncStatus;
 
     public String getAtRework() {
         return atRework;        
@@ -126,6 +129,20 @@ public class NonconformanceListRequestDTO extends BaseDTO {
     public void setSerialNumber(String serialNumber) {
         this.serialNumber = serialNumber;
     }
-    
-    
+
+    public boolean isShowLimitedRecord() {
+        return showLimitedRecord;
+    }
+
+    public void setShowLimitedRecord(boolean showLimitedRecord) {
+        this.showLimitedRecord = showLimitedRecord;
+    }
+
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
+    }
 }
