@@ -36,7 +36,7 @@
                         <label>{{vm.vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.revDateText" readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.dateModified" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-2">
                         <button class="btn btn-default" ng-hide="vm.domain.showHistory" ng-disabled="vm.domain.relationDataEdited || vm.domain.recordEdited" title="{{vm.vari[0].HISTORY}}" ng-click="vm.toggleHistory()">{{vm.vari[0].HISTORY}}</button>
@@ -47,12 +47,12 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.enablePrevRecord()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.enablePrevRecord()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.enableNextRecord()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.enableNextRecord()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.domain.showHistory" ng-click="vm.createNewApqType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory || vm.domain.apqTypeGridResults.length == 0" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>        
             </div>
@@ -79,11 +79,11 @@
             </li>
             <li role="presentation" ui-sref-active="active">
                 <a id="nav_tab_apq_type_relations" ng-attr-title="{{vm.vari[0].CA_TYPE_RELATIONS}}" class="inner_tab wrap-label" ui-sref="app.apqtype.apqtyperelations.apqtyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].CA_TYPE_RELATIONS}}
+                    {{vm.vari[0].APQ_TYPE_RELATIONS}}
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_apq_notifications" ng-attr-title="{{vm.vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" ui-sref="app.apqtype.apqtypenotifications.notifications" aria-controls="tab_disposition" role="tab">
+                <a id="nav_tab_apq_notifications" ng-attr-title="{{vm.vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" ui-sref="app.apqtype.apqtypenotifications.apqnotification" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].NOTIFICATIONS}}
                 </a>
             </li>

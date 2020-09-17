@@ -1,4 +1,4 @@
-// LINT_TAG 43CA3D877628E58D299548E4EE37B3F1969FAE6C90EDD6FAE27EB25BF391C092
+// LINT_TAG A0D12B637D47F51955A5C853AC89562C57A620444C0C2836E025436E289FBCD9
 'use strict';
 
 import ApqTypeController from '../apqType.controller';
@@ -12,7 +12,7 @@ class ApqTypeListController extends ApqTypeController {
         this.apqTypeListService = apqTypeListService;
         this.apqTypeListGridContainer = this.enums.APQ_TYPE_LIST_GRID_CONTAINER;
         this.apqTypeListGenericName = this.enums.APQ_TYPE_LIST_GRID_GENERIC_NAME;
-        this.domain.createMapSource();
+        this.apqTypeListCurrentGridConfig = this.getApqTypeListCurrentGridConfig(this);
         this.loadData();
         let self = this;
 
@@ -21,32 +21,36 @@ class ApqTypeListController extends ApqTypeController {
         });
 
         this.scope.$on('APQ_SHOW_HISTORY_CHANGED', (event, arg) => {
+            self.domain.createMapSource();
             getGridInstance(this.apqTypeListGridContainer).refresh();
         });
     }
 
     loadData() {
-        this.apqTypeListCurrentGridConfig = this.getApqTypeListCurrentGridConfig(this);
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.apqTypeListService.getApqTypeList(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.apqTypeList) {
-                    // TODO: Check date type issue.
-                    // let dateModifiedData = data.apqTypeList.map(row => {
-                    //     this.domain.convertDataForUi(row);
-                    //     return row;
-                    // });
-                    this.domain.apqTypeGridOriginalData = data.apqTypeList;
+        if (this.domain.apqTypeGridData.length == 0 && !this.domain.showHistory) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.apqTypeListService.getApqTypeList(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.apqTypeGridData = [];
+                    if (data.apqTypeList) {
+                        let dateModifiedData = data.apqTypeList.map(row => {
+                            this.convertDataForUi(row);
+                            row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
+                            return row;
+                        });
+                        this.domain.apqTypeGridOriginalData = angular.copy(dateModifiedData);
+                        this.domain.apqTypeGridData = angular.copy(dateModifiedData);
+                        this.domain.createMapSource();
+                    } else {
+                        this.domain.apqTypeGridData = [];
+                    }
+                    this.domain.firstLoad = true;
                 }
-                this.domain.firstLoad = true;
-            }
-        });
+            });
+        }
     }
 
     getApqTypeListCurrentGridConfig(self) {
@@ -75,13 +79,12 @@ class ApqTypeListController extends ApqTypeController {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
-                    self.apqTypeRowData = e.component.getSelectedRowsData(0)[0];
+                    let apqTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.apqTypeRowData) {
-                        this.domain.currentSelectedRecord = self.apqTypeRowData;
-                        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                        self.setRecord(apqTypeRowData);
                     }
                 } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
+                    self.changeSelectedRow();
                 }
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
@@ -103,18 +106,17 @@ class ApqTypeListController extends ApqTypeController {
                 }
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(this, this.apqTypeListGridContainer, this.apqTypeListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.apqTypeListGridContainer, self.apqTypeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, this, this.apqTypeListGridContainer, this.apqTypeListGenericName, this.apqTypeListCurrentGridConfig, this.vari[0]);
+            getToolBarConfig(e, self, self.apqTypeListGridContainer, self.apqTypeListGenericName, self.apqTypeListCurrentGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                this.$state.go('app.apqtype.activation');
+                self.$state.go('app.apqtype.apqtypeactivation');
             } else {
-                this.domain.currentSelectedRecord = e.data;
-                this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.apqTypeGridResults.indexOf(e.data);
-                this.changeSelectedRow();
+                self.setRecord(e.data);
+                self.domain.currentRecordIndex = self.domain.apqTypeGridResults.indexOf(e.data);
+                self.changeSelectedRow();
             }
         };
         return gridConfig;

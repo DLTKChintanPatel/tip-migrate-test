@@ -1,5 +1,4 @@
-
-// LINT_TAG B1758B6A0863B2786B2F1AE4B3210CB5BD2A23B6C12F754004705622CD7A1C1C
+// LINT_TAG 1E5DB1BF5C5E092FE1BD6DB413B18E8D381D657D33275638AF7E7148F6C44EC5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9003,13 +9002,33 @@ class DataService {
     getTmTrainingClassHist(params) {
         return this.doPut('tm/getTmTrainingClassHist', params);
     }
-    
+
     saveOrUpdateApqType(params) {
         return this.doPut('apq/saveOrUpdateApqType', params);
     }
 
     getApqTypeList(params) {
         return this.doPut('apq/getApqTypeList', params);
+    }
+
+    deleteApqType(params) {
+        return this.doPut('apq/deleteApqType', params);
+    }
+
+    getApqTypeHistList(params) {
+        return this.doPut('apq/getApqTypeHistList', params);
+    }
+
+    getApqTypeApprGroupRelList(params) {
+        return this.doPut('apq/getApqTypeApprGroupRelList', params);
+    }
+
+    updateSaveApqApprGroupRelRecord(params) {
+        return this.doPut('apq/updateSaveApqApprGroupRelRecord', params);
+    }
+
+    deleteApqTypeApprGroupRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeApprGroupRelRecord', params);
     }
 
     static factory($q, $http, restService) {

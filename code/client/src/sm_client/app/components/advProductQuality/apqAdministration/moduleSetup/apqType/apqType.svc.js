@@ -1,4 +1,4 @@
-// LINT_TAG B5E9C73D2B277D07829565855E4C27A9D06E0697FB931E8BDC125BE2244F65
+// LINT_TAG 6B92DB77C1CCFAF84FB4FAB3CDF09E5B1FDA9E20CC403392F129D6F72BA24DDF
 'use strict';
 
 class ApqTypeService {
@@ -10,13 +10,13 @@ class ApqTypeService {
         return this.dataService.saveOrUpdateApqType(params).then(result => result.data);
     }
 
-    // getApqTypeHistList(params) {
-    //     return this.dataService.getApqTypeHistList(params).then(result => result.data);
-    // }
+    getApqTypeHistList(params) {
+        return this.dataService.getApqTypeHistList(params).then(result => result.data);
+    }
 
-    // deleteApqTypeRecord(params) {
-    //     return this.dataService.deleteApqTypeRecord(params).then(result => result.data);
-    // }
+    deleteApqType(params) {
+        return this.dataService.deleteApqType(params).then(result => result.data);
+    }
 
     static factory(dataService) {
         return new ApqTypeService(dataService);
