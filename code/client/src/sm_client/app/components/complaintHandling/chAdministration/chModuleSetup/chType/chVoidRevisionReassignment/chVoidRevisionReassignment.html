@@ -13,14 +13,6 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-8 text-right">
-                        <label>{{vm.vari[0].WC_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.alwVdFromWcValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WC_ONLY, 'Allow_Void_From_Status', 'a48e2ee82f9eef76cd39ed1e8d7335002f209b9d73535df25ade2eff24604416:1')" ></div>
-                    </div>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-sm-8 text-right">
                         <label>{{vm.vari[0].WE_ONLY}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWeValue'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.alwVdFromWeValue"
