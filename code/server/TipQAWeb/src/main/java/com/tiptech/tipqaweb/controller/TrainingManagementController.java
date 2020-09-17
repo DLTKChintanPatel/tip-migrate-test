@@ -1,4 +1,4 @@
-// LINT_TAG 7694C6E84A6E6124B02B181CD2E4D695D1131F42B4CADA061FECC8926EF87428
+// LINT_TAG 1D6AC381AEA746CB4780282049B4559AF40EC142E5208E6C216F309800BC2B96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.SkillLevelListByLogInIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SkillLevelListByLoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmClassHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmClassHistResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmParametersRequestDTO;
@@ -153,6 +155,22 @@ public class TrainingManagementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TmClassListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tm/getTmTrainingClassHist", method = RequestMethod.PUT)
+    public TmClassHistResponseDTO getTmTrainingClassHist(@RequestBody TmClassHistRequestDTO request) {
+        TmClassHistResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = trainingManagementService.getTmTrainingClassHist(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmClassHistResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

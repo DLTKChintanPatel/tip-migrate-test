@@ -9752,3 +9752,5 @@ MISSING_VALID_VARIABLE_IN_THE_ORIGINAL_RECORD = Missing a valid %1% in the origi
 UNABLE_TO_COMPLETE_PRE_RELEASE_MATERIAL_SERIAL_NUMBERS = Unable to complete Serial Numbers (%1%) with Prerelease Material.
 UNABLE_TO_COMPLETE_PRIOR_OPERATION_INCOMPLETE_SERIAL_NUMBERS = Unable to complete Serial Numbers (%1%) with incomplete Prior Operations.
 UNABLE_TO_COMPLETE_OPEN_NC_SERIAL_NUMBERS = Unable to complete Serial Numbers (%1%) with open Nonconformances.
+TRAINING_CLASS_AUDIT_TRAIL = Training Class Audit Trail
+SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY = Serial Numbers must be less than or equal to the Lot Quantity
