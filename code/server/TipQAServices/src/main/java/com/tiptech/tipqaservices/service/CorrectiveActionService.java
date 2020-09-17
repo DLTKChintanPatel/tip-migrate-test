@@ -1,4 +1,4 @@
-// LINT_TAG F6F095CD702321F520E7C28ABFA2300570538BF6051D42E4A6A01619DB9241A8
+// LINT_TAG D6AB4472857ED07B7180CA79F368BA1142443888728B496892DB49D39E5D3C87
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -185,6 +185,8 @@ import com.tiptech.tipqaservices.dto.CaVoidDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
 import com.tiptech.tipqaservices.dto.CalineClsListDTO;
 import com.tiptech.tipqaservices.dto.CalineDListDTO;
+import com.tiptech.tipqaservices.dto.CorrectHistListRequestDTO;
+import com.tiptech.tipqaservices.dto.CorrectHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
@@ -1478,6 +1480,12 @@ public class CorrectiveActionService extends BaseDAO {
         return agingDAO.getAgingDelayMinutes(anActionDate, aPrevActionDate, businessUnit);
     }
 
+    public CorrectHistListResponseDTO getCorrectHistList(CorrectHistListRequestDTO req) throws Exception {
+        CorrectHistListResponseDTO response = new CorrectHistListResponseDTO();
+        response.setCorrectHistList(correctiveActionDAO.getCorrectHistList(req.getCasn(), req.getBusinessUnit()));
+        return response;
+    }
+
     public CalineDListDTO saveDiscrepancy(CalineDListDTO req) throws Exception {
         CalineDListDTO response = new CalineDListDTO();
         List<CalineDDTO> calineDListResponse = new ArrayList<>();
@@ -2582,13 +2590,13 @@ public class CorrectiveActionService extends BaseDAO {
         CAApprovalCommentsResponseDTO response = new CAApprovalCommentsResponseDTO();
         Correct caRecord = null;
         caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        if(caRecord.getAttachGrpAppr() != req.getCaRecord().getAttachGrpAppr()) {
+            caRecord.setIsApprovalAttachmentRevised("T");
+        }
         BeanUtils.copyProperties(req.getCaRecord(), caRecord);
         caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), 0L));
         caRecord.setRevision(caRecord.getRevision()+1);
         caRecord.setIsApprovalTextRevised("T");
-        if(caRecord.getAttachGrpAppr() != req.getCaRecord().getAttachGrpAppr()) {
-            caRecord.setIsApprovalAttachmentRevised("T");
-        }
         correctiveActionDAO.updateCaRecord(caRecord);
         response.setCaRecord(caRecord);
         return response;
@@ -3467,6 +3475,8 @@ public class CorrectiveActionService extends BaseDAO {
 
         String previousStatus = fetched.getCaStatus();
         String newCaRev = StringHelper.IncRevLetter(fetched.getCaRev());
+        fetched.setApprovalMtsn(null);
+        fetched.setAttachGrpAppr(0);
         fetched.setCaStatus(newCaStatus);
         fetched.setCaRev(newCaRev);
         fetched.setCaWhoResp(userInfo.getLoginId());
