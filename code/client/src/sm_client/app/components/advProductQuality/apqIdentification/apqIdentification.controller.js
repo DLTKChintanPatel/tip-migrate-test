@@ -1,4 +1,4 @@
-// LINT_TAG 8782FE750B484DE1C1BD12E90979E5444D494D076AFECDC93F74544E506162EB
+// LINT_TAG 651E6011E38109B9FB3A4B1E061366D02421337865DC958F330098E3008F1780
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -43,13 +43,13 @@ class ApqIdentificationController extends AdvProductQualityController {
         }
         this.initializeUILayout();
 
-        $scope.$on('APQ_TYPE_RECORD_CHANGED', () => {
+        $scope.$on('APQ_TYPE_RECORD_CHANGED', (event, recordSaved) => {
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
-            this.initializeUILayout();
-        });
-
-        $scope.$on('SAVE_CONFIGURATION', () => {
-            this.saveConfiguration();
+            if (recordSaved) {
+                this.saveConfiguration();
+            } else {
+                this.initializeUILayout();
+            }
         });
 
         $scope.$on('CANCEL_APQ_TYPE_CHANGES', () => {
@@ -207,7 +207,6 @@ class ApqIdentificationController extends AdvProductQualityController {
     }
 
     saveConfiguration() {
-        this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
         this.updateRecordsToElementsRelation();
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
         let partView = this.getViewWithoutDataSources(this.partView);
@@ -254,7 +253,7 @@ class ApqIdentificationController extends AdvProductQualityController {
             },
             "stop": () => {
                 if (this.updating) {
-                    this.updateApqIdentification(this);
+                    this.updateApqType(this);
                 }
                 this.updating = false;
             }
@@ -284,26 +283,6 @@ class ApqIdentificationController extends AdvProductQualityController {
         if (!this.isWebAdminAndFromUiConfig()) {
             this.disableSortableOptions();
         }
-    }
-
-    updateApqIdentification(self) {
-        console.log('updateApqIdentification');
-        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
-        let partView = this.getViewWithoutDataSources(this.partView);
-        let criticalView = this.getViewWithoutDataSources(this.criticalView);
-        let standardView = this.getViewWithoutDataSources(this.standardView);
-
-        let uiLayout = {
-            "adminDrawerView": adminDrawerView,
-            "partView":        partView,
-            "criticalView":    criticalView,
-            "standardView":    standardView
-        };
-        let uiLayoutString = angular.toJson(uiLayout);
-        self.apqTypeDomain.identificationUILayout = uiLayoutString;
-        self.apqTypeDomain.identificationUILayoutChanged = true;
-        self.apqTypeDomain.recordEdited = true;
-        self.apqTypeDomain.saveDataDisable = false;
     }
 
     /* Set all fields of the scrren in view only mode */

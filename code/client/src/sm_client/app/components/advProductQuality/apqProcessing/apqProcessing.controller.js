@@ -1,4 +1,4 @@
-// LINT_TAG 94A4F2A4F957A1F2AC8B372330D2A2D617C1526AF3E8CFBE1120244AED4B2523
+// LINT_TAG 2954C789D62970D3C1C0432141EF773736B7DBC246BC900C84892EF0B9E4B831
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -6,7 +6,7 @@ import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, g
 import AdvProductQualityController from '../advProductQuality.controller';
 
 class ApqProcessingController extends AdvProductQualityController {
-    constructor(apqProcessingService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, apqTypeDomain) {
+    constructor(apqProcessingService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService) {
         super('apqProcessing', dataService, advProductQualityDomain, apqProcessingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.state = $state;
         this.fromState = $stateParams.fromState;
@@ -15,6 +15,7 @@ class ApqProcessingController extends AdvProductQualityController {
         this.compile = $compile;
         this.location = $location;
         this.apqProcessingService = apqProcessingService;
+        this.advProductQualityService = advProductQualityService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.findFormLoaded = {};
         this.apqRecord = {};
@@ -25,9 +26,24 @@ class ApqProcessingController extends AdvProductQualityController {
             this.domain.clear();
             this.apqRecord = {};
             this.apqTypeDomain = apqTypeDomain;
-            this.domain.apqType = this.apqTypeDomain.currentSelectedRecord;
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
         }
         this.initializeUILayout();
+
+        $scope.$on('APQ_TYPE_RECORD_CHANGED', (event, recordSaved) => {
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            if (recordSaved) {
+                this.saveConfiguration();
+            } else {
+                this.initializeUILayout();
+            }
+        });
+
+        $scope.$on('CANCEL_APQ_TYPE_CHANGES', () => {
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
+
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQProcessingParentId", displayAdminPane);
     }
@@ -126,32 +142,28 @@ class ApqProcessingController extends AdvProductQualityController {
     loadUILayout() {
         let self = this;
         this.defaultUiFields();
-        return new Promise((resolve, reject) => {
-            resolve();
-            // this.loadCustomElements().then(() => {
-            //     let params = {
-            //         "loginId":      this.userData.loginId,
-            //         "screenName":   this.name,
-            //         "typeCode":     'RI',
-            //         "typeRev":      this.isFromUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
-            //         "businessUnit": this.userData.businessUnit
-            //     };
-            //     super.loadUILayout(params).then(result => {
-            //         if (result && angular.isString(result.layoutObject)) {
-            //             let uiLayoutObj = angular.fromJson(result.layoutObject);
-            //             this.domain.uiLayout = result;
-            //             if (uiLayoutObj) {
-            //                 $log.info("Loading custom layout from server");
-            //                 this.processUILayoutString(uiLayoutObj);
-            //             }
-            //         } else {
-            //             if (result && result.message) {
-            //                 $log.warn("Error from server on uiLoad: ", result.message);
-            //             }
-            //         }
-            //         resolve([]);
-            //     });
-            // });
+        return this.loadCustomElements().then(() => {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     this.domain.apqType.type,
+                "typeRev":      this.domain.apqType.typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            return super.loadUILayout(params).then(result => {
+                if (result && angular.isString(result.layoutObject)) {
+                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+                    this.domain.uiLayout = result;
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        this.processUILayoutString(uiLayoutObj);
+                    }
+                } else {
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
+                    }
+                }
+            });
         });
     }
 
@@ -170,39 +182,31 @@ class ApqProcessingController extends AdvProductQualityController {
         }
     }
 
-    // saveConfiguration() {
-    //     // this.riParametersDomain.stateController.saveChanges(true).then(success => {
-    //     //     if (success) {
-    //     // this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+    saveConfiguration() {
+        this.updateRecordsToElementsRelation();
 
-    //     this.updateRecordsToElementsRelation();
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let standardView = this.getViewWithoutDataSources(this.standardView);
+        let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
+        let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView, "riskAssessmentView": riskAssessmentView };
+        let uiLayoutString = angular.toJson(uiLayout);
 
-    //     let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
-    //     let standardView = this.getViewWithoutDataSources(this.standardView);
-    //     let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
-
-    //     let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView, "riskAssessmentView": riskAssessmentView };
-    //     let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
-
-    //     let params = {
-    //         "loginId":      this.userData.loginId,
-    //         "screenName":   this.name,
-    //         "typeCode":     'RI',
-    //         "typeRev":      this.isFromUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
-    //         "businessUnit": this.userData.businessUnit,
-    //         "layoutObject": uiLayoutString
-    //     };
-    //     $log.info("UI Layout save obj:", params);
-    //     super.saveUILayout(params).then(result => {
-    //         if (result.message) {
-    //             this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-    //             angular.element('#warningMessRiIdent').modal('show');
-    //         }
-    //         this.initializeUILayout();
-    //     });
-    //     //     }
-    //     // });
-    // }
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.domain.apqType.type,
+            "typeRev":      this.domain.apqType.typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
 
     getSortableOptionsProperties(viewName) {
         return {
@@ -226,7 +230,7 @@ class ApqProcessingController extends AdvProductQualityController {
             },
             "stop": () => {
                 if (this.updating) {
-                    this.updateApqProcessing(this);
+                    this.updateApqType(this);
                 }
                 this.updating = false;
             }
@@ -253,24 +257,6 @@ class ApqProcessingController extends AdvProductQualityController {
         if (!this.isWebAdminAndFromUiConfig()) {
             this.disableSortableOptions();
         }
-    }
-
-    updateApqProcessing(self) {
-        console.log('updateApqProcessing');
-        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
-        let standardView = this.getViewWithoutDataSources(this.standardView);
-        let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
-
-        let uiLayout = {
-            "adminDrawerView":    adminDrawerView,
-            "standardView":       standardView,
-            "riskAssessmentView": riskAssessmentView
-        };
-        let uiLayoutString = angular.toJson(uiLayout);
-        self.apqTypeDomain.identificationUILayout = uiLayoutString;
-        self.apqTypeDomain.identificationUILayoutChanged = true;
-        self.apqTypeDomain.recordEdited = true;
-        self.apqTypeDomain.saveDataDisable = false;
     }
 
     defaultUiFields() {

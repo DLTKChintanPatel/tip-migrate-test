@@ -1,4 +1,4 @@
-// LINT_TAG 5B6E2A9242049E7E9631B56B522BE61A49AA3CCB54CCBBB5338F1D7C1F6924BD
+// LINT_TAG 7270D766772B6097D0F733A75DADC521DEE40877F00208C8C83208F233D8AEE0
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -158,8 +158,7 @@ class ApqTypeController extends ComponentController {
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                     this.updateApqTypeGridData();
                     this.domain.clearFlags();
-                    this.scope.$broadcast("APQ_TYPE_RECORD_CHANGED");
-                    this.scope.$broadcast("SAVE_CONFIGURATION");
+                    this.scope.$broadcast("APQ_TYPE_RECORD_CHANGED", true);
                 }
             });
         } else {
