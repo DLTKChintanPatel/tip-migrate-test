@@ -1,4 +1,4 @@
-// LINT_TAG 152837019770D6BAAF32A624C9AC9AC44D6E342162D32BEDAD8EE0CC88653373
+// LINT_TAG 335CD7A019CDEA2FAB513956553BE33D92BB65118CB728BABC2E4FA127C6CF1E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -298,6 +298,7 @@ class DefectCodeFindFormController {
         let dataGrid = getGridInstance(this.defectCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.defectCodeFindFormGridClickOK(selectedRows);
+        angular.element('#defectCodeFindForm').modal('hide');
     }
 
     defectCodeGridClickCancel() {

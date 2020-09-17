@@ -1,4 +1,4 @@
-// LINT_TAG EB84FD6B88839B50151F8A387E595D0097E7CE459E9A295F5D6C58866B69D1B3
+// LINT_TAG 433386B5442571B8B17DF63389FBD4C754D667F8CA42CC5D075BA2BC31A2C4E4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -273,12 +273,12 @@ class NonconformanceFindFormController {
     }
 
     nonconformanceGridClickOK() {
-        angular.element('#nonconformanceQueryTab').modal('hide');
+        angular.element('#nonconformanceQuery').modal('hide');
         parentScope.nonconformanceFindFormGridClickOK(this.nonconformanceRowData);
     }
 
     nonconformanceGridClickCancel() {
-        angular.element('#nonconformanceQueryTab').modal('hide');
+        angular.element('#nonconformanceQuery').modal('hide');
         this.clearFields();
     }
 
