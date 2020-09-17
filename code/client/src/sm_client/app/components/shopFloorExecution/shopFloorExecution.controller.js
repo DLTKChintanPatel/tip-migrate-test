@@ -1,4 +1,4 @@
-// LINT_TAG 5315C181948B29BE9E0F341A0E8B80E27BDD1136F47099095C0497D0EC63498F
+// LINT_TAG D392E8613A6406C0FBA7FBA406D38A7703BFB61E4BC821F1B04D9CEC6AF6CEDA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3427,7 +3427,7 @@ class ShopFloorExecutionController extends ComponentController {
                             }
                             if (this.domain.notCompletedSerials.length > 0) {
                                 this.completionQty = this.domain.notCompletedSerials.length;
-                                this.completionSerialNumbersValidation(this.domain.notCompletedSerials, completeAll);
+                                this.completionSerialNumbersValidation(this.domain.notCompletedSerials, completeAll, groupManagementInfo);
                             }
                         } else {
                             if (!this.objectIsEmpty(groupManagementInfo)) {
@@ -10596,7 +10596,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if (!this.enableCustomDataCapture && (!this.domain.fromSfeInstruction || !this.domain.sfeInstEnableCustomDataCapture)) {
             this.completionQty = serialNumberList.length;
-            this.completionSerialNumbersValidation(serialNumberList, false);
+            this.completionSerialNumbersValidation(serialNumberList, false, completionSerialNumbersValidation);
         }
     }
 
