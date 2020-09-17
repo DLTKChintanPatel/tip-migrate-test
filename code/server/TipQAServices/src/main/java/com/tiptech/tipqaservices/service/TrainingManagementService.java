@@ -1,4 +1,4 @@
-// LINT_TAG A620B9297CE87C8D3DEB514CA2BB2A3FAE81E319BBA2CA24777E880298307040
+// LINT_TAG A3039B82C0679DC2659473AD2B0E571BD58FF8904130CA6703B75A03422F6E72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
 import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
 import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
+import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
@@ -50,6 +51,8 @@ import com.tiptech.tipqadatamodel.dto.SkillLevelListByLogInIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SkillLevelListByLoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmClassHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmClassHistResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
@@ -719,6 +722,13 @@ public class TrainingManagementService {
         response.setTmClassScheduleDTO(trainingClassQueryResult);
         return response;
         
+    }
+
+    public TmClassHistResponseDTO getTmTrainingClassHist(TmClassHistRequestDTO req) {
+        TmClassHistResponseDTO response = new TmClassHistResponseDTO();
+        List<TmTrainingClassHist> classHist = trainingManagementDAO.getTmTrainingClassHist(req.getBusinessUnit(), req.getTrainngClassSn());
+        response.setClassHist(classHist);
+        return response;
     }
 
     public boolean isValidClassSchedule(TmClassSchedule classSchedule, TmClassListResponseDTO response) {

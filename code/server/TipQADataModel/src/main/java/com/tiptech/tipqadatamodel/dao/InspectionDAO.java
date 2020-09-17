@@ -1,4 +1,4 @@
-// LINT_TAG C5A3687ED4539E5182E00DE8EE44F331B24C33ADA2DF7287F24106C11686DA96
+// LINT_TAG 617F0FE03B709A188A3B694E98DCE20233B66B0201B13DE7940F2059399A095C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2076,6 +2076,10 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public IpTransact getLastIpTransact ( List<String> buList, List<String> partList, String serialNum ) {
+        return getLastIpTransact( sessionFactory.getCurrentSession(), buList, partList, serialNum );
+    }
+
+    public IpTransact getLastIpTransact ( Session session, List<String> buList, List<String> partList, String serialNum ) {
         StringBuilder sb = new StringBuilder( 256 );
 
         sb.append( "SELECT * \n" );
@@ -2085,8 +2089,6 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "AND SERIAL_NUM = :serialNum \n" );
         sb.append( "AND R_STATUS = 'A' \n" );
         sb.append( "ORDER BY DATE_TRANSACT DESC \n" );
-
-        Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( IpTransact.class );

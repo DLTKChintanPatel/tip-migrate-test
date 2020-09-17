@@ -1,4 +1,4 @@
-// LINT_TAG 6484C9980D52CE801B4E522305FF3BEEAF88A26A4ED69A11198943981CD1AE8F
+// LINT_TAG A8ECAB044B96CFD6FEAAC3BEBA40B4F2BC046A713FCF27F32290D9D36836E8E1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -38,24 +38,30 @@ import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.updateGSerialAssignRequestDTO;
 import com.tiptech.tipqaservices.dto.updateGSerialAssignResponse;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.codehaus.plexus.util.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import static java.util.Objects.isNull;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.codehaus.plexus.util.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
+
+import static java.util.Objects.isNull;
 
 @Service( value = "SerialService" )
 @Scope( "singleton" )
+@Transactional
 public class SerialService {
 
     final static Logger logger = LogManager.getLogger( SerialService.class );
@@ -120,6 +126,9 @@ public class SerialService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private SessionFactory sessionFactory;
     
     public SerialListResponseDTO serialDispositionValidation ( SerialDispositionRequestDTO req ) throws Exception {
         String busUnit = req.getBusinessUnit();
@@ -131,8 +140,12 @@ public class SerialService {
     }
 
     public SerialListResponseDTO serialDispositionValidation ( String partNumber, String busUnit, List<String> serialList ) throws Exception {
-        List<String> buList = businessUnitService.getBusinessUnitList( busUnit );
-        List<String> result = serialDispositionValidation( partNumber, buList, serialList );
+        return serialDispositionValidation(sessionFactory.getCurrentSession(), partNumber, busUnit, serialList);
+    }
+
+    public SerialListResponseDTO serialDispositionValidation (Session session, String partNumber, String busUnit, List<String> serialList ) throws Exception {
+        List<String> buList = businessUnitService.getBusinessUnitList( session, busUnit );
+        List<String> result = serialDispositionValidation( session, partNumber, buList, serialList );
         SerialListResponseDTO response = new SerialListResponseDTO();
         response.setSerialList( result );
         return response;
@@ -140,10 +153,15 @@ public class SerialService {
 
     // returns a list of failed validation serial numbers
     public List<String> serialDispositionValidation ( String partNumber, List<String> buList, List<String> serialList ) throws Exception {
+        return serialDispositionValidation(sessionFactory.getCurrentSession(), partNumber, buList, serialList);
+    }
+
+    // returns a list of failed validation serial numbers
+    public List<String> serialDispositionValidation ( Session session, String partNumber, List<String> buList, List<String> serialList ) throws Exception {
         List<String> response = new ArrayList();
 
         // get Item Master for part to know how to proceed
-        GItemMaster master = itemDAO.getItemMaster( partNumber, buList );
+        GItemMaster master = itemDAO.getItemMaster( partNumber, buList, session );
         
         if(isNull(master)) {
             return response;
@@ -156,8 +174,8 @@ public class SerialService {
             // get list from itemDAO
             dto = new FindPartNumberRequestDTO();
             dto.setSerialNumberUniqueness( "S" );
-            GSetup gSetup = gSetupDAO.getGSetup();
-            temp = itemDAO.findPartNumberList( buList, dto, gSetup.getMaxRecordCount() );
+            GSetup gSetup = gSetupDAO.getGSetup(session);
+            temp = itemDAO.findPartNumberList( buList, dto, gSetup.getMaxRecordCount(), null, session );
             for ( int i = 0; i < temp.size(); i++ ) {
                 partList.add( temp.get( i ).getPartNumber() );
             }
@@ -170,7 +188,7 @@ public class SerialService {
         mrpList.add( "S" );
         mrpList.add( "D" );
         mrpList.add( "R" );
-        List<GDispCodes> dispCodes = dispositionCodesDAO.getDispositionCodeList( buList, mrpList );
+        List<GDispCodes> dispCodes = dispositionCodesDAO.getDispositionCodeList( session, buList, mrpList );
         List<String> dCodes = new ArrayList<>();
         if ( dispCodes != null ) {
             for ( GDispCodes item : dispCodes ) {
@@ -179,7 +197,7 @@ public class SerialService {
         }
 
         // get scrap op code
-        SnSetupDTO snSetup = snSetupDAO.getSnSetup( buList.get( 0 ) );
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup( session, buList.get( 0 ) );
         String scrapOpCode = snSetup.getDfltScrapOpCode();
         if ( scrapOpCode == null ) {
             // if somehow not set, try default
@@ -190,20 +208,20 @@ public class SerialService {
         for ( int i = 0; i < serialList.size(); i++ ) {
             String serialNum = serialList.get( i );
 
-            long cnt = serialDAO.getIntSnTransTmpCount( buList, partList, serialNum, scrapOpCode );
+            long cnt = serialDAO.getIntSnTransTmpCount( session, buList, partList, serialNum, scrapOpCode );
 
             if ( cnt > 0 ) {
                 response.add( serialNum );
                 continue;
             }
             //
-            SnTransCurr stc = serialDAO.getSnTransCurr( buList, partList, serialNum );
+            SnTransCurr stc = serialDAO.getSnTransCurr( session, buList, partList, serialNum );
             if ( stc != null && scrapOpCode.equals( stc.getLastOperation() ) ) {
                 response.add( serialNum );
                 continue;
             }
             //
-            NclineD nd = nonconformanceDispositionManagerDAO.getLastNclineD( buList, partList, serialNum );
+            NclineD nd = nonconformanceDispositionManagerDAO.getLastNclineD( session, buList, partList, serialNum );
             if ( nd != null ) {
                 String disp = nd.getDisposition();
                 if ( dCodes.contains( disp ) ) {
@@ -212,13 +230,13 @@ public class SerialService {
                 }
             }
             //
-            IpTransact it = inspectionDAO.getLastIpTransact( buList, partList, serialNum );
+            IpTransact it = inspectionDAO.getLastIpTransact( session, buList, partList, serialNum );
             if ( it != null && "S".equals( it.getMrpStatus() ) ) {
                 response.add(serialNum);
                 continue;
             }
             //
-            RiTransact rt = riTransactDAO.getLastRiTransact( buList, partList, serialNum );
+            RiTransact rt = riTransactDAO.getLastRiTransact( session, buList, partList, serialNum );
             if ( rt != null ) {
                 String rtMrp = it.getMrpStatus();
                 if ( "S".equals( rtMrp ) || "D".equals( rtMrp ) || "R".equals( rtMrp ) ) {

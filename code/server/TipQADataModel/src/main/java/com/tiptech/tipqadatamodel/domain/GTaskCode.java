@@ -1,4 +1,4 @@
-// LINT_TAG 66484AA4BE87AD0CE10F52AACA3894ECD2CA545E0592007C5ECA376AAB13C5D0
+// LINT_TAG 1085F339E2EA063D94D819D984B2D68A099979DE7C789138470223AB2F9D3A65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+
 import java.util.Date;
 
 /**
@@ -31,6 +33,9 @@ public class GTaskCode extends DomainBase {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
+    private String appliesToAPQ;
+    private String header;
+    private String riskAssesmentRequired;
 
     public GTaskCode() {
     }
@@ -55,6 +60,21 @@ public class GTaskCode extends DomainBase {
        this.appliesToDM = appliesToDM;
        this.appliesToDM = taskPlanCompletion;
        this.stringTaskPlanMtsn = stringTaskPlanMtsn;
+    }
+
+    public GTaskCode(String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String RStatus, String businessUnit, String appliesToDM, String taskPlanCompletion, String stringTaskPlanMtsn, String appliesToAPQ, String header, String riskAssesmentRequired) {
+        this.taskCode = taskCode;
+        this.taskDesc = taskDesc;
+        this.taskPlanMtsn = taskPlanMtsn;
+        this.attachGrpTaskPlan = attachGrpTaskPlan;
+        this.RStatus = RStatus;
+        this.businessUnit = businessUnit;
+        this.appliesToDM = appliesToDM;
+        this.appliesToDM = taskPlanCompletion;
+        this.stringTaskPlanMtsn = stringTaskPlanMtsn;
+        this.appliesToAPQ = appliesToAPQ;
+        this.header = header;
+        this.riskAssesmentRequired = riskAssesmentRequired;
     }
 
     public String getWhoModified() {
@@ -144,5 +164,28 @@ public class GTaskCode extends DomainBase {
     public void setStringTaskPlanMtsn(String stringTaskPlanMtsn) {
         this.stringTaskPlanMtsn = stringTaskPlanMtsn;
     }
-    
+
+    public String getAppliesToAPQ() {
+        return appliesToAPQ;
+    }
+
+    public void setAppliesToAPQ(String appliesToAPQ) {
+        this.appliesToAPQ = StringHelper.isNullorEmpty(appliesToAPQ) ? "F" : appliesToAPQ;
+    }
+
+    public String getHeader() {
+        return header;
+    }
+
+    public void setHeader(String header) {
+        this.header = StringHelper.isNullorEmpty(header) ? "F" : header;
+    }
+
+    public String getRiskAssesmentRequired() {
+        return riskAssesmentRequired;
+    }
+
+    public void setRiskAssesmentRequired(String riskAssesmentRequired) {
+        this.riskAssesmentRequired = StringHelper.isNullorEmpty(riskAssesmentRequired) ? "F" : riskAssesmentRequired;
+    }
 }

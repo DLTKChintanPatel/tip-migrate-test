@@ -1,4 +1,4 @@
-// LINT_TAG 97994AA153EEA2A53F694F1CC7C6A46F857EA41356BA180428090BF8D6506E0B
+// LINT_TAG DE8AA927B4CC9804EDDF79666C8DCAFE0A5DD1119CC568289A46BCF66F7BF5AF
 package com.tiptech.tipqadatamodel.dao;
 
 /**
@@ -7,8 +7,6 @@ package com.tiptech.tipqadatamodel.dao;
  */
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import java.util.Date;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -17,6 +15,9 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Date;
+import java.util.List;
 
 @Repository( value = "SerialDAO" )
 @Transactional
@@ -267,25 +268,27 @@ public class SerialDAO extends BaseDAO {
     }
     
     public long getIntSnTransTmpCount(List<String> buList, List<String> partList, String serialNum, String opCode ) {
+        return getIntSnTransTmpCount(sessionFactory.getCurrentSession(), buList, partList, serialNum, opCode);
+    }
+
+    public long getIntSnTransTmpCount(Session session, List<String> buList, List<String> partList, String serialNum, String opCode ) {
         StringBuilder sb = new StringBuilder( 256 );
-        
+
         sb.append( "SELECT COUNT(1) \n" );
         sb.append( "FROM INT_SN_TRANS_TMP \n" );
         sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) \n" );
         sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
         sb.append( "AND SERIALNUM = :serialNum \n" );
         sb.append( "AND OPERATION = :operation ");
-        
-        Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameterList( "buList", buList );
         query.setParameterList( "partList", partList );
         query.setParameter( "serialNum", serialNum );
         query.setParameter( "operation", opCode );
-        
+
         long result = ((Number) query.uniqueResult()).longValue();
-        
+
         return result;
     }
 
@@ -319,6 +322,10 @@ public class SerialDAO extends BaseDAO {
     }
 
     public SnTransCurr getSnTransCurr ( List<String> buList, List<String> partList, String serialNum ) throws Exception {
+        return getSnTransCurr(sessionFactory.getCurrentSession(), buList, partList, serialNum);
+    }
+
+    public SnTransCurr getSnTransCurr ( Session session, List<String> buList, List<String> partList, String serialNum ) throws Exception {
         StringBuilder sb = new StringBuilder( 256 );
 
         sb.append( "SELECT * \n" );
@@ -327,8 +334,6 @@ public class SerialDAO extends BaseDAO {
         sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
         sb.append( "AND SERIALNUM = :serialNum \n" );
         sb.append( "AND R_STATUS = 'A' \n" );
-
-        Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( SnTransCurr.class );
