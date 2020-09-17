@@ -13,7 +13,7 @@
             elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         
 
-        <div class="row">
+        <div class="row" ng-enter="vm.performQuery()">
             <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
                 <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView" ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
                     <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"

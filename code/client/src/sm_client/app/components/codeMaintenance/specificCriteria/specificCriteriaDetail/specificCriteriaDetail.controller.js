@@ -1,4 +1,4 @@
-// LINT_TAG 74977234DF6A385CB1CF07030BF83559C45F578A9149C26FF74A4F14D5ECE6A1
+// LINT_TAG D48D1E3ABC8373A39D4A25DBAF0608D43A03ABDFE413B990660118A124228921
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1099,6 +1099,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.critRecord.positiveTolerance = null;
             this.critRecord.bilateralTolerance = null;
             this.critRecord.target = null;
+            this.critRecord.validateAlphanumVal = 'F';
+            this.critRecord.alphaNumericTarget = null;
         }
     }
 

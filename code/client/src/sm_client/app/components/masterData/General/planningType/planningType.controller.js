@@ -1,4 +1,4 @@
-// LINT_TAG AA91A30D3137A06B777AD92280675444D99EDCDDA4963E7540FC9B9469898FBA
+// LINT_TAG FCC7254BAA75DF0C399B391EB8DBC104653C479AD8C4033BD65AF32BB3954064
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -46,6 +46,7 @@ class PlanningTypeController extends ComponentController {
     }
 
     setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmPlanningType953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap.MDfrmPlanningType953 && this.userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.rStatus != "I") {
             this.domain.isScreenReadOnly = false;
         } else {

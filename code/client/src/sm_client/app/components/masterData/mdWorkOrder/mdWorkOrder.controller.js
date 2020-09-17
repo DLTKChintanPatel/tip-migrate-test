@@ -1,4 +1,4 @@
-// LINT_TAG 5D67D6C7A07DD1D1F15FBFDDD0949585784BB0C3E22353BF32C02960B983ACFA
+// LINT_TAG 48810024E25BED6B1D5B2657C4D86CB4B6595513D9903A69973D4EF40305C6B5
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -39,6 +39,28 @@ class MDWorkOrderController extends MasterDataController {
                 self.springlogout();
             }
         });
+
+        this.domain.screenIsViewOnly = false;
+
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
+        }
+
+        let mdMenuAccess = this.userData &&  this.userData.menuAccessMap.MDfrmWorkOrder953
+            ? this.userData.menuAccessMap.MDfrmWorkOrder953.accessType : "N";
+
+        let sfeMenuAccess = this.userData && this.userData.menuAccessMap.SFEfrmGWorkOrders822
+            ? this.userData.menuAccessMap.SFEfrmGWorkOrders822.accessType : "N";
+
+        //As work order menu item can be accessed from both sfe and md
+        //that's why if both the access is restricted, then redirect to the error state
+        if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go( 'error', { "data": this.warningMessage } );
+        }
+        if (this.domain.accessType == "V") {
+            this.domain.screenIsViewOnly = true;
+        }
 
         //Moved this code to woQuery.controller
         // this.domain.screenIsViewOnly = false;

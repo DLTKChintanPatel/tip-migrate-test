@@ -1,4 +1,4 @@
-// LINT_TAG 8CC798E24C73543B7D3BEB55899C87BB712E665145D82FA0276671F69673D060
+// LINT_TAG ABC6BD0F89F740D7FA6DF3C96213576A771AF13D290C9ADAF69DDE18FCB937AD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,6 +38,7 @@ class ManufacturerController extends ComponentController {
             this.domain.clear();
         }
         this.domain.screenReadOnly = true;
+        this.validateUnAuthorizedAccess("MDfrmManufacturer953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap["MDfrmManufacturer953"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }

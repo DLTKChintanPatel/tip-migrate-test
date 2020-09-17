@@ -1,4 +1,4 @@
-// LINT_TAG 27CE990876F83607D5B3CC274EBCEF6C3F0CBBA339DD618279C7D550A554697B
+// LINT_TAG F6183A09DBEB157FA2AD3C1696C9EF54E2631E264B958A9CB5ABB25CD438E7B7
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -45,6 +45,7 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
     }
 
     setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmPartCriticalityCode953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap.MDfrmPartCriticalityCode953 && this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.RStatus != "I") {
             this.domain.isScreenReadOnly = false;
         } else {

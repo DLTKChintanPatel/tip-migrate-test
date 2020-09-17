@@ -1,4 +1,4 @@
-// LINT_TAG EC4FF4286AE7FAD1A51A9613393AA7034D7E24CACF5B39EE8F215839512D16BB
+// LINT_TAG 34A2B6CEB61BE93497D20A693F9F048C35D9AAF0393313D2B910217DECD19EF6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -166,15 +166,20 @@ class RISerialNumberController extends ReceivingInspectionController {
                 }
             } else {
                 let serialsList = data.data.serialNumbers;
-                this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
-                    return {
-                        "beginningSn":  row,
-                        "endingSn":     this.serialNumberParams.endingSerial,
-                        "businessUnit": this.domain.currentSelectedRI.businessUnit
-                    };
-                }));
-                this.serialNumberParams.numberOfSn = this.RISerialData.length;
-                this.invalidInput = false;
+                if (serialsList.length + this.serialNumberParams.numberOfSn <= this.domain.currentSelectedRI.lotQty) {
+                    this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
+                        return {
+                            "beginningSn":  row,
+                            "endingSn":     this.serialNumberParams.endingSerial,
+                            "businessUnit": this.domain.currentSelectedRI.businessUnit
+                        };
+                    }));
+                    this.serialNumberParams.numberOfSn = this.RISerialData.length;
+                    this.invalidInput = false;
+                } else {
+                    this.invalidSerialRange = true;
+                    this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
+                }
             }
         });
     }

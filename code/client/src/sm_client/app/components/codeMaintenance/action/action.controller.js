@@ -1,4 +1,4 @@
-// LINT_TAG 4B5AA4A3884267F20BEBBD35E6F98762213DB3260623CAB82347BD0B31E025BA
+// LINT_TAG 6AB323D975BFA6A6D3E40F3DE96EA87352AFFA917C9291BF5B0D8A5C1E403B5D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -42,6 +42,7 @@ class ActionController extends CodeMaintenanceController {
     }
 
     setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmAction953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {

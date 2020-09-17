@@ -1,5 +1,5 @@
 
-// LINT_TAG C557FE58E1B53F579D26CA7081DE837B56FB6C052EEC1DB24E3506BE28495812
+// LINT_TAG 2661E36284B331D4CD29094B5689CF11F4901E91B3016F245703B7258D0E9988
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6308,11 +6308,11 @@ class DataService {
 
     //DM Task Code
     //query
-    getDMTaskCode(params) {
+    getMDTaskCode(params) {
         return this.doPut("dm/getDMTaskCode", params);
     }
     //Update
-    updateDMTaskCode(params) {
+    updateMDTaskCode(params) {
         return this.doPut("dm/updateDMTaskCode", params);
     }
     //Task code list
@@ -8994,6 +8994,14 @@ class DataService {
 
     saveCustomElementDataForSr(params) {
         return this.doPut('sr/dataCapture/saveData', params);
+    }
+
+    validateGtMaster(params) {
+        return this.doPut('gt/validateGtMaster', params);
+    }
+
+    getTmTrainingClassHist(params) {
+        return this.doPut('tm/getTmTrainingClassHist', params);
     }
 
     static factory($q, $http, restService) {
