@@ -1,4 +1,4 @@
-// LINT_TAG 2520A6AEDA33AC921967661FE2231F1989F68A805F565E10B65226BAE35FCF7C
+// LINT_TAG F30E4244E8B0562841C374E5827FB2E3FB9B4CF6D32906E25D373730026906E0
 'use strict';
 
 class genericNotificationTemplateService {
@@ -184,6 +184,18 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'Removed Data', 'displayValue': 'Removed Data' },
                 { 'displayKey': 'Sysdate', 'displayValue': 'Sysdate' },
                 { 'displayKey': 'Current User', 'displayValue': 'Current User' }
+            ];
+        }
+        if (moduleType == 'APQ') {
+            return [
+                { 'displayKey': 'APQ Number', 'displayValue': 'APQ Number' },
+                { 'displayKey': 'APQ Type', 'displayValue': 'APQ Type' },
+                { 'displayKey': 'APQ Status', 'displayValue': 'APQ Status' },
+                { 'displayKey': 'Date Created', 'displayValue': 'Date Created' },
+                { 'displayKey': 'Supplier Number', 'displayValue': 'Supplier Number' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'PO Number', 'displayValue': 'PO Number' },
+                { 'displayKey': 'Project', 'displayValue': 'Project' }
             ];
         }
         return [];
