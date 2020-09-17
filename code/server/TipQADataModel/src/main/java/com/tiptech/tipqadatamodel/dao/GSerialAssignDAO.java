@@ -1,4 +1,4 @@
-// LINT_TAG 813A4850FEC6C3F7B41E5F6D1036DC9CDFF4109C2FFFCED5FC9DD2087A8D893B
+// LINT_TAG 75FABC10A71097D328C7BD5F6F0EAFDA3DCC0D49AA31EF27B08733DB6856D17E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -232,8 +232,10 @@ public class GSerialAssignDAO {
     }
 
     public List<GSerialAssign> getGSerialAssignRecords(String workOrder, String busUnit){
-        Session session = sessionFactory.getCurrentSession();
-        
+        return getGSerialAssignRecords(sessionFactory.getCurrentSession(), workOrder, busUnit);
+    }
+
+    public List<GSerialAssign> getGSerialAssignRecords(Session session, String workOrder, String busUnit){
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GSerialAssign> criteria = builder.createQuery(GSerialAssign.class);
         Root<GSerialAssign> root = criteria.from(GSerialAssign.class);
@@ -247,7 +249,7 @@ public class GSerialAssignDAO {
         List<GSerialAssign> records = session.createQuery(criteria).getResultList();
 
         gSerialAssignSort(records);
-        
+
         return records;
     }
     

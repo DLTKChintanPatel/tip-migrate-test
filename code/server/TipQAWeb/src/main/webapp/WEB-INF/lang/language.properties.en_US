@@ -9765,3 +9765,6 @@ SEND_EMAILS_WITH_APQ_REASSIGNMENTS = Send Emails with APQ Reassignments
 WP_STAR = WP*
 ESCALATATION_TEMPLATE = Escalation Template
 FIELD_ALSO_APPLIES_TO_APQ_TASK_PLANNING_ESCALATION = * \= Field also applies to APQ Task Planning Escalation
+TRAINING_CLASS_AUDIT_TRAIL = Training Class Audit Trail
+SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY = Serial Numbers must be less than or equal to the Lot Quantity
+
