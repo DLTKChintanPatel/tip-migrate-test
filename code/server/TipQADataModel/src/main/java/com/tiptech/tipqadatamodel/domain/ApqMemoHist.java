@@ -1,11 +1,9 @@
-// LINT_TAG 2188C0678ECB8FB8795BFA3FFE28F758ED165AEBAFCA8D135971E36A02929E64
+// LINT_TAG AD6BBF70616630322684FDA49EB74966544D568CC18CC4920E0C18F8209C3869
 package com.tiptech.tipqadatamodel.domain;
 
 import java.sql.Clob;
 
 public class ApqMemoHist extends DomainBase {
-
-
     private long apqMemoHistPk;
     private long mtsn;
     private String businessUnit;
@@ -14,12 +12,12 @@ public class ApqMemoHist extends DomainBase {
     public ApqMemoHist() {
     }
 
-
     public ApqMemoHist(long apqMemoHistPk, long mtsn, String businessUnit) {
         this.apqMemoHistPk = apqMemoHistPk;
         this.mtsn = mtsn;
         this.businessUnit = businessUnit;
     }
+
     public ApqMemoHist(long apqMemoHistPk, long mtsn, String businessUnit, Clob memoText) {
         this.apqMemoHistPk = apqMemoHistPk;
         this.mtsn = mtsn;
@@ -42,6 +40,7 @@ public class ApqMemoHist extends DomainBase {
     public void setMtsn(long mtsn) {
         this.mtsn = mtsn;
     }
+
     public String getBusinessUnit() {
         return this.businessUnit;
     }
@@ -49,6 +48,7 @@ public class ApqMemoHist extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+    
     public Clob getMemoText() {
         return this.memoText;
     }

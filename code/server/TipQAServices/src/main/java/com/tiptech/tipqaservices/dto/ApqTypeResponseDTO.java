@@ -1,14 +1,12 @@
-// LINT_TAG C1FEB67C3EE0FA8C909BD28777EFBAA5BE7DD85A8DD2686F8887670A3F3D151E
+// LINT_TAG 9D00FB4F379AE9BE3F01D6CAC763BD3BB10A68716D394EE896D73BF7660AAB03
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ApqType;
-import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
 public class ApqTypeResponseDTO extends BaseDTO {
     private List<ApqType> apqTypeList;
-    private List<ApqTypeHist> apqTypeHistList;
 
     public List<ApqType> getApqTypeList() {
         return apqTypeList;
@@ -16,13 +14,5 @@ public class ApqTypeResponseDTO extends BaseDTO {
 
     public void setApqTypeList(List<ApqType> apqTypeList) {
         this.apqTypeList = apqTypeList;
-    }
-
-    public List<ApqTypeHist> getApqTypeHistList() {
-        return apqTypeHistList;
-    }
-
-    public void setApqTypeHistList(List<ApqTypeHist> apqTypeHistList) {
-        this.apqTypeHistList = apqTypeHistList;
     }
 }

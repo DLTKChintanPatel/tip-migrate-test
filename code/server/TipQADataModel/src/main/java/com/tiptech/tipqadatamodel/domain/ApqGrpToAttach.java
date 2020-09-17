@@ -1,9 +1,7 @@
-// LINT_TAG 9BEDFD1243B7099D5DDCFAAACCE5CFDB5D7EB412C177F148B5BFB6591785179E
+// LINT_TAG DEBA8BA5953CEBE7E1CD5984DCDEE524032E3EBF4031EA52050A345AE2B2B1E7
 package com.tiptech.tipqadatamodel.domain;
 
 public class ApqGrpToAttach extends DomainBase {
-
-
     private long apqGrpToAttachPk;
     private long attachmentGrp;
     private long atSn;
