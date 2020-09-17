@@ -1,4 +1,4 @@
-// LINT_TAG 53167EEBA0B3C1122D1AAE5B7AC93AE65C02A25AFD69586EA2DF9E959A758690
+// LINT_TAG A7C958177F48FB08B04AF20FFAA5E09C0D1BFF3B2686FB9D49E6490CCA05B869
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -168,31 +168,31 @@ class ApqTypeController extends ComponentController {
     }
 
     updateApqTypeGridData() {
-        if (this.currentSelectedRecordOriginalData.typeRev > 1) {
-            if (this.apqTypeGridOriginalData && this.apqTypeGridOriginalData.length > 0) {
-                let rowIndex = this.apqTypeGridOriginalData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
+        if (this.domain.currentSelectedRecordOriginalData.typeRev > 1) {
+            if (this.domain.apqTypeGridOriginalData && this.domain.apqTypeGridOriginalData.length > 0) {
+                let rowIndex = this.domain.apqTypeGridOriginalData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
                 if (rowIndex != -1) {
-                    this.apqTypeGridOriginalData[rowIndex] = this.currentSelectedRecordOriginalData;
+                    this.domain.apqTypeGridOriginalData[rowIndex] = this.domain.currentSelectedRecordOriginalData;
                 }
             }
-            if (this.apqTypeGridData && this.apqTypeGridData.length > 0) {
-                let rowIndex = this.apqTypeGridData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
+            if (this.domain.apqTypeGridData && this.domain.apqTypeGridData.length > 0) {
+                let rowIndex = this.domain.apqTypeGridData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
                 if (rowIndex != -1) {
-                    this.apqTypeGridData[rowIndex] = this.currentSelectedRecordOriginalData;
-                    this.createMapSource();
+                    this.domain.apqTypeGridData[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                    this.domain.createMapSource();
                 }
             }
-            if (this.apqTypeGridResults && this.apqTypeGridResults.length > 0) {
-                let rowIndex = this.apqTypeGridResults.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
+            if (this.domain.apqTypeGridResults && this.domain.apqTypeGridResults.length > 0) {
+                let rowIndex = this.domain.apqTypeGridResults.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
                 if (rowIndex != -1) {
-                    this.apqTypeGridResults[rowIndex] = this.currentSelectedRecordOriginalData;
+                    this.domain.apqTypeGridResults[rowIndex] = this.domain.currentSelectedRecordOriginalData;
                 }
             }
         } else {
-            this.apqTypeGridOriginalData.push(this.currentSelectedRecordOriginalData);
-            this.apqTypeGridData.push(this.currentSelectedRecordOriginalData);
-            this.apqTypeGridResults.push(this.currentSelectedRecordOriginalData);
-            this.createMapSource();
+            this.domain.apqTypeGridOriginalData.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.apqTypeGridData.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.apqTypeGridResults.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.createMapSource();
         }
     }
 
@@ -232,7 +232,7 @@ class ApqTypeController extends ComponentController {
                         this.domain.savedApqTypeGridResults = this.domain.apqTypeGridResults;
                         this.domain.savedIsScreenReadOnly = this.domain.isScreenReadOnly;
                         let dateModifiedData = data.apqTypeHistList.map(row => {
-                            this.domain.convertDataForUi(row);
+                            this.convertDataForUi(row);
                             row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
                             return row;
                         });

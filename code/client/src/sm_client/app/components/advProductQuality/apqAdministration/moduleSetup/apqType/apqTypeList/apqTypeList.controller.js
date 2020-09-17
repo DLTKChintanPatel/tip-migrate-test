@@ -1,4 +1,4 @@
-// LINT_TAG A0D12B637D47F51955A5C853AC89562C57A620444C0C2836E025436E289FBCD9
+// LINT_TAG A954FE58760AC0EA3FC39FE506A63A2E8EB1FA88AB42DD8614ACF7951FE001A1
 'use strict';
 
 import ApqTypeController from '../apqType.controller';
@@ -80,7 +80,7 @@ class ApqTypeListController extends ApqTypeController {
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     let apqTypeRowData = e.component.getSelectedRowsData(0)[0];
-                    if (self.apqTypeRowData) {
+                    if (apqTypeRowData) {
                         self.setRecord(apqTypeRowData);
                     }
                 } else if (lastSelectedRow) {
