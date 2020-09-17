@@ -1,4 +1,4 @@
-// LINT_TAG 64447D6D980D750328417B3876629369165DFEEFD7625EEA2E487F9928702D7A
+// LINT_TAG 30D6D5C37B9A9FD13CBE7F9D7A9E22B592E0DB2A17376289BA14E12B349F05DF
 'use strict';
 
 import $log from 'hlog';
@@ -270,7 +270,7 @@ class IpMainSerialController extends IpMainController {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": this.traceBySerialGridData.map(item => item.serialNum),
                     "serialPattern":         this.serialPattern,
-                    "quantity":              this.domain.inspectDetails.ipRec.lotQty,
+                    "quantity":              -1, // this.domain.inspectDetails.ipRec.lotQty,
                     "moduleType":            'IP',
                     "businessUnit":          this.userData.businessUnit
                 };

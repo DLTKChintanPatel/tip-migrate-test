@@ -1,4 +1,4 @@
-// LINT_TAG 7995CFF4DA3E509AFF46D2AFFED0215A674361F073B35F46E844CC73D4F5C1AA
+// LINT_TAG 1874D531ED047F8F04B1A5CF4A45B56632F29D4815CA81507ED12B281D45343
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3560,7 +3560,7 @@ class ShopFloorExecutionController extends ComponentController {
                 openNcSerialNumbers.push(option);
             }
         }
-        let warningLines = "";
+        let warningLines = [];
         if (failedPreReleaseMaterialSerialNumbers.length > 0) {
             warningLines.push(this.getVariMessage('UNABLE_TO_COMPLETE_PRE_RELEASE_MATERIAL_SERIAL_NUMBERS').replace('%1%', failedPreReleaseMaterialSerialNumbers.join(', ')));
         }
@@ -3571,7 +3571,8 @@ class ShopFloorExecutionController extends ComponentController {
             warningLines.push(this.getVariMessage('UNABLE_TO_COMPLETE_OPEN_NC_SERIAL_NUMBERS').replace('%1%', openNcSerialNumbers.join(', ')));
         }
         if (warningLines.length > 0) {
-            this.messageDialogBoxService.show(warningLines.join('\n'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.warningMessage = warningLines.join('\n');
+            angular.element('#sfeWarningMess').modal('show');
             return false;
         } else {
             return true;
@@ -3583,7 +3584,11 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
             this.domain.isBatchRecordEdited = true;
         }
-        if (this.validateSnCompletionRight(selectedOpts)) {
+        let serialNumbers = [];
+        for (let i = 0; i < selectedOpts.length; i++) {
+            serialNumbers.push(selectedOpts[i].value);
+        }
+        if (this.validateSnCompletionRight(serialNumbers)) {
             this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
         }
     }
@@ -3593,7 +3598,11 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
             this.domain.isBatchRecordEdited = true;
         }
-        if (this.validateSnCompletionRight(selectedOpts)) {
+        let serialNumbers = [];
+        for (let i = 0; i < selectedOpts.length; i++) {
+            serialNumbers.push(selectedOpts[i].value);
+        }
+        if (this.validateSnCompletionRight(serialNumbers)) {
             this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
         }
     }
@@ -3742,8 +3751,10 @@ class ShopFloorExecutionController extends ComponentController {
         for (var i = 0; i < selectedOpts.length; i++) {
             if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
                 found = true;
-                this.manageAssignedUnassignedSerialsInput(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts[i]);
-                $('#inputAssignedSerial').val("");
+                if (this.validateSnCompletionRight([ selectedOpts[i].value ])) {
+                    this.manageAssignedUnassignedSerialsInput(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts[i]);
+                    $('#inputAssignedSerial').val("");
+                }
             }
         }
         if (found == false) {
@@ -3752,8 +3763,10 @@ class ShopFloorExecutionController extends ComponentController {
             for (i = 0; i < selectedOpts.length; i++) {
                 if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
                     found = true;
-                    this.manageAssignedUnassignedSerialsInput(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts[i]);
-                    $('#inputAssignedSerial').val("");
+                    if (this.validateSnCompletionRight([ selectedOpts[i].value ])) {
+                        this.manageAssignedUnassignedSerialsInput(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts[i]);
+                        $('#inputAssignedSerial').val("");
+                    }
                 }
             }
         }
@@ -8976,8 +8989,7 @@ class ShopFloorExecutionController extends ComponentController {
         let allowProcessPreReleaseTcm = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.allowProcessPreReleaseTcm : groupManagementInfo.allowProcessPreReleaseTcm;
         let customDataCaptureSource = this.objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
         if (allowProcessPreReleaseTcm == 'T') {
-            deferred.resolve();
-            return deferred.promise();
+            return;
         }
 
         let batches = [];
@@ -9064,7 +9076,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 let preventIfPriorIncomplete = (this.objectIsEmpty(groupManagementInfo)) ? self.domain.currentOperationInfo.operation.preventIfPriorIncomplete : groupManagementInfo.preventIfPriorIncomplete;
                 if (preventIfPriorIncomplete == "T" && data.data.failedOpList.length > 0) {
-                    for (let failedOp of data.data.failedOnList) {
+                    for (let failedOp of data.data.failedOpList) {
                         for (let serial of failedOp.serialList) {
                             this.domain.failedOpSerialNumbers[serial.serialNumber] = true;
                         }
