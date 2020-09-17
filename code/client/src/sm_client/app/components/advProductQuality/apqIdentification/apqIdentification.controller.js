@@ -1,4 +1,4 @@
-// LINT_TAG CE1AD084242F4C8FE4F18E71E224F305D447E06CA8A95D62584A44395B589EA2
+// LINT_TAG 8782FE750B484DE1C1BD12E90979E5444D494D076AFECDC93F74544E506162EB
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -19,7 +19,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class ApqIdentificationController extends AdvProductQualityController {
-    constructor(apqIdentificationService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, apqTypeDomain) {
+    constructor(apqIdentificationService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService) {
         super('apqIdentification', dataService, advProductQualityDomain, apqIdentificationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.state = $state;
         this.fromState = $stateParams.fromState;
@@ -28,6 +28,7 @@ class ApqIdentificationController extends AdvProductQualityController {
         this.compile = $compile;
         this.location = $location;
         this.apqIdentificationService = apqIdentificationService;
+        this.advProductQualityService = advProductQualityService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.findFormLoaded = {};
         this.apqRecord = {};
@@ -38,10 +39,24 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.domain.clear();
             this.apqRecord = {};
             this.apqTypeDomain = apqTypeDomain;
-            this.setScreenViewOnly();
-            this.domain.apqType = this.apqTypeDomain.currentSelectedRecord;
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
         }
         this.initializeUILayout();
+
+        $scope.$on('APQ_TYPE_RECORD_CHANGED', () => {
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
+
+        $scope.$on('SAVE_CONFIGURATION', () => {
+            this.saveConfiguration();
+        });
+
+        $scope.$on('CANCEL_APQ_TYPE_CHANGES', () => {
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
+
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQIdentificationParentId", displayAdminPane);
     }
@@ -127,15 +142,15 @@ class ApqIdentificationController extends AdvProductQualityController {
             self.domain.apqType.lockCustomerNumber = self.lookUpUIElementById.customerNumber.isLocked ? "T" : "F";
 
             self.domain.apqType.poNumberValidate = self.lookUpUIElementById.apqPo.validationType;
-            self.domain.apqType.poNumberValidate = self.lookUpUIElementById.apqLn.validationType;
+            // self.domain.apqType.poNumberValidate = self.lookUpUIElementById.apqLn.validationType;
             self.domain.apqType.snValidate = self.lookUpUIElementById.apqSupplier.validationType;
-            self.domain.apqType.poNumberValidate = self.lookUpUIElementById.siteCode.validationType;
+            // self.domain.apqType.poNumberValidate = self.lookUpUIElementById.siteCode.validationType;
             self.domain.apqType.pnValidate = self.lookUpUIElementById.apqPn.validationType;
             self.domain.apqType.contractValidate = self.lookUpUIElementById.apqContract.validationType;
             self.domain.apqType.projectValidate = self.lookUpUIElementById.apqProject.validationType;
             self.domain.apqType.programValidate = self.lookUpUIElementById.apqProgramcode.validationType;
-            self.domain.apqType.poNumberValidate = self.lookUpUIElementById.planner.validationType;
-            self.domain.apqType.poNumberValidate = self.lookUpUIElementById.apqBuyer.validationType;
+            // self.domain.apqType.poNumberValidate = self.lookUpUIElementById.planner.validationType;
+            // self.domain.apqType.poNumberValidate = self.lookUpUIElementById.apqBuyer.validationType;
             self.domain.apqType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
             // if (self.caType.poNumberValidate === 'V') {
             //     self.lookUpUIElementById.apqPo.isRequired = true;
@@ -156,7 +171,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
                 "typeCode":     this.domain.apqType.type,
-                "typeRev":      this.domain.apqType.apqsn,
+                "typeRev":      this.domain.apqType.typeRev,
                 "businessUnit": this.userData.businessUnit
             };
             return super.loadUILayout(params).then(result => {
@@ -191,39 +206,31 @@ class ApqIdentificationController extends AdvProductQualityController {
         }
     }
 
-    // saveConfiguration() {
-    //     // this.riParametersDomain.stateController.saveChanges(true).then(success => {
-    //     //     if (success) {
-    //     // this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+    saveConfiguration() {
+        this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+        this.updateRecordsToElementsRelation();
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let partView = this.getViewWithoutDataSources(this.partView);
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let standardView = this.getViewWithoutDataSources(this.standardView);
+        let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView, "standardView": standardView };
+        let uiLayoutString = angular.toJson(uiLayout);
 
-    //     this.updateRecordsToElementsRelation();
-
-    //     let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
-    //     let partView = this.getViewWithoutDataSources(this.partView);
-    //     let criticalView = this.getViewWithoutDataSources(this.criticalView);
-
-    //     let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView };
-    //     let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
-
-    //     let params = {
-    //         "loginId":      this.userData.loginId,
-    //         "screenName":   this.name,
-    //         "typeCode":     'RI',
-    //         "typeRev":      this.isFromUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
-    //         "businessUnit": this.userData.businessUnit,
-    //         "layoutObject": uiLayoutString
-    //     };
-    //     $log.info("UI Layout save obj:", params);
-    //     super.saveUILayout(params).then(result => {
-    //         if (result.message) {
-    //             this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-    //             angular.element('#warningMessRiIdent').modal('show');
-    //         }
-    //         this.initializeUILayout();
-    //     });
-    //     //     }
-    //     // });
-    // }
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.domain.apqType.type,
+            "typeRev":      this.domain.apqType.typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
 
     getSortableOptionsProperties(viewName) {
         return {

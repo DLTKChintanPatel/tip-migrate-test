@@ -1,4 +1,4 @@
-// LINT_TAG A20C1CEDC6BE0762F8DB5651BEEEDFDF12CCD5F9731E1CCCFB4CF85183ECD13F
+// LINT_TAG A380FF9154790AA38BFE1E4BD332DC83E0AAEBA9D813495F7489FE22078F7F87
 'use strict';
 import $log from 'hlog';
 
@@ -11,6 +11,10 @@ class AdvProductQualityDomain {
 
     init() {
         this.apqType = {};
+    }
+
+    setApqType(apqType) {
+        this.apqType = apqType;
     }
 
     clear () {
