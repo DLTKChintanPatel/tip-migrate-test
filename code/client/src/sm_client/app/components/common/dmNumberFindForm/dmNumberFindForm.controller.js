@@ -1,4 +1,4 @@
-// LINT_TAG C602745E853BE2D8179BF8E302229BB8AC831979AAC5D5C78ED8FE7273A4E294
+// LINT_TAG C19F3168C53A75004C029375363D36EEFCE2CF1733185D4287A43C9BEC7D7527
 'use strict';
 import $log from 'hlog';
 import GridController, { gridDoubleClick, getGridInstance } from '../../grid/grid.controller';
@@ -158,6 +158,7 @@ class openDmNumberFindFormController {
 
     dmNumberGridClickOK() {
         parentScope.dmNumberFindFormGridClickOK(this.dmNumberRowData);
+        angular.element('#dmNumberQuery').modal('hide');
     }
 
     dmNumberGridClickCancel() {

@@ -1,4 +1,4 @@
-// LINT_TAG 7B1399D863A8FC934095A416C5198B112D8FA2BC438E38F011871304F6C84F96
+// LINT_TAG 9E7DE3149F8AFBE0E7E5D359D8E7E2466972576B0A16241ABEF0D0ED9B7B1B10
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -184,6 +184,7 @@ class CriteriaClassCodeFindFormController {
         let dataGrid = getGridInstance(this.findCriteriaClassListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.criteriaClassCodeFindFormGridClickOK(selectedRows);
+        angular.element('#criteriaClassQuery').modal('hide');
     }
 
     criteriaClassGridClickCancel() {

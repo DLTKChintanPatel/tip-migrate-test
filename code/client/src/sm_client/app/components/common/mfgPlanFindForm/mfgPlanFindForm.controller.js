@@ -1,4 +1,4 @@
-// LINT_TAG 53B6ED1255E3767315C51A7C2E12C5A58EDF628F08A6F4923B5B02991F0DBDEA
+// LINT_TAG FECC8435EF94051956758A2035F77DC6C5C6F773F32229095CFDAF09BAABF787
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,6 +18,7 @@ class MfgPlanFindFormController extends ComponentController {
         //this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.setupDone = false;
+        this.findForm = {};
         ffo = this;
         //this.initialize();
         $('#mfgPlanQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
@@ -51,7 +52,8 @@ class MfgPlanFindFormController extends ComponentController {
         return false;
     }
 
-    findMfgPlan() {
+    findMfgPlan(e) {
+        $log.info("findMfgPlan: ", e);
         angular.element('#mfgPlanListTab').trigger('click');
 
         this.mfgPlanListGridData = [];
@@ -142,6 +144,7 @@ class MfgPlanFindFormController extends ComponentController {
 
     mfgPlanGridClickOK() {
         parentScope.mfgPlanFindFormGridClickOK(this.mfgPlanRowData);
+        angular.element('#mfgPlanQuery').modal('hide');
     }
 
     mfgPlanGridClickCancel() {

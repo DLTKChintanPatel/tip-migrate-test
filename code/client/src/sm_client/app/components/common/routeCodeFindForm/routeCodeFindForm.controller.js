@@ -1,4 +1,4 @@
-// LINT_TAG A98BC83684DCF252A2745C5EEC4134332A60CA038F4E3D1128CA306D86CD75FF
+// LINT_TAG 8E92E1882AADE094D22490E3A714B7B979676843EBA379465BE84757547AFB6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -401,6 +401,7 @@ class RouteCodeFindFormController {
             let dataGrid = getGridInstance(this.routeCodeListGridContainer);
             parentScope.routeCodeFindFormGridMultipleClickOK(dataGrid.getSelectedRowsData());
         }
+        angular.element('#routeCodeQuery').modal('hide');
     }
 
     routeCodeGridClickCancel() {

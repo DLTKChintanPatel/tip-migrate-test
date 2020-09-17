@@ -1,4 +1,4 @@
-<div id="reporting" class=" white-bk" style="padding:20px" ng-enter="vm.performQuery()">
+<div id="reporting" class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.performQuery()">
     <div class="row">   
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
