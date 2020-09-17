@@ -1,5 +1,4 @@
-
-// LINT_TAG B28DE2E2BB3CB800C1D53326CB804C2A64AFE3F3E5A855AFDE783D4085AD9ED2
+// LINT_TAG 1E5DB1BF5C5E092FE1BD6DB413B18E8D381D657D33275638AF7E7148F6C44EC5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9000,12 +8999,36 @@ class DataService {
         return this.doPut('gt/validateGtMaster', params);
     }
 
+    getTmTrainingClassHist(params) {
+        return this.doPut('tm/getTmTrainingClassHist', params);
+    }
+
     saveOrUpdateApqType(params) {
         return this.doPut('apq/saveOrUpdateApqType', params);
     }
 
     getApqTypeList(params) {
         return this.doPut('apq/getApqTypeList', params);
+    }
+
+    deleteApqType(params) {
+        return this.doPut('apq/deleteApqType', params);
+    }
+
+    getApqTypeHistList(params) {
+        return this.doPut('apq/getApqTypeHistList', params);
+    }
+
+    getApqTypeApprGroupRelList(params) {
+        return this.doPut('apq/getApqTypeApprGroupRelList', params);
+    }
+
+    updateSaveApqApprGroupRelRecord(params) {
+        return this.doPut('apq/updateSaveApqApprGroupRelRecord', params);
+    }
+
+    deleteApqTypeApprGroupRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeApprGroupRelRecord', params);
     }
 
     getSavedCustomElementDataForApq(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6DD4F602B0E8CE929A312B2510AEABABE561ED615074A438E77E31443EA64EA6
+// LINT_TAG E55C4871A84EB993EEDE00E69221D294901F28663011BDBE5B27AA304626D1A
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -583,8 +583,13 @@ class SourceIdentificationController extends SourceInspectionController {
                         this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
-                this.serialsList = data.data.serialNumbers;
-                this.invalidInput = false;
+                if (data.data.serialNumbers.length + this.serialsList.length <= this.siRecord.lotQty) {
+                    this.serialsList = data.data.serialNumbers;
+                    this.invalidInput = false;
+                } else {
+                    this.invalidSerialRange = true;
+                    this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
+                }
             }
         } );
     }

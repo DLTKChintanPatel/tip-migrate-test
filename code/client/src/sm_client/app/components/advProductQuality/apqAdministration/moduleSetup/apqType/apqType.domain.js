@@ -1,4 +1,4 @@
-// LINT_TAG F475D2E17B3DD8FF6ED39D79A1B05FAFD175ABA5736A8D51EB15E0F18FEFB5CD
+// LINT_TAG B58EB6C8A6A686D74A61354433EFF9D2C404E33FE1A369CE5B7BE54856655E12
 'use strict';
 
 const AP = new WeakMap();
@@ -26,9 +26,6 @@ class ApqTypeDomain {
             "resetEscIfReassign",
             "limitReassignToAuthor",
             "sendEmailReassigned",
-            "reqTaskActionDueDate",
-            "sendTaskEmailAssigned",
-            "sendTaskEmailPrior",
             "forceApqSummary",
             "lockSupplierFld",
             "lockPnFld",
@@ -52,6 +49,8 @@ class ApqTypeDomain {
         this.saveDataDisable = true;
         this.isScreenReadOnly = false;
         this.savedIsScreenReadOnly = false;
+        this.isCommentsUpdated = false;
+        this.comments = "";
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = {};
         this.apqTypeGridOriginalData = [];
@@ -66,55 +65,12 @@ class ApqTypeDomain {
         this.mapSource = {};
     }
 
-    updateApqTypeGridData() {
-        if (this.currentSelectedRecordOriginalData.typeRev > 1) {
-            if (this.apqTypeGridOriginalData && this.apqTypeGridOriginalData.length > 0) {
-                let rowIndex = this.apqTypeGridOriginalData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if (rowIndex != -1) {
-                    this.apqTypeGridOriginalData[rowIndex] = this.currentSelectedRecordOriginalData;
-                }
-            }
-            if (this.apqTypeGridData && this.apqTypeGridData.length > 0) {
-                let rowIndex = this.apqTypeGridData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if (rowIndex != -1) {
-                    this.apqTypeGridData[rowIndex] = this.currentSelectedRecordOriginalData;
-                    this.createMapSource();
-                }
-            }
-            if (this.apqTypeGridResults && this.apqTypeGridResults.length > 0) {
-                let rowIndex = this.apqTypeGridResults.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if (rowIndex != -1) {
-                    this.apqTypeGridResults[rowIndex] = this.currentSelectedRecordOriginalData;
-                }
-            }
-        } else {
-            this.apqTypeGridOriginalData.push(this.currentSelectedRecordOriginalData);
-            this.apqTypeGridData.push(this.currentSelectedRecordOriginalData);
-            this.apqTypeGridResults.push(this.currentSelectedRecordOriginalData);
-            this.createMapSource();
-        }
-    }
-
-    convertDataForUi(item) {
-        for (let prop in item) {
-            if (this.dataToConvert.includes(prop)) {
-                item[prop] = item[prop] == "T" ? true : false;
-            }
-        }
-    }
-
-    convertDataForServer(item) {
-        for (let prop in item) {
-            if (this.dataToConvert.includes(prop)) {
-                item[prop] = item[prop] ? "T" : "F";
-            }
-        }
-    }
-
     clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
+        this.isCommentsUpdated = false;
+        this.comments = "";
     }
 
     createMapSource() {

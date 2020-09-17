@@ -1,4 +1,4 @@
-// LINT_TAG 344BE67C4782466D795E419FD26367A83F94A3BCD001DB3403C681AB9C570096
+// LINT_TAG 9EE7947125CA28FD1643024DD1490B6D12653898582168F9013A77225D84CFB6
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../assetInventory.controller';
@@ -107,10 +107,11 @@ class AssetInventoryQueryController extends AssetInventoryController {
     openAssetNumberFind() {
         angular.element('#assetNumberQuery').modal('show');
         let gtData = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
-            "calStandard": true,
-            "readOnly":    false
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "stockRoomList": this.userData.gtData.stockRoomList,
+            "calStandard":   true,
+            "readOnly":      true
         };
         openAssetNumberFindForm(this, false, gtData, null);
     }

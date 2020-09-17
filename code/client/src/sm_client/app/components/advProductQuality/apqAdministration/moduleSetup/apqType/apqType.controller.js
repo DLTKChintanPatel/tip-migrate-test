@@ -1,4 +1,4 @@
-// LINT_TAG 9DFB7BB4A05765B0FB9B74638F49C8AEBC2472DD0DD1484635690A75283380EA
+// LINT_TAG A7C958177F48FB08B04AF20FFAA5E09C0D1BFF3B2686FB9D49E6490CCA05B869
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -46,12 +46,9 @@ class ApqTypeController extends ComponentController {
     }
 
     setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-        this.scope.$broadcast('CA_TYPE_RECORD_CHANGED');
-
-        // TODO: Check if we need this broadcast
-        // this.scope.$broadcast('CA_TYPE_RECORD_CHANGED_CHILD');
+        this.domain.currentSelectedRecordOriginalData = record;
+        this.domain.currentSelectedRecord = angular.copy(record);
+        this.scope.$broadcast('APQ_TYPE_RECORD_CHANGED');
     }
 
     dataModified() {
@@ -59,32 +56,32 @@ class ApqTypeController extends ComponentController {
         this.domain.saveDataDisable = false;
     }
 
+    enablePrevRecord() {
+        return this.domain.currentRecordIndex == 0 || this.domain.apqTypeGridResults.length == 0;
+    }
+
     prevRecord() {
-        if (this.domain.apqTypeGridResults && this.domain.apqTypeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.apqTypeGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex--;
+        this.setRecord(this.domain.apqTypeGridResults[this.domain.currentRecordIndex]);
+    }
+
+    enableNextRecord() {
+        return this.domain.currentRecordIndex == this.domain.apqTypeGridResults.length - 1 || this.domain.apqTypeGridResults.length == 0;
     }
 
     nextRecord() {
-        if (this.domain.apqTypeGridResults && this.domain.apqTypeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.apqTypeGridResults.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.apqTypeGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex++;
+        this.setRecord(this.domain.apqTypeGridResults[this.domain.currentRecordIndex]);
     }
 
     firstRecord() {
-        if (this.domain.apqTypeGridResults && this.domain.apqTypeGridResults.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.apqTypeGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = 0;
+        this.setRecord(this.domain.apqTypeGridResults[this.domain.currentRecordIndex]);
     }
 
     lastRecord() {
-        if (this.domain.apqTypeGridResults && this.domain.apqTypeGridResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.apqTypeGridResults.length - 1;
-            this.setRecord(this.domain.apqTypeGridResults[this.domain.currentRecordIndex]);
-        }
+        this.domain.currentRecordIndex = this.domain.apqTypeGridResults.length - 1;
+        this.setRecord(this.domain.apqTypeGridResults[this.domain.currentRecordIndex]);
     }
 
     createNewApqType() {
@@ -96,20 +93,19 @@ class ApqTypeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteSelectedRecord();
-                }
-            });
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteSelectedRecord();
+            }
+        });
     }
 
     deleteSelectedRecord() {
         let params = {
             "type":         this.domain.currentSelectedRecord.type,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.apqTypeService.deleteApqTypeRecord(params).then(data => {
+        this.apqTypeService.deleteApqType(params).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -143,10 +139,12 @@ class ApqTypeController extends ComponentController {
     }
 
     saveChanges() {
-        this.domain.convertDataForServer(this.domain.currentSelectedRecord);
+        this.convertDataForServer(this.domain.currentSelectedRecord);
         let params = {
-            "apqType": this.domain.currentSelectedRecord,
-            "isNew":   this.domain.newRecord
+            "apqType":           this.domain.currentSelectedRecord,
+            "isNew":             this.domain.newRecord,
+            "isCommentsUpdated": this.domain.isCommentsUpdated,
+            "comments":          this.domain.comments
         };
         if (!this.isNullOrEmpty(params.apqType.type)) {
             this.apqTypeService.saveOrUpdateApqType(params).then(data => {
@@ -154,13 +152,14 @@ class ApqTypeController extends ComponentController {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.currentSelectedRecordOriginalData = data.apqTypeRecord;
-                    this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                    data.apqType.dateModified = this.dateToFrmtDateDetailed(data.apqType.dateModified);
+                    this.domain.currentSelectedRecordOriginalData = data.apqType;
+                    this.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-                    this.domain.updateApqTypeGridData();
+                    this.updateApqTypeGridData();
                     this.domain.clearFlags();
                     this.scope.$broadcast("APQ_TYPE_RECORD_CHANGED");
-                    this.scope.$broadcast("SAVE_CONFIGURATION");
+                    this.scope.$broadcast("SAVE_CONFIGURATION"); // TODO: Check if we need this broadcast
                 }
             });
         } else {
@@ -168,10 +167,50 @@ class ApqTypeController extends ComponentController {
         }
     }
 
+    updateApqTypeGridData() {
+        if (this.domain.currentSelectedRecordOriginalData.typeRev > 1) {
+            if (this.domain.apqTypeGridOriginalData && this.domain.apqTypeGridOriginalData.length > 0) {
+                let rowIndex = this.domain.apqTypeGridOriginalData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+                if (rowIndex != -1) {
+                    this.domain.apqTypeGridOriginalData[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                }
+            }
+            if (this.domain.apqTypeGridData && this.domain.apqTypeGridData.length > 0) {
+                let rowIndex = this.domain.apqTypeGridData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+                if (rowIndex != -1) {
+                    this.domain.apqTypeGridData[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                    this.domain.createMapSource();
+                }
+            }
+            if (this.domain.apqTypeGridResults && this.domain.apqTypeGridResults.length > 0) {
+                let rowIndex = this.domain.apqTypeGridResults.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
+                if (rowIndex != -1) {
+                    this.domain.apqTypeGridResults[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                }
+            }
+        } else {
+            this.domain.apqTypeGridOriginalData.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.apqTypeGridData.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.apqTypeGridResults.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.createMapSource();
+        }
+    }
+
+    convertDataForUi(item) {
+        for (let prop in this.domain.dataToConvert) {
+            item[prop] = item[prop] == "T" ? true : false;
+        }
+    }
+
+    convertDataForServer(item) {
+        for (let prop in this.domain.dataToConvert) {
+            item[prop] = item[prop] ? "T" : "F";
+        }
+    }
+
     cancelChanges() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
-        this.scope.$broadcast('CANCEL_APQ_TYPE_CHANGES');
     }
 
     toggleHistory() {
@@ -183,8 +222,7 @@ class ApqTypeController extends ComponentController {
                 };
                 this.apqTypeService.getApqTypeHistList(params).then(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.showHistory = true;
                         this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;
@@ -194,7 +232,8 @@ class ApqTypeController extends ComponentController {
                         this.domain.savedApqTypeGridResults = this.domain.apqTypeGridResults;
                         this.domain.savedIsScreenReadOnly = this.domain.isScreenReadOnly;
                         let dateModifiedData = data.apqTypeHistList.map(row => {
-                            this.domain.convertDataForUi(row);
+                            this.convertDataForUi(row);
+                            row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
                             return row;
                         });
                         this.domain.apqTypeGridOriginalData = dateModifiedData;
@@ -203,7 +242,7 @@ class ApqTypeController extends ComponentController {
                         this.domain.currentSelectedRecord = this.domain.apqTypeGridData[0];
                         this.domain.apqTypeGridResults = angular.copy(this.domain.apqTypeGridData);
                         this.domain.isScreenReadOnly = true;
-                        this.scope.$broadcast('CA_SHOW_HISTORY_CHANGED');
+                        this.scope.$broadcast('APQ_SHOW_HISTORY_CHANGED');
                     }
                 });
             }
@@ -215,7 +254,7 @@ class ApqTypeController extends ComponentController {
             this.domain.apqTypeGridData = this.domain.savedApqTypeGridData;
             this.domain.apqTypeGridResults = this.domain.savedApqTypeGridResults;
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
-            this.scope.$broadcast('CA_SHOW_HISTORY_CHANGED');
+            this.scope.$broadcast('APQ_SHOW_HISTORY_CHANGED');
         }
     }
 
@@ -224,9 +263,9 @@ class ApqTypeController extends ComponentController {
             "type":                      "",
             "typeRev":                   0,
             "typeDesc":                  null,
-            // "typeOrder": null,
-            // "autoAssignAuthorWa": false, // TODO: add these missing property in server side
-            // "autoAssignAuthorWcl": false,
+            "typeOrder":                 null,
+            "autoAssignAuthorWa":        false,
+            "autoAssignAuthorWcl":       false,
             "approveAssignmnt":          null,
             "waitClsAssignmnt":          null,
             "alwVdFromNew":              true,
@@ -246,10 +285,10 @@ class ApqTypeController extends ComponentController {
             "resetEscIfReassign":        true,
             "limitReassignToAuthor":     false,
             "sendEmailReassigned":       true,
-            "notifiTempltReassigned":    'Default APQ Notification Template',
-            "notifiTempltWarnUser":      'Default APQ Notification Template',
-            "notifiTempltEscalation":    'Default APQ Notification Template',
-            "notifiTempltTaskCompleted": 'Default APQ Notification Template',
+            "notifiTempltReassigned":    'Default Reassignment Template',
+            "notifiTempltWarnUser":      'Default Warn User Template',
+            "notifiTempltEscalation":    'Default Escalation Template',
+            "notifiTempltTaskCompleted": 'Default Task Plan Template',
             "escNotifyNew":              null,
             "escOverdueNew":             null,
             "escNotifyWp":               null,
@@ -258,9 +297,9 @@ class ApqTypeController extends ComponentController {
             "escOverdueWa":              null,
             "escNotifyWcl":              null,
             "escOverdueWcl":             null,
-            "reqTaskActionDueDate":      false,
-            "sendTaskEmailAssigned":     true,
-            "sendTaskEmailPrior":        false,
+            "reqTaskActionDueDate":      'T',
+            "sendTaskEmailAssigned":     'T',
+            "sendTaskEmailPrior":        'T',
             "commentsMtsn":              0,
             "attachmentGrp":             0,
             "forceApqSummary":           false,
@@ -283,8 +322,46 @@ class ApqTypeController extends ComponentController {
             "customerNumberValidate":    'O',
             "programValidate":           'O',
             "ownerValidate":             'O',
-            "businessUnit":              this.userData.businessUnit
+            "businessUnit":              this.userData.businessUnit,
+            "useEmailForApq":            'T'
         };
+    }
+
+    validateNotificationTemplate(field) {
+        if (!this.domain.currentSelectedRecord[field]) {
+            return;
+        }
+        if (this.templateList && this.templateList.length > 0) {
+            this.checkTemplateExist(field);
+        } else {
+            let params = {
+                "moduleType":   'APQ',
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getNotificationTemplates(params).then(result => result.data).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
+                    this.checkTemplateExist(field);
+                }
+            });
+        }
+    }
+
+    checkTemplateExist(field) {
+        this.templateList.forEach((item) => {
+            if (item.description == this.domain.currentSelectedRecord.caTypeExt[field]) {
+                return;
+            }
+        });
+        this.domain.currentSelectedRecord.caTypeExt[field] = "";
+        this.dataModified();
+        this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.timeout(() => {
+                $(`#${field}`).focus();
+            }, 0);
+        });
     }
 
     // checkShouldPreventStateChange() {
@@ -318,45 +395,6 @@ class ApqTypeController extends ComponentController {
     //             break;
     //     }
     //     return doLogout;
-    // }
-
-    // validateNotificationTemplate(field) {
-    //     if (!this.domain.currentSelectedRecord.caTypeExt[field]) {
-    //         return;
-    //     }
-    //     if (this.templateList && this.templateList.length > 0) {
-    //         this.checkTemplateExist(field);
-    //     } else {
-    //         let params = {
-    //             "moduleType":   'CA',
-    //             "businessUnit": this.userData.businessUnit
-    //         };
-    //         return this.dataService.getNotificationTemplates(params).then(result => result.data).then(data => {
-    //             if (data.message) {
-    //                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             } else {
-    //                 this.templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
-    //                 this.checkTemplateExist(field);
-    //             }
-    //         });
-    //     }
-    // }
-
-    // checkTemplateExist(field) {
-    //     for (let item of this.templateList) {
-    //         if (this.domain.currentSelectedRecord.caTypeExt[field] == item.description) {
-    //             return;
-    //         }
-    //     }
-
-    //     this.domain.currentSelectedRecord.caTypeExt[field] =  "";
-    //     this.dataModified();
-    //     this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK)
-    //         .then(() => {
-    //             this.timeout(() => {
-    //                 $(`#${field}`).focus();
-    //             }, 0);
-    //         });
     // }
 }
 
