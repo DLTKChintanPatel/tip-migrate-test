@@ -1,4 +1,4 @@
-// LINT_TAG C200CF7AC5A384F0BE63D0474EAB7DCEC26DE380A16C19BD111298AAEBC4A2EE
+// LINT_TAG 912707C726E9C45103D98ED76EE9D23B86B1A6D9B2049126D1BEFFF137F4747
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7287,7 +7287,7 @@ public class NonconformanceService {
             // create new aging record.
             agingDAO.saveAgingInfo("NC", req.getNcsn(), last.getAfterStat(), "VD", last.getAfterResp(),
                     last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
-                    now, last.getActionDate(), mtsn, delay, session);
+                    now, last.getActionDate(), mtsn, delay, req.getAttachmentGrp(), session);
 
             //Find all Ri_TRANSACT record where NC exist and clear them
             receivingDAO.clearNcsnInRiTransact(session, nc.getNcsn(), nc.getBusinessUnit());

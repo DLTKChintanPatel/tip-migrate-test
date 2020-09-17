@@ -1,4 +1,4 @@
-// LINT_TAG B8658E4A935BDBFCF8FDAC980DD072A350A13CE02F68AAECF16DF27A68319608
+// LINT_TAG F6F095CD702321F520E7C28ABFA2300570538BF6051D42E4A6A01619DB9241A8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3434,7 +3434,7 @@ public class CorrectiveActionService extends BaseDAO {
             // create new aging record.
             agingDAO.saveAgingInfo("CA", req.getCasn(), last.getAfterStat(), "VD", last.getAfterResp(),
                     last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
-                    now, last.getActionDate(), mtsn, delay, session);
+                    now, last.getActionDate(), mtsn, delay, req.getAttachmentGrp(), session);
 
             tx.commit();
             response.setSuccess(true);

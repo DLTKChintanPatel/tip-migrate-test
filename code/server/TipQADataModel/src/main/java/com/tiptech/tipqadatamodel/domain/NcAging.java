@@ -1,4 +1,4 @@
-// LINT_TAG 1D8CC43DBDE34C95878AA9F8A25CC20D28F4CC330B4FB9C30F11D3297AF089CB
+// LINT_TAG AF93CA9C379052BB2E513EAD84098CEFC5E85F076CCA0249ABC432F525590B90
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -32,6 +32,7 @@ public class NcAging  extends DomainBase {
      private Long delayMin;
      private Long agingMtsn;
      private String businessUnit;
+     private Long attachmentGrp;
 
     public NcAging() {
     }
@@ -148,6 +149,15 @@ public class NcAging  extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
 
     @Override
     public String toString() {
