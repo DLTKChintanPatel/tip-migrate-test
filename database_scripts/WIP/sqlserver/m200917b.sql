@@ -30,7 +30,7 @@ Begin
     IF @CNT < 1
     BEGIN
         INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	VALUES (1082, 'APQ', 43, 1079, 'F', 'frmAPQVoid', 'Void APQ');
+       	VALUES (1082, 'APQ', 43, 1079, 'F', 'frmApqVoid', 'Void APQ');
     End;
     
     select @cnt = count(1) from ac_menu_web where menu_id = 1083;
@@ -44,7 +44,7 @@ Begin
     IF @CNT < 1
     BEGIN
         INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	VALUES (1084, 'APQ', 41, 1079, 'F', 'frmAPQEscalation', 'Escalation');
+       	VALUES (1084, 'APQ', 41, 1079, 'F', 'frmApqEscalation', 'Escalation');
     End;
 
 	-- ----------------------------------------------------------------------
