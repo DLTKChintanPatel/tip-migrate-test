@@ -43,17 +43,17 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findAlternatePartQueryTab" role="presentation" class="alternateparttablinks active" onclick="openSpecificTab(event, 'findAlternatePartQuery', 'alternateparttabcontent', 'alternateparttablinks')">
-                        <a id="alternatePartQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="alternatePartQueryTab" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findAlternatePartQueryResultTab" role="presentation" class="alternateparttablinks" onclick="openSpecificTab(event, 'findAlternatePartQueryResult', 'alternateparttabcontent', 'alternateparttablinks')">
-                        <a id="alternatePartListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="alternatePartListTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findAlternatePartQuery" class="alternateparttabcontent white-bk" style="display: block;">
+                <div id="findAlternatePartQuery" class="alternateparttabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findAlternatePart()">
                     <div class="row">
                     <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
@@ -148,7 +148,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="findAlternatePartQueryResult" class="alternateparttabcontent white-bk">
+                <div id="findAlternatePartQueryResult" class="alternateparttabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.alternatePartGridClickOK()">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-8">
                             <div class="row">

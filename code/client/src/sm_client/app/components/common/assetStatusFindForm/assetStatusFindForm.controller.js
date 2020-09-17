@@ -1,4 +1,4 @@
-// LINT_TAG 65943192805CFB286FA3F3B8906D129CA3A4AB191A6E00938B8A01373D91C845
+// LINT_TAG DA5F60BDF0A7EC27E1E2A9F96FDF7B7D59952BFBD8BEECB5D73BFDE8930272D5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -146,6 +146,7 @@ class AssetStatusFindFormController {
         let dataGrid = getGridInstance(this.assetStatusListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.assetStatusFindFormGridMutipleClickOK(selectedRows);
+        angular.element('#assetStatusQuery').modal('hide');
     }
 
     AssetStatusGridClickCancel() {

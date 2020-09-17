@@ -1,4 +1,4 @@
-// LINT_TAG 2CDDA67A7015E3A0E6F3A0067B4F0ADDCE8753FFD2DC1C4C12B61309E09E8079
+// LINT_TAG C5820EE3D5295FF2F379CFF3741C8C8BCD71BCA114927AF1F77FD29533843BF2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -129,6 +129,7 @@ class BinLocationFindFormController {
         let dataGrid = getGridInstance( this.binLocListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.binLocFindFormGridClickOK( selectedRows );
+        angular.element('#binLocationQuery').modal('hide');
     }
 
     customerGridClickCancel () {

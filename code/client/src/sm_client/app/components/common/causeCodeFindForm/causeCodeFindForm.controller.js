@@ -1,4 +1,4 @@
-// LINT_TAG 1E538C3132B0E4B0DD991EFD466E796CAEC999E03270C19A7A9941231AA7DB58
+// LINT_TAG 59C97FDF946BE57B0913D6E9FA536C1B3D70CCF8CED49792CE4E99EE2E591161
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -149,6 +149,7 @@ class CauseCodeFindFormController {
             let getSelectedRowsData = gridGetSelectedRowKeys(this.causeCodeListGridContainer);
             parentScope.causeCodeFindFormGridMutipleClickOK(getSelectedRowsData);
         }
+        angular.element('#causeCodeQuery').modal('hide');
     }
 
     causeCodeGridClickCancel() {

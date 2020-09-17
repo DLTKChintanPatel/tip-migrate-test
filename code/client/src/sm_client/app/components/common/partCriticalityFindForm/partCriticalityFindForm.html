@@ -8,17 +8,18 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findPartCriticalityQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findPartCriticalityQuery')">
-                        <a id="partCriticalityQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="partCriticalityQueryTab" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findPartCriticalityQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findPartCriticalityQueryResult')">
-                        <a id="partCriticalityListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="partCriticalityListTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findPartCriticalityQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findPartCriticalityQuery" class="tabcontent white-bk" style="display: block;"
+                    ng-keyup="$event.keyCode == 13 && vm.findPartCriticality()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR }}</button>
@@ -44,7 +45,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="findPartCriticalityQueryResult" class="tabcontent white-bk">
+                <div id="findPartCriticalityQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.partCriticalityGridClickOK()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.partCriticalityGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}">

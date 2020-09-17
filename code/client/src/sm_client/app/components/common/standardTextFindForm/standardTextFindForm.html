@@ -8,17 +8,17 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findStdTextQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findStdTextQuery')">
-                        <a id="fstxtQuery" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="fstxtQuery" ng-attr-title="{{vm.lang.QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.lang.QUERY}}
                         </a>
                     </li>
                     <li id="findStdTextQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findStdTextQueryResult')">
-                        <a id="fstxtResult" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="fstxtResult" ng-attr-title="{{vm.lang.LIST}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.lang.LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findStdTextQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findStdTextQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findStdText()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
@@ -36,7 +36,7 @@
                         </div>
                     </div>               
                 </div>
-                <div id="findStdTextQueryResult" class="tabcontent white-bk">
+                <div id="findStdTextQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.stdTextOkFunction()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.stdTextGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                

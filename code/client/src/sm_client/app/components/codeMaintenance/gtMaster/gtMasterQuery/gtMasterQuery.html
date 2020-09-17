@@ -8,7 +8,7 @@
             </div>
         </div>
     </div>
-    <div class="row" ng-enter="vm.queryData()">
+    <div class="row" ng-keyup="$event.keyCode == 13 && vm.queryData()">
         <!-- Left col-->
         <div class="col-md-6">
             <div class="col-md-6">

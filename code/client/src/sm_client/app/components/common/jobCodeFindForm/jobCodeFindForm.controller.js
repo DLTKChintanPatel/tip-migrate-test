@@ -1,4 +1,4 @@
-// LINT_TAG 7ADD4D89E2D7C9E8192A8ADF63B4980753C05B586FEE6C5A60447AB830567A57
+// LINT_TAG B7D42213063DCCD5D607EDF02084A5302CC3A24815E127A50A38A1D2ED2265CB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -115,6 +115,7 @@ class JobCodeFindFormController {
         let dataGrid = getGridInstance(this.jobCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.jobCodeFindFormGridClickOK(selectedRows);
+        angular.element('#jobCodeQuery').modal('hide');
     }
 
     jobCodeGridClickCancel() {
