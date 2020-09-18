@@ -8,17 +8,18 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findNonconformanceQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findNonconformanceQuery')">
-                        <a id="nonconformanceQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="nonconformanceQueryTab" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findNonconformanceQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findNonconformanceQueryResult')">
-                        <a id="nonconformanceListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="nonconformanceListTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findNonconformanceQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findNonconformanceQuery" class="tabcontent white-bk" style="display: block;"
+                    ng-keyup="$event.keyCode == 13 && vm.findNonconformance()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
@@ -214,7 +215,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="findNonconformanceQueryResult" class="tabcontent white-bk">
+                <div id="findNonconformanceQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.nonconformanceGridClickOK()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.nonconformanceGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                

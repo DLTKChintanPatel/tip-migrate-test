@@ -7,8 +7,8 @@
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input id="notifiTempltReassigned" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.notifiTempltReassigned"
-                        ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notifiTempltReassigned')"/>
-                    <span ng-click="vm.openNotificationTemplateFindForm('notifiTempltReassigned')"
+                        ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.domain.validateNotificationTemplate('notifiTempltReassigned')"/>
+                    <span ng-click="vm.openNotificationTemplateFindForm()"
                         ng-hide="vm.domain.isScreenReadOnly"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

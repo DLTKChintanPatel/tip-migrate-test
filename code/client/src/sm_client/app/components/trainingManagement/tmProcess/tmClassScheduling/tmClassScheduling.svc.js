@@ -1,4 +1,4 @@
-// LINT_TAG F8FD83F46F2CA41B1BD3CFAB70164315FCD3CE597BBC18D26609CF04CF37C5AF
+// LINT_TAG 982BAC45A99869716DBEFB1102763E6DCE2751A8A4D7239320D1B0C95DCB1B1B
 'use strict';
 
 class TmClassSchedulingService {
@@ -7,7 +7,7 @@ class TmClassSchedulingService {
     }
 
     getMemoText ( request ) {
-        return this.dataService.getMemo( request ).then( result => result.data );
+        return this.dataService.getMemoAudit( request ).then( result => result.data );
     }
 
     getClassAuditColumns(lang) {
@@ -122,7 +122,7 @@ class TmClassSchedulingService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'RStatus',
+                "dataField": 'rstatus',
                 "dataType":  'string',
                 "caption":   lang.RECORD_STATUS
             },

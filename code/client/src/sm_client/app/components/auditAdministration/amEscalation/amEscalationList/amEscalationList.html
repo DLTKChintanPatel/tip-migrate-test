@@ -1,5 +1,5 @@
 <div role="tabpanel" class="tab-pane active" id="am_esc_list">
-    <div id="" class="white-bk" ng-enter="vm.runQuery()">
+    <div id="" class="white-bk" ng-keyup="$event.keyCode == 13 && vm.runQuery()">
         <div class="row">
             <div class="col-md-6">
                 <label >{{vm.vari[0].AUDIT_TYPE}}</label>&nbsp;

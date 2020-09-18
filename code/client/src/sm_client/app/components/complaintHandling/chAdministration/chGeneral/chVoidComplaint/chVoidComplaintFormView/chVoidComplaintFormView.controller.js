@@ -1,4 +1,4 @@
-// LINT_TAG A63D485F59053C32E3C4418C0415F0C791F7C7E0B53C0F1B4AB65B683E01B7F9
+// LINT_TAG CDB28A4F167FE5BD56292E780AD484074630D54B25C4567C86E728423DC43B45
 'use strict';
 import $log from 'hlog';
 import ChVoidComplaintController from '../chVoidComplaint.controller';
@@ -21,16 +21,37 @@ class ChVoidComplaintFormViewController extends ChVoidComplaintController {
     clickVoidComplaint() {
         this.messageDialogBoxService.show(this.getVariMessage("WARNING_ONCE_YOU_VOID_A_CH_NUMBER_YOU_CANNOT_UNDO_THE_VOID_ARE_YOU_SURE_YOU_WANT_TO_VOID_THIS_RECORD"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.getVoidAttachmentSetting();
                 angular.element('#voidCommentModal').modal('show');
             }
         });
     }
 
+    getVoidAttachmentSetting() {
+        this.commentsAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "CH",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.commentsAttachSettings);
+    }
+
+    commentsAttachmentSaveEvent(grp) {
+        this.domain.currentSelectedRecord.attachmentGrp = grp;
+    }
+
     voidComplaint() {
         let params = {
-            "chsn":         this.domain.currentSelectedRecord.chsn,
-            "commentText":  this.domain.currentSelectedRecord.voidComment,
-            "businessUnit": this.userData.businessUnit
+            "chsn":          this.domain.currentSelectedRecord.chsn,
+            "commentText":   this.domain.currentSelectedRecord.voidComment,
+            "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
+            "businessUnit":  this.userData.businessUnit
         };
         this.chVoidComplaintFormViewService.chVoidChIdentificationStatus(params).then(data => {
             if (data.message) {

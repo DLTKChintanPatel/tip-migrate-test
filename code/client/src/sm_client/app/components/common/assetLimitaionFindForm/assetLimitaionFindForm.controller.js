@@ -1,4 +1,4 @@
-// LINT_TAG D08DCDCE01BA6A887546C233F55C8BBF4710C05D7CCD917ED7D11EDB94E52107
+// LINT_TAG CE8FCAEC14904031C1B9217009F2A088928D08188FAD419E4273505E20CD815
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -118,6 +118,7 @@ class AssetLimitaionFindFormController {
         let dataGrid = getGridInstance(this.assetLimitaionListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.assetLimitaionFindFormGridClickOK(selectedRows);
+        angular.element('#assetLimitaionQuery').modal('hide');
     }
 
     assetLimitaionGridClickCancel() {

@@ -1,4 +1,4 @@
-// LINT_TAG 8E9B7E2D5268E58210B0AC9E7217A432E4A3CE579C0539B81C3DE8679F24752D
+// LINT_TAG BE3D6AD85B1FB7E08E2100613B421A1448A121CE611C4AE8661F483AEDB81ED1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -207,6 +207,7 @@ class ComplaintFindFormController {
             let getSelectedRowsData = gridGetSelectedRowKeys(this.complaintListGridContainer);
             parentScope.complaintFindFormGridMultipleClickOK(getSelectedRowsData);
         }
+        angular.element('#complaintFindFormQuery').modal('hide');
     }
 
     complaintGridClickCancel() {
