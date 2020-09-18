@@ -1,4 +1,4 @@
-// LINT_TAG 71BB64E1E1CB7184E205ECBE27F97A56F6101FAE755CD86320FC24D9D9A9729A
+// LINT_TAG AFBBED2F21DCDD7D468AA21A6B8787F7E48FCAA77111CB7A520C9C3F89CC3D27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3844,7 +3844,7 @@ public class ComplaintHandlingService {
             complaintHandlingDAO.updateChRecord(chRecord);
             agingService.saveAgingInfo("CH", chRecord.getChsn(), previousStatus, chRecord.getChStatus(),
                     chRecord.getChWhoResp(), chRecord.getChDeptResp(), chRecord.getChRev(),
-                    request.getCommentText(), userInfo.getLoginId(), chRecord.getBusinessUnit());
+                    request.getCommentText(), userInfo.getLoginId(), chRecord.getBusinessUnit(), request.getAttachmentGrp());
         }
         return response;
     }

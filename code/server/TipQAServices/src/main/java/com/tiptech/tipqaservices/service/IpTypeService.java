@@ -1,4 +1,4 @@
-// LINT_TAG 75B5027AFB50D536428F2A8B938A6422C15D39868F86343095FDECDB8A3E438
+// LINT_TAG 55C3D0FF719431428742921A0860208736E3E1707C9F1B7F199445B78FE1B6C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.IpTypeDAO;
 import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.domain.IpTypeExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -102,6 +103,12 @@ public class IpTypeService {
             
             ipType.setRevisionDate(dateUtil.getCurrentDBDate());
             ipType.setRevisedBy(userInfo.getLoginId());
+
+            //Setting Ext property
+            IpTypeExt ipTypeExt = getIpExtensionProperty(request.getIpTypeRecord());
+            ipType.setIpTypeExt(ipTypeExt);
+            ipType.getIpTypeExt().setIpType(ipType);
+
             if(request.isIsCreating() || request.isIsReactivating()){ //
                 if(request.isIsReactivating()){
                     ipType.setTypeRev(ipType.getTypeRev() + 1);
@@ -129,6 +136,15 @@ public class IpTypeService {
         InspectTypeListResponseDTO response = new InspectTypeListResponseDTO();
         response.setTypes(ipTypeDAO.getIpTypeRecordHistory(request.getTypeCode(), request.getBusinessUnit()));
         return response;
+    }
+
+    private IpTypeExt getIpExtensionProperty(IpType ipType) {
+        IpTypeExt ipTypeExt = new IpTypeExt();
+        ipTypeExt.setTypeRev(ipType.getTypeRev());
+        ipTypeExt.setTypeCode(ipType.getTypeCode());
+        ipTypeExt.setBusinessUnit(ipType.getBusinessUnit());
+        ipTypeExt.setInvokeTraceabilityControlIp(ipType.getIpTypeExt().getInvokeTraceabilityControlIp());
+        return ipTypeExt;
     }
     
    

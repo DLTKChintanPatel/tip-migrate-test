@@ -1,4 +1,4 @@
-// LINT_TAG B8D7CAECFDC3517B48E3C1FCD44AFFD15D147A1E8D51B7FCE0FDC4FF2827C1D1
+// LINT_TAG 1232A650A8A731FF79F47D18A92F78CA58D493DC3495C4F47378CE97F4D91EBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,9 +40,14 @@ public class AgingService {
     
     @Autowired
     private UtilDAO utilDAO;
+
+    public void saveAgingInfo(String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
+                              String deptResp, String revision, String agingMemo, String actionBy, String businessUnit) throws Exception {
+        saveAgingInfo(module, sequenceNumber, beforeStatus, afterStatus, whoResp, deptResp, revision, agingMemo, actionBy, businessUnit, Long.valueOf(0));
+    }
     
     public void saveAgingInfo(String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp, 
-                                String deptResp, String revision, String agingMemo, String actionBy, String businessUnit) throws Exception {
+                                String deptResp, String revision, String agingMemo, String actionBy, String businessUnit, Long attachmentGrp) throws Exception {
         
         Date actionDate = dateUtils.getCurrentDBDate(); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
         Date prevActionDate = agingDAO.getPreviousActionDate(module, sequenceNumber, businessUnit);
@@ -60,7 +65,7 @@ public class AgingService {
         }
     
         agingDAO.saveAgingInfo(module, sequenceNumber, beforeStatus, afterStatus, whoResp, deptResp, 
-                                revision, actionBy, businessUnit, actionDate, prevActionDate, mtsn, delayMinutes);
+                                revision, actionBy, businessUnit, actionDate, prevActionDate, mtsn, delayMinutes, attachmentGrp);
     }
     
     public void saveAgingInfo(Session session, String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp, 
@@ -82,7 +87,7 @@ public class AgingService {
         }
     
         agingDAO.saveAgingInfo(module, sequenceNumber, beforeStatus, afterStatus, whoResp, deptResp, 
-                                revision, actionBy, businessUnit, actionDate, prevActionDate, mtsn, delayMinutes, session);
+                                revision, actionBy, businessUnit, actionDate, prevActionDate, mtsn, delayMinutes, Long.valueOf(0), session);
         
     }
     

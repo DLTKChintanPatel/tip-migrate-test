@@ -1,4 +1,4 @@
-// LINT_TAG 82C9F3154558AB1820FF5666E35A3BE2DBA47667E3A462953D5480547BAFE848
+// LINT_TAG 6F1419EC211BAA837BCA7207F0F22FD25773E8516CCEA9051E6DF34A2F66B8AD
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -174,7 +174,7 @@ public final class EnumTypes {
     };
     
     public static enum SUPPORTED_ATTACHMENT_MODULETYPES {
-        AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM, TCM;
+        AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM, TCM, APQ;
         public String toString(SUPPORTED_ATTACHMENT_MODULETYPES moduleType) {
             return moduleType.toString();
         }
@@ -197,6 +197,7 @@ public final class EnumTypes {
                 case "SR":
                 case "TM":
                 case "TCM":
+                case "APQ":
                     isSupported = true;
                 default:
                     break;

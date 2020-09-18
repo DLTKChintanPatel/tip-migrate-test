@@ -1,10 +1,17 @@
+// LINT_TAG 34C17F9631F8F3CEE71E05ED535BC2C8A9D235865870AD1DE6DE68D60E402CC
 
 package com.tiptech.tipqadatamodel.domain;
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.util.Date;
 
 public class ApqType extends DomainBase {
+    private long apqTypePk;
     private String type;
     private long typeRev;
     private String typeDesc;
@@ -65,9 +72,22 @@ public class ApqType extends DomainBase {
     private String programValidate;
     private String ownerValidate;
     private String businessUnit;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private String whoModified;
-    private long apqTypePk;
+    private Long typeOrder;
+    private String autoAssignAuthorWa;
+    private String autoAssignAuthorWcl;
+    private String useEmailForApq;
+
+    public long getApqTypePk() {
+        return apqTypePk;
+    }
+
+    public void setApqTypePk(long apqTypePk) {
+        this.apqTypePk = apqTypePk;
+    }
 
     public String getType() {
         return type;
@@ -541,14 +561,6 @@ public class ApqType extends DomainBase {
         this.ownerValidate = ownerValidate;
     }
 
-    public long getApqTypePk() {
-        return apqTypePk;
-    }
-
-    public void setApqTypePk(long apqTypePk) {
-        this.apqTypePk = apqTypePk;
-    }
-
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -571,5 +583,37 @@ public class ApqType extends DomainBase {
 
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
+    }
+
+    public Long getTypeOrder() {
+        return typeOrder;
+    }
+
+    public void setTypeOrder(Long typeOrder) {
+        this.typeOrder = typeOrder;
+    }
+
+    public String getAutoAssignAuthorWa() {
+        return autoAssignAuthorWa;
+    }
+
+    public void setAutoAssignAuthorWa(String autoAssignAuthorWa) {
+        this.autoAssignAuthorWa = autoAssignAuthorWa;
+    }
+
+    public String getAutoAssignAuthorWcl() {
+        return autoAssignAuthorWcl;
+    }
+
+    public void setAutoAssignAuthorWcl(String autoAssignAuthorWcl) {
+        this.autoAssignAuthorWcl = autoAssignAuthorWcl;
+    }
+
+    public String getUseEmailForApq() {
+        return useEmailForApq;
+    }
+
+    public void setUseEmailForApq(String useEmailForApq) {
+        this.useEmailForApq = useEmailForApq;
     }
 }

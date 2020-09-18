@@ -1,4 +1,4 @@
-// LINT_TAG FCDA48BEABA399C660B857280A0818EA138E6653EEA14ED597942F822386F2B1
+// LINT_TAG 5D829A8E2201557E92799008777A951B594FB84682FC11239CAE914628635B57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -85,6 +85,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -2329,6 +2330,16 @@ public class NonconformanceDAO extends BaseDAO {
             } else {
                 cr.add(Restrictions.eq("productGroup", req.getProductGroup()));
             }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getNcStatus())) {
+            cr.add(Restrictions.eq("ncStatus", req.getNcStatus()));
+        }
+
+        if(req.isShowLimitedRecord()) {
+            Date currentDate = dateUtils.getCurrentDBDate();
+            Date filterDate = DateUtils.addOrSubtractMonths(currentDate, -12);
+            cr.add(Restrictions.gt("ncDateCreat", filterDate));
         }
 
         cr.add(Restrictions.in("businessUnit", businessUnits));

@@ -1,4 +1,4 @@
-// LINT_TAG A07D8A21061B508E04DA916DE88DFA24859470281D18C3CC9EE8BF232C125083
+// LINT_TAG A48EA10BDF0588A32068BE43651F42C731B67875590BE07E32DE110263B5296B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -24,6 +24,7 @@ public class CaAging  extends DomainBase {
      private Long delayMin;
      private Long agingMtsn;
      private String businessUnit;
+     private Long attachmentGrp;
 
     public CaAging() {
     }
@@ -140,6 +141,15 @@ public class CaAging  extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
 
     @Override
     public String toString() {

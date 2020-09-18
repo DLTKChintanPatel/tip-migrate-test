@@ -1,4 +1,4 @@
-// LINT_TAG 1046CE990A68C27314B3AD7F1947237DE663878C6F47FF3733B9E48FD77789D9
+// LINT_TAG 7BE5AC088FE212B43D626396BF78FEFA5302B1817ED96FD5A39A266C330F8714
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -701,11 +701,11 @@ public class GEscalationDocumentDAO extends BaseDAO {
         if ( session == null ) {
             agingDAO.saveAgingInfo( "DM", aging.getDmsn(), aging.getBeforeStat(), aging.getAfterStat(), aging.getAfterResp(),
                 aging.getAfterDept(), aging.getDocRev(), aging.getActionBy(), aging.getBusinessUnit(),
-                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin() );
+                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), aging.getAttachmentGrp() );
         } else {
             agingDAO.saveAgingInfo( "DM", aging.getDmsn(), aging.getBeforeStat(), aging.getAfterStat(), aging.getAfterResp(),
                 aging.getAfterDept(), aging.getDocRev(), aging.getActionBy(), aging.getBusinessUnit(),
-                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), session );
+                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), aging.getAttachmentGrp(),  session);
         }
     }
     
