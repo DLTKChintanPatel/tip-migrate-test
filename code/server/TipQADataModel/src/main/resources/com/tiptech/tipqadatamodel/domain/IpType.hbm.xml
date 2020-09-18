@@ -803,6 +803,7 @@
     <property name="requireStepOrderSub" type="string">
       <column length="1" name="REQUIRE_STEP_ORDER_SUB" not-null="true"/>
     </property>
+    <one-to-one name="ipTypeExt" cascade="all" />
   </class>
 
   <database-object>
