@@ -1,4 +1,4 @@
-// LINT_TAG D0333A359FFB3CB85C04E94F9DCFC8B0E80EBBF83070A3A80F36934E6371C79E
+// LINT_TAG 84E44D509F6E29FC84D54236722A3EF6E1F78AD5DC92123F472C16684C7C1B1
 'use strict';
 import $log from 'hlog';
 import ncVoidController from '../ncVoid.controller';
@@ -300,8 +300,28 @@ class ncVoidFormController extends ncVoidController {
 
     clickWarningYes() {
         angular.element('#warningVoidYesNo').modal('hide');
-        //TODO 
+        //TODO
+        this.getVoidAttachmentSetting();
         angular.element('#voidCommentModal').modal('show');
+    }
+
+    getVoidAttachmentSetting() {
+        this.commentsAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "NC",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.commentsAttachSettings);
+    }
+
+    commentsAttachmentSaveEvent(grp) {
+        this.query.attachmentGrp = grp;
     }
 
     clickWarningNo() {

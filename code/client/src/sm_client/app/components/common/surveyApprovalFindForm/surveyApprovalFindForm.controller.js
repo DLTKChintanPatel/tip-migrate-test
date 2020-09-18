@@ -1,4 +1,4 @@
-// LINT_TAG 9093EF8992A2D98E43BC4384AC040509516B630C70EF9B4A46AC5A51CAA87AEC
+// LINT_TAG 75D1D10AFE021B816749847B765C7A04BD266B32CAB9C985A394A0373DFE9450
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -124,6 +124,7 @@ class SurveyApprovalFindFormController {
             let getSelectedRowsData = gridGetSelectedRowKeys(this.surveyApprovalListGridContainer);
             parentScope.surveyApprovalFindFormGridMutipleClickOK(getSelectedRowsData);
         }
+        angular.element('#surveyApprovalQuery').modal('hide');
     }
 
     surveyApprovalGridClickCancel() {

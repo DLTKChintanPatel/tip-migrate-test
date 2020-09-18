@@ -1,5 +1,5 @@
 <div id="reporting" class="white-bk">
-    <div class="row" ng-enter="vm.performQuery()">
+    <div class="row" ng-keyup="$event.keyCode == 13 && vm.performQuery()">
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>

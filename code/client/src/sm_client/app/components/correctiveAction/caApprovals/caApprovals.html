@@ -6,7 +6,7 @@
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.caPwadmin.apprOverride == 'F'" ng-click="vm.markNotAppli()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsReject()">{{vm.vari[0].MARK_AS_REJECT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.commentsReadOnly" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>
             </div>
         </div>
         <br/>

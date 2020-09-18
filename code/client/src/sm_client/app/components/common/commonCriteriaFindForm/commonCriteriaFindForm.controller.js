@@ -1,4 +1,4 @@
-// LINT_TAG 8F877D66E0DF51E27DF00C4478A6D30D4AABEA53FF1939A41DF8D0EE6DE306F8
+// LINT_TAG 9E09A0114B5862D22B575E3CC1C9B33ACF243479264183271BD47BEC8482E2B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -223,6 +223,7 @@ class CommonCriteriaFindFormController {
         let dataGrid = getGridInstance( this.commonCriteriaListGridContainer );
         let selectedCriterias = dataGrid.getSelectedRowsData();
         parentScope.commonCriteriaFindFormGridClickOK( selectedCriterias );
+        angular.element('#commonCriteriaQuery').modal('hide');
     }
 
     commonCriteriaGridClickCancel () {

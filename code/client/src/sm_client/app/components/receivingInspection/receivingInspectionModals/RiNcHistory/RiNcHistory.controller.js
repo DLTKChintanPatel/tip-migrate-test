@@ -1,4 +1,4 @@
-// LINT_TAG F799A3BBC854518CDE370CA4AF16BAF8DF1BA495C183C83E9C1E12DD77C0F6BF
+// LINT_TAG DB5B0CF564A43CE8FE8F8A8BA5EA091383359118B70918101CA382481ADFB937
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -18,12 +18,24 @@ class RiNcHistoryController extends ReceivingInspectionController {
         childScope = this;
         this.riHistoryListGridContainer = this.enums.RI_HISTORY_LIST_GRID_CONTAINER;
         this.riNcHistoryListGridContainer = this.enums.RI_NC_HISTORY_LIST_GRID_CONTAINER;
+        this.showLimitedRecord = true;
     }
 
-    loadRiNcHistory() {
+    getAllHistory() {
+        this.showLimitedRecord = false;
+        this.loadRiNcHistory(this.showLimitedRecord);
+    }
+
+    getLimitedHistory() {
+        this.showLimitedRecord = true;
+        this.loadRiNcHistory(this.showLimitedRecord);
+    }
+
+    loadRiNcHistory(isShowLimitedRecords) {
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "partNumber":   this.domain.currentSelectedRI.partNumber
+            "businessUnit":      this.userData.businessUnit,
+            "partNumber":        this.domain.currentSelectedRI.partNumber,
+            "showLimitedRecord": isShowLimitedRecords
         };
         this.RiNcHistoryService.riGetRiNcHistory(params).then(data => {
             if (data.message) {
@@ -96,7 +108,7 @@ class RiNcHistoryController extends ReceivingInspectionController {
 export function openRiNcHistoryModal() {
     angular.element('#riNcHistoryModal').modal('show');
     if (childScope.domain.riSetup.dispRiNcBthHst != 'N') {
-        childScope.loadRiNcHistory();
+        childScope.loadRiNcHistory(true);
     }
 }
 

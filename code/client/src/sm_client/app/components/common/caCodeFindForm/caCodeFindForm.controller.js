@@ -1,4 +1,4 @@
-// LINT_TAG E70FFAB78269FFB11E271BEDC01330FEB626FC130C35C7BE0A4A987EED7EFDF7
+// LINT_TAG 6AE21E427E5ECD76D13E1496983BCE2379353C82DB4189B02D98C3456EACDFDC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -194,6 +194,7 @@ class CaCodeFindFormController {
         } else {
             parentScope.caCodeFindFormGridClickOK(rows[0]);
         }
+        angular.element('#caCodeQuery').modal('hide');
     }
 
     caCodeGridClickCancel() {
