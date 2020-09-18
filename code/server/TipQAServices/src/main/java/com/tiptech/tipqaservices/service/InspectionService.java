@@ -1,4 +1,4 @@
-// LINT_TAG F6CFE2CB412799B72876A6C47E5BA685C215121C0C5D35645B231843D15A8B78
+// LINT_TAG 1B135CD319A0FABA36F7FB095F673EA6F448AECD3CEBF6023FEEC85F48A61DFC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -105,6 +105,7 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QIFValidator;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
 import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
@@ -904,7 +905,21 @@ public class InspectionService {
                 return response;
             }
         }
-        
+
+        IpType ipType = inspectionDAO.getIpType( reqRec.getTypeCode(), reqRec.getTypeRev(), reqRec.getBusinessUnit() );
+
+        //traceability validation
+        String validationType = isNull(ipType.getIpTypeExt()) ? "P" : ipType.getIpTypeExt().getInvokeTraceabilityControlIp();
+        if(!"N".equals(validationType) && !req.getUserAcceptedWarnings().contains("TRACEABLE_WARNING")) {
+            String ipTraceabilityValidationErrors = validateIpTraceability(req.getSerialList(), req.getIpRec().getPartNumber(),
+                    req.getIpRec().getBusinessUnit(), validationType);
+            if (!ipTraceabilityValidationErrors.isEmpty()) {
+                response.setMessage("TRACEABLE_WARNING");
+                response.setTraceableWarningMessage(ipTraceabilityValidationErrors);
+                return response;
+            }
+        }
+
         // Do Defaults for IpRecord
         IpSetup ipSetup = inspectionDAO.getIpSetup( reqRec.getBusinessUnit() );
         
@@ -1006,9 +1021,8 @@ public class InspectionService {
         if ( procList != null ) {
             procCodes = procList.toArray( procCodes );
         }
-        
-        IpType ipType = inspectionDAO.getIpType( ipRec.getTypeCode(), ipRec.getTypeRev(), ipRec.getBusinessUnit() );
-        
+
+
         List<InspectionCriteriaDTO> criteriaDTOList = getCriteria( ipRec, buList, userInfo.getLoginId(), procCodes, ipSetup, ipType );
         req.setSpecificCriteriaDTOList( criteriaDTOList );
 
@@ -1063,6 +1077,52 @@ public class InspectionService {
         }
         
         return response;
+    }
+
+    private String validateIpTraceability(List<SerialDTO> serialList, String partNumber, String businessUnit, String validationType) {
+        GItemMaster itemMaster = itemDAO.getItemMaster(partNumber, businessUnit);
+        List<String> failedValidation = new ArrayList<>();
+        if(itemMaster == null) {
+            return "";
+        }
+        String errorMessage = "M".equals(validationType) ? PropertyUtil.getString("TRACE_MISSING_WARN")
+                : PropertyUtil.getString("TRACEABLE_REQUIRED");
+
+        boolean isSerialnumberPopulated = true;
+        boolean isDateCodePopulated = true;
+        boolean isHeatCodePopulated = true;
+        boolean isLotCodePopulate = true;
+        if(serialList.isEmpty()) {
+            isSerialnumberPopulated = false;
+            isDateCodePopulated = false;
+            isHeatCodePopulated = false;
+            isLotCodePopulate = false;
+        } else {
+            for(SerialDTO serialDTO : serialList) {
+                isSerialnumberPopulated = isSerialnumberPopulated && !isNullorEmpty(serialDTO.getSerialNum());
+                isDateCodePopulated = isDateCodePopulated && !isNullorEmpty(serialDTO.getDateCode());
+                isHeatCodePopulated = isHeatCodePopulated && !isNullorEmpty(serialDTO.getHeatCode());
+                isLotCodePopulate = isLotCodePopulate && !isNullorEmpty(serialDTO.getLotCode());
+            }
+        }
+
+        if("T".equals(itemMaster.getTraceBySerialNumber()) && !isSerialnumberPopulated) {
+            failedValidation.add(PropertyUtil.getString("SERIAL_NUMBER"));
+        }
+
+        if("T".equals(itemMaster.getTraceByLotCode()) && !isLotCodePopulate) {
+            failedValidation.add(PropertyUtil.getString("LOT_CODE"));
+        }
+
+        if("T".equals(itemMaster.getTraceByHeatCode()) && !isHeatCodePopulated) {
+            failedValidation.add(PropertyUtil.getString("HEAT_CODE"));
+        }
+
+        if("T".equals(itemMaster.getTraceByDateCode()) && !isDateCodePopulated) {
+            failedValidation.add(PropertyUtil.getString("DATE_CODE"));
+        }
+        String validationErrors = String.join(",", failedValidation);
+        return errorMessage.replace("%1%", validationErrors);
     }
     
     public IPInspectionResponseDTO updateIpRecord ( IPInspectionResponseDTO req ) throws Exception {
@@ -5952,4 +6012,5 @@ public class InspectionService {
         }
         return warning;
     }
+
 }

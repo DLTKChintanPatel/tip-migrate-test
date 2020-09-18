@@ -34,6 +34,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -41,6 +42,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -74,7 +77,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     @Autowired
     StgVendorDAO stgVendorDAO;
 
-    private SimpleDateFormat dateFormatter = new SimpleDateFormat("dd-MM-yyyy");
+    private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd");
     private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
 //    private JSONParser jsonParser = new JSONParser();
 
@@ -84,35 +87,53 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName) {
+        String urlPrefix = "TIP/TIPQADATA_SRV_01/";
+        String agentUrl = "";
         switch (agentName) {
             case ITEM_MASTER:
-                return "TIP/TIPQADATA_SRV_01/etmaraSet?$filter=changedOn eq '%lastRanDate%'&$expand=etmarc&";  //todo look for library to build up URL
+                agentUrl = "etitemmasterSet?$filter= Laeda eq datetime'%lastRanDate%T00:00:00' and Werks eq '%plantCode%'&";
+                break;
             case COMMODITY:
-                return "TIP/TIPQADATA_SRV_01/etcomcodeSet?";
+                agentUrl = "etcomcodeSet?";
+                break;
             case CUSTOMER:
-                return "TIP/TIPQADATA_SRV_01/etmaraSet?$filter=changedOn eq '%lastRanDate%' "; ///todo Change when requirement is available
+                agentUrl = "etmaraSet?$filter=changedOn eq '%lastRanDate%' "; ///todo Change when requirement is available
+                break;
             case VENDOR:
-                return "TIP/TIPQADATA_SRV_01/etmaraSet?$filter=changedOn eq '%lastRanDate%' "; //todo Change when requirement is available
+                agentUrl = "etmaraSet?$filter=changedOn eq '%lastRanDate%' "; //todo Change when requirement is available
+                break;
             default:
                 break;
         }
-        return "";
+        return urlPrefix + agentUrl;
     }
 
-//    private StgItemMaster populateItemMasterFromJSON(JSONObject itemMasterObject, AgentInfoDTO agentInfo) throws Exception {
-//        StgItemMaster itemMaster = new StgItemMaster();
-//        populateDefaultValuesForItemMaster(itemMaster, agentInfo);
-//        //TODO populate as per DB ordering
-//        JSONObject tipExtObject = (JSONObject) itemMasterObject.get("TipExt");
-//        itemMaster.setPartNumber((String) itemMasterObject.get("materialNo"));
-//        itemMaster.setCommRefNum((String) itemMasterObject.get("Matkl"));
-//        itemMaster.setPartBuyer((String) itemMasterObject.get("Ekgrp"));
-//        itemMaster.setPartPlanner((String) itemMasterObject.get("Dispo"));
-//        itemMaster.setShelfLife(itemMasterObject.get("Mhdhb") == null ? null : Long.valueOf(String.valueOf(itemMasterObject.get("Mhdhb"))));
-//        itemMaster.setPartRevision((String) tipExtObject.get("Revlv"));
-//        itemMaster.setUnitOfMeasure((String) itemMasterObject.get("Meins"));
-//        return itemMaster;
-//    }
+    private StgItemMaster populateItemMasterFromJSON(JsonNode itemMasterObject, AgentInfoDTO agentInfo) throws Exception {
+        StgItemMaster itemMaster = new StgItemMaster();
+        populateDefaultValuesForItemMaster(itemMaster, agentInfo);
+        //TODO: some of the fields are currntly empty/null in JSON. If these fields are still null after final development in SAP side we need to populate these fields with default value
+        //TODO: populate fields in the same order as they exist in the database
+        itemMaster.setPartNumber(itemMasterObject.get("Matnr").asText());
+        itemMaster.setPartDesc(itemMasterObject.get("Maktx").asText());
+        itemMaster.setPartDesc2(itemMasterObject.get("Longtext").asText());
+        itemMaster.setWarehouse(itemMasterObject.get("Werks").asText());
+        itemMaster.setCommRefNum(itemMasterObject.get("Matkl").asText());
+        itemMaster.setPartStdCost(BigDecimal.valueOf(itemMasterObject.get("Vmstp").asDouble()));
+        itemMaster.setPartBuyer(itemMasterObject.get("Ekgrp").asText());
+        itemMaster.setPartPlanner(itemMasterObject.get("Dispo").asText());
+        itemMaster.setShelfLife(itemMasterObject.get("Mhdhb").asLong());
+        itemMaster.setFactoryCode(itemMasterObject.get("Werks").asText());
+        itemMaster.setPartRevision(itemMasterObject.get("Revlv").asText());
+        itemMaster.setTraceBySerialNumber(itemMasterObject.get("Sernp").asText());
+        itemMaster.setTraceByLotCode(itemMasterObject.get("Xchpf").asText());
+        itemMaster.setItemMake(itemMasterObject.get("Bsekz").asText());
+        itemMaster.setUnitOfMeasure(itemMasterObject.get("Meins").asText());
+        itemMaster.setInspRequired(itemMasterObject.get("Qinsmk").asText());
+        Date laeda = parseDateFromJSON(itemMasterObject.get("Laeda").asText());
+        Date ersda = parseDateFromJSON(itemMasterObject.get("Ersda").asText());
+        itemMaster.setHostLastImportDate(isNull(laeda) ? ersda : laeda);
+        return itemMaster;
+    }
 
     private void populateDefaultValuesForItemMaster(StgItemMaster stgItemMaster, AgentInfoDTO agentInfo) throws SQLException {
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
@@ -205,22 +226,22 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date currentDate = lastRan;
             String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER);
             url = url.replace("%lastRanDate%", dateFormatter.format(lastRan));
-           // url = url.replace("%lastRanDate%", "15-10-2014");
             for(String plantCode : plantCodes) {
                 InterfaceRestService restService = getSAPRestService(agentInfo);
-                //TODO replace url with plantCode;
+                url = url.replace("%plantCode%", plantCode);
                 try {
-//                   JSONArray hostItemMaster = getHostRecords(restService, url);
-//                    for (Object itemMasterObject : hostItemMaster) {
-//                        StgItemMaster stgItemMaster = populateItemMasterFromJSON((JSONObject) itemMasterObject, agentInfo);
-//                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-//                                "ItemMaster record: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse(), logs); //plant Code
-//                        response = stgItemMasterDAO.saveItemMaster(stgItemMaster, true, logId, agentInfo, logs);
-//                        hostRecordDate = dateUtils.getCurrentDBDate(); // TODO change
-//                        if (hostRecordDate.after(currentDate)) {
-//                            currentDate = hostRecordDate;
-//                        }
-//                    }
+                   ArrayNode hostItemMaster = getHostRecords(restService, url);
+                    for (JsonNode itemMasterObject : hostItemMaster) {
+                        StgItemMaster stgItemMaster = populateItemMasterFromJSON(itemMasterObject, agentInfo);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "ItemMaster record: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse(), logs); //plant Code
+                        stgItemMaster.setHostOrganization(plantCode);
+                        response = stgItemMasterDAO.saveItemMaster(stgItemMaster, true, logId, agentInfo, logs);
+                        hostRecordDate = stgItemMaster.getHostLastImportDate();
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 }
@@ -376,5 +397,15 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
         }
         return response;
+    }
+
+    private Date parseDateFromJSON(String dateString) {
+        Date date = null;
+        Pattern pattern = Pattern.compile("\\d+");
+        Matcher matcher = pattern.matcher(dateString);
+        if(matcher.find()) {
+            date = new Date(Long.valueOf(matcher.group()));
+        }
+        return date;
     }
 }

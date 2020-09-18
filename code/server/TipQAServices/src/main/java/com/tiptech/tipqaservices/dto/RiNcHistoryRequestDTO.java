@@ -1,4 +1,4 @@
-// LINT_TAG 49BACD3BDA15460A9E56298B7DA62FED3E6FC0EFF5EC3E8CA4573DDCCF2E698
+// LINT_TAG 224141132A71934E9E4AE6E8641EE706FD3D55D096E325E2C7A2B2625A1CFC42
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
@@ -12,6 +12,7 @@ public class RiNcHistoryRequestDTO extends RequestDTO {
 
     private String businessUnit;
     private String partNumber;
+    private boolean showLimitedRecord;
 
     public RiNcHistoryRequestDTO() {
     }
@@ -30,6 +31,14 @@ public class RiNcHistoryRequestDTO extends RequestDTO {
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+    }
+
+    public boolean isShowLimitedRecord() {
+        return showLimitedRecord;
+    }
+
+    public void setShowLimitedRecord(boolean showLimitedRecord) {
+        this.showLimitedRecord = showLimitedRecord;
     }
 
     @Override

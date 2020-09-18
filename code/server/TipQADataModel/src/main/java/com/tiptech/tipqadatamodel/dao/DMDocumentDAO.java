@@ -1,4 +1,4 @@
-// LINT_TAG 3554744699B559D97D03A9F2F1FE008AA543124994FDFF5CB42CA184512EC94
+// LINT_TAG 28C68958ACDF363690D22D0A34B57FCB1CBB35237F244C64D7B0054D96C06B70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1394,11 +1394,11 @@ public class DMDocumentDAO extends BaseDAO {
         if ( session == null ) {
             agingDAO.saveAgingInfo( "DM", aging.getDmsn(), aging.getBeforeStat(), aging.getAfterStat(), aging.getAfterResp(),
                 aging.getAfterDept(), aging.getDocRev(), aging.getActionBy(), aging.getBusinessUnit(),
-                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin() );
+                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), aging.getAttachmentGrp() );
         } else {
             agingDAO.saveAgingInfo( "DM", aging.getDmsn(), aging.getBeforeStat(), aging.getAfterStat(), aging.getAfterResp(),
                 aging.getAfterDept(), aging.getDocRev(), aging.getActionBy(), aging.getBusinessUnit(),
-                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), session );
+                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), aging.getAttachmentGrp(), session);
         }
     }
     

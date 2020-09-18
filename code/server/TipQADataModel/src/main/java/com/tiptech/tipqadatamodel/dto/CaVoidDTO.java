@@ -1,4 +1,4 @@
-// LINT_TAG 26A1819AC6C44B819A8688AF2070E4702134D07289CCAA1BB77BCC5558197A9C
+// LINT_TAG 695AB81A2401EA576B55D5764B6164A8F2A6B9F4ED5E3C6B4C3404173658D5C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,6 +99,7 @@ public class CaVoidDTO extends RequestDTO {
     private String voidComment;
     private Long typeRev;
     private List<CustomDataDTO> additionalFields;
+    private Long attachmentGrp;
 
     public CaVoidDTO() {
     }
@@ -565,6 +566,14 @@ public class CaVoidDTO extends RequestDTO {
 
     public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
         this.additionalFields = additionalFields;
+    }
+
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 
     @Override
