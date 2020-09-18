@@ -1,4 +1,4 @@
-// LINT_TAG 272C6E3FA8C0E303D41494649867402BD546A4589B9B8AB194F636CF83E4DD50
+// LINT_TAG 855B5D5B2B36A151E938800090B720EAA4E732CF01724EAC55B3C6B153D4D82A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3321,13 +3321,13 @@ class IpInspectController extends ComponentController {
     }
 
     generateSerialNums() {
-        this.traceBySerialGridData = [];
-        let serialsList = angular.copy(this.traceBySerialGridData);
+        // this.traceBySerialGridData = [];
+        // let serialsList = angular.copy(this.traceBySerialGridData);
         let params = {
             "serialPattern":  this.serialPattern,
             "startingSerial": this.startSerialNum,
             "endingSerial":   this.endSerialNum,
-            "quantity":       this.newRec.lotQty
+            "quantity":       this.newRec.lotQty - this.traceBySerialGridData.length
         };
 
         this.dataService.getSerialNumberRange(params).then(data => {
@@ -3365,10 +3365,10 @@ class IpInspectController extends ComponentController {
                         let serialNumObj = {
                             "serialNum": serialNum
                         };
-                        serialsList.push(serialNumObj);
+                        this.traceBySerialGridData.push(serialNumObj);
                         this.disOkRemoveSerialBtn = false;
                     }
-                    this.traceBySerialGridData = angular.copy(serialsList);
+                    // this.traceBySerialGridData = angular.copy(serialsList);
                     this.numberOfSn = this.traceBySerialGridData.length;
                 } else {
                     this.invalidSerialRange = true;
