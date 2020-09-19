@@ -1,5 +1,5 @@
 
-// LINT_TAG 274025FC852B94EEB8570BE9E9DB4175D3AD560A482882F3D36E4708780E3AF
+// LINT_TAG 6633443083F0486A43198742E3BA1789D4DCF05D660DFE2A4B47B5150EE6CD8C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2123,6 +2123,10 @@ class DataService {
 
     getCAApprovals(params) {
         return this.doPut('ca/ApprovalsList', params);
+    }
+
+    getCorrectHistList(params) {
+        return this.doPut('ca/getCorrectHistList', params);
     }
 
     getCaRecord(params) {

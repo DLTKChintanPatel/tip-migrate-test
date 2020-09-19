@@ -1,4 +1,4 @@
-// LINT_TAG A735693F70C0BF40018707FF5B9568C1419F3958EA79BC5B9E81BC624BA3EB5F
+// LINT_TAG ED2B87A8814F69A182545DA07A270E4E998C73E9D814002B8078F2B3F341E0B2
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -266,7 +266,7 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
             "serialPattern":  this.serialNumberParams.serialPattern,
             "startingSerial": this.serialNumberParams.startSerialNum,
             "endingSerial":   this.serialNumberParams.endSerialNum,
-            "quantity":       this.domain.inspectDetails.ipRec.lotQty,
+            "quantity":       this.domain.inspectDetails.ipRec.lotQty - this.rangeGridData.length,
             "moduleType":     "IP",
             "checkDupPnSn":   "F",
             "businessUnit":   this.domain.inspectDetails.ipRec.businessUnit
