@@ -2744,7 +2744,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
                 let str = this.getVariMessage(validation.message);
-                this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER);
+                this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
                     this.modalYesEvent = this.saveToolNumEntered;
                     angular.element('#warningMessYesNo').modal('show');
@@ -2768,7 +2768,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         if (dupExits) {
             validation.validated = false;
-            validation.message = "The Tool " + toolNum + ", has already been entered.";
+            validation.message = "The Asset Number " + toolNum + ", has already been entered.";
             validation.askToContinue = false;
             validation.toolNumDesc = "";
             deferred.resolve(validation);

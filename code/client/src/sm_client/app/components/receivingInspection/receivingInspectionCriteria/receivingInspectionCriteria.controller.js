@@ -1492,11 +1492,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER);
+                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
-                    if (validation.message == "YES_NO_VARIABLE") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_TOOL_SOFT_WARN;
-                    }
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                         if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.saveToolNumEntered();

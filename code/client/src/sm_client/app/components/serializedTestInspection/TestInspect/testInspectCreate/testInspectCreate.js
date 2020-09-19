@@ -6,6 +6,7 @@ import 'angular-sanitize';
 // import sfeTestInspectCreateComponent from '../../../shopFloorExecution/sfeTestInspect/sfeTestInspectCreate/sfeTestInspectCreate.component'
 // import sfeTestInspectCreateService from '../../../shopFloorExecution/sfeTestInspect/sfeTestInspectNcCreate/sfeTestInspectNcCreate.svc'
 import messageDialogBox from "../../../messageDialogBox/messageDialogBox";
+import assetNumberFindForm  from '../../../common/assetNumberFindForm/assetNumberFindForm';
 import TestInspectCreateComponent from './testinspectcreate.component';
 import TestInspectCreateService from './testInspectCreate.svc';
 
@@ -14,6 +15,7 @@ let testInspectCreateModule = angular.module('testinspectcreate', [
     'ui.router',
     'infodrilldownform',
     'sfeclock',
+    assetNumberFindForm.name,
     messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=> {
