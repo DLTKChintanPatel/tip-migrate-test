@@ -202,6 +202,7 @@ import com.tiptech.tipqadatamodel.domain.GtFedSupplyCodeExt;
 import com.tiptech.tipqadatamodel.domain.GtIndustrialSecClass;
 import com.tiptech.tipqadatamodel.domain.GtInterval;
 import com.tiptech.tipqadatamodel.domain.GtInventoryRequestDTO;
+import com.tiptech.tipqadatamodel.domain.GtListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
@@ -4390,6 +4391,20 @@ public class CommonCodeMaintService {
         response.setGtPreventMaintenanceList(gtPreventMaintenanceList.getGtPreventMaintenanceList());
 
         return response;
+    }
+
+    public  GtMasterResponseListDTO getGtListForEsc(GtListEscalationRequestDTO req) {
+        GtMasterResponseListDTO responseList = new GtMasterResponseListDTO();
+        List<GtMaster> getGtListForEscList = gtMasterDAO.getGtListForEscalation(req);
+        List<GtMasterResponseDTO> gtMasterlist = new ArrayList<GtMasterResponseDTO>();
+        for(GtMaster gtmast : getGtListForEscList) {
+            GtMasterResponseDTO response = new GtMasterResponseDTO();
+            PropertyHelper.copyProperties(gtmast, response);
+            gtMasterlist.add(response);
+
+        }
+        responseList.setGtMasterResponseList(gtMasterlist);
+        return responseList;
     }
 
     public GtAssetinventoryResponseDTO getInventory(GtInventoryRequestDTO req) {

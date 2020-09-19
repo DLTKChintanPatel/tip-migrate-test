@@ -298,8 +298,9 @@
 				<text><![CDATA[Revision]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="88" y="177" width="53" height="24" uuid="223d5fd8-7731-4ebe-9435-ccdfdb287481">
+				<reportElement x="88" y="177" width="60" height="24" uuid="223d5fd8-7731-4ebe-9435-ccdfdb287481">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
