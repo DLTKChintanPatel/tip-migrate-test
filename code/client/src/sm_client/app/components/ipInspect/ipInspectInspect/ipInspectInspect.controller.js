@@ -1623,7 +1623,7 @@ class IpInspectInspectController extends IpInspectController {
             this.focusId = "txtToolNumber";
             if ( !validation.validated ) {
                 this.toolNumEntry.toolBeingValidated = false;
-                let warningMessage = validation.message.replace('%1%', this.toolNumEntry.toolNum);
+                let warningMessage = validation.message.replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if ( validation.askToContinue ) {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
