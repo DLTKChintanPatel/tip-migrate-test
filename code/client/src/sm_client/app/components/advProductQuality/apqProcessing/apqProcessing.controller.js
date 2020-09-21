@@ -1,4 +1,4 @@
-// LINT_TAG 2954C789D62970D3C1C0432141EF773736B7DBC246BC900C84892EF0B9E4B831
+// LINT_TAG 43D691A5A4BB89392FDA4C39FEAAE0F598B16C8E911E34EDC1A5672646D78783
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -465,7 +465,7 @@ class ApqProcessingController extends AdvProductQualityController {
             {
                 "id":                      "dateRiskCompleted",
                 "elementType":             "date",
-                "displayLabelID":          "DATE_RISK_ASSESSMENT_COMPLETED",
+                "displayLabelID":          "DATA_RISK_ASSESSMENT_COMPLETED",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,

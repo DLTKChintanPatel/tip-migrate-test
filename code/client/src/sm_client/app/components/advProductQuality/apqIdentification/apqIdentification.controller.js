@@ -1,4 +1,4 @@
-// LINT_TAG 651E6011E38109B9FB3A4B1E061366D02421337865DC958F330098E3008F1780
+// LINT_TAG EA1D35D7F5D2B290AB34764C3425D0F42BE2A3522787893A29AB8900E577551A
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -540,7 +540,7 @@ class ApqIdentificationController extends AdvProductQualityController {
             {
                 "id":                      "apqModelNumber",
                 "elementType":             "input",
-                "displayLabelID":          "APQ_MODEL_NUMBER",
+                "displayLabelID":          "FIND_END_USE_PART_MODEL_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
