@@ -1,4 +1,4 @@
-// LINT_TAG AD81BEF3C64B88AD53389A6E6BAA119F956E06DAAB13B7581126105974A0C87F
+// LINT_TAG 9893E2784E1A1AB98E858428334E9CC0EE7C4BCB42A7B077633597C07C91ADC2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5215,8 +5215,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  true, //this.userCanViewPage('APQAccessKey'),
                                         "name":       lang.ADV_PRODUCT_QUALITY,
-                                        "url":        "app.....",
-                                        "parentName": "app.....",
+                                        "url":        "app.advproductquality.apqlist",
+                                        "parentName": "app.advproductquality",
                                         "accessType": "E"
                                     }
                                 ]
@@ -5284,7 +5284,7 @@ class AppController extends ComponentController {
                                         "parentName": "app.apqtype",
                                         "accessType": "E"
                                     },
-				                    {
+                                    {
                                         "isVisible":  this.userCanViewPage('APQfrmNotificationTemplate1080'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,
                                         "url":        "app.apqnotificationtemplate",

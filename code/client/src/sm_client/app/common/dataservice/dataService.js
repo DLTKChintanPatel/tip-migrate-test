@@ -1,5 +1,5 @@
 
-// LINT_TAG 2661E36284B331D4CD29094B5689CF11F4901E91B3016F245703B7258D0E9988
+// LINT_TAG 22CBCF0C683AA9DFFFADD0F3319201A7A5D36C3796A46E4C7014B9CA88B669E1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9036,6 +9036,10 @@ class DataService {
 
     deleteApqTypeApprGroupRelRecord(params) {
         return this.doPut('apq/deleteApqTypeApprGroupRelRecord', params);
+    }
+
+    queryApqList(params) {
+        return this.doPut('apq/queryApqList', params);
     }
 
     static factory($q, $http, restService) {
