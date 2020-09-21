@@ -1974,7 +1974,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = validation.message;
+                this.warningMessage = validation.message.replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
                     this.modalYesEvent = this.saveToolNumEntered;
                     angular.element('#warningMessYesNo').modal('show');
@@ -1998,7 +1998,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
         if (dupExits) {
             validation.validated = false;
-            validation.message = "The Tool " + toolNum + ", has already been entered.";
+            validation.message = "The Asset Number " + toolNum + ", has already been entered.";
             validation.askToContinue = false;
             validation.toolNumDesc = "";
             deferred.resolve(validation);

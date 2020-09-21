@@ -1,4 +1,4 @@
-// LINT_TAG 56F384402788B36A5137B27E177878F23ECBE7A487AF9C899944720E757C0051
+// LINT_TAG F2E5E153A6988BF1DAC1B8670CC6C9D5C7EFB4D76BBAA22138B6E960763448A2
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -115,7 +115,7 @@ class RiMaintenanceSerialNumberController extends RiMaintenanceController {
             "serialPattern":  this.serialNumberParams.serialPattern,
             "startingSerial": this.serialNumberParams.startSerialNum,
             "endingSerial":   this.serialNumberParams.endSerialNum,
-            "quantity":       lotQty,
+            "quantity":       lotQty - this.RISerialData.length,
             "moduleType":     "RI",
             "checkDupPnSn":   this.domain.riSetup.checkDupPnSn,
             "businessUnit":   this.domain.currentSelectedRI.businessUnit

@@ -1,4 +1,4 @@
-// LINT_TAG 5074615E9831CE408D8970CE1CE93E074BE90C6DE15261C6FF54788ABDA9EB33
+// LINT_TAG AF8C2572DEC82EBF92054886E9E5FFCB2B2F46C6A5EC2415A5481850B4430923
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1020,7 +1020,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             "serialPattern":  this.serialPattern,
             "startingSerial": this.startSerialNum,
             "endingSerial":   this.endSerialNum,
-            "quantity":       this.chRecord.chLotQty
+            "quantity":       this.chRecord.chLotQty && this.chRecord.chLotQty > 0 ? this.chRecord.chLotQty - serialsList.length : 0
         };
 
         this.dataService.getSerialNumberRange(params).then(data => {

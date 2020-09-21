@@ -1,4 +1,4 @@
-// LINT_TAG E55C4871A84EB993EEDE00E69221D294901F28663011BDBE5B27AA304626D1A
+// LINT_TAG 99F45AFF281FBAEFE8DD09A55B8B7EDBE439A5C4E0401060B6A23A5BDA4FBA27
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -536,7 +536,7 @@ class SourceIdentificationController extends SourceInspectionController {
             "serialPattern":  this.serialPattern,
             "startingSerial": this.startSerialNum,
             "endingSerial":   this.endSerialNum,
-            "quantity":       this.siRecord.lotQty,
+            "quantity":       this.siRecord.lotQty - this.serialsList.length,
             "moduleType":     "SI",
             "checkDupPnSn":   this.siConfigData.checkDupPnSn,
             "businessUnit":   this.siRecord.businessUnit
