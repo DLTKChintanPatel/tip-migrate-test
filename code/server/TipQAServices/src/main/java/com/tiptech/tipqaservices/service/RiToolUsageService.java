@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsageHist;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
@@ -40,8 +41,11 @@ public class RiToolUsageService {
         riResultToolUsage.setDateUsed(dateUtils.getCurrentDBDate());
         riResultToolUsage = riToolUsageDAO.saveTool(riResultToolUsage);
         BeanUtils.copyProperties(req, riResultToolUsage);   //merge back modified values.
-        req.setToolFamily(gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum()).getToolFamily());
-        resp.setRiToolUsage(req);  //return new values to caller. 
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+        if(gtMaster != null) {
+            req.setToolFamily(gtMaster.getToolFamily());
+        }
+        resp.setRiToolUsage(req);  //return new values to caller.
         return resp;
     }
 
