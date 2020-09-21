@@ -1,5 +1,5 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
-    <div class="row" ng-enter="vm.performQuery()">   
+    <div class="row" ng-keyup="$event.keyCode == 13 && vm.performQuery()">   
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin">
                 <label>{{vm.vari[0].SEGMENT_TYPE }}</label>

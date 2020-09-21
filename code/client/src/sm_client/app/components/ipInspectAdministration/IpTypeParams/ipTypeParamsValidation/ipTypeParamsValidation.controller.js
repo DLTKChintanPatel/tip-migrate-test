@@ -1,4 +1,4 @@
-// LINT_TAG 19C0C2D3974A054D4964B290F6C3A16EEF44E1524251BE4B0B2CF800FED6376D
+// LINT_TAG 6E035A53D8E19767D95F006A996166C2E72FB9D5C18E2DB41DB3917322C58F88
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -15,7 +15,7 @@ class IpTypeParamsValidationController extends IpTypeParamsController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
-
+        this.setDefaultExtRecord();
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -43,6 +43,14 @@ class IpTypeParamsValidationController extends IpTypeParamsController {
 
     cleanup ( eventType, event ) {
         return this.cleanupHandlerEvent ( eventType, event ) ;
+    }
+
+    setDefaultExtRecord() {
+        if (!this.domain.selectedListRow.ipTypeExt) {
+            this.domain.selectedListRow.ipTypeExt = {
+                'invokeTraceabilityControlIp': 'P'
+            };
+        }
     }
 }
 

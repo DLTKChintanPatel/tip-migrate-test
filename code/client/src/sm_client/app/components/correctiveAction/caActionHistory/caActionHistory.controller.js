@@ -1,4 +1,4 @@
-// LINT_TAG D6815A0BBAA0BC32CE9C1DAAD2186CCB354686846F21B876E23EDD5408BD1B41
+// LINT_TAG D3B0349871F1E455EF950F3D8471EFA17C25E2CC5CD6B7C6E7F461D481392816
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -154,6 +154,7 @@ class CaActionHistoryController extends CorrectiveActionController {
                 "businessUnit": this.userData.businessUnit
             };
             this.getActionHistoryComments( params );
+            this.getActionHistoryAttachmentSetting(e.data);
         };
 
         gridConfig.stateStoring = initGridStateStoring( self, self.caActionHistoryGridContainer, self.caActionHistoryGenericName );
@@ -174,6 +175,20 @@ class CaActionHistoryController extends CorrectiveActionController {
                 this.currentActionHistoryComments = data.text;
                 $log.info( 'RESULTS: ', this.currentActionHistoryComments );
             } );
+    }
+
+    getActionHistoryAttachmentSetting(record) {
+        this.commentsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "CA",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       record && record.attachmentGrp ? record.attachmentGrp : 0,
+            "viewingDoc":          false
+        };
     }
 
     drilldownAfterResp(index) {

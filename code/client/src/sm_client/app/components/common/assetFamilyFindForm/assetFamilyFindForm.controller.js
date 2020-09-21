@@ -1,4 +1,4 @@
-// LINT_TAG 60CC98F1A187084F3D3744625C418EE1DAE3521EB0D32E4D7A4CDFBF50F23792
+// LINT_TAG 2523A2FF7D454E442FC5DA6CDAE0699B1E664EA2FE2668EB00720E0C82B911DA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -126,6 +126,7 @@ class AssetFamilyFindFormController {
         let dataGrid = getGridInstance(this.assetFamilyListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.assetFamilyFindFormGridClickOK(selectedRows);
+        angular.element('#assetFamilyQuery').modal('hide');
     }
 
     assetFamilyGridClickCancel() {

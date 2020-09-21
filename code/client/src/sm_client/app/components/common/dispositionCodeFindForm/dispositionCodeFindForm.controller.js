@@ -1,4 +1,4 @@
-// LINT_TAG E21F912F376B049AC158EC47A7B235AA305EBFB431D3ED99236A1C7BCAB70249
+// LINT_TAG FB8B9893554CBFB0DB7897A20EA2DDC26D9BD7DC72D5F1848D0682B2E5976219
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -206,6 +206,7 @@ class DispositionCodeFindFormController {
         } else {
             parentScope.dispositionCodeFindFormGridClickOK(this.dispositionCodeRowData);
         }
+        angular.element('#dispositionCodeQuery').modal('hide');
     }
 
     dispositionCodeGridClickCancel() {

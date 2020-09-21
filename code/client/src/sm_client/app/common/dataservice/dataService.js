@@ -1,4 +1,5 @@
-// LINT_TAG 1E5DB1BF5C5E092FE1BD6DB413B18E8D381D657D33275638AF7E7148F6C44EC5
+
+// LINT_TAG 2661E36284B331D4CD29094B5689CF11F4901E91B3016F245703B7258D0E9988
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1573,11 +1574,13 @@ class DataService {
         return this.doPut('ri/getRiSpecificCriteriaHistory', params);
     }
 
-    getNCListForPartNumber(partNumber) {
+    getNCListForPartNumber(partNumber, isShowLimitedRecord, ncStatus) {
         const params = {
             "partNum":            partNumber,
             "businessUnit":       this.getUser().getUserData().businessUnit,
-            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "showLimitedRecord":  isShowLimitedRecord,
+            "ncStatus":           ncStatus
         };
         return this.doPut('/getNonconformanceList', params, true);
     }
@@ -2120,6 +2123,10 @@ class DataService {
 
     getCAApprovals(params) {
         return this.doPut('ca/ApprovalsList', params);
+    }
+
+    getCorrectHistList(params) {
+        return this.doPut('ca/getCorrectHistList', params);
     }
 
     getCaRecord(params) {

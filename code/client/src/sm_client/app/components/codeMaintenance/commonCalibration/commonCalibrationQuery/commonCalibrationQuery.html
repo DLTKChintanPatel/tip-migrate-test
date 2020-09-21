@@ -1,6 +1,6 @@
 
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-    <div class="white-bk" ng-enter="vm.queryOk()">
+    <div class="white-bk" ng-keyup="$event.keyCode == 13 && vm.queryOk()">
         <div class="row">
             <div class="col-sm-7">
                 <div class="row">

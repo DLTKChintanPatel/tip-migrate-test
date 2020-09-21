@@ -10,7 +10,7 @@
             </div>
         </div>
     </div>
-    <div class="row" ng-enter="vm.downloadReport()">
+    <div class="row" ng-keyup="$event.keyCode == 13 && vm.downloadReport()">
         <div class="col-md-8 col-sm-12">
             <div class="row">
                 <div class="col-md-6 col-sm-12">

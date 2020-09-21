@@ -1,4 +1,4 @@
-// LINT_TAG E0FB379692EA8DE19DCD297B9F7A5CE1CAFD3BD8C626F7289E9ECDAE015ED262
+// LINT_TAG 157872FD6987A8B1A0EB8D514A9FCABEFD21511EC5017C35CC0422255975965
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -206,7 +206,7 @@ class QueryBuilderController extends ComponentController {
         if ( op.valAllowed == "T" ) {
             element = this.lookUpUIElementById[-1];
             condition.criteriaValue = this.captureValue(this, element, op);
-            if (!this.validateCriteriaValueBasedOnValidationType(op.valType, condition.criteriaValue)) {
+            if (!this.validateCriteriaValueBasedOnValidationType(op.valType, condition.criteriaValue, op.name)) {
                 this.warningMessage = this.vari[0].QUERY_CRIT_REQUIRED;
                 angular.element('#warningMess').modal('show');
                 return;
@@ -1561,7 +1561,7 @@ class QueryBuilderController extends ComponentController {
                 if ( operation.valAllowed == "T" ) {
                     let criteriaValue = this.captureValue(this, row.elements[2], operation);
                     $log.info("criteriaValue: " + criteriaValue);
-                    isValid = this.validateCriteriaValueBasedOnValidationType( operation.valType, criteriaValue);
+                    isValid = this.validateCriteriaValueBasedOnValidationType( operation.valType, criteriaValue, operation.name);
                     if (!isValid) {
                         break validate;
                     }
@@ -1594,7 +1594,7 @@ class QueryBuilderController extends ComponentController {
         return isValid;
     }
 
-    validateCriteriaValueBasedOnValidationType(valType, criteriaValue) {
+    validateCriteriaValueBasedOnValidationType(valType, criteriaValue, opName) {
         let isValid = true;
         let dateRegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
         $log.info("validate dateRegExp: " + dateRegExp);
@@ -1640,9 +1640,14 @@ class QueryBuilderController extends ComponentController {
                         isValid = false;
                     //break validate;
                     }
-                    if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
+                    if ((typeof criteriaValue[0] === 'number')) {
+                        if (criteriaValue[0] == 0 && opName == "Is greater than") {
+                            isValid = true;
+                        } else if (!isFinite(criteriaValue[0])) {
+                            isValid = false;
+                        }
+                    } else {
                         isValid = false;
-                    // break validate;
                     }
                     break;
                 case "date":

@@ -1,4 +1,4 @@
-// LINT_TAG 6AEEC34C0D881FD05947287472F9C4CDF93EEA6C8A69555517418BB39F185CB4
+// LINT_TAG 19811486015A6D87E6B14B4616DC226E8E711A21B909BBF2940DF6BB7DC92F69
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -600,6 +600,7 @@ class ReassigneeFindFormController {
         let assigneeRowData = rows[0];
         let multiResults = [];
         if (assigneeRowData) {
+            angular.element('#findAssigneeModel').modal('hide');
             if (this.searchBy == "apprGroup" && assigneeRowData.apprGrp ) {
                 for (let i = 0; i < rows.length; i++) {
                     let row = rows[i];

@@ -1,4 +1,4 @@
-// LINT_TAG 6D7DC69A0070583824E093003044296287383C9349E34A25818B59A74E50C6AE
+// LINT_TAG B529856EFED048CABC7BDF4667A1EEF97E4069059CFF3D7F7FAEB24BBBAD3C02
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -202,6 +202,7 @@ class SupplierFindFormController extends ComponentController {
                 parentScope.validateSupplierAndGetSiteCodes();
             }
         }
+        angular.element('#supplierQuery').modal('hide');
     }
 
     supplierGridClickCancel() {

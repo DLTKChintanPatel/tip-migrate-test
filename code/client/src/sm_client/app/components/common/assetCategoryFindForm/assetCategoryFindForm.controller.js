@@ -1,4 +1,4 @@
-// LINT_TAG 4D45EC4247C53FCEC3B19E8EA7820F8EF2359538991FF955847297A1855CBF9A
+// LINT_TAG 2F71F83DEE40A805A81155E58A9A89E4A0ADCD9D4761C879C87F0C3F81FD9175
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -123,6 +123,7 @@ class AssetCategoryFindFormController {
         } else {
             parentScope.assetCategoryFindFormGridClickOK(rows[0]);
         }
+        angular.element('#assetCategoryQuery').modal('hide');
     }
 
     assetCategoryGridClickCancel() {
