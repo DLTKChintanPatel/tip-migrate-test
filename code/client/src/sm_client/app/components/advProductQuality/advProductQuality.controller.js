@@ -1,4 +1,4 @@
-// LINT_TAG E1587399AC4A9A530F489C1693A79AE1F5BC786171057C21256D7575560B26C7
+// LINT_TAG CAEE0EF36103F352D362BA626DE694480732F1FC429884DC0F0DC7402A30C330
 
 import ComponentController from '../components.controller';
 
@@ -8,6 +8,77 @@ class AdvProductQualityController extends ComponentController {
         this.domain = advProductQualityDomain;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
+        this.domain.userHasEditAccess = true; //TODO
+    }
+
+    drilldownAssignedTo() {
+        //ToDO
+    }
+
+    isEditingRecord() {
+        //ToDO
+        return true;
+    }
+
+    allowPrev() {
+        //ToDO
+        return true;
+    }
+
+    allowNext() {
+        //ToDO
+        return true;
+    }
+
+    canCreateApqRecord() {
+        //ToDO
+        return true;
+    }
+
+    canDeleteApqRecord() {
+        //ToDO
+        return true;
+    }
+
+    saveOrCancelEnabled() {
+        //ToDO
+        return true;
+    }
+
+    firstRecord() {
+        //ToDO
+    }
+
+    prevRecord() {
+        //ToDO
+    }
+
+    nextRecord() {
+        //ToDO
+    }
+
+    lastRecord() {
+        //ToDO
+    }
+
+    createApqRecord() {
+        //ToDO
+    }
+
+    deleteApqRecord() {
+        //ToDO
+    }
+
+    saveChanges() {
+        //ToDO
+    }
+
+    cancelChanges() {
+        //ToDO
+    }
+
+    downloadReport() {
+        //ToDO
     }
 }
 
