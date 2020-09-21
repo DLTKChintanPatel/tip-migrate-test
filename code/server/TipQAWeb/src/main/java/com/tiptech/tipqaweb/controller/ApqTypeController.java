@@ -1,8 +1,9 @@
-// LINT_TAG F5F32C7251AEF5F2BFB9BACB97E7F7073C1F2C4C9DD632BFE60BD1D633764E8C
+// LINT_TAG AEE95B5A11CCF53EE19C39BF8F0F6111FB86056997F905F0DBF06E716CFAB495
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ApqTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateRequestDTO;
@@ -41,15 +42,15 @@ public class ApqTypeController {
     }
 
     @RequestMapping(value = "apq/getApqTypeHistList", method = RequestMethod.PUT)
-    public ApqTypeResponseDTO getApqTypeHistList(@RequestBody ApqTypeRequestDTO request) {
-        ApqTypeResponseDTO response = null;
+    public ApqTypeHistListResponseDTO getApqTypeHistList(@RequestBody ApqTypeRequestDTO request) {
+        ApqTypeHistListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
                 response = apqTypeService.getApqTypeHistList(request);
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
-            response = new ApqTypeResponseDTO();
+            response = new ApqTypeHistListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

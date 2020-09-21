@@ -6,7 +6,6 @@ import java.sql.Clob;
 
 
 public class ApqMemoText extends DomainBase implements MemoTextIntfc {
-
     private long apqMemoTextPk;
     private long mtsn;
     private String RStatus;
@@ -16,13 +15,13 @@ public class ApqMemoText extends DomainBase implements MemoTextIntfc {
     public ApqMemoText() {
     }
 
-
     public ApqMemoText(long apqMemoTextPk, long mtsn, String RStatus, String businessUnit) {
         this.apqMemoTextPk = apqMemoTextPk;
         this.mtsn = mtsn;
         this.RStatus = RStatus;
         this.businessUnit = businessUnit;
     }
+
     public ApqMemoText(long apqMemoTextPk, long mtsn, String RStatus, String businessUnit, Clob memoText) {
         this.apqMemoTextPk = apqMemoTextPk;
         this.mtsn = mtsn;
@@ -46,6 +45,7 @@ public class ApqMemoText extends DomainBase implements MemoTextIntfc {
     public void setMtsn(long mtsn) {
         this.mtsn = mtsn;
     }
+
     public String getRStatus() {
         return this.RStatus;
     }
@@ -53,6 +53,7 @@ public class ApqMemoText extends DomainBase implements MemoTextIntfc {
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
     }
+
     public String getBusinessUnit() {
         return this.businessUnit;
     }
@@ -60,6 +61,7 @@ public class ApqMemoText extends DomainBase implements MemoTextIntfc {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
     public Clob getMemoText() {
         return this.memoText;
     }

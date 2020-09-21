@@ -1,4 +1,4 @@
-// LINT_TAG 1999204280F81AA703BE008F58EE07B53A77C1B7866DB070F79DA54D45D8CBFB
+// LINT_TAG A56FB2CFDB61F860C01DF9AC3ECDAE5A78B31A67B72881625AE65E8244D917E6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.ApqTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateRequestDTO;
@@ -50,8 +51,8 @@ public class ApqTypeService {
         return response;
     }
 
-    public ApqTypeResponseDTO getApqTypeHistList(ApqTypeRequestDTO request) {
-        ApqTypeResponseDTO response = new ApqTypeResponseDTO();
+    public ApqTypeHistListResponseDTO getApqTypeHistList(ApqTypeRequestDTO request) {
+        ApqTypeHistListResponseDTO response = new ApqTypeHistListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<ApqTypeHist> apqTypeHistList = apqTypeDAO.getApqTypeHistList(request.getType(), businessUnitList);
         response.setApqTypeHistList(apqTypeHistList);

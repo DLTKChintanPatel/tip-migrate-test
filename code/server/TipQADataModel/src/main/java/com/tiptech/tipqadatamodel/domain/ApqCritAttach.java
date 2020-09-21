@@ -1,12 +1,10 @@
-// LINT_TAG ABC5FC6513F88C73CAD9AC63EE3EC7DDDB964BC137FC24E1791CE37B10C78AF8
+// LINT_TAG 7A1EFBECE45B2FD30DA182B952ED9E0FB9C2DD9B4F2766D0E62B75E4CF04040C
 package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.interfaces.CritAttach;
 import java.sql.Blob;
 
 public class ApqCritAttach extends DomainBase implements CritAttach {
-
-
     private long apqCritAttachPk;
     private long atSn;
     private long atRev;
