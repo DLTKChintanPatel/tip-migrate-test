@@ -1,4 +1,4 @@
-// LINT_TAG E6F4D5A4415AC33FCC8DB25148F1DA4B6D5360C4F26FE43456D650C76B691E7C
+// LINT_TAG BD0722532C7748E1C2A260D9C2B46AEBFC2F089D552CA845F4828D3D2F570CB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,28 +53,31 @@ public class BidCalculatorService {
     @Autowired
     private UserInfo userInfo;
     
-    public BidCalculatorResponseDTO getSupplierData(BidCalculatorRequestDTO request) throws Exception{
-        
+    public BidCalculatorResponseDTO getSupplierData(BidCalculatorRequestDTO request) throws Exception {
+
         BidCalculatorResponseDTO response = new BidCalculatorResponseDTO();
-        
+
         List<SrSetup> srSetupList = srSetupDao.getActiveCategories(request.getBusinessUnit());
-        
+
         GVendor gVendor = gVendorDAO.getGVendor(request.getSupplierId(), request.getBusinessUnit());
-        
+
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
-        
+
         SrSetup srSetup = srSetupList.stream().filter(setup ->
-                                        setup.getSrCategory().equals(gVendor.getSrCategory())
-                                            && (setup.getBusinessUnit().equals(request.getBusinessUnit())))
-                                       .findFirst()
-                                       .get();
-        
+                setup.getSrCategory().equals(gVendor.getSrCategory())
+                        && (setup.getBusinessUnit().equals(request.getBusinessUnit())))
+                .findFirst()
+                .get();
+
+        boolean isActivateSupplierBySiteCode = userInfo.isActivateSupplierBySiteCode();
+        request.setIsActivateSupplierBySiteCode(isActivateSupplierBySiteCode);
         List<BidCalculatorRatingFactors> ratingFactors = supplierManagementDao.getSupplierRatingFactors(request);
-        
+
         List<BidCalculatorRating> rating = new ArrayList();
-        
-        response.setSiteList(gVendorSitesDAO.getVendorSiteList(request.getSupplierId(), request.getBusinessUnit(), "A", "T".equals(userInfo.isActivateSupplierBySiteCode()) ? "F" : "T"));
-        
+
+        if (isActivateSupplierBySiteCode) {
+            response.setSiteList(gVendorSitesDAO.getVendorSiteList(request.getSupplierId(), request.getBusinessUnit(), "A", !isActivateSupplierBySiteCode ? "F" : "T"));
+        }
         response.setSupplierId(request.getSupplierId());
         response.setSupplierName(gVendor.getVName());
         response.setRatingType("Supplier");
@@ -89,16 +92,18 @@ public class BidCalculatorService {
         for (BidCalculatorRatingFactors bcRatingFactors : ratingFactors){
             if(bcRatingFactors.getrMnt() == newestMonth){
                 BidCalculatorRating bcRating = new BidCalculatorRating();
-                String siteCode = gBusinessUnit.getDefaultSiteCode();
+                String siteCode = isActivateSupplierBySiteCode? gBusinessUnit.getDefaultSiteCode(): null;
                         
-                if (!StringHelper.isNullorEmpty(bcRatingFactors.getSiteCode())) {
+                if (isActivateSupplierBySiteCode && !StringHelper.isNullorEmpty(bcRatingFactors.getSiteCode())) {
                     siteCode = bcRatingFactors.getSiteCode();
                 }
             
                 boolean isSupplierCertified = supplierManagementDao.getSupplierCertification(request, 
                         srSetup.getSrCertFromSmPn(), siteCode);
                 bcRating.setCertified(isSupplierCertified);
-                bcRating.setSiteCode(bcRatingFactors.getSiteCode());
+                if(isActivateSupplierBySiteCode) {
+                    bcRating.setSiteCode(bcRatingFactors.getSiteCode());
+                }
                 if (!StringHelper.isNullorEmpty(srSetup.getBidcalcUseRate())) {
                     bcRating.setRating(getRatingFactor(bcRatingFactors, srSetup.getBidcalcUseRate()));
                 }
