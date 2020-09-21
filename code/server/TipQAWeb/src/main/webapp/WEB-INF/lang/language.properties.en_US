@@ -9745,7 +9745,6 @@ CONFIGURATION_REPORTABLE = Configuration Reportable
 DATA_COLLECTION = Data Collection
 SHOW_PROCESSING = Show Processing
 ADV_PRODUCT_QUALITY = Adv Product Quality
-APQ_NUMBER = APQ Number
 DATA_CAPTURE_REVISION = Data Capture Revision
 ADVANCE_PRODUCT_QUALITY_PLANNING = Advance Product Quality Planning
 ADV_PRODUCT_QUALITY = Adv. Product Quality
@@ -9775,3 +9774,4 @@ SEND_EMAILS_WITH_APQ_REASSIGNMENTS = Send Emails with APQ Reassignments
 WP_STAR = WP*
 ESCALATATION_TEMPLATE = Escalation Template
 FIELD_ALSO_APPLIES_TO_APQ_TASK_PLANNING_ESCALATION = * \= Field also applies to APQ Task Planning Escalation
+APQ_STATUS = APQ Status

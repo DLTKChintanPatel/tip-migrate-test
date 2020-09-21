@@ -1,6 +1,11 @@
-// LINT_TAG C00F3BF9826D7C27A2548A633ADE216653E7CC5E9A4FA23F67465A62C9966FC5
+// LINT_TAG 8DFB5DF7F334C58ED3315C482679E6F4E0A6E76AA071C25983F00D61468C97C
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 
@@ -21,6 +26,8 @@ public class ApqRecord extends DomainBase {
     private String apqSupPn;
     private String apqSupplier;
     private String siteCode;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date apqDateCreat;
     private String mfgPartNumber;
     private String apqPn;
@@ -42,11 +49,17 @@ public class ApqRecord extends DomainBase {
     private String apqBuyer;
     private String apqInspector;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String customerNumber;
     private String salesOrderNumber;
     private String salesOrderLineNumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dueDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date apqExtension;
     private String scheduleStatus;
     private String category;
@@ -62,6 +75,8 @@ public class ApqRecord extends DomainBase {
     private String riskCompletedBy;
     private String isRiskTextRevised;
     private String isRiskAttachmentRevised;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRiskCompleted;
     private String taskPlanComplete;
     private Long approvalMtsn;
@@ -73,10 +88,20 @@ public class ApqRecord extends DomainBase {
     private long closureAttachmentGrp;
     private String isClosureTextRevised;
     private String isClosureAttachmentRevised;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date processDateWp;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date processDateAppr;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date processDateWcl;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date processDateCls;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date nextEscDate;
     private String lastEscLoginid;
     private String businessUnit;
