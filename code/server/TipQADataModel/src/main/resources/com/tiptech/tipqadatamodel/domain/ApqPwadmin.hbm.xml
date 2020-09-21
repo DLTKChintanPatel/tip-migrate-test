@@ -80,7 +80,7 @@
       </column>
     </property>
     <property name="allowProcWp" type="string">
-      <column length="1" name="ALLOW_PROC_WCA" not-null="true">
+      <column length="1" name="ALLOW_PROC_WP" not-null="true">
         <comment>Allow process from status WCA</comment>
       </column>
     </property>
