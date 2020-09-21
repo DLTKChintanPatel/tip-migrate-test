@@ -1,4 +1,4 @@
-// LINT_TAG D167639F5DB09E8E6C39291B8D4661FF72D9B11BB7BF170F597F0B64B8F2795C
+// LINT_TAG EAA3812FB778C5FFF4E33AC487079A08C887B6FF98EC86A1E39CB6F7E73420F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2734,7 +2734,7 @@ public class DMDocumentService {
                 dmDocumentDAO.saveOrUpdateDmDocument(dmRecord);
                 agingService.saveAgingInfo("DM", dmRecord.getDmsn(), previousStatus, dmRecord.getDmStatus(),
                         dmRecord.getWhoResp(), "", dmRecord.getDocRev(), req.getCommentText(), userInfo.getLoginId(),
-                        dmRecord.getBusinessUnit());
+                        dmRecord.getBusinessUnit(), req.getAttachmentGrp());
             }
 
         }

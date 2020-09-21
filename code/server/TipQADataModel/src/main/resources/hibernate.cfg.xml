@@ -843,6 +843,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GUiAssetSpecData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnAssetCustomData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrCustomData.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/IpTypeExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApqRecord.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApqRecordHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApqType.hbm.xml"/>

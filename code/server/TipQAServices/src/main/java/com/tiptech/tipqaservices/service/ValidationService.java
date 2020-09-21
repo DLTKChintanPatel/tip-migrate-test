@@ -951,7 +951,7 @@ public class ValidationService {
         StringBuilder message = new StringBuilder(2048);
 
         if(StringUtils.isEmpty(req.getToolNum())) {  //Blanks are not allowed despite any null allow validation setting.
-            message.append("Please enter a valid Tool Number.");
+            message.append("Please enter a valid Asset Number.");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } else {
             ValidationType gageValidate = ValidationType.fromString(req.getGageValidate());
@@ -972,11 +972,11 @@ public class ValidationService {
                     boolean done = false;
                     if(toolRecord.getCalDueDate() != null && toolRecord.getCalDueDate().before(currentDBDate)) {
                         if(gageValidate.equals(ValidationType.Lookup)) {
-                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance. ");
+                            message.append("The Asset Number entered is due for Calibration and/or Preventive Maintenance. ");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(true);
                         } else if(gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
-                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance and cannot be used.");
+                            message.append("The Asset Number entered is due for Calibration and/or Preventive Maintenance and cannot be used.");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;
@@ -987,7 +987,7 @@ public class ValidationService {
                         GtStatus gtToolStatusRecord = toolDAO.getToolStatus(toolRecord.getGtStatusCode(), req.getBusinessUnit());
                         if(!isNull(gtToolStatusRecord) && "T".equalsIgnoreCase(gtToolStatusRecord.getPreventModUsage())) {
                             //Check Prevent mod usage
-                            message.append(String.format("Tool %s is currently set to a Status which is marked as Prevent Usage. Cannot Record the tool.  ", req.getToolNum()));
+                            message.append(String.format("Asset %s is currently set to a Status which is marked as Prevent Usage. Cannot Record the tool.  ", req.getToolNum()));
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;
@@ -998,7 +998,7 @@ public class ValidationService {
                         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
                         GtType gtTypeRecord = toolDAO.getGtType(toolRecord.getGtype(), businessUnits);
                         if(!isNull(gtTypeRecord) && "F".equalsIgnoreCase(toolRecord.getPassFail()) && "F".equalsIgnoreCase(gtTypeRecord.getAlwRecToolIfCalFail())) {
-                            message.append(String.format("The Tool Number %s have failed calibration inspection. Due to GT Type setup, the Record Tool(s) Usage cannot be done at this time.  ", req.getToolNum()));
+                            message.append(String.format("The Asset Number %s have failed calibration inspection. Due to GT Type setup, the Record Tool(s) Usage cannot be done at this time.  ", req.getToolNum()));
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;
@@ -1007,7 +1007,7 @@ public class ValidationService {
                     if(!done) {
                         String skillMsg = validateSkillLevel(req.getSkillsToEmpList(), toolRecord.getSkillLevel());
                         if(StringUtils.isNotEmpty(skillMsg)) {
-                            message = message.append(String.format("This Tool Recording is not allowed.  The Skill Level '%s' is not obtained or Skill is expired.  ", skillMsg));
+                            message = message.append(String.format("This Asset Recording is not allowed.  The Skill Level '%s' is not obtained or Skill is expired.  ", skillMsg));
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;

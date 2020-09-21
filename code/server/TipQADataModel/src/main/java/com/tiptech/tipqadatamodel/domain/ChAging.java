@@ -1,4 +1,4 @@
-// LINT_TAG 24962A073DCEB9966A50A2DD740A5CCCE9754390E1BED16E627C5AE6D839D3C1
+// LINT_TAG E6D40849E7D423A6587DBEF09DB56ADB3B9044120DB67A16A2CC9CBBCADCE309
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -24,6 +24,7 @@ public class ChAging  extends DomainBase {
      private Date prevActionDate;
      private Long delayMin;
      private Long agingMtsn;
+     private Long attachmentGrp;
 
      // non-db
     private String delayText;
@@ -153,6 +154,15 @@ public class ChAging  extends DomainBase {
     public void setDelayText(String delayText) {
         this.delayText = delayText;
     }
+
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
 }
 
 

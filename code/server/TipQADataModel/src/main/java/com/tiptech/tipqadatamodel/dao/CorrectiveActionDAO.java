@@ -1,4 +1,4 @@
-// LINT_TAG 54A5C39CCC24B64C5F5D32A18E22408B5B2EB746646CEA287E38D26593384C2
+// LINT_TAG 6DF257EF71C33BE5F4A098D7BDDABA11AC8B8E24CBEF75BD35DAC1F0527DB22B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1038,6 +1038,16 @@ public class CorrectiveActionDAO extends BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+
+    public List<CorrectHist> getCorrectHistList(long casn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CorrectHist.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("casn", casn));
+        ca.addOrder(Order.desc("revision"));
+        List<CorrectHist> correctHistList = (List<CorrectHist>) ca.list();
+        return correctHistList;
     }
 
     public List<CalineD> getCalineDList(long casn, String businessUnit){
