@@ -1,23 +1,25 @@
-// LINT_TAG E42993F795085C6D524C9DFA35BA64EE6EEB271F1AF4CBDAE8D671C0487EF5F
+// LINT_TAG 90C917EFF62FF86E53B0CD0C9D36ACE9E69BEB379AF996488DA75E722566FDAF
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ApqClosureController extends AdvProductQualityController {
-    constructor (apqClosureService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+    constructor (apqClosureService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService) {
         super('apqClosure', dataService, advProductQualityDomain, apqClosureService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.stateName = $state.current.name;
         this.apqClosureService = apqClosureService;
-        this.caData = {};
-        this.caType = {};
-        this.caRecord = {};
-        this.scope = {};
-        this.caLineItem = {};
+        this.advProductQualityService = advProductQualityService;
         this.apqRecord = {};
-        this.isCaViewOnly = false;
         this.isFromUIConfig = false;
         this.defaultContacts = [];
+        if (this.stateName.includes('apqtypeuiconfig')) {
+            this.isFromUIConfig = true;
+            this.domain.clear();
+            this.apqRecord = {};
+            this.apqTypeDomain = apqTypeDomain;
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+        }
 
         let self = this;
         $scope.$on( 'tip:logout', () => {
@@ -36,7 +38,6 @@ class ApqClosureController extends AdvProductQualityController {
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQClosureParentId", displayAdminPane);
-
         this.activate();
     }
 
@@ -44,59 +45,71 @@ class ApqClosureController extends AdvProductQualityController {
         super.activate();
         this.initAttachmentBars();
         this.initUISortingOptions();
-        this.bindDataToScreen();
+        this.loadUILayout();
     }
 
-    /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-    initUISortingOptions () {
-        let self = this;
-        this.sortableOptionsAdminDrawer = {
+    getCombinedArrayOfAllSection() {
+        return [ this.adminDrawerView, this.generalView ];
+    }
+
+    processUILayoutString(uiLayoutObj) {
+        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.generalView ]);
+        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.generalView ]);
+        let viewList = [ 'adminDrawerView', 'generalView' ];
+        viewList.forEach(item => {
+            this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
+        });
+    }
+
+    mergeUiLayout(viewName, uiLayoutObj, allSavedElements, allDefaultElements) {
+        if (uiLayoutObj[viewName]) {
+            this[viewName] = super.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
+        }
+    }
+
+    getSortableOptionsProperties(viewName) {
+        return {
             "connectWith": '#APQClosureParentId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
-                this.adminDrawerView.map( function ( i ) {
-                    return i.id;
-                } ).join( ', ' );
-                self.updateCaType(self);
-            },
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
-                super.checkValidationType(this.adminDrawerView, this.receiving, this.updateCaType, this);
+                if (this.receiving) {
+                    this[viewName].map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    this.updateApqType(this);
+                }
+                this.updating = false;
             }
         };
-        this.sortableOptionsGeneralView = {
-            "connectWith": '#APQClosureParentId .tipitem',
-            'ui-floating': true,
-            "stop":        () => {
-                this.generalView.map( function ( i ) {
-                    return i.id;
-                } ).join( ', ' );
-                self.updateCaType(self);
-            }
-        };
-        this.sortableOptionsTeamRecognitionView = {
-            "connectWith": '#APQClosureParentId .tipitem',
-            'ui-floating': true,
-            "stop":        () => {
-                this.teamRecognitionView.map( function ( i ) {
-                    return i.id;
-                } ).join( ', ' );
-                self.updateCaType(self);
-            }
-        };
-        this.sortableOptionsTeamRecognitionView = {
+    }
+
+    disableSortableOptions() {
+        this.sortableOptionsAdminDrawer = {
             "disabled": true
         };
-        //Disable drag and drop when accessType is 'N' or 'V'
-        if ( !this.userData.isWebAdmin  || !this.isFromUIConfig ) {
-            this.sortableOptionsAdminDrawer = {
-                "disabled": true
-            };
-            this.sortableOptionsGeneralView = {
-                "disabled": true
-            };
+        this.sortableOptionsGeneralView = {
+            "disabled": true
+        };
+    }
+
+    initUISortingOptions () {
+        this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
+        this.sortableOptionsGeneralView = this.getSortableOptionsProperties('generalView');
+        if (!this.isWebAdminAndFromUiConfig()) {
+            this.disableSortableOptions();
         }
     }
 
@@ -173,19 +186,15 @@ class ApqClosureController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             }
         ];
-        this.teamRecognitionView = [];
         // if (this.isViewOnlyUIConfig()) {
         //     this.disableValidationIcons(this.adminDrawerView);
         //     this.disableValidationIcons(this.generalView);
-        //     this.disableValidationIcons(this.teamRecognitionView);
         // }
     }
 
     drilldownRevisedBy () {
         this.findFormLoaded.infoDrillDown = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown( this.apqRecord.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        }, 0);
+        this.viewInfoDrilldown( this.apqRecord.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     initAttachmentBars () {
@@ -193,7 +202,7 @@ class ApqClosureController extends AdvProductQualityController {
         let isViewOnly = false;
         this.closureAttachSettings = {
             "isViewOnly":          isViewOnly,
-            "moduleType":          "CA",
+            "moduleType":          "APQ",
             "canInsertAttachment": !isViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -206,50 +215,30 @@ class ApqClosureController extends AdvProductQualityController {
         this.setupAttachBars( this.closureAttachSettings );
     }
 
-    assingViewDataSources ( adminDrawerView, generalView, teamRecognitionView ) {
+    assingViewDataSources ( adminDrawerView, generalView ) {
         this.assignUILayoutDataSources( adminDrawerView );
         this.assignUILayoutDataSources( generalView );
-        this.assignUILayoutDataSources( teamRecognitionView );
-    }
-
-    /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
-    bindDataToScreen () {
-        this.loadUILayout();
-    }
-
-    /**This function will update the properties in UI layout based on setup*/
-    showHideFieldsBasedOnCaType () {
-        if ( this.caType && this.caType.typeStyle === 'T' ) {
-            this.lookUpUIElementById.teamRecognized.isVisible = true;
-            this.lookUpUIElementById.dateTeamRecognized.isVisible = true;
-            this.lookUpUIElementById.teamRecognizedBy.isVisible = true;
-        } else {
-            this.lookUpUIElementById.teamRecognized.isVisible = false;
-            this.lookUpUIElementById.dateTeamRecognized.isVisible = false;
-            this.lookUpUIElementById.teamRecognizedBy.isVisible = false;
-        }
     }
 
     updateViews () {
         $log.info( 'updateViews' );
-        this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
-        // this.loadCustomElementsData(this.caLineItem.caLetter);
-        this.closureAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
+        // this.loadCustomElementsData(this.apqRecord.caLetter);
+        this.closureAttachSettings.attachmentGrp = this.apqRecord.attachmentGrp;
         this.loadMemoTextForLetter();
-        this.assingViewDataSources( this.adminDrawerView, this.generalView, this.teamRecognitionView );
+        this.assingViewDataSources( this.adminDrawerView, this.generalView );
     }
 
     updateMemosTextForLetter () {
-        if ( this.caLineItem.isTextRevised == 'T' ) {
-            this.domain.setMemoText( this.caLineItem.closureMtsn, this.caLineItem.closureComment );
+        if ( this.apqRecord.isTextRevised == 'T' ) {
+            this.domain.setMemoText( this.apqRecord.closureMtsn, this.apqRecord.closureComment );
         }
     }
 
     loadMemoTextForLetter () {
         let closureMemoReqDto = {
-            "moduleType":   "CA",
+            "moduleType":   "APQ",
             "rStatus":      "A",
-            "mtsn":         this.caLineItem.closureMtsn,
+            "mtsn":         this.apqRecord.closureMtsn,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -257,36 +246,32 @@ class ApqClosureController extends AdvProductQualityController {
             let closeMemoText = this.domain.getMemoText( closureMemoReqDto.mtsn );
 
             if ( closeMemoText != null ) {
-                this.caLineItem.closureComment = closeMemoText;
+                this.apqRecord.closureComment = closeMemoText;
             } else {
                 this.apqClosureService.getMemoText( closureMemoReqDto )
                     .then( data => {
-                        this.caLineItem.closureComment = data.text;
+                        this.apqRecord.closureComment = data.text;
                         // this.domain.setMemoText( closureMemoReqDto.mtsn, data.text );
                     } );
             }
         } else {
-            this.caLineItem.closureComment = '';
+            this.apqRecord.closureComment = '';
         }
     }
 
     saveClosureAttachments ( attachmentGrp ) {
-        this.caLineItem.attachmentGrp = attachmentGrp;
-        this.caLineItem.isAttachmentRevised = 'T';
+        this.apqRecord.attachmentGrp = attachmentGrp;
+        this.apqRecord.isAttachmentRevised = 'T';
         this.dataModified();
     }
 
     updateClosureComment () {
-        this.caLineItem.isTextRevised = 'T';
+        this.apqRecord.isTextRevised = 'T';
         this.dataModified();
     }
 
-    getIsStatusViewOnly () {
-        return this.isCaViewOnly || super.objectIsEmpty( this.caRecord );
-    }
-
     setScreenViewOnly () {
-        this.setIsStatusViewOnly( true );
+        // this.setIsStatusViewOnly( true );
         this.closureAttachSettings.isViewOnly = true;
         setTimeout(() =>{
             $('#closureComment').attr('contenteditable', false);
@@ -296,42 +281,21 @@ class ApqClosureController extends AdvProductQualityController {
                 });
             }
         });
-        let combinedArrayOfAllSection = [ this.adminDrawerView, this.generalView, this.teamRecognitionView ];
-        super.setScreenViewOnly( combinedArrayOfAllSection );
+        super.setScreenViewOnly( this.getCombinedArrayOfAllSection() );
     }
 
-    setIsStatusViewOnly ( disabled ) {
-        this.isCaViewOnly = disabled;
-        if (this.caRecord && this.caRecord.caStatus != "WCL" || this.domain.getCaPwadmin().allowProcWcl != "T") {
-            disabled = true;
-        }
-        this.domain.setProcessEnabled( !disabled );
-    }
+    // setIsStatusViewOnly ( disabled ) {
+    //     this.isCaViewOnly = disabled;
+    //     if (this.caRecord && this.caRecord.caStatus != "WCL" || this.domain.getCaPwadmin().allowProcWcl != "T") {
+    //         disabled = true;
+    //     }
+    //     this.domain.setProcessEnabled( !disabled );
+    // }
 
-    applyMenuItemAccess () {
-        this.domain.userHasEditAccess = false;
-        if ( this.isFromUIConfig == false ) {
-            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsClosure336 ) ) {
-                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsClosure336 ) ) {
-                    this.setIsStatusViewOnly( false );
-                    this.domain.userHasEditAccess = true;
-                } else {
-                    this.setScreenViewOnly();
-                }
-            } else {
-                this.setScreenViewOnly();
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_CLS;
-                this.$state.go( 'error', { "data": this.warningMessage } );
-            }
-        }
-    }
-
-    /**Draw red asterisk after field label */
     drawAsterisks () {
-        this.lookUpUIElementById.teamRecognized.isRequired = ((this.caType && this.caType.typeStyle === 'T') ? true : false);
+        // this.lookUpUIElementById.teamRecognized.isRequired = ((this.domain.apqType && this.domain.apqType.typeStyle === 'T') ? true : false);
     }
 
-    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout() {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
@@ -339,54 +303,32 @@ class ApqClosureController extends AdvProductQualityController {
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
-                "typeCode":     this.caType ? this.caType.type : null,
-                "typeRev":      this.caType ? this.caType.typeRev : null,
+                "typeCode":     this.domain.apqType ? this.domain.apqType.type : null,
+                "typeRev":      this.domain.apqType ? this.domain.apqType.typeRev : null,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.teamRecognitionView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.teamRecognitionView, this.adminDrawerView ]);
-                        if (uiLayoutObj.generalView) {
-                            this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
-                        }
-                        if (uiLayoutObj.teamRecognitionView) {
-                            this.teamRecognitionView = this.mergeUiLayout(uiLayoutObj.teamRecognitionView, this.teamRecognitionView, allSavedElements, allDefaultElements);
-                        }
-                        if (uiLayoutObj.adminDrawerView) {
-                            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
-                        }
+                        this.processUILayoutString(uiLayoutObj);
                     }
                 } else {
-                    let caTypeLocal = this.caType && this.caType.type ? this.caType.type : "";
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caTypeLocal);
                     if (result && result.message) {
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [ this.generalView, this.teamRecognitionView, this.adminDrawerView ];
-                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.assingViewDataSources(this.adminDrawerView, this.generalView);
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
                 setTimeout(() =>{
                     $('#closureComment').attr('contenteditable', !this.lookUpUIElementById["closureComment"].isReadOnly);
                 });
                 if (this.isFromUIConfig) {
-                    this.setIsStatusViewOnly(true);
-                    this.uiConfigSetup(); //Only for CaType maintenance
-                } else if (this.caRecord) {
-                    if (((this.caRecord.caStatus && this.caRecord.caStatus != 'WCL')
-                        || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))
-                        || this.caData.recordAlreadyLocked) {
-                        this.setScreenViewOnly();
-                    }
+                    this.setScreenViewOnly();
+                    this.uiConfigSetup();
                 }
-                this.showHideFieldsBasedOnCaType();
                 this.drawAsterisks();
                 this.updateViews();
-                // this.applyMenuItemAccess();
             });
         });
     }
@@ -398,11 +340,11 @@ class ApqClosureController extends AdvProductQualityController {
     }
 
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
-    updateCaType(scope) {
+    updateApqType(scope) {
         let self = scope;
         self.updateCustomElementsValidations(self);
-        self.caTypeDomain.recordEdited = true;
-        self.caTypeDomain.saveDataDisable = false;
+        self.apqTypeDomain.recordEdited = true;
+        self.apqTypeDomain.saveDataDisable = false;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -417,53 +359,44 @@ class ApqClosureController extends AdvProductQualityController {
         // super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
     }
 
-    /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
-        this.caType = this.domain.getCaType();
+        this.domain.setCaType(this.apqTypeDomain.currentSelectedRecord);
+        this.domain.apqType = this.domain.getCaType();
         this.updateRecordsToElementsRelation();
-        let generalView = this.getViewWithoutDataSources(this.generalView);
-        let teamRecognitionView = this.getViewWithoutDataSources(this.teamRecognitionView);
-        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
-        let uiLayout = { "generalView": generalView, "teamRecognitionView": teamRecognitionView, "adminDrawerView": adminDrawerView };
-        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let generalView = this.getViewWithoutDataSources(this.generalView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let uiLayout = { "generalView": generalView, "adminDrawerView": adminDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout);
 
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
-            "typeCode":     this.caType.type,
-            "typeRev":      this.caType.typeRev,
+            "typeCode":     this.domain.apqType.type,
+            "typeRev":      this.domain.apqType.typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                angular.element('#warningMessCaClo').modal('show');
+                this.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
 
     dataModified () {
-        this.userAcceptedClientWarnings = false;
-        this.domain.setIsCaUpdating( true );
-        //Lock the record
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
+        // this.userAcceptedClientWarnings = false;
+        // this.domain.setIsCaUpdating( true );
+        // //Lock the record
+        // if (this.domain.lockedSn != this.caRecord.casn) {
+        //     super.lockCa(this.caRecord.casn);
+        // }
     }
 
     openZoomMemoForm ( element ) {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
-    }
-
-    displayErrorMessage ( message ) {
-        this.warningMessage = message;
-        angular.element( '#warningMessCaClo' ).modal( 'show' );
     }
 }
 
