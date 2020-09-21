@@ -1,4 +1,4 @@
-// LINT_TAG AD81BEF3C64B88AD53389A6E6BAA119F956E06DAAB13B7581126105974A0C87F
+// LINT_TAG 147D1FD6E17C329CC12AE48A9ADF6A80990EBF69CF8CFD9D2FBD734C2DF3FF58
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5284,7 +5284,7 @@ class AppController extends ComponentController {
                                         "parentName": "app.apqtype",
                                         "accessType": "E"
                                     },
-				                    {
+                                    {
                                         "isVisible":  this.userCanViewPage('APQfrmNotificationTemplate1080'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,
                                         "url":        "app.apqnotificationtemplate",

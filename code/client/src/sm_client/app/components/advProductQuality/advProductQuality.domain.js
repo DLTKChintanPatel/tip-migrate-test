@@ -1,4 +1,4 @@
-// LINT_TAG A380FF9154790AA38BFE1E4BD332DC83E0AAEBA9D813495F7489FE22078F7F87
+// LINT_TAG 7292EA1DDFE907E0D5FFA31CEDF0C5557D489BA06B796E0F442A8ECD2838FE01
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,22 @@ class AdvProductQualityDomain {
     constructor () {
         AP.set( this, {} );
         this.init();
+        this.currentGridResults = [];
+        this.originalApqGridData = [];
+        this.processEnabled = false;
+        this.selectedApqListRow = null;
+        this.allSelectedApqListRows = [];
+        this.currentApqRecordIndex = 0;
+        this.query = null;
+        this.apqPwadmin = null;
+    }
+
+    getProcessEnabled () {
+        return this.processEnabled && !this.lockedByOther;
+    }
+
+    setProcessEnabled ( processEnabled ) {
+        this.processEnabled = processEnabled;
     }
 
     init() {

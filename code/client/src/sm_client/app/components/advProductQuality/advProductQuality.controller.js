@@ -1,4 +1,4 @@
-// LINT_TAG 18FAA255A712E3C56FBF0E4E57B5A37F0F2FC41BC48EF5F02BADC67D773DD1C6
+// LINT_TAG CAEE0EF36103F352D362BA626DE694480732F1FC429884DC0F0DC7402A30C330
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
@@ -8,8 +8,79 @@ class AdvProductQualityController extends ComponentController {
         this.domain = advProductQualityDomain;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
+        this.domain.userHasEditAccess = true; //TODO
         this.advProductQualityService = advProductQualityService;
         this.messageDialogBoxService = messageDialogBoxService;
+    }
+
+    drilldownAssignedTo() {
+        //ToDO
+    }
+
+    isEditingRecord() {
+        //ToDO
+        return true;
+    }
+
+    allowPrev() {
+        //ToDO
+        return true;
+    }
+
+    allowNext() {
+        //ToDO
+        return true;
+    }
+
+    canCreateApqRecord() {
+        //ToDO
+        return true;
+    }
+
+    canDeleteApqRecord() {
+        //ToDO
+        return true;
+    }
+
+    saveOrCancelEnabled() {
+        //ToDO
+        return true;
+    }
+
+    firstRecord() {
+        //ToDO
+    }
+
+    prevRecord() {
+        //ToDO
+    }
+
+    nextRecord() {
+        //ToDO
+    }
+
+    lastRecord() {
+        //ToDO
+    }
+
+    createApqRecord() {
+        //ToDO
+    }
+
+    deleteApqRecord() {
+        //ToDO
+    }
+
+    saveChanges() {
+        //ToDO
+    }
+
+    cancelChanges() {
+        //ToDO
+    }
+
+    downloadReport() {
+        //ToDO
     }
 
     isWebAdminAndFromUiConfig() {
@@ -124,7 +195,7 @@ class AdvProductQualityController extends ComponentController {
     loadCustomElements() {
         let moduleFk = lodash.get(this.domain, 'apqType.apqTypePk');
         let moduleRev = lodash.get(this.domain, 'apqType.typeRev');
-        let moduleSn = 0; //this.caRecord ? this.caRecord.casn : "",
+        let moduleSn = 0;
         let params = {
             "moduleFk":     moduleFk,
             "moduleRev":    moduleRev,
