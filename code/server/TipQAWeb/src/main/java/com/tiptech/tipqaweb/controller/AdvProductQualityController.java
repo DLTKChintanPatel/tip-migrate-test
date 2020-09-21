@@ -1,9 +1,11 @@
-// LINT_TAG 496BB7C06E20B43B2745C47706548ADAC301F1DC80A2FBEBACB27D674C097F3D
+// LINT_TAG 4CA4A594EA2D771280759799FEDCC238DB6E90B47E09B155DBEE330494AEA17E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityService;
 import org.apache.commons.lang.StringUtils;
@@ -46,6 +48,22 @@ public class AdvProductQualityController {
             String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "/apq/createOrUpdate", method = RequestMethod.PUT)
+    public @ResponseBody
+    ApqCreateOrUpdateResponseDTO createOrUpdate(@RequestBody ApqCreateOrUpdateRequestDTO req) {
+        ApqCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.createOrUpdate(req);
+            }
+        } catch (Exception e) {
+            response = new ApqCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

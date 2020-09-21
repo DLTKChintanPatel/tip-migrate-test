@@ -9775,3 +9775,4 @@ WP_STAR = WP*
 ESCALATATION_TEMPLATE = Escalation Template
 FIELD_ALSO_APPLIES_TO_APQ_TASK_PLANNING_ESCALATION = * \= Field also applies to APQ Task Planning Escalation
 APQ_STATUS = APQ Status
+ADVANCE_PRODUCT_QUALITY_PLANNING_NOT_FOUND=Advance Product Quality Planning not found.

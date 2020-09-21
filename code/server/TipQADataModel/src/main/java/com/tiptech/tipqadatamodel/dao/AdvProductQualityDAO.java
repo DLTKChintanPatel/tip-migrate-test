@@ -1,6 +1,7 @@
-// LINT_TAG 150EB66D7EA3CEA27A6120662F229E9CBA041B3119D2E74D2E7046F3D160510B
+// LINT_TAG B4596527A6882BFC6358AD90C8DA36EF49EEE8E40E71D129D6767DBD2994BCB9
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import org.apache.logging.log4j.LogManager;
@@ -160,5 +161,12 @@ public class AdvProductQualityDAO extends BaseDAO {
             }
         }
         return response;
+    }
+
+    public ApqRecord getApqRecordByApqSn(long apqsn, String businessUnit) {
+        List<QueryCondition> queryConditionList = new ArrayList<>();
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(ApqRecord.class, queryConditionList);
     }
 }
