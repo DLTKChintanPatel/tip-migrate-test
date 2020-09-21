@@ -18,7 +18,7 @@
                         </a>
                     </li>
                 </ul>
-                <div id="findSourceCodeQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findSourceCodeQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findSourceCodeList()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR}}</button>
@@ -44,7 +44,7 @@
                         </div>
                     </div>  
                 </div>
-                <div id="findSourceCodeQueryResult" class="tabcontent white-bk">
+                <div id="findSourceCodeQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.sourceCodeGridClickOK()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default" type="button" data-dismiss="modal" ng-click="vm.sourceCodeGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div></button>                

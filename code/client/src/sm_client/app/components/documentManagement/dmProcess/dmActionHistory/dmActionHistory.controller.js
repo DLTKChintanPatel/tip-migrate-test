@@ -1,4 +1,4 @@
-// LINT_TAG C77A2FA38A6E4A16267A7DA9F56A064BB76A6C001B84D632A3BE8A98508293E7
+// LINT_TAG 9CFB6DD9859DC816E0053595DBEB6888EFC3A4E4D6F230C9E63A46ABA7263786
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -152,6 +152,7 @@ class dmActionHistoryController extends dmProcessController {
             $log.info( 'onRowClick', e );
             self.selectedListRow = e.data;
             self.getActionHistoryComments( self.selectedListRow );
+            self.getActionHistoryAttachmentSetting(self.selectedListRow);
         };
 
         gridConfig.stateStoring = initGridStateStoring( self, self.dmActionHistoryGridContainer, self.dmActionHistoryGenericName );
@@ -196,6 +197,20 @@ class dmActionHistoryController extends dmProcessController {
                     this.currentActionHistoryComments = data.text;
                 }
             } );
+    }
+
+    getActionHistoryAttachmentSetting(record) {
+        this.commentsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "DM",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       record && record.attachmentGrp ? record.attachmentGrp : 0,
+            "viewingDoc":          false
+        };
     }
 
     drilldownActionBy(index) {

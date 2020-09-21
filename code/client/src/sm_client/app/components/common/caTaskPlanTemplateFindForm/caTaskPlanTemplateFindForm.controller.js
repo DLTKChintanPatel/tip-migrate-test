@@ -1,4 +1,4 @@
-// LINT_TAG 31A05431F78ADCE439ED4D76963AD3E62D13A0E7A7476236A99A5ABA371FDD1A
+// LINT_TAG 85C8C701CDA4B6FC139401507DF497C0614D62F6FF8A9F33E713F7F534AE50C3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -210,6 +210,7 @@ class CaTaskPlanTemplateFindFormController {
         } else {
             parentScope.caTaskPlanTemplateFindFormGridClickOK(rows[0]);
         }
+        angular.element('#caTaskPlanTemplateQuery').modal('hide');
     }
 
     caTaskPlanTemplateGridClickCancel() {

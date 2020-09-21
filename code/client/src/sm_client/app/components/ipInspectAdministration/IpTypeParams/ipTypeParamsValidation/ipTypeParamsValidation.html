@@ -69,6 +69,15 @@
                                 ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_AT_LEAST_ONE_ATTACHMENT_IN_INSPECTORS_REMARK_BEFORE_INSPECTION_CAN_BE_COMPLETED, 'Require_One_Atchmnt_Before_Insp_Comp', '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:3')" />
                             </div>
                         </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-10 col-sm-10 col-xs-10">
+                                <label style="float:right">{{vm.vari[0].INVOKE_TRACEABILITY_CONTROL_IP}}</label>
+                            </div>
+                            <div class="col-md-2 col-sm-2 col-xs-2 ">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.ipTypeExt.invokeTraceabilityControlIp" ng-disabled="!vm.domain.setScreenAccess()" ng-options="select.id as select.name for select in vm.messageTypeArray" ng-change="vm.dataChanged()">
+                                </select>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </fieldset>

@@ -1,4 +1,4 @@
-// LINT_TAG 30127242949AE5D3A33E05CDAD44DC028A95FFD95EB50B62CB42AA83AE4CFD8C
+// LINT_TAG 68CE50105B225D857B672A375B8263789BF3DBC935429C8B5C1FEDFB51A9F25E
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -324,7 +324,27 @@ class caVoidFormController extends caVoidController {
     clickWarningYes() {
         angular.element('#warningVoidYesNo').modal('hide');
         //TODO
+        this.getVoidAttachmentSetting();
         angular.element('#voidCommentModal').modal('show');
+    }
+
+    getVoidAttachmentSetting() {
+        this.commentsAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "CA",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.commentsAttachSettings);
+    }
+
+    commentsAttachmentSaveEvent(grp) {
+        this.query.attachmentGrp = grp;
     }
 
     clickWarningNo() {

@@ -1574,11 +1574,13 @@ class DataService {
         return this.doPut('ri/getRiSpecificCriteriaHistory', params);
     }
 
-    getNCListForPartNumber(partNumber) {
+    getNCListForPartNumber(partNumber, isShowLimitedRecord, ncStatus) {
         const params = {
             "partNum":            partNumber,
             "businessUnit":       this.getUser().getUserData().businessUnit,
-            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "showLimitedRecord":  isShowLimitedRecord,
+            "ncStatus":           ncStatus
         };
         return this.doPut('/getNonconformanceList', params, true);
     }
@@ -2121,6 +2123,10 @@ class DataService {
 
     getCAApprovals(params) {
         return this.doPut('ca/ApprovalsList', params);
+    }
+
+    getCorrectHistList(params) {
+        return this.doPut('ca/getCorrectHistList', params);
     }
 
     getCaRecord(params) {
@@ -9002,6 +9008,34 @@ class DataService {
 
     getTmTrainingClassHist(params) {
         return this.doPut('tm/getTmTrainingClassHist', params);
+    }
+
+    saveOrUpdateApqType(params) {
+        return this.doPut('apq/saveOrUpdateApqType', params);
+    }
+
+    getApqTypeList(params) {
+        return this.doPut('apq/getApqTypeList', params);
+    }
+
+    deleteApqType(params) {
+        return this.doPut('apq/deleteApqType', params);
+    }
+
+    getApqTypeHistList(params) {
+        return this.doPut('apq/getApqTypeHistList', params);
+    }
+
+    getApqTypeApprGroupRelList(params) {
+        return this.doPut('apq/getApqTypeApprGroupRelList', params);
+    }
+
+    updateSaveApqApprGroupRelRecord(params) {
+        return this.doPut('apq/updateSaveApqApprGroupRelRecord', params);
+    }
+
+    deleteApqTypeApprGroupRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeApprGroupRelRecord', params);
     }
 
     static factory($q, $http, restService) {

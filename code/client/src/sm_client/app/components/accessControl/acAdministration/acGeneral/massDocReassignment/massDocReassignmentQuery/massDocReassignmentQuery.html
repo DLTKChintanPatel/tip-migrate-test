@@ -1,5 +1,5 @@
 
-<div id="massDocReassign" class=" white-bk" style="padding:20px" ng-enter="vm.performQuery()">
+<div id="massDocReassign" class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.performQuery()">
     <div class="row">   
         <div class="col-md-offset-9 col-md-3 col-sm-12">
             <button class="btn btn-md btn-default" ng-click="vm.clearScreen()">{{ vm.vari[0].CLEAR }}</button>

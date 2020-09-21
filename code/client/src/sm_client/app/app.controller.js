@@ -5277,6 +5277,20 @@ class AppController extends ComponentController {
                                     //     "parentName": "app.....",
                                     //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
                                     // }
+                                    {
+                                        "isVisible":  true,
+                                        "name":       lang.APQ_TYPE,
+                                        "url":        "app.apqtype.apqtypelist",
+                                        "parentName": "app.apqtype",
+                                        "accessType": "E"
+                                    },
+				                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmNotificationTemplate1080'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.apqnotificationtemplate",
+                                        "parentName": "app.apqnotificationtemplate",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmNotificationTemplate1080 ? this.userData.menuAccessMap.APQfrmNotificationTemplate1080.accessType : "N"
+                                    },
                                 ]
                             }
                         ]

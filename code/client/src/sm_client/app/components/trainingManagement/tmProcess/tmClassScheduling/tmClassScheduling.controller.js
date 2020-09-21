@@ -1,4 +1,4 @@
-// LINT_TAG FDA026E8F37782285A8E8F9C025DF062BC0F6E459CF51B95732870110ADCD17F
+// LINT_TAG FF233E57BF60EB94BE76FA3DE6C4579FAC237DCA2250E4BCBBC1A870B578CA49
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -68,6 +68,7 @@ class TmClassSchedulingController extends ComponentController {
             record.classPurpose = this.removeHeadAndBodyTagsFromHTML(record.classPurpose);
             record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
             this.convertDateBackToDbCompatible(record);
+            record.trainingClassDesc = angular.copy(record.courseDesc);
             let params = {
                 "isNew":                 this.domain.newRecord,
                 "tmClassScheduleDTO":    record,
@@ -541,11 +542,11 @@ class TmClassSchedulingController extends ComponentController {
                     }
                     angular.element( '#tmSkillLevelParentWarningModal' ).modal( 'show' );
                 } else {
-                    this.tmTrainingClassHistPurposeMemo = data.memoHtml;
+                    this.tmTrainingClassHistInstructorMemo = data.text;
                 }
             } );
         } else {
-            this.tmTrainingClassHistPurposeMemo = "";
+            this.tmTrainingClassHistInstructorMemo = "";
         }
         if (record.tcMtsn && record.tcMtsn != 0) {
             let params = {
@@ -564,11 +565,11 @@ class TmClassSchedulingController extends ComponentController {
                     }
                     angular.element( '#tmSkillLevelParentWarningModal' ).modal( 'show' );
                 } else {
-                    this.tmTrainingClassHistInstructorMemo = data.memoHtml;
+                    this.tmTrainingClassHistPurposeMemo = data.text;
                 }
             } );
         } else {
-            this.tmTrainingClassHistInstructorMemo = "";
+            this.tmTrainingClassHistPurposeMemo = "";
         }
     }
 

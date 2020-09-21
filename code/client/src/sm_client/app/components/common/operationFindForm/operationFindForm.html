@@ -20,7 +20,8 @@
                         </a>
                     </li>
                 </ul>
-                <div id="findOperationQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findOperationQuery" class="tabcontent white-bk" style="display: block;"
+                    ng-keyup="$event.keyCode == 13 && vm.findOperation($event)">
                     <div class="row">
                         <div class="pull-left">
                             <tipfindformsavequery lang ="vm.vari[0]" findformname="vm.name" pagescope="vm"></tipfindformsavequery>
@@ -134,7 +135,8 @@
                         </div>
                     </div>
                 </div>
-            <div id="findOperationQueryResult" class="tabcontent white-bk">
+            <div id="findOperationQueryResult" class="tabcontent white-bk"
+                ng-keyup="$event.keyCode == 13 && vm.clickOperationOkFunction($event)">
                 <div class="row margin-btn-rows">
                     <div class="pull-right">
                         <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.operationGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}">

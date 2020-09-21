@@ -57,8 +57,10 @@
                     <div>{{vm.vari[0].VOID_COMMENTS_TITLE}}</div>
                 </h5>
             </div>
-            <div class="modal-body" style="white-space:pre-line;">
+            <div class="modal-body">
                 <div id="voidCommentContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                <attachmentbar class="dropup" settings="vm.commentsAttachSettings" save-parent="vm.commentsAttachmentSaveEvent(attachmentGrp)">
+                </attachmentbar>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.voidCommentCancel()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL}}</div></button>

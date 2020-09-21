@@ -1,4 +1,4 @@
-// LINT_TAG 6B5532812DD9BD53C3F36B0F6C67397F41CEBF58D871814D071F4912CB5A4122
+// LINT_TAG 32B232E26AD65DACF08B9C15E0C933836B0A6584C2F5603142DCD3CEE4402EC7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -268,6 +268,7 @@ class ReceiverFindFormController {
 
     receiverGridClickOK () {
         parentScope.receiverFindFormGridClickOK( this.receiverRowData );
+        angular.element('#receiverQuery').modal('hide');
     }
 
     receiverGridClickCancel () {

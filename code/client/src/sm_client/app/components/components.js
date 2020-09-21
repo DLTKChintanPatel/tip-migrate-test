@@ -190,6 +190,8 @@ import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 import './advProductQuality/advProductQuality';
+import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
+
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
@@ -368,6 +370,7 @@ export default angular.module('app.components', [
     amNotificationTemplate.name,
     "app.motd",
     testInspection.name,
-    'app.advproductquality'
+    'app.advproductquality',
+    apqNotificationTemplate.name
 ])
     .controller('ComponentController', ComponentController);

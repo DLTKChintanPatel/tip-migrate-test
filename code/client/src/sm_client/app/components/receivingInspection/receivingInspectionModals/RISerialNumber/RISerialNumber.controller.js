@@ -1,4 +1,4 @@
-// LINT_TAG 34A2B6CEB61BE93497D20A693F9F048C35D9AAF0393313D2B910217DECD19EF6
+// LINT_TAG CC51E8368D7DB8F43C5ACF93509B82F862F964E84A96BA1DA05061C30B5D69CA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -118,7 +118,7 @@ class RISerialNumberController extends ReceivingInspectionController {
             "serialPattern":  this.serialNumberParams.serialPattern,
             "startingSerial": this.serialNumberParams.startSerialNum,
             "endingSerial":   this.serialNumberParams.endSerialNum,
-            "quantity":       this.domain.currentSelectedRI.lotQty,
+            "quantity":       this.domain.currentSelectedRI.lotQty - this.RISerialData.length,
             "moduleType":     "RI",
             "checkDupPnSn":   this.domain.riSetup.checkDupPnSn,
             "businessUnit":   this.domain.currentSelectedRI.businessUnit

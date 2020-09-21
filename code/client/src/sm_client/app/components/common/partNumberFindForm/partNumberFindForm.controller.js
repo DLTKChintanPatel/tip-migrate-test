@@ -1,4 +1,4 @@
-// LINT_TAG C4A48EA19D5C5954BE62D351F1074A5B30C24FE5E14250CBF22EA40BC586CB2C
+// LINT_TAG 37952BC05F01B29F3AF33DB121079104A8E8E00CD16DFFC41CB0DCBAD9D49261
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -288,6 +288,7 @@ class PartNumberFindFormController {
         let dataGrid = getGridInstance( this.partNumberListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.partNumberFindFormGridClickOK( selectedRows );
+        angular.element('#partNumberQuery').modal('hide');
     }
 
     partNumberGridClickCancel () {

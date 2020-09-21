@@ -452,12 +452,20 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-12">
-                        <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
-                        <input type="text" class="" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off">
-                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.domain.sfeViewOnly">Add</button>
+                    <div class="col-sm-2">
+                        <label for="txtToolNumber">{{vm.vari[0].ASSET_NUMBER }}:</label>
                     </div>
-                </div>
+                    <div class="col-sm-5">
+                        <input type="text" class=" form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly" capitalize="true"
+                        name="txtToolNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:10')" >
+                        <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <!-- || vm.recordIsViewOnly -->
+                    </div>
+                    <div class="col-sm-1">
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" >{{vm.vari[0].ADD }}</button> 
+                        <!-- ng-disabled="vm.recordIsViewOnly" -->
+                    </div>
+                </div>    
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12" style="height: 300px">
                         <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
@@ -841,6 +849,7 @@
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 <tipworkorderfindform lang="vm.lang" pagescope="vm"></tipworkorderfindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
 <tipworkorderoperationstepsfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderoperationstepsfindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
