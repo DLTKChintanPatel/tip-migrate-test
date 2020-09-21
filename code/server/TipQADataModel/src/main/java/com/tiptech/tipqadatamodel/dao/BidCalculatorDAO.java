@@ -1,4 +1,4 @@
-// LINT_TAG 53A3A1FCF34F9BDC368E99A81FE2A1AE5EC5141543D8F7BCAB1FB1A0F53389FE
+// LINT_TAG 2422F3988095689F8636306CECF215FD54B3C41147E0C8F126A519529E14C6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,10 @@ public class BidCalculatorDAO extends BaseDAO{
         sql.append("VR.Q_3_MONTH, VR.Q_6_MONTH, VR.Q_12_MONTH, VRQ.DELIVERY_3_MONTH, ");
         sql.append("VRQ.DELIVERY_6_MONTH, VRQ.DELIVERY_12_MONTH, VR.R_YR, VR.R_MNT ");
         sql.append("from SR_VENDOR_RATE VR ");
-        sql.append("left join SR_VENDOR_RATE_QM VRQ on VR.V_NUMBER = VRQ.V_NUMBER and VR.SITE_CODE = VRQ.SITE_CODE ");
+        sql.append("left join SR_VENDOR_RATE_QM VRQ on VR.V_NUMBER = VRQ.V_NUMBER ");
+        if(request.getIsActivateSupplierBySiteCode()) {
+            sql.append("and VR.SITE_CODE = VRQ.SITE_CODE ");
+        }
         sql.append("and VR.R_YR = VRQ.R_YR and VR.R_MNT = VRQ.R_MNT and VR.BUSINESS_UNIT = VRQ.BUSINESS_UNIT ");
         sql.append("where VR.V_NUMBER = :vNumber ");
         sql.append("and VR.BUSINESS_UNIT = :businessUnit ");
@@ -62,7 +65,9 @@ public class BidCalculatorDAO extends BaseDAO{
             sql.append("from G_VENDOR V, G_VENDOR_SURVEY VS ");
             sql.append("where V.V_NUMBER = VS.SUPPLIER ");
             sql.append("and V.BUSINESS_UNIT = VS.BUSINESS_UNIT ");
-            sql.append("and VS.SITE_CODE = :siteCode ");
+            if(!isNullorEmpty(siteCode)){
+                sql.append("and VS.SITE_CODE = :siteCode ");
+            }
             sql.append("and V.V_NUMBER = :supplier ");
             sql.append("and V.BUSINESS_UNIT in (:businessUnit, :mbu)");
             
@@ -70,7 +75,9 @@ public class BidCalculatorDAO extends BaseDAO{
             query.setParameter("supplier", request.getSupplierId());
             query.setParameter("businessUnit", request.getBusinessUnit());
             query.setParameter("mbu", isNullorEmpty(request.getMasterBusinessUnit())? "" : request.getMasterBusinessUnit());
-            query.setParameter("siteCode", siteCode);
+            if(!isNullorEmpty(siteCode)) {
+                query.setParameter("siteCode", siteCode);
+            }
             response = "T".equals((String)query.uniqueResult());
         }
         
@@ -81,13 +88,17 @@ public class BidCalculatorDAO extends BaseDAO{
             sql.append("where SUPPLIER_NUMBER = :supplier ");
             sql.append("and PART_NUMBER = :partNumber ");
             sql.append("and BUSINESS_UNIT = :businessUnit ");
-            sql.append("and SITE_CODE = :siteCode");
-            
+            if(!isNullorEmpty(siteCode)) {
+                sql.append("and SITE_CODE = :siteCode");
+            }
+
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("supplier", request.getSupplierId());
             query.setParameter("partNumber", request.getPartNumber());
             query.setParameter("businessUnit", request.getBusinessUnit());
-            query.setParameter("siteCode", siteCode);
+            if(!isNullorEmpty(siteCode)) {
+                query.setParameter("siteCode", siteCode);
+            }
             response = "T".equals((String)query.uniqueResult());
         }
         
