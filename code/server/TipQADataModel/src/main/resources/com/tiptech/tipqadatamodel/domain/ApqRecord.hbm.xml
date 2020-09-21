@@ -20,7 +20,7 @@
             </column>
         </property>
         <property name="apqnumber" type="string">
-            <column name="APQNUMBER" length="15" not-null="true">
+            <column name="APQNUMBER" length="10" not-null="true">
                 <comment>APQ Number: The Advance Product quality Document number based on the APQ Type and system
                     generated sequence number within the APQ module.
                 </comment>
