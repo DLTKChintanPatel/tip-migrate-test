@@ -168,10 +168,16 @@ public class GDashboardConfigWebDAO extends BaseDAO {
                 query.setParameter(key, dates.get(key));
             }
         }
-        LOGGER.debug("Attempting to execute query to get aggregate value :" +query);        
-        Object aggregateValue = query.uniqueResult();
-        
-        Long value = ((aggregateValue!=null) ? (((Number)aggregateValue).longValue()):0L);
+        LOGGER.debug("Attempting to execute query to get aggregate value :" +query);
+        Long value = 0L;
+        try {
+            Object aggregateValue = query.uniqueResult();
+            if (aggregateValue!=null) {
+                value = (((Number)aggregateValue).longValue());
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
         return value;
     }
     
