@@ -9759,3 +9759,6 @@ INVOKE_TRACEABILITY_CONTROL_IP = Invoke Traceability Control in In-Process Inspe
 ALL_HISTORY = All History
 LIMIT_HISTORY = Limit History
 OPEN_CLOSED_HISTORY_RECORDS = The following is History of all Open and Closed Records within the past 365 days
+DPMO_VALUE = DPMO Value
+TOTAL_DPMO_VALUE = Total DPMO Value
+PURCHASING_ORGANIZATION = Purchasing Organization
