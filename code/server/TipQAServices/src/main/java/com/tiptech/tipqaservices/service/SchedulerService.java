@@ -140,6 +140,18 @@ private void scheduleOverdueJobs() {
     public void executeQuery(long getDashboardConfigWebPk) {
 //         LOGGER.info("Executing query with configwebPK id: " + getDashboardConfigWebPk);
         GDashboardConfigWeb request = gDashboardConfigWebDAO.getDashboardWebQuery(getDashboardConfigWebPk);
+        if(request != null && request.getAlarmHigh() == null) {
+            request.setAlarmHigh(0L);
+        }
+        if(request != null && request.getAlarmLow() == null) {
+            request.setAlarmLow(0L);
+        }
+        if(request != null && request.getAlertHigh() == null) {
+            request.setAlertHigh(0L);
+        }
+        if(request != null && request.getAlertLow() == null) {
+            request.setAlertLow(0L);
+        }
         String queryClob = null;
         try {
             queryClob = request.getQuery().getSubString(1, (int) request.getQuery().length());
