@@ -1,4 +1,4 @@
-// LINT_TAG 513A0CA86AD13E6FB8DE581F025DCA0FAE0CFEBA3A9A6CBFFC850B9969234B84
+// LINT_TAG D8D6A4E57C12FDA4DE43B37B7CA107FB621112FE5888396B5774D325D1090D02
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -302,7 +302,7 @@ class ViewMonthlyResultsService {
             {
                 "alignment": 'center',
                 "dataField": 'dpmo',
-                "caption":   lang.DPMO,
+                "caption":   lang.TOTAL_DPMO_VALUE,
             },
             {
                 "alignment": 'center',
@@ -458,11 +458,6 @@ class ViewMonthlyResultsService {
                 "alignment": 'center',
                 "dataField": 'totalReceivingQty',
                 "caption":   lang.DPMO_RECEIVING_QUANTITY,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'yieldPercent',
-                "caption":   lang.DPMO_YIELD_PERCENT,
             },
             {
                 "alignment": 'center',
@@ -664,7 +659,7 @@ class ViewMonthlyResultsService {
             {
                 "alignment": 'center',
                 "dataField": 'dpmo',
-                "caption":   lang.DPMO,
+                "caption":   lang.DPMO_VALUE,
             },
             {
                 "alignment": 'center',
@@ -820,11 +815,6 @@ class ViewMonthlyResultsService {
                 "alignment": 'center',
                 "dataField": 'totalReceivingQty',
                 "caption":   lang.DPMO_RECEIVING_QUANTITY,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'yieldPercent',
-                "caption":   lang.DPMO_YIELD_PERCENT,
             },
             {
                 "alignment": 'center',
