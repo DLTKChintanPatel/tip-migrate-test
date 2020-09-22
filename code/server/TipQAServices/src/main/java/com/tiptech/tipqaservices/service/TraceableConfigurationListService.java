@@ -1,4 +1,4 @@
-// LINT_TAG EB15ED67BBE6B12BA561BBB25863AEF39527AE17A98ADD8D376520617F7A02EA
+// LINT_TAG 91A7A845CE209FC19B74CF9312D3D936AC8FB2D0F77B08C366230C3162E2C66A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -1339,9 +1340,14 @@ public class TraceableConfigurationListService {
     }
 
     public TraceableIndenturedViewResponseDTO getTraceableIndenturedView(TraceableIndenturedViewRequestDTO req) throws IllegalAccessException, InvocationTargetException {
-        TraceableIndenturedViewResponseDTO response = new TraceableIndenturedViewResponseDTO();
-        SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());
+        return getTraceableIndenturedView(req, null);
+    }
 
+    public TraceableIndenturedViewResponseDTO getTraceableIndenturedView(TraceableIndenturedViewRequestDTO req, SnUpperLevel upperLevel) throws IllegalAccessException, InvocationTargetException {
+        TraceableIndenturedViewResponseDTO response = new TraceableIndenturedViewResponseDTO();
+        if(upperLevel == null) {
+            upperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());
+        }
         TraceableIndenturedViewResponseDTO tempResponse = traceableConfigurationViews(upperLevel);
 
         //setting parent record for tree view with parentId of 0(top node)
@@ -1415,6 +1421,7 @@ public class TraceableConfigurationListService {
                             ncTreeListItem.setNcsn(nc.getNcsn());
                             ncTreeListItem.setNcnumber(nc.getNcnumber());
                             ncTreeListItem.setNcStatus(nc.getNcStatus());
+                            ncTreeListItem.setResp(nc.getNcWhoResp());
                             ncTreeListItem.setParentId(lowerList1.getLlsn() * -1);
                             ncTreeListItem.setKeyId(Long.valueOf(req.getUlsn()+""+nc.getNcsn()));
                             responseTree.add(ncTreeListItem);
@@ -1860,6 +1867,15 @@ public class TraceableConfigurationListService {
             response.setTcList(tcList);
         }
 
+        return response;
+    }
+
+    public BaseDTO getValidationResultForUpplerLevel(ConfigHistReportRequestDTO request) throws  Exception{
+        List<SnUpperLevel> upperLevelList = itemDAO.getSnUpperLevel(request);
+        BaseDTO response = new BaseDTO();
+        if(upperLevelList == null || upperLevelList.size() == 0) {
+            response.setMessage("UPPER_LEVEL_DATA_NOT_FOUND");
+        }
         return response;
     }
 
