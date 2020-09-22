@@ -1,4 +1,4 @@
-// LINT_TAG FCB0CF5F1E2DD23020734637CAD717A54467C86C13B4838A1A1DB570DAD7D1FE
+// LINT_TAG C1A8FDB1D43A9A22E9ABA4C56A131ABFB2D1D5651C80E3F061C8F2465E7DD15B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -340,10 +340,8 @@ public class AdvProductQualityService extends BaseDAO {
             ApqRecord apqRecordToSave = new ApqRecord();
             if (req.isIsUpdating() || req.isIsCreating()) {
                 List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
-                ApqTypeHist apqTypeHist = apqTypeDAO.getApqTypeHist(session, apqRecordToSave.getApqType(), apqRecordToSave.getTypeRev(), businessUnitList);
-                String[] excludedProperties1 = {"apqRecordPk"};
-                BeanUtils.copyProperties(requestApqRecord, apqRecordToSave, excludedProperties1);
-
+                ApqTypeHist apqTypeHist = apqTypeDAO.getApqTypeHist(session, requestApqRecord.getApqType(), requestApqRecord.getTypeRev(), businessUnitList);
+                BeanUtils.copyProperties(requestApqRecord, apqRecordToSave);
                 this.initializeOrUpdateApqRecord(apqRecordToSave, businessUnit, userInfo.getLoginId(), req.isIsCreating());
                 canSave = req.isIsCreating() || (req.isIsUpdating() && this.isApqRecordModified(originalApqRecordInDB, apqRecordToSave));
 
