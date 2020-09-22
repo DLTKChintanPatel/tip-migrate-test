@@ -1,6 +1,8 @@
-// LINT_TAG 7FC908F1337E1ADFBA732DF9FAF1965670A234D15C4C8989699620000380A762
+// LINT_TAG FCB0CF5F1E2DD23020734637CAD717A54467C86C13B4838A1A1DB570DAD7D1FE
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -23,7 +25,9 @@ import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
@@ -35,7 +39,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -83,6 +89,9 @@ public class AdvProductQualityService extends BaseDAO {
 
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private ValidationService validationService;
 
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
@@ -167,8 +176,107 @@ public class AdvProductQualityService extends BaseDAO {
                 || PropertyHelper.isModified(previousVersion, currentVersion, false, excludedProperties);
     }
 
-    private String validateApqRecord(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist, boolean userAcceptAllWarning) {
-        return ""; // TODO:
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+        return (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+    }
+
+    private String validateApqRecord(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist, boolean userAcceptAllWarning, boolean isCreating) throws JsonProcessingException {
+        ResultAndMessage resultPair;
+        Map<String, String> fails = new HashMap();
+        String businessUnit = apqRecord.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        // Reference comment from CA validation
+        //  We shouldn't be returning a static message as it won't be translated
+        //  correctly on client.  We want to return a key/value pair for each failure,
+        //  and let the client construct the warning message according to it's needs.
+        //
+        //  Validation warnings that the user has already accepted can be ignored, however
+        //  an error is always an error.
+        //
+        //  Some fields can be locked. In theory we should not do validation on those
+        //  as the user can't edit them. However this would be a case of a bad setup
+        //  for NC Type, and should be corrected there not worked around in code
+
+        if("T".equals(apqTypeHist.getForceApqSummary()) && isNullorEmpty(apqRecord.getApqSummary())) {
+            fails.put("apqSummary", "ENTER_VALID_VARIABLE");
+        }
+
+        ValidationType validation;
+
+        validation = ValidationType.fromString(apqTypeHist.getPoNumberValidate());
+        resultPair = validationService.validatePO(session, apqRecord.getApqPo(), apqRecord.getApqLn(), apqRecord.getReleaseNum(), apqRecord.getBusinessUnit(), "T", validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("apqPo", validation.getText());
+        }
+
+
+        // Reference comment from CA: rjw 4/26/2018: WR-II-35481-0122.04
+        //  Per discussion w/Jim on clarifying the requirements for Site Code:
+        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
+        //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
+        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
+        //  don't validate because siteCodevalidate can only be O or D
+        validation = ValidationType.fromString(apqTypeHist.getSnValidate());
+        resultPair = validationService.validateSupplier(session, apqRecord.getApqSupplier(), apqRecord.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("apqSupplier", validation.getText());
+        }
+        // If previous check for Supplier is valid, check siteCode using Supplier validation
+        //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
+        //  we want validation to fail if it's not valid. This is a case of bad setup
+        //  in APQ Type.
+        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+            resultPair = validationService.validateSupplierSite(session, apqRecord.getSiteCode(), apqRecord.getBusinessUnit(), validation, apqRecord.getApqSupplier());
+            if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+                fails.put("siteCode", validation.getText());
+            }
+        }
+
+        validation = ValidationType.fromString(apqTypeHist.getPnValidate());
+        resultPair = validationService.validatePart(session, apqRecord.getApqPn(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("apqPn", validation.getText());
+        }
+
+        validation = ValidationType.fromString(apqTypeHist.getProgramValidate());
+        resultPair = validationService.validateProgram(session, apqRecord.getApqProgramcode(), apqRecord.getBusinessUnit(), validation,
+                "", "", "", "");
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("apqProgramcode", validation.getText());
+        }
+
+        validation = ValidationType.fromString(apqTypeHist.getProjectValidate());
+        resultPair = validationService.validateProject(session, apqRecord.getApqProject(), apqRecord.getBusinessUnit(), validation, "", "");
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("apqProject", validation.getText());
+        }
+
+        validation = ValidationType.fromString(apqTypeHist.getContractValidate());
+        resultPair = validationService.validateContract(session, apqRecord.getApqContract(), businessUnit, businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("apqContract", validation.getText());
+        }
+
+        validation = ValidationType.fromString(apqTypeHist.getCustomerNumberValidate());
+        resultPair = validationService.validateCustomer(session, apqRecord.getCustomerNumber(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("customerNumber", validation.getText());
+        }
+        if(!isCreating) { // While creating there will be no owner field in identification
+            validation = ValidationType.fromString(apqTypeHist.getOwnerValidate());
+            resultPair = validationService.validateLoginidBumOrApprGrp(session, apqRecord.getOwner(), apqRecord.getBusinessUnit(), validation);
+            if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+                fails.put("owner", validation.getText());
+            }
+        }
+
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
     }
 
     private Long getWarnUserDays(ApqTypeHist typeHist, String apqStatus) {
@@ -241,7 +349,7 @@ public class AdvProductQualityService extends BaseDAO {
 
 
                 if(req.isIsCreating() || req.isIsUpdating()){
-                    String errorMsg = this.validateApqRecord(session, apqRecordToSave, apqTypeHist, req.isUserAcceptedAllWarnings());
+                    String errorMsg = this.validateApqRecord(session, apqRecordToSave, apqTypeHist, req.isUserAcceptedAllWarnings(), req.isIsCreating());
                     if (!isNullorEmpty(errorMsg)) {
                         response.setMessage(errorMsg);
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
