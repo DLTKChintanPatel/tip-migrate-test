@@ -1,4 +1,4 @@
-// LINT_TAG C1A8FDB1D43A9A22E9ABA4C56A131ABFB2D1D5651C80E3F061C8F2465E7DD15B
+// LINT_TAG DCC544A0B341C123408E881C3899BFC5EE7AFD033A33FF648F60255A9A5CFEA7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -199,7 +199,7 @@ public class AdvProductQualityService extends BaseDAO {
         //  for NC Type, and should be corrected there not worked around in code
 
         if("T".equals(apqTypeHist.getForceApqSummary()) && isNullorEmpty(apqRecord.getApqSummary())) {
-            fails.put("apqSummary", "ENTER_VALID_VARIABLE");
+            fails.put("apqSummary", "V");
         }
 
         ValidationType validation;
@@ -332,7 +332,7 @@ public class AdvProductQualityService extends BaseDAO {
 
         if(invalidApqRecord) {
             response.setMessage("ADVANCE_PRODUCT_QUALITY_PLANNING_NOT_FOUND");
-        } else if (validateForRestrictSupplier(requestApqRecord.getApqSupplier())) {
+        } else if (!validateForRestrictSupplier(requestApqRecord.getApqSupplier())) {
             response.setMessage("APQ_SUPPLIER_NOT_BE_BLANK");
         } else if (isNullorEmpty(requestApqRecord.getApqType()) || requestApqRecord.getTypeRev() <= 0) {
             response.setMessage("APQTYPE_REVESION_NOT_BE_BLANK");
@@ -351,6 +351,7 @@ public class AdvProductQualityService extends BaseDAO {
                     if (!isNullorEmpty(errorMsg)) {
                         response.setMessage(errorMsg);
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        response.setValidationFailed(true);
                     } else if (canSave) {
                         setEscalationFields(apqTypeHist, apqRecordToSave);
                         advProductQualityDAO.updateApqRecord(session, apqRecordToSave);
