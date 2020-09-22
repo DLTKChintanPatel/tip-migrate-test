@@ -1,5 +1,5 @@
 
-// LINT_TAG 6633443083F0486A43198742E3BA1789D4DCF05D660DFE2A4B47B5150EE6CD8C
+// LINT_TAG 213CE363D8E72DABC7946A077C6616B7522A940D6EDA2067FCEC12C2436B2850
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4349,6 +4349,10 @@ class DataService {
     }
     getTcLowerLevelAudit(params) {
         return this.doPut('traceableConfiguration/snLowerLevelAuditTrail', params);
+    }
+
+    getValidationResultForUpplorLevel(params) {
+        return this.doPut('tc/getValidationResultForUpplorLevel', params);
     }
 
     getTcUpperLevelAudit(params) {
