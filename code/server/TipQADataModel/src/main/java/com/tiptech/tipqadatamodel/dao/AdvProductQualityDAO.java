@@ -1,7 +1,9 @@
-// LINT_TAG B4596527A6882BFC6358AD90C8DA36EF49EEE8E40E71D129D6767DBD2994BCB9
+// LINT_TAG 97E4EB9196EC867FD75F79564EAAF58E57228D30A02C92ECDC58877084B827EA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
+import com.tiptech.tipqadatamodel.domain.ApqRecordHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import org.apache.logging.log4j.LogManager;
@@ -16,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
 
 @Repository(value = "AdvProductQualityDAO")
@@ -163,10 +166,30 @@ public class AdvProductQualityDAO extends BaseDAO {
         return response;
     }
 
-    public ApqRecord getApqRecordByApqSn(long apqsn, String businessUnit) {
+    public ApqRecord getApqRecordByApqSn(Session session, long apqsn, String businessUnit) {
         List<QueryCondition> queryConditionList = new ArrayList<>();
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        return querySingle(ApqRecord.class, queryConditionList);
+        return querySingle(session, ApqRecord.class, queryConditionList);
+    }
+
+    public void updateApqRecord(Session session, ApqRecord apqRecord) {
+        ZNextId zNextIdApq;
+        if(apqRecord.getApqsn() == 0){
+            zNextIdApq = getNext("APQ_RECORD", apqRecord.getBusinessUnit(), "APQSN");
+            apqRecord.setApqsn(zNextIdApq.getNextId());
+            String apqnumber = apqRecord.getApqType() + getPaddedApqsn(apqRecord.getApqsn());
+            apqRecord.setApqnumber(apqnumber);
+        }
+        ApqRecordHist apqRecordHist = new ApqRecordHist();
+        copyProperties(apqRecord, apqRecordHist);
+        session.saveOrUpdate(apqRecord);
+        session.save(apqRecordHist);
+    }
+
+    private String getPaddedApqsn(long aApqsn) {
+        String apqsn = String.valueOf(aApqsn);
+        String paddedApqsn = "00000000".substring(apqsn.length()) + apqsn;
+        return paddedApqsn;
     }
 }

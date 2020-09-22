@@ -1,4 +1,4 @@
-// LINT_TAG 4BC153CB07BBA22BD5D14C50CABE484E5402C79D3526DDEC4DA91908AAD50E01
+// LINT_TAG EE7BEC4B6A4B59A03C0738D6B2708F0F668854E1933C53B8979B018B2163E289
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
@@ -19,27 +19,27 @@ public class ApqCreateOrUpdateRequestDTO extends BaseRequestDTO {
         this.apqRecord = apqRecord;
     }
 
-    public boolean isCreating() {
+    public boolean isIsCreating() {
         return isCreating;
     }
 
-    public void setCreating(boolean creating) {
+    public void setIsCreating(boolean creating) {
         isCreating = creating;
     }
 
-    public boolean isUpdating() {
+    public boolean isIsUpdating() {
         return isUpdating;
     }
 
-    public void setUpdating(boolean updating) {
+    public void setIsUpdating(boolean updating) {
         isUpdating = updating;
     }
 
-    public boolean isDeleting() {
+    public boolean isIsDeleting() {
         return isDeleting;
     }
 
-    public void setDeleting(boolean deleting) {
+    public void setIsDeleting(boolean deleting) {
         isDeleting = deleting;
     }
 
