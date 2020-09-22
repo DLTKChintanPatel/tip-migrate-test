@@ -1,4 +1,4 @@
-// LINT_TAG 6F3EC0D428B8288B5FFA50D88C0BFA23055AA5C4256292CFC998A19F082E1848
+// LINT_TAG 20A8B14FFD4C43DA2F6E841DED9FF6466481A1C8AF91624B10090BB26AE3C866
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1441,6 +1441,12 @@ public class OperationDAO extends BaseDAO {
                 gOp.setCommonOperation("F");
                 GOperationExt ext = new GOperationExt();
                 BeanUtils.copyProperties(gOp, ext);
+                if(isNull(ext.getAppliesToTc())) {
+                    ext.setAppliesToTc("T");
+                }
+                if(isNull(ext.getAppliesToMfgPlan())) {
+                    ext.setAppliesToMfgPlan("T");
+                }
                 session.saveOrUpdate(gOp);
                 
                 gOp = getOperationByPlanNumber(session, gOp.getOperationCode(), gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getBusinessUnit());

@@ -1,4 +1,4 @@
-// LINT_TAG 255346694B3376D61E23A97ED1AE3338823996F82D5113AEB3C7EA48DDCAA976
+// LINT_TAG 375C08E73D0217594BE82F48075CB47422D9C68ED1758D978ACAEA5859F6C46D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -383,7 +383,7 @@ public class SupplierPerformanceService {
                                 SpRatingResult spSiteRatingResult = new SpRatingResult();
                                 logger.debug("executeRISiteDeliveryRating");
                                 supplierPerformanceReceivingService.executeRISiteDeliveryRating(
-                                            spSupplierSearch, request, srSetup, 
+                                            spSupplierSearch, request, srSetup,
                                             riDeliveries, srDeliveries, supplierSite.getSiteCode(), spSiteRatingResult);
                                 logger.debug("executeRISiteQualityRating");
                                 supplierPerformanceRIQualityService.executeRISiteQualityRating(
@@ -530,7 +530,10 @@ public class SupplierPerformanceService {
 //                                priorBaseVendorRate, priorSrVendorRateQm));
                         spRatingResult.getRiQuality().setResult(supplierPerformanceRIQualityService.getPriorMonthQualityRating(
                                 priorBaseVendorRate, priorSrVendorRateQm).getResult());
-
+                        spRatingResult.getRiQuality().setDpmo(priorSrVendorRateQm.getDpmo());
+                        spRatingResult.getRiQuality().setTotalDefects(priorSrVendorRateQm.getTotalDefectQty());
+                        spRatingResult.getRiQuality().setTotalOpportunityCount(priorSrVendorRateQm.getTotalOpportunityCount());
+                        spRatingResult.getRiQuality().setTotalQty(priorSrVendorRateQm.getTotalReceivingQty());
                     }
     
                     /* Prior month's PO Delivery Rating */

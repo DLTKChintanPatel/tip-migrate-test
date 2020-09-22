@@ -27,32 +27,54 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	BEGIN
+	  BEGIN
         INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY )
-		VALUES (328, 1, 'O', 'Off'),(328, 2, 'A', 'Audit Module'),(328, 3, 'R', 'Receiving Inspection'),(328, 4, 'P','PO/PO Line')
+		VALUES (328, 1, 'O', 'Off');
+    EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+    END;
+    
+    BEGIN
+        INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY )
+		VALUES (328, 2, 'A', 'Audit Module');
+    EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+    END;
+    
+    BEGIN
+        INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY )
+		VALUES (328, 3, 'R', 'Receiving Inspection');
+    EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+    END;
+    
+    BEGIN
+        INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY )
+		VALUES (328, 4, 'P','PO/PO Line');
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
           NULL;
     END;
 	
-	BEGIN
-        INSERT INTO Q_OP_GROUP (NAME, QUERY  )
-		VALUES ('dmModuleCode', null)
+	  BEGIN
+        INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('dmModuleCode', null);
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
           NULL;
     END;
 	
-	BEGIN
-        INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED )
-		VALUES (328, 'TEXT_CONTAINED_IN_LIST', 'dmModuleCode', 'col in (snip)', 'choicemulti', 'T')
+	  BEGIN
+        INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED ) VALUES (328, 'TEXT_CONTAINED_IN_LIST', 'dmModuleCode', 'col in (snip)', 'choicemulti', 'T');
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
           NULL;
     END;
 	
-	BEGIN
-        UPDATE Q_FIELD SET Q_OP_GROUP_NAME = 'dmModuleCode' WHERE ID = 411
+	  BEGIN
+        UPDATE Q_FIELD SET Q_OP_GROUP_NAME = 'dmModuleCode' WHERE ID = 411;
     END;
 
 	  -- ----------------------------------------------------------------------

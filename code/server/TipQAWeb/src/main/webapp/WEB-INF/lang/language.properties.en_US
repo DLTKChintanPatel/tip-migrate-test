@@ -9778,3 +9778,7 @@ SCHEDULE_STATUS = Schedule Status
 APQP_DOCUMENT_COMPLETE = APQP Document Complete
 APQ_STATUS = APQ Status
 ADVANCE_PRODUCT_QUALITY_PLANNING_NOT_FOUND=Advance Product Quality Planning not found.
+APQ_SUPPLIER_NOT_BE_BLANK=APQ supplier should not be blank.
+APQTYPE_REVESION_NOT_BE_BLANK=APQ type or APQ Type revision should not be blank.
+DPMO_VALUE = DPMO Value
+TOTAL_DPMO_VALUE = Total DPMO Value
