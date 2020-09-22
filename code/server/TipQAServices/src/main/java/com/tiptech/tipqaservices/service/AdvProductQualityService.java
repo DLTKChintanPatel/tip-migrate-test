@@ -1,4 +1,4 @@
-// LINT_TAG FCB0CF5F1E2DD23020734637CAD717A54467C86C13B4838A1A1DB570DAD7D1FE
+// LINT_TAG DCC544A0B341C123408E881C3899BFC5EE7AFD033A33FF648F60255A9A5CFEA7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -199,7 +199,7 @@ public class AdvProductQualityService extends BaseDAO {
         //  for NC Type, and should be corrected there not worked around in code
 
         if("T".equals(apqTypeHist.getForceApqSummary()) && isNullorEmpty(apqRecord.getApqSummary())) {
-            fails.put("apqSummary", "ENTER_VALID_VARIABLE");
+            fails.put("apqSummary", "V");
         }
 
         ValidationType validation;
@@ -332,7 +332,7 @@ public class AdvProductQualityService extends BaseDAO {
 
         if(invalidApqRecord) {
             response.setMessage("ADVANCE_PRODUCT_QUALITY_PLANNING_NOT_FOUND");
-        } else if (validateForRestrictSupplier(requestApqRecord.getApqSupplier())) {
+        } else if (!validateForRestrictSupplier(requestApqRecord.getApqSupplier())) {
             response.setMessage("APQ_SUPPLIER_NOT_BE_BLANK");
         } else if (isNullorEmpty(requestApqRecord.getApqType()) || requestApqRecord.getTypeRev() <= 0) {
             response.setMessage("APQTYPE_REVESION_NOT_BE_BLANK");
@@ -340,10 +340,8 @@ public class AdvProductQualityService extends BaseDAO {
             ApqRecord apqRecordToSave = new ApqRecord();
             if (req.isIsUpdating() || req.isIsCreating()) {
                 List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
-                ApqTypeHist apqTypeHist = apqTypeDAO.getApqTypeHist(session, apqRecordToSave.getApqType(), apqRecordToSave.getTypeRev(), businessUnitList);
-                String[] excludedProperties1 = {"apqRecordPk"};
-                BeanUtils.copyProperties(requestApqRecord, apqRecordToSave, excludedProperties1);
-
+                ApqTypeHist apqTypeHist = apqTypeDAO.getApqTypeHist(session, requestApqRecord.getApqType(), requestApqRecord.getTypeRev(), businessUnitList);
+                BeanUtils.copyProperties(requestApqRecord, apqRecordToSave);
                 this.initializeOrUpdateApqRecord(apqRecordToSave, businessUnit, userInfo.getLoginId(), req.isIsCreating());
                 canSave = req.isIsCreating() || (req.isIsUpdating() && this.isApqRecordModified(originalApqRecordInDB, apqRecordToSave));
 
@@ -353,6 +351,7 @@ public class AdvProductQualityService extends BaseDAO {
                     if (!isNullorEmpty(errorMsg)) {
                         response.setMessage(errorMsg);
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        response.setValidationFailed(true);
                     } else if (canSave) {
                         setEscalationFields(apqTypeHist, apqRecordToSave);
                         advProductQualityDAO.updateApqRecord(session, apqRecordToSave);
