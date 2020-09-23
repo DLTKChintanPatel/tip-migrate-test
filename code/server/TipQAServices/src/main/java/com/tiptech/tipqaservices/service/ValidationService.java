@@ -1,4 +1,4 @@
-// LINT_TAG 9ACFEEF0A73E9E0D09EBA4E01990B1EF16AD1997E07D4FB6E6AC21D241617FB0
+// LINT_TAG AB1E29B6EC1C108FA8F9CF252022603A885A9709EE03548E8D2098C86EF105FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDepartmentsDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
@@ -59,6 +60,7 @@ import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
@@ -127,6 +129,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCheckoutPreventValidInfo;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -357,6 +360,9 @@ public class ValidationService {
     @Autowired
     private SupplierTypeDAO supplierTypeDAO;
 
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
+
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
         switch(in) {
@@ -443,14 +449,22 @@ public class ValidationService {
     }
     
     public ResultAndMessage validatePart(String aPartNumber, String aBusinessUnit, ValidationType aValidationType) {
+        return validatePart(null, aPartNumber, aBusinessUnit, aValidationType);
+    }
+
+    public ResultAndMessage validatePart(Session session, String aPartNumber, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+        List<String> businessUnits = session == null
+                ? businessUnitService.getBusinessUnitList(aBusinessUnit)
+                : businessUnitService.getBusinessUnitListWithSession(session, aBusinessUnit);
 
         if(commonValidate(aPartNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
 
-            GItemMaster aRecord = itemDAO.getItemMaster(aPartNumber, businessUnits);
+            GItemMaster aRecord = session == null
+                    ? itemDAO.getItemMaster(aPartNumber, businessUnits)
+                    : itemDAO.getItemMaster(aPartNumber, businessUnits, session);
             resultPair.isSuccessful = (!isNull(aRecord) && aPartNumber.equals(aRecord.getPartNumber()) && "A".equals(aRecord.getRStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "part number", aPartNumber);
@@ -1322,12 +1336,17 @@ public class ValidationService {
     }
 
     public ResultAndMessage validateCustomer(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        return validateCustomer(null, value, aBusinessUnits, aValidationType);
+    }
+    public ResultAndMessage validateCustomer(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GCustomer aRecord = customerDAO.getCustomerRecord(value, aBusinessUnits);
+            GCustomer aRecord = session == null
+                    ? customerDAO.getCustomerRecord(value, aBusinessUnits)
+                    : customerDAO.getCustomerRecord(value, aBusinessUnits, session);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getCustomerNumber()) && "A".equals(aRecord.getRStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Customer", value);
@@ -1386,12 +1405,18 @@ public class ValidationService {
     }
 
     public ResultAndMessage validateLoginidBum(String value, String aBusinessUnit, ValidationType aValidationType) {
+        return validateLoginidBum(null, value, aBusinessUnit, aValidationType);
+    }
+
+    public ResultAndMessage validateLoginidBum(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            AcIdsBum aRecord = businessUnitDAO.getAcIdsBum(value, aBusinessUnit);
+            AcIdsBum aRecord = session == null
+                    ? businessUnitDAO.getAcIdsBum(value, aBusinessUnit)
+                    : businessUnitDAO.getAcIdsBum(session, value, aBusinessUnit);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getLoginid()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "LoginId", value);
@@ -1399,6 +1424,31 @@ public class ValidationService {
         }
 
         return resultPair;
+    }
+
+    public ResultAndMessage validateApprGrp(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        List<String> businessUnits = session == null
+                ? businessUnitService.getBusinessUnitList(aBusinessUnit)
+                : businessUnitService.getBusinessUnitListWithSession(session, aBusinessUnit);
+
+        if(commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GApprGroups aRecord = gApprovalGroupsDAO.getGApprovalGroups(session, businessUnits, value, "A");
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getApprovalGroup()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Approval Group", value);
+            }
+        }
+
+        return resultPair;
+    }
+
+    public ResultAndMessage validateLoginidBumOrApprGrp(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
+        return TipUtils.isApprovalGroup(value)
+                ? validateApprGrp(session, value, aBusinessUnit, aValidationType)
+                : validateLoginidBum(session, value, aBusinessUnit, aValidationType);
     }
 
     public ResultAndMessage validateProcessCode(String value, List<String> businessUnitList, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, boolean isNcIdent) {

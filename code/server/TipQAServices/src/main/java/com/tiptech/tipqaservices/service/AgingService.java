@@ -1,4 +1,4 @@
-// LINT_TAG 1232A650A8A731FF79F47D18A92F78CA58D493DC3495C4F47378CE97F4D91EBC
+// LINT_TAG F119AEA0834B3C4FC33BF06075E13D176413EF0DE362DEB7A6C7D32D96B8575B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,12 +11,13 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.Date;
-import java.util.Objects;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.Date;
+import java.util.Objects;
 
 /**
  *
@@ -70,6 +71,11 @@ public class AgingService {
     
     public void saveAgingInfo(Session session, String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp, 
                                 String deptResp, String revision, String agingMemo, String actionBy, String businessUnit) throws Exception {
+        saveAgingInfo(session, module, sequenceNumber, beforeStatus, afterStatus, whoResp, deptResp, revision, agingMemo, actionBy, businessUnit, Long.valueOf(0));
+    }
+
+    public void saveAgingInfo(Session session, String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
+                                String deptResp, String revision, String agingMemo, String actionBy, String businessUnit, Long attachmentGrp) throws Exception {
         
         Date actionDate = utilDAO.getDBCurrentDate(session); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
         Date prevActionDate = agingDAO.getPreviousActionDate(session, module, sequenceNumber, businessUnit);
@@ -87,7 +93,7 @@ public class AgingService {
         }
     
         agingDAO.saveAgingInfo(module, sequenceNumber, beforeStatus, afterStatus, whoResp, deptResp, 
-                                revision, actionBy, businessUnit, actionDate, prevActionDate, mtsn, delayMinutes, Long.valueOf(0), session);
+                                revision, actionBy, businessUnit, actionDate, prevActionDate, mtsn, delayMinutes, attachmentGrp, session);
         
     }
     

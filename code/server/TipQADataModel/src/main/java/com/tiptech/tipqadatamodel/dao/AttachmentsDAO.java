@@ -1,10 +1,12 @@
-// LINT_TAG C72C9CBAABEE23DC5E3E806A8DDFD68295BA26828EE05A26706F2A6E6B7E244B
+// LINT_TAG 53071541474F3673246D31D00DED30F7F74F8B6E8CF931E3C1F2DF0B5A6ABF10
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
 import com.tiptech.tipqadatamodel.domain.AcGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.AmCritAttach;
 import com.tiptech.tipqadatamodel.domain.AmGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.ApqCritAttach;
+import com.tiptech.tipqadatamodel.domain.ApqGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.CaCritAttach;
 import com.tiptech.tipqadatamodel.domain.CaGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.ChCritAttach;
@@ -136,6 +138,8 @@ public class AttachmentsDAO extends BaseDAO {
         attachTableMap.put("TM_CRIT_ATTACH", TmCritAttach.class);
         attachTableMap.put("TCM_GRP_TO_ATTACH", TcmGrpToAttach.class);
         attachTableMap.put("TCM_CRIT_ATTACH", TcmCritAttach.class);
+        attachTableMap.put("APQ_GRP_TO_ATTACH", ApqGrpToAttach.class);
+        attachTableMap.put("APQ_CRIT_ATTACH", ApqCritAttach.class);
         
     }
     private boolean isSupportedAttachmentModuleType(String moduleType) {
