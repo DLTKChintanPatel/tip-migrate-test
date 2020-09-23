@@ -1,5 +1,5 @@
 
-// LINT_TAG 40F3C4637D9F5487480B71510798DEA0BB5458202B11AACD3089D2CA0D463710
+// LINT_TAG 53A8D1AD8D587EB8C067ED42BE7679672656B8E0C103DAD603E42E02B51514FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9056,6 +9056,34 @@ class DataService {
 
     updateSecGrpToApqTypeRel(params) {
         return this.doPut("securityGroup/apqTypeRel/update", params);
+    }
+
+    getApqProcessReportList(params) {
+        return this.doPut('apq/getApqProcessReportList', params);
+    }
+
+    getApqTypeReportTypeRelList(params) {
+        return this.doPut('apq/getApqTypeReportTypeRelList', params);
+    }
+
+    updateSaveApqReportTypeRelRecord(params) {
+        return this.doPut('apq/updateSaveApqReportTypeRelRecord', params);
+    }
+
+    deleteApqTypeReportTypeRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeReportTypeRelRecord', params);
+    }
+
+    getApqTypeTaskPlanTempRelList(params) {
+        return this.doPut('apq/getApqTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveApqTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('apq/updateSaveApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteApqTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeTaskPlanTempRelRecord', params);
     }
 
     static factory($q, $http, restService) {
