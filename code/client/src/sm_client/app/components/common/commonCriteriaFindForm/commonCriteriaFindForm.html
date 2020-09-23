@@ -8,17 +8,17 @@
                 <div class="modal-body">
                     <ul class="nav nav-tabs" role="tablist">
                         <li id="findCommonCriteriaQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findCommonCriteriaQuery')">
-                            <a id="commonCriteriaQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <a id="commonCriteriaQueryTab" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vm.vari[0].QUERY}}
                             </a>
                         </li>
                         <li id="findCommonCriteriaQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findCommonCriteriaQueryResult')" >
-                            <a id="commonCriteriaListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <a id="commonCriteriaListTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
                                 {{vm.vari[0].LIST}}
                             </a>
                         </li>
                     </ul>
-                    <div id="findCommonCriteriaQuery" class="tabcontent white-bk" style="display: block;">
+                    <div id="findCommonCriteriaQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findCommonCriteria()">
                         <div class="row">
                             <div class="pull-right">
                                 <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
@@ -122,7 +122,7 @@
                             <!-- </div>
                         </div>               -->
                     </div>
-                    <div id="findCommonCriteriaQueryResult" class="tabcontent white-bk">
+                    <div id="findCommonCriteriaQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.commonCriteriaGridClickOK()">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
                                 <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.commonCriteriaGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                

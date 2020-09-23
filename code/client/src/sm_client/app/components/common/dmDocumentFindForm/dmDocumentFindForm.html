@@ -23,7 +23,7 @@
                         </a>
                     </li>
                 </ul>
-                <div style="display: {{vm.findDmDocumentQuery ? 'block' : 'none'}};" class="dmDocumentFindFormModalQuery white-bk" style="display: block;">
+                <div style="display: {{vm.findDmDocumentQuery ? 'block' : 'none'}};" class="dmDocumentFindFormModalQuery white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findDmDocument()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">Clear</button>
@@ -258,7 +258,7 @@
                     </div>
                 </div>
             </div>
-            <div style="display: {{vm.findDmDocumentQueryResult ? 'block' : 'none'}};" class="dmDocumentFindFormModalList white-bk">
+            <div style="display: {{vm.findDmDocumentQueryResult ? 'block' : 'none'}};" class="dmDocumentFindFormModalList white-bk" ng-keyup="$event.keyCode == 13 && vm.clickDmDocumentOkFunction()">
                 <div class="row margin-btn-rows">
                     <div class="pull-right">
                         <button class="btn btn-default " type="button" ng-click="vm.dmDocumentGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}">

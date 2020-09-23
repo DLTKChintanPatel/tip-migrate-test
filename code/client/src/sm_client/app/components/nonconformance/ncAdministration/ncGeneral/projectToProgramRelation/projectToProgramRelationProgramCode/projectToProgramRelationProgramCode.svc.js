@@ -1,4 +1,4 @@
-// LINT_TAG F7D8C61D14404EF90F767F003BB457E0AAAECD3B5D63511934E9347EC9F2E70E
+// LINT_TAG AE29D49C9B576179B55709DE46F2127FC8DD825777288D2B3820E3BACB8C1C00
 'use strict';
 import $log from 'hlog';
 
@@ -10,31 +10,31 @@ class projectToProgramRelationProgramCodeService {
     getListGridColumns ( lang, userData) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'programCode',
-                "caption":      lang.PROGRAM_CODE,
+                "alignment":     'center',
+                "dataField":     'programCode',
+                "caption":       lang.PROGRAM_CODE,
                 //"validationRules": [{ type: "required" }],
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment":    'center',
-                "dataField":    'programDesc' ? 'programDesc' : null,
+                "dataField":    'programDesc',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
-                "dataType" : 'date',
+                "dataType":     'date',
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -61,6 +61,5 @@ class projectToProgramRelationProgramCodeService {
     }
 }
 
-
-projectToProgramRelationProgramCodeService.factory.$inject = ['dataService'];
+projectToProgramRelationProgramCodeService.factory.$inject = [ 'dataService' ];
 export default projectToProgramRelationProgramCodeService;

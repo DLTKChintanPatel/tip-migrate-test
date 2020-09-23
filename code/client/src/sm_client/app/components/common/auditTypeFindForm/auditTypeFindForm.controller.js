@@ -1,4 +1,4 @@
-// LINT_TAG 5FF1F39AD3B8883073FD5461ABA2EC83821B64E0B59C4A14932272B73D58DF3A
+// LINT_TAG 3C604ECBA02EECCDF0A9B009EAE2164165FF9C82FCEE89052A40F7BB782A1112
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -145,6 +145,7 @@ class AuditTypeFindFormController {
             let getSelectedRowsData = gridGetSelectedRowKeys(this.auditTypeListGridContainer);
             parentScope.auditTypeFindFormGridMutipleClickOK(getSelectedRowsData);
         }
+        angular.element('#auditTypeQuery').modal('hide');
     }
 
     auditTypeGridClickCancel() {

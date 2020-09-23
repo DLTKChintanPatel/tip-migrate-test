@@ -1,4 +1,4 @@
-// LINT_TAG EC4FF4286AE7FAD1A51A9613393AA7034D7E24CACF5B39EE8F215839512D16BB
+// LINT_TAG CC51E8368D7DB8F43C5ACF93509B82F862F964E84A96BA1DA05061C30B5D69CA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -118,7 +118,7 @@ class RISerialNumberController extends ReceivingInspectionController {
             "serialPattern":  this.serialNumberParams.serialPattern,
             "startingSerial": this.serialNumberParams.startSerialNum,
             "endingSerial":   this.serialNumberParams.endSerialNum,
-            "quantity":       this.domain.currentSelectedRI.lotQty,
+            "quantity":       this.domain.currentSelectedRI.lotQty - this.RISerialData.length,
             "moduleType":     "RI",
             "checkDupPnSn":   this.domain.riSetup.checkDupPnSn,
             "businessUnit":   this.domain.currentSelectedRI.businessUnit
@@ -166,15 +166,20 @@ class RISerialNumberController extends ReceivingInspectionController {
                 }
             } else {
                 let serialsList = data.data.serialNumbers;
-                this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
-                    return {
-                        "beginningSn":  row,
-                        "endingSn":     this.serialNumberParams.endingSerial,
-                        "businessUnit": this.domain.currentSelectedRI.businessUnit
-                    };
-                }));
-                this.serialNumberParams.numberOfSn = this.RISerialData.length;
-                this.invalidInput = false;
+                if (serialsList.length + this.serialNumberParams.numberOfSn <= this.domain.currentSelectedRI.lotQty) {
+                    this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
+                        return {
+                            "beginningSn":  row,
+                            "endingSn":     this.serialNumberParams.endingSerial,
+                            "businessUnit": this.domain.currentSelectedRI.businessUnit
+                        };
+                    }));
+                    this.serialNumberParams.numberOfSn = this.RISerialData.length;
+                    this.invalidInput = false;
+                } else {
+                    this.invalidSerialRange = true;
+                    this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
+                }
             }
         });
     }

@@ -8,17 +8,17 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findLoginIdQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findLoginIdQuery')">
-                        <a id="findlogQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="findlogQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findLoginIdQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findLoginIdQueryResult')">
-                        <a id="findlogResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="findlogResult" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findLoginIdQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findLoginIdQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findLoginIdCodes()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
@@ -87,7 +87,7 @@
                         </div>
                     </div>  
                 </div>
-                <div id="findLoginIdQueryResult" class="tabcontent white-bk">
+                <div id="findLoginIdQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.clickLoginIdOkFunction()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.loginIdGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                

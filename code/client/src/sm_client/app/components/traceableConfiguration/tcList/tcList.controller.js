@@ -1,9 +1,10 @@
-// LINT_TAG E395876C10C2BFE8C3C8B0619013ACCC3E3148E2C9111E6C24DF7DB5605E5029
+// LINT_TAG CDB1E38CD7A7ECD0269E2095A07B137DEC15DA17402137DF1893C697625CDE7A
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class TcListController extends TraceableConfigurationController {
     constructor ( tcListService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
@@ -87,6 +88,9 @@ class TcListController extends TraceableConfigurationController {
             this.getTcList(this.domain.lastQuery);
         }
 
+        this.domain.reportTypeList = [];
+        this.getReportTypeList();
+
         $scope.$on('SEND_QB_PREP', function (event, arg) {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
@@ -96,6 +100,17 @@ class TcListController extends TraceableConfigurationController {
         this.activate();
         this.getSnSetup();
         this.getSnPwadmin();
+    }
+
+    getReportTypeList() {
+        this.dataService.getSnProcReportTypeList().then(data => {
+            this.domain.test = data.data.reportTypeList;
+            if (!data.message) {
+                for (let i = 0; data.data.reportTypeList && i < data.data.reportTypeList.length; i++) {
+                    this.domain.reportTypeList.push(data.data.reportTypeList[i].snRptType);
+                }
+            }
+        });
     }
 
     // Navigation
@@ -299,6 +314,135 @@ class TcListController extends TraceableConfigurationController {
             this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
         } else {
             this.$state.go( 'app.traceableconfiguration.tcdetail' );
+        }
+    }
+
+    triggerLimitInput() {
+        if (this.processReport.limitNoOfLvls) {
+            this.disableLimitInput = !(this.processReport.limitNoOfLvls == true);
+        } else {
+            this.disableLimitInput = true;
+        }
+    }
+
+    reportTypeChanged() {
+        if (this.processReport.reportType != 'configManagement') {
+            this.disableDeviceHistoryReportOpt = false;
+            this.disableConfigManagementReportOpt = true;
+        } else {
+            this.disableDeviceHistoryReportOpt = true;
+            this.disableConfigManagementReportOpt = false;
+        }
+    }
+
+    initializeUpperLvlValuesForReport() {
+        this.processReport.serialNumber = this.domain.tcSelectedRow.ulSerialNumber ? this.domain.tcSelectedRow.ulSerialNumber : "";
+        this.processReport.partNumber = this.domain.tcSelectedRow.ulPartNumber ? this.domain.tcSelectedRow.ulPartNumber : "";
+        this.processReport.lotCode = this.domain.tcSelectedRow.ulLotCode ? this.domain.tcSelectedRow.ulLotCode : "";
+        this.processReport.heatCode = this.domain.tcSelectedRow.ulHeatCode ? this.domain.tcSelectedRow.ulHeatCode : "";
+        this.processReport.dateCode = this.domain.tcSelectedRow.ulDateCode ? this.domain.tcSelectedRow.ulDateCode : "";
+        this.processReport.traceCode = this.domain.tcSelectedRow.ulTraceCode ? this.domain.tcSelectedRow.ulTraceCode : "";
+        this.processReport.workOrder = this.domain.tcSelectedRow.workOrder ? this.domain.tcSelectedRow.workOrder : "";
+    }
+
+    allowPrintReport() {
+        return this.domain.tcSelectedRow ? true : false;
+    }
+
+    openReportModal() {
+        this.processReport = {
+            'reportType':             'configManagement',
+            'includeNcs':             false,
+            'generateLabelFiles':     false,
+            'includeComments':        false,
+            'includeCustomSerialNum': false,
+            'includePartDesc':        true,
+            'includeImageHeader':     true,
+            'reportOptionConfig':     'byChain',
+            'reportOptionDevice':     'byHistory',
+            'levelLimit':             10,
+            'limitNoOfLvls':          false
+        };
+        this.disableLimitInput = true;
+        this.reportTypeChanged();
+        if (this.domain.tcSelectedRow) {
+            this.initializeUpperLvlValuesForReport();
+        }
+        angular.element('#processReport').modal('show');
+    }
+
+    downloadReport() {
+        let params = this.prepParamsForReport();
+        this.tcListService.getValidationResultForUpplorLevel(params).then( data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessageTcReport').modal('show');
+            } else {
+                if (this.validateReportRequestData()) {
+                    let form = this.constructDownloadForm();
+                    form.submit();
+                    document.body.removeChild(form);
+                }
+            }
+        });
+        return;
+    }
+
+    constructDownloadForm() {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "tc/get" + "ConfigurationOrHistoryReport";
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+
+        return form;
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+
+            form.appendChild(hiddenField);
+        });
+    }
+
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        return params;
+    }
+
+    validateReportRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            $log.info("Select Nonconformance before continue.");
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    openPartNumberFindForm() {
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK ( row ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if (row && row[0].partNumber) {
+            this.processReport.partNumber = row[0].partNumber;
         }
     }
 }

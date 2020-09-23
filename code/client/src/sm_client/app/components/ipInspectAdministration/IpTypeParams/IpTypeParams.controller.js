@@ -383,6 +383,7 @@ class IpTypeParamsController extends ComponentController {
         this.domain.selectedListRow.noCritCmnt2 = "Please contact your Supervisor";
         this.domain.selectedListRow.statusRequried = "T";
         this.domain.selectedListRow.critRmrkHeaderToNc = "T";
+        this.domain.selectedListRow.gageValidate = "O";
         $( "#ipTypeComments" ).html( "" );
         $( "#reportHeaderComments" ).html( "" );
         $( "#reportFooterComments" ).html( "" );

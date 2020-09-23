@@ -106,7 +106,7 @@ class ReceivingInspectionCriteriaService {
 
         if (dupExits) {
             validation.validated = false;
-            validation.message = "ERROR: The Tool, " + toolNum + ", has already been entered for this criteria " + criteriaRow.critCode + ".";
+            validation.message = "ERROR: The Asset Number, " + toolNum + ", has already been entered for this criteria " + criteriaRow.critCode + ".";
             validation.askToContinue = false;
             validation.toolNumDesc = "";
             deferred.resolve(validation);

@@ -1,4 +1,4 @@
-// LINT_TAG 1CC75F4AD7F1A5406518315A31BEFBB08257FAF81BB34D221082A28B0DE74F31
+// LINT_TAG 38B668F8EC708902FE55E02F3401C5C4AD6FB5B386101533BDB87E5E064E3281
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -9,11 +9,12 @@ var controller = {};
 var multiSelect = false;
 
 class CaCategoryFindFormController {
-    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService, messageDialogBoxService) {
         this.$state = $state;
         this.timeout = $timeout;
         this.name = 'caCategoryFindForm';
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.caCategoryListGridContainer = 'caCategoryListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -36,7 +37,6 @@ class CaCategoryFindFormController {
     }
 
     findCaCategory() {
-        document.getElementById('findCaCategoryQueryResultTab').click();
         if (this.findForm.caCategory) {
             this.dataService.addMRUEntry("caCategoryMRU", this.findForm.caCategory);
         }
@@ -49,11 +49,11 @@ class CaCategoryFindFormController {
             "RStatus":        'A'
         };
 
-        this.dataService.getCaCategoryList(params).then(data =>{
+        this.dataService.getCaCategoryListByQuery(params).then(data =>{
             if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#warningMessCaCategoryFindForm').modal('show');
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                document.getElementById('findCaCategoryQueryResultTab').click();
                 this.caCategoryListGridData = data.data.caCategoryList;
             }
         });
@@ -123,6 +123,7 @@ class CaCategoryFindFormController {
         } else {
             parentScope.caCategoryFindFormGridClickOK(rows[0]);
         }
+        angular.element('#caCategoryQuery').modal('hide');
     }
 
     caCategoryGridClickCancel() {

@@ -1,4 +1,4 @@
-// LINT_TAG CB7312B02CF8E41E3C6BD03F678AFC2C83E23C51ED4E563B7732ED395CA67F0F
+// LINT_TAG DA7D6E1785D48C1D2980EEB5ECF9A4EA8CA4E7FC27F83AF4F9116B66DB7DFD70
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -113,6 +113,7 @@ class PartCriticalityFindFormController {
 
     partCriticalityGridClickOK() {
         parentScope.partCriticalityFindFormGridClickOK(this.partCriticalityRowData);
+        angular.element('#partCriticalityQuery').modal('hide');
     }
 
     partCriticalityGridClickCancel() {
