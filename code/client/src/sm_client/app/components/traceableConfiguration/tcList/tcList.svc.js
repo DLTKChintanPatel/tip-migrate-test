@@ -1,4 +1,4 @@
-// LINT_TAG 5E31C2B500B50E4461C0CFB3D2C4B908077CA18B078EECBCD528993F76BA5955
+// LINT_TAG 4D8FFCA98209BA819B846028E74847B0F0DF8F77BE98E557054860656C2D14C5
 'use strict';
 
 class documentViewerQueryService {
@@ -16,6 +16,10 @@ class documentViewerQueryService {
 
     queryTraceableList ( params ) {
         return this.dataService.queryTraceableList( params ).then( result => result.data );
+    }
+
+    getValidationResultForUpplorLevel (params ) {
+        return this.dataService.getValidationResultForUpplorLevel(params).then( result => result.data );
     }
 
     getTcListGridColumns ( lang ) {
@@ -136,7 +140,7 @@ class documentViewerQueryService {
             {
                 "alignment": 'center',
                 "dataField": 'ulDateCode',
-                "dataType" : 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_CODE
             },
             {
