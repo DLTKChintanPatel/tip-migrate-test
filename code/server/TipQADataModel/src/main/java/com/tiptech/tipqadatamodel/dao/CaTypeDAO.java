@@ -95,7 +95,9 @@ public class CaTypeDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaTypeHist.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("typeRev", typeRev));
+        if (typeRev > 0L) {
+            ca.add(Restrictions.eq("typeRev", typeRev));
+        }
         ca.add(Restrictions.eq("type", type));
         CaTypeHist caTypes = (CaTypeHist) ca.uniqueResult();   
         return caTypes;

@@ -1,3 +1,4 @@
+// LINT_TAG 38F099BF03AC962A6C55A94604C7451C9BEAD7EF23F90B094B696658F22AAD0A
     /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,7 +76,25 @@ public class SpSupplierSearch {
     public void setCommodity(String commodity) {
         this.commodity = commodity;
     }
-    
+
+    public String formatString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Supplier: " + this.supplier);
+        switch(this.calcType) {
+            case SUPPLIER:
+                break;
+            case PART_NUMBER:
+                sb.append("; Part Number: " + (!StringHelper.isNullorEmpty(this.partNumber) ? this.partNumber : ""));
+                break;
+            case COMMODITY:
+                sb.append("; Commodity: " + (!StringHelper.isNullorEmpty(this.commodity) ? this.commodity : ""));
+                break;
+            default:
+                break;
+        }
+        return sb.toString();
+    }
+
     @Override
     public String toString() {
         return this.calcType.toString() + this.supplier
