@@ -1,4 +1,4 @@
-// LINT_TAG E4512E2ACEA3C8FA8010B0C76817C7E2679E0344987C4BA03250D6F5D8FE7845
+// LINT_TAG 387A970C5237F6F6EA50D6C0E90037C9049F3D7FCA6DDC03A23B86FFF25A7AC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,7 +64,7 @@ public class SupplierPerformanceRIQualityDAO {
         sql.append("  (SELECT sum(L.LINE_QTY) ");
         sql.append("     FROM NONCONFORM N, NCLINE_D L, G_CAUSE_CODES C ");
         sql.append("     WHERE (L.NCSN = N.NCSN) ");
-        sql.append("       AND (L.CAUSE_CODE = C.CAUSE_CODE ");
+        sql.append("       AND (L.CAUSE_CODE = C.CAUSE_CODE) ");
         sql.append("       AND (C.BUSINESS_UNIT = L.BUSINESS_UNIT) ");
         sql.append("       AND (C.CHARGE_V = 'T') ");
         sql.append("       AND (L.BUSINESS_UNIT = N.BUSINESS_UNIT) ");
