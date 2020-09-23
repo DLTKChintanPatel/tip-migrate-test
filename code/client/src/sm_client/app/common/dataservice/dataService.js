@@ -6535,11 +6535,11 @@ class DataService {
     listissuetoUpdate(params) {
         return this.doPut("cm/getInTransactions", params);
     }
-    getGtEscalationResultList2(params) {
-        return this.doPut("gt/getGtPreventMaintenance", params);
+    getGtEscalationResultList(params) {
+        return this.doPut("gt/getGtListForEsc", params);
     }
-    updateGtEscalationVoidDocument(params) {
-        return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
+    saveGtEscalationData(params) {
+        return this.doPut("gt/saveGtEscalationData", params);
     }
 
     getAssetFamilyList(params) {

@@ -3915,6 +3915,13 @@ class AppController extends ComponentController {
                         "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477.accessType : "N"
                     },
                     {
+                        "isVisible":  (this.userCanViewPageForGt('GTfrmGtEscalation476') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
+                        "name":       lang.ESCALATION,
+                        "url":        "app.gtescalation.gtescalationquery",
+                        "parentName": "app.gtescalation",
+                        "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
+                    },
+                    {
                         "isVisible":  (this.userCanViewPageForGt('GTfrmGtCommToCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
                         "name":       lang.PROCEDURE_TO_COMMON_RELATION,
                         "url":        "app.proceduretocommonrelation.proceduretocommonrelationquery",
@@ -3935,13 +3942,6 @@ class AppController extends ComponentController {
                         "parentName": "app.specificcalibration",
                         "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType : "N"
                     }
-                    // Backend code is not ready. -tab
-                    // {
-                    //     "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
-                    //     "name": lang.ESCALATION,
-                    //     "url": "app.gtescalation.gtescalationquery",
-                    //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
-                    // },
                 ]
             });
         }

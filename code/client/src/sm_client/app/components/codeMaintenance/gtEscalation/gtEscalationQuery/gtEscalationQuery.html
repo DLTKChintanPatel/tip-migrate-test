@@ -1,23 +1,26 @@
-<div class="white-bk" ng-enter="vm.queryNonconform()">
+<div class="white-bk">
     <div class="row">
-        <div class="col-md-4 col-sm-12">
+        <div class="col-md-8 col-sm-12">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_TYPE_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.record.toolNum" ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
+                    <input type="text" class="form-control has-feedback" ng-model="vm.queryData.toolNum" capitalize="true" name="none" autocomplete="off">
+                    <span ng-click="vm.openToolNumberFindForm()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_CALIBRATION_EXCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_EXCALATION_DUE}}</label>
-                        <input type="date" class="form-control" ng-model="vm.record.escPmDate" ng-disabled="vm.domain.screenIsViewOnly">
+                        <input type="date" class="form-control" ng-model="vm.queryData.escCalibDate">
                     </div><br />
                 </div>
 
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_TRANSACTION_EXCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_TRANSACTION_EXCALATION_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.record.escTransDate" ng-disabled="vm.domain.screenIsViewOnly">
+                    <input type="date" class="form-control" ng-model="vm.queryData.escTransDate">
                 </div><br />
             </div><br />
 
@@ -26,7 +29,7 @@
         <div class="col-md-4">
             <div class="pull-right">
                 <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.clearQueryData()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.queryNonconform()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.queryGt()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -46,9 +49,6 @@
     </div>
 </div>
 
-<tiptypefindform lang="vm.vari[0]" pagescope="vm"></tiptypefindform>
-<tipdmnumberfindform lang="vm.vari[0]" pagescope="vm"></tipdmnumberfindform>
-<tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
-<tipdmnumbersfindform lang="vm.vari[0]" pagescope="vm"></tipdmnumbersfindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
 
 
