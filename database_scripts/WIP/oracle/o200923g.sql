@@ -27,9 +27,9 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  currId := 905;
+	  currId := 908;
       
-	  qOpId := 328;
+	  qOpId := 329;
 
         
 	  	BEGIN
@@ -45,7 +45,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 1, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 1, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -69,7 +69,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 2, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 2, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -79,7 +79,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 1, NULL, NULL, NULL);
+            VALUES('APQ', currId, 1, 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -103,7 +103,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 3, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 3, 'APQ_INFO_GROUP', 'apqStatus', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -113,7 +113,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 3, NULL, NULL, NULL);
+            VALUES('APQ', currId, 3, 'apqStatus', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -137,7 +137,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 4, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 4, 'APQ_INFO_GROUP', 'apqType', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -147,7 +147,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 2, NULL, NULL, NULL);
+            VALUES('APQ', currId, 2, 'apqType', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -171,7 +171,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 5, NULL, 'textfind', NULL, 'loginIdFindForm');
+            VALUES('APQ', currId, 5, 'APQ_INFO_GROUP', 'textfind', NULL, 'loginIdFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -195,7 +195,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 6, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 6, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -219,7 +219,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 7, NULL, 'textfind', NULL, 'caCategoryFindForm');
+            VALUES('APQ', currId, 7, 'APQ_INFO_GROUP', 'textfind', NULL, 'caCategoryFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -243,7 +243,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 8, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 8, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -267,7 +267,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 9, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 9, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -277,7 +277,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 5, NULL, NULL, NULL);
+            VALUES('APQ', currId, 5, 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -301,7 +301,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 10, NULL, 'textfind', NULL, 'contractFindForm');
+            VALUES('APQ', currId, 10, 'APQ_INFO_GROUP', 'textfind', NULL, 'contractFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -325,7 +325,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 11, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 11, 'APQ_INFO_GROUP', 'date', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -349,7 +349,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 12, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 12, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -373,7 +373,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 13, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 13, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -397,7 +397,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 14, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 14, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -421,7 +421,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 15, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 15, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -445,7 +445,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 16, NULL, 'textfind', NULL, 'partNumberFindForm');
+            VALUES('APQ', currId, 16, 'APQ_INFO_GROUP', 'textfind', NULL, 'partNumberFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -479,7 +479,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 17, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 17, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -503,7 +503,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 18, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 18, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -527,7 +527,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 19, NULL, 'textfind', NULL, 'poNumberFindForm');
+            VALUES('APQ', currId, 19, 'APQ_INFO_GROUP', 'textfind', NULL, 'poNumberFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -551,7 +551,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 20, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 20, 'APQ_INFO_GROUP', 'number', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -575,7 +575,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 21, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 21, 'APQ_INFO_GROUP', 'number', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -599,7 +599,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 22, NULL, 'textfind', NULL, 'productGroupFindForm');
+            VALUES('APQ', currId, 22, 'APQ_INFO_GROUP', 'textfind', NULL, 'productGroupFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -623,7 +623,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 23, NULL, 'textfind', NULL, 'productSubGroupFindForm');
+            VALUES('APQ', currId, 23, 'APQ_INFO_GROUP', 'textfind', NULL, 'productSubGroupFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -647,7 +647,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 24, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 24, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -671,7 +671,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 25, NULL, 'textfind', NULL, 'programFindForm');
+            VALUES('APQ', currId, 25, 'APQ_INFO_GROUP', 'textfind', NULL, 'programFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -695,7 +695,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 26, NULL, 'textfind', NULL, 'projectFindForm');
+            VALUES('APQ', currId, 26, 'APQ_INFO_GROUP', 'textfind', NULL, 'projectFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -719,7 +719,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 27, NULL, 'textfind', NULL, 'projectFindForm');
+            VALUES('APQ', currId, 27, 'APQ_INFO_GROUP', 'textfind', NULL, 'projectFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -743,7 +743,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 28, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 28, 'APQ_INFO_GROUP', 'tfOnly', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -767,7 +767,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 29, NULL, 'textfind', NULL, 'loginIdFindForm');
+            VALUES('APQ', currId, 29, 'APQ_INFO_GROUP', 'textfind', NULL, 'loginIdFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -791,7 +791,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 30, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 30, 'APQ_INFO_GROUP', 'apqRiskLevel', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -815,7 +815,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 31, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 31, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -839,7 +839,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 32, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 32, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -863,7 +863,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 33, NULL, 'textfind', NULL, 'siteCodeFindForm');
+            VALUES('APQ', currId, 33, 'APQ_INFO_GROUP', 'textfind', NULL, 'siteCodeFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -887,7 +887,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 34, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 34, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -911,7 +911,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 35, NULL, 'textfind', NULL, 'supplierFindForm');
+            VALUES('APQ', currId, 35, 'APQ_INFO_GROUP', 'textfind', NULL, 'supplierFindForm');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -935,7 +935,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 36, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 36, 'APQ_INFO_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -959,7 +959,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 37, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 37, 'APQ_APPR_GROUP', 'docApprStat', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -983,7 +983,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 38, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 38, 'APQ_APPR_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -1007,7 +1007,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 39, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 39, 'APQ_APPR_GROUP', 'date', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -1031,7 +1031,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 40, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 40, 'APQ_CLOSURE_GROUP', 'tfOnly', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -1055,7 +1055,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 41, NULL, NULL, NULL, NULL);
+            VALUES('APQ', currId, 41, 'APQ_CLOSURE_GROUP', 'date', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -1081,7 +1081,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 4, NULL, NULL, NULL);
+            VALUES('APQ', currId, 4, 'date', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -1129,7 +1129,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('APQ', currId, 8, NULL, NULL, NULL);
+            VALUES('APQ', currId, 8, 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;

@@ -30,9 +30,9 @@ Begin
         
         -- Entering 41 items in Q_FIELD and Q_TYPE_FIELDS and 5 fields in Q_TYPE_QUICKFIELD
         
-        SET @currId = 911;
+        SET @currId = 908;
 
-        SET @qOpId = 339;
+        SET @qOpId = 329;
 
         select @cnt = count(1) from q_field where id = @currId;
         if @cnt < 1
@@ -46,8 +46,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 1);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 1, 'APQ_INFO_GROUP', 'text');
         END;  
 
 
@@ -66,16 +66,16 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 2);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 2, 'APQ_INFO_GROUP', 'text');
         END; 
 
         select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'APQ' and q_field_id = @currId;
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 1);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 1, 'text');
         END;       
 
         
@@ -94,16 +94,16 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 3);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 3, 'APQ_INFO_GROUP', 'apqStatus');
         END;   
 
         select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'APQ' and q_field_id = @currId;
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 3);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 3, 'apqStatus');
         END;     
 
         
@@ -122,16 +122,16 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 4);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 4, 'APQ_INFO_GROUP', 'apqType');
         END; 
 
         select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'APQ' and q_field_id = @currId;
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 2);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 2, 'apqType');
         END;       
 
         
@@ -150,8 +150,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 5, 'textfind', 'loginIdFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 5, 'APQ_INFO_GROUP', 'textfind', 'loginIdFindForm');
         END;       
 
         
@@ -170,8 +170,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 6);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 6, 'APQ_INFO_GROUP', 'text');
         END;        
 
         
@@ -190,8 +190,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 7, 'textfind', 'caCategoryFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 7, 'APQ_INFO_GROUP', 'textfind', 'caCategoryFindForm');
         END;        
 
         
@@ -210,8 +210,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 8);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 8, 'APQ_INFO_GROUP', 'text');
         END;        
 
         
@@ -230,16 +230,16 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 9);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 9, 'APQ_INFO_GROUP', 'text');
         END; 
 
         select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'APQ' and q_field_id = @currId;
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 5);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 5, 'text');
         END;          
 
         
@@ -258,8 +258,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 10, 'textfind', 'contractFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 10, 'APQ_INFO_GROUP', 'textfind', 'contractFindForm');
         END;          
 
         
@@ -278,8 +278,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 11);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 11, 'APQ_INFO_GROUP', 'date');
         END;            
 
         
@@ -298,8 +298,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 12);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 12, 'APQ_INFO_GROUP', 'text');
         END;             
 
         
@@ -318,8 +318,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 13);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 13, 'APQ_INFO_GROUP', 'text');
         END;             
 
         
@@ -338,8 +338,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 14);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 14, 'APQ_INFO_GROUP', 'text');
         END;             
 
         
@@ -358,8 +358,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 15);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 15, 'APQ_INFO_GROUP', 'text');
         END;              
 
         
@@ -378,8 +378,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 16, 'textfind', 'partNumberFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 16, 'APQ_INFO_GROUP', 'textfind', 'partNumberFindForm');
         END;    
 
         select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'APQ' and q_field_id = @currId;
@@ -406,8 +406,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 17);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 17, 'APQ_INFO_GROUP', 'text');
         END;              
 
         
@@ -426,8 +426,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 18);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 18, 'APQ_INFO_GROUP', 'text');
         END;              
 
         
@@ -446,8 +446,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 19, 'textfind', 'poNumberFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 19, 'APQ_INFO_GROUP', 'textfind', 'poNumberFindForm');
         END;               
 
         
@@ -466,8 +466,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 20);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 20, 'APQ_INFO_GROUP', 'number');
         END;               
 
         
@@ -486,8 +486,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 21);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 21, 'APQ_INFO_GROUP', 'number');
         END;                
 
         
@@ -506,8 +506,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 22, 'textfind', 'productGroupFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 22, 'APQ_INFO_GROUP', 'textfind', 'productGroupFindForm');
         END;                 
 
         
@@ -526,8 +526,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 23, 'textfind', 'productSubGroupFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 23, 'APQ_INFO_GROUP', 'textfind', 'productSubGroupFindForm');
         END;                 
 
         
@@ -546,8 +546,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 24);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 24, 'APQ_INFO_GROUP', 'text');
         END;                 
 
         
@@ -566,8 +566,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 25, 'textfind', 'programFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 25, 'APQ_INFO_GROUP', 'textfind', 'programFindForm');
         END;                 
 
         
@@ -586,8 +586,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 26, 'textfind', 'projectFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 26, 'APQ_INFO_GROUP', 'textfind', 'projectFindForm');
         END;                 
 
         
@@ -606,8 +606,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 27, 'textfind', 'projectFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 27, 'APQ_INFO_GROUP', 'textfind', 'projectFindForm');
         END;                 
 
         
@@ -626,8 +626,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 28);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 28, 'APQ_INFO_GROUP', 'tfOnly');
         END;                 
 
         
@@ -646,8 +646,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 29, 'textfind', 'loginIdFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 29, 'APQ_INFO_GROUP', 'textfind', 'loginIdFindForm');
         END;                 
 
         
@@ -666,8 +666,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 30);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 30, 'APQ_INFO_GROUP', 'apqRiskLevel');
         END;                 
 
         
@@ -686,8 +686,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 31);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 31, 'APQ_INFO_GROUP', 'text');
         END;                 
 
         
@@ -706,8 +706,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 32);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 32, 'APQ_INFO_GROUP', 'text');
         END;                 
 
         
@@ -726,8 +726,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 33, 'textfind', 'siteCodeFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 33, 'APQ_INFO_GROUP', 'textfind', 'siteCodeFindForm');
         END;                 
 
         
@@ -746,8 +746,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 34);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 34, 'APQ_INFO_GROUP', 'text');
         END;                
 
         
@@ -766,8 +766,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-            VALUES('APQ', @currId, 35, 'textfind', 'supplierFindForm');
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
+            VALUES('APQ', @currId, 35, 'APQ_INFO_GROUP', 'textfind', 'supplierFindForm');
         END;                
 
         
@@ -786,8 +786,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 36);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 36, 'APQ_INFO_GROUP', 'text');
         END;                
 
         
@@ -806,8 +806,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 37);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 37, 'APQ_APPR_GROUP', 'docApprStat');
         END;                
 
         
@@ -826,8 +826,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 38);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 38, 'APQ_APPR_GROUP', 'text');
         END;                
 
         
@@ -846,8 +846,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 39);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 39, 'APQ_APPR_GROUP', 'text');
         END;               
 
         
@@ -866,8 +866,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 40);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 40, 'APQ_CLOSURE_GROUP', 'tfOnly');
         END;                
 
         
@@ -886,8 +886,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 41);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 41, 'APQ_CLOSURE_GROUP', 'date');
         END;
 
 
@@ -908,8 +908,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 4);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 4, 'date');
         END;
 
                         
@@ -948,8 +948,8 @@ Begin
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('APQ', @currId, 8);
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME)
+            VALUES('APQ', @currId, 8, 'text');
         END;
 
 
