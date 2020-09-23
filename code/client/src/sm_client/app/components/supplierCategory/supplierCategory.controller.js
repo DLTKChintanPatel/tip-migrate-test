@@ -1,4 +1,4 @@
-// LINT_TAG EF76BD16ABB30778E43E8533E821841862DC32F1B758C5FCCFD201FA7720BB95
+// LINT_TAG 2DE70B1756AE702EBFB97F46B5BFC8E6D9D2A303D313513FCDA7E02EBA4045E5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -378,11 +378,13 @@ class SupplierCategoryController extends ComponentController {
             if (this.categoryListGridData && e.data) {
                 this.domain.currentRecordIndex = this.domain.categoryListGridData.indexOf(e.data);
                 this.domain.currentSelectedCategoryRecord = e.data;
-                this.getSrCategoryData(e.data);
+                if (gridDoubleClick(e)) {
+                    this.getSrCategoryData(e.data);
+                    this.$timeout(()=> {
+                        angular.element('#genTab').trigger('click');
+                    }, 30);
+                }
             }
-            this.$timeout(()=> {
-                angular.element('#genTab').trigger('click');
-            }, 30);
         };
         return gridConfig;
     }
