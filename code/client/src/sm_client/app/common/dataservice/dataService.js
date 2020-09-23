@@ -1,5 +1,5 @@
 
-// LINT_TAG 22CBCF0C683AA9DFFFADD0F3319201A7A5D36C3796A46E4C7014B9CA88B669E1
+// LINT_TAG 40F3C4637D9F5487480B71510798DEA0BB5458202B11AACD3089D2CA0D463710
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9044,6 +9044,18 @@ class DataService {
 
     queryApqList(params) {
         return this.doPut('apq/queryApqList', params);
+    }
+
+    saveOrUpdateAdvProductQualityModule(params) {
+        return this.doPut('saveOrUpdateAdvProductQualityModule', params);
+    }
+
+    getSecGrpToApqTypeRelList(params) {
+        return this.doPut("securityGroup/apqTypeRel/list", params);
+    }
+
+    updateSecGrpToApqTypeRel(params) {
+        return this.doPut("securityGroup/apqTypeRel/update", params);
     }
 
     static factory($q, $http, restService) {
