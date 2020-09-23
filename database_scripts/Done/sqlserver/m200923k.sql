@@ -14,7 +14,7 @@ DECLARE @ex int
 select @filename = 'm200923k'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
-if @res = 0
+if @res = 1
 Begin
   PRINT 'skipped ' + @filename 
   RETURN
