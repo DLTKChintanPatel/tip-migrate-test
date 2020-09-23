@@ -4351,6 +4351,10 @@ class DataService {
         return this.doPut('traceableConfiguration/snLowerLevelAuditTrail', params);
     }
 
+    getValidationResultForUpplorLevel(params) {
+        return this.doPut('tc/getValidationResultForUpplorLevel', params);
+    }
+
     getTcUpperLevelAudit(params) {
         return this.doPut('traceableConfiguration/snUpperLevelAuditTrail', params);
     }
