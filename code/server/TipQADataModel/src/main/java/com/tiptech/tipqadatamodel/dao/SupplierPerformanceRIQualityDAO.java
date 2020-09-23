@@ -1,4 +1,4 @@
-// LINT_TAG FB3CE6AC11CE77ABF7C8B11A46E5E754E5F37BAA706FE42A77B28C6C2DD7EBE9
+// LINT_TAG 387A970C5237F6F6EA50D6C0E90037C9049F3D7FCA6DDC03A23B86FFF25A7AC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,15 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -23,6 +20,10 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -60,9 +61,12 @@ public class SupplierPerformanceRIQualityDAO {
         sql.append("  R.QTY_SCRAP,");
         sql.append("  R.LOT_QTY, ");
         sql.append("  I.RECEIVING_OPPORTUNITY_COUNT, ");
-        sql.append("  (SELECT sum(L.DEFECT_QTY) ");
-        sql.append("     FROM NONCONFORM N, NCLINE L");
+        sql.append("  (SELECT sum(L.LINE_QTY) ");
+        sql.append("     FROM NONCONFORM N, NCLINE_D L, G_CAUSE_CODES C ");
         sql.append("     WHERE (L.NCSN = N.NCSN) ");
+        sql.append("       AND (L.CAUSE_CODE = C.CAUSE_CODE) ");
+        sql.append("       AND (C.BUSINESS_UNIT = L.BUSINESS_UNIT) ");
+        sql.append("       AND (C.CHARGE_V = 'T') ");
         sql.append("       AND (L.BUSINESS_UNIT = N.BUSINESS_UNIT) ");
         sql.append("       AND (N.MOD_LINK_SN = R.RISN) ");
         sql.append("       AND (N.BUSINESS_UNIT = R.BUSINESS_UNIT)");

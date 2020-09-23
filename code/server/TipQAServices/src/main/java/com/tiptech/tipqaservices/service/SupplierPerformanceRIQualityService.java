@@ -1,4 +1,4 @@
-// LINT_TAG FC48BB66032533F1065101B3DD6D52592970DAF021946D719BB37E76507C0135
+// LINT_TAG F1C1BE0996729FBB173916506D479A246D5270F4E1238AC0001D33DA20D4B262
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,17 +18,19 @@ import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import java.math.BigDecimal;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
-import static java.util.Objects.isNull;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -100,6 +102,8 @@ public class SupplierPerformanceRIQualityService {
         /**********RI Quality DPMO Calculations********************************/
         //Total Defect Qty = Sum of defectQty in riQualityList (List<SupplierRIQuality>)
         BigDecimal totalDefectQty = riQualityList.stream()
+                                .filter(object -> !isNull(object.getTotalOpportunityCount()))
+                                .filter(object -> object.getTotalOpportunityCount().compareTo(BigDecimal.ZERO) > 0)
                                 .map(SupplierRIQuality::getDefectQty)
                                 .filter(Objects::nonNull)
                                 .reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -107,6 +111,8 @@ public class SupplierPerformanceRIQualityService {
 
         //Total Opportunity Count = Sum of TotalOpportunityCount in riQualityList (List<SupplierRIQuality>)
         BigDecimal totalOpportunityCount = riQualityList.stream()
+                                .filter(object -> !isNull(object.getTotalOpportunityCount()))
+                                .filter(object -> object.getTotalOpportunityCount().compareTo(BigDecimal.ZERO) > 0)
                                 .map(SupplierRIQuality::getTotalOpportunityCount)
                                 .filter(Objects::nonNull)
                                 .reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -114,11 +120,17 @@ public class SupplierPerformanceRIQualityService {
         
         //Total Qty = Sum of totalQty in riQualityList (List<SupplierRIQuality>)
         BigDecimal totalQty = riQualityList.stream()
+                                .filter(object -> !isNull(object.getTotalOpportunityCount()))
+                                .filter(object -> object.getTotalOpportunityCount().compareTo(BigDecimal.ZERO) > 0)
                                 .map(SupplierRIQuality::getLotQty)
                                 .filter(Objects::nonNull)
                                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         riQualityRating.setTotalQty(totalQty);
-
+        if(BigDecimal.ZERO.compareTo(totalOpportunityCount) != 0) {
+            riQualityRating.setDpmo(totalDefectQty.divide(totalOpportunityCount).multiply(new BigDecimal("1000000")));
+        } else {
+            riQualityRating.setDpmo(null);
+        }
         /***********************************************************************/
         
     }
@@ -227,11 +239,12 @@ public class SupplierPerformanceRIQualityService {
 
         /**Carry forward only final rating not other things such as quantities**/
         priorRIQualityRating.setResult(priorBaseVendorRate.getRiQuality());
-//        if (!isNull(priorSrVendorRateQm)) {
+        if (!isNull(priorSrVendorRateQm)) {
+            priorRIQualityRating.setDpmo(priorSrVendorRateQm.getDpmo());
 //            priorRIQualityRating.setTotalDefects(priorSrVendorRateQm.getTotalDefectQty());
 //            priorRIQualityRating.setTotalOpportunityCount(priorSrVendorRateQm.getTotalOpportunityCount());
 //            priorRIQualityRating.setTotalQty(priorSrVendorRateQm.getTotalReceivingQty());
-//        }
+        }
 
         return priorRIQualityRating;
     }

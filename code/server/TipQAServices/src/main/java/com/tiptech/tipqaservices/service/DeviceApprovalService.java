@@ -1,10 +1,11 @@
-// LINT_TAG 8DF5361DC3F4B74CF90D79B2E8F732A43537D63454050418F66889F61A238BB7
+// LINT_TAG C71D05F9BBB1D9DB32091FFFA33F0C9A0B03CE3D41E05A717891BB7FA7874A1C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
@@ -300,7 +301,7 @@ public class DeviceApprovalService {
         return snUpperLevel;
     }
 
-    private String getLineMessage(SnUpperLevel snUpperLevel) {
+    private String getLineMessage(SnUpperLevel snUpperLevel, Boolean addPartDesc) {
         if(isNull(snUpperLevel)) {
             throw new IllegalArgumentException(objToString(snUpperLevel, SnUpperLevel.class));
         }
@@ -313,6 +314,14 @@ public class DeviceApprovalService {
         }
         if(!nullOrEmpty(snUpperLevel.getUlPartNumber())) {
             sbMsg.append("  PN: ").append(snUpperLevel.getUlPartNumber());
+        }
+        if(addPartDesc) {
+            GItemMaster itemMaster = itemDAO.getItemMaster(snUpperLevel.getUlPartNumber(), snUpperLevel.getBusinessUnit());
+            if(!nullOrEmpty(itemMaster.getPartDesc())){
+                sbMsg.append("  Part Desc: ").append(itemMaster.getPartDesc());
+            } else {
+                sbMsg.append("  Part Desc: ");
+            }
         }
         if(!nullOrEmpty(snUpperLevel.getUlLotCode())) {
             sbMsg.append("  Lot Code: ").append(snUpperLevel.getUlLotCode());
@@ -348,6 +357,10 @@ public class DeviceApprovalService {
         return sbMsg.toString();
     }
 
+    private String getLineMessage(SnUpperLevel snUpperLevel) {
+        return getLineMessage(snUpperLevel, false);
+    }
+
     private List<String> loadDeviceHistory(SnUpperLevel snUpperLevel, SnLowerLevel snLowerLevel, DeviceApprovalRequestDTO aRequest) throws SQLException {
         if(isNull(snUpperLevel.getIsConfigComplete()) || isNull(snUpperLevel.getDeviceApproved())) {
             throw new IllegalArgumentException(objToString(snUpperLevel, SnUpperLevel.class));
@@ -361,7 +374,11 @@ public class DeviceApprovalService {
         SnUpperLevel lowerUpperLevel; // = new SnUpperLevel();
         DeviceApprovalRequestDTO newRequest = new DeviceApprovalRequestDTO();
 
-        resultList.add(getLineMessage(snUpperLevel));
+        if(aRequest.getPrintPartDesc() != null && aRequest.getPrintPartDesc()) {
+            resultList.add(getLineMessage(snUpperLevel, true));
+        } else {
+            resultList.add(getLineMessage(snUpperLevel));
+        }
         List<SnLowerLevel> snLowerLevelList = deviceApprovalDAO.getSnLowerLevel(snUpperLevel);
         resultList.addAll(checkLowerLevelConfirmed(snLowerLevelList));
 
@@ -407,7 +424,11 @@ public class DeviceApprovalService {
             if(lowerUpperLevel == null) {
                 lowerUpperLevel = convertLowerToUpper(newSnLowerLevel);
                 resultList.add("");
-                resultList.add(getLineMessage(lowerUpperLevel));
+                if(aRequest.getPrintPartDesc() != null && aRequest.getPrintPartDesc()) {
+                    resultList.add(getLineMessage(lowerUpperLevel,true));
+                } else {
+                    resultList.add(getLineMessage(lowerUpperLevel));
+                }
                 logger.log(Level.DEBUG, "Processing Lower Level records - checking Lower Level Exceptions");
                 resultList.addAll(checkLlExceptions(newSnLowerLevel));
                 logger.log(Level.DEBUG, "Processing Lower Level records - checking Upper Level Exceptions");

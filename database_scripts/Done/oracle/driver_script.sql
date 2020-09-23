@@ -622,6 +622,25 @@ whenever sqlerror exit sql.sqlcode
 @o200917b.sql
 @o200917c.sql
 @o200917d.sql
+@o200918a.sql
+@o200923a.sql
+@o200923b.sql
+@o200923c.sql
+@o200923d.sql
+@o200923e.sql
+@o200923f.sql
+@o200923g.sql
+@o200923h.sql
+@o200923i.sql
+@o200923j.sql
+@o200923k.sql
+@o200923l.sql
+@o200923m.sql
+@o200923n.sql
+@o200923o.sql
+@o200923p.sql
+@o200923q.sql
+@o200923r.sql
 spool off
 SET FEEDBACK ON
 exit

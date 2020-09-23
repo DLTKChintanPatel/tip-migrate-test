@@ -1,4 +1,4 @@
-// LINT_TAG D89078D5AFB097BA5AF26D813726D30C26BEA9FB66D4857418D46613F3A1BD72
+// LINT_TAG 871BA28B4D27CEC4DCC51ACD07B75D0AA3EE6BB4F8B7E723F4EB484A03DE0F6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -176,7 +176,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         restConnectionRequestDTO.setPassword(interfaceProfile.getSchemaPassword());
         restConnectionRequestDTO.setWebServiceUrl(interfaceProfile.getDbConnUrl());
         if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
-            restConnectionRequestDTO.setTestUrl("TIP/TIPQADATA_SRV_01/etmaraSet?$filter=materialNo eq '78'&$expand=etmarc&"); //todo ASk question about test URL
+            restConnectionRequestDTO.setTestUrl("TIP/TIPQADATA_SRV_01/etitemmasterSet?$filter= Matnr eq '1' and Werks eq '0001'&"); //todo ASk question about test URL
         }
         BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
         if(!"Connection Success!".equals(response.getMessage())) {

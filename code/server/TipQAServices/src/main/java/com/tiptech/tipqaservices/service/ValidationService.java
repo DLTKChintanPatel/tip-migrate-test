@@ -1,4 +1,4 @@
-// LINT_TAG 9ACFEEF0A73E9E0D09EBA4E01990B1EF16AD1997E07D4FB6E6AC21D241617FB0
+// LINT_TAG AB1E29B6EC1C108FA8F9CF252022603A885A9709EE03548E8D2098C86EF105FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDepartmentsDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
@@ -59,6 +60,7 @@ import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
@@ -127,6 +129,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCheckoutPreventValidInfo;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -357,6 +360,9 @@ public class ValidationService {
     @Autowired
     private SupplierTypeDAO supplierTypeDAO;
 
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
+
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
         switch(in) {
@@ -443,14 +449,22 @@ public class ValidationService {
     }
     
     public ResultAndMessage validatePart(String aPartNumber, String aBusinessUnit, ValidationType aValidationType) {
+        return validatePart(null, aPartNumber, aBusinessUnit, aValidationType);
+    }
+
+    public ResultAndMessage validatePart(Session session, String aPartNumber, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+        List<String> businessUnits = session == null
+                ? businessUnitService.getBusinessUnitList(aBusinessUnit)
+                : businessUnitService.getBusinessUnitListWithSession(session, aBusinessUnit);
 
         if(commonValidate(aPartNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
 
-            GItemMaster aRecord = itemDAO.getItemMaster(aPartNumber, businessUnits);
+            GItemMaster aRecord = session == null
+                    ? itemDAO.getItemMaster(aPartNumber, businessUnits)
+                    : itemDAO.getItemMaster(aPartNumber, businessUnits, session);
             resultPair.isSuccessful = (!isNull(aRecord) && aPartNumber.equals(aRecord.getPartNumber()) && "A".equals(aRecord.getRStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "part number", aPartNumber);
@@ -951,7 +965,7 @@ public class ValidationService {
         StringBuilder message = new StringBuilder(2048);
 
         if(StringUtils.isEmpty(req.getToolNum())) {  //Blanks are not allowed despite any null allow validation setting.
-            message.append("Please enter a valid Tool Number.");
+            message.append("Please enter a valid Asset Number.");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } else {
             ValidationType gageValidate = ValidationType.fromString(req.getGageValidate());
@@ -972,11 +986,11 @@ public class ValidationService {
                     boolean done = false;
                     if(toolRecord.getCalDueDate() != null && toolRecord.getCalDueDate().before(currentDBDate)) {
                         if(gageValidate.equals(ValidationType.Lookup)) {
-                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance. ");
+                            message.append("The Asset Number entered is due for Calibration and/or Preventive Maintenance. ");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(true);
                         } else if(gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
-                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance and cannot be used.");
+                            message.append("The Asset Number entered is due for Calibration and/or Preventive Maintenance and cannot be used.");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;
@@ -987,7 +1001,7 @@ public class ValidationService {
                         GtStatus gtToolStatusRecord = toolDAO.getToolStatus(toolRecord.getGtStatusCode(), req.getBusinessUnit());
                         if(!isNull(gtToolStatusRecord) && "T".equalsIgnoreCase(gtToolStatusRecord.getPreventModUsage())) {
                             //Check Prevent mod usage
-                            message.append(String.format("Tool %s is currently set to a Status which is marked as Prevent Usage. Cannot Record the tool.  ", req.getToolNum()));
+                            message.append(String.format("Asset %s is currently set to a Status which is marked as Prevent Usage. Cannot Record the tool.  ", req.getToolNum()));
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;
@@ -998,7 +1012,7 @@ public class ValidationService {
                         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
                         GtType gtTypeRecord = toolDAO.getGtType(toolRecord.getGtype(), businessUnits);
                         if(!isNull(gtTypeRecord) && "F".equalsIgnoreCase(toolRecord.getPassFail()) && "F".equalsIgnoreCase(gtTypeRecord.getAlwRecToolIfCalFail())) {
-                            message.append(String.format("The Tool Number %s have failed calibration inspection. Due to GT Type setup, the Record Tool(s) Usage cannot be done at this time.  ", req.getToolNum()));
+                            message.append(String.format("The Asset Number %s have failed calibration inspection. Due to GT Type setup, the Record Tool(s) Usage cannot be done at this time.  ", req.getToolNum()));
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;
@@ -1007,7 +1021,7 @@ public class ValidationService {
                     if(!done) {
                         String skillMsg = validateSkillLevel(req.getSkillsToEmpList(), toolRecord.getSkillLevel());
                         if(StringUtils.isNotEmpty(skillMsg)) {
-                            message = message.append(String.format("This Tool Recording is not allowed.  The Skill Level '%s' is not obtained or Skill is expired.  ", skillMsg));
+                            message = message.append(String.format("This Asset Recording is not allowed.  The Skill Level '%s' is not obtained or Skill is expired.  ", skillMsg));
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;
@@ -1322,12 +1336,17 @@ public class ValidationService {
     }
 
     public ResultAndMessage validateCustomer(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        return validateCustomer(null, value, aBusinessUnits, aValidationType);
+    }
+    public ResultAndMessage validateCustomer(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GCustomer aRecord = customerDAO.getCustomerRecord(value, aBusinessUnits);
+            GCustomer aRecord = session == null
+                    ? customerDAO.getCustomerRecord(value, aBusinessUnits)
+                    : customerDAO.getCustomerRecord(value, aBusinessUnits, session);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getCustomerNumber()) && "A".equals(aRecord.getRStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Customer", value);
@@ -1386,12 +1405,18 @@ public class ValidationService {
     }
 
     public ResultAndMessage validateLoginidBum(String value, String aBusinessUnit, ValidationType aValidationType) {
+        return validateLoginidBum(null, value, aBusinessUnit, aValidationType);
+    }
+
+    public ResultAndMessage validateLoginidBum(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            AcIdsBum aRecord = businessUnitDAO.getAcIdsBum(value, aBusinessUnit);
+            AcIdsBum aRecord = session == null
+                    ? businessUnitDAO.getAcIdsBum(value, aBusinessUnit)
+                    : businessUnitDAO.getAcIdsBum(session, value, aBusinessUnit);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getLoginid()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "LoginId", value);
@@ -1399,6 +1424,31 @@ public class ValidationService {
         }
 
         return resultPair;
+    }
+
+    public ResultAndMessage validateApprGrp(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        List<String> businessUnits = session == null
+                ? businessUnitService.getBusinessUnitList(aBusinessUnit)
+                : businessUnitService.getBusinessUnitListWithSession(session, aBusinessUnit);
+
+        if(commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GApprGroups aRecord = gApprovalGroupsDAO.getGApprovalGroups(session, businessUnits, value, "A");
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getApprovalGroup()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Approval Group", value);
+            }
+        }
+
+        return resultPair;
+    }
+
+    public ResultAndMessage validateLoginidBumOrApprGrp(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
+        return TipUtils.isApprovalGroup(value)
+                ? validateApprGrp(session, value, aBusinessUnit, aValidationType)
+                : validateLoginidBum(session, value, aBusinessUnit, aValidationType);
     }
 
     public ResultAndMessage validateProcessCode(String value, List<String> businessUnitList, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, boolean isNcIdent) {
