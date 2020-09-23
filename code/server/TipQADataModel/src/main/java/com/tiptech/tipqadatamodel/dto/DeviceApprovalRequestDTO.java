@@ -1,3 +1,4 @@
+// LINT_TAG F82CFB7B2BA69C727E925AC9A7A360618C1458316A8F1B61D715129DD6DDEAFA
 package com.tiptech.tipqadatamodel.dto;
 
 
@@ -19,6 +20,7 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
     private Boolean checkException;
     private Boolean useDeviceHistoryRecordsOnly;
     private Boolean isSerialised;
+    private Boolean printPartDesc;
 //    private Boolean isCheckOpenNC;
 //    private Boolean isCheckClosedNonAcceptedDispoNC;
 
@@ -135,7 +137,14 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
         this.isSerialised = isSerialised;
     }
 
-    
+    public Boolean getPrintPartDesc() {
+        return printPartDesc;
+    }
+
+    public void setPrintPartDesc(Boolean printPartDesc) {
+        this.printPartDesc = printPartDesc;
+    }
+
     @Override
     public String toString() {
         StringBuffer strBuff = new StringBuffer(200)

@@ -1,4 +1,4 @@
-// LINT_TAG 8060D733F28586A76A84C5AC407277573B8F4C602E184AED0CF962BD9335B6C0
+// LINT_TAG CE64915E5943D36D6FF1205B31F2DEF90DC4321C5F18C434B3E5B4E4B46A1814
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,13 +18,15 @@ import java.util.Date;
  *
  * @author rs
  */
-public class TraceableIndenturedTreeView {
+public class TraceableIndenturedTreeView implements Comparable<TraceableIndenturedTreeView> {
     
     //keys for indentured tree view
     private Long keyId;
     private Long parentId;
     private Boolean hasNc;
-    
+    private long depth;
+    private long orderOfPrint;
+
     //snUpperLevel
     private long ulsn;
     private String ulSerialNumber;
@@ -150,6 +152,42 @@ public class TraceableIndenturedTreeView {
     private long ncsn;
     private String ncnumber;
     private String ncStatus;
+    private String resp;
+
+    //G_SERIAL_ASSIGN FOR CUSTOMER SERIAL num
+    private  String custSerialNumber;
+
+    public String getCustSerialNumber() {
+        return custSerialNumber;
+    }
+
+    public void setCustSerialNumber(String custSerialNumber) {
+        this.custSerialNumber = custSerialNumber;
+    }
+
+    public String getResp() {
+        return resp;
+    }
+
+    public void setResp(String resp) {
+        this.resp = resp;
+    }
+
+    public long getDepth() {
+        return depth;
+    }
+
+    public void setDepth(long depth) {
+        this.depth = depth;
+    }
+
+    public long getOrderOfPrint() {
+        return orderOfPrint;
+    }
+
+    public void setOrderOfPrint(long orderOfPrint) {
+        this.orderOfPrint = orderOfPrint;
+    }
 
     public String getPartPlanner() {
         return partPlanner;
@@ -1012,6 +1050,13 @@ public class TraceableIndenturedTreeView {
             this.partPlanner = this.llPartPlanner;
         }
 
+    }
+
+    public int compareTo(TraceableIndenturedTreeView compareTree) {
+        if(compareTree.getOrderOfPrint() > this.getOrderOfPrint()){
+            return -1;
+        }
+        return 1;
     }
 
     @Override
