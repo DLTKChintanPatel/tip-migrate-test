@@ -1,9 +1,10 @@
-// LINT_TAG C1C75E5C3D7D2C1F6890430A4CFC2CAACB83014A7BA943671FEE77803EB47EE5
+// LINT_TAG E242C760475060B38BA2C2F8016CF0127C94906166DBC52536AB59BDE7EECF6F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
@@ -75,6 +76,7 @@ import com.tiptech.tipqaservices.dto.UpdateTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.service.DeviceApprovalService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.TraceableConfigurationReportService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
@@ -95,6 +97,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.StringUtils;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -126,6 +129,9 @@ public class TraceableConfigurationController {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private TraceableConfigurationReportService traceableConfigurationReportService;
 
     @RequestMapping(value = "/traceableConfiguration/updateDrillDownOperations", method = RequestMethod.PUT)
     public BaseDTO updateDrillDownOperations(@RequestBody UpdateDrillDownOperationsRequestDTO req) {
@@ -551,6 +557,52 @@ public class TraceableConfigurationController {
             logger.error(e.getMessage(), e);
             response = new TcConfigListResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tc/getValidationResultForUpplorLevel", method = RequestMethod.PUT)
+    public BaseDTO getValidationResultForUpplorLevel(@RequestBody ConfigHistReportRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null) {
+                response = traceableConfigurationListService.getValidationResultForUpplerLevel(request);
+            }
+
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new TcConfigListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "/tc/getConfigurationOrHistoryReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadConfigOrHistoryReport(@ModelAttribute ConfigHistReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null) {
+
+                ReportResponseDTO attachment = traceableConfigurationReportService.generateConfigurationOrHistoryReport(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+
         }
         return response;
     }
