@@ -1,4 +1,4 @@
-// LINT_TAG 147D1FD6E17C329CC12AE48A9ADF6A80990EBF69CF8CFD9D2FBD734C2DF3FF58
+// LINT_TAG 2AD9DCE5088E53E86465A0A3308CD9DEC5BD04AC1622D684FCE39DF99A42CC3B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5278,11 +5278,11 @@ class AppController extends ComponentController {
                                     //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
                                     // }
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('APQfrmApqType1080'),
                                         "name":       lang.APQ_TYPE,
                                         "url":        "app.apqtype.apqtypelist",
                                         "parentName": "app.apqtype",
-                                        "accessType": "E"
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqType1080 ? this.userData.menuAccessMap.APQfrmApqType1080.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('APQfrmNotificationTemplate1080'),
