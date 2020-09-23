@@ -16,7 +16,7 @@ DECLARE
 BEGIN
   filename := 'o200923g';
   res := update_begin_step(filename, '10.0.0.15');
-  if res = 0 then
+  if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
       RETURN;
