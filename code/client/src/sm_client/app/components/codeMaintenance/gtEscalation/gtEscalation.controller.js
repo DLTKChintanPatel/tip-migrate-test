@@ -45,8 +45,7 @@ class GTEscalationController extends ComponentController {
         if (this.domain.EscalationList && this.domain.EscalationList.length > 1 && this.domain.selectedEscalationIndex > 0) {
             this.domain.selectedEscalationIndex--;
             this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
-            //this.getContractData(this.domain.selectedEscalation)
+            this.Scope.$broadcast('GT_CHANGED');
         }
     }
 
@@ -54,8 +53,7 @@ class GTEscalationController extends ComponentController {
         if (this.domain.EscalationList && this.domain.EscalationList.length > 1 && this.domain.selectedEscalationIndex < this.domain.EscalationList.length - 1) {
             this.domain.selectedEscalationIndex++;
             this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
-            //this.getContractData(this.domain.selectedEscalation)
+            this.Scope.$broadcast('GT_CHANGED');
         }
 
     }
@@ -64,8 +62,7 @@ class GTEscalationController extends ComponentController {
         if (this.domain.EscalationList && this.domain.EscalationList.length > 1) {
             this.domain.selectedEscalationIndex = 0;
             this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
-            // this.getContractData(this.domain.selectedEscalation)
+            this.Scope.$broadcast('GT_CHANGED');
         }
 
     }
@@ -74,8 +71,7 @@ class GTEscalationController extends ComponentController {
         if (this.domain.EscalationList && this.domain.EscalationList.length > 1) {
             this.domain.selectedEscalationIndex = this.domain.EscalationList.length - 1;
             this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
-            this.Scope.$broadcast('NONCONFORM_CHANGED');
-            // this.getContractData(this.domain.selectedEscalation)
+            this.Scope.$broadcast('GT_CHANGED');
         }
     }
 
