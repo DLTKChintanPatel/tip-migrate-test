@@ -1,4 +1,4 @@
-// LINT_TAG F644C7CA327E13DE5260B6BA442D41FB73A80379FE3B2BEEAD663D47610F0610
+// LINT_TAG C3F9B016817A0873578813357808F281DD4FB846A89B12BB274B9C1C767C181E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -26,6 +26,24 @@ public class ApqPwadmin extends DomainBase implements Pwadmin {
      private String allowProcWcl;
      private String allowSubscribeOwnLogin;
      private String allowSubscribeAllLogin;
+
+    public void update(long apqPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin) {
+        this.apqPwadminPk = apqPwadminPk;
+        this.securityGroup = securityGroup;
+        this.businessUnit = businessUnit;
+        this.modSpecificMotd = modSpecificMotd;
+        this.allowDocumentCreation = allowDocumentCreation;
+        this.alwApprGroupAdd = alwApprGroupAdd;
+        this.apprOverride = apprOverride;
+        this.alwReassign = alwReassign;
+        this.alwRvrsRvsOther = alwRvrsRvsOther;
+        this.alwRvrsRvsCls = alwRvrsRvsCls;
+        this.allowProcNew = allowProcNew;
+        this.allowProcWp = allowProcWp;
+        this.allowProcWcl = allowProcWcl;
+        this.allowSubscribeOwnLogin = allowSubscribeOwnLogin;
+        this.allowSubscribeAllLogin = allowSubscribeAllLogin;
+    }
 
     public long getApqPwadminPk() {
         return apqPwadminPk;
