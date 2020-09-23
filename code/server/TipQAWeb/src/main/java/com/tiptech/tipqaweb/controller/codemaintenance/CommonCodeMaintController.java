@@ -17,7 +17,6 @@ import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRe
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GtInventoryRequestDTO;
-import com.tiptech.tipqadatamodel.domain.GtListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentRequestDTO;
@@ -114,6 +113,7 @@ import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterHistRequestDTO;
@@ -192,6 +192,7 @@ import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveGtEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanApprTypeApprGrpRequestDTO;
@@ -296,6 +297,7 @@ import com.tiptech.tipqaservices.dto.GtCommToCritResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCustTransResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCustTransResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCustTransResposesListDTO;
+import com.tiptech.tipqaservices.dto.GtEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
@@ -2657,6 +2659,23 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/gt/saveGtEscalationData", method = RequestMethod.PUT)
+    public GtEscalationResponseDTO saveGtEscalationData(@RequestBody SaveGtEscalationDataRequestDTO req) {
+        GtEscalationResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.saveGtEscalationData(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new  GtEscalationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
 
     @RequestMapping(value = "/gt/getInventory", method = RequestMethod.PUT)
     public GtAssetinventoryResponseDTO getInventory(@RequestBody GtInventoryRequestDTO req) {
