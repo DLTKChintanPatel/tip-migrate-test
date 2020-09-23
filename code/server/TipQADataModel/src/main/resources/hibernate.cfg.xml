@@ -854,5 +854,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApqGrpToAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApqCritAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApqAging.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GSecToApqType.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

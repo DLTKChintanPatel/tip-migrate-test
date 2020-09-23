@@ -39,6 +39,13 @@ public class ApqTypeDAO extends BaseDAO {
         return querySingle(ApqType.class, conditions);
     }
 
+    public ApqType getApqType(String type, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(ApqType.class, conditions);
+    }
+    
     public ApqTypeHist getApqTypeHist(Session session, String type, long typeRev, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
