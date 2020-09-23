@@ -1,4 +1,4 @@
-// LINT_TAG 999F48228BA5AF707A3520A721FCCCBCA4565538D519E30D06252E609943897E
+// LINT_TAG 67A608B2A88013CEB4CC8ECA4DE70875AABDC7835F67AF4AEE57B5372806B486
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,19 +13,14 @@ import com.tiptech.tipqadatamodel.domain.SprIdentification;
 import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateActivity;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateCc;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -39,6 +34,14 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -134,10 +137,10 @@ public class SupplierPerformanceDAO {
         cr.add(Restrictions.eq("RMnt", Long.parseLong(ratingMonth)));
         cr.add(Restrictions.eq("RYr", Long.parseLong(ratingYear)));
             
-        if (vrClass.equals(SrVendorRatePn.class) && (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber()))) {
+        if (vrClass.equals(SrVendorRatePn.class) && (!isNull(spSupplierSearch.getPartNumber()))) {
             cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
         }
-        else if (vrClass.equals(SrVendorRateCc.class) && (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity()))) {
+        else if (vrClass.equals(SrVendorRateCc.class) && (!isNull(spSupplierSearch.getCommodity()))) {
             cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
         }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -256,8 +259,12 @@ public class SupplierPerformanceDAO {
         cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
         cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
         cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
-        SrVendorRateQm queryResult = (SrVendorRateQm) cr.uniqueResult();
-        return queryResult;
+        List<SrVendorRateQm> queryResults = (List<SrVendorRateQm>) cr.list();
+        if(!isNull(queryResults) && queryResults.size() > 0) {
+            return queryResults.get(0);
+        } else {
+            return null;
+        }
     }
     
     public SrVendorRateQm getSupplierRatingQm(long rateFk, String ratingType) {
