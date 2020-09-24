@@ -1,26 +1,10 @@
-// LINT_TAG 898B4D102DD288536CB65CA98CBE833954465DB45B01DCDD56773F607CD9A864
+// LINT_TAG 9D048B532290E529A5BD1299DA7283C0F9DDFD7B3D5516D379ADD64E507AD6AE
 
 'use strict';
 
 class apqListService {
     constructor ( dataService ) {
         this.dataService = dataService;
-    }
-
-    getApqData ( data, hideLoadPanel ) {
-        //TODO
-        // let userData = this.dataService.getUser().getUserData();
-        // let request = {
-        //     "supplierNumber": userData.restrictSupplier,
-        //     "siteCode":       data.siteCode,
-        //     "businessUnit":   userData.businessUnit,
-        //     "apqsn":           data.apqsn,
-        //     "typeRev":        data.typeRev,
-        //     "apqType":         data.apqType,
-        //     "loginId":        userData.loginId,
-        //     "isApqViewOnly":   data.isApqViewOnly
-        // };
-        // return this.dataService.getApqRecord( request, hideLoadPanel ).then( result => result.data );
     }
 
     getListGridColumns ( lang ) {
@@ -238,7 +222,7 @@ class apqListService {
             {
                 "alignment": 'center',
                 "dataField": 'nextEscDate',
-                "dataType":  'string',
+                "dataType":  'date',
                 "caption":   lang.DATE_NEXT_ESCALATION_DUE
             },
             {

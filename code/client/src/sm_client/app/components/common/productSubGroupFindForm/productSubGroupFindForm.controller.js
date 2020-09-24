@@ -1,4 +1,4 @@
-// LINT_TAG 796D7B6C703C31D8899743FF7EB6856D49AB52847DF9475A969EBA55460E653D
+// LINT_TAG 6B89671178646B9E46741F7429F781D160DBF9A80FA8DBDA11AA5D4EE84BB3FA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -134,6 +134,9 @@ class ProductSubGroupFindFormController {
 
     productSubGroupGridClickCancel() {
         this.clearFields();
+        if (parentScope.productSubGroupFindFormClickCancel) {
+            parentScope.productSubGroupFindFormClickCancel();
+        }
     }
 
     clearFields() {
