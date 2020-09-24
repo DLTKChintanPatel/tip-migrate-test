@@ -1,4 +1,4 @@
-// LINT_TAG E43D89A23F90C10973578F11C70CF20BC748349EF99D07F2AD46198EA8562B1D
+// LINT_TAG 755AFAF0F5A870FE5A04EF69A7C2B3440A58E893FB64DB55F0F2B6BE20766C1A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -261,7 +261,11 @@ class IpTypeParamsController extends ComponentController {
                 if (params.isUpdating || params.isCreating) {
                     this.ipTypeParamsScope.$broadcast( 'SAVE_CONFIGURATION' );
                     if (this.$state.current.name.includes('iptypeparamsuiconfig')) {
-                        this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification' } );
+                        if (this.$state.current.name.includes('iptypeparamsuiconfig.ipinspectidentuiconfigidentification')) {
+                            this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification' } );
+                        } else if (this.$state.current.name.includes('iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate')) {
+                            this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate' } );
+                        }
                     }
                 }
             }
