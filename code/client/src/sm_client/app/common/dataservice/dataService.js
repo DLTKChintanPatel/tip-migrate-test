@@ -1,5 +1,5 @@
 
-// LINT_TAG 70B000540C4E2C42A15A7CC06F653C8CA463BB702883B36DEB117FB10BC078D0
+// LINT_TAG 5AFDA76509F733B9070CCC09AAE800C0529D60F9D999F0B06DA22D36B6C1FCF7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9092,6 +9092,14 @@ class DataService {
 
     getApqAuxiliaryData(params) {
         return this.doPut('apq/getApqAuxiliaryData', params);
+    }
+
+    getApqVoidList(params) {
+        return this.doPut('apq/getApqVoidData', params);
+    }
+
+    voidApq(params) {
+        return this.doPut('apq/voidApqDocument', params);
     }
 
     static factory($q, $http, restService) {

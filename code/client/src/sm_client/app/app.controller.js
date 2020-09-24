@@ -1,4 +1,4 @@
-// LINT_TAG D49D7F4A7A42BA5E545DA4B66C852B24CF4F02976E45384900645FBC9FCE29E4
+// LINT_TAG 38AB8626A4E4DFBEA697560FAEE0EBA02A9FD01CF33DC42F0EB968D889C5B26A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5266,6 +5266,13 @@ class AppController extends ComponentController {
                                     //     "parentName": "app.....",
                                     //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
                                     // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqVoid1079'),
+                                        "name":       lang.VOID_APQ,
+                                        "url":        "app.apqvoid.apqvoidquery",
+                                        "parentName": "app.apqvoid",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqVoid1079 ? this.userData.menuAccessMap.APQfrmApqVoid1079.accessType : "N"
+                                    },
                                 ]
                             },
                             {
