@@ -1,5 +1,5 @@
 
-// LINT_TAG 22CBCF0C683AA9DFFFADD0F3319201A7A5D36C3796A46E4C7014B9CA88B669E1
+// LINT_TAG 53A8D1AD8D587EB8C067ED42BE7679672656B8E0C103DAD603E42E02B51514FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6545,11 +6545,11 @@ class DataService {
     listissuetoUpdate(params) {
         return this.doPut("cm/getInTransactions", params);
     }
-    getGtEscalationResultList2(params) {
-        return this.doPut("gt/getGtPreventMaintenance", params);
+    getGtEscalationResultList(params) {
+        return this.doPut("gt/getGtListForEsc", params);
     }
-    updateGtEscalationVoidDocument(params) {
-        return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
+    saveGtEscalationData(params) {
+        return this.doPut("gt/saveGtEscalationData", params);
     }
 
     getAssetFamilyList(params) {
@@ -9044,6 +9044,46 @@ class DataService {
 
     queryApqList(params) {
         return this.doPut('apq/queryApqList', params);
+    }
+
+    saveOrUpdateAdvProductQualityModule(params) {
+        return this.doPut('saveOrUpdateAdvProductQualityModule', params);
+    }
+
+    getSecGrpToApqTypeRelList(params) {
+        return this.doPut("securityGroup/apqTypeRel/list", params);
+    }
+
+    updateSecGrpToApqTypeRel(params) {
+        return this.doPut("securityGroup/apqTypeRel/update", params);
+    }
+
+    getApqProcessReportList(params) {
+        return this.doPut('apq/getApqProcessReportList', params);
+    }
+
+    getApqTypeReportTypeRelList(params) {
+        return this.doPut('apq/getApqTypeReportTypeRelList', params);
+    }
+
+    updateSaveApqReportTypeRelRecord(params) {
+        return this.doPut('apq/updateSaveApqReportTypeRelRecord', params);
+    }
+
+    deleteApqTypeReportTypeRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeReportTypeRelRecord', params);
+    }
+
+    getApqTypeTaskPlanTempRelList(params) {
+        return this.doPut('apq/getApqTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveApqTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('apq/updateSaveApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteApqTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeTaskPlanTempRelRecord', params);
     }
 
     static factory($q, $http, restService) {

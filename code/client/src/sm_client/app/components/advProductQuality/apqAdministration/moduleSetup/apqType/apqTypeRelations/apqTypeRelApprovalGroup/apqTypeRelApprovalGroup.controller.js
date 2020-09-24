@@ -1,4 +1,4 @@
-// LINT_TAG 2829445991111EB3C73345D9C2B495B0E35861D8EF340A0E99314F8205BC97FE
+// LINT_TAG 118077E8716B73C38C94D7A2AF0E121341350CBEBB1896E634F2E6C4E134476D
 'use strict';
 
 import $log from 'hlog';
@@ -13,6 +13,7 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
         super("apqTypeRelApprovalGroup", apqTypeService, dataService, $state, apqTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.apqTypeRelApprovalGroupService = apqTypeRelApprovalGroupService;
         this.gridData = [];
+        this.$compile = $compile;
         this.selectedRelation = {};
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
@@ -20,12 +21,7 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
         this.isAddingApprovalGroupRelation = true;
         this.gridContainer = this.enums.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
-        // TODO: readonly logic
-        // if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
-        //     this.relationIsScreenReadOnly = false;
-        // } else {
-        //     this.relationIsScreenReadOnly = true;
-        // }
+        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
         this.loadGridData();
         let self = this;
 
@@ -41,7 +37,6 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
                 "type":         this.domain.currentSelectedRecord.type,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
-
             this.apqTypeRelApprovalGroupService.getApqTypeApprGroupRelList(params).then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -291,15 +286,9 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
                                 "apqTypeApprGroupRelRecord": {
                                     "apqType":          self.domain.currentSelectedRecord.type,
                                     "groupId":          element.apprGrp,
-                                    "asmntOrder":       null,
-                                    "groupDesc":        null,
-                                    "locateCode":       null,
-                                    "dateModifiedText": null,
-                                    "whoModified":      null,
                                     "origBusinessUnit": element.businessUnit,
                                     "businessUnit":     self.userData.businessUnit
-                                },
-                                "isNew": true
+                                }
                             };
                             self.apqTypeRelApprovalGroupService.updateSaveApqApprGroupRelRecord(params).then(data => {
                                 if (data.message) {
@@ -364,15 +353,12 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
 
     saveRelationChanges() {
         let params = {
-            "apqTypeApprGroupRelRecord": this.selectedRelation,
-            "isNew":                     this.isCreatingNewRelation
+            "apqTypeApprGroupRelRecord": this.selectedRelation
         };
-
         if (params.apqTypeApprGroupRelRecord.groupId) {
-            this.apqTypeRelApprovalGroupService.updateSaveCaApprGroupRelRecord(params).then(data => {
+            this.apqTypeRelApprovalGroupService.updateSaveApqApprGroupRelRecord(params).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
@@ -403,8 +389,7 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
         };
         this.apqTypeRelApprovalGroupService.deleteApqTypeApprGroupRelRecord(params).then(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }

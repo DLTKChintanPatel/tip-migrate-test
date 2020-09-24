@@ -1,4 +1,4 @@
-// LINT_TAG 5C805977BDB704E76BA30F6F3B4D4F89A5E85B8C15BBF69AD9FAD2E43B0D0E5D
+// LINT_TAG 63D269C880376912AEE22C15B967C3525A91FA7DADE675928F8406DA877FE515
 'use strict';
 
 class ApqTypeRelReportTypeService {
@@ -6,8 +6,8 @@ class ApqTypeRelReportTypeService {
         this.dataService = dataService;
     }
 
-    getApqReportTypeList(params) {
-        return this.dataService.getApqReportTypeList(params).then(result => result.data);
+    getApqProcessReportList(params) {
+        return this.dataService.getApqProcessReportList(params).then(result => result.data);
     }
 
     getApqTypeReportTypeRelList(params) {
