@@ -1,3 +1,4 @@
+// LINT_TAG 7C988126DBF83D25B013761FB9635017A14177A7AA3CBDC37B225550F04A88E8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
@@ -52,6 +53,11 @@ public class ApqTypeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(ApqType.class, conditions);
+    }
+
+    public ApqTypeHist getApqTypeHist(String type, long typeRev, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getApqTypeHist(session, type, typeRev, businessUnitList);
     }
     
     public ApqTypeHist getApqTypeHist(Session session, String type, long typeRev, List<String> businessUnitList) {
@@ -253,5 +259,12 @@ public class ApqTypeDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "apqTaskPlanTmpltPk", apqTaskPlanTmpltPk));
         return querySingle(ApqTaskPlanTmplt.class, conditions);
+    }
+
+    public List<ApqType> getApqTypeList(List<String> apqTypes, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "type", apqTypes));
+        return queryList(ApqType.class, conditions);
     }
 }
