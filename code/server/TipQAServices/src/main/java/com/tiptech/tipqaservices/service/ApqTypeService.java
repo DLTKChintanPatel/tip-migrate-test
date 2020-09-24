@@ -1,16 +1,34 @@
-// LINT_TAG A56FB2CFDB61F860C01DF9AC3ECDAE5A78B31A67B72881625AE65E8244D917E6
+// LINT_TAG CEC257B1BAFEFA8C519712ECE317F12EEC787D724354C51F65326F3783916358
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.ApqApprovals;
+import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
+import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.dto.ApqProcessReportListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelSaveUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTypeTaskPlanTempRelDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTypeTaskPlanTempRelUpdateSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeHistListResponseDTO;
-import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelUpdateSaveResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -20,6 +38,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+
 import static java.util.Objects.isNull;
 
 @Service(value = "ApqTypeService")
@@ -43,17 +63,37 @@ public class ApqTypeService {
     @Autowired
     private MemoService memoService;
 
+    @Autowired
+    private SecurityDAO securityDAO;
+
     public ApqTypeResponseDTO getApqTypeList(BaseRequestDTO request) {
         ApqTypeResponseDTO response = new ApqTypeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<ApqType> apqTypeList = apqTypeDAO.getApqTypeList(businessUnitList);
         response.setApqTypeList(apqTypeList);
         return response;
     }
 
+    public ApqTypeResponseDTO getApqTypesToCreate(BaseRequestDTO request) {
+        ApqTypeResponseDTO response = new ApqTypeResponseDTO();
+
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        List<String> apqTypesCreate = securityDAO.getUserAPQTypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        //Update the allow deny map in userInfo
+        allowDenyMap.put("APQTypesCreate", apqTypesCreate);
+
+        List<ApqType> apqTypes = apqTypeDAO.getApqTypeList(apqTypesCreate, request.getBusinessUnit());
+        response.setApqTypeList(apqTypes);
+        return response;
+    }
+
+
     public ApqTypeHistListResponseDTO getApqTypeHistList(ApqTypeRequestDTO request) {
         ApqTypeHistListResponseDTO response = new ApqTypeHistListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<ApqTypeHist> apqTypeHistList = apqTypeDAO.getApqTypeHistList(request.getType(), businessUnitList);
         response.setApqTypeHistList(apqTypeHistList);
         return response;
@@ -61,7 +101,8 @@ public class ApqTypeService {
 
     public ApqTypeSaveOrUpdateResponseDTO saveOrUpdateApqType(ApqTypeSaveOrUpdateRequestDTO request) {
         ApqTypeSaveOrUpdateResponseDTO response = new ApqTypeSaveOrUpdateResponseDTO();
-        ApqType existingRecord = apqTypeDAO.getApqType(request.getApqType().getType(), request.getApqType().getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getApqType().getBusinessUnit());
+        ApqType existingRecord = apqTypeDAO.getApqType(request.getApqType().getType(), businessUnitList);
         ApqType apqType = new ApqType();
         if (request.isIsNew()) {
             if (!isNull(existingRecord)) {
@@ -85,6 +126,137 @@ public class ApqTypeService {
         }
         apqTypeDAO.saveOrUpdateApqType(apqType, request.isIsNew());
         response.setApqType(apqType);
+        return response;
+    }
+
+    public BaseDTO deleteApqType(ApqTypeRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        ApqType apqType = apqTypeDAO.getApqType(request.getType(), request.getBusinessUnit());
+        if (isNull(apqType)) {
+            response.setMessage("APQ_TYPE_NOT_FOUND");
+        } else {
+            apqTypeDAO.deleteObject(apqType);
+        }
+        return response;
+    }
+
+    public ApqTypeApprGroupRelListResponseDTO getApqTypeApprGroupRelList(ApqTypeRequestDTO request) {
+        ApqTypeApprGroupRelListResponseDTO response = new ApqTypeApprGroupRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<ApqTypeApprGroupRelDTO> apqTypeApprGroupRelList = apqTypeDAO.getApqTypeApprGroupRelList(request.getType(), businessUnitList);
+        response.setApqTypeApprGroupRelList(apqTypeApprGroupRelList);
+        return response;
+    }
+
+    public ApqTypeApprGroupRelUpdateSaveResponseDTO updateSaveApqApprGroupRelRecord(ApqTypeApprGroupRelUpdateSaveRequestDTO request) {
+      ApqTypeApprGroupRelUpdateSaveResponseDTO response = new ApqTypeApprGroupRelUpdateSaveResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getApqTypeApprGroupRelRecord().getBusinessUnit());
+        ApqApprovals approvalRecord = new ApqApprovals();
+        BeanUtils.copyProperties(request.getApqTypeApprGroupRelRecord(), approvalRecord);
+        if (approvalRecord.getApqApprovalsPk() == 0) {
+            ApqApprovals existingRecord = apqTypeDAO.getApqTypeApprGroupRel(request.getApqTypeApprGroupRelRecord().getApqType(), request.getApqTypeApprGroupRelRecord().getGroupId(), businessUnitList);
+            if (!isNull(existingRecord)) {
+                response.setMessage("DUPLICATE_APQ_TYPE_TO_APPR_GROUP_REL");
+                return response;
+            }
+        } else if (isNull(apqTypeDAO.getApqApprovalsByPk(approvalRecord.getApqApprovalsPk()))) {
+            response.setMessage("APQ_TYPE_APPR_GROUP_REL_NOT_FOUND");
+            return response;
+        }
+        Date now = dateUtils.getCurrentDBDate();
+        approvalRecord.setDateModified(now);
+        approvalRecord.setWhoModified(userInfo.getLoginId());
+        apqTypeDAO.saveOrUpdate(approvalRecord);
+        ApqTypeApprGroupRelDTO dto = apqTypeDAO.getApqTypeApprGroupRelWithDetail(request.getApqTypeApprGroupRelRecord().getApqType(), request.getApqTypeApprGroupRelRecord().getGroupId(), businessUnitList);
+        response.setApqTypeApprGroupRelRecord(dto);
+        return response;
+    }
+
+    public BaseDTO deleteApqTypeApprGroupRelRecord(ApqTypeApprGroupRelUpdateSaveRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        ApqApprovals apqApprovals = apqTypeDAO.getApqApprovalsByPk(request.getApqTypeApprGroupRelRecord().getApqApprovalsPk());
+        if (isNull(apqApprovals)) {
+            response.setMessage("APQ_TYPE_APPR_GROUP_REL_NOT_FOUND");
+        } else {
+            apqTypeDAO.deleteObject(apqApprovals);
+        }
+        return response;
+    }
+
+    public ApqProcessReportListResponseDTO getApqProcessReportList(BaseRequestDTO request) {
+        ApqProcessReportListResponseDTO response = new ApqProcessReportListResponseDTO();
+        response.setApqReportTypeList(apqTypeDAO.getApqProcessReportList(request.getBusinessUnit()));
+        return response;
+    }
+
+    public ApqProcessReportTypeRelListResponseDTO getApqTypeReportTypeRelList(ApqProcessReportTypeRelListRequestDTO request) {
+        ApqProcessReportTypeRelListResponseDTO response = new ApqProcessReportTypeRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setApqTypeReportTypeRelList(apqTypeDAO.getApqTypeReportTypeRelList(request.getApqRptType(), businessUnitList));
+        return response;
+    }
+
+    public ApqProcessReportTypeRelSaveUpdateResponseDTO updateSaveApqReportTypeRelRecord(ApqProcessReportTypeRelSaveUpdateRequestDTO request) {
+        ApqProcessReportTypeRelSaveUpdateResponseDTO response = new ApqProcessReportTypeRelSaveUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        ApqTypeRptTypeRel esistingRecord = apqTypeDAO.getApqReportType(request.getApqTypeReportTypeRelRecord().getApqType(), request.getApqTypeReportTypeRelRecord().getApqRptType(), businessUnitList);
+        if (esistingRecord != null){
+            response.setMessage("DUPLICATE_REPORT_TYPE_RELATION");
+            return response;
+        }
+        apqTypeDAO.saveOrUpdate(request.getApqTypeReportTypeRelRecord());
+        response.setApqTypeReportTypeRelRecord(apqTypeDAO.getApqReportType(request.getApqTypeReportTypeRelRecord().getApqType(), request.getApqTypeReportTypeRelRecord().getApqRptType(), businessUnitList));
+        return response;
+    }
+
+    public BaseDTO deleteApqTypeReportTypeRelRecord(ApqProcessReportTypeRelSaveUpdateRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        ApqTypeRptTypeRel apqTypeRpt = apqTypeDAO.getApqReportTypeByPk(request.getApqTypeReportTypeRelRecord().getApqTypeRptTypeRelPk());
+        if (isNull(apqTypeRpt)) {
+            response.setMessage("INVALID_PROCESS_REPORT_TYPE");
+        } else {
+            apqTypeDAO.deleteObject(apqTypeRpt);
+        }
+        return response;
+    }
+
+    public ApqTypeTaskPlanTempRelListResponseDTO getApqTypeTaskPlanTempRelList(ApqTypeRequestDTO request) {
+        ApqTypeTaskPlanTempRelListResponseDTO response = new ApqTypeTaskPlanTempRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<ApqTypeTaskPlanTempRelDTO> apqTypeTaskPlanTempRelList = apqTypeDAO.getApqTypeTaskPlanTempRelList(request.getType(), businessUnitList);
+        response.setApqTypeTaskPlanTempRelList(apqTypeTaskPlanTempRelList);
+        return response;
+    }
+
+    public ApqTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveApqTypeTaskPlanTempRelRecord(ApqTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
+        ApqTypeTaskPlanTempRelUpdateSaveResponseDTO response = new ApqTypeTaskPlanTempRelUpdateSaveResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getApqTypeTaskPlanTempRelRecord().getBusinessUnit());
+        ApqTaskPlanTmplt newRecord = new ApqTaskPlanTmplt();
+        BeanUtils.copyProperties(request.getApqTypeTaskPlanTempRelRecord(), newRecord);
+        if (request.getApqTypeTaskPlanTempRelRecord().getApqTypeTaskPlanTemplatePk() == 0) {
+            ApqTaskPlanTmplt existingRecord = apqTypeDAO.getApqTypeTaskPlanTempRel(request.getApqTypeTaskPlanTempRelRecord().getApqType(), request.getApqTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
+            if (existingRecord != null) {
+                response.setMessage("DUPLICATE_APQ_TYPE_TO_TASK_PLAN_TEMP_REL");
+                return response;
+            }
+        } else if (isNull(apqTypeDAO.getTaskPlanTmpltByPk(newRecord.getApqTypeTaskPlanTmpltPk()))) {
+            response.setMessage("APQ_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
+            return response;
+        }
+        apqTypeDAO.saveOrUpdate(newRecord);
+        ApqTypeTaskPlanTempRelDTO dto = apqTypeDAO.getApqTypeTaskPlanTempRelWithDetail(request.getApqTypeTaskPlanTempRelRecord().getApqType(), request.getApqTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
+        response.setApqTypeTaskPlanTempRelRecord(dto);
+        return response;
+    }
+
+    public BaseDTO deleteApqTypeTaskPlanTempRelRecord(ApqTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        ApqTaskPlanTmplt apqTaskPlanTmplt = apqTypeDAO.getTaskPlanTmpltByPk(request.getApqTypeTaskPlanTempRelRecord().getApqTypeTaskPlanTemplatePk());
+        if (isNull(apqTaskPlanTmplt)) {
+            response.setMessage("INVALID_PROCESS_REPORT_TYPE");
+        } else {
+            apqTypeDAO.deleteObject(apqTaskPlanTmplt);
+        }
         return response;
     }
 }

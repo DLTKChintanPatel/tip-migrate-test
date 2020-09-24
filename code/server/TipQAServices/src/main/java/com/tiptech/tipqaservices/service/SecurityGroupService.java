@@ -1,4 +1,4 @@
-// LINT_TAG 7E9A8B958F6492707B229953548EA2044EAED69E9B707BFB73D5D15C6C725FBF
+// LINT_TAG 40AADBDA3E8C542B2242E018CC07D9FC4FD515C4654006F844F6A2D8D5619F17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
@@ -25,6 +26,8 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroupExt;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
+import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
@@ -35,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GSecToAmType;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GSecToApqType;
 import com.tiptech.tipqadatamodel.domain.GSecToCaType;
 import com.tiptech.tipqadatamodel.domain.GSecToChType;
 import com.tiptech.tipqadatamodel.domain.GSecToDisCdRel;
@@ -59,6 +63,9 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterUiConfigResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToApqTypeRelDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToApqTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToApqTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelSaveRequestDTO;
@@ -106,6 +113,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
@@ -162,6 +170,9 @@ public class SecurityGroupService {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private ApqTypeDAO apqTypeDAO;
 
     @Transactional
     public GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(GetItemMasterUiConfigRequestDTO req) {
@@ -244,7 +255,7 @@ public class SecurityGroupService {
     
     public void setDeafultPwadmins(CaPwadmin caPwadmin, AcPwadmin acPwadmin, ChPwadmin chPwadmin, IpPwadmin ipPwadmin, 
             NcPwadmin ncPwadmin, RiPwadmin riPwadmin, SnPwadmin snPwadmin, SpcPwadmin spcPwadmin, SfePwadmin sfePwadmin, 
-            SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin ,String securityGroup, String businessUnit) {
+            SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin, ApqPwadmin apqPwadmin, String securityGroup, String businessUnit) {
         acPwadmin.update(0, securityGroup, businessUnit, 1, "F", "F", "F", "F", "F", "F");
         chPwadmin.update(0, securityGroup, businessUnit, "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F");
         ipPwadmin.update(0, securityGroup, "F", "T", "T", "T", "T", businessUnit, "F", "F", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F", "F", "F","F");
@@ -258,7 +269,8 @@ public class SecurityGroupService {
         amPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F", "F");
         dmPwadmin.update(0, securityGroup, "T", businessUnit, "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "T", "T", "T");
         caPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
-//        tcmPwadmin.update(securityGroup, businessUnit, 3, 0, "F", "T", "T", "T");
+        //        tcmPwadmin.update(securityGroup, businessUnit, 3, 0, "F", "T", "T", "T");
+        apqPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T");
     }
     
     private void createPwadminRecords(String securityGroup, String businessUnit) throws Exception {
@@ -275,7 +287,8 @@ public class SecurityGroupService {
         TmPwadmin tmPwadmin = new TmPwadmin();
         AmPwadmin amPwadmin = new AmPwadmin();
         DmPwadmin dmPwadmin = new DmPwadmin();
-        this.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, securityGroup, businessUnit);
+        ApqPwadmin apqPwadmin = new ApqPwadmin();
+        this.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, securityGroup, businessUnit);
         securityDao.saveOrUpdate(caPwadmin);
         securityDao.saveOrUpdate(acPwadmin);
         securityDao.saveOrUpdate(chPwadmin);
@@ -289,6 +302,7 @@ public class SecurityGroupService {
         securityDao.saveOrUpdate(tmPwadmin);
         securityDao.saveOrUpdate(amPwadmin);
         securityDao.saveOrUpdate(dmPwadmin);
+        securityDao.saveOrUpdate(apqPwadmin);
     }
     
     public ObjectListResponseDTO getAllActiveTypeList(GetActiveTypeListRequestDTO request) throws ClassNotFoundException {
@@ -758,6 +772,50 @@ public class SecurityGroupService {
                 response = this.getSecToDispCdRelList(listRequest);
             }
         }
+        return response;
+    }
+
+    public SecGrpToApqTypeRelResponseDTO saveUpdateSecToApqTypeRel(SecGrpToApqTypeRelSaveRequestDTO request) {
+        Date now = dateUtils.getCurrentDBDate();
+        SecGrpToApqTypeRelResponseDTO response = new SecGrpToApqTypeRelResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        for (GSecToApqType gSecToApqType : request.getSecGrpToApqTypeRelList()) {
+            if (!request.isIsDeleting()) {
+                ApqType apqType = apqTypeDAO.getApqType(gSecToApqType.getApqType(), businessUnitList);
+                if (!isNull(apqType)) {
+                    gSecToApqType.setDateModified(now);
+                    gSecToApqType.setWhoModified(this.userInfo.getLoginId());
+                    securityDao.saveOrUpdate(gSecToApqType);
+                } else {
+                    response.setMessage("ENTER_VALID_APQ_TYPE");
+                }
+            } else {
+                securityDao.deleteObject(gSecToApqType);
+            }
+        }
+        if (StringHelper.isNullorEmpty(response.getMessage())) {
+            SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
+            listRequest.setSecurityGroup(request.getSecurityGroup());
+            listRequest.setBusinessUnit(request.getBusinessUnit());
+            response = this.getSecToApqTypeRelList(listRequest);
+        }
+        return response;
+    }
+
+    public SecGrpToApqTypeRelResponseDTO getSecToApqTypeRelList(SecGrpRelListRequestDTO request) {
+        SecGrpToApqTypeRelResponseDTO response = new SecGrpToApqTypeRelResponseDTO();
+        List<SecGrpToApqTypeRelDTO> res = new ArrayList();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GSecToApqType> secGrpToApqTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToApqType.class);
+        for (GSecToApqType gSecToApqType : secGrpToApqTypes) {
+            SecGrpToApqTypeRelDTO obj = new SecGrpToApqTypeRelDTO();
+            ApqType apqType = apqType = apqTypeDAO.getApqType(gSecToApqType.getApqType(), businessUnitList);
+            if (!isNull(apqType)) {
+                obj.setApqTypeDesc(apqType.getTypeDesc());
+                res.add(obj);
+            }
+        }
+        response.setSecurityGrpToApqTypeRelList(res);
         return response;
     }
 }
