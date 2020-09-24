@@ -1,4 +1,4 @@
-// LINT_TAG 70E175DF2B0C8252D8829687070913914E900AAECB3C1C27843F4AD62228C2A0
+// LINT_TAG 478DA8F4E097E1D5248FF79E0A50F5795D40B4F5F694BFC2E83E4D567DEE063B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3068,7 +3068,27 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.REPORTS
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  true,
+                                        "name":       lang.SKILLS_EXPIRATION,
+                                        "url":        "app.trainingmanagement.tmreports.skillsexpiration",
+                                        "parentName": "app.trainingmanagement.tmreports",
+                                        "accessType": "V"
+                                    },
+                                    {
+                                        "isVisible":  true,
+                                        "name":       lang.SKILL_LEVEL_BY_PERSONNEL,
+                                        "url":        "app.trainingmanagement.tmreports.skilllevelbypersonnel",
+                                        "parentName": "app.trainingmanagement.tmreports",
+                                        "accessType": "V"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,

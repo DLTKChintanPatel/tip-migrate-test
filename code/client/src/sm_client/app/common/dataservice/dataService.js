@@ -1,5 +1,5 @@
 
-// LINT_TAG 6633443083F0486A43198742E3BA1789D4DCF05D660DFE2A4B47B5150EE6CD8C
+// LINT_TAG AEBD84FDDDE7B712708AA5608C12F2D04F436FBDCE6AF400BE2A3A0D6F429BD1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9004,6 +9004,10 @@ class DataService {
 
     validateGtMaster(params) {
         return this.doPut('gt/validateGtMaster', params);
+    }
+
+    getSkillsExpirationReport(params) {
+        return this.doPut("tm/skillsexpiration", params, undefined, { "responseType": "arraybuffer" });
     }
 
     getTmTrainingClassHist(params) {
