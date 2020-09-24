@@ -1,0 +1,86 @@
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.advproductauality.apqList">{{vm.vari[0].ADV_PRODUCT_QUALITY}}</a>
+        </li>
+    </ul>
+</div>
+<div>
+    <h4 class="row header-contents" style="margin: 0px;">
+        <div class="hidden-xs" style="display: inline-block;">
+            <span class="left-menu-icon">
+                <img src="images/icons/adv_product_complaint.png" title="Adv Product Quality">
+            </span>
+        </div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].APQ_NUMBER}}">{{vm.vari[0].APQ_NUMBER}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.apqnumber}}">{{vm.domain.getApqRecord().apqnumber}}</div>
+        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.apqStatus]}}">{{vm.domain.getApqRecord().apqStatus}}</div>
+        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.apqWhoResp}}">{{vm.domain.getApqRecord().apqWhoResp}}</div>
+        <div class="hidden-xs" style="display: inline-block;">
+            <a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
+        </div>
+        <div class="hidden-xs" style="display: inline-block;">
+            <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
+        </div>
+        <div class="pull-right">
+            <button class="btn btn-primary" ng-disabled="vm.isEditingRecord()" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedSn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
+            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="New" ng-disabled="!vm.canCreateApqRecord()" ng-click="vm.createApqRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteApqRecord()" ng-click="vm.deleteApqRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelEnabled()" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelEnabled()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"  ng-hide="" ng-click=""><i class="fa fa-history"></i></button>
+            <button class="btn" title="Download" ng-click="vm.downloadReport()" ng-disabled=""><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        </div>
+    </h4>
+
+    <div>
+        <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignCaPrompt()" ng-disabled="" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="" ng-click="" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="" ng-click="">{{vm.vari[0].SUBSCRIPTION}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="" ng-disabled="" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
+        </div>
+    </div>
+
+    <div style="clear:both;">
+        <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+            <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.domain.getApqRecord().apqsn}}</span></p>
+            <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.domain.getApqRecord().revision}}</span></p>
+            <p>{{vm.vari[0].REVISION_LETTER}}: <span class="blue-text">{{vm.domain.getApqRecord().apqRev}}</span></p>
+            <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.domain.getApqRecord().apqStatus}}</span></p>
+            <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.domain.getApqRecord().whoModified}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy()"></i></p>
+            <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.domain.getApqRecord().dateModified}}</span></p>
+            <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.domain.getApqRecord().apqWhoResp}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></p>
+            <p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.domain.getApqRecord().apqSupplier}}</span></p>
+            <p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.domain.getApqRecord().siteCode}}</span></p>
+            <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.domain.getApqRecord().businessUnit}}</span></p>
+        </div>
+    </div>
+
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="apqList" role="presentation" ui-sref-active="active" style="max-width:7em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqlist" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].LIST}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+
+</div>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
