@@ -1,4 +1,4 @@
-// LINT_TAG 70496F89B9DD805FD75AA470BEA78C17452D5B880799422FEA6470D8A685185D
+// LINT_TAG C8FFC187281AC9117BCBC57A9833D6CC46EFBB56A7C75481B9CCE193815AAD42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -393,6 +393,7 @@ public class ApprovalGroupService {
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.SPR.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.TM.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.IP.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.APQ.toString(), new HashSet<>() );
     }
 
     public List<String> getApprovalGroupsModulePrimaryUsers ( String group, String businessUnit, String module ) {
