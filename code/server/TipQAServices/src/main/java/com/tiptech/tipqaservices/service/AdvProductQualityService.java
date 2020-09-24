@@ -1,4 +1,4 @@
-// LINT_TAG DCC544A0B341C123408E881C3899BFC5EE7AFD033A33FF648F60255A9A5CFEA7
+// LINT_TAG 930091E9B057251690D7A94B3DFB34E946CD5D53295E25338C3044D6BEC3F806
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -8,18 +8,27 @@ import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
+import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqAdditionalInfoDTO;
+import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
@@ -37,7 +46,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -93,6 +101,15 @@ public class AdvProductQualityService extends BaseDAO {
     @Autowired
     private ValidationService validationService;
 
+    @Autowired
+    private QueryService queryService;
+
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private ProjectAccess projectAccess;
+
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
@@ -105,60 +122,43 @@ public class AdvProductQualityService extends BaseDAO {
         }
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-//        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-//TODO check if special request necessary
-//        if (!qOptions.getSpecialRequests().isEmpty()) {
-//            specialHandling(qOptions);
-//        }
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
 
-        //Project access
-//        String cond = projectAccess.createProjectSQL("APQ_RECORD.APQ_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
-//        qOptions.getCriteria().add(cond);
+        String cond = projectAccess.createProjectSQL("APQ_RECORD.APQ_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
 
-        //TODO add allow deny map
-//        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-//        List<String> caTypesToView = allowDenyMap.get("CATypesView");
-//        List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
+        List<String> apqTypesToEdit = allowDenyMap.get("APQTypesEdit");
 
-        List<ApqListResultDTO> tempApqRecords = advProductQualityDAO.getApqList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, new ArrayList<>(), null, maxplus);
-        if (!tempApqRecords.isEmpty() && max > 0 && tempApqRecords.size() > max) {
+        List<ApqListResultDTO> apqRecords = advProductQualityDAO.getApqList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, apqTypesToView, qOptions, maxplus);
+        if (!apqRecords.isEmpty() && max > 0 && apqRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
         }
-//        List<ApqListResultDTO> caRecords = new ArrayList<>();
 
+        HashMap<String, String> apqTypesAvailableToViewOnly = new HashMap<>();
 
-//        HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
-//
-//        //CATypes which are available to view and/or edit
-//        for (String key : caTypesToView) {
-//            caTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
-//        }
-//
-//        //Keep CATypes which are available to view only(not available for edit)
-//        for (String key : caTypesToEdit) {
-//            caTypesAvailableToViewOnly.remove(key);    //Key and value both are same
-//        }
-//
-//        //Mark flag in read only CAs.
-//        for (CAListResultDTO caRecord : caRecords) {
-//            if (caTypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
-//                caRecord.setIsCaViewOnly(Boolean.TRUE);
-//            } else {
-//                caRecord.setIsCaViewOnly(Boolean.FALSE);
-//            }
-//        }
-
-        //Set Pwadmin object for CA in response
-        ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), ApqPwadmin.class);
-
-
-        while (max > 0 && tempApqRecords.size() > max) {
-            tempApqRecords.remove(max);
+        //ApqTypes which are available to view and/or edit
+        for (String key : apqTypesToView) {
+            apqTypesAvailableToViewOnly.put(key, key);
         }
-        response.setApqResultDTOList(tempApqRecords);
 
-        response.setApqPwadmin(apqPwAdmin);
+        //Keep ApqTypes which are available to view only(not available for edit)
+        for (String key : apqTypesToEdit) {
+            apqTypesAvailableToViewOnly.remove(key);
+        }
+
+        //Mark flag in read only APQs.
+        for (ApqListResultDTO apqRecord : apqRecords) {
+            if (apqTypesAvailableToViewOnly.containsKey(apqRecord.getApqType())) {
+                apqRecord.setApqViewOnly(Boolean.TRUE);
+            } else {
+                apqRecord.setApqViewOnly(Boolean.FALSE);
+            }
+        }
+
+        response.setApqResultDTOList(apqRecords);
 
         return response;
     }
@@ -421,6 +421,48 @@ public class AdvProductQualityService extends BaseDAO {
         apqRecord.setWhoModified(loginId);
         apqRecord.setDateModified(dateNow);
         apqRecord.setRevision(apqRecord.getRevision() + 1);
+    }
+
+    public AdvProductQualityResponseDTO getAdvProductQualityData(AdvProductQualityRequestDTO request) {
+        AdvProductQualityResponseDTO response = new AdvProductQualityResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(request.getApqsn(), request.getBusinessUnit());
+        ApqTypeHist apqType = null;
+        ApqAdditionalInfoDTO additionalInfoDTO = new ApqAdditionalInfoDTO();
+        Boolean isApqViewOnly = true;
+        if (!isNull(apqRecord)) {
+            apqType = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
+            if (!isNull(apqRecord.getApqPn())) {
+                GItemMaster gItem = itemDAO.getItemMaster(apqRecord.getApqPn(), businessUnitList);
+                if (gItem != null) {
+                    additionalInfoDTO.setPartDescription(gItem.getPartDesc());
+                }
+            }
+            if (!isNull(apqType)) {
+                Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+                List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
+                List<String> apqTypesToEdit = allowDenyMap.get("APQTypesEdit");
+                if (apqTypesToView.contains(apqType.getType()) && !apqTypesToEdit.contains(apqType.getType())) {
+                    isApqViewOnly = true;
+                } else {
+                    isApqViewOnly = false;
+                }
+            }
+        }
+
+        response.setApqRecord(apqRecord);
+        response.setApqType(apqType);
+        response.setAdditionalInfo(additionalInfoDTO);
+        response.setApqViewOnly(isApqViewOnly);
+
+        return response;
+    }
+
+    public ApqAuxiliaryDataResponseDTO getApqAuxiliaryData(BaseRequestDTO request) throws Exception {
+        ApqAuxiliaryDataResponseDTO response = new ApqAuxiliaryDataResponseDTO();
+        ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), ApqPwadmin.class);
+        response.setApqPwadmin(apqPwAdmin);
+        return response;
     }
 
 }
