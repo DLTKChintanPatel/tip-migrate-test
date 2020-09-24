@@ -588,10 +588,10 @@
                 </div>   
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VALIDATE}}">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VALIDATE_ALPHA_NUMERIC}}">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-disabled="vm.isScreenReadOnly || vm.critRecord.toleranceType != 'A'" ng-change="vm.dataChanged()"
-                                ng-model="vm.critRecord.validateAlphanumVal" name="none" autocomplete="off"/>{{vm.vari[0].VALIDATE }}
+                                ng-model="vm.critRecord.validateAlphanumVal" name="none" autocomplete="off"/>{{vm.vari[0].VALIDATE_ALPHA_NUMERIC}}
                         </label>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
