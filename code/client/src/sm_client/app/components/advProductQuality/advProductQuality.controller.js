@@ -1,5 +1,5 @@
-// LINT_TAG CAEE0EF36103F352D362BA626DE694480732F1FC429884DC0F0DC7402A30C330
-import lodash from 'lodash';
+// LINT_TAG A559F2FB378079F08473B91DFA4A5A26DDB513A747B9618D0023432F12721C60
+
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 class AdvProductQualityController extends ComponentController {
@@ -7,29 +7,40 @@ class AdvProductQualityController extends ComponentController {
         super( name, dataService, $state, $q, $scope, advProductQualityDomain);
         this.domain = advProductQualityDomain;
         this.dataService = dataService;
+        this.scope = $scope;
         this.vari = this.dataService.returnLanguage();
-        this.domain.userHasEditAccess = true; //TODO
         this.advProductQualityService = advProductQualityService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.findFormLoaded = {};
+        this.userData = this.dataService.getUser().getUserData();
+        this.getApqAuxiliaryData();
     }
 
     drilldownAssignedTo() {
-        //ToDO
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.domain.getApqRecord().apqWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
+    }
+
+    drilldownRevisedBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.domain.getApqRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     isEditingRecord() {
         //ToDO
-        return true;
+        return false;
     }
 
     allowPrev() {
-        //ToDO
-        return true;
+        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentApqRecordIndex > 0 );
     }
 
     allowNext() {
-        //ToDO
-        return true;
+        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentApqRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
     }
 
     canCreateApqRecord() {
@@ -47,20 +58,20 @@ class AdvProductQualityController extends ComponentController {
         return true;
     }
 
-    firstRecord() {
-        //ToDO
+    prevRecord () {
+        this.navigateApqRecord ( -1 );
     }
 
-    prevRecord() {
-        //ToDO
+    nextRecord () {
+        this.navigateApqRecord ( 1 );
     }
 
-    nextRecord() {
-        //ToDO
+    firstRecord () {
+        this.navigateApqRecord ( 0 );
     }
 
-    lastRecord() {
-        //ToDO
+    lastRecord () {
+        this.navigateApqRecord( this.domain.currentGridResults.length );
     }
 
     createApqRecord() {
@@ -81,6 +92,82 @@ class AdvProductQualityController extends ComponentController {
 
     downloadReport() {
         //ToDO
+    }
+
+    navigateApqRecord ( indexMove ) {
+        if ( this.domain.currentGridResults ) {
+            if ( indexMove == 0 ) {
+                this.selectApqGridRow( 0 );
+            } else if ( indexMove >= this.domain.currentGridResults.length - 1 ) {
+                this.selectApqGridRow( this.domain.currentGridResults.length - 1 );
+            } else {
+                this.selectApqGridRow( this.domain.currentApqRecordIndex + indexMove );
+            }
+        }
+    }
+
+    selectApqGridRow ( index ) {
+        if ( index > -1 ) {
+            if ( this.domain.getApqRecord() && this.domain.getApqRecord().apqsn > 0 ) {
+                // todo
+                // this.unlockApq( this.domain.getApqRecord().apqsn );
+            }
+
+            this.domain.currentApqRecordIndex = index;
+            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentApqRecordIndex] );
+        }
+    }
+
+    setCurrentRecord ( record ) {
+        this.domain.selectedApqListRow = record;
+        this.domain.setApqData({});
+        this.getApqData( record )
+            .then( data => {
+                if ( data.message ) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if ( data.apqRecord ) {
+                    this.domain.setApqData(data);
+                    this.scope.$broadcast( 'APQ_RECORD_CHANGED' );
+                }
+            } );
+    }
+
+    showMessageBox(message, option) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    }
+
+    getApqData(record) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "apqsn":        record.apqsn,
+        };
+        return this.advProductQualityService.getApqData( params ).then( result => result );
+    }
+
+    navigateToIdentification () {
+        // TODO
+        // this.$state.go( 'app.correctiveaction.caidentification', {} );
+    }
+
+    getApqAuxiliaryData () {
+        if ( this.objectIsEmpty(this.domain.apqPwadmin) ) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.advProductQualityService.getApqAuxiliaryData(params)
+                .then(data => {
+                    if (data.message) {
+                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.apqPwadmin) {
+                            this.domain.apqPwadmin = data.apqPwadmin;
+                            this.scope.$broadcast( 'APQPWADMIN_LOADED' );
+                        }
+                    }
+                });
+        } else {
+            this.scope.$broadcast( 'APQPWADMIN_LOADED' );
+        }
     }
 
     isWebAdminAndFromUiConfig() {

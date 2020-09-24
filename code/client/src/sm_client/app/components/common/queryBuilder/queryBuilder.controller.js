@@ -1,4 +1,4 @@
-// LINT_TAG 157872FD6987A8B1A0EB8D514A9FCABEFD21511EC5017C35CC0422255975965
+// LINT_TAG D1181FF0EA25511A4E0E8DDE82523E3A29C6097021237A5F01BB98CD13591E03
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -29,6 +29,7 @@ import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCent
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openDMCategoryFindForm } from '../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
 import { openkeywordFindForm } from '../../common/keywordFindForm/keywordFindForm.controller';
+import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 
 // var qbContext;
 var qbc;
@@ -2509,6 +2510,28 @@ class QueryBuilderController extends ComponentController {
     moveToQueryTab(event) {
         this.buildFindElements();
         openQueryTab(event, 'queryFind');
+    }
+
+    productSubGroupFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.productSubGroup = true;
+        qbc.$timeout( () => {
+            angular.element( '#productSubGroupQuery' ).modal( 'show' );
+            openProductSubGroupFindForm(qbc, multi);
+        });
+    }
+
+    productSubGroupFindFormGridClickOK(rows) {
+        angular.element( '#productSubGroupQuery' ).modal( 'hide' );
+        let res = rows.map(item => {
+            return item.productSubGroup;
+        }).join();
+        qbc.setFindValue(res);
+    }
+    productSubGroupFindFormClickCancel() {
+        angular.element( '#productSubGroupQuery' ).modal( 'hide' );
+        qbc.landCancel();
     }
 }
 

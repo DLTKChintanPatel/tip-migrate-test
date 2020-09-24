@@ -1,5 +1,5 @@
 
-// LINT_TAG 53A8D1AD8D587EB8C067ED42BE7679672656B8E0C103DAD603E42E02B51514FE
+// LINT_TAG 997CFA102C70E98186C977EE68E6F4FC5700FC1E7ED4DE92B25A37540B3ED34
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9092,6 +9092,14 @@ class DataService {
 
     deleteApqTypeTaskPlanTempRelRecord(params) {
         return this.doPut('apq/deleteApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    getApqData(params) {
+        return this.doPut('apq/getApqData', params);
+    }
+
+    getApqAuxiliaryData(params) {
+        return this.doPut('apq/getApqAuxiliaryData', params);
     }
 
     static factory($q, $http, restService) {

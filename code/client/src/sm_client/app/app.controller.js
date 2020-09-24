@@ -1,4 +1,4 @@
-// LINT_TAG 2AD9DCE5088E53E86465A0A3308CD9DEC5BD04AC1622D684FCE39DF99A42CC3B
+// LINT_TAG FFEBBCF7F7C814C788040B22D12ACC32FA1BE6EAEFDB45B8F755856C6666AEFB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5213,11 +5213,12 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  true, //this.userCanViewPage('APQAccessKey'),
+                                        "isVisible":  this.userCanViewPage('APQfrmApqProcess1075'),
                                         "name":       lang.ADV_PRODUCT_QUALITY,
                                         "url":        "app.advproductquality.apqlist",
                                         "parentName": "app.advproductquality",
-                                        "accessType": "E"
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqProcess1075 ? this.userData.menuAccessMap.APQfrmApqProcess1075.accessType : "N",
+                                        "module":     "APQ"
                                     }
                                 ]
                             }

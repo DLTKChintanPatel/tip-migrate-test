@@ -1,9 +1,17 @@
-// LINT_TAG 3C1F62755773A10E54F58F30770946308BA49ACFF03B5DB3F7D78CB8E94FFFD2
+// LINT_TAG AAA3D6B9A77EF9E566BAECD78D74390F44037919EB94D55313D16CB26F008BB
 'use strict';
 
 class AdvProductQualityService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    getApqData ( params ) {
+        return this.dataService.getApqData( params ).then( result => result.data );
+    }
+
+    getApqAuxiliaryData ( params ) {
+        return this.dataService.getApqAuxiliaryData( params ).then( result => result.data );
     }
 
     getAllCustomElements(params) {

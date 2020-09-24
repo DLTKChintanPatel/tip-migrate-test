@@ -17,13 +17,13 @@
             </span>
         </div>
         <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].APQ_NUMBER}}">{{vm.vari[0].APQ_NUMBER}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.apqnumber}}">{{vm.apqnumber}}</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.apqnumber}}">{{vm.domain.getApqRecord().apqnumber}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
         <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.apqStatus]}}">{{vm.apqStatus}}</div>
+        <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.apqStatus]}}">{{vm.domain.getApqRecord().apqStatus}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
         <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.apqWhoResp}}">{{vm.apqWhoResp}}</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.apqWhoResp}}">{{vm.domain.getApqRecord().apqWhoResp}}</div>
         <div class="hidden-xs" style="display: inline-block;">
             <a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
         </div>
@@ -42,7 +42,6 @@
             <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelEnabled()" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelEnabled()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"  ng-hide="" ng-click=""><i class="fa fa-history"></i></button>
-            <!-- <button class="btn" title="Download" ng-click="vm.downloadReport()" ng-disabled="vm.domain.getCaPwadmin().alwProcessRptPrint != 'T'"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
             <button class="btn" title="Download" ng-click="vm.downloadReport()" ng-disabled=""><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
@@ -58,26 +57,24 @@
 
     <div style="clear:both;">
         <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-            <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.apqsn}}</span></p>
-            <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span></p>
-            <p>{{vm.vari[0].REVISION_LETTER}}: <span class="blue-text">{{vm.apqRev}}</span></p>
-            <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.apqStatus}}</span></p>
-            <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy()"></i></p>
-            <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateModified}}</span></p>
-            <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.apqWhoResp}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></p>
-            <p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.apqSupplier}}</span></p>
-            <p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span></p>
-            <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span></p>
-            <p>{{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span></p>
+            <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.domain.getApqRecord().apqsn}}</span></p>
+            <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.domain.getApqRecord().revision}}</span></p>
+            <p>{{vm.vari[0].REVISION_LETTER}}: <span class="blue-text">{{vm.domain.getApqRecord().apqRev}}</span></p>
+            <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.domain.getApqRecord().apqStatus}}</span></p>
+            <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.domain.getApqRecord().whoModified}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy()"></i></p>
+            <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.domain.getApqRecord().dateModified}}</span></p>
+            <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.domain.getApqRecord().apqWhoResp}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></p>
+            <p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.domain.getApqRecord().apqSupplier}}</span></p>
+            <p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.domain.getApqRecord().siteCode}}</span></p>
+            <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.domain.getApqRecord().businessUnit}}</span></p>
         </div>
     </div>
 
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="apqList" role="presentation" ui-sref-active="active" style="max-width:7em">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqlist" 
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].LIST}}
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.advproductquality.apqlist" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].LIST}}
                 </a>
             </li>
             <li id="apqIdentification" role="presentation" ui-sref-active="active" style="max-width:10em">
@@ -103,3 +100,5 @@
     </div>
 
 </div>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
