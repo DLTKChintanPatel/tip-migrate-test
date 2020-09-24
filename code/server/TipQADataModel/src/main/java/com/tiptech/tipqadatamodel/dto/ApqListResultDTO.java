@@ -1,4 +1,4 @@
-// LINT_TAG A6279F23D9EB7CF9BBE97D08BA2F369C4AEA363EFBD223132DE43A8F14B079F
+// LINT_TAG F16FCF6F025C01A4712B1699998B48C996A9A35384985079FB370584A7909C91
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
@@ -14,9 +14,11 @@ public class ApqListResultDTO extends ApqRecord {
     private String partDescription;
     private String customerName;
     private String supplierName;
+    private Boolean isApqViewOnly;
 
     public ApqListResultDTO(Object [] item) {
         int index = 0;
+        this.setApqsn(((BigDecimal) item[index++]).longValue());
         this.setApqnumber((String) item[index++]);
         this.setApqStatus((String) item[index++]);
         this.setApqSummary((String) item[index++]);
@@ -38,9 +40,9 @@ public class ApqListResultDTO extends ApqRecord {
         this.setSiteCode((String) item[index++]);
         this.setApqSupPn((String) item[index++]);
         this.setApqPo((String) item[index++]);
-        this.setApqLn((item[13] != null) ? ((BigDecimal) item[13]).longValue() : null);
+        this.setApqLn((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
         index++;
-        this.setReleaseNum((item[13] != null) ? ((BigDecimal) item[13]).longValue() : null);
+        this.setReleaseNum((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
         index++;
         this.setApqDrawNum((String) item[index++]);
         this.setApqDrawRev((String) item[index++]);
@@ -58,10 +60,9 @@ public class ApqListResultDTO extends ApqRecord {
         this.setLastEscLoginid((String) item[index++]);
         this.setApqRev((String) item[index++]);
         this.setApqType((String) item[index++]);
-        this.setTypeRev((item[index] != null) ? ((BigDecimal) item[13]).longValue() : null);
+        this.setTypeRev((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
         index++;
-        this.setRevision(((BigDecimal) item[index]).longValue());
-        index++;
+        this.setRevision(((BigDecimal) item[index++]).longValue());
         this.setWhoModified((String) item[index++]);
         this.setDateModified((Date) item[index++]);
         this.setBusinessUnit((String) item[index++]);
@@ -105,5 +106,13 @@ public class ApqListResultDTO extends ApqRecord {
 
     public void setSupplierName(String supplierName) {
         this.supplierName = supplierName;
+    }
+
+    public Boolean getApqViewOnly() {
+        return isApqViewOnly;
+    }
+
+    public void setApqViewOnly(Boolean apqViewOnly) {
+        isApqViewOnly = apqViewOnly;
     }
 }
