@@ -260,4 +260,11 @@ public class ApqTypeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "apqTaskPlanTmpltPk", apqTaskPlanTmpltPk));
         return querySingle(ApqTaskPlanTmplt.class, conditions);
     }
+
+    public List<ApqType> getApqTypeList(List<String> apqTypes, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "type", apqTypes));
+        return queryList(ApqType.class, conditions);
+    }
 }
