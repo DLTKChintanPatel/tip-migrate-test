@@ -1,10 +1,11 @@
-// LINT_TAG 886526477DE33ADAB0771B70A8F22273060DC6F1070501F78AB9FF7D65FC5BDA
+// LINT_TAG 9AA8D420B52ADCBF044D5A8453899B9E890A059BA0FF03174CF5104F54FBA025
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import ipTypeParamsUiConfigIdent from './ipTypeParamsUiConfigIdent/ipTypeParamsUiConfigIdent';
+import ipTypeParamsUiConfigCreate from './ipTypeParamsUiConfigCreate/ipTypeParamsUiConfigCreate';
 import template from './ipTypeParamsUiConfig.html!text';
 import controller from '../ipTypeParamsState.controller';
 
@@ -22,7 +23,8 @@ let ipTypeParamsUiConfigComponent = function() {
 let iptypeparamsuiconfig = angular.module( 'iptypeparamsuiconfig', [
     'ui.router',
     'ui.bootstrap',
-    ipTypeParamsUiConfigIdent.name
+    ipTypeParamsUiConfigIdent.name,
+    ipTypeParamsUiConfigCreate.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
