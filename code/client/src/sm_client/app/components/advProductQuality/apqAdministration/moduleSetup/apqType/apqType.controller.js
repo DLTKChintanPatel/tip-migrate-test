@@ -1,6 +1,7 @@
-// LINT_TAG 7270D766772B6097D0F733A75DADC521DEE40877F00208C8C83208F233D8AEE0
+// LINT_TAG 7A231FA13E9E0D2D98563AB92B6915090D5C4547CB98E3283B838F11D2882686
 'use strict';
 
+import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
 
 class ApqTypeController extends ComponentController {
@@ -30,19 +31,13 @@ class ApqTypeController extends ComponentController {
     }
 
     setScreenReadOnly() {
-        // TODO: add read only logic
-
-        // if (this.userData.menuAccessMap.CAfrmapqType416 && this.userData.menuAccessMap.CAfrmapqType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-        //     if (!this.domain.showHistory) {
-        //         this.domain.isScreenReadOnly = false;
-        //     } else {
-        //         this.domain.isScreenReadOnly = true;
-        //     }
-        //     this.domain.savedIsScreenReadOnly = false;
-        // } else {
-        //     this.domain.isScreenReadOnly = true;
-        //     this.domain.savedIsScreenReadOnly = true;
-        // }
+        if (this.userData.menuAccessMap.APQfrmApqType1080 && this.userData.menuAccessMap.APQfrmApqType1080.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            this.domain.isScreenReadOnly = this.domain.showHistory;
+            this.domain.savedIsScreenReadOnly = false;
+        } else {
+            this.domain.isScreenReadOnly = true;
+            this.domain.savedIsScreenReadOnly = true;
+        }
     }
 
     setRecord(record) {
@@ -196,15 +191,11 @@ class ApqTypeController extends ComponentController {
     }
 
     convertDataForUi(item) {
-        for (let prop in this.domain.dataToConvert) {
-            item[prop] = item[prop] == "T" ? true : false;
-        }
+        this.domain.dataToConvert.forEach(x => item[x] = item[x] == "T");
     }
 
     convertDataForServer(item) {
-        for (let prop in this.domain.dataToConvert) {
-            item[prop] = item[prop] ? "T" : "F";
-        }
+        this.domain.dataToConvert.forEach(x => item[x] = item[x] ? "T" : "F");
     }
 
     cancelChanges() {
@@ -364,38 +355,37 @@ class ApqTypeController extends ComponentController {
         });
     }
 
-    // checkShouldPreventStateChange() {
-    //     let shouldPreventStateChange = false;
-    //     let goingToState = super.getGoingToState();
-    //     let relationTabList = [ 'caTypeRelApprovalGroup', 'caTypeRelCategoryCode', 'caTypeRelCauseCode', 'caTypeRelCorrectiveAction', 'caTypeRelDefectLocation', 'caTypeRelFactoryCode', 'caTypeRelProcessCode', 'caTypeRelTaskPlanTemplate', 'caTypeRelStandardText' ];
-    //     let caTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'caTypeComments', 'codeUsage', 'caPopup', 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
-    //     if (relationTabList.indexOf(this.name) != -1) {
-    //         shouldPreventStateChange = this.domain.relationDataEdited;
-    //     } else if (caTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-    //         let allowedState = [ 'app.catype.activation', 'app.catype.integration', 'app.catype.codeusage', 'app.catype.capopup', 'app.catype.escalation', 'app.catype.validation', 'app.catype.voidrevisionreassignment', 'app.catype.catypecomments' ];
-    //         shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-    //     }
-    //     return shouldPreventStateChange;
-    // }
+    checkShouldPreventStateChange() {
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let relationTabList = [ 'apqTypeRelApprovalGroup', 'apqTypeRelProcessReport', 'apqTypeRelTaskPlanTemplate' ];
+        let apqTypeTabListWithoutListAndUiConfigTab = [ 'apqTypeActivation', 'apqTypeComments', 'apqEscalation', 'apqTypeVoidRevisionReassignment' ];
+        if (relationTabList.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.relationDataEdited;
+        } else if (apqTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            let allowedState = [ 'app.apqtype.apqtypeactivation', 'app.apqtype.apqtypenotifications.apqescalation', 'app.apqtype.apqtypevoidrevisionreassignment', 'app.apqtype.apqtypecomments' ];
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
 
-    // cleanup ( eventType, event ) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange": {
-    //             super.cleanup();
-    //             $log.info( "goingtostate=", super.getGoingToState() );
-    //             let shouldPreventStateChange = this.checkShouldPreventStateChange();
-    //             if (shouldPreventStateChange) {
-    //                 event.preventDefault();
-    //                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             }
-    //             doLogout = false; }
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
+    cleanup (eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        let doLogout = true;
+        switch (eventType) {
+            case "stateChange": {
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false; }
+                break;
+        }
+        return doLogout;
+    }
 }
 
 export default ApqTypeController;

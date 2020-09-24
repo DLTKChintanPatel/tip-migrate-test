@@ -1,4 +1,4 @@
-// LINT_TAG 1124563C20C062F514091E65076FBF348EA8636904BC9BD9356A490AE3E8176F
+// LINT_TAG B0F3E77109A5D3524E0199CE8514A24693DDDFF6EE95AB343D90DF49E99FB208
 'use strict';
 
 import $log from 'hlog';
@@ -30,11 +30,7 @@ class ApqTypeRelTaskPlanTemplateController extends ApqTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = this.enums.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER;
         this.apqTypeRelTaskPlanTemplateGenericName = this.enums.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME;
-        // if (this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160 && this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType == 'E') {
-        //     this.relationIsScreenReadOnly = false;
-        // } else {
-        //     this.relationIsScreenReadOnly = true;
-        // }
+        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
         this.loadGridData();
 
         this.scope.$on('APQ_TYPE_RECORD_CHANGED', function(event, arg) {
@@ -51,8 +47,7 @@ class ApqTypeRelTaskPlanTemplateController extends ApqTypeController {
             };
             this.apqTypeRelTaskPlanTemplateService.getApqTypeTaskPlanTempRelList(params).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.apqTypeTaskPlanTempRelList != null) {
                         this.gridData = data.apqTypeTaskPlanTempRelList;
@@ -251,15 +246,13 @@ class ApqTypeRelTaskPlanTemplateController extends ApqTypeController {
 
     saveRelationChanges() {
         let params = {
-            "apqTypeTaskPlanTempRelRecord": this.selectedRelation,
-            "isNew":                        this.isCreatingNewRelation
+            "apqTypeTaskPlanTempRelRecord": this.selectedRelation
         };
 
         if (params.apqTypeTaskPlanTempRelRecord.templateName) {
             this.apqTypeRelTaskPlanTemplateService.updateSaveApqTypeTaskPlanTempRelRecord(params).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
@@ -284,14 +277,11 @@ class ApqTypeRelTaskPlanTemplateController extends ApqTypeController {
 
     deleteRelation() {
         let params = {
-            "apqType":      this.selectedRelation.apqType,
-            "templateName": this.selectedRelation.templateName,
-            "businessUnit": this.selectedRelation.businessUnit
+            "apqTypeTaskPlanTempRelRecord": this.selectedRelation
         };
         this.apqTypeRelTaskPlanTemplateService.deleteApqTypeTaskPlanTempRelRecord(params).then(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }

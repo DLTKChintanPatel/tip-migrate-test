@@ -1,4 +1,4 @@
-// LINT_TAG 6A40632ADC347D649DD7599F25379F02FF7459D7FCE0A68486EEEAAF552ADD03
+// LINT_TAG 14B2ABCA5E72FE07E3CF670C14A14DCEA7C61EF2B462D32DECA69F21E2E7134E
 'use strict';
 
 class genericNotificationTemplateService {
@@ -199,7 +199,15 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'Owner', 'displayValue': 'Owner' },
                 { 'displayKey': 'Date Due', 'displayValue': 'Date Due' },
                 { 'displayKey': 'Date Extended', 'displayValue': 'Date Extended' },
-                { 'displayKey': 'Category Code', 'displayValue': 'Category Code' }
+                { 'displayKey': 'Date Modified', 'displayValue': 'Date Modified' },
+                { 'displayKey': 'Who Modified', 'displayValue': 'Who Modified' },
+                { 'displayKey': 'Who Modified Details', 'displayValue': 'Who Modified Details' },
+                { 'displayKey': 'APQ Who Resp', 'displayValue': 'APQ Who Resp' },
+                { 'displayKey': 'APQ Who Resp Details', 'displayValue': 'APQ Who Resp Details' },
+                { 'displayKey': 'Record Link', 'displayValue': 'Record Link' },
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
+                { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
+                { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' }
             ];
         }
         return [];
