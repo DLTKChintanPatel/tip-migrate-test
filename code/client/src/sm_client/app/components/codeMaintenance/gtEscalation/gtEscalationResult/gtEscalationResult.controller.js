@@ -363,10 +363,9 @@ class gtEscalationResultController extends gtEscalationController {
                     if (options.data.escPmLoginid) {
                         container.append(`${options.data.escPmLoginid} `);
                     }
-                    
-                    container.append($compile(`<i class="fa fa-ellipsis-v cell-findform"
-                    style="pointer-events: auto;cursor:pointer; margin-left: 80%;" ng-click="vm.openLoginIdFindFormPm(${options.rowIndex})"></i>`)($scope));
-                    // container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindFormGrid(${options.rowIndex})"></i>`)($scope));
+                    if (this.gridCanEdit) {
+                        container.append($compile(`<i class="fa fa-ellipsis-v cell-findform" style="pointer-events: auto;cursor:pointer; margin-left: 80%;" ng-click="vm.openLoginIdFindFormPm(${options.rowIndex})"></i>`)($scope));
+                    }
                 },
             },
         ];
