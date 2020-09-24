@@ -47,8 +47,8 @@ public class IpTypeDAO {
                 session.save( ipType );
             }
             else{
-                session.update( ipType );
-                //session.save( oldIpType );
+                session.save( ipType );
+                session.update( oldIpType );
             }
             tx.commit();
             session.close();
@@ -58,25 +58,6 @@ public class IpTypeDAO {
             }
             session.close();
             throw e;
-        }
-        if(!isNew && !isDelete) {
-            tx = null;
-            session = sessionFactory.openSession();
-            try {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
-
-                session.save(oldIpType);
-
-                tx.commit();
-                session.close();
-            } catch (Exception e) {
-                if (tx != null) {
-                    tx.rollback();
-                }
-                session.close();
-                throw e;
-            }
         }
     }
     
