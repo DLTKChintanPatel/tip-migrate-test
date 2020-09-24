@@ -1,4 +1,4 @@
-// LINT_TAG F7AF26FF8D40C783CB97A6B6CC44D5B1E61E4EC1B72AB4A6A043B23349AF88E5
+// LINT_TAG CA8731E1747EE6DA7957A8D01D45D98EE809E603CCF14A6825B30300F0FA43B8
 
 'use strict';
 import angular from 'angular';
@@ -22,6 +22,7 @@ import gageAndToolModule from '../../../common/moduleSetup/gageAndToolModule/gag
 import shopFloorExecutionModule from '../../../common/moduleSetup/shopFloorExecutionModule/shopFloorExecutionModule';
 import temperatureControlledInventoryModule from '../../../common/moduleSetup/temperatureControlledInventoryModule/temperatureControlledInventoryModule';
 import masterDataModule from '../../../common/moduleSetup/masterDataModule/masterDataModule';
+import advProductQualityModule from '../../../common/moduleSetup/advProductQualityModule/advProductQualityModule';
 
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
@@ -31,33 +32,34 @@ import 'angular-ui-sortable';
 // import Grid from '../../grid/grid';
 
 let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
-        'ui.router',
-        'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable',
-        accessControlModule.name,
-        nonConformanceModule.name,
-        receivingInspectionModule.name,
-        correctiveActionModule.name,
-        complaintHandlingModule.name,
-        auditManagementModule.name,
-        documentManagementModule.name,
-	    supplierRatingModule.name,
-        trainingManagementModule.name,
-        serialNumberModule.name,
-        inProcessInspectionModule.name,
-        statisticalProcessControlModule.name,
-        gageAndToolModule.name,
-        shopFloorExecutionModule.name,
-        temperatureControlledInventoryModule.name,
-        masterDataModule.name
-    ])
+    'ui.router',
+    'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable',
+    accessControlModule.name,
+    nonConformanceModule.name,
+    receivingInspectionModule.name,
+    correctiveActionModule.name,
+    complaintHandlingModule.name,
+    auditManagementModule.name,
+    documentManagementModule.name,
+    supplierRatingModule.name,
+    trainingManagementModule.name,
+    serialNumberModule.name,
+    inProcessInspectionModule.name,
+    statisticalProcessControlModule.name,
+    gageAndToolModule.name,
+    shopFloorExecutionModule.name,
+    temperatureControlledInventoryModule.name,
+    masterDataModule.name,
+    advProductQualityModule.name
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.accesscontrol.menuitemaccess.menuitemaccessdetails', {
-                url: '/menuitemaccessdetails',
-                abstract: false,
-                template: '<menuitemaccessdetails></menuitemaccessdetails>'
+                "url":      '/menuitemaccessdetails',
+                "abstract": false,
+                "template": '<menuitemaccessdetails></menuitemaccessdetails>'
             });
     })
     .directive('menuitemaccessdetails', menuItemAccessDetailsComponent)

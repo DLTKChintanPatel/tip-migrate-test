@@ -18,7 +18,7 @@ let gtescalationresult = angular.module( 'gtescalationresult', [
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state( 'app.gtescalation.gtescalationform', {
+            .state( 'app.gtescalation.gtescalationresult', {
                 //"abstract": true,
                 "url":      '/gtescalationresult',
                 "template": '<gtescalationresult></gtescalationresult>'
