@@ -1,4 +1,4 @@
-// LINT_TAG EBCC98C3BE4B43C4997BCD0284A2848D7030AA3B4822A7379CD444BD8D1FF929
+// LINT_TAG 9DB9F59B059CA39C052372318D661E98E4B96E6BD9431A2D11975F4398ACF4CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -282,12 +282,12 @@ public class SupplierPerformanceService {
             for (SpSupplierSearch spSupplierSearch : suppliers) {
                 try {
                     GVendor gVendor = gVendorDAO.getGVendor(spSupplierSearch.getSupplier(), request.getBusinessUnit());
-                    logger.debug(String.format("Supplier: %s; SR Category: %s", spSupplierSearch.getSupplier(), gVendor != null ? gVendor.getSrCategory() : "ERROR : G VENDOR IS NULL"));
-                    if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
-                        agentLog.addAgentLogDetails(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("Processing %s; SR Category: %s", spSupplierSearch.formatString(), gVendor != null ? gVendor.getSrCategory() : "ERROR : G VENDOR IS NULL"), logs);
-                    }
                     if(isNull(gVendor)) {
                         continue;
+                    }
+                    logger.debug(String.format("Supplier: %s; SR Category: %s", spSupplierSearch.getSupplier(), gVendor != null ? gVendor.getSrCategory() : "ERROR : G VENDOR IS NULL"));
+                    if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
+                        agentLog.addAgentLogDetails(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("Processing %s; SR Category: %s", spSupplierSearch.formatString(), gVendor.getSrCategory()), logs);
                     }
                     /* Filter to fetch the desired srSetup */
                     SrSetup srSetup = srSetupList.stream().filter(setup ->

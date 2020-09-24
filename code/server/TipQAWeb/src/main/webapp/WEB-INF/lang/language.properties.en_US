@@ -9812,3 +9812,6 @@ APPLIES_TO_APQ = Applies To APQ
 APQ_MODULE = APQ
 PRIMARY_APQ_EMAIL_RECIPIENT = Primary APQ Email Recipient
 USE_FOR_APQ_ESCALATION = Use for APQ Escalation
+PREVENTIVE_MAINTENANCE_TYPE = Preventive Maintenance Type		
+DATE_NEXT_PM_ESC_DUE = Date Next PM Escalation Due
+LAST_PM_ESC_ID = Last PM Escalation ID
