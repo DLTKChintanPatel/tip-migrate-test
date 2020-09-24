@@ -1,6 +1,4 @@
-package com.tiptech.tipqadatamodel.domain;
-
-
+package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
