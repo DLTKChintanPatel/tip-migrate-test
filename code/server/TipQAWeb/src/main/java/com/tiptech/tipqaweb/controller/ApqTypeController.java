@@ -1,4 +1,5 @@
-// LINT_TAG 5835A98D137E328A96A0529151DEEAD3F504864CD411D761B1816D5A90935EB6
+// LINT_TAG 7252736B80E4CEA3C97B1F816E6E78D2C34592F3B6BBDEEE6CFDF9661A5B7A09
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    // LINT_TAG 5835A98D137E328A96A0529151DEEAD3F504864CD411D761B1816D5A90935EB6
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportListResponseDTO;
@@ -43,6 +44,22 @@ public class ApqTypeController {
         try {
             if (request != null && request.validate()) {
                 response = apqTypeService.getApqTypeList(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/getApqTypesToCreate", method = RequestMethod.PUT)
+    public ApqTypeResponseDTO getApqTypesToCreate(@RequestBody BaseRequestDTO request) {
+        ApqTypeResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = apqTypeService.getApqTypesToCreate(request);
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);

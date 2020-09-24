@@ -1,7 +1,8 @@
-// LINT_TAG FAB4856DBE65CAD100C0E7987425BD71AF76ED09F8616E49B549DC462CCF4D7C
+// LINT_TAG CEC257B1BAFEFA8C519712ECE317F12EEC787D724354C51F65326F3783916358
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
@@ -12,18 +13,18 @@ import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelSaveUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTypeTaskPlanTempRelUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.dto.ApqTypeApprGroupRelDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeHistListResponseDTO;
-import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelListResponseDTO;
@@ -37,6 +38,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+
 import static java.util.Objects.isNull;
 
 @Service(value = "ApqTypeService")
@@ -60,6 +63,9 @@ public class ApqTypeService {
     @Autowired
     private MemoService memoService;
 
+    @Autowired
+    private SecurityDAO securityDAO;
+
     public ApqTypeResponseDTO getApqTypeList(BaseRequestDTO request) {
         ApqTypeResponseDTO response = new ApqTypeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
@@ -67,6 +73,23 @@ public class ApqTypeService {
         response.setApqTypeList(apqTypeList);
         return response;
     }
+
+    public ApqTypeResponseDTO getApqTypesToCreate(BaseRequestDTO request) {
+        ApqTypeResponseDTO response = new ApqTypeResponseDTO();
+
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        List<String> apqTypesCreate = securityDAO.getUserAPQTypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        //Update the allow deny map in userInfo
+        allowDenyMap.put("APQTypesCreate", apqTypesCreate);
+
+        List<ApqType> apqTypes = apqTypeDAO.getApqTypeList(apqTypesCreate, request.getBusinessUnit());
+        response.setApqTypeList(apqTypes);
+        return response;
+    }
+
 
     public ApqTypeHistListResponseDTO getApqTypeHistList(ApqTypeRequestDTO request) {
         ApqTypeHistListResponseDTO response = new ApqTypeHistListResponseDTO();
