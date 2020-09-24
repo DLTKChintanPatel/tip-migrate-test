@@ -15,7 +15,7 @@ class GTEscalationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if (this.userData.menuAccessMap.NCfrmNcEscalation199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcEscalation199.accessType) {
+        if (this.userData.menuAccessMap.GTfrmGtEscalation476.accessType == "V" || !this.userData.menuAccessMap.GTfrmGtEscalation476.accessType) {
             this.domain.screenIsViewOnly = true;
         }
     }
