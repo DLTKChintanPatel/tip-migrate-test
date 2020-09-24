@@ -807,7 +807,9 @@ public class CorrectiveActionService extends BaseDAO {
         if (request.getCaType() != null) {
             caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());
         } else {
-            caTypes = caTypeDAO.getCaType(businessUnitList, caRecords.getTypeRev(), caRecords.getCaType());
+            caTypes = caTypeDAO.getCaType(businessUnitList,
+                    ((caRecords.getTypeRev() !=null) ? caRecords.getTypeRev():-1L),
+                    caRecords.getCaType());
         }
         if (isNull(caRecords) && caTypes.getDfltRespDays() != null) {
             caDateReq = nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caTypes.getDfltRespDays().intValue(), request.getBusinessUnit());

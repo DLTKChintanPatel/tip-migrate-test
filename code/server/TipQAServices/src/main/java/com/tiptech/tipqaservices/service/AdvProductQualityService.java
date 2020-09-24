@@ -1,0 +1,548 @@
+// LINT_TAG DCE5B78EE73A772C5C7B63F838DAA78CB856512E7B43EACD4F0B4FA408776FC2
+package com.tiptech.tipqaservices.service;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
+import com.tiptech.tipqadatamodel.dao.AgingDAO;
+import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
+import com.tiptech.tipqadatamodel.dao.ApqVoidDAO;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.ApqAging;
+import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
+import com.tiptech.tipqadatamodel.domain.ApqRecord;
+import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
+import com.tiptech.tipqadatamodel.dto.ApqVoidDTO;
+import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
+import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqAdditionalInfoDTO;
+import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
+
+
+@Service(value = "AdvProductQualityService")
+@Scope("singleton")
+public class AdvProductQualityService extends BaseDAO {
+
+    final static Logger logger = LogManager.getLogger(AdvProductQualityService.class);
+
+    @Autowired
+    private AdvProductQualityDAO advProductQualityDAO;
+
+    @Autowired
+    private UserInfo userInfo;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
+
+    @Autowired
+    DateUtils dateUtils;
+
+    @Autowired
+    AgingDAO agingDAO;
+
+    @Autowired
+    MemoService memoService;
+
+    @Autowired
+    private SecurityDAO securityDAO;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private ApqTypeDAO apqTypeDAO;
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    private NextDateInRange nextDateInRange;
+
+    @Autowired
+    private AgingService agingService;
+
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private ValidationService validationService;
+
+    @Autowired
+    private QueryService queryService;
+
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private ProjectAccess projectAccess;
+
+    @Autowired
+    private RecordLockingService recordLockingService;
+
+    @Autowired
+    private MemosDAO memosDAO;
+
+    @Autowired
+    private ApqVoidDAO apqVoidDAO;
+
+
+    public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
+        ApqListResponseDTO response = new ApqListResponseDTO();
+
+        GSetup setup = gSetupDAO.getGSetup();
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+
+        String cond = projectAccess.createProjectSQL("APQ_RECORD.APQ_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
+
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
+        List<String> apqTypesToEdit = allowDenyMap.get("APQTypesEdit");
+
+        List<ApqListResultDTO> apqRecords = advProductQualityDAO.getApqList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, apqTypesToView, qOptions, maxplus);
+        if (!apqRecords.isEmpty() && max > 0 && apqRecords.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
+
+        HashMap<String, String> apqTypesAvailableToViewOnly = new HashMap<>();
+
+        //ApqTypes which are available to view and/or edit
+        for (String key : apqTypesToView) {
+            apqTypesAvailableToViewOnly.put(key, key);
+        }
+
+        //Keep ApqTypes which are available to view only(not available for edit)
+        for (String key : apqTypesToEdit) {
+            apqTypesAvailableToViewOnly.remove(key);
+        }
+
+        //Mark flag in read only APQs.
+        for (ApqListResultDTO apqRecord : apqRecords) {
+            if (apqTypesAvailableToViewOnly.containsKey(apqRecord.getApqType())) {
+                apqRecord.setApqViewOnly(Boolean.TRUE);
+            } else {
+                apqRecord.setApqViewOnly(Boolean.FALSE);
+            }
+        }
+
+        response.setApqResultDTOList(apqRecords);
+
+        return response;
+    }
+
+    private boolean validateForRestrictSupplier(String supplier) {
+        return isNullorEmpty(userInfo.getRestrictSupplier()) ||  !isNullorEmpty(supplier);
+    }
+
+    private boolean isApqRecordModified(ApqRecord previousVersion, ApqRecord currentVersion) {
+        String[] excludedProperties = {"apqRecordPk", "whoModified", "revision", "dateModified", "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised"};
+        return  ("T".equalsIgnoreCase(currentVersion.getIsApprovalTextRevised()))
+                || ("T".equalsIgnoreCase(currentVersion.getIsClosureTextRevised()))
+                || ("T".equalsIgnoreCase(currentVersion.getIsProcessingTextRevised()))
+                || ("T".equalsIgnoreCase(currentVersion.getIsRiskTextRevised()))
+                || PropertyHelper.isModified(previousVersion, currentVersion, false, excludedProperties);
+    }
+
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+        return (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+    }
+
+    private String validateApqRecord(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist, boolean userAcceptAllWarning, boolean isCreating) throws JsonProcessingException {
+        ResultAndMessage resultPair;
+        Map<String, String> fails = new HashMap();
+        String businessUnit = apqRecord.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        // Reference comment from CA validation
+        //  We shouldn't be returning a static message as it won't be translated
+        //  correctly on client.  We want to return a key/value pair for each failure,
+        //  and let the client construct the warning message according to it's needs.
+        //
+        //  Validation warnings that the user has already accepted can be ignored, however
+        //  an error is always an error.
+        //
+        //  Some fields can be locked. In theory we should not do validation on those
+        //  as the user can't edit them. However this would be a case of a bad setup
+        //  for NC Type, and should be corrected there not worked around in code
+
+        if("T".equals(apqTypeHist.getForceApqSummary()) && isNullorEmpty(apqRecord.getApqSummary())) {
+            fails.put("apqSummary", "V");
+        }
+
+        ValidationType validation;
+
+        validation = ValidationType.fromString(apqTypeHist.getPoNumberValidate());
+        resultPair = validationService.validatePO(session, apqRecord.getApqPo(), apqRecord.getApqLn(), apqRecord.getReleaseNum(), apqRecord.getBusinessUnit(), "T", validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("apqPo", validation.getText());
+        }
+
+
+        // Reference comment from CA: rjw 4/26/2018: WR-II-35481-0122.04
+        //  Per discussion w/Jim on clarifying the requirements for Site Code:
+        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
+        //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
+        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
+        //  don't validate because siteCodevalidate can only be O or D
+        validation = ValidationType.fromString(apqTypeHist.getSnValidate());
+        resultPair = validationService.validateSupplier(session, apqRecord.getApqSupplier(), apqRecord.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("apqSupplier", validation.getText());
+        }
+        // If previous check for Supplier is valid, check siteCode using Supplier validation
+        //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
+        //  we want validation to fail if it's not valid. This is a case of bad setup
+        //  in APQ Type.
+        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+            resultPair = validationService.validateSupplierSite(session, apqRecord.getSiteCode(), apqRecord.getBusinessUnit(), validation, apqRecord.getApqSupplier());
+            if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+                fails.put("siteCode", validation.getText());
+            }
+        }
+
+        validation = ValidationType.fromString(apqTypeHist.getPnValidate());
+        resultPair = validationService.validatePart(session, apqRecord.getApqPn(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("apqPn", validation.getText());
+        }
+
+        validation = ValidationType.fromString(apqTypeHist.getProgramValidate());
+        resultPair = validationService.validateProgram(session, apqRecord.getApqProgramcode(), apqRecord.getBusinessUnit(), validation,
+                "", "", "", "");
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("apqProgramcode", validation.getText());
+        }
+
+        validation = ValidationType.fromString(apqTypeHist.getProjectValidate());
+        resultPair = validationService.validateProject(session, apqRecord.getApqProject(), apqRecord.getBusinessUnit(), validation, "", "");
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("apqProject", validation.getText());
+        }
+
+        validation = ValidationType.fromString(apqTypeHist.getContractValidate());
+        resultPair = validationService.validateContract(session, apqRecord.getApqContract(), businessUnit, businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("apqContract", validation.getText());
+        }
+
+        validation = ValidationType.fromString(apqTypeHist.getCustomerNumberValidate());
+        resultPair = validationService.validateCustomer(session, apqRecord.getCustomerNumber(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("customerNumber", validation.getText());
+        }
+        if(!isCreating) { // While creating there will be no owner field in identification
+            validation = ValidationType.fromString(apqTypeHist.getOwnerValidate());
+            resultPair = validationService.validateLoginidBumOrApprGrp(session, apqRecord.getOwner(), apqRecord.getBusinessUnit(), validation);
+            if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+                fails.put("owner", validation.getText());
+            }
+        }
+
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
+    }
+
+    private Long getWarnUserDays(ApqTypeHist typeHist, String apqStatus) {
+        switch (apqStatus) {
+            case "NEW":
+                return typeHist.getEscNotifyNew();
+            case "WP":
+                return typeHist.getEscNotifyWp();
+            case "WA":
+                return typeHist.getEscNotifyWa();
+            case "WCL":
+                return typeHist.getEscNotifyWcl();
+            default:
+                return null;
+        }
+    }
+
+    private void setEscalationFields(ApqTypeHist typeHist, ApqRecord apqRecord) {
+        Long warnDays = getWarnUserDays(typeHist, apqRecord.getApqStatus());
+        if(!isNull(warnDays)) {
+            apqRecord.setLastEscLoginid(null);
+            apqRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), warnDays.intValue(), apqRecord.getBusinessUnit()));
+        }
+    }
+
+    private void updateActionHistory(Session session,ApqRecord apqRecord, String businessUnit, String loginId,
+                                     String afterStatus, String beforeStatus, String agingMemo, long attachmentGrp) throws Exception {
+        agingService.saveAgingInfo(session, "APQ", apqRecord.getApqsn(), beforeStatus, afterStatus, apqRecord.getApqWhoResp(), apqRecord.getApqDeptResp(),
+                apqRecord.getApqRev(), agingMemo, loginId, businessUnit, attachmentGrp);
+    }
+
+    @Transactional
+    public ApqCreateOrUpdateResponseDTO createOrUpdate(ApqCreateOrUpdateRequestDTO req) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        ApqCreateOrUpdateResponseDTO response = new ApqCreateOrUpdateResponseDTO();
+        boolean canSave;
+        boolean updateAging = false;
+
+        ApqRecord requestApqRecord = req.getApqRecord();
+        ApqRecord originalApqRecordInDB = new ApqRecord();
+        String businessUnit = req.getBusinessUnit();
+        if(isNullorEmpty(businessUnit)) {
+            businessUnit = userInfo.getBusinessUnit();
+        }
+
+        boolean invalidApqRecord = false;
+        if(requestApqRecord == null) {
+            invalidApqRecord = true;
+        } else if (!req.isIsCreating()) {
+            originalApqRecordInDB = advProductQualityDAO.getApqRecordByApqSn(session, requestApqRecord.getApqsn(), businessUnit);
+            invalidApqRecord = isNull(originalApqRecordInDB);
+        }
+
+        if(invalidApqRecord) {
+            response.setMessage("ADVANCE_PRODUCT_QUALITY_PLANNING_NOT_FOUND");
+        } else if (!validateForRestrictSupplier(requestApqRecord.getApqSupplier())) {
+            response.setMessage("APQ_SUPPLIER_NOT_BE_BLANK");
+        } else if (isNullorEmpty(requestApqRecord.getApqType()) || requestApqRecord.getTypeRev() <= 0) {
+            response.setMessage("APQTYPE_REVESION_NOT_BE_BLANK");
+        } else {
+            ApqRecord apqRecordToSave = new ApqRecord();
+            if (req.isIsUpdating() || req.isIsCreating()) {
+                List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+                ApqTypeHist apqTypeHist = apqTypeDAO.getApqTypeHist(session, requestApqRecord.getApqType(), requestApqRecord.getTypeRev(), businessUnitList);
+                BeanUtils.copyProperties(requestApqRecord, apqRecordToSave);
+                this.initializeOrUpdateApqRecord(apqRecordToSave, businessUnit, userInfo.getLoginId(), req.isIsCreating());
+                canSave = req.isIsCreating() || (req.isIsUpdating() && this.isApqRecordModified(originalApqRecordInDB, apqRecordToSave));
+
+
+                if(req.isIsCreating() || req.isIsUpdating()){
+                    String errorMsg = this.validateApqRecord(session, apqRecordToSave, apqTypeHist, req.isUserAcceptedAllWarnings(), req.isIsCreating());
+                    if (!isNullorEmpty(errorMsg)) {
+                        response.setMessage(errorMsg);
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        response.setValidationFailed(true);
+                    } else if (canSave) {
+                        setEscalationFields(apqTypeHist, apqRecordToSave);
+                        advProductQualityDAO.updateApqRecord(session, apqRecordToSave);
+                        response.setApqRecord(apqRecordToSave);
+                        if (req.isIsUpdating() && updateAging) {
+                            this.updateActionHistory(session, apqRecordToSave, businessUnit, userInfo.getLoginId(), apqRecordToSave.getApqStatus(),
+                                    originalApqRecordInDB.getApqStatus(), "", 0);
+                        } else if(req.isIsCreating()) {
+                            this.updateActionHistory(session, apqRecordToSave, businessUnit, userInfo.getLoginId(), apqRecordToSave.getApqStatus(),
+                                    "-", "", 0);
+                            creatingCustomElementsForApqRecord(session, apqRecordToSave, apqTypeHist);
+                        }
+                    }
+                }
+            }
+        }
+
+        return response;
+    }
+
+    private void creatingCustomElementsForApqRecord(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist) throws SQLException {
+
+        //Lock custom element revisions
+        CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+        customElementRequest.setModuleFk(apqTypeHist.getApqTypePk());
+        customElementRequest.setModuleRev(apqTypeHist.getTypeRev());
+        customElementRequest.setModuleName("APQ");
+        //Get all elements regardless of screen name
+        CustomElementGetResponseDTO customElementsForForOtherScreen = customDataCaptureService.getElementsByCustomRecord(session, customElementRequest);
+        if (!customElementsForForOtherScreen.getElements().isEmpty()) {
+            for (CustomElementDTO elementDTO: customElementsForForOtherScreen.getElements()) {
+                GUiElementsRevisions elementRev = new GUiElementsRevisions("APQ",
+                        apqRecord.getApqsn(),
+                        elementDTO.getElementId(),
+                        elementDTO.getGUiElementsPk(),
+                        elementDTO.getRevision(),
+                        apqRecord.getBusinessUnit());
+                session.saveOrUpdate(elementRev);
+            }
+        }
+    }
+
+    private void initializeOrUpdateApqRecord(ApqRecord apqRecord, String businessUnit, String loginId, boolean isCreating) {
+        Date dateNow = dateUtils.getCurrentDBDate();
+        if (isCreating) {
+            apqRecord.setApqStatus("NEW");
+            apqRecord.setApqWhoResp(loginId);
+            apqRecord.setApqDateCreat(dateNow);
+            apqRecord.setApqInspector(loginId);
+            apqRecord.setApqRev("A");
+            apqRecord.setBusinessUnit(businessUnit);
+            apqRecord.setIsProcessingAttachRevised("F");
+            apqRecord.setIsProcessingTextRevised("F");
+            apqRecord.setIsApprovalAttachmentRevised("F");
+            apqRecord.setIsApprovalTextRevised("F");
+            apqRecord.setIsClosureAttachmentRevised("F");
+            apqRecord.setIsClosureTextRevised("F");
+            apqRecord.setIsRiskAttachmentRevised("F");
+            apqRecord.setIsRiskTextRevised("F");
+            apqRecord.setRiskCompleted("F");
+            apqRecord.setTaskPlanComplete("F");
+            apqRecord.setApqDocumentCompleted("F");
+            apqRecord.setRiskMtsn(0L);
+            apqRecord.setApprovalMtsn(0L);
+            apqRecord.setRevision(0);
+        }
+        apqRecord.setWhoModified(loginId);
+        apqRecord.setDateModified(dateNow);
+        apqRecord.setRevision(apqRecord.getRevision() + 1);
+    }
+
+    public AdvProductQualityResponseDTO getAdvProductQualityData(AdvProductQualityRequestDTO request) {
+        AdvProductQualityResponseDTO response = new AdvProductQualityResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(request.getApqsn(), request.getBusinessUnit());
+        ApqTypeHist apqType = null;
+        ApqAdditionalInfoDTO additionalInfoDTO = new ApqAdditionalInfoDTO();
+        Boolean isApqViewOnly = true;
+        if (!isNull(apqRecord)) {
+            apqType = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
+            if (!isNull(apqRecord.getApqPn())) {
+                GItemMaster gItem = itemDAO.getItemMaster(apqRecord.getApqPn(), businessUnitList);
+                if (gItem != null) {
+                    additionalInfoDTO.setPartDescription(gItem.getPartDesc());
+                }
+            }
+            if (!isNull(apqType)) {
+                Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+                List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
+                List<String> apqTypesToEdit = allowDenyMap.get("APQTypesEdit");
+                if (apqTypesToView.contains(apqType.getType()) && !apqTypesToEdit.contains(apqType.getType())) {
+                    isApqViewOnly = true;
+                } else {
+                    isApqViewOnly = false;
+                }
+            }
+        }
+
+        response.setApqRecord(apqRecord);
+        response.setApqType(apqType);
+        response.setAdditionalInfo(additionalInfoDTO);
+        response.setApqViewOnly(isApqViewOnly);
+
+        return response;
+    }
+
+    public ApqAuxiliaryDataResponseDTO getApqAuxiliaryData(BaseRequestDTO request) throws Exception {
+        ApqAuxiliaryDataResponseDTO response = new ApqAuxiliaryDataResponseDTO();
+        ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), ApqPwadmin.class);
+        response.setApqPwadmin(apqPwAdmin);
+        return response;
+    }
+
+    public ApqVoidDataResponseDTO getApqVoidData(ApqVoidDataRequestDTO req) {
+        ApqVoidDataResponseDTO response = new ApqVoidDataResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<ApqVoidDTO> list = apqVoidDAO.getApqVoidDataList(businessUnitList, req);
+        response.setList(list);
+
+        return response;
+
+    }
+
+    @Transactional
+    public ResultDTO voidApqDocument(ApqVoidRequestDTO req) throws Exception {
+        ResultDTO response = new ResultDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+
+        RecordLockingResponseDTO lock = recordLockingService.lockRecord(req.getApqsn(), "APQ", userInfo.getLoginId(), req.getBusinessUnit(), false);
+        if (!lock.isSuccess()) {
+            response.setSuccess(false);
+            response.setMessage(lock.getMessage());
+            return response;
+        }
+
+        List<ApqAging> actionList = apqVoidDAO.getApqActionHistoryList(req.getApqsn(), req.getBusinessUnit());
+
+        Date now = dateUtils.getCurrentDBDate();
+        ApqAging last = actionList.get(0);
+        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            ApqRecord apq = apqVoidDAO.getUniqueApqRecord(req.getBusinessUnit(), req.getApqsn());
+            apq.setApqStatus("VD");
+            apq.setWhoModified(userInfo.getLoginId());
+            apq.setDateModified(now);
+            apq.setRevision(apq.getRevision()+1);
+
+            advProductQualityDAO.updateApqRecord(session, apq);
+
+            // save memo text if present
+            long mtsn = memosDAO.updateMemo("APQ", req.getVoidComment(), req.getBusinessUnit(), 0L);
+
+            agingDAO.saveAgingInfo("APQ", req.getApqsn(), last.getAfterStat(), "VD", last.getAfterResp(),
+                    last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
+                    now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp(), session);
+            
+            response.setSuccess(true);
+        } catch (Throwable e) {
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if (lock.isSuccess()) {
+                recordLockingService.unLockRecord(req.getApqsn(), "APQ", userInfo.getLoginId(), req.getBusinessUnit());
+            }
+        }
+        return response;
+    }
+
+}

@@ -1,4 +1,4 @@
-// LINT_TAG A61CC26FEA02F74127BF67E1278FF4C6E3B322FF116711A5C0ECD6F65080C196
+// LINT_TAG 42A7483B8EB219BF817E4046F2AFDFD41EA9F77B2A9DDF748FAE1EFCE7F0BB84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -126,7 +127,11 @@ public class SupplierPerformanceRIQualityService {
                                 .filter(Objects::nonNull)
                                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         riQualityRating.setTotalQty(totalQty);
-        riQualityRating.setDpmo(totalDefectQty.divide(totalOpportunityCount).multiply(new BigDecimal("1000000")));
+        if(BigDecimal.ZERO.compareTo(totalOpportunityCount) != 0) {
+            riQualityRating.setDpmo(totalDefectQty.divide(totalOpportunityCount, RoundingMode.HALF_EVEN).multiply(new BigDecimal("1000000")));
+        } else {
+            riQualityRating.setDpmo(null);
+        }
         /***********************************************************************/
         
     }
