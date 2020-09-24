@@ -1,4 +1,4 @@
-// LINT_TAG 930091E9B057251690D7A94B3DFB34E946CD5D53295E25338C3044D6BEC3F806
+// LINT_TAG DCE5B78EE73A772C5C7B63F838DAA78CB856512E7B43EACD4F0B4FA408776FC2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -6,10 +6,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
+import com.tiptech.tipqadatamodel.dao.ApqVoidDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.ApqAging;
 import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
@@ -17,6 +20,10 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
+import com.tiptech.tipqadatamodel.dto.ApqVoidDTO;
+import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -34,9 +41,13 @@ import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
@@ -46,6 +57,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -58,6 +70,8 @@ import static java.util.Objects.isNull;
 @Service(value = "AdvProductQualityService")
 @Scope("singleton")
 public class AdvProductQualityService extends BaseDAO {
+
+    final static Logger logger = LogManager.getLogger(AdvProductQualityService.class);
 
     @Autowired
     private AdvProductQualityDAO advProductQualityDAO;
@@ -109,6 +123,15 @@ public class AdvProductQualityService extends BaseDAO {
 
     @Autowired
     private ProjectAccess projectAccess;
+
+    @Autowired
+    private RecordLockingService recordLockingService;
+
+    @Autowired
+    private MemosDAO memosDAO;
+
+    @Autowired
+    private ApqVoidDAO apqVoidDAO;
 
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
@@ -462,6 +485,63 @@ public class AdvProductQualityService extends BaseDAO {
         ApqAuxiliaryDataResponseDTO response = new ApqAuxiliaryDataResponseDTO();
         ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), ApqPwadmin.class);
         response.setApqPwadmin(apqPwAdmin);
+        return response;
+    }
+
+    public ApqVoidDataResponseDTO getApqVoidData(ApqVoidDataRequestDTO req) {
+        ApqVoidDataResponseDTO response = new ApqVoidDataResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<ApqVoidDTO> list = apqVoidDAO.getApqVoidDataList(businessUnitList, req);
+        response.setList(list);
+
+        return response;
+
+    }
+
+    @Transactional
+    public ResultDTO voidApqDocument(ApqVoidRequestDTO req) throws Exception {
+        ResultDTO response = new ResultDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+
+        RecordLockingResponseDTO lock = recordLockingService.lockRecord(req.getApqsn(), "APQ", userInfo.getLoginId(), req.getBusinessUnit(), false);
+        if (!lock.isSuccess()) {
+            response.setSuccess(false);
+            response.setMessage(lock.getMessage());
+            return response;
+        }
+
+        List<ApqAging> actionList = apqVoidDAO.getApqActionHistoryList(req.getApqsn(), req.getBusinessUnit());
+
+        Date now = dateUtils.getCurrentDBDate();
+        ApqAging last = actionList.get(0);
+        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            ApqRecord apq = apqVoidDAO.getUniqueApqRecord(req.getBusinessUnit(), req.getApqsn());
+            apq.setApqStatus("VD");
+            apq.setWhoModified(userInfo.getLoginId());
+            apq.setDateModified(now);
+            apq.setRevision(apq.getRevision()+1);
+
+            advProductQualityDAO.updateApqRecord(session, apq);
+
+            // save memo text if present
+            long mtsn = memosDAO.updateMemo("APQ", req.getVoidComment(), req.getBusinessUnit(), 0L);
+
+            agingDAO.saveAgingInfo("APQ", req.getApqsn(), last.getAfterStat(), "VD", last.getAfterResp(),
+                    last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
+                    now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp(), session);
+            
+            response.setSuccess(true);
+        } catch (Throwable e) {
+            logger.error(e.getMessage());
+            throw (e);
+        } finally {
+            if (lock.isSuccess()) {
+                recordLockingService.unLockRecord(req.getApqsn(), "APQ", userInfo.getLoginId(), req.getBusinessUnit());
+            }
+        }
         return response;
     }
 
