@@ -1,4 +1,4 @@
-// LINT_TAG 4034539B4CFF7CAD4DF0282720AFEF3A90616F112B9FA6D0965646E81A315B33
+// LINT_TAG E699C767471F3DA81E5E4D7948C975406DC76DEF3DFD3DAD3986484B14AC2622
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -247,6 +247,9 @@ public class CaTypeHistDTO {
     private String sendTaskEmailAssigned;
     private String sendTaskEmailApproved;
     private String sendTaskEmailPrior;
+
+    private Long dfltEffectivenessDays;
+    private String useDateEffectivenessDue;
 
     public CaTypeHistDTO() {
     }
@@ -2107,5 +2110,21 @@ public class CaTypeHistDTO {
 
     public void setNotiTempltAssigned(String notiTempltAssigned) {
         this.notiTempltAssigned = notiTempltAssigned;
+    }
+
+    public Long getDfltEffectivenessDays() {
+        return dfltEffectivenessDays;
+    }
+
+    public void setDfltEffectivenessDays(Long dfltEffectivenessDays) {
+        this.dfltEffectivenessDays = dfltEffectivenessDays;
+    }
+
+    public String getUseDateEffectivenessDue() {
+        return useDateEffectivenessDue;
+    }
+
+    public void setUseDateEffectivenessDue(String useDateEffectivenessDue) {
+        this.useDateEffectivenessDue = useDateEffectivenessDue;
     }
 }

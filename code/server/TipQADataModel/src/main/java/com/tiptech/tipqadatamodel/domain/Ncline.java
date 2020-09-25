@@ -58,6 +58,7 @@ public class Ncline  extends DomainBase {
      private String ncDesc;
      private String ncInvestigation;
      private List<NcSerialCreateDTO> ncSerialCreateFromNcline;
+     private String splitToNcnumber;
      
      //Non DB fields
      private boolean deleteTaskPlans;
@@ -131,7 +132,7 @@ public class Ncline  extends DomainBase {
         this.isInvestTextRevised = isInvestTextRevised;
         this.isInvestAttachmentRevised = isInvestAttachmentRevised;
     }
-    public Ncline(long nclinePk, long ncsn, String ncLetter, BigDecimal lineQty, String causeCode, String disposition, String defectCode, Long nclineMtsn, String loginid, Date ndate, String canumber, Long ncLetterOrd, String popupComplete, BigDecimal defectQty, long attachmentGrp, String businessUnit, String defectLocation, String complaintCode, long revision, String isTextRevised, String dispPn, String dispPnSn, Long childDocNcsn, String processCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String modLinkFrom, Long modLinkSn) {
+    public Ncline(long nclinePk, long ncsn, String ncLetter, BigDecimal lineQty, String causeCode, String disposition, String defectCode, Long nclineMtsn, String loginid, Date ndate, String canumber, Long ncLetterOrd, String popupComplete, BigDecimal defectQty, long attachmentGrp, String businessUnit, String defectLocation, String complaintCode, long revision, String isTextRevised, String dispPn, String dispPnSn, Long childDocNcsn, String processCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String modLinkFrom, Long modLinkSn, String splitToNcnumber) {
        this.nclinePk = nclinePk;
        this.ncsn = ncsn;
        this.ncLetter = ncLetter;
@@ -167,6 +168,7 @@ public class Ncline  extends DomainBase {
        this.isInvestAttachmentRevised = isInvestAttachmentRevised;
        this.modLinkFrom = modLinkFrom;
        this.modLinkSn = modLinkSn;
+       this.splitToNcnumber = splitToNcnumber;
     }
    
     public long getNclinePk() {
@@ -437,6 +439,14 @@ public class Ncline  extends DomainBase {
 
     public void setNcSerialCreateFromNcline(List<NcSerialCreateDTO> ncSerialCreateFromNcline) {
         this.ncSerialCreateFromNcline = ncSerialCreateFromNcline;
+    }
+
+    public String getSplitToNcnumber() {
+        return splitToNcnumber;
+    }
+
+    public void setSplitToNcnumber(String splitToNcnumber) {
+        this.splitToNcnumber = splitToNcnumber;
     }
 
     public boolean isDeleteTaskPlans() {

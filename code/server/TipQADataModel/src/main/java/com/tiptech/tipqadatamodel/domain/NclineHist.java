@@ -54,6 +54,7 @@ public class NclineHist  extends DomainBase {
      private String modLinkFrom;
      private Long modLinkSn;
      private Long nclinePk;
+     private String splitToNcnumber;
 
     public NclineHist() {
     }
@@ -71,7 +72,7 @@ public class NclineHist  extends DomainBase {
         this.isInvestTextRevised = isInvestTextRevised;
         this.isInvestAttachmentRevised = isInvestAttachmentRevised;
     }
-    public NclineHist(long nclineHistPk, Long ncsn, String ncLetter, BigDecimal lineQty, String causeCode, String disposition, String defectCode, Long nclineMtsn, String loginid, Date ndate, String canumber, Long ncLetterOrd, String popupComplete, BigDecimal defectQty, Long attachmentGrp, String businessUnit, String defectLocation, String complaintCode, long revision, String isTextRevised, String dispPn, String dispPnSn, Long childDocNcsn, String processCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String modLinkFrom, Long modLinkSn, Long nclinePk) {
+    public NclineHist(long nclineHistPk, Long ncsn, String ncLetter, BigDecimal lineQty, String causeCode, String disposition, String defectCode, Long nclineMtsn, String loginid, Date ndate, String canumber, Long ncLetterOrd, String popupComplete, BigDecimal defectQty, Long attachmentGrp, String businessUnit, String defectLocation, String complaintCode, long revision, String isTextRevised, String dispPn, String dispPnSn, Long childDocNcsn, String processCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String modLinkFrom, Long modLinkSn, Long nclinePk, String splitToNcnumber) {
        this.nclineHistPk = nclineHistPk;
        this.ncsn = ncsn;
        this.ncLetter = ncLetter;
@@ -108,6 +109,7 @@ public class NclineHist  extends DomainBase {
        this.modLinkFrom = modLinkFrom;
        this.modLinkSn = modLinkSn;
        this.nclinePk = nclinePk;
+       this.splitToNcnumber = splitToNcnumber;
     }
    
     public long getNclineHistPk() {
@@ -363,9 +365,13 @@ public class NclineHist  extends DomainBase {
         this.nclinePk = nclinePk;
     }
 
+    public String getSplitToNcnumber() {
+        return splitToNcnumber;
+    }
 
-
-
+    public void setSplitToNcnumber(String splitToNcnumber) {
+        this.splitToNcnumber = splitToNcnumber;
+    }
 }
 
 
