@@ -1,4 +1,4 @@
-// LINT_TAG 17EB96A0F51368ED83EF25F360E2B4CA78C2E1B6A27DE969B6DA432476A4C00B
+// LINT_TAG 19CBD54F63243801FEAEBD484545D3141FE1BA303884785FF57AD3B313779353
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,14 +90,22 @@ public class GtReportsDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             if("T".equals(req.getGroupBy())) {
                 sql.append(" NVL(GT_MASTER.TECHNICIAN,'') as Group_By_Field, (select FIRSTNAME || '  ' || LASTNAME from AC_IDS where (GT_MASTER.TECHNICIAN = AC_IDS.LOGINID)) As Group_By_Field_Desc, \n");     
-            } else {
+            } else if("S".equals(req.getGroupBy())) {
                 sql.append(" NVL(GT_MASTER.LOCATION,'') as Group_By_Field, GT_LOCATION.LOCATION_DESC As Group_By_Field_Desc, \n");
+            } else if("L".equals(req.getGroupBy())) {
+                sql.append(" NVL(GT_MASTER.LOCATION_CODE,'') as Group_By_Field, (select NVL(LOCATE_CODE_DESC,'') from G_LOCATION_CODES where (GT_MASTER.LOCATION_CODE = G_LOCATION_CODES.LOCATE_CODE AND GT_MASTER.BUSINESS_UNIT = G_LOCATION_CODES.BUSINESS_UNIT)) As Group_By_Field_Desc, \n");
+            } else {
+                sql.append(" NULL as Group_By_Field, NULL As Group_By_Field_Desc, \n");
             }
         } else {
             if("T".equals(req.getGroupBy())) {
                 sql.append(" ISNULL(GT_MASTER.TECHNICIAN,'') as Group_By_Field, (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where (GT_MASTER.TECHNICIAN = AC_IDS.LOGINID)) As Group_By_Field_Desc, \n");     
-            } else {
+            } else if("S".equals(req.getGroupBy())) {
                 sql.append(" ISNULL(GT_MASTER.LOCATION,'') as Group_By_Field, GT_LOCATION.LOCATION_DESC As Group_By_Field_Desc, \n");
+            } else if("L".equals(req.getGroupBy())) {
+                sql.append(" ISNULL(GT_MASTER.LOCATION_CODE,'') as Group_By_Field, (select ISNULL(LOCATE_CODE_DESC,'') from G_LOCATION_CODES where (GT_MASTER.LOCATION_CODE = G_LOCATION_CODES.LOCATE_CODE AND GT_MASTER.BUSINESS_UNIT = G_LOCATION_CODES.BUSINESS_UNIT)) As Group_By_Field_Desc, \n");
+            } else {
+                sql.append(" NULL as Group_By_Field, NULL As Group_By_Field_Desc, \n");
             }
         }
         //Keeping all joins in because it does they may be used by conditions and does not hurt if no conditions are present
@@ -1075,8 +1083,12 @@ public class GtReportsDAO {
             } else {
                 sql.append(" GT_MASTER.TECHNICIAN as Group_By_Field, (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where (GT_MASTER.TECHNICIAN = AC_IDS.LOGINID)) As Group_By_Field_Desc, \n");
             }
-        } else {
+        } else if("S".equals(req.getGroupBy())) {
             sql.append(" GT_MASTER.LOCATION as Group_By_Field, GT_LOCATION.LOCATION_DESC As Group_By_Field_Desc,  \n");
+        } else if("L".equals(req.getGroupBy())) {
+            sql.append(" GT_MASTER.LOCATION_CODE as Group_By_Field, (select LOCATE_CODE_DESC from G_LOCATION_CODES where (GT_MASTER.LOCATION_CODE = G_LOCATION_CODES.LOCATE_CODE AND GT_MASTER.BUSINESS_UNIT = G_LOCATION_CODES.BUSINESS_UNIT)) As Group_By_Field_Desc, \n");
+        } else {
+            sql.append(" NULL as Group_By_Field, NULL As Group_By_Field_Desc,  \n");
         }
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append(" (select FIRSTNAME || '  ' || LASTNAME from AC_IDS where (GT_MASTER.STATUS_CODE_LOGIN = AC_IDS.LOGINID)) As \n");
@@ -1102,12 +1114,18 @@ public class GtReportsDAO {
             } else {
                 sql.append(" AND GT_MASTER.TECHNICIAN = :groupBy \n");
             }
-        } else {
+        } else if("S".equals(req.getGroupBy())) {
             if(isNullorEmpty(groupBy)){
                 sql.append(" AND (GT_MASTER.LOCATION IS NULL OR GT_MASTER.LOCATION = '') \n");
             } else {
                 sql.append(" AND GT_MASTER.LOCATION = :groupBy  \n");
             } 
+        } else if("L".equals(req.getGroupBy())) {
+            if(isNullorEmpty(groupBy)){
+                sql.append(" AND (GT_MASTER.LOCATION_CODE IS NULL OR GT_MASTER.LOCATION_CODE = '') \n");
+            } else {
+                sql.append(" AND GT_MASTER.LOCATION_CODE = :groupBy  \n");
+            }
         }
         sql.append(" AND GT_MASTER.GTYPE = :groupByToolType \n");
         sql.append(" AND GT_MASTER.STOCK_ROOM = :groupByStockRoom \n");
@@ -1135,7 +1153,7 @@ public class GtReportsDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businuessUnitList);
-        if(!isNullorEmpty(groupBy)){
+        if(!isNullorEmpty(groupBy) && !"N".equals(groupBy)){
             query.setParameter("groupBy", groupBy);
         }
         query.setParameter("groupByToolType", groupByToolType);

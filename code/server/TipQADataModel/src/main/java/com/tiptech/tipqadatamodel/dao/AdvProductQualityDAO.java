@@ -1,0 +1,554 @@
+// LINT_TAG A6BA9CB2C05D1072C182AB3A6F7A3500DAEE5D0AAB6A1FC6CC4857384836D029
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.ApqRecord;
+import com.tiptech.tipqadatamodel.domain.ApqRecordHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTrackingReportResultDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static java.util.Objects.isNull;
+
+@Repository(value = "AdvProductQualityDAO")
+@Transactional
+public class AdvProductQualityDAO extends BaseDAO {
+    final static Logger logger = LogManager.getLogger(AdvProductQualityDAO.class);
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+
+    public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit) {
+
+        List<ApqListResultDTO> response = new ArrayList<>();
+        List<SelectDTO> selects = qOptions.getSelects();
+
+        if (businessUnit != null) {
+            StringBuilder sql = new StringBuilder(512);
+            sql.append("SELECT APQ_RECORD.APQSN, \n");
+            sql.append("    APQ_RECORD.APQNUMBER, \n");
+            sql.append("    APQ_RECORD.APQ_STATUS, \n");
+            sql.append("    APQ_RECORD.APQ_SUMMARY, \n");
+            sql.append("    APQ_RECORD.APQ_DATE_CREAT, \n");
+            sql.append("    APQ_RECORD.APQ_INSPECTOR, \n");
+            sql.append("    AC_IDS2.FIRSTNAME AS AUTHOR_FIRSTNAME,\n");
+            sql.append("    AC_IDS2.LASTNAME AS AUTHOR_LASTNAME, \n");
+            sql.append("    APQ_RECORD.APQ_WHO_RESP, \n");
+            sql.append("    AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, \n");
+            sql.append("    AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");
+            sql.append("    APQ_RECORD.APQ_PN, \n");
+            sql.append("    G_ITEM_MASTER.PART_DESC, \n");
+            sql.append("    APQ_RECORD.APQ_PN_REV, \n");
+            sql.append("    APQ_RECORD.APQ_MODEL_NUMBER, \n");
+            sql.append("    APQ_RECORD.CUSTOMER_NUMBER, \n");
+            sql.append("    G_CUSTOMER.CUSTOMER_NAME, \n");
+            sql.append("    APQ_RECORD.SALES_ORDER_NUMBER, \n");
+            sql.append("    APQ_RECORD.SALES_ORDER_LINE_NUMBER, \n");
+            sql.append("    APQ_RECORD.APQ_SUPPLIER, \n");
+            sql.append("    G_VENDOR.V_NAME, \n");
+            sql.append("    APQ_RECORD.SITE_CODE, \n");
+            sql.append("    APQ_RECORD.APQ_SUP_PN, \n");
+            sql.append("    APQ_RECORD.APQ_PO, \n");
+            sql.append("    APQ_RECORD.APQ_LN, \n");
+            sql.append("    APQ_RECORD.RELEASE_NUM, \n");
+            sql.append("    APQ_RECORD.APQ_DRAW_NUM, \n");
+            sql.append("    APQ_RECORD.APQ_DRAW_REV, \n");
+            sql.append("    APQ_RECORD.APQ_CONTRACT, \n");
+            sql.append("    APQ_RECORD.APQ_PROJECT, \n");
+            sql.append("    APQ_RECORD.APQ_PRIORITY, \n");
+            sql.append("    APQ_RECORD.APQ_PROGRAMCODE, \n");
+            sql.append("    APQ_RECORD.APQ_PART_CRITICALITY, \n");
+            sql.append("    APQ_RECORD.PRODUCT_GROUP, \n");
+            sql.append("    APQ_RECORD.PRODUCT_SUBGROUP, \n");
+            sql.append("    APQ_RECORD.MFG_PART_NUMBER, \n");
+            sql.append("    APQ_RECORD.PLANNER, \n");
+            sql.append("    APQ_RECORD.APQ_BUYER, \n");
+            sql.append("    APQ_RECORD.NEXT_ESC_DATE, \n");
+            sql.append("    APQ_RECORD.LAST_ESC_LOGINID, \n");
+            sql.append("    APQ_RECORD.APQ_REV, \n");
+            sql.append("    APQ_RECORD.APQ_TYPE, \n");
+            sql.append("    APQ_RECORD.TYPE_REV, \n");
+            sql.append("    APQ_RECORD.REVISION, \n");
+            sql.append("    APQ_RECORD.WHO_MODIFIED, \n");
+            sql.append("    APQ_RECORD.DATE_MODIFIED, \n");
+            sql.append("    APQ_RECORD.BUSINESS_UNIT \n");
+
+            // handle selection additions here
+            for(SelectDTO s : selects) {
+                sql.append(", \n");
+                sql.append(s.getDbField());
+                sql.append(" AS ");
+                sql.append(s.getSelectAs());
+            }
+            sql.append(" \n");
+
+            sql.append("FROM APQ_RECORD \n");
+            for ( String join : qOptions.getJoins() ) {
+                sql.append(join);
+                sql.append("\n");
+            }
+            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (APQ_RECORD.APQ_WHO_RESP = AC_IDS1.LOGINID) \n");
+            sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (APQ_RECORD.APQ_INSPECTOR = AC_IDS2.LOGINID) \n");
+            sql.append("LEFT JOIN G_VENDOR ON (APQ_RECORD.APQ_SUPPLIER = G_VENDOR.V_NUMBER) \n");
+            sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (APQ_RECORD.BUSINESS_UNIT, '')) \n");
+            sql.append("LEFT JOIN G_CUSTOMER ON (APQ_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
+            sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (APQ_RECORD.BUSINESS_UNIT, '')) \n");
+            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = APQ_RECORD.APQ_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
+            sql.append("WHERE (APQ_RECORD.APQ_TYPE IN (:apqTypes)) \n");
+            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"APQ_RECORD.APQ_STATUS")  &&
+                    !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"APQ_RECORD.APQNUMBER =")
+            ) {
+                sql.append("AND (APQ_RECORD.APQ_STATUS <> 'VD') \n");
+            }
+            sql.append("AND (APQ_RECORD.BUSINESS_UNIT = :businessUnit) \n");
+            if (suppliers != null && !suppliers.isEmpty()){
+                sql.append("AND (APQ_RECORD.APQ_SUPPLIER IN (:apqSupplier)) \n");
+            }
+            if (!isNull(customer) && !customer.isEmpty()) {
+                sql.append("AND (APQ_RECORD.CUSTOMER_NUMBER = :customer) \n");
+            }
+
+            for ( String crit : qOptions.getCriteria() ) {
+                sql.append(crit);
+                if (!crit.isEmpty()) {
+                    sql.append("\n");
+                }
+            }
+            sql.append("ORDER BY APQ_RECORD.APQSN \n");
+            logger.debug("getAPQList: " + sql.toString());
+
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            if(limit > 0L) {
+                query.setMaxResults(limit);
+            }
+
+            if (suppliers != null && !suppliers.isEmpty() ) {
+                query.setParameterList("apqSupplier", suppliers);
+            }
+
+            if(!isNull(customer) && !customer.isEmpty()) {
+                query.setParameter("customer", customer);
+            }
+
+            if(apqTypes.isEmpty()){
+                apqTypes.add("");
+            }
+
+            query.setParameterList("apqTypes", apqTypes);
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameterList("buList", buList);
+
+            Map<String, List> vars = qOptions.getLists();
+            for ( String key : vars.keySet() ) {
+                query.setParameterList(key, vars.get(key));
+            }
+
+            Map<String, Date> dates = qOptions.getDates();
+            for ( String key : dates.keySet() ) {
+                query.setParameter(key, dates.get(key));
+            }
+
+            List<Object[]> queryResponse = query.list();
+
+            for (Object item[] : queryResponse) {
+                response.add(new ApqListResultDTO(item));
+            }
+        }
+        return response;
+    }
+
+    public ApqRecord getApqRecordByApqSn(long apqsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getApqRecordByApqSn(session, apqsn, businessUnit);
+    }
+
+    public ApqRecord getApqRecordByApqSn(Session session, long apqsn, String businessUnit) {
+        List<QueryCondition> queryConditionList = new ArrayList<>();
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        ApqRecord response = querySingle(session, ApqRecord.class, queryConditionList);
+        if(response != null) {
+            session.detach(response);
+        }
+        return response;
+    }
+
+    public void updateApqRecord(Session session, ApqRecord apqRecord) {
+        ZNextId zNextIdApq;
+        if(apqRecord.getApqsn() == 0){
+            zNextIdApq = getNext("APQ_RECORD", apqRecord.getBusinessUnit(), "APQSN");
+            apqRecord.setApqsn(zNextIdApq.getNextId());
+            String apqnumber = apqRecord.getApqType() + getPaddedApqsn(apqRecord.getApqsn());
+            apqRecord.setApqnumber(apqnumber);
+        }
+        ApqRecordHist apqRecordHist = new ApqRecordHist();
+        copyProperties(apqRecord, apqRecordHist);
+        session.saveOrUpdate(apqRecord);
+        session.save(apqRecordHist);
+    }
+
+    private String getPaddedApqsn(long aApqsn) {
+        String apqsn = String.valueOf(aApqsn);
+        String paddedApqsn = "00000000".substring(apqsn.length()) + apqsn;
+        return paddedApqsn;
+    }
+
+    public List<ApqTrackingReportResultDTO> getApqRecordsForTrackingReport(List<String> buList, ApqTrackingReportRequestDTO req) {
+        StringBuilder sql = new StringBuilder(512);
+
+        sql.append("SELECT APQ_RECORD.APQNUMBER, \n");
+        sql.append("APQ_RECORD.APQ_STATUS, \n");
+        sql.append("APQ_RECORD.OWNER, \n");
+        sql.append("APQ_RECORD.DUE_DATE, \n");
+        sql.append("APQ_RECORD.APQ_EXTENSION, \n");
+        sql.append("APQ_RECORD.APQ_PN, \n");
+        sql.append("G_ITEM_MASTER.PART_DESC, \n");
+        sql.append("APQ_RECORD.SCHEDULE_STATUS \n");
+
+        sql.append("FROM APQ_RECORD \n");
+
+        sql.append("LEFT JOIN G_ITEM_MASTER ON \n");
+        sql.append("(APQ_RECORD.APQ_PN = G_ITEM_MASTER.PART_NUMBER AND \n");
+        sql.append("G_ITEM_MASTER.BUSINESS_UNIT IN (:buList)) \n");
+
+        sql.append("WHERE APQ_RECORD.BUSINESS_UNIT IN (:buList) \n");
+
+        if (req.getApqTypeList() != null && !req.getApqTypeList().isEmpty()) {
+            sql.append("AND APQ_RECORD.APQ_TYPE IN (:apqTypeList) \n");
+        }
+
+        if (req.getDateCreatedFrom() != null) {
+            sql.append("AND APQ_RECORD.APQ_DATE_CREAT >= :dateCreatedFrom \n");
+        }
+
+        if (req.getDateCreatedTo() != null) {
+            sql.append("AND APQ_RECORD.APQ_DATE_CREAT <= :dateCreatedTo \n");
+        }
+
+        if (req.getDateDueFrom() != null) {
+            sql.append("AND APQ_RECORD.DUE_DATE >= :dateDueFrom \n");
+        }
+
+        if (req.getDateDueTo() != null) {
+            sql.append("AND APQ_RECORD.DUE_DATE <= :dateDueTo \n");
+        }
+
+        if (req.getApqStatusList() != null && !req.getApqStatusList().isEmpty()) {
+            sql.append("AND APQ_RECORD.APQ_STATUS IN (:apqStatusList) \n");
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartNumber())) {
+            if (req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
+                sql.append("AND APQ_RECORD.APQ_PN LIKE :partNumber \n");
+            } else {
+                sql.append("AND APQ_RECORD.APQ_PN = :partNumber \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getPlanner())) {
+            if (req.getPlanner().contains("%") || req.getPlanner().contains("_")) {
+                sql.append("AND APQ_RECORD.PLANNER LIKE :planner \n");
+            } else {
+                sql.append("AND APQ_RECORD.PLANNER = :planner \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getModelNumber())) {
+            if (req.getModelNumber().contains("%") || req.getModelNumber().contains("_")) {
+                sql.append("AND APQ_RECORD.APQ_MODEL_NUMBER LIKE :modelNumber \n");
+            } else {
+                sql.append("AND APQ_RECORD.APQ_MODEL_NUMBER = :modelNumber \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getWhoModified())) {
+            if (req.getWhoModified().contains("%") || req.getWhoModified().contains("_")) {
+                sql.append("AND APQ_RECORD.OWNER LIKE :owner \n");
+            } else {
+                sql.append("AND APQ_RECORD.OWNER = :owner \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getCustomer())) {
+            if (req.getCustomer().contains("%") || req.getCustomer().contains("_")) {
+                sql.append("AND APQ_RECORD.CUSTOMER_NUMBER LIKE :customer \n");
+            } else {
+                sql.append("AND APQ_RECORD.CUSTOMER_NUMBER = :customer \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getSupplierNumber())) {
+            if (req.getSupplierNumber().contains("%") || req.getSupplierNumber().contains("_")) {
+                sql.append("AND APQ_RECORD.APQ_SUPPLIER LIKE :supplierNumber \n");
+            } else {
+                sql.append("AND APQ_RECORD.APQ_SUPPLIER = :supplierNumber \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getSiteCode())) {
+            if (req.getSiteCode().contains("%") || req.getSiteCode().contains("_")) {
+                sql.append("AND APQ_RECORD.SITE_CODE LIKE :siteCode \n");
+            } else {
+                sql.append("AND APQ_RECORD.SITE_CODE = :siteCode \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getPoNumber())) {
+            if (req.getPoNumber().contains("%") || req.getPoNumber().contains("_")) {
+                sql.append("AND APQ_RECORD.APQ_PO LIKE :poNumber \n");
+            } else {
+                sql.append("AND APQ_RECORD.APQ_PO = :poNumber \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartCriticalityCode())) {
+            if (req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")) {
+                sql.append("AND APQ_RECORD.APQ_PART_CRITICALITY LIKE :partCriticalityCode \n");
+            } else {
+                sql.append("AND APQ_RECORD.APQ_PART_CRITICALITY = :partCriticalityCode \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getCommRefNum())) {
+            if (req.getCommRefNum().contains("%") || req.getCommRefNum().contains("_")) {
+                sql.append("AND APQ_RECORD.APQ_COMMODITY LIKE :commRefNum \n");
+            } else {
+                sql.append("AND APQ_RECORD.APQ_COMMODITY = :commRefNum \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getProductGroup())) {
+            if (req.getProductGroup().contains("%") || req.getProductGroup().contains("_")) {
+                sql.append("AND APQ_RECORD.PRODUCT_GROUP LIKE :productGroup \n");
+            } else {
+                sql.append("AND APQ_RECORD.PRODUCT_GROUP = :productGroup \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getProgramCode())) {
+            if (req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
+                sql.append("AND APQ_RECORD.APQ_PROGRAMCODE LIKE :programCode \n");
+            } else {
+                sql.append("AND APQ_RECORD.APQ_PROGRAMCODE = :programCode \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getSalesOrder())) {
+            if (req.getSalesOrder().contains("%") || req.getSalesOrder().contains("_")) {
+                sql.append("AND APQ_RECORD.SALES_ORDER_NUMBER LIKE :salesOrder \n");
+            } else {
+                sql.append("AND APQ_RECORD.SALES_ORDER_NUMBER = :salesOrder \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getProject())) {
+            if (req.getProject().contains("%") || req.getProject().contains("_")) {
+                sql.append("AND APQ_RECORD.APQ_PROJECT LIKE :project \n");
+            } else {
+                sql.append("AND APQ_RECORD.APQ_PROJECT = :project \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getContract())) {
+            if (req.getContract().contains("%") || req.getContract().contains("_")) {
+                sql.append("AND APQ_RECORD.APQ_CONTRACT LIKE :contract \n");
+            } else {
+                sql.append("AND APQ_RECORD.APQ_CONTRACT = :contract \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getPoLine())) {
+            sql.append("AND APQ_RECORD.APQ_LN = :poLine \n");
+        }
+
+        if (StringUtils.isNotEmpty(req.getRiskAssessmentLevel())) {
+            if (req.getRiskAssessmentLevel().contains("%") || req.getRiskAssessmentLevel().contains("_")) {
+                sql.append("AND APQ_RECORD.RISK_ASSESSMENT_LEVEL LIKE :riskAssessmentLevel \n");
+            } else {
+                sql.append("AND APQ_RECORD.RISK_ASSESSMENT_LEVEL = :riskAssessmentLevel \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartBuyer())) {
+            if (req.getPartBuyer().contains("%") || req.getPartBuyer().contains("_")) {
+                sql.append("AND APQ_RECORD.APQ_BUYER LIKE :apqBuyer \n");
+            } else {
+                sql.append("AND APQ_RECORD.APQ_BUYER = :apqBuyer \n");
+            }
+        }
+
+        if (StringUtils.isNotEmpty(req.getApqDrawNum())) {
+            if (req.getApqDrawNum().contains("%") || req.getApqDrawNum().contains("_")) {
+                sql.append("AND APQ_RECORD.APQ_DRAW_NUM LIKE :apqDrawNum \n");
+            } else {
+                sql.append("AND APQ_RECORD.APQ_DRAW_NUM = :apqDrawNum \n");
+            }
+        }
+
+        String groupBy = req.getGroupBy();
+        switch (groupBy) {
+            case "apqType":
+                sql.append("ORDER BY APQ_RECORD.APQ_TYPE, ");
+                break;
+            case "customer":
+                sql.append("ORDER BY APQ_RECORD.CUSTOMER_NUMBER, ");
+                break;
+            case "drawingNumber":
+                sql.append("ORDER BY APQ_RECORD.APQ_DRAW_NUM, ");
+                break;
+            case "owner":
+                sql.append("ORDER BY APQ_RECORD.OWNER, ");
+                break;
+            case "partNumber":
+                sql.append("ORDER BY APQ_RECORD.APQ_PN, ");
+                break;
+            case "riskAssessmentLevel":
+                sql.append("ORDER BY APQ_RECORD.RISK_ASSESSMENT_LEVEL, ");
+                break;
+            case "supplierNumber":
+                sql.append("ORDER BY APQ_RECORD.APQ_SUPPLIER, ");
+                break;
+            default:
+                sql.append("ORDER BY APQ_RECORD.SCHEDULE_STATUS, ");
+                break;
+        }
+        sql.append("APQ_RECORD.APQNUMBER \n");
+
+        logger.debug(sql.toString());
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("buList", buList);
+
+        if (req.getApqTypeList() != null && !req.getApqTypeList().isEmpty()) {
+            query.setParameterList("apqTypeList", req.getApqTypeList());
+        }
+
+        if (req.getDateCreatedFrom() != null) {
+            query.setParameter("dateCreatedFrom", req.getDateCreatedFrom());
+        }
+
+        if (req.getDateCreatedTo() != null) {
+            query.setParameter("dateCreatedTo", req.getDateCreatedTo());
+        }
+
+        if (req.getDateDueFrom() != null) {
+            query.setParameter("dateDueFrom", req.getDateDueFrom());
+        }
+
+        if (req.getDateDueTo() != null) {
+            query.setParameter("dateDueTo", req.getDateDueTo());
+        }
+
+        if (req.getApqStatusList() != null && !req.getApqStatusList().isEmpty()) {
+            query.setParameterList("apqStatusList", req.getApqStatusList());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartNumber())) {
+            query.setParameter("partNumber", req.getPartNumber());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPlanner())) {
+            query.setParameter("planner", req.getPlanner());
+        }
+
+        if (StringUtils.isNotEmpty(req.getModelNumber())) {
+            query.setParameter("modelNumber", req.getModelNumber());
+        }
+
+        if (StringUtils.isNotEmpty(req.getWhoModified())) {
+            query.setParameter("owner", req.getWhoModified());
+        }
+
+        if (StringUtils.isNotEmpty(req.getCustomer())) {
+            query.setParameter("customer", req.getCustomer());
+        }
+
+        if (StringUtils.isNotEmpty(req.getSupplierNumber())) {
+            query.setParameter("supplierNumber", req.getSupplierNumber());
+        }
+
+        if (StringUtils.isNotEmpty(req.getSiteCode())) {
+            query.setParameter("siteCode", req.getSiteCode());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPoNumber())) {
+            query.setParameter("poNumber", req.getPoNumber());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartCriticalityCode())) {
+            query.setParameter("partCriticalityCode", req.getPartCriticalityCode());
+        }
+
+        if (StringUtils.isNotEmpty(req.getCommRefNum())) {
+            query.setParameter("commRefNum", req.getCommRefNum());
+        }
+
+        if (StringUtils.isNotEmpty(req.getProductGroup())) {
+            query.setParameter("productGroup", req.getProductGroup());
+        }
+
+        if (StringUtils.isNotEmpty(req.getProgramCode())) {
+            query.setParameter("programCode", req.getProgramCode());
+        }
+
+        if (StringUtils.isNotEmpty(req.getSalesOrder())) {
+            query.setParameter("salesOrder", req.getSalesOrder());
+        }
+
+        if (StringUtils.isNotEmpty(req.getProject())) {
+            query.setParameter("project", req.getProject());
+        }
+
+        if (StringUtils.isNotEmpty(req.getContract())) {
+            query.setParameter("contract", req.getContract());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPoLine())) {
+            query.setParameter("poLine", req.getPoLine());
+        }
+
+        if (StringUtils.isNotEmpty(req.getRiskAssessmentLevel())) {
+            query.setParameter("riskAssessmentLevel", req.getRiskAssessmentLevel());
+        }
+
+        if (StringUtils.isNotEmpty(req.getPartBuyer())) {
+            query.setParameter("apqBuyer", req.getPartBuyer());
+        }
+
+        if (StringUtils.isNotEmpty(req.getApqDrawNum())) {
+            query.setParameter("apqDrawNum", req.getApqDrawNum());
+        }
+
+        List<Object[]> queryResponse = query.list();
+
+        List<ApqTrackingReportResultDTO> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            ApqTrackingReportResultDTO dto = new ApqTrackingReportResultDTO(item);
+            response.add(dto);
+        }
+
+        return response;
+    }
+}

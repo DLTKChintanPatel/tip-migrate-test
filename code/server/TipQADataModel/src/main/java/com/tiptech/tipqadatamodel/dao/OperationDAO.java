@@ -1,4 +1,4 @@
-// LINT_TAG 6F3EC0D428B8288B5FFA50D88C0BFA23055AA5C4256292CFC998A19F082E1848
+// LINT_TAG AAA57C0D21CC600F87A30A625C96D820BFF9556EA30AAB1611FAFA4FAAAA36EE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -756,7 +756,7 @@ public class OperationDAO extends BaseDAO {
         if(!operations.isEmpty() && (!StringHelper.isNullorEmpty(request.getSegmentName()) || !StringHelper.isNullorEmpty(request.getSegmentType()))){
             //Find pk of all elements which are matched with query criteria
             List<GUiElements> customElements = customElementDao.findCustomElements(
-                    session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F", "F","F","F","F", "F", "", false, null);
+                    session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F", "F","F","F","F", "F", "F", "", false, null);
             List<Long> elementsList = customElements.stream().map(GUiElements::getGUiElementsPk).collect(Collectors.toList());
             List<Long> operationElements = new ArrayList<>();
             Set<Long> operationToKeep = new  HashSet<>();
@@ -1441,6 +1441,12 @@ public class OperationDAO extends BaseDAO {
                 gOp.setCommonOperation("F");
                 GOperationExt ext = new GOperationExt();
                 BeanUtils.copyProperties(gOp, ext);
+                if(isNull(ext.getAppliesToTc())) {
+                    ext.setAppliesToTc("T");
+                }
+                if(isNull(ext.getAppliesToMfgPlan())) {
+                    ext.setAppliesToMfgPlan("T");
+                }
                 session.saveOrUpdate(gOp);
                 
                 gOp = getOperationByPlanNumber(session, gOp.getOperationCode(), gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getBusinessUnit());

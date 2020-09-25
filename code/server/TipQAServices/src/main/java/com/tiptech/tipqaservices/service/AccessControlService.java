@@ -1,4 +1,4 @@
-// LINT_TAG 182544C60639448E9877F86AF175B3DA56FA88C1B389B384363881868C4147AD
+// LINT_TAG DB027A705F78A60598B081D65D2172B9B78E994C062079D567A75911204DA940
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1267,8 +1267,8 @@ public class AccessControlService {
             // copy pwadmin entries 
 //            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "PS", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM" };
             // removing ps_pwadmin - no domain item and no longer supported in web
-            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM" };
-            
+            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM", "APQ" };
+
             String[] excludes = { "securityGroup", "businessUnit", "pkName" };
             StringBuilder className = new StringBuilder(44);
             className.append("com.tiptech.tipqadatamodel.domain.");

@@ -1,3 +1,4 @@
+// LINT_TAG E000A310C804D59F49A23F2216530016509BF4C581A65F5CB2C429D2C249AD73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +12,7 @@ public class BidCalculatorRequestDTO {
     private String partNumber;
     private String businessUnit;
     private String masterBusinessUnit;
+    private boolean isActivateSupplierBySiteCode;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -42,6 +44,14 @@ public class BidCalculatorRequestDTO {
 
     public void setPartNumNumber(String partNumber) {
         this.partNumber = partNumber;
+    }
+
+    public boolean getIsActivateSupplierBySiteCode() {
+        return isActivateSupplierBySiteCode;
+    }
+
+    public void setIsActivateSupplierBySiteCode(boolean activateSupplierBySiteCode) {
+        isActivateSupplierBySiteCode = activateSupplierBySiteCode;
     }
 
     public boolean validate() throws Exception {

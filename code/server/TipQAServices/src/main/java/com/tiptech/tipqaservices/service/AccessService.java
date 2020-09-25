@@ -1,4 +1,4 @@
-// LINT_TAG B018BC9F178AECECDED2A502EB288D5FC7639493531FDDFF5E135F42B024CC67
+// LINT_TAG 8510B7DBFA200CB3BDCAA6627CC8368A0C68840F2028B1808BE9CF7C170CD865
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqPwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuGtAccessListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
@@ -463,6 +465,19 @@ public class AccessService {
         List<String> securityGroupList = new ArrayList<>();
         securityGroupList.add(request.getSecurityGroup());
         response.setMdPwadmin(securityDAO.getPwadmin(securityGroupList, request.getBusinessUnit(), MdPwadmin.class));
+        return response;
+    }
+
+    public ApqPwAdminResponseDTO getAdvProductQualityModuleData(ModuleSetupRequestDTO request) {
+        ApqPwAdminResponseDTO response = new ApqPwAdminResponseDTO();
+        response.setApqPwadmin(securityDAO.getAdvProductQualityModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public ApqPwAdminResponseDTO saveOrUpdateAdvProductQualityModule(ApqPwAdminRequestDTO request) {
+        ApqPwAdminResponseDTO response = new ApqPwAdminResponseDTO();
+        securityDAO.saveOrUpdate(request.getApqPwadmin());
+        response.setApqPwadmin(securityDAO.getAdvProductQualityModuleData(request.getApqPwadmin().getSecurityGroup(), request.getApqPwadmin().getBusinessUnit()));
         return response;
     }
 }

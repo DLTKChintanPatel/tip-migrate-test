@@ -853,5 +853,11 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApqMemoHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApqGrpToAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApqCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqAging.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GSecToApqType.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqApprovals.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqProcessReport.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqTypeRptTypeRel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqTaskPlanTmplt.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
