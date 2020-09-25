@@ -1,4 +1,4 @@
-// LINT_TAG 34962DC6CF9F7CB063F324C98128272C951CBEC0F3B26406E0B87681AD69495F
+// LINT_TAG 35903BEADBD962C8F4D8BF2011967FE9B08C3E0FC056604FCEE6A01711F9C17C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,9 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqaservices.dto.ApqCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataSaveRequestDTO;
@@ -686,6 +689,36 @@ public class CustomDataCaptureController {
             }
         } catch (Exception e) {
             response = new GetGUiAssetSpecDataResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody ApqCustomDataGetResponseDTO getSavedCustomElementDataForApq(@RequestBody ApqCustomDataGetRequestDTO request) {
+        ApqCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getApqCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new ApqCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForApq(@RequestBody ApqCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveApqCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
         return response;
