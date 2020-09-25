@@ -1,4 +1,4 @@
-// LINT_TAG 8DACF21552796DC7D19890E7C780615F66B0DDE2B0100B8AA8A7F59B25061B0E
+// LINT_TAG 3F5932C1DE6963B8A4336D63BA2FB20B093A55D0032C1BFA18B152ACF75D252E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,6 +20,7 @@ import dmLoginIdRelation from './approvalGroupFormView/dmLoginIdRelation/dmLogin
 import tmLoginIdRelation from './approvalGroupFormView/tmLoginIdRelation/tmLoginIdRelation';
 import apprGrpRelationOverview from './approvalGroupFormView/apprGrpRelationOverview/apprGrpRelationOverview';
 import approvalGroupDomain from './approvalGroup.domain';
+import apqLoginIdRelation from './approvalGroupFormView/apqLoginIdRelation/apqLoginIdRelation';
 
 import 'angular-ui-sortable';
 
@@ -35,19 +36,20 @@ let approvalGroup = angular.module('app.approvalgroup', [
     chLoginIdRelation.name,
     dmLoginIdRelation.name,
     tmLoginIdRelation.name,
-    apprGrpRelationOverview.name
+    apprGrpRelationOverview.name,
+    apqLoginIdRelation.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.approvalgroup', {
-                abstract: true,
-                url: '/approvalgroup',
-                template: '<approvalgroup></approvalgroup>'
+                "abstract": true,
+                "url":      '/approvalgroup',
+                "template": '<approvalgroup></approvalgroup>'
             });
     })
-.directive('approvalgroup', approvalGroupComponent)
-.factory('approvalgroupdomain', approvalGroupDomain.factory)
-.factory('approvalgroupservice', approvalGroupService.factory);
+    .directive('approvalgroup', approvalGroupComponent)
+    .factory('approvalgroupdomain', approvalGroupDomain.factory)
+    .factory('approvalgroupservice', approvalGroupService.factory);
 export default approvalGroup;
