@@ -1,4 +1,4 @@
-// LINT_TAG C51323E5503F62437EF12F41072A4D9D616CF51768B356BAA4C9C5FEEB651C9
+// LINT_TAG 6DDD0506F4B01DC254297B774BE656C25B8413BFBF15D89B17DBA3FC856BC5A7
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -167,7 +167,7 @@ class optionsController extends configurationInterface {
             'RSTATUS',
         ];
 
-        let allowedSAPVendorColums = ["companyCode", "purchasingOrganization"];
+        let allowedSAPVendorColums = [ "companyCode", "purchasingOrganization" ];
         this.formatPropertiesForAPI();
         if (!this.objectIsEmpty(this.interfaceAgentOptionsData) && this.queryData.mrpType == 'ORACLE' && this.interfaceAgentOptionsData.SNAssignTransTypeList) { //// ............
             this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList.map(row => {
