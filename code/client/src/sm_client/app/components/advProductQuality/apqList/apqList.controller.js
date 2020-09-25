@@ -1,4 +1,4 @@
-// LINT_TAG 98D004A4047BE121B7CF74F960DCF827FD507292A034EC7E9997D71E1D33BD9D
+// LINT_TAG DC959135C7CB23AB4B93C3162AF773D6EF9F2DD7C129F2089EAEAF9D2CA889EB
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -272,7 +272,7 @@ class ApqListController extends AdvProductQualityController {
 
     changeSelectedRow (preserve) {
         let dataGrid = getGridInstance( this.apqListGridContainer );
-        if(dataGrid) {
+        if (dataGrid) {
             if (dataGrid.pageSize() != 8) {
                 dataGrid.pageSize(8);
             }

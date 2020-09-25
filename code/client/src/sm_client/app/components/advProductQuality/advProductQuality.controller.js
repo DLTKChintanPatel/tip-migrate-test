@@ -1,4 +1,4 @@
-// LINT_TAG D496DC7004749E4F93A524404A13A088D7AE512B4690494BD6712161EFB7B579
+// LINT_TAG 51FC3D3F8B33F133882592188108BBA1EB38B29FDCDAD65CCD9942CC601274AB
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -26,7 +26,6 @@ class AdvProductQualityController extends ComponentController {
         this.findFormLoaded = {};
         this.getApqAuxiliaryData();
         this.subscribeForRecordLockNotification();
-        
     }
 
     drilldownAssignedTo() {
@@ -277,7 +276,7 @@ class AdvProductQualityController extends ComponentController {
                     this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
                 }
             } );
-        if(this.changeSelectedRow) {
+        if (this.changeSelectedRow) {
             this.changeSelectedRow(false);
         }
     }
@@ -725,16 +724,16 @@ class AdvProductQualityController extends ComponentController {
     }
 
     subscribeForRecordLockNotification() {
-        if(this.shouldCheckRecordLockInThisScreen()) {
+        if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
             this.checkRecordLockStatus(this.domain.selectedApqListRow.apqsn, true)
-            .then( () => {
-                if( this.shouldSubscribeToRecordLockForCurrentRecord() ) {
-                    if(this.notificationService) {
-                        this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
+                .then( () => {
+                    if ( this.shouldSubscribeToRecordLockForCurrentRecord() ) {
+                        if (this.notificationService) {
+                            this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
+                        }
                     }
-                }
-            });
+                });
         }
     }
 
@@ -756,7 +755,7 @@ class AdvProductQualityController extends ComponentController {
     handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
-            if(showInfoMessageIfLockedByOther) {
+            if (showInfoMessageIfLockedByOther) {
                 this.showWarningMessage(this.getRecordLockStatusMessage());
             }
         } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
@@ -785,7 +784,7 @@ class AdvProductQualityController extends ComponentController {
     onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
-            this.showWarningMessage(this.getRecordLockStatusMessage())
+            this.showWarningMessage(this.getRecordLockStatusMessage());
         } else {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "APQ", {
                 "showPromptIfLockedInOtherSession": true,
@@ -824,23 +823,23 @@ class AdvProductQualityController extends ComponentController {
             });
     }
 
-    lockApq ( lockSn ) {   
+    lockApq ( lockSn ) {
         if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
-            if(this.getRecordLockedInCurrentSession() > 0 ) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
+            if (this.getRecordLockedInCurrentSession() > 0 ) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
                 cleanUpPromise = this.unlockApq(this.getRecordLockedInCurrentSession(), true);
             }
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "lockSN":       lockSn,
-                "moduleCode": "APQ",
+                "moduleCode":   "APQ",
             };
 
             return this.dataService.lockRecord(params)
-            .then( result => result.data)
-            .then(data => {
-                this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
-            });
+                .then( result => result.data)
+                .then(data => {
+                    this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
+                });
         }
     }
 
@@ -880,7 +879,7 @@ class AdvProductQualityController extends ComponentController {
     setRecordLockedByOther(recordLockStatus) {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = true;
-        if(!this.objectIsEmpty(recordLockStatus)) {
+        if (!this.objectIsEmpty(recordLockStatus)) {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(recordLockStatus);
         }
         this.setScreenViewOnly();
