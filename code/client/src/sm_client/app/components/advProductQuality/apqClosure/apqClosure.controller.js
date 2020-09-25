@@ -5,8 +5,8 @@ import AdvProductQualityController from '../advProductQuality.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ApqClosureController extends AdvProductQualityController {
-    constructor (apqClosureService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService) {
-        super('apqClosure', dataService, advProductQualityDomain, apqClosureService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor (apqClosureService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService, notificationService) {
+        super('apqClosure', dataService, advProductQualityDomain, apqClosureService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.stateName = $state.current.name;
         this.apqClosureService = apqClosureService;
         this.advProductQualityService = advProductQualityService;

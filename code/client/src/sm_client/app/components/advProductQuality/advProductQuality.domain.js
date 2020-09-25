@@ -12,11 +12,16 @@ class AdvProductQualityDomain {
         this.allSelectedApqListRows = [];
         this.currentApqRecordIndex = 0;
         this.query = null;
-        this.clear ();
         this.isApqCreating = false;
         this.isApqUpdating = false;
         this.headerInfo = {};
         this.originalCurrentSelectedRow = null;
+        this.apqPwadmin = null;
+        this.lockedSnInCurrentSession = 0;
+        this.currentRecordLockedByOther = false;
+        this.recordLockStatusMessage = "";
+        this.apqData = {};
+        this.clear ();
     }
 
     clear () {
@@ -93,6 +98,7 @@ class AdvProductQualityDomain {
             this.headerInfo.apqStatus = rowData.apqStatus;
             this.headerInfo.apqWhoResp = rowData.apqWhoResp;
             this.headerInfo.apqsn = rowData.apqsn;
+            this.headerInfo.apqRev = rowData.apqRev;
             this.headerInfo.revision = rowData.revision;
             this.headerInfo.whoModified = rowData.whoModified;
             this.headerInfo.dateModified = rowData.dateModified;
@@ -109,6 +115,7 @@ class AdvProductQualityDomain {
         this.headerInfo.apqStatus = null;
         this.headerInfo.apqWhoResp = null;
         this.headerInfo.apqsn = null;
+        this.headerInfo.apqRev = null;
         this.headerInfo.revision = null;
         this.headerInfo.whoModified = null;
         this.headerInfo.dateModified = null;

@@ -62,7 +62,7 @@
             <p>{{vm.vari[0].REVISION_LETTER}}: <span class="blue-text">{{vm.domain.headerInfo.apqRev}}</span></p>
             <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.domain.headerInfo.apqStatus}}</span></p>
             <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.domain.headerInfo.whoModified}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy()"></i></p>
-            <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.domain.headerInfo.dateModified}}</span></p>
+            <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateToFrmtDateDetailedCorrectHours(vm.domain.headerInfo.dateModified)}}</span></p>
             <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.domain.headerInfo.apqWhoResp}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></p>
             <p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.domain.headerInfo.apqSupplier}}</span></p>
             <p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.domain.headerInfo.siteCode}}</span></p>

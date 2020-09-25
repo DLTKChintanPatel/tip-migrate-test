@@ -6,18 +6,22 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import apqListComponent from './apqList.component';
 import apqListService from './apqList.svc';
+import queryBuilder from '../../common/queryBuilder/queryBuilder';
 
 let apqList = angular.module('apqlist', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
+        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+        queryBuilder.name
+    ])
+    .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.advproductquality.apqlist', {
-                "url":      '/apqlist',
+                "url": '/apqlist',
                 "template": '<apqlist></apqlist>',
-                "params":   { "data": null }
+                "params": {
+                    "data": null
+                }
             });
     })
     .directive('apqlist', apqListComponent)

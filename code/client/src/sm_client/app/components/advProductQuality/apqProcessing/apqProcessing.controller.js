@@ -6,8 +6,8 @@ import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, g
 import AdvProductQualityController from '../advProductQuality.controller';
 
 class ApqProcessingController extends AdvProductQualityController {
-    constructor(apqProcessingService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService) {
-        super('apqProcessing', dataService, advProductQualityDomain, apqProcessingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(apqProcessingService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService, notificationService) {
+        super('apqProcessing', dataService, advProductQualityDomain, apqProcessingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.state = $state;
         this.fromState = $stateParams.fromState;
         this.scope = $scope;

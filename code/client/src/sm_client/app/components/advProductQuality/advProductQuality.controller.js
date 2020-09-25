@@ -1,27 +1,32 @@
 // LINT_TAG D496DC7004749E4F93A524404A13A088D7AE512B4690494BD6712161EFB7B579
 
+import $log from 'hlog';
 import ComponentController from '../components.controller';
+import lodash from 'lodash';
+
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 class AdvProductQualityController extends ComponentController {
-    constructor ( name, dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor ( name, dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
         super( name, dataService, $state, $q, $scope, advProductQualityDomain);
-        this.domain = advProductQualityDomain;
-        this.dataService = dataService;
         this.scope = $scope;
         this.vari = this.dataService.returnLanguage();
-        this.advProductQualityService = advProductQualityService;
+        this.domain = advProductQualityDomain;
+        this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.findFormLoaded = {};
+        this.advProductQualityService = advProductQualityService;
         this.userData = this.dataService.getUser().getUserData();
-        this.getApqAuxiliaryData();
         this.timeout = $timeout;
         this.BROADCAST_MESSAGES = {
             "CREATE_APQ":         'APQ_RECORD_CREATE',
             "SAVE_APQ":           'APQ_RECORD_SAVE',
             "APQ_RECORD_CHANGED": 'APQ_RECORD_CHANGED'
         };
+        this.findFormLoaded = {};
+        this.getApqAuxiliaryData();
+        this.subscribeForRecordLockNotification();
+        
     }
 
     drilldownAssignedTo() {
@@ -84,7 +89,7 @@ class AdvProductQualityController extends ComponentController {
         this.apqTypeListGridConfig = this.getApqTypeListGrid();
         this.advProductQualityService.getApqTypesToCreate().then( data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message);
             } else {
                 this.apqTypeListGridData = data.apqTypeList;
             }
@@ -140,7 +145,7 @@ class AdvProductQualityController extends ComponentController {
         }
         let apqType = this.apqTypeSelect;
         let newApqRecord = this.getNewApqRecord(apqType);
-        this.domain.setHeaderInfo( newApqRecord );
+        this.domain.setHeaderInfo( newApqRecord, this.dateToFrmtDateDetailedCorrectHours);
         this.hideApqTypeModal();
         this.domain.setApqData({});
 
@@ -151,7 +156,7 @@ class AdvProductQualityController extends ComponentController {
         };
         this.advProductQualityService.getApqTypeHist( params ).then( data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message);
             } else {
                 this.domain.setApqRecord( newApqRecord );
                 this.domain.setApqType( data.apqTypeHist );
@@ -223,7 +228,6 @@ class AdvProductQualityController extends ComponentController {
         if (this.domain.originalCurrentSelectedRow) {
             this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
         } else {
-            this.domain.clear();
             this.domain.setApqData({});
             this.$state.go('app.advproductquality.apqlist');
         }
@@ -260,17 +264,22 @@ class AdvProductQualityController extends ComponentController {
     setCurrentRecord ( record ) {
         this.domain.selectedApqListRow = record;
         this.setOriginalCurrentApqRecord(this.domain.selectedApqListRow);
+        this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf(record);
         this.domain.setApqData({});
         this.getApqData( record )
             .then( data => {
                 if ( data.message ) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.message);
                 } else if ( data.apqRecord ) {
                     this.domain.setApqData(data);
+                    this.formatStringToDate(this.domain.getApqRecord());
                     this.domain.setHeaderInfo(this.domain.getApqRecord());
                     this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
                 }
             } );
+        if(this.changeSelectedRow) {
+            this.changeSelectedRow(false);
+        }
     }
 
     showMessageBox(message, option) {
@@ -282,7 +291,7 @@ class AdvProductQualityController extends ComponentController {
             "businessUnit": this.userData.businessUnit,
             "apqsn":        record.apqsn,
         };
-        return this.advProductQualityService.getApqData( params ).then( result => result );
+        return this.advProductQualityService.getApqData( params );
     }
 
     getApqAuxiliaryData () {
@@ -304,6 +313,10 @@ class AdvProductQualityController extends ComponentController {
         } else {
             this.scope.$broadcast( 'APQPWADMIN_LOADED' );
         }
+    }
+
+    getApqRecordToRead() {
+        return lodash.cloneDeep(this.domain.getApqRecord);
     }
 
     doFocus() {
@@ -362,7 +375,7 @@ class AdvProductQualityController extends ComponentController {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
                 if (duplicateElement) {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
                 } else {
                     let newElementToAdd = angular.copy(selectedElements[i]);
                     this.prepareElementToDisplay(newElementToAdd, true);
@@ -469,7 +482,7 @@ class AdvProductQualityController extends ComponentController {
             return this.advProductQualityService.getAllCustomElements(params).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(message);
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
@@ -508,7 +521,7 @@ class AdvProductQualityController extends ComponentController {
             return this.advProductQualityService.getSavedCustomElementDataForApq( params ).then( data => {
                 let message = data.message;
                 if ( message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(message);
                 } else {
                     if ( data.customElementsData ) {
                         this.assignCustomDataToElement( data.customElementsData );
@@ -595,7 +608,7 @@ class AdvProductQualityController extends ComponentController {
                 this.advProductQualityService.saveCustomElementDataForApq(params).then(data => {
                     let message = data.message;
                     if (message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.showWarningMessage(message);
                     }
                     resolve([]);
                 });
@@ -686,12 +699,268 @@ class AdvProductQualityController extends ComponentController {
             this.advProductQualityService.updateRecordsToElementsRelation(params).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(message);
                 } else {
                     this.isCustomElementUpdated = false;
                 }
             });
         }
+    }
+
+    showWarningMessage(msgKey) {
+        return this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    resetEditFlags() {
+    }
+
+    // #Record Lock
+
+    shouldCheckRecordLockInThisScreen() {
+        return this.name != 'advproductquality' && this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn > 0;
+    }
+
+    shouldSubscribeToRecordLockForCurrentRecord() {
+        return this.isCurrentRecordLockedByCurrentSession() || !this.isCurrentRecordLocked();
+    }
+
+    subscribeForRecordLockNotification() {
+        if(this.shouldCheckRecordLockInThisScreen()) {
+            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+            this.checkRecordLockStatus(this.domain.selectedApqListRow.apqsn, true)
+            .then( () => {
+                if( this.shouldSubscribeToRecordLockForCurrentRecord() ) {
+                    if(this.notificationService) {
+                        this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
+                    }
+                }
+            });
+        }
+    }
+
+    checkRecordLockStatus(lockSn, showInfoMessageIfLockedByOther) {
+        this.resetRecordLockInformation();
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "APQ"
+        };
+        return this.dataService.recordLockStatus(params)
+            .then( result => result.data)
+            .then(data => {
+                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+            });
+    }
+
+    handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setRecordLockedByOther(data);
+            if(showInfoMessageIfLockedByOther) {
+                this.showWarningMessage(this.getRecordLockStatusMessage());
+            }
+        } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
+            return this.handleRecordLockedByLoggedInUser(lockSn, data.lockedInOtherSession, data);
+        } else {
+            this.resetRecordLockInformation();
+        }
+    }
+
+    handleRecordLockedByLoggedInUser(lockSn, lockedInOtherSession, recordLockStatus) {
+        if (lockedInOtherSession === 'T') {
+            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        return this.updateRecordLockWithNewSession("APQ", lockSn);
+                    } else {
+                        this.setRecordLockedByOther(recordLockStatus);
+                    }
+                });
+        } else {
+            this.setRecordLockedInCurrentSession(lockSn, recordLockStatus);
+        }
+        return Promise.resolve();
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setRecordLockedByOther(data);
+            this.showWarningMessage(this.getRecordLockStatusMessage())
+        } else {
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "APQ", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.setRecordLockedInCurrentSession(data.lockSn, data);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setRecordLockedByOther(data);
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags()
+            });
+        }
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+        return this.dataService.updateRecordLockWithNewSession(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data) {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                        this.setRecordLockedByOther(data.lockStatus);
+                    } else if (data.recordLock) {
+                        this.setRecordLockedInCurrentSession(data.recordLock.lockSn, data.lockStatus);
+                    } else {
+                        this.setRecordLockedByOther(data.lockStatus);
+                    }
+                }
+            });
+    }
+
+    lockApq ( lockSn ) {   
+        if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
+            if(this.getRecordLockedInCurrentSession() > 0 ) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
+                cleanUpPromise = this.unlockApq(this.getRecordLockedInCurrentSession(), true);
+            }
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode": "APQ",
+            };
+
+            return this.dataService.lockRecord(params)
+            .then( result => result.data)
+            .then(data => {
+                this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
+            });
+        }
+    }
+
+    unlockApq ( lockSn, cleanup ) {
+        if (lockSn != 0 && lockSn == this.getRecordLockedInCurrentSession()) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode":   "APQ"
+            };
+            this.dataService.unLockRecord( params, cleanup );
+            this.resetRecordLockInformation();
+        }
+    }
+
+    getRecordLockedInCurrentSession() {
+        return this.domain.lockedSnInCurrentSession;
+    }
+
+    isCurrentRecordLockedByOther() {
+        return this.domain.currentRecordLockedByOther;
+    }
+
+    isCurrentRecordLockedByCurrentSession() {
+        return this.getRecordLockedInCurrentSession() > 0;
+    }
+
+    getRecordLockStatusMessage() {
+        return this.domain.recordLockStatusMessage;
+    }
+
+    isCurrentRecordLocked() {
+        return this.isCurrentRecordLockedByCurrentSession() || this.isCurrentRecordLockedByOther();
+    }
+
+    setRecordLockedByOther(recordLockStatus) {
+        this.domain.lockedSnInCurrentSession = 0;
+        this.domain.currentRecordLockedByOther = true;
+        if(!this.objectIsEmpty(recordLockStatus)) {
+            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(recordLockStatus);
+        }
+        this.setScreenViewOnly();
+    }
+
+    resetRecordLockInformation() {
+        this.domain.lockedSnInCurrentSession = 0;
+        this.domain.currentRecordLockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+    }
+
+    setRecordLockedInCurrentSession(sn, recordLockStatus) {
+        this.domain.lockedSnInCurrentSession = sn;
+        this.domain.currentRecordLockedByOther = false;
+        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(recordLockStatus);
+    }
+
+    getSubscriptionTokenForCurrentApqRecord() {
+        return "APQ" + this.domain.selectedApqListRow.apqsn + this.userData.businessUnit;
+    }
+
+    getCurrentRecordSn() {
+        return lodash.get(this, "domain.selectedApqListRow.apqsn", 0);
+    }
+
+    // TODO:
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                if (event) {
+                    //Warn user if leaving without saving
+                    // if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
+                    //     this.goingToStateWithoutSaving = super.getGoingToState();
+                    //     event.preventDefault();
+                    //     doLogout = false;
+                    //     this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                    //     angular.element('#warnOnUnSavedData').modal('show');
+                    //     break;
+                    // }
+                }
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                // this.saveData();
+                if ( ( !super.getGoingToState().includes( "app.advproductquality" ) || super.getGoingToState().includes( "app.advproductquality.apqlist" ) )
+                    && this.getCurrentRecordSn() ) {
+                    super.unlockCa( this.getCurrentRecordSn() );
+                }
+                // if ( !super.getGoingToState().includes( "app.correctiveaction" ) ) {
+                //     this.domain.setCaReturnState(null);
+                //     this.domain.clearPreviousStateData();
+                // }
+                if (this.domain.selectedApqListRow.apqsn) {
+                    this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
+                }
+                doLogout = false;
+                break;
+            // case "tip:download":
+            //     if ( this.causeAttachSettings.viewingDoc || this.correctiveActionAttachSettings.viewingDoc || this.preventiveActionAttachSettings.viewingDoc ) {
+            //         this.causeAttachSettings.viewingDoc = false;
+            //         this.correctiveActionAttachSettings.viewingDoc = false;
+            //         this.preventiveActionAttachSettings.viewingDoc = false;
+            //         doLogout = false;
+            //     }
+            //     break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                if ( this.getCurrentRecordSn() ) {
+                //     this.saveData( true );
+                    this.unlockApq( this.getCurrentRecordSn() );
+                }
+                if (this.getCurrentRecordSn()) {
+                    this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

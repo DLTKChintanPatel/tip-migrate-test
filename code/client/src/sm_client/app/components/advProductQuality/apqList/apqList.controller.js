@@ -6,8 +6,8 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid } from '../../grid/grid.controller';
 
 class ApqListController extends AdvProductQualityController {
-    constructor ( apqListService, advProductQualityService, dataService, advProductQualityDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super( 'apqList', dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor ( apqListService, advProductQualityService, dataService, advProductQualityDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
+        super( 'apqList', dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
 
         if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;
@@ -128,10 +128,7 @@ class ApqListController extends AdvProductQualityController {
                 if (keys.length == 0 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes(0);
                     if (e.component.getSelectedRowsData(0)[0]) {
-                        self.domain.selectedApqListRow = e.component.getSelectedRowsData(0)[0];
-                        self.domain.currentApqRecordIndex = 0;
                         self.setCurrentRecord(self.domain.currentGridResults[0]);
-                        self.changeSelectedRow(false);
                     }
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow(false);
@@ -161,12 +158,6 @@ class ApqListController extends AdvProductQualityController {
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            //Unlock apq record unselected row
-            if ( e.currentDeselectedRowKeys.length > 0 ) {
-                // Unlock apq record unselected row
-                // super.unlockApq( e.currentDeselectedRowKeys[0].apqsn, true ); //TODO
-            }
             this.domain.allSelectedApqListRows = e.selectedRowsData;
         };
 
@@ -186,10 +177,7 @@ class ApqListController extends AdvProductQualityController {
                     //single click
                     $log.info("single");
                     if (e.data) {
-                        self.domain.selectedApqListRow = e.data;
-                        self.domain.currentApqRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                        self.setCurrentRecord(self.domain.currentGridResults[self.domain.currentApqRecordIndex]);
-                        self.changeSelectedRow(false);
+                        self.setCurrentRecord(e.data);
                     }
                 }, 400);
             }
@@ -234,14 +222,12 @@ class ApqListController extends AdvProductQualityController {
         super.getApqData( source ).then( data => {
             $log.info( 'Received Selected Row Data: ', data );
             if ( data.message ) {
-                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if ( data ) {
-                    this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf( source );
-                    this.domain.selectedApqListRow = this.domain.currentGridResults[this.domain.currentApqRecordIndex];
-                    this.domain.setApqData(data);
-                    this.navigateToIdentification();
-                }
+                this.showWarningMessage(data.message);
+            } else if ( data ) {
+                this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf( source );
+                this.domain.selectedApqListRow = this.domain.currentGridResults[this.domain.currentApqRecordIndex];
+                this.domain.setApqData(data);
+                this.navigateToIdentification();
             }
         } );
     }
@@ -253,7 +239,7 @@ class ApqListController extends AdvProductQualityController {
             .then( data => {
                 $log.info( 'loadApqList Received: ', data );
                 if ( data.data.message ) {
-                    this.showMessageBox(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.data.message);
                 } else {
                     $log.info( "loadApqList.messageType: " + data.data.messageType );
                     this.apqListGridData = data.data.apqResultDTOList ? data.data.apqResultDTOList : [];
@@ -266,7 +252,7 @@ class ApqListController extends AdvProductQualityController {
                         "pageSize": 8
                     } );
                     this.domain.currentGridResults = this.apqListGridData;
-                    this.domain.currentapqRecordIndex = 0;
+                    this.domain.currentApqRecordIndex = 0;
                     this.domain.selectedApqListRow = this.apqListGridData[0];
                     this.domain.setHeaderInfo(this.domain.selectedApqListRow);
                     if (this.apqListGridData && this.apqListGridData.length == 1) {
@@ -286,15 +272,17 @@ class ApqListController extends AdvProductQualityController {
 
     changeSelectedRow (preserve) {
         let dataGrid = getGridInstance( this.apqListGridContainer );
-        if (dataGrid.pageSize() != 8) {
-            dataGrid.pageSize(8);
+        if(dataGrid) {
+            if (dataGrid.pageSize() != 8) {
+                dataGrid.pageSize(8);
+            }
+            if (this.domain.allSelectedApqListRows && this.domain.allSelectedApqListRows.length > 1) {
+                dataGrid.selectRows( this.domain.allSelectedApqListRows, preserve );
+            } else {
+                dataGrid.selectRows( this.domain.selectedApqListRow, preserve );
+            }
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentApqRecordIndex);
         }
-        if (this.domain.allSelectedApqListRows && this.domain.allSelectedApqListRows.length > 1) {
-            dataGrid.selectRows( this.domain.allSelectedApqListRows, preserve );
-        } else {
-            dataGrid.selectRows( this.domain.selectedApqListRow, preserve );
-        }
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentApqRecordIndex);
     }
 
     scrollToSelectedListRow(dataGrid, rowIndex) {
