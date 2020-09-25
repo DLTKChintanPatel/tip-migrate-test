@@ -1,4 +1,4 @@
-// LINT_TAG 7CA2C4A970DB87E72BFADD960EBDD8C751315C7494F31291AA7CFF3EA5020887
+// LINT_TAG E2770BCCA0A0BD29995745965C0037FE9FBDEC52BA6D6CD2084DBD3299C8B8AB
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -119,12 +119,12 @@ class ApqListController extends AdvProductQualityController {
             superOnContentReady( e, true );
             $log.info( 'onContentReady', e );
             this.domain.currentGridResults = e.component.getVisibleRows().map(row => row.data);
-            var dataGrid = getGridInstance(self.apqListGridContainer);
+            let dataGrid = getGridInstance(self.apqListGridContainer);
             if (self.domain.currentGridResults && self.domain.currentGridResults.length > 0 && self.firstLoad) {
                 self.firstLoad = false;
                 dataGrid.option("paging.pageIndex", 0);
-                var lastSelectedRow = self.domain.selectedApqListRow;
-                var keys = dataGrid.getSelectedRowKeys();
+                let lastSelectedRow = self.domain.selectedApqListRow;
+                let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes(0);
                     if (e.component.getSelectedRowsData(0)[0]) {

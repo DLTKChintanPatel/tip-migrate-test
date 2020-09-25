@@ -1,6 +1,7 @@
-// LINT_TAG 55808714C5D0982FAA1768AFC8A918161B215377944F44867B704457EA44798D
+// LINT_TAG 80C04FDE251E815F4090316AC837EC2B3C25E1A8DEB95648EC8A49D34C120B12
 
 import ComponentController from '../components.controller';
+import { openApqSubscriptionPrompt } from './apqSubscription/apqSubscription.controller';
 
 class AdvProductQualityController extends ComponentController {
     constructor ( name, dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -168,6 +169,22 @@ class AdvProductQualityController extends ComponentController {
         } else {
             this.scope.$broadcast( 'APQPWADMIN_LOADED' );
         }
+    }
+
+    subscriptionEnabled () {
+        return this.domain.getApqRecord() && this.domain.getApqRecord().apqsn && this.domain.apqPwadmin && (this.domain.apqPwadmin.allowSubscribeOwnLogin === 'T' || this.domain.apqPwadmin.allowSubscribeAllLogin === 'T');
+    }
+
+    openSubscriptionPromp() {
+        this.findFormLoaded.subscriptionPrompt = true;
+        let params = {
+            "apqsn":                  this.domain.getApqRecord().apqsn,
+            "allowSubscribeOwnLogin": this.domain.apqPwadmin.allowSubscribeOwnLogin,
+            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin
+        };
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openApqSubscriptionPrompt(params);
+        }, 0);
     }
 }
 

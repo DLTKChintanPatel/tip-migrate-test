@@ -1,4 +1,4 @@
-// LINT_TAG 6FA7CCE63D3C5334C15593FB455490BEA0C6B2435A5EC7858829CFE298F0E198
+// LINT_TAG 78DF9B0C450E3C8C09BC0A0E3E870193E3F338BAC764BD43F0D18E858198DB18
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,12 +10,14 @@ import apqList from './apqList/apqList';
 import advProductQualityDomain from './advProductQuality.domain';
 import 'angular-ui-sortable';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
+import apqSubscription from './apqSubscription/apqSubscription';
 
 let advProductQuality = angular.module('app.advproductquality', [
     'ui.router',
     'ui.bootstrap',
     apqList.name,
-    messageDialogBox.name
+    messageDialogBox.name,
+    'apqsubscription'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

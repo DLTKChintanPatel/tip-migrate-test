@@ -1,5 +1,5 @@
 
-// LINT_TAG FBC817871285B01374BCB75CC809C31530100B5B6218E1BFAE439DFDFACC7CCF
+// LINT_TAG DAC89E411F4FF0680308894CA1DFC3E21727C2C57F8F02902A1B5DA92BD47B8D
 'use strict';
 
 class Enums {
@@ -1408,6 +1408,10 @@ class Enums {
 
         //APQ Void Grid
         this.APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName";
+
+        //APQ Subscription Grid
+        this.APQ_SUBSCRIPTION_GRID_CONTAINER = "apqSubscriptionGridContainer";
+        this.APQ_SUBSCRIPTION_GRID_GENERIC_NAME = "apqSubscriptionGridGenericName";
     }
 }
 
