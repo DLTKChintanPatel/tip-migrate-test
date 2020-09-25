@@ -1204,7 +1204,7 @@ class Enums {
         this.NCLETTER_LIST_GENERIC_NAME = 'ncLetterListGenericName';
         this.GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer';
         this.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER = 'gridAgentOverwriteSettingsContainer';
-
+        this.GRID_AGET_SAP_VENDOR_CONTAINER = 'gridAgentSAPVendorContainer';
         // Repair Order constants
         this.REPAIR_ORDER_LIST_GRID_CONTAINER = 'repairOrderListGridContainer';
         this.REPAIR_ORDER_LIST_GENERIC_NAME = 'repairOrderListGenericName';

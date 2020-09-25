@@ -85,6 +85,22 @@ class optionsService {
         return columns;
     }
 
+    getSAPVendorGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'purchasingOrganization',
+                "caption":   lang.PURCHASING_ORGANIZATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'companyCode',
+                "caption":   lang.COMPANY_CODE
+            },
+        ];
+        return columns;
+    }
+
     static factory (dataService) {
         return new optionsService(dataService);
     }
