@@ -1,4 +1,4 @@
-// LINT_TAG AC18E554C095F12029EBEB1317CA19EF81BAF2DE1D8F6779D95DC6D9AC351609
+// LINT_TAG EF6FE17ABFCA568BA55B9C33D31FFDDC3398830CFBB8B7D93B12CB5875503955
 'use strict';
 import $log from 'hlog';
 
@@ -24,7 +24,8 @@ class ImSetupDomain {
             "locateCodeValidate":            'N',
             "reqToolNum":                    true,
             "allowShelfLifeExpirationEntry": false,
-            "autoGenLabel":                  'F'
+            "autoGenLabel":                  'F',
+            "matlAllocProjectValidate":      true,
         };
     }
 

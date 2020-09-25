@@ -1,4 +1,4 @@
-// LINT_TAG 7A8E1758FA7C4B3C0D40D6B3686B486C9A17EAF83E5D7961609E1A7DD159C996
+// LINT_TAG 4F32644D55EE8A6C8D6D0239259E95A60A014DBBC548FFD583715D1A12230743
 'use strict';
 import ComponentController from '../../components.controller';
 
@@ -56,6 +56,7 @@ class ImSetupController extends ComponentController {
                 this.domain.revisionHistoryData = this.domain.revisionHistoryData.map(row => {
                     row.reqToolNum = row.reqToolNum == 'F' ? false : true;
                     row.allowShelfLifeExpirationEntry = row.allowShelfLifeExpirationEntry == 'T' ? true : false;
+                    row.matlAllocProjectValidate = row.matlAllocProjectValidate == 'T' ? true : false;
                     return row;
                 });
             }
@@ -143,12 +144,14 @@ class ImSetupController extends ComponentController {
                 });
         } else if (maxRevision == 0) {
             this.domain.currentSelectedRecord = this.domain.getDefaultSetup();
+            this.domain.currentSelectedRecord.matlAllocProjectValidate = true;
             this.domain.currentSelectedRecord.commentsMtsn = 0;
             this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
             this.startNewSetup();
         } else {
             this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+            this.domain.currentSelectedRecord.matlAllocProjectValidate = true;
             this.domain.currentSelectedRecord.commentsMtsn = 0;
             this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
@@ -174,6 +177,7 @@ class ImSetupController extends ComponentController {
                 ...this.domain.currentSelectedRecord,
                 "reqToolNum":                    this.domain.currentSelectedRecord.reqToolNum == true ? 'T' : 'F',
                 "allowShelfLifeExpirationEntry": this.domain.currentSelectedRecord.allowShelfLifeExpirationEntry == true ? 'T' : 'F',
+                "matlAllocProjectValidate":      this.domain.currentSelectedRecord.matlAllocProjectValidate == true ? 'T' : 'F',
             },
             "commentText": this.domain.currentSelectedRecord.commentText
         };
@@ -185,6 +189,7 @@ class ImSetupController extends ComponentController {
                     ...data.imSetup,
                     "reqToolNum":                    data.imSetup.reqToolNum == 'T' ? true : false,
                     "allowShelfLifeExpirationEntry": data.imSetup.allowShelfLifeExpirationEntry == 'T' ? true : false,
+                    "matlAllocProjectValidate":      data.imSetup.matlAllocProjectValidate == 'T' ? true : false,
                 };
                 this.domain.revisionHistoryData.unshift(data.imSetup);
                 this.domain.currentSelectedRecord = data.imSetup;
