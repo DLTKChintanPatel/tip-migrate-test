@@ -1,4 +1,4 @@
-// LINT_TAG D354215073C935B66C18778CE846BA4C4F7999923B955EB8042813CCB943DEB7
+// LINT_TAG 4937456562ADBC2393FBE7FD54CB547AB022B4A1315D2F9D70867198A6BF6C44
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5213,11 +5213,12 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  true, //this.userCanViewPage('APQAccessKey'),
+                                        "isVisible":  this.userCanViewPage('APQfrmApqProcess1075'),
                                         "name":       lang.ADV_PRODUCT_QUALITY,
                                         "url":        "app.advproductquality.apqlist",
                                         "parentName": "app.advproductquality",
-                                        "accessType": "E"
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqProcess1075 ? this.userData.menuAccessMap.APQfrmApqProcess1075.accessType : "N",
+                                        "module":     "APQ"
                                     }
                                 ]
                             }
@@ -5265,6 +5266,13 @@ class AppController extends ComponentController {
                                     //     "parentName": "app.....",
                                     //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
                                     // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqVoid1079'),
+                                        "name":       lang.VOID_APQ,
+                                        "url":        "app.apqvoid.apqvoidquery",
+                                        "parentName": "app.apqvoid",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqVoid1079 ? this.userData.menuAccessMap.APQfrmApqVoid1079.accessType : "N"
+                                    },
                                 ]
                             },
                             {

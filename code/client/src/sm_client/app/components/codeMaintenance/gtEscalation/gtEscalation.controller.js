@@ -1,4 +1,4 @@
-// LINT_TAG F78DCF24A99BA5293BCF4C02B37A8C1AA7D4481DB4379282EA4B1B72E4B512D2
+// LINT_TAG 3B8CA4121ACA7A6F338A5CE40B84B7FBDFB6EE4F3CCA32EAD9316578F8BCDC19
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,17 +15,17 @@ class GTEscalationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if (this.userData.menuAccessMap.NCfrmNcEscalation199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcEscalation199.accessType) {
+        if (this.userData.menuAccessMap.GTfrmGtEscalation476.accessType == "V" || !this.userData.menuAccessMap.GTfrmGtEscalation476.accessType) {
             this.domain.screenIsViewOnly = true;
         }
     }
-    saveEscalationData(){
+    saveEscalationData() {
         this.Scope.$broadcast('SAVE_ESCALATION_DATA');
     }
-    rowCancelChanges(){
+    rowCancelChanges() {
         this.Scope.$broadcast('CANCEL_ESCALATION_UPDATE');
     }
-    
+
     getCurrentDate() {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
@@ -55,7 +55,6 @@ class GTEscalationController extends ComponentController {
             this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
             this.Scope.$broadcast('GT_CHANGED');
         }
-
     }
 
     firstRecord() {
@@ -64,7 +63,6 @@ class GTEscalationController extends ComponentController {
             this.domain.selectedEscalation = this.domain.EscalationList[this.domain.selectedEscalationIndex];
             this.Scope.$broadcast('GT_CHANGED');
         }
-
     }
 
     lastRecord() {

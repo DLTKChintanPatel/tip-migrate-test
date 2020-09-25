@@ -1,5 +1,5 @@
 
-// LINT_TAG 506ABEED203E7B062640646DF74860893B4556B22AB77309A5193676531F8FD7
+// LINT_TAG F097012105C5BCB12D0D0736DFFC31BA735261CEF630A5EC30B52E64E016596C
 'use strict';
 
 class Enums {
@@ -1405,6 +1405,9 @@ class Enums {
         //APQ Process List
         this.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER = "advProductQualityGridContainer";
         this.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME = "advProductQualityGridGenericName";
+
+        //APQ Void Grid
+        this.APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName";
     }
 }
 

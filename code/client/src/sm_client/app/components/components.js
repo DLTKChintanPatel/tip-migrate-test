@@ -1,4 +1,4 @@
-// LINT_TAG D3ED43F7998FC69182D5CD0606A54E99BE31DE3C1776862198211A2CFD58B573
+// LINT_TAG 65C249809386447C5063CFD3C07409DD0F70EC91F05912DC7AEB9A7686297D9E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -192,6 +192,7 @@ import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 import './advProductQuality/advProductQuality';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
+import apqVoid from './codeMaintenance/apqVoid/apqVoid';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 
 export default angular.module('app.components', [
@@ -375,6 +376,7 @@ export default angular.module('app.components', [
     'app.advproductquality',
     apqNotificationTemplate.name,
     apqType.name,
+    apqVoid.name,
     aqpReports.name
 ])
     .controller('ComponentController', ComponentController);
