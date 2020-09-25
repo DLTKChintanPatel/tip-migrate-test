@@ -1588,6 +1588,7 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("CORRECT.CA_END_ITEM_SN"), sanitizeString(caRecord.getCaEndItemSn()));
             text = text.replace(generateKeyForFields("CORRECT.CA_DRAW_NUM"), sanitizeString(caRecord.getCaDrawNum()));
             text = text.replace(generateKeyForFields("CORRECT.CA_DRAW_REV"), sanitizeString(caRecord.getCaDrawRev()));
+            text = text.replace(generateKeyForFields("CORRECT.DATE_EFFECTIVENESS_DUE"), sanitizeString(getDateString(caRecord.getDateEffectivenessDue())));
 
             if (StringHelper.isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");

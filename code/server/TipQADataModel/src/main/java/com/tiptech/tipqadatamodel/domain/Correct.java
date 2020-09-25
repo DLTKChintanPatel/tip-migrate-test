@@ -1,4 +1,4 @@
-// LINT_TAG 2A686A30F108185917B61C137E985F2C5F2BA1DA9340D12CCC84D08703A1E32B
+// LINT_TAG E8271BEF12DDD545CF87841B685D8C2F9461276D2BBE451386E538A3A8434FA0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -188,7 +188,10 @@ public class Correct  extends DomainBase {
      private BigDecimal partStdCost;
      private BigDecimal workOrderCost;
      private String workCenterDesc;
-    private String owner;
+     private String owner;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateEffectivenessDue;
 
     public Correct() {
         super();
@@ -338,6 +341,14 @@ public class Correct  extends DomainBase {
        this.caDocumentPriority = caDocumentPriority;
        this.salesOrderNumber = salesOrderNumber;
        this.salesOrderLineNumber = salesOrderLineNumber;
+    }
+
+    public Date getDateEffectivenessDue() {
+        return dateEffectivenessDue;
+    }
+
+    public void setDateEffectivenessDue(Date dateEffectivenessDue) {
+        this.dateEffectivenessDue = dateEffectivenessDue;
     }
 
     public String getOwner() {

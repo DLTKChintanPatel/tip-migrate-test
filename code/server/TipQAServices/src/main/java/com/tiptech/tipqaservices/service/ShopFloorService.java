@@ -1,4 +1,4 @@
-// LINT_TAG 4599FD65D2D624625AAD5E90F2DEF7F2EB421F1E3650AB4BE420C0B5AB32CD6
+// LINT_TAG 2279DDD61140C8547C31EBD5FA0FA15B3A63A078638CF2108F33A75666DBE149
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -442,6 +442,9 @@ public class ShopFloorService {
 
     @Autowired
     private TcmInventoryDAO tcmInventoryDAO;
+
+    @Autowired
+    private TCMInventoryMasterService tcmInventoryMasterService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -4278,6 +4281,8 @@ public class ShopFloorService {
 
     public SFELowerLevelTransactMaterialGridDataResponseDTO getLowerLevelTransactMaterialGridData(SFELowerLevelTransactMaterialGridDataRequestDTO request) {
         SFELowerLevelTransactMaterialGridDataResponseDTO response = new SFELowerLevelTransactMaterialGridDataResponseDTO();
+        ImSetup imSetup = tcmInventoryMasterService.getImSetup(request);
+        request.setMatlAllocProjectValidate(imSetup.getMatlAllocProjectValidate());
         String commonStockPlanningGroup = interfaceDAO.getCommonStockPlanningGroup(request.getBusinessUnit());
         response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request, commonStockPlanningGroup));
         response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request, commonStockPlanningGroup));

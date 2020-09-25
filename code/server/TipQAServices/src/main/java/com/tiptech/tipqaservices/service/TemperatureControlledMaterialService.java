@@ -1,4 +1,4 @@
-// LINT_TAG DB2D9A087825C9579D37319C9776FE503EE8DAACF199D78D57F9B634E92BA523
+// LINT_TAG 6662C6514B3C97F1F3A0DF3646689C3113E2C3376EBCA520C840182FA3D9BD7F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -403,7 +403,9 @@ public class TemperatureControlledMaterialService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         String commonStockPlaningGroup = interfaceDAO.getCommonStockPlanningGroup(request.getBusinessUnit());
         TcmFilteredWorkOrderBomResponseDTO response = new TcmFilteredWorkOrderBomResponseDTO();
-        response.setTcmFilteredWorkOrderBomList(temperatureControlledMaterialDAO.getTcmFilteredWorkOrderBomList(businessUnitList, request.getWorkOrder(), commonStockPlaningGroup));
+        ImSetup imSetup = tcmInventoryMasterService.getImSetup(request);
+        boolean validateMatlAllocProject = "T".equals(imSetup.getMatlAllocProjectValidate()) ? true: false;
+        response.setTcmFilteredWorkOrderBomList(temperatureControlledMaterialDAO.getTcmFilteredWorkOrderBomList(businessUnitList, request.getWorkOrder(), commonStockPlaningGroup, validateMatlAllocProject));
         return response;
     }
 
