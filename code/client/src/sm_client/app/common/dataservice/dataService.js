@@ -1,5 +1,5 @@
 
-// LINT_TAG 5AFDA76509F733B9070CCC09AAE800C0529D60F9D999F0B06DA22D36B6C1FCF7
+// LINT_TAG 236821589CD90EC66FD94D1FFC8BC16043D5647F4BBA6D1864C8D600B0E385B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -38,6 +38,7 @@ class DataService {
         this.startMs = null;
         this.lastUserActivityUpdated = 0;
         this.userActivityCheckInterval = 20 * 60 * 1000;
+        this.sessionTimeout = {};
     }
 
     isUndefinedOrNull(obj) {
@@ -365,6 +366,7 @@ class DataService {
         return HTTP.get(this).put(url, queryJson, customHeader).then(data => {
             $log.info('DataService::doPut Url and ms: ', [ url, new Date().getTime() - ms ]);
             this.updateReponses(hideLoadPanel);
+            this.updateSessionTimout();
             return data;
         }, response => {
             $log.error('Server Request Error: ', response);
@@ -376,6 +378,14 @@ class DataService {
             return Q.get(this).reject(response);
         });
     }
+
+    updateSessionTimout() {
+        clearTimeout(this.sessionTimeout);
+        this.sessionTimeout = setTimeout(function() {
+            $('#timeoutWarning').modal('show');
+        }, 1000 * 60 * 29.5);
+    }
+
     doGet(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
