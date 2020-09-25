@@ -1,4 +1,4 @@
-// LINT_TAG D5712541AEA5DF4EA89BB0137EDEC6EE0B756F86773BBC71BEFA97067474F93D
+// LINT_TAG A6BA9CB2C05D1072C182AB3A6F7A3500DAEE5D0AAB6A1FC6CC4857384836D029
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -19,7 +21,9 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
@@ -36,12 +40,12 @@ public class AdvProductQualityDAO extends BaseDAO {
     public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit) {
 
         List<ApqListResultDTO> response = new ArrayList<>();
-        //TODO confirm if select necessary
-//        List<SelectDTO> selects = qOptions.getSelects();
+        List<SelectDTO> selects = qOptions.getSelects();
 
         if (businessUnit != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT APQ_RECORD.APQNUMBER, \n");
+            sql.append("SELECT APQ_RECORD.APQSN, \n");
+            sql.append("    APQ_RECORD.APQNUMBER, \n");
             sql.append("    APQ_RECORD.APQ_STATUS, \n");
             sql.append("    APQ_RECORD.APQ_SUMMARY, \n");
             sql.append("    APQ_RECORD.APQ_DATE_CREAT, \n");
@@ -88,20 +92,20 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("    APQ_RECORD.DATE_MODIFIED, \n");
             sql.append("    APQ_RECORD.BUSINESS_UNIT \n");
 
-//            // handle selection additions here
-//            for(SelectDTO s : selects) {
-//                sql.append(", \n");
-//                sql.append(s.getDbField());
-//                sql.append(" AS ");
-//                sql.append(s.getSelectAs());
-//            }
-//            sql.append(" \n");
+            // handle selection additions here
+            for(SelectDTO s : selects) {
+                sql.append(", \n");
+                sql.append(s.getDbField());
+                sql.append(" AS ");
+                sql.append(s.getSelectAs());
+            }
+            sql.append(" \n");
 
             sql.append("FROM APQ_RECORD \n");
-//            for ( String join : qOptions.getJoins() ) {
-//                sql.append(join);
-//                sql.append("\n");
-//            }
+            for ( String join : qOptions.getJoins() ) {
+                sql.append(join);
+                sql.append("\n");
+            }
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (APQ_RECORD.APQ_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (APQ_RECORD.APQ_INSPECTOR = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN G_VENDOR ON (APQ_RECORD.APQ_SUPPLIER = G_VENDOR.V_NUMBER) \n");
@@ -109,14 +113,13 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (APQ_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (APQ_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = APQ_RECORD.APQ_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
-//            sql.append("WHERE (APQ_RECORD.APQ_TYPE IN (:apqTypes)) \n");
-            //TODO need to confirm is this is needed
-//            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"APQ_RECORD.APQ_STATUS")  &&
-//                    !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"APQ_RECORD.APQNUMBER =")
-//            ) {
-//                sql.append("AND (APQ_RECORD.APQ_STATUS <> 'VD') \n");
-//            }
-            sql.append("Where (APQ_RECORD.BUSINESS_UNIT = :businessUnit) \n");
+            sql.append("WHERE (APQ_RECORD.APQ_TYPE IN (:apqTypes)) \n");
+            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"APQ_RECORD.APQ_STATUS")  &&
+                    !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"APQ_RECORD.APQNUMBER =")
+            ) {
+                sql.append("AND (APQ_RECORD.APQ_STATUS <> 'VD') \n");
+            }
+            sql.append("AND (APQ_RECORD.BUSINESS_UNIT = :businessUnit) \n");
             if (suppliers != null && !suppliers.isEmpty()){
                 sql.append("AND (APQ_RECORD.APQ_SUPPLIER IN (:apqSupplier)) \n");
             }
@@ -124,12 +127,12 @@ public class AdvProductQualityDAO extends BaseDAO {
                 sql.append("AND (APQ_RECORD.CUSTOMER_NUMBER = :customer) \n");
             }
 
-//            for ( String crit : qOptions.getCriteria() ) {
-//                sql.append(crit);
-//                if (!crit.isEmpty()) {
-//                    sql.append("\n");
-//                }
-//            }
+            for ( String crit : qOptions.getCriteria() ) {
+                sql.append(crit);
+                if (!crit.isEmpty()) {
+                    sql.append("\n");
+                }
+            }
             sql.append("ORDER BY APQ_RECORD.APQSN \n");
             logger.debug("getAPQList: " + sql.toString());
 
@@ -142,23 +145,28 @@ public class AdvProductQualityDAO extends BaseDAO {
             if (suppliers != null && !suppliers.isEmpty() ) {
                 query.setParameterList("apqSupplier", suppliers);
             }
+
             if(!isNull(customer) && !customer.isEmpty()) {
                 query.setParameter("customer", customer);
             }
+
             if(apqTypes.isEmpty()){
                 apqTypes.add("");
             }
-//            query.setParameterList("apqTypes", apqTypes);
+
+            query.setParameterList("apqTypes", apqTypes);
             query.setParameter("businessUnit", businessUnit);
             query.setParameterList("buList", buList);
-//            Map<String, List> vars = qOptions.getLists();
-//            for ( String key : vars.keySet() ) {
-//                query.setParameterList(key, vars.get(key));
-//            }
-//            Map<String, Date> dates = qOptions.getDates();
-//            for ( String key : dates.keySet() ) {
-//                query.setParameter(key, dates.get(key));
-//            }
+
+            Map<String, List> vars = qOptions.getLists();
+            for ( String key : vars.keySet() ) {
+                query.setParameterList(key, vars.get(key));
+            }
+
+            Map<String, Date> dates = qOptions.getDates();
+            for ( String key : dates.keySet() ) {
+                query.setParameter(key, dates.get(key));
+            }
 
             List<Object[]> queryResponse = query.list();
 
@@ -167,6 +175,11 @@ public class AdvProductQualityDAO extends BaseDAO {
             }
         }
         return response;
+    }
+
+    public ApqRecord getApqRecordByApqSn(long apqsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getApqRecordByApqSn(session, apqsn, businessUnit);
     }
 
     public ApqRecord getApqRecordByApqSn(Session session, long apqsn, String businessUnit) {

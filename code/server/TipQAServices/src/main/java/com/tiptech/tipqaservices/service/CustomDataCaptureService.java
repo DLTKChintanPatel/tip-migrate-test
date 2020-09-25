@@ -1,4 +1,4 @@
-// LINT_TAG F2132F881B35542DFC4B68BB638941D16269735245B46D8D0115D8AB650AAB9
+// LINT_TAG 89945A4979F0B5372B273431EB9EC79AE6B00E01817E69484629118349DFD7CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -884,6 +884,7 @@ public class CustomDataCaptureService {
                     null,
                     null,
                     null,
+                    null,
                     false,
                     null,
                     null);
@@ -940,7 +941,7 @@ public class CustomDataCaptureService {
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), 
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(), 
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
-                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getDataCaptureLevel(), false, null);
+                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getAppliesToAPQ(), customElementCreateReq.getDataCaptureLevel(), false, null);
             if(customElements.size() > 0) {
                 customElementCreateReq.setGUiElementsPk(customElements.get(0).getGUiElementsPk());
                 customElementCreateReq.setRevision(customElements.get(0).getRevision());
@@ -1377,6 +1378,7 @@ public class CustomDataCaptureService {
         uiElement.setAppliesToDM(request.getAppliesToDM());
         uiElement.setAppliesToGT(request.getAppliesToGT());
         uiElement.setAppliesToSR(request.getAppliesToSR());
+        uiElement.setAppliesToAPQ(request.getAppliesToAPQ());
         uiElement.setDataCaptureLevel(request.getDataCaptureLevel());
         uiElement.setMachineCapable(request.getMachineCapable());
         uiElement.setMachineDataDeviceId(request.getMachineDataDeviceId());
@@ -2189,7 +2191,7 @@ public class CustomDataCaptureService {
                 session, request.getLabel(), request.getElementType(), request.getBusinessUnit(),
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
-                request.getAppliesToSR(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(), request.getRStatus());
+                request.getAppliesToSR(), request.getAppliesToAPQ(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(), request.getRStatus());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();

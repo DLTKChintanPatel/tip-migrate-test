@@ -1,4 +1,4 @@
-// LINT_TAG 3E6B59C8EB4CDE56B7015E459AD3FC04A9B66E51E6F7C6717004F1692D807B14
+// LINT_TAG 61712268C875CBFAB69F17F843E61B69087055A0DDAE52A6D6D45114C369F516
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -511,7 +511,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             }
                             StringBuilder aslSql = new StringBuilder();
                             aslSql.append("SELECT STATUS_ID FROM TIPQA_ASL_STATUSES_V ");
-                            aslSql.append("WHERE UPPER(STATUS) = UPPER(:supplierStatus) ");
+                            aslSql.append("WHERE STATUS = :supplierStatus ");
 
                             SQLQuery aslQuery = session.createSQLQuery(aslSql.toString());
                             aslQuery.setParameter("supplierStatus", status.getSupplierStatus());
