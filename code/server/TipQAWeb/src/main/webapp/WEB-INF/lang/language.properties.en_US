@@ -9820,3 +9820,7 @@ APQ_APPR_GROUP=- Approval -
 APQ_CLOSURE_GROUP=- Closure -
 APQ_DOCUMENT_COMPLETED = APQ Document Completed
 WP=Waiting Processing
+WP = Waiting Approval
+APQ_VOID_WARNING = Warning: Once you void a Document, you CANNOT undo the void. Are you sure you want to void this record?
+VOID_APQ = Void APQ
+SELECT_CAMERA = Select Camera
