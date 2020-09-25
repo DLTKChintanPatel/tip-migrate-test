@@ -1,4 +1,4 @@
-// LINT_TAG 247BF6988DE96D0719D0D6CB85A8E909B96A436D5B1A2411750547712156548D
+// LINT_TAG 512E10188A1E94CC506D4B197E41E0C95CADFEB955B22DDE366EDE18750CB26B
 'use strict';
 
 import TmReportsController from "../tmReports.controller";
@@ -68,15 +68,7 @@ class SkillsExpirationController extends TmReportsController {
         };
         this.dataService.getSkillsExpirationReport(params)
             .then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
+                this.downloadReport(result);
             });
     }
 }

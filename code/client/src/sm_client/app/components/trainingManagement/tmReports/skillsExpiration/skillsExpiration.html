@@ -63,14 +63,17 @@
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                    <input type="text" class="form-control"  ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.supplier" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPERVISOR}}">{{vm.vari[0].SUPERVISOR}}</label>
+                    <input type="text" class="form-control"  ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.supervisor" autocomplete="off">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
                     <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.skillLevel" autocomplete="off">
+                    <span ng-click="vm.openSkillFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
                 </div>
             </div>
         </div>
@@ -149,4 +152,5 @@
 <!-- Find Form -->
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
 <tippersonnelidfindform lang="vm.vari[0]" pagescope="vm"></tippersonnelidfindform>
+<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
 
