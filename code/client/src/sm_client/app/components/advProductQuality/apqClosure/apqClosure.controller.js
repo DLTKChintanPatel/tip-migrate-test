@@ -1,4 +1,4 @@
-// LINT_TAG 90C917EFF62FF86E53B0CD0C9D36ACE9E69BEB379AF996488DA75E722566FDAF
+// LINT_TAG C462C6100A48F5660A456EE2EE88DD9E131DD0B202D8DBC1B9DC4498F0696073
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -46,6 +46,10 @@ class ApqClosureController extends AdvProductQualityController {
         this.initAttachmentBars();
         this.initUISortingOptions();
         this.loadUILayout();
+    }
+
+    getApqRecordForClosure() {
+        this.apqRecord = angular.copy(this.domain.getApqRecord());
     }
 
     getCombinedArrayOfAllSection() {
@@ -293,7 +297,7 @@ class ApqClosureController extends AdvProductQualityController {
     // }
 
     drawAsterisks () {
-        // this.lookUpUIElementById.teamRecognized.isRequired = ((this.domain.apqType && this.domain.apqType.typeStyle === 'T') ? true : false);
+        // this.lookUpUIElementById.teamRecognized.isRequired = ((this.domain.getApqType() && this.domain.getApqType().typeStyle === 'T') ? true : false);
     }
 
     loadUILayout() {
@@ -303,8 +307,8 @@ class ApqClosureController extends AdvProductQualityController {
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
-                "typeCode":     this.domain.apqType ? this.domain.apqType.type : null,
-                "typeRev":      this.domain.apqType ? this.domain.apqType.typeRev : null,
+                "typeCode":     this.domain.getApqType() ? this.domain.getApqType().type : null,
+                "typeRev":      this.domain.getApqType() ? this.domain.getApqType().typeRev : null,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -356,12 +360,11 @@ class ApqClosureController extends AdvProductQualityController {
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
         // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
-        // super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
+        // super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateApqType);
     }
 
     saveConfiguration () {
-        this.domain.setCaType(this.apqTypeDomain.currentSelectedRecord);
-        this.domain.apqType = this.domain.getCaType();
+        this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
         this.updateRecordsToElementsRelation();
 
         let generalView = this.getViewWithoutDataSources(this.generalView);
@@ -372,8 +375,8 @@ class ApqClosureController extends AdvProductQualityController {
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
-            "typeCode":     this.domain.apqType.type,
-            "typeRev":      this.domain.apqType.typeRev,
+            "typeCode":     this.domain.getApqType().type,
+            "typeRev":      this.domain.getApqType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 43D691A5A4BB89392FDA4C39FEAAE0F598B16C8E911E34EDC1A5672646D78783
+// LINT_TAG F8B8F5DF6308C0312C2AD2E5CC33745C2F1097F150AA9D1C44014F19F5A30851
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -59,10 +59,15 @@ class ApqProcessingController extends AdvProductQualityController {
             this.enableDisableField();
             // this.loadCustomElementsData();
             if (this.isFromUIConfig) {
+                this.apqRecord = {};
                 this.setScreenViewOnly();
                 this.uiConfigSetup();
             }
         });
+    }
+
+    getApqRecordForProcessing() {
+        this.apqRecord = angular.copy(this.domain.getApqRecord());
     }
 
     getCombinedArrayOfAllSection() {
@@ -101,8 +106,8 @@ class ApqProcessingController extends AdvProductQualityController {
 
     /** Disable and enable field based on APQ type */
     enableDisableField() {
-        if (this.domain.apqType) {
-            this.setElementState("owner", "F", this.domain.apqType.ownerValidate);
+        if (this.domain.getApqType()) {
+            this.setElementState("owner", "F", this.domain.getApqType().ownerValidate);
         }
     }
 
@@ -135,7 +140,7 @@ class ApqProcessingController extends AdvProductQualityController {
             self.updateCustomElementsValidations(self);
             self.apqTypeDomain.recordEdited = true;
             self.apqTypeDomain.saveDataDisable = false;
-            self.domain.apqType.ownerValidate = self.lookUpUIElementById.owner.validationType;
+            self.domain.getApqType().ownerValidate = self.lookUpUIElementById.owner.validationType;
         }
     }
 
@@ -146,8 +151,8 @@ class ApqProcessingController extends AdvProductQualityController {
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
-                "typeCode":     this.domain.apqType.type,
-                "typeRev":      this.domain.apqType.typeRev,
+                "typeCode":     this.domain.getApqType().type,
+                "typeRev":      this.domain.getApqType().typeRev,
                 "businessUnit": this.userData.businessUnit
             };
             return super.loadUILayout(params).then(result => {
@@ -194,8 +199,8 @@ class ApqProcessingController extends AdvProductQualityController {
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
-            "typeCode":     this.domain.apqType.type,
-            "typeRev":      this.domain.apqType.typeRev,
+            "typeCode":     this.domain.getApqType().type,
+            "typeRev":      this.domain.getApqType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -506,10 +511,6 @@ class ApqProcessingController extends AdvProductQualityController {
     /* Set all fields of the scrren in view only mode */
     setScreenViewOnly() {
         super.setScreenViewOnly(this.getCombinedArrayOfAllSection());
-    }
-
-    dataModified() {
-
     }
 }
 
