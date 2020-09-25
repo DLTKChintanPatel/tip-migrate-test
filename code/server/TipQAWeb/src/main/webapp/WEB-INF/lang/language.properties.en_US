@@ -9823,3 +9823,7 @@ WP=Waiting Processing
 WP = Waiting Approval
 APQ_VOID_WARNING = Warning: Once you void a Document, you CANNOT undo the void. Are you sure you want to void this record?
 VOID_APQ = Void APQ
+YOUR_SESSION_WILL_TIMEOUT_IN = Your session will timeout in
+SECONDS = seconds!
+EXTEND_MY_SESSION = Extend my Session
+LOGOUT_NOW = Logout Now
