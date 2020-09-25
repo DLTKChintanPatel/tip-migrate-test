@@ -1,4 +1,4 @@
-// LINT_TAG FFEBBCF7F7C814C788040B22D12ACC32FA1BE6EAEFDB45B8F755856C6666AEFB
+// LINT_TAG 4937456562ADBC2393FBE7FD54CB547AB022B4A1315D2F9D70867198A6BF6C44
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5229,13 +5229,13 @@ class AppController extends ComponentController {
                         "ul":       [
                             {
                                 "li": [
-                                    // {
-                                    //     "isVisible":  true, //this.userCanViewPage('APQAccessKey'),
-                                    //     "name":       lang.ADV_PRODUCT_QUALITY,
-                                    //     "url":        "app.....",
-                                    //     "parentName": "app.....",
-                                    //     "accessType": "E"
-                                    // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqTracking1076'),
+                                        "name":       lang.APQ_TRACKING,
+                                        "url":        "app.apqreports.apqtrackingreport",
+                                        "parentName": "app.apqreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTracking1076 ? this.userData.menuAccessMap.APQfrmApqTracking1076.accessType : "N",
+                                    }
                                 ]
                             }
                         ]
@@ -5266,6 +5266,13 @@ class AppController extends ComponentController {
                                     //     "parentName": "app.....",
                                     //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
                                     // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqVoid1079'),
+                                        "name":       lang.VOID_APQ,
+                                        "url":        "app.apqvoid.apqvoidquery",
+                                        "parentName": "app.apqvoid",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqVoid1079 ? this.userData.menuAccessMap.APQfrmApqVoid1079.accessType : "N"
+                                    },
                                 ]
                             },
                             {

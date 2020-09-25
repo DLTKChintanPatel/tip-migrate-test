@@ -1,4 +1,4 @@
-// LINT_TAG 4B00B5E757F14925C4513504C1677409D26971D23A0ACD21074EFACC0D8EAB9E
+// LINT_TAG DFAB19BDA7D844D454B929D5689AE4263099932FB1EE9D9515935DD94A6FB57A
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -62,6 +62,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.appliesToRI = undefined;
         this.appliesToIP = undefined;
         this.appliesToSR = undefined;
+        this.appliesToAPQ = undefined;
         this.dataCaptureLevel = "";
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
@@ -90,6 +91,7 @@ class DataSegmentQueryController extends DataSegmentController {
             "appliesToIP":            this.appliesToIP == true ? "T" : (this.appliesToIP == false ? 'F' : this.appliesToIP),
             "appliesToCH":            this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' : this.appliesToCH),
             "appliesToSR":            this.appliesToSR == true ? "T" : (this.appliesToSR == false ? 'F' : this.appliesToSR),
+            "appliesToAPQ":           this.appliesToAPQ == true ? "T" : (this.appliesToAPQ == false ? 'F' : this.appliesToAPQ),
             "dataCaptureLevel":       this.dataCaptureLevel,
             "isFromDataSegmentQuery": true,
             "RStatus":                this.domain.active == true ? "A" : "I"

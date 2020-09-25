@@ -1,5 +1,5 @@
-// LINT_TAG 8D7ED93CE1C64EF0202E2C07133DF2F50A6FCABFA91BE1D34C8CEA313D0376C4
-import $log from 'hlog';
+// LINT_TAG D496DC7004749E4F93A524404A13A088D7AE512B4690494BD6712161EFB7B579
+
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import GridController from '../grid/grid.controller';

@@ -1,5 +1,5 @@
 
-// LINT_TAG FE0AC82B9EB696A694A4CDA9B51B84CC21F810C4450F4B67A18DA0CB1E8CD6FC
+// LINT_TAG F7AB33DA49A7D0D0F74A85B1C49B8EE727F7B352DFD97B50D922569BF1CA5351
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9034,6 +9034,14 @@ class DataService {
         return this.doPut('apq/getApqTypeApprGroupRelList', params);
     }
 
+    getApqTypesForReport(params) {
+        return this.doPut('apq/getApqTypesForReport', params);
+    }
+
+    printApqTrackingReport(params) {
+        return this.doPut("apq/getApqTrackingReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     updateSaveApqApprGroupRelRecord(params) {
         return this.doPut('apq/updateSaveApqApprGroupRelRecord', params);
     }
@@ -9100,6 +9108,14 @@ class DataService {
 
     getApqAuxiliaryData(params) {
         return this.doPut('apq/getApqAuxiliaryData', params);
+    }
+
+    getApqVoidList(params) {
+        return this.doPut('apq/getApqVoidData', params);
+    }
+
+    voidApq(params) {
+        return this.doPut('apq/voidApqDocument', params);
     }
 
     saveOrUpdateApqRecord(params) {

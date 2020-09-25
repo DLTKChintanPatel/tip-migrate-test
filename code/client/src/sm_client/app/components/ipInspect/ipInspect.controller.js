@@ -1,4 +1,4 @@
-// LINT_TAG 855B5D5B2B36A151E938800090B720EAA4E732CF01724EAC55B3C6B153D4D82A
+// LINT_TAG BC5B07BFB70DF57859FA3E68FAC4E090C1DC15E69D06476DE494AFDF17158642
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -385,7 +385,7 @@ class IpInspectController extends ComponentController {
         return this.domain.ipInspectYesNoMessage;
     }
 
-    loadCreateUILayout () {
+    loadCreateUILayout1 () {
         this.createUiFields();
 
         this.assignCreateDataSources( this.createView );
@@ -397,11 +397,156 @@ class IpInspectController extends ComponentController {
         this.setConditionalValues();
     }
 
-    typeCodeShift () {
+    loadCreateUILayout () {
         this.myType = this.getIPType( this.newRec.typeCode );
-        this.setConditionalAttributes( this, this.newRec, this.lookUpCreateElementById );
-        this.setConditionalValues();
-        this.faiCheckAdjust( this );
+        let self = this;
+        this.createUiFields();
+        if (self.myType ) {
+            let tcode = self.myType.typeCode;
+            let typeRev = self.myType.typeRev;
+
+            let loadCustomElementPromise = this.loadCustomElementsCreate();
+            Promise.all([ loadCustomElementPromise ]).then(() => {
+                let params = {
+                    "loginId":      self.userData.loginId,
+                    "screenName":   'ipInspectCreateUi',
+                    "typeCode":     tcode,
+                    "typeRev": 		   typeRev,
+                    "businessUnit": self.userData.businessUnit
+                };
+                    //var self = this;
+
+                super.loadUILayout( params ).then( result =>{
+                    if ( result && angular.isString( result.layoutObject ) ) {
+                        let uiLayoutObj = angular.fromJson( result.layoutObject );
+                        if ( uiLayoutObj ) {
+                            $log.info( "Loading custom layout from server" );
+                            let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView ]);
+                            let allDefaultElements = super.createAndLoadLookUpMap([ self.createView, self.adminDrawerView ]);
+                            if (uiLayoutObj.criticalView) {
+                                self.createView = self.mergeUiLayout(uiLayoutObj.criticalView, self.createView, allDefaultElements, allDefaultElements);
+                            }
+                        }
+                    } else {
+                        // self.defaultUiFields();
+                        $log.info( "using default UI Layout for screen:" + params.screenName );
+                        if ( result && result.message ) {
+                            $log.warn( "Error from server on uiLoad: ", result.message );
+                        }
+                    }
+
+                    let combinedArrayOfAllSection = [ self.createView, ];
+                    self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                    self.assignCreateDataSources( self.createView );
+                    self.setConditionalAttributes( self, self.newRec, self.lookUpUIElementById );
+                    self.setConditionalValues();
+                    self.faiCheckAdjust( self );
+                    //this.loadCustomElementsData();
+                    setTimeout(() => {
+                        this.scope.$apply();
+                    });
+                } );
+            });
+        }
+    }
+
+    loadCustomElementsCreate ( ) {
+        let params = {
+            "moduleFk":     this.myType.ipTypePk,
+            "moduleRev":    this.myType.typeRev,
+            "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : "",
+            "businessUnit": this.myType ? this.myType.businessUnit : "",
+            "moduleName":   "IP",
+            "screenName":   'ipInspectIdent'
+        };
+        // this.customDataCaptureView = [];
+        this.customElementData = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.dataService.getAllCustomElements(params).then(data => {
+                let message = data.data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    if (data.data.elements && data.data.elements.length > 0) {
+                        this.hasCustomElement = true;
+                        this.isCustomElementUpdated = false;
+                        for (let i = 0; i < data.data.elements.length; i++) {
+                            data.data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.data.elements[i]);
+                            this.adminDrawerView.push(data.data.elements[i]);
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    /**Call this function for each custom element */
+    prepareElementToDisplay( elementToView ) {
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        elementToView.isReadOnly = false;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        }
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (var key in lData) {
+                elementToView[key] = lData[key];
+            }
+        }
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.ngChangeEventName = "dataModified";
+        elementToView.bindValue = elementToView.elementId;
+        elementToView.bindValue2 = elementToView.elementId + 'ev2';
+        elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        if ( elementToView.defaultSelectedOption ) {
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        }
+        if ( elementToView.maxLimitTc ) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSaveEvent = ( ) => {
+                this[elementToView.ngChangeEventName]( );
+            };
+        }
+    }
+
+    dataModified() {
+        //create update
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "IP",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
+    }
+
+    typeCodeShift () {
+        this.loadCreateUILayout();
+        // this.myType = this.getIPType( this.newRec.typeCode );
+        // this.setConditionalAttributes( this, this.newRec, this.lookUpCreateElementById );
+        // this.setConditionalValues();
+        // this.faiCheckAdjust( this );
     }
 
     setConditionalValues () {
@@ -422,162 +567,198 @@ class IpInspectController extends ComponentController {
             rec.typeRev = self.myType.typeRev;
             //
             // work order
-            item = luobj.workOrder;
-            item.isVisible = true;
-            item.isRequired = false;
-            if ( self.myType.woValidate === 'V' ) {
-                item.isRequired = true;
-            }
-            if ( self.myType.woValidate === 'D' ) {
-                item.isVisible = false;
+            if (luobj.workOrder) {
+                item = luobj.workOrder;
+                item.isVisible = true;
+                item.isRequired = false;
+                if ( self.myType.woValidate === 'V' ) {
+                    item.isRequired = true;
+                }
+                if ( self.myType.woValidate === 'D' ) {
+                    item.isVisible = false;
+                }
             }
             // part number
-            item = luobj.partNumber;
-            item.isVisible = true;
-            luobj.partDesc.isVisible = true;
-            luobj.partRevision.isVisible = true;
-            item.isRequired = false;
-            if ( self.myType.pnValidate === 'V' ) {
-                item.isRequired = true;
-            }
-            if ( self.myType.pnValidate === 'D' ) {
-                item.isVisible = false;
-                luobj.partDesc.isVisible = false;
-                luobj.partRevision.isVisible = false;
-            }
-            if ( self.myType.editPn === 'T' ) {
-                item.isReadOnly = false;
-            } else {
-                item.isReadOnly = true;
+            if (luobj.partNumber) {
+                item = luobj.partNumber;
+                item.isVisible = true;
+                if (luobj.partDesc) {
+                    luobj.partDesc.isVisible = true;
+                }
+                if (luobj.partRevision) {
+                    luobj.partRevision.isVisible = true;
+                }
+                item.isRequired = false;
+                if ( self.myType.pnValidate === 'V' ) {
+                    item.isRequired = true;
+                }
+                if ( self.myType.pnValidate === 'D' ) {
+                    item.isVisible = false;
+                    if (luobj.partDesc) {
+                        luobj.partDesc.isVisible = false;
+                    }
+                    if (luobj.partRevision) {
+                        luobj.partRevision.isVisible = false;
+                    }
+                }
+                if ( self.myType.editPn === 'T' ) {
+                    item.isReadOnly = false;
+                } else {
+                    item.isReadOnly = true;
+                }
             }
             // operation code
-            item = luobj.operationCode;
-            item.isVisible = true;
-            item.isRequired = false;
-            if ( self.myType.operationValidate === 'V' ) {
-                item.isRequired = true;
-            }
-            if ( self.myType.operationValidate === 'D' ) {
-                item.isVisible = false;
+            if (luobj.operationCode) {
+                item = luobj.operationCode;
+                item.isVisible = true;
+                item.isRequired = false;
+                if ( self.myType.operationValidate === 'V' ) {
+                    item.isRequired = true;
+                }
+                if ( self.myType.operationValidate === 'D' ) {
+                    item.isVisible = false;
+                }
             }
             // step order
-            item = luobj.stepOrder;
-            item.isVisible = true;
-            item.isRequired = false;
-            if ( self.myType.operationValidate === 'D' ) {
-                item.isVisible = false;
-            }
-            if ( self.myType.requireStepOrder === 'T' ) {
-                item.isRequired = true;
+            if (luobj.stepOrder) {
+                item = luobj.stepOrder;
                 item.isVisible = true;
+                item.isRequired = false;
+                if ( self.myType.operationValidate === 'D' ) {
+                    item.isVisible = false;
+                }
+                if ( self.myType.requireStepOrder === 'T' ) {
+                    item.isRequired = true;
+                    item.isVisible = true;
+                }
             }
             // sub step order
-            item = luobj.stepOrderSub;
-            item.isVisible = true;
-            item.isRequired = false;
-            if ( self.myType.operationValidate === 'D' ) {
-                item.isVisible = false;
-            }
-            if ( self.myType.requireStepOrderSub === 'T' ) {
-                item.isRequired = true;
+            if (luobj.stepOrderSub) {
+                item = luobj.stepOrderSub;
                 item.isVisible = true;
+                item.isRequired = false;
+                if ( self.myType.operationValidate === 'D' ) {
+                    item.isVisible = false;
+                }
+                if ( self.myType.requireStepOrderSub === 'T' ) {
+                    item.isRequired = true;
+                    item.isVisible = true;
+                }
             }
             // factoryCode
-            item = luobj.factoryCode;
-            item.isVisible = true;
-            item.isRequired = false;
-            if ( self.myType.factoryValidate === 'V' ) {
-                item.isRequired = true;
-            }
-            if ( self.myType.factoryValidate === 'D' ) {
-                item.isVisible = false;
+            if (luobj.factoryCode) {
+                item = luobj.factoryCode;
+                item.isVisible = true;
+                item.isRequired = false;
+                if ( self.myType.factoryValidate === 'V' ) {
+                    item.isRequired = true;
+                }
+                if ( self.myType.factoryValidate === 'D' ) {
+                    item.isVisible = false;
+                }
             }
             // warehouse
-            item = luobj.warehouse;
-            item.isVisible = true;
-            item.isRequired = false;
-            if ( self.myType.warehouseValidate === 'V' ) {
-                item.isRequired = true;
-            }
-            if ( self.myType.warehouseValidate === 'D' ) {
-                item.isVisible = false;
+            if (luobj.warehouse) {
+                item = luobj.warehouse;
+                item.isVisible = true;
+                item.isRequired = false;
+                if ( self.myType.warehouseValidate === 'V' ) {
+                    item.isRequired = true;
+                }
+                if ( self.myType.warehouseValidate === 'D' ) {
+                    item.isVisible = false;
+                }
             }
             // work center
-            item = luobj.workCenter;
-            item.isVisible = true;
-            item.isRequired = false;
-            if ( self.myType.wcValidate === 'D' ) {
-                item.isVisible = false;
-            }
-            if ( self.myType.wcValidate === 'V' ) {
-                item.isRequired = true;
+            if (luobj.workCenter) {
+                item = luobj.workCenter;
+                item.isVisible = true;
+                item.isRequired = false;
+                if ( self.myType.wcValidate === 'D' ) {
+                    item.isVisible = false;
+                }
+                if ( self.myType.wcValidate === 'V' ) {
+                    item.isRequired = true;
+                }
             }
             // program
-            item = luobj.programCode;
-            item.isVisible = true;
-            item.isRequired = false;
-            if ( self.myType.programValidate === 'D' ) {
-                item.isVisible = false;
-            }
-            if ( self.myType.programValidate === 'V' ) {
-                item.isRequired = true;
+            if (luobj.programCode) {
+                item = luobj.programCode;
+                item.isVisible = true;
+                item.isRequired = false;
+                if ( self.myType.programValidate === 'D' ) {
+                    item.isVisible = false;
+                }
+                if ( self.myType.programValidate === 'V' ) {
+                    item.isRequired = true;
+                }
             }
             // project
-            item = luobj.project;
-            item.isVisible = true;
-            item.isRequired = false;
-            if ( self.myType.projectValidate === 'D' ) {
-                item.isVisible = false;
-            }
-            if ( self.myType.projectValidate === 'V' ) {
-                item.isRequired = true;
-            }
-            if ( self.myType.editProject === 'T' ) {
-                item.isReadOnly = false;
-            } else {
-                item.isReadOnly = true;
+            if (luobj.project) {
+                item = luobj.project;
+                item.isVisible = true;
+                item.isRequired = false;
+                if ( self.myType.projectValidate === 'D' ) {
+                    item.isVisible = false;
+                }
+                if ( self.myType.projectValidate === 'V' ) {
+                    item.isRequired = true;
+                }
+                if ( self.myType.editProject === 'T' ) {
+                    item.isReadOnly = false;
+                } else {
+                    item.isReadOnly = true;
+                }
             }
             // contract
-            item = luobj.contract;
-            item.isVisible = true;
-            item.isRequired = false;
-            if ( self.myType.contractValidate === 'D' ) {
-                item.isVisible = false;
-            }
-            if ( self.myType.contractValidate === 'V' ) {
-                item.isRequired = true;
-            }
-            if ( self.myType.editContract === 'T' ) {
-                item.isReadOnly = false;
-            } else {
-                item.isReadOnly = true;
+            if (luobj.contract) {
+                item = luobj.contract;
+                item.isVisible = true;
+                item.isRequired = false;
+                if ( self.myType.contractValidate === 'D' ) {
+                    item.isVisible = false;
+                }
+                if ( self.myType.contractValidate === 'V' ) {
+                    item.isRequired = true;
+                }
+                if ( self.myType.editContract === 'T' ) {
+                    item.isReadOnly = false;
+                } else {
+                    item.isReadOnly = true;
+                }
             }
             // location
-            item = luobj.location;
-            item.isVisible = true;
-            item.isRequired = false;
-            if ( self.myType.locationValidate === 'D' ) {
-                item.isVisible = false;
-            }
-            if ( self.myType.locationValidate === 'V' ) {
-                item.isRequired = true;
+            if (luobj.location) {
+                item = luobj.location;
+                item.isVisible = true;
+                item.isRequired = false;
+                if ( self.myType.locationValidate === 'D' ) {
+                    item.isVisible = false;
+                }
+                if ( self.myType.locationValidate === 'V' ) {
+                    item.isRequired = true;
+                }
             }
             // part revision
-            item = luobj.partRevision;
-            if ( self.myType.allowModPartRev === 'T' ) {
-                item.isReadOnly = false;
-                item.isVisible = true;
-            } else {
-                item.isReadOnly = true;
+            if (luobj.partRevision) {
+                item = luobj.partRevision;
+                if ( self.myType.allowModPartRev === 'T' ) {
+                    item.isReadOnly = false;
+                    item.isVisible = true;
+                } else {
+                    item.isReadOnly = true;
+                }
             }
             // Host order Number
-            item = luobj.hostOrderNumber;
-            if ( self.myType.hostOrderNumValidate === 'D' ) {
-                item.isReadOnly = true;
-                item.isVisible = false;
-            } else {
-                item.isReadOnly = false;
-                item.isVisible = true;
+            if (luobj.hostOrderNumber) {
+                item = luobj.hostOrderNumber;
+                if ( self.myType.hostOrderNumValidate === 'D' ) {
+                    item.isReadOnly = true;
+                    item.isVisible = false;
+                } else {
+                    item.isReadOnly = false;
+                    item.isVisible = true;
+                }
             }
 
             // Inspection Type
@@ -588,64 +769,84 @@ class IpInspectController extends ComponentController {
 
         if ( self.domain.locus === 'SFE' ) {
             // part number
-            item = luobj.partNumber;
-            item.isReadOnly = true;
-            if ( item.isRequired && !rec.partNumber ) {
-                item.isReadOnly = false;
+            if (luobj.partNumber) {
+                item = luobj.partNumber;
+                item.isReadOnly = true;
+                if ( item.isRequired && !rec.partNumber ) {
+                    item.isReadOnly = false;
+                }
             }
             // factory code
-            item = luobj.factoryCode;
-            item.isReadOnly = true;
-            if ( item.isRequired && !rec.factoryCode ) {
-                item.isReadOnly = false;
+            if (luobj.factoryCode) {
+                item = luobj.factoryCode;
+                item.isReadOnly = true;
+                if ( item.isRequired && !rec.factoryCode ) {
+                    item.isReadOnly = false;
+                }
             }
             // warehouse
-            item = luobj.warehouse;
-            item.isReadOnly = true;
-            if ( item.isRequired && !rec.warehouse ) {
-                item.isReadOnly = false;
+            if (luobj.warehouse) {
+                item = luobj.warehouse;
+                item.isReadOnly = true;
+                if ( item.isRequired && !rec.warehouse ) {
+                    item.isReadOnly = false;
+                }
             }
             // project
-            item = luobj.project;
-            item.isReadOnly = true;
-            if ( item.isRequired && !rec.project ) {
-                item.isReadOnly = false;
+            if (luobj.project) {
+                item = luobj.project;
+                item.isReadOnly = true;
+                if ( item.isRequired && !rec.project ) {
+                    item.isReadOnly = false;
+                }
             }
             // work order
-            item = luobj.workOrder;
-            item.isReadOnly = true;
-            if ( item.isRequired && !rec.workOrder ) {
-                item.isReadOnly = false;
+            if (luobj.workOrder) {
+                item = luobj.workOrder;
+                item.isReadOnly = true;
+                if ( item.isRequired && !rec.workOrder ) {
+                    item.isReadOnly = false;
+                }
             }
             // operation code
-            item = luobj.operationCode;
-            item.isReadOnly = true;
-            if ( item.isRequired && !rec.operationCode ) {
-                item.isReadOnly = false;
+            if (luobj.operationCode) {
+                item = luobj.operationCode;
+                item.isReadOnly = true;
+                if ( item.isRequired && !rec.operationCode ) {
+                    item.isReadOnly = false;
+                }
             }
             // step order
-            item = luobj.stepOrder;
-            item.isReadOnly = true;
-            if ( item.isRequired && !rec.stepOrder ) {
-                item.isReadOnly = false;
+            if (luobj.stepOrder) {
+                item = luobj.stepOrder;
+                item.isReadOnly = true;
+                if ( item.isRequired && !rec.stepOrder ) {
+                    item.isReadOnly = false;
+                }
             }
             // sub step order
-            item = luobj.stepOrderSub;
-            item.isReadOnly = true;
-            if ( item.isRequired && !rec.stepOrderSub ) {
-                item.isReadOnly = false;
+            if (luobj.stepOrderSub) {
+                item = luobj.stepOrderSub;
+                item.isReadOnly = true;
+                if ( item.isRequired && !rec.stepOrderSub ) {
+                    item.isReadOnly = false;
+                }
             }
             // work center
-            item = luobj.workCenter;
-            item.isReadOnly = true;
-            if ( item.isRequired && !rec.workCenter ) {
-                item.isReadOnly = false;
+            if (luobj.workCenter) {
+                item = luobj.workCenter;
+                item.isReadOnly = true;
+                if ( item.isRequired && !rec.workCenter ) {
+                    item.isReadOnly = false;
+                }
             }
             // contract
-            item = luobj.contract;
-            item.isReadOnly = true;
-            if ( item.isRequired && !rec.contract ) {
-                item.isReadOnly = false;
+            if (luobj.contract) {
+                item = luobj.contract;
+                item.isReadOnly = true;
+                if ( item.isRequired && !rec.contract ) {
+                    item.isReadOnly = false;
+                }
             }
         }
     }
@@ -940,7 +1141,290 @@ class IpInspectController extends ComponentController {
                 "maxlength":      "10"
             },
         ];
+        this.adminDrawerView = [
+            {
+                "id":             "ipsn",
+                "elementType":    "input",
+                "displayLabelID": "INSPECTION_SEQUENCE_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     true,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.inspectDetails.ipRec",
+                "bindValue":      "ipsn",
+            },
+            {
+                "id":                "inspStatus",
+                "elementType":       "input",
+                "displayLabelID":    "INSPECTION_STATUS",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "inspStatus",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                "partCriticalityCode",
+                "maxlength":         15,
+                "elementType":       "searchableinput",
+                "displayLabelID":    "PART_CRITICALITY",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "partCriticalityCode",
+                "ngChangeEventName": "valChanged",
+                "ngClickEventName":  "openPartCriticalityFindForm"
+            },
+            {
+                "id":                "commRefNum",
+                "maxlength":         81,
+                "elementType":       "searchableinput",
+                "displayLabelID":    "COMMODITY_CODE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "commRefNum",
+                "ngClickEventName":  "openCommodityFind",
+                "ngChangeEventName": "valChanged",
+            },
+            {
+                "id":                "partGroup",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "PART_GROUP",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "partGroup",
+                "ngClickEventName":  "openPartGroupFind",
+                "ngChangeEventName": "valChanged",
+            },
+            {
+                "id":                "productGroup",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "PRODUCT_GROUP",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "productGroup",
+                "ngClickEventName":  "openProdGroupFind",
+                "ngChangeEventName": "valChanged",
+                "maxlength":         16
+            },
+            {
+                "id":                "productSubgroup",
+                "maxlength":         10,
+                "elementType":       "searchableinput",
+                "displayLabelID":    "PRODUCT_SUB_GROUP",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "productSubgroup",
+                "ngClickEventName":  "openProdSubGroupFind",
+                "ngChangeEventName": "valChanged",
+            },
+            {
+                "id":                "currentOperation",
+                "elementType":       "input",
+                "displayLabelID":    "CURRENT_OPERATION",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "currentOperation",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                "currentOperDesc",
+                "elementType":       "input",
+                "displayLabelID":    "CURRENT_OPERATION_DESCRIPTION",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "currentOperDesc",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                "drawingNumber",
+                "elementType":       "input",
+                "displayLabelID":    "DRAWING_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "drawingNumber",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                "customerNumber",
+                "maxlength":         30,
+                "elementType":       "searchableinput",
+                "displayLabelID":    "CUSTOMER_NUM",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "customerNumber",
+                "ngClickEventName":  "openCustomerFind",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                "fracasIdentifier",
+                "maxlength":         15,
+                "elementType":       "searchableinput",
+                "displayLabelID":    "FRACAS_IDENTIFIER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "fracasIdentifier",
+                "ngChangeEventName": "valChanged",
+                "ngClickEventName":  "openFracasIdentifierFindForm"
+            },
+            {
+                "id":                "partPlanner",
+                "maxlength":         12,
+                "elementType":       "searchableinput",
+                "displayLabelID":    "PLANNER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "partPlanner",
+                "ngClickEventName":  "findPlanner",
+                "ngChangeEventName": "valChanged"
 
+            },
+            {
+                "id":                "orderDate",
+                "elementType":       "date",
+                "displayLabelID":    "DATE_RELEASED",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "orderDate",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                "dueDate",
+                "elementType":       "date",
+                "displayLabelID":    "DATE_COMPLETE_SCHED",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "dueDate",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                      "dateInsp",
+                "elementType":             "input",
+                "displayLabelID":          "DATE_INSPECTION_STARTED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.inspectDetails.ipRec",
+                "bindValue":               "dateInsp",
+                "ngChangeEventName":       "valChanged",
+                "isLockIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "startedBy",
+                "elementType":             "input",
+                "displayLabelID":          "STARTED_BY",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.inspectDetails.ipRec",
+                "bindValue":               "startedBy",
+                "ngChangeEventName":       "valChanged",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownStartedBy"
+            },
+            {
+                "id":                      "workSupervisor",
+                "maxlength":               8,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "WORK_SUPERVISOR",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.inspectDetails.ipRec",
+                "bindValue":               "workSupervisor",
+                "ngClickEventName":        "findSuper",
+                "ngChangeEventName":       "valChanged",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownWorkSupervisor",
+            },
+            {
+                "id":                "mfgProcessRef",
+                "elementType":       "input",
+                "displayLabelID":    "MFG_PROCESS_REF",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "mfgProcessRef",
+                "ngChangeEventName": "valChanged"
+            },
+            {
+                "id":                "mfgPartNumber",
+                "maxlength":         50,
+                "elementType":       "searchableinput",
+                "displayLabelID":    "MFG_PART_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "mfgPartNumber",
+                "ngChangeEventName": "valChanged",
+                "ngClickEventName":  "openMfgPartFindForm"
+            },
+            {
+                "id":                "supplierPartNumber",
+                "maxlength":         50,
+                "elementType":       "searchableinput",
+                "displayLabelID":    "SUPPLIER_PART_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "supplierPartNumber",
+                "ngChangeEventName": "valChanged",
+                "ngClickEventName":  "openSupPartFindForm"
+            },
+        ];
         //this.viewlooker = this.createView;
     }
 
@@ -1196,48 +1680,50 @@ class IpInspectController extends ComponentController {
                     this.domain.ipDto.userAcceptedWarnings = [];
                     angular.element( "#ipCreateModal" ).modal( "hide" );
                     if (data.ipRec) {
-                        let idx = -1;
-                        if (this.domain.ipDto.isInitiating) {
-                            this.domain.ipDto.isInitiating = false;
+                        this.saveCustomElementsData(data.ipRec.ipsn).then(() => {
+                            let idx = -1;
+                            if (this.domain.ipDto.isInitiating) {
+                                this.domain.ipDto.isInitiating = false;
 
-                            for ( let i = 0;i < self.domain.currentIpGridResults.length;i++ ) {
-                                if ( self.domain.currentIpGridResults[i].ipsn == data.ipRec.ipsn ) {
-                                    idx = i;
-                                    break;
+                                for ( let i = 0;i < self.domain.currentIpGridResults.length;i++ ) {
+                                    if ( self.domain.currentIpGridResults[i].ipsn == data.ipRec.ipsn ) {
+                                        idx = i;
+                                        break;
+                                    }
                                 }
-                            }
-                            self.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
-                            self.domain.currentIpGridResults[self.domain.currentIpRecordIndex] = data.ipRec;
-                            self.domain.ipSelectRow =  self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
-                            self.scope.$broadcast( 'IP_RECORD_CHANGED' );
-                        } else if ( data.ipRec ) {
-                            self.domain.ipInspectListGridData.push( data.ipRec );
-                            self.domain.currentIpGridResults.push( data.ipRec );
+                                self.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
+                                self.domain.currentIpGridResults[self.domain.currentIpRecordIndex] = data.ipRec;
+                                self.domain.ipSelectRow =  self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
+                                self.scope.$broadcast( 'IP_RECORD_CHANGED' );
+                            } else if ( data.ipRec ) {
+                                self.domain.ipInspectListGridData.push( data.ipRec );
+                                self.domain.currentIpGridResults.push( data.ipRec );
 
-                            for ( let i = 0;i < self.domain.currentIpGridResults.length;i++ ) {
-                                if ( self.domain.currentIpGridResults[i].ipsn == data.ipRec.ipsn ) {
-                                    idx = i;
-                                    break;
+                                for ( let i = 0;i < self.domain.currentIpGridResults.length;i++ ) {
+                                    if ( self.domain.currentIpGridResults[i].ipsn == data.ipRec.ipsn ) {
+                                        idx = i;
+                                        break;
+                                    }
                                 }
+                                self.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
+                                self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
+                                self.scope.$broadcast( 'IP_RECORD_CHANGED' );
                             }
-                            self.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
-                            self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
-                            self.scope.$broadcast( 'IP_RECORD_CHANGED' );
-                        }
 
-                        if ( idx >= 0 ) {
-                            this.domain.inspectDetails = null;
-                            this.navigateToIdentTab();
-                        } else {
+                            if ( idx >= 0 ) {
+                                this.domain.inspectDetails = null;
+                                this.navigateToIdentTab();
+                            } else {
                             // problem with adding data, should never happen
-                            this.ipInspectMessage = "Problem with setting record after create. Please requery.";
-                            angular.element( "#inspectionWarning" ).modal( "show" );
-                        }
+                                this.ipInspectMessage = "Problem with setting record after create. Please requery.";
+                                angular.element( "#inspectionWarning" ).modal( "show" );
+                            }
 
-                        if ( this.domain.externalDomain ) {
-                            this.scope.$emit('IP_INSP_CREATED_UPDATE_OP_STATUS');
-                            this.domain.externalDomain.refreshData = true;
-                        }
+                            if ( this.domain.externalDomain ) {
+                                this.scope.$emit('IP_INSP_CREATED_UPDATE_OP_STATUS');
+                                this.domain.externalDomain.refreshData = true;
+                            }
+                        });
                     }
                     //TODO
                     this.ipDataWasSaved();
@@ -3675,16 +4161,16 @@ class IpInspectController extends ComponentController {
     }
 
     /**Save custom element data in DB*/
-    saveCustomElementsData () {
+    saveCustomElementsData (ipsn) {
         let dataToSave = this.createCustomElemenetDataDto();
         return this.$q((resolve, reject) => {
-            if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn) {
+            if ((this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn) || ipsn) {
                 let params = {
                     "customElementsData": dataToSave,
                     "loginId":            this.userData.loginId,
                     "businessUnit":       this.userData.businessUnit,
-                    "ipsn":               this.domain.inspectDetails.ipRec.ipsn,
-                    "screenName":         this.name
+                    "ipsn":               ipsn ? ipsn : this.domain.inspectDetails.ipRec.ipsn,
+                    "screenName":         'ipInspectIdent'
                 };
                 this.dataService.saveCustomElementDataForIp(params).then(data => {
                     data = data.data;
