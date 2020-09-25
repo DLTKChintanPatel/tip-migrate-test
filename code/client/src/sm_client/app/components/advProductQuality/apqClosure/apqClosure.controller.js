@@ -1,4 +1,4 @@
-// LINT_TAG C462C6100A48F5660A456EE2EE88DD9E131DD0B202D8DBC1B9DC4498F0696073
+// LINT_TAG CAF1860C303D83498DCD2879B7A9A14CA1E63308B94AB18F593BB7FFFB805AB
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -115,85 +115,6 @@ class ApqClosureController extends AdvProductQualityController {
         if (!this.isWebAdminAndFromUiConfig()) {
             this.disableSortableOptions();
         }
-    }
-
-    defaultUiFields () {
-        this.adminDrawerView = [];
-        this.generalView = [
-            {
-                "id":                      "revisedBy",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSourceName":          "apqRecord",
-                "bindValue":               "revisedBy",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRevisedBy",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            },
-            {
-                "id":                      "revisedDate",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSourceName":          "apqRecord",
-                "bindValue":               "revisedDate",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            },
-            {
-                "id":                      "apqDocumentCompleted",
-                "elementType":             "checkbox",
-                "displayLabelID":          "APQP_DOCUMENT_COMPLETE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSourceName":          "apqRecord",
-                "bindValue":               "apqDocumentCompleted",
-                "ngChangeEventName":       "dataModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            },
-            {
-                "id":                      "closureComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CLOSURE_COMMENTS",
-                "isVisible":               true,
-                // "isReadOnly":              this.isViewOnlyUIConfig(),
-                "isReadOnly":              false,
-                "attachmentSettingsName":  "closureAttachSettings",
-                "attachmentSaveEventName": "saveClosureAttachments",
-                "dataSourceName":          "apqRecord",
-                "bindValue":               "closureComment",
-                "width":                   "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
-                "ngChangeEventName":       "updateClosureComment",
-                "zoomMemoEventName":       "openZoomMemoForm",
-                // "disableResize":           this.isViewOnlyUIConfig(),
-                "disableResize":           false,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            }
-        ];
-        // if (this.isViewOnlyUIConfig()) {
-        //     this.disableValidationIcons(this.adminDrawerView);
-        //     this.disableValidationIcons(this.generalView);
-        // }
     }
 
     drilldownRevisedBy () {
@@ -400,6 +321,85 @@ class ApqClosureController extends AdvProductQualityController {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    defaultUiFields () {
+        this.adminDrawerView = [];
+        this.generalView = [
+            {
+                "id":                      "revisedBy",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "REVISED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "revisedBy",
+                "width":                   "col-xs-6 col-sm-3 col-md-2",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownRevisedBy",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "revisedDate",
+                "elementType":             "input",
+                "displayLabelID":          "DATE_REVISED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "revisedDate",
+                "width":                   "col-xs-6 col-sm-3 col-md-2",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "apqDocumentCompleted",
+                "elementType":             "checkbox",
+                "displayLabelID":          "APQP_DOCUMENT_COMPLETE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "apqDocumentCompleted",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "closureComment",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "CLOSURE_COMMENTS",
+                "isVisible":               true,
+                // "isReadOnly":              this.isViewOnlyUIConfig(),
+                "isReadOnly":              false,
+                "attachmentSettingsName":  "closureAttachSettings",
+                "attachmentSaveEventName": "saveClosureAttachments",
+                "dataSourceName":          "apqRecord",
+                "bindValue":               "closureComment",
+                "width":                   "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
+                "ngChangeEventName":       "updateClosureComment",
+                "zoomMemoEventName":       "openZoomMemoForm",
+                // "disableResize":           this.isViewOnlyUIConfig(),
+                "disableResize":           false,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            }
+        ];
+        // if (this.isViewOnlyUIConfig()) {
+        //     this.disableValidationIcons(this.adminDrawerView);
+        //     this.disableValidationIcons(this.generalView);
+        // }
     }
 }
 

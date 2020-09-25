@@ -1,4 +1,4 @@
-// LINT_TAG 28341C98F9D4CEA059C8AB65EC8EB59B2FD3983696531F20044D7F4EEEF3A58
+// LINT_TAG 5DD41EC3298C305BF41D89387C4F03659B9A8F006AC598748B8B5606ED5AA8A3
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -300,6 +300,527 @@ class ApqIdentificationController extends AdvProductQualityController {
     /* Set all fields of the scrren in view only mode */
     setScreenViewOnly() {
         super.setScreenViewOnly(this.getCombinedArrayOfAllSection());
+    }
+
+    openPoNumberFindForm() {
+        this.findFormLoaded.poNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#poNumberQuery').modal('show');
+            openPoNumberFindForm(this, true);
+        }, 0);
+    }
+
+    poNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#poNumberQuery').modal('hide');
+        if (this.apqRecord) {
+            this.apqRecord.apqPo = selectedRow[0].poNumber;
+            this.apqRecord.apqLn = selectedRow[0].poLine;
+            this.apqRecord.releaseNum = selectedRow[0].releaseNum;
+            this.apqRecord.apqPn = selectedRow[0].partNumber;
+            this.loadPartNumberDetails(this.apqRecord.apqPn);
+            // this.updateSiteCode();
+            this.dataModified();
+            this.focusId = "apqPo";
+            this.doFocus();
+        }
+    }
+    openSupPartFindForm() {
+        this.findFormLoaded.alternatePart = true;
+        setTimeout(() => {
+            this.focusId = 'apqSupPn';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.apqRecord.apqPn, this.identScope);
+        }, 0);
+    }
+
+    openMfgPartFindForm() {
+        this.findFormLoaded.alternatePart = true;
+        setTimeout(() => {
+            this.focusId = 'mfgPartNumber';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.apqRecord.apqPn);
+        }, 0);
+    }
+
+    alternatePartGridClickOK(selectedRow) {
+        angular.element('#alternatePartQuery').modal('hide');
+        if (this.apqRecord) {
+            if (this.focusId == 'apqSupPn') {
+                this.apqRecord.apqSupPn = selectedRow.supplierPartNumber;
+                this.dataModified();
+                this.focusId = "apqSupPn";
+                this.doFocus();
+            } else if (this.focusId == 'mfgPartNumber') {
+                this.apqRecord.mfgPartNumber = selectedRow.mfgPartNumber;
+                this.dataModified();
+                this.focusId = "mfgPartNumber";
+                this.doFocus();
+            }
+        }
+    }
+
+    openPartNumberFindForm() {
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
+            this.partInfoFromItemMaster(selectedRow[0]);
+        }
+        this.dataModified();
+        this.focusId = "apqPn";
+        this.doFocus();
+    }
+
+    partInfoFromItemMaster(rec) {
+        if (this.apqRecord) {
+            this.apqRecord.apqPn = rec.partNumber;
+            this.apqRecord.partDescription = rec.partDesc;
+            this.apqRecord.apqPnRev = rec.partRevision;
+            this.apqRecord.apqCommodity = rec.commRefNum;
+            this.apqRecord.apqModelNumber = rec.modelNumber;
+            this.apqRecord.apqPartCriticality = rec.partCriticalityCode;
+            this.apqRecord.apqMslLevel = rec.apqMslLevel;
+            this.apqRecord.productGroup = rec.partGroup;
+            this.apqRecord.productSubgroup = rec.productSubgroup;
+            this.apqRecord.apqDrawNum = rec.drawingNumber;
+            this.apqRecord.planner = rec.partPlanner;
+            this.apqRecord.apqBuyer = rec.partBuyer;
+        }
+    }
+
+    openProductGroupFindForm() {
+        this.findFormLoaded.productGroup = true;
+        setTimeout(() => {
+            angular.element('#productGroupQuery').modal('show');
+            openProductGroupFindForm(this);
+        }, 0);
+    }
+
+    productGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#productGroupQuery').modal('hide');
+        if (this.apqRecord) {
+            this.apqRecord.productGroup = selectedRow[0].productGroup;
+            this.dataModified();
+            this.focusId = "productGroup";
+            this.doFocus();
+        }
+    }
+
+    openProductSubGroupFindForm() {
+        this.findFormLoaded.productSubGroup = true;
+        setTimeout(() => {
+            angular.element('#productSubGroupQuery').modal('show');
+            openProductSubGroupFindForm(this);
+        }, 0);
+    }
+
+    productSubGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#productSubGroupQuery').modal('hide');
+        if (this.apqRecord) {
+            this.apqRecord.productSubgroup = selectedRow[0].productSubgroup;
+            this.dataModified();
+            this.focusId = "productSubgroup";
+            this.doFocus();
+        }
+    }
+    openContractFindForm() {
+        this.findFormLoaded.contract = true;
+        setTimeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
+    }
+
+    contractFindFormGridClickOK(selectedRow) {
+        angular.element('#contractQuery').modal('hide');
+        if (this.apqRecord) {
+            this.apqRecord.apqContract = selectedRow[0].contract;
+            if (selectedRow[0].project) {
+                this.apqRecord.apqProject = selectedRow[0].project;
+            }
+            this.dataModified();
+            this.focusId = "apqContract";
+            this.doFocus();
+        }
+    }
+
+    projectFindForm() {
+        this.findFormLoaded.project = true;
+        setTimeout(() => {
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this);
+        }, 0);
+    }
+
+    projectFindFormGridClickOK(projectRowData) {
+        angular.element('#projectQuery').modal('hide');
+        if (this.apqRecord) {
+            this.apqRecord.apqProject = projectRowData[0].project;
+            this.apqRecord.apqPriority = projectRowData[0].priorityRating;
+            if (projectRowData[0].contract) {
+                this.apqRecord.apqContract = projectRowData[0].contract;
+            }
+            this.dataModified();
+            this.focusId = "apqProject";
+            this.doFocus();
+        }
+    }
+
+    openProgramFindForm() {
+        let findFormParams = {};
+        findFormParams.moduleType = "APQ";
+        findFormParams.useContractToProgram = "F";
+        findFormParams.contract = "";
+        // findFormParams.useProjectToProgram = this.caType.useProjectToProgram; //TODO: set from apqType
+        findFormParams.project = this.apqRecord.apqProject ? this.apqRecord.apqProject : '';
+        this.findFormLoaded.program = true;
+        setTimeout(() => {
+            angular.element('#programQuery').modal('show');
+            openProgramFindForm(this, findFormParams);
+        }, 0);
+    }
+
+    programFindFormGridClickOK(programRowData) {
+        angular.element('#programQuery').modal('hide');
+        if (this.apqRecord) {
+            this.apqRecord.apqProgramcode = programRowData[0].programCode;
+            this.dataModified();
+            this.focusId = "apqProgramcode";
+            this.doFocus();
+        }
+    }
+
+    openCustomerFindForm() {
+        this.findFormLoaded.customer = true;
+        setTimeout(() => {
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
+    }
+
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element('#customerQuery').modal('hide');
+        if (this.apqRecord) {
+            this.apqRecord.customerNumber = selectedRow[0].customer;
+            this.dataModified();
+            this.focusId = "customerNumber";
+            this.doFocus();
+        }
+    }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show");
+        openZoomMemoForm(this);
+    }
+
+    openLoginIdFindForm() {
+        this.findFormLoaded.workSupervisor = true;
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (this.findFormLoaded.workSupervisor) {
+            this.apqRecord.workSupervisor = rows[0].loginId;
+            this.findFormLoaded.workSupervisor = false;
+        } else if (this.findFormLoaded.owner) {
+            this.apqRecord.owner = rows[0].loginId;
+            this.findFormLoaded.owner = false;
+            this.isOwnerValid = true;
+        }
+        this.dataModified();
+    }
+
+    loadPartNumberDetails(partNumber) {
+        if (partNumber) {
+            let params = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.partInfoFromItemMaster(data.data.itemMaster);
+                }
+            });
+        }
+    }
+
+    openSupplierFindForm() {
+        this.findFormLoaded.supplier = true;
+        setTimeout(() => {
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+        }, 0);
+    }
+
+    supplierFindFormGridClickOK(supplierRowData) {
+        if (this.apqRecord) {
+            this.apqRecord.apqSupplier = supplierRowData.supplierNumber;
+            this.apqRecord.siteCode = supplierRowData.siteCode;
+            this.focusId = "apqSupplier";
+            this.doFocus();
+            this.dataModified();
+        }
+    }
+
+    lookupPartNumber () {
+        if (this.apqRecord && this.apqRecord.apqPn) {
+            let params = {
+                "partNumber":   this.apqRecord.apqPn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.caIdentificationService.getItemMaster(params).then(data => {
+                if (data.itemMaster) {
+                    this.partInfoFromItemMaster(data.itemMaster);
+                }
+                this.dataModified();
+            });
+        } else {
+            this.partInfoFromItemMaster({});
+        }
+    }
+
+    drilldownSupervisor() {
+        if (this.apqRecord) {
+            this.viewInfoDrilldown(this.apqRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }
+    }
+
+    drilldownBuyer() {
+        this.viewInfoDrilldown(this.apqRecord.apqBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+    }
+
+    drilldownPlanner() {
+        this.viewInfoDrilldown(this.apqRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+    }
+
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.apqRecord.apqSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.apqRecord.siteCode);
+    }
+
+    partNumberDrillDownOpen() {
+        this.viewInfoDrilldown(this.apqRecord.apqPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+    }
+
+    ownerDrillDownOpen() {
+        this.viewInfoDrilldown(this.apqRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    //Author
+    drilldownApqInspector() {
+        this.findFormLoaded.infoDrillDown = true;
+        this.viewInfoDrilldown(this.apqRecord.apqInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
+    }
+
+    initializeApqIdentificationFields() {
+        this.getApqRecordForIdentification();
+        if (this.domain.isApqCreating) {
+            this.setDefaultValues();
+        }
+        this.initializeUILayout();
+    }
+
+    setDefaultValues() {
+        if (this.domain.isApqCreating) {
+            this.apqRecord.apqDateCreat = new Date();
+            this.apqRecord.apqInspector = this.userData.loginId;
+            this.apqRecord.releaseNum = 0;
+        }
+    }
+
+    saveData(userAcceptedAllWarnings) {
+        if (!this.validateRequiredCustomFields()) {
+            return;
+        }
+
+        let apqRecordParams = {
+            "apqRecord":               this.apqRecord,
+            "isCreating":              this.domain.isApqCreating,
+            "isUpdating":              this.domain.isApqUpdating,
+            "isDeleting":              false,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings,
+            "businessUnit":            this.userData.businessUnit
+        };
+        this.formatDatesToString(apqRecordParams.apqRecord);
+
+        this.apqIdentificationService.saveOrUpdateApqRecord(apqRecordParams).then(data => {
+            $log.info('Received: ', data);
+            let message = data.message;
+            if (message) {
+                if (data.validationFailed) {
+                    this.handleValidationErrors(message);
+                } else {
+                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            } else {
+                this.domain.setIsApqCreating(false);
+                this.domain.setIsApqUpdating(false);
+                this.saveCustomElementsData(data.apqRecord).then(() => {
+                    this.domain.setApqRecord(data.apqRecord);
+                    this.apqRecord = angular.copy(data.apqRecord);
+                    this.domain.setHeaderInfo(this.apqRecord);
+                    this.domain.setSelectedListRow(this.apqRecord);
+                    this.domain.setOriginalCurrentSelectedRow(this.domain.selectedListRow);
+                    this.formatStringToDate(this.apqRecord);
+                    this.initializeUILayout();
+                });
+            }
+        });
+    }
+
+    validateRequiredCustomFields() {
+        let isValid = true;
+        let invalidCustomElements = [];
+        let viewList = [ 'criticalView', 'partView', 'standardView' ];
+
+        viewList.forEach(viewName => {
+            this.getInvalidCustomElements(viewName, invalidCustomElements);
+        });
+
+        if (invalidCustomElements && invalidCustomElements.length > 0) {
+            isValid = false;
+            let errorMessage = this.prepareErrorMessageForCustomElements(invalidCustomElements);
+            this.showErrorMessageForInvalidFields(errorMessage);
+        }
+        return isValid;
+    }
+
+    getInvalidCustomElements(viewName, invalidCustomElements) {
+        this[viewName].forEach(element => {
+            if (!this.isElementValid(element)) {
+                invalidCustomElements.push(element.label);
+            }
+        });
+    }
+
+    isElementValid(element) {
+        let isValid = true;
+        if (element.isCustomElement && element.isRequired  && this.isNullOrEmpty(this.customElementData[element.bindValue])) {
+            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.focusId = element.id;
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    prepareErrorMessageForCustomElements(invalidCustomElements) {
+        let errorMessage = '';
+        invalidCustomElements.forEach(key => {
+            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD");
+            errorMessage += str.replace("%1%", this.getVariMessage(key)) + '\n';
+        });
+        return errorMessage;
+    }
+
+    handleValidationErrors(message) {
+        let notFoundFields = [];
+        let invalidFields = [];
+        let errors = JSON.parse(message);
+
+        Object.keys(errors).forEach(key => {
+            if (errors[key] == 'V' || errors[key] == 'N') {
+                this.lookUpUIElementById[key].drawRedBorder = true;
+                invalidFields.push(key);
+            } else {
+                notFoundFields.push(key);
+            }
+        });
+        this.showPreventOrWarningModal(invalidFields, notFoundFields);
+    }
+
+    showPreventOrWarningModal(invalidFields, notFoundFields) {
+        if (invalidFields && invalidFields.length > 0) {
+            let errorMessage = this.prepareErrorMessage(invalidFields);
+            this.showErrorMessageForInvalidFields(errorMessage);
+        } else if (notFoundFields && notFoundFields.length > 0) {
+            let warningMessage = this.prepareWarningMessage(notFoundFields);
+            this.showWarningForNotFoundFields(warningMessage);
+        }
+    }
+
+    prepareErrorMessage(invalidFields) {
+        let errorMessage = '';
+        this.focusId = invalidFields[0];
+        invalidFields.forEach(key => {
+            let str = this.getVariMessage("ENTER_VALID_VARIABLE");
+            if (key == 'apqPo') {
+                errorMessage += this.getVariMessage("PLEASE_ENTER_VALID_PO_NUMBER_AND_LINE_AND_RELEASE_COMBINATION") + '\n';
+            } else {
+                errorMessage += str.replace("%1%", this.getVariMessage(this.lookUpUIElementById[key].displayLabelID)) + '\n';
+            }
+        });
+        return errorMessage;
+    }
+
+    showErrorMessageForInvalidFields(errorMessage) {
+        this.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.doFocus());
+    }
+
+    prepareWarningMessage(notFoundFields) {
+        let warningMessage = '';
+        this.focusId = notFoundFields[0];
+        notFoundFields.forEach(key => {
+            if (key == 'apqPo') {
+                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
+            } else {
+                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
+                warningMessage += str.replace("%1%", this.getVariMessage(this.lookUpUIElementById[key].displayLabelID)) + '\n';
+            }
+        });
+        return warningMessage;
+    }
+
+    showWarningForNotFoundFields(warningMessage) {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.saveData(true);
+            } else {
+                this.doFocus();
+            }
+        });
+    }
+
+    makeApqTypeValidationFieldsObject(lockField, validationField, requiredField) {
+        return { lockField, validationField, requiredField };
+    }
+
+    getUiElementsToApqTypeValidationFields() {
+        return {
+            "apqSummary":     this.makeApqTypeValidationFieldsObject(null, null, "forceApqSummary"),
+            "apqPo":          this.makeApqTypeValidationFieldsObject("lockPoFld", "poNumberValidate", null),
+            "apqLn":          this.makeApqTypeValidationFieldsObject("lockPoLineFld", "poNumberValidate", null),
+            "apqSupplier":    this.makeApqTypeValidationFieldsObject("lockSupplierFld", "snValidate", null),
+            "siteCode":       this.makeApqTypeValidationFieldsObject("lockSiteCode", null, null),
+            "apqPn":          this.makeApqTypeValidationFieldsObject("lockPnFld", "pnValidate", null),
+            "apqContract":    this.makeApqTypeValidationFieldsObject("lockContractFld", "contractValidate", null),
+            "apqProject":     this.makeApqTypeValidationFieldsObject("lockProjectFld", "projectValidate", null),
+            "apqProgramcode": this.makeApqTypeValidationFieldsObject("lockProgramFld", "programValidate", null),
+            "planner":        this.makeApqTypeValidationFieldsObject("lockPlannerFld", null, null),
+            "apqBuyer":       this.makeApqTypeValidationFieldsObject("lockBuyerFld", null, null),
+            "customerNumber": this.makeApqTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null)
+        };
     }
 
     defaultUiFields() {
@@ -914,527 +1435,6 @@ class ApqIdentificationController extends AdvProductQualityController {
         //     this.disableValidationIcons(this.partView);
         //     this.disableValidationIcons(this.standardView);
         // }
-    }
-
-    openPoNumberFindForm() {
-        this.findFormLoaded.poNumber = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            angular.element('#poNumberQuery').modal('show');
-            openPoNumberFindForm(this, true);
-        }, 0);
-    }
-
-    poNumberFindFormGridClickOK(selectedRow) {
-        angular.element('#poNumberQuery').modal('hide');
-        if (this.apqRecord) {
-            this.apqRecord.apqPo = selectedRow[0].poNumber;
-            this.apqRecord.apqLn = selectedRow[0].poLine;
-            this.apqRecord.releaseNum = selectedRow[0].releaseNum;
-            this.apqRecord.apqPn = selectedRow[0].partNumber;
-            this.loadPartNumberDetails(this.apqRecord.apqPn);
-            // this.updateSiteCode();
-            this.dataModified();
-            this.focusId = "apqPo";
-            this.doFocus();
-        }
-    }
-    openSupPartFindForm() {
-        this.findFormLoaded.alternatePart = true;
-        setTimeout(() => {
-            this.focusId = 'apqSupPn';
-            angular.element('#alternatePartQuery').modal('show');
-            openAlternatePartFindForm(this, this.apqRecord.apqPn, this.identScope);
-        }, 0);
-    }
-
-    openMfgPartFindForm() {
-        this.findFormLoaded.alternatePart = true;
-        setTimeout(() => {
-            this.focusId = 'mfgPartNumber';
-            angular.element('#alternatePartQuery').modal('show');
-            openAlternatePartFindForm(this, this.apqRecord.apqPn);
-        }, 0);
-    }
-
-    alternatePartGridClickOK(selectedRow) {
-        angular.element('#alternatePartQuery').modal('hide');
-        if (this.apqRecord) {
-            if (this.focusId == 'apqSupPn') {
-                this.apqRecord.apqSupPn = selectedRow.supplierPartNumber;
-                this.dataModified();
-                this.focusId = "apqSupPn";
-                this.doFocus();
-            } else if (this.focusId == 'mfgPartNumber') {
-                this.apqRecord.mfgPartNumber = selectedRow.mfgPartNumber;
-                this.dataModified();
-                this.focusId = "mfgPartNumber";
-                this.doFocus();
-            }
-        }
-    }
-
-    openPartNumberFindForm() {
-        this.findFormLoaded.partNumber = true;
-        setTimeout(() => {
-            openPartNumberFindForm(this, true);
-        }, 0);
-    }
-
-    partNumberFindFormGridClickOK(selectedRow) {
-        angular.element('#partNumberQuery').modal('hide');
-        if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
-            this.partInfoFromItemMaster(selectedRow[0]);
-        }
-        this.dataModified();
-        this.focusId = "apqPn";
-        this.doFocus();
-    }
-
-    partInfoFromItemMaster(rec) {
-        if (this.apqRecord) {
-            this.apqRecord.apqPn = rec.partNumber;
-            this.apqRecord.partDescription = rec.partDesc;
-            this.apqRecord.apqPnRev = rec.partRevision;
-            this.apqRecord.apqCommodity = rec.commRefNum;
-            this.apqRecord.apqModelNumber = rec.modelNumber;
-            this.apqRecord.apqPartCriticality = rec.partCriticalityCode;
-            this.apqRecord.apqMslLevel = rec.apqMslLevel;
-            this.apqRecord.productGroup = rec.partGroup;
-            this.apqRecord.productSubgroup = rec.productSubgroup;
-            this.apqRecord.apqDrawNum = rec.drawingNumber;
-            this.apqRecord.planner = rec.partPlanner;
-            this.apqRecord.apqBuyer = rec.partBuyer;
-        }
-    }
-
-    openProductGroupFindForm() {
-        this.findFormLoaded.productGroup = true;
-        setTimeout(() => {
-            angular.element('#productGroupQuery').modal('show');
-            openProductGroupFindForm(this);
-        }, 0);
-    }
-
-    productGroupFindFormGridClickOK(selectedRow) {
-        angular.element('#productGroupQuery').modal('hide');
-        if (this.apqRecord) {
-            this.apqRecord.productGroup = selectedRow[0].productGroup;
-            this.dataModified();
-            this.focusId = "productGroup";
-            this.doFocus();
-        }
-    }
-
-    openProductSubGroupFindForm() {
-        this.findFormLoaded.productSubGroup = true;
-        setTimeout(() => {
-            angular.element('#productSubGroupQuery').modal('show');
-            openProductSubGroupFindForm(this);
-        }, 0);
-    }
-
-    productSubGroupFindFormGridClickOK(selectedRow) {
-        angular.element('#productSubGroupQuery').modal('hide');
-        if (this.apqRecord) {
-            this.apqRecord.productSubgroup = selectedRow[0].productSubgroup;
-            this.dataModified();
-            this.focusId = "productSubgroup";
-            this.doFocus();
-        }
-    }
-    openContractFindForm() {
-        this.findFormLoaded.contract = true;
-        setTimeout(() => {
-            angular.element('#contractQuery').modal('show');
-            openContractFindForm(this);
-        }, 0);
-    }
-
-    contractFindFormGridClickOK(selectedRow) {
-        angular.element('#contractQuery').modal('hide');
-        if (this.apqRecord) {
-            this.apqRecord.apqContract = selectedRow[0].contract;
-            if (selectedRow[0].project) {
-                this.apqRecord.apqProject = selectedRow[0].project;
-            }
-            this.dataModified();
-            this.focusId = "apqContract";
-            this.doFocus();
-        }
-    }
-
-    projectFindForm() {
-        this.findFormLoaded.project = true;
-        setTimeout(() => {
-            angular.element('#projectQuery').modal('show');
-            openProjectFindForm(this);
-        }, 0);
-    }
-
-    projectFindFormGridClickOK(projectRowData) {
-        angular.element('#projectQuery').modal('hide');
-        if (this.apqRecord) {
-            this.apqRecord.apqProject = projectRowData[0].project;
-            this.apqRecord.apqPriority = projectRowData[0].priorityRating;
-            if (projectRowData[0].contract) {
-                this.apqRecord.apqContract = projectRowData[0].contract;
-            }
-            this.dataModified();
-            this.focusId = "apqProject";
-            this.doFocus();
-        }
-    }
-
-    openProgramFindForm() {
-        let findFormParams = {};
-        findFormParams.moduleType = "APQ";
-        findFormParams.useContractToProgram = "F";
-        findFormParams.contract = "";
-        // findFormParams.useProjectToProgram = this.caType.useProjectToProgram; //TODO: set from apqType
-        findFormParams.project = this.apqRecord.apqProject ? this.apqRecord.apqProject : '';
-        this.findFormLoaded.program = true;
-        setTimeout(() => {
-            angular.element('#programQuery').modal('show');
-            openProgramFindForm(this, findFormParams);
-        }, 0);
-    }
-
-    programFindFormGridClickOK(programRowData) {
-        angular.element('#programQuery').modal('hide');
-        if (this.apqRecord) {
-            this.apqRecord.apqProgramcode = programRowData[0].programCode;
-            this.dataModified();
-            this.focusId = "apqProgramcode";
-            this.doFocus();
-        }
-    }
-
-    openCustomerFindForm() {
-        this.findFormLoaded.customer = true;
-        setTimeout(() => {
-            angular.element('#customerQuery').modal('show');
-            openCustomerFindForm(this);
-        }, 0);
-    }
-
-    customerFindFormGridClickOK(selectedRow) {
-        angular.element('#customerQuery').modal('hide');
-        if (this.apqRecord) {
-            this.apqRecord.customerNumber = selectedRow[0].customer;
-            this.dataModified();
-            this.focusId = "customerNumber";
-            this.doFocus();
-        }
-    }
-
-    openZoomMemoForm(element) {
-        this.zoomElement = element;
-        angular.element("#zoomMemo").modal("show");
-        openZoomMemoForm(this);
-    }
-
-    openLoginIdFindForm() {
-        this.findFormLoaded.workSupervisor = true;
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this);
-    }
-
-    loginIdFindFormGridClickOK(rows) {
-        angular.element('#loginIdQuery').modal('hide');
-        if (this.findFormLoaded.workSupervisor) {
-            this.apqRecord.workSupervisor = rows[0].loginId;
-            this.findFormLoaded.workSupervisor = false;
-        } else if (this.findFormLoaded.owner) {
-            this.apqRecord.owner = rows[0].loginId;
-            this.findFormLoaded.owner = false;
-            this.isOwnerValid = true;
-        }
-        this.dataModified();
-    }
-
-    loadPartNumberDetails(partNumber) {
-        if (partNumber) {
-            let params = {
-                "partNumber":   partNumber,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getItemMaster(params).then(data => {
-                if (data.data.itemMaster) {
-                    this.partInfoFromItemMaster(data.data.itemMaster);
-                }
-            });
-        }
-    }
-
-    openSupplierFindForm() {
-        this.findFormLoaded.supplier = true;
-        setTimeout(() => {
-            angular.element('#supplierQuery').modal('show');
-            openSupplierFindForm(this);
-        }, 0);
-    }
-
-    supplierFindFormGridClickOK(supplierRowData) {
-        if (this.apqRecord) {
-            this.apqRecord.apqSupplier = supplierRowData.supplierNumber;
-            this.apqRecord.siteCode = supplierRowData.siteCode;
-            this.focusId = "apqSupplier";
-            this.doFocus();
-            this.dataModified();
-        }
-    }
-
-    lookupPartNumber () {
-        if (this.apqRecord && this.apqRecord.apqPn) {
-            let params = {
-                "partNumber":   this.apqRecord.apqPn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.caIdentificationService.getItemMaster(params).then(data => {
-                if (data.itemMaster) {
-                    this.partInfoFromItemMaster(data.itemMaster);
-                }
-                this.dataModified();
-            });
-        } else {
-            this.partInfoFromItemMaster({});
-        }
-    }
-
-    drilldownSupervisor() {
-        if (this.apqRecord) {
-            this.viewInfoDrilldown(this.apqRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }
-    }
-
-    drilldownBuyer() {
-        this.viewInfoDrilldown(this.apqRecord.apqBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
-    }
-
-    drilldownPlanner() {
-        this.viewInfoDrilldown(this.apqRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
-    }
-
-    supplierDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.apqRecord.apqSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.apqRecord.siteCode);
-    }
-
-    partNumberDrillDownOpen() {
-        this.viewInfoDrilldown(this.apqRecord.apqPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
-    }
-
-    ownerDrillDownOpen() {
-        this.viewInfoDrilldown(this.apqRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    }
-
-    //Author
-    drilldownApqInspector() {
-        this.findFormLoaded.infoDrillDown = true;
-        this.viewInfoDrilldown(this.apqRecord.apqInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    }
-
-    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
-        if (!this.isNullOrEmpty(fieldData) && type != null) {
-            let params = {
-                "drilldownValue":  fieldData,
-                "drilldownValue2": fieldData2,
-                "businessUnit":    this.userData.businessUnit,
-                "drilldownType":   type
-            };
-            this.findFormLoaded.infoDrillDown = true;
-            this.timeout(() => {
-                showInfoDrilldown(this, caption, params);
-            }, 0);
-        }
-    }
-
-    initializeApqIdentificationFields() {
-        this.getApqRecordForIdentification();
-        if (this.domain.isApqCreating) {
-            this.setDefaultValues();
-        }
-        this.initializeUILayout();
-    }
-
-    setDefaultValues() {
-        if (this.domain.isApqCreating) {
-            this.apqRecord.apqDateCreat = new Date();
-            this.apqRecord.apqInspector = this.userData.loginId;
-            this.apqRecord.releaseNum = 0;
-        }
-    }
-
-    saveData(userAcceptedAllWarnings) {
-        if (!this.validateRequiredCustomFields()) {
-            return;
-        }
-
-        let apqRecordParams = {
-            "apqRecord":               this.apqRecord,
-            "isCreating":              this.domain.isApqCreating,
-            "isUpdating":              this.domain.isApqUpdating,
-            "isDeleting":              false,
-            "userAcceptedAllWarnings": userAcceptedAllWarnings,
-            "businessUnit":            this.userData.businessUnit
-        };
-        this.formatDatesToString(apqRecordParams.apqRecord);
-
-        this.apqIdentificationService.saveOrUpdateApqRecord(apqRecordParams).then(data => {
-            $log.info('Received: ', data);
-            let message = data.message;
-            if (message) {
-                if (data.validationFailed) {
-                    this.handleValidationErrors(message);
-                } else {
-                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            } else {
-                this.domain.setIsApqCreating(false);
-                this.domain.setIsApqUpdating(false);
-                this.saveCustomElementsData(data.apqRecord).then(() => {
-                    this.domain.setApqRecord(data.apqRecord);
-                    this.apqRecord = angular.copy(data.apqRecord);
-                    this.domain.setHeaderInfo(this.apqRecord);
-                    this.domain.setSelectedListRow(this.apqRecord);
-                    this.domain.setOriginalCurrentSelectedRow(this.domain.selectedListRow);
-                    this.formatStringToDate(this.apqRecord);
-                    this.initializeUILayout();
-                });
-            }
-        });
-    }
-
-    validateRequiredCustomFields() {
-        let isValid = true;
-        let invalidCustomElements = [];
-        let viewList = [ 'criticalView', 'partView', 'standardView' ];
-
-        viewList.forEach(viewName => {
-            this.getInvalidCustomElements(viewName, invalidCustomElements);
-        });
-
-        if (invalidCustomElements && invalidCustomElements.length > 0) {
-            isValid = false;
-            let errorMessage = this.prepareErrorMessageForCustomElements(invalidCustomElements);
-            this.showErrorMessageForInvalidFields(errorMessage);
-        }
-        return isValid;
-    }
-
-    getInvalidCustomElements(viewName, invalidCustomElements) {
-        this[viewName].forEach(element => {
-            if (!this.isElementValid(element)) {
-                invalidCustomElements.push(element.label);
-            }
-        });
-    }
-
-    isElementValid(element) {
-        let isValid = true;
-        if (element.isCustomElement && element.isRequired  && this.isNullOrEmpty(this.customElementData[element.bindValue])) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
-            this.focusId = element.id;
-            isValid = false;
-        }
-        return isValid;
-    }
-
-    prepareErrorMessageForCustomElements(invalidCustomElements) {
-        let errorMessage = '';
-        invalidCustomElements.forEach(key => {
-            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD");
-            errorMessage += str.replace("%1%", this.getVariMessage(key)) + '\n';
-        });
-        return errorMessage;
-    }
-
-    handleValidationErrors(message) {
-        let notFoundFields = [];
-        let invalidFields = [];
-        let errors = JSON.parse(message);
-
-        Object.keys(errors).forEach(key => {
-            if (errors[key] == 'V' || errors[key] == 'N') {
-                this.lookUpUIElementById[key].drawRedBorder = true;
-                invalidFields.push(key);
-            } else {
-                notFoundFields.push(key);
-            }
-        });
-        this.showPreventOrWarningModal(invalidFields, notFoundFields);
-    }
-
-    showPreventOrWarningModal(invalidFields, notFoundFields) {
-        if (invalidFields && invalidFields.length > 0) {
-            let errorMessage = this.prepareErrorMessage(invalidFields);
-            this.showErrorMessageForInvalidFields(errorMessage);
-        } else if (notFoundFields && notFoundFields.length > 0) {
-            let warningMessage = this.prepareWarningMessage(notFoundFields);
-            this.showWarningForNotFoundFields(warningMessage);
-        }
-    }
-
-    prepareErrorMessage(invalidFields) {
-        let errorMessage = '';
-        this.focusId = invalidFields[0];
-        invalidFields.forEach(key => {
-            let str = this.getVariMessage("ENTER_VALID_VARIABLE");
-            if (key == 'apqPo') {
-                errorMessage += this.getVariMessage("PLEASE_ENTER_VALID_PO_NUMBER_AND_LINE_AND_RELEASE_COMBINATION") + '\n';
-            } else {
-                errorMessage += str.replace("%1%", this.getVariMessage(this.lookUpUIElementById[key].displayLabelID)) + '\n';
-            }
-        });
-        return errorMessage;
-    }
-
-    showErrorMessageForInvalidFields(errorMessage) {
-        this.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.doFocus());
-    }
-
-    prepareWarningMessage(notFoundFields) {
-        let warningMessage = '';
-        this.focusId = notFoundFields[0];
-        notFoundFields.forEach(key => {
-            if (key == 'apqPo') {
-                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
-            } else {
-                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
-                warningMessage += str.replace("%1%", this.getVariMessage(this.lookUpUIElementById[key].displayLabelID)) + '\n';
-            }
-        });
-        return warningMessage;
-    }
-
-    showWarningForNotFoundFields(warningMessage) {
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.saveData(true);
-            } else {
-                this.doFocus();
-            }
-        });
-    }
-
-    makeApqTypeValidationFieldsObject(lockField, validationField, requiredField) {
-        return { lockField, validationField, requiredField };
-    }
-
-    getUiElementsToApqTypeValidationFields() {
-        return {
-            "apqSummary":     this.makeApqTypeValidationFieldsObject(null, null, "forceApqSummary"),
-            "apqPo":          this.makeApqTypeValidationFieldsObject("lockPoFld", "poNumberValidate", null),
-            "apqLn":          this.makeApqTypeValidationFieldsObject("lockPoLineFld", "poNumberValidate", null),
-            "apqSupplier":    this.makeApqTypeValidationFieldsObject("lockSupplierFld", "snValidate", null),
-            "siteCode":       this.makeApqTypeValidationFieldsObject("lockSiteCode", null, null),
-            "apqPn":          this.makeApqTypeValidationFieldsObject("lockPnFld", "pnValidate", null),
-            "apqContract":    this.makeApqTypeValidationFieldsObject("lockContractFld", "contractValidate", null),
-            "apqProject":     this.makeApqTypeValidationFieldsObject("lockProjectFld", "projectValidate", null),
-            "apqProgramcode": this.makeApqTypeValidationFieldsObject("lockProgramFld", "programValidate", null),
-            "planner":        this.makeApqTypeValidationFieldsObject("lockPlannerFld", null, null),
-            "apqBuyer":       this.makeApqTypeValidationFieldsObject("lockBuyerFld", null, null),
-            "customerNumber": this.makeApqTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null)
-        };
     }
 }
 

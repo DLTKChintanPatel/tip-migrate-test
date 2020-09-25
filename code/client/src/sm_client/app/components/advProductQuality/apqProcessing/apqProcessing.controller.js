@@ -1,4 +1,4 @@
-// LINT_TAG F8B8F5DF6308C0312C2AD2E5CC33745C2F1097F150AA9D1C44014F19F5A30851
+// LINT_TAG D5E37B96FB5724B76C86C12BF2E917049949E5474703FB7F13221F8AB656D10B
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -264,6 +264,11 @@ class ApqProcessingController extends AdvProductQualityController {
         }
     }
 
+    /* Set all fields of the scrren in view only mode */
+    setScreenViewOnly() {
+        super.setScreenViewOnly(this.getCombinedArrayOfAllSection());
+    }
+
     defaultUiFields() {
         this.adminDrawerView = [];
         this.standardView = [
@@ -506,11 +511,6 @@ class ApqProcessingController extends AdvProductQualityController {
         //     this.disableValidationIcons(this.riskAssessmentView);
         //     this.disableValidationIcons(this.standardView);
         // }
-    }
-
-    /* Set all fields of the scrren in view only mode */
-    setScreenViewOnly() {
-        super.setScreenViewOnly(this.getCombinedArrayOfAllSection());
     }
 }
 
