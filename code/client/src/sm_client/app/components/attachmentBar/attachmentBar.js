@@ -1,4 +1,4 @@
-// LINT_TAG 6104A2C09A1AAE70BED150D6521E7806FCA254F92F061C0C7003CC838B0A1475
+// LINT_TAG 9F9ADAF40A4F585D3B1DD1562086608CC7FC62B161902493B8ACAA9C446A6F06
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1181,7 +1181,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                 let recorder = null;
                                 fileData = null;
 
-                                navigator.mediaDevices.getUserMedia({ "video": true, "deviceId": { "exact": thisScope_.selectedDevice.deviceId } }).then(function (stream) {
+                                navigator.mediaDevices.getUserMedia({ "video": { "deviceId": { "exact": thisScope_.selectedDevice.deviceId } } }).then(function (stream) {
                                     $log.info('got user media!');
                                     previewVideo.srcObject = stream;
                                     previewVideo.onloadmetadata = function (e) {
