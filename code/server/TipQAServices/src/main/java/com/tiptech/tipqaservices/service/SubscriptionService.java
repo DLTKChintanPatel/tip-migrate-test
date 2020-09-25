@@ -1,4 +1,4 @@
-// LINT_TAG 5687959EB1750584B1EE4875EFB404A80E8DEA163FC5272A8B265C43074EA9ED
+// LINT_TAG 564FB565C60AC4A9B1D6F65FDC31FC4FDB4B09745CD6E5A7F824398689827898
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqSubscriptionListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
@@ -143,5 +145,12 @@ public class SubscriptionService {
     
     public BaseDTO deleteChSubscriptionRelation(ChSubscriptionDeleteRequestDTO req) {
         return subscriptionDAO.deleteChSubscriptionRelation(req);
+    }
+
+    public ApqSubscriptionListResponseDTO getApqSubscriptionList(ApqSubscriptionListRequestDTO request){
+        ApqSubscriptionListResponseDTO response = new ApqSubscriptionListResponseDTO();
+        response.setSubscriptions(subscriptionDAO.getApqSubscriptionListByApqsn(request.getApqsn(), request.getLoginId(),
+                request.getBusinessUnit(), false));
+        return response;
     }
 }

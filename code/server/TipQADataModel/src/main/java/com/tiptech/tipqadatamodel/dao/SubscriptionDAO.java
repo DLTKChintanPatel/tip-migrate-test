@@ -1,4 +1,4 @@
-// LINT_TAG 742037A4E84D3053758AAA572DFA06A3381E827C7F760EDB005F4F0BEF63132F
+// LINT_TAG E67FF0E9688397C5D97D45B4517188082D63991E97706B4B5BE31AB8A02C250E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.CaSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.ChSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.NcSubscriptionRelation;
+import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
@@ -589,6 +590,71 @@ public class SubscriptionDAO extends BaseDAO {
             session.close();
             throw e;
         }
+        return response;
+    }
+
+    public List<ApqSubscriptionInfoDTO> getApqSubscriptionListByApqsn(long apqsn, String loginId, String businessUnit,
+                                                                      boolean canSendEmailOnly){
+        Session session = sessionFactory.getCurrentSession();
+        List<ApqSubscriptionInfoDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT DISTINCT " +
+                "   APQ_SUBSCRIPTION_RELATION.APQSN, \n"+
+                "   APQ_SUBSCRIPTION_RELATION.SUBSCRIPTION_IDENT, \n"+
+                "   APQ_SUBSCRIPTION_RELATION.loginid, \n"+
+                "   AC_IDS.firstname, \n"+
+                "   AC_IDS.lastname, \n"+
+                "   AC_IDS_BUM.DEPT_NUM, \n"+
+                "   G_DEPARTMENTS.DEPT_NAME, \n"+
+                "   AC_IDS_BUM.PERSONNEL_TITLE, \n"+
+                "   AC_IDS.phone, \n"+
+                "   AC_IDS.PHONE_EXTENSION, \n"+
+                "   AC_IDS.email, \n"+
+                "   APQ_SUBSCRIPTION_RELATION.DATE_MODIFIED, \n"+
+                "   APQ_SUBSCRIPTION_RELATION.WHO_MODIFIED, \n"+
+                "   APQ_SUBSCRIPTION_RELATION.BUSINESS_UNIT, \n"+
+                "   APQ_SUBSCRIPTION_RELATION.APQ_SUBSCRIPTION_RELATION_PK \n"+
+                " FROM APQ_SUBSCRIPTION_RELATION APQ_SUBSCRIPTION_RELATION \n" +
+                "   LEFT JOIN AC_IDS AC_IDS ON APQ_SUBSCRIPTION_RELATION.LOGINID = AC_IDS.LOGINID \n"+
+                "   LEFT JOIN AC_IDS_BUM AC_IDS_BUM \n" +
+                "       ON AC_IDS_BUM.LOGINID = AC_IDS.LOGINID \n" +
+                "           AND AC_IDS_BUM.BUSINESS_UNIT = APQ_SUBSCRIPTION_RELATION.BUSINESS_UNIT \n" +
+                "   LEFT JOIN G_DEPARTMENTS G_DEPARTMENTS ON AC_IDS_BUM.DEPT_NUM = G_DEPARTMENTS.DEPT_NUMBER \n"+
+                " WHERE (APQ_SUBSCRIPTION_RELATION.BUSINESS_UNIT = :businessUnit) \n"+
+                "       AND AC_IDS.R_STATUS = 'A' \n"+
+                "       AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T' \n");
+
+        if(!StringHelper.isNullorEmpty(loginId)){
+            if(loginId.contains("%") || loginId.contains("_")){
+                sql.append(" AND APQ_SUBSCRIPTION_RELATION.LOGINID LIKE :loginId");
+            }else{
+                sql.append(" AND APQ_SUBSCRIPTION_RELATION.LOGINID = :loginId");
+            }
+        }
+        if(apqsn > 0L){
+            sql.append(" AND APQ_SUBSCRIPTION_RELATION.APQSN = :apqsn");
+        }
+
+        if(canSendEmailOnly){
+            sql.append(" AND AC_IDS.RECEIVE_APQ_EMAIL = 'T' ");
+        }
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+
+        if(!StringHelper.isNullorEmpty(loginId)){
+            query.setParameter("loginId", loginId);
+        }
+        if(apqsn > 0L){
+            query.setParameter("apqsn", apqsn);
+        }
+
+        List<Object[]> queryResult = query.list();
+        for(Object[] element : queryResult){
+            response.add(new ApqSubscriptionInfoDTO(element));
+        }
+
         return response;
     }
 }

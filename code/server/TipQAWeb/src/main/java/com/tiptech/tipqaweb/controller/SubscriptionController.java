@@ -1,4 +1,4 @@
-// LINT_TAG AA6DB58B2DF376D7BCEB250B4641E2CBED25629F45D54C708DA3B3C2BE040F90
+// LINT_TAG 7F83229E4403DA904D73BEA43B99411331E14EF454DBEE0BF8DB0EF8617CFEE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.dto.ChSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ApqSubscriptionListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
@@ -243,6 +245,23 @@ public class SubscriptionController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/subscription/getApqSubscriptionList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ApqSubscriptionListResponseDTO getCaSubscriptionList(@RequestBody ApqSubscriptionListRequestDTO aRequest) {
+        ApqSubscriptionListResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = subscriptionService.getApqSubscriptionList(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqSubscriptionListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
