@@ -1,4 +1,4 @@
-// LINT_TAG 9F9ADAF40A4F585D3B1DD1562086608CC7FC62B161902493B8ACAA9C446A6F06
+// LINT_TAG E29C6EA71BEB42C93AB46FFB3AA97A8722D7C6E367384DA4710FB0A3821E6126
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1167,6 +1167,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     for (let track of fullStream.getTracks()) {
                         track.stop();
                     }
+                    thisScope_.$apply();
                     thisScope_.deviceChange = function () {
                         cleanup();
                         doActive();
