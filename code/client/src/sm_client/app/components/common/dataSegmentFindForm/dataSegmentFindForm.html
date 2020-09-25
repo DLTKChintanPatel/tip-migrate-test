@@ -76,6 +76,10 @@
                                         <div id="appliesToSR" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromSR'}}" ng-model="vm.appliesToSR"></div>
                                         <label>{{vm.vari[0].SR_MODULE}}</label>
                                     </div>
+                                    <div class="col-sm-3 col-md-3">
+                                        <div id="appliesToAPQ" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromAPQ'}}" ng-model="vm.appliesToAPQ"></div>
+                                        <label>{{vm.vari[0].APQ_MODULE}}</label>
+                                    </div>
                                 </div>
                                 <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">
                                 <div class="row">

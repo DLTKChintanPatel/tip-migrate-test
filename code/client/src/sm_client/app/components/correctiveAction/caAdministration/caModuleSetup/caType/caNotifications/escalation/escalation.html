@@ -74,6 +74,15 @@
                         </div>
                     </div>
                 </div>
+                <div class="row equal-margin">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-xs-12 col-sm-12"> 
+                            <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.effectivenessValue"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.useDateEffectivenessDue" ng-change="vm.dataModified()"/>
+                            <label>{{vm.vari[0].USE_DATE_EFFECT_DUE_FOR_CA_WHEN_WCL}}</label>                             
+                        </div>
+                    </div>
+                </div>
+
                 <div class="row">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>

@@ -1,4 +1,4 @@
-// LINT_TAG F408B8E6C0A7B3425834E057F203BB86EE5A2CC33380ED6693B735F508F2F573
+// LINT_TAG EFB21144BC419118C3F3B981227EBA0D85FA7DA440BC7CAA767FEF9C9E20C2C9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5241,13 +5241,13 @@ class AppController extends ComponentController {
                         "ul":       [
                             {
                                 "li": [
-                                    // {
-                                    //     "isVisible":  true, //this.userCanViewPage('APQAccessKey'),
-                                    //     "name":       lang.ADV_PRODUCT_QUALITY,
-                                    //     "url":        "app.....",
-                                    //     "parentName": "app.....",
-                                    //     "accessType": "E"
-                                    // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqTracking1076'),
+                                        "name":       lang.APQ_TRACKING,
+                                        "url":        "app.apqreports.apqtrackingreport",
+                                        "parentName": "app.apqreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTracking1076 ? this.userData.menuAccessMap.APQfrmApqTracking1076.accessType : "N",
+                                    }
                                 ]
                             }
                         ]

@@ -1,5 +1,5 @@
 
-// LINT_TAG 236821589CD90EC66FD94D1FFC8BC16043D5647F4BBA6D1864C8D600B0E385B9
+// LINT_TAG E0BD28064E8AEB9F9DDF8AABBB7E16EAE888C0579A83D957F0BC80AC14E7DB53
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9042,6 +9042,14 @@ class DataService {
 
     getApqTypeApprGroupRelList(params) {
         return this.doPut('apq/getApqTypeApprGroupRelList', params);
+    }
+
+    getApqTypesForReport(params) {
+        return this.doPut('apq/getApqTypesForReport', params);
+    }
+
+    printApqTrackingReport(params) {
+        return this.doPut("apq/getApqTrackingReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
     updateSaveApqApprGroupRelRecord(params) {
