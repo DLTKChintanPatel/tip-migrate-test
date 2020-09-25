@@ -3,7 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 
-public class TmSkillsExpirationRequestDTO extends BaseRequestDTO {
+public class TmSkillsReportRequestDTO extends BaseRequestDTO {
     private Date dateSkillExpiresFrom;
     private Date dateSkillExpiresTo;
     private Date dateExtendedFrom;

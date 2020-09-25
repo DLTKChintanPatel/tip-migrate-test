@@ -1,4 +1,4 @@
-// LINT_TAG 8F48B3DBF80FE876CC2B08C836C003C793BE23DF2D1DEE2DC9446D84E427E65
+// LINT_TAG 59EB916A1D3E354B78108C28FAB8F5AF3B58CDB0A11ABD7E8F61545FD0A4C03A
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -29,7 +29,7 @@ import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.dto.TmSkillLevelByPersonnelReportDTO;
 import com.tiptech.tipqadatamodel.dto.TmSkillsExpirationReportSubGroupDTO;
-import com.tiptech.tipqadatamodel.dto.TmSkillsExpirationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmSkillsReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -1479,7 +1479,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return querySingle(TmTrainingClass.class, conditions);
     }
 
-    public List<TmSkillsExpirationReportSubGroupDTO> getSkillsExpirationRecords(TmSkillsExpirationRequestDTO request) {
+    public List<TmSkillsExpirationReportSubGroupDTO> getSkillsExpirationRecords(TmSkillsReportRequestDTO request) {
         String sql = getSkillsExpirationReportSql(request);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1530,7 +1530,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return response;
     }
 
-    public String getSkillsExpirationReportSql(TmSkillsExpirationRequestDTO request) {
+    public String getSkillsExpirationReportSql(TmSkillsReportRequestDTO request) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" SELECT G_SKILLS_TO_EMP .*,TM_PERSONNEL.FIRSTNAME, TM_PERSONNEL.LASTNAME, \n ");
         sql.append(" G_INSP_SKILL_LEVEL.SKILL_DESC, TM_PERSONNEL.FIRSTNAME+ ' ' +TM_PERSONNEL.LASTNAME As\n ");
@@ -1604,9 +1604,59 @@ public class TrainingManagementDAO extends BaseDAO {
         return grupByMap;
     }
 
-    public List<TmSkillLevelByPersonnelReportDTO> getSkillLevelByPersonnelReportData(String loginId, String businessUnit) {
+    public List<TmSkillLevelByPersonnelReportDTO> getSkillLevelByPersonnelReportData(TmSkillsReportRequestDTO request) {
+        String sql = getSkillLevelByPersonnelReportSql(request);
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("loginId", request.getLoginId());
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        if(!isNullorEmpty(request.getPersonnelId())) {
+            query.setParameter("personnelId", request.getPersonnelId());
+        }
+        if(!isNullorEmpty(request.getFirstName())) {
+            query.setParameter("firstName", request.getFirstName());
+        }
+        if(!isNullorEmpty(request.getLastName())) {
+            query.setParameter("lastName", request.getLastName());
+        }
+        if(!isNullorEmpty(request.getDepartmentNumber())) {
+            query.setParameter("deptNumber", request.getDepartmentNumber());
+        }
+        if(!isNullorEmpty(request.getSupervisor())) {
+            query.setParameter("supervisor", request.getSupervisor());
+        }
+        if(!isNullorEmpty(request.getSkillLevel())) {
+            query.setParameter("skillLevel", request.getSkillLevel());
+        }
+
+        List<Object[]> queryResult = query.list();
+        List<TmSkillLevelByPersonnelReportDTO> response = new ArrayList<>();
+        for(Object[] queryRecord: queryResult) {
+            TmSkillLevelByPersonnelReportDTO personnelReportDTO =  new TmSkillLevelByPersonnelReportDTO();
+            int index = 0;
+            personnelReportDTO.setSkillLevel((String) queryRecord[index++]);
+            personnelReportDTO.setDateSkillObtained((Date) queryRecord[index++]);
+            personnelReportDTO.setDateSkillExpires((Date) queryRecord[index++]);
+            personnelReportDTO.setDateExtended((Date)queryRecord[index++]);
+            personnelReportDTO.setReasonModified((String) queryRecord[index++]);
+            personnelReportDTO.setTestScore((String) queryRecord[index++]);
+            personnelReportDTO.setDateTested((Date) queryRecord[index++]);
+            personnelReportDTO.setTestResult((String) queryRecord[index++]);
+            index++;
+            index++;
+            personnelReportDTO.setDescription((String) queryRecord[index]);
+            response.add(personnelReportDTO);
+        }
+        return response;
+    }
+
+    private String getSkillLevelByPersonnelReportSql(TmSkillsReportRequestDTO request) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append(" SELECT G_SKILLS_TO_EMP .*,AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, G_INSP_SKILL_LEVEL.SKILL_DESC ");
+        sql.append(" SELECT G_SKILLS_TO_EMP.SKILL_LEVEL, G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED,  ");
+        sql.append(" G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES, G_SKILLS_TO_EMP.DATE_EXTENDED, ");
+        sql.append(" G_SKILLS_TO_EMP.REASON_MODIFIED, G_SKILLS_TO_EMP.TEST_SCORE, ");
+        sql.append(" G_SKILLS_TO_EMP.DATE_TESTED, G_SKILLS_TO_EMP.TEST_RESULT, ");
+        sql.append(" AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, G_INSP_SKILL_LEVEL.SKILL_DESC ");
         sql.append(" FROM AC_IDS_BUM LEFT JOIN G_SKILLS_TO_EMP ");
         sql.append(" ON (AC_IDS_BUM.LOGINID=G_SKILLS_TO_EMP.LOGINID) ");
         sql.append(" AND (AC_IDS_BUM.BUSINESS_UNIT=G_SKILLS_TO_EMP.BUSINESS_UNIT) ");
@@ -1617,8 +1667,30 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append(" AND (G_SKILLS_TO_EMP.R_STATUS = 'A')  ");
         sql.append(" AND (G_SKILLS_TO_EMP.LOGINID = :loginId)  ");
         sql.append(" AND (G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit) ");
+        if(!isNullorEmpty(request.getPersonnelId())) {
+            sql.append(" AC_IDS.PERSONNEL_ID = :personnelId ");
+        }
+        if(!isNullorEmpty(request.getFirstName())) {
+            sql.append(" AND (AC_IDS.FIRSTNAME = :firstName) \n");
+        }
+        if(!isNullorEmpty(request.getLastName())) {
+            sql.append("  AND (AC_IDS.LASTNAME = :lastName ) \n");
+        }
+        if(!isNullorEmpty(request.getDepartmentNumber())) {
+            sql.append(" AND (AC_IDS_BUM.DEPT_NUM = :deptNumber) \n");
+        }
+        if(!isNullorEmpty(request.getSupervisor())) {
+            sql.append(" AND (AC_IDS_BUM.SUPERVISOR = :supervisor) \n");
+        }
+        if(!isNullorEmpty(request.getSkillLevel())) {
+            sql.append(" AND (G_SKILLS_TO_EMP.SKILL_LEVEL = :skillLevel) \n");
+        }
         sql.append(" UNION ");
-        sql.append(" SELECT G_SKILLS_TO_EMP .*,TM_PERSONNEL.FIRSTNAME, TM_PERSONNEL.LASTNAME, ");
+        sql.append(" SELECT G_SKILLS_TO_EMP.SKILL_LEVEL , G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED,  ");
+        sql.append(" G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES, G_SKILLS_TO_EMP.DATE_EXTENDED, ");
+        sql.append(" G_SKILLS_TO_EMP.REASON_MODIFIED, G_SKILLS_TO_EMP.TEST_SCORE, ");
+        sql.append(" G_SKILLS_TO_EMP.DATE_TESTED, G_SKILLS_TO_EMP.TEST_RESULT, ");
+        sql.append(" TM_PERSONNEL.FIRSTNAME, TM_PERSONNEL.LASTNAME, ");
         sql.append(" G_INSP_SKILL_LEVEL.SKILL_DESC  ");
         sql.append(" FROM TM_PERSONNEL_BUM LEFT JOIN G_SKILLS_TO_EMP  ");
         sql.append(" ON (TM_PERSONNEL_BUM.PISN=G_SKILLS_TO_EMP.PISN) ");
@@ -1634,26 +1706,24 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append(" )) ");
         sql.append(" AND (G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit)  ");
         sql.append(" AND ((G_SKILLS_TO_EMP.LOGINID IS NULL) OR (G_SKILLS_TO_EMP.LOGINID = '')) ");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("loginId", loginId);
-        query.setParameter("businessUnit", businessUnit);
-        List<Object[]> queryResult = query.list();
-        List<TmSkillLevelByPersonnelReportDTO> response = new ArrayList<>();
-        for(Object[] queryRecord: queryResult) {
-            TmSkillLevelByPersonnelReportDTO personnelReportDTO =  new TmSkillLevelByPersonnelReportDTO();
-            personnelReportDTO.setSkillLevel((String) queryRecord[0]);
-            personnelReportDTO.setDateSkillObtained((Date) queryRecord[3]);
-            personnelReportDTO.setDateSkillExpires((Date) queryRecord[4]);
-            personnelReportDTO.setDateExtended((Date)queryRecord[7]);
-            personnelReportDTO.setReasonModified((String) queryRecord[8]);
-            personnelReportDTO.setTestScore((String) queryRecord[11]);
-            personnelReportDTO.setDateTested((Date) queryRecord[12]);
-            personnelReportDTO.setTestResult((String) queryRecord[13]);
-            personnelReportDTO.setDescription((String) queryRecord[30]);
-            response.add(personnelReportDTO);
+        if(!isNullorEmpty(request.getPersonnelId())) {
+            sql.append(" TM_PERSONNEL.PERSONNEL_ID = :personnelId ");
         }
-        return response;
+        if(!isNullorEmpty(request.getFirstName())) {
+            sql.append(" AND (TM_PERSONNEL.FIRSTNAME = :firstName) ");
+        }
+        if(!isNullorEmpty(request.getLastName())) {
+            sql.append("  AND (TM_PERSONNEL.LASTNAME = :lastName ) ");
+        }
+        if(!isNullorEmpty(request.getDepartmentNumber())) {
+            sql.append(" AND (TM_PERSONNEL_BUM.DEPT_NUM = :deptNumber) ");
+        }
+        if(!isNullorEmpty(request.getSupervisor())) {
+            sql.append(" AND (TM_PERSONNEL_BUM.SUPERVISOR = :supervisor) ");
+        }
+        if(!isNullorEmpty(request.getSkillLevel())) {
+            sql.append(" AND (G_SKILLS_TO_EMP.SKILL_LEVEL = :skillLevel) ");
+        }
+        return sql.toString();
     }
 }

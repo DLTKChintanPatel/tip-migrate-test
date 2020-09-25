@@ -1,12 +1,11 @@
-// LINT_TAG E7260378490DCAA4C391791620248CA0C31376FC485DCB47000E38F2502B3A60
+// LINT_TAG 2514A51A62185D15B59D7C4FD9C9B3AAC853C02F9984BA2C3D16D339B14A53E8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmSkillLevelByPersonnelReportDTO;
 import com.tiptech.tipqadatamodel.dto.TmSkillsExoirationReportDTO;
 import com.tiptech.tipqadatamodel.dto.TmSkillsExpirationReportSubGroupDTO;
-import com.tiptech.tipqadatamodel.dto.TmSkillsExpirationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmSkillsReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -27,6 +26,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 @Service(value = "TrainingManagementReportService")
 @Scope("singleton")
 public class TrainingManagementReportService {
@@ -44,7 +45,7 @@ public class TrainingManagementReportService {
     @Autowired
     TrainingManagementDAO trainingManagementDAO;
 
-    public ReportResponseDTO generateSkillsExpirationReport(TmSkillsExpirationRequestDTO request) throws Exception {
+    public ReportResponseDTO generateSkillsExpirationReport(TmSkillsReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"tmSkillsExpirationReport" + File.separator + "tmSkillsExpirationReport.jasper";
@@ -52,7 +53,7 @@ public class TrainingManagementReportService {
         return response;
     }
 
-    private ReportResponseDTO fillJasperReportForSkillsExpiration(String compiledReportFilePath, TmSkillsExpirationRequestDTO request) throws Exception {
+    private ReportResponseDTO fillJasperReportForSkillsExpiration(String compiledReportFilePath, TmSkillsReportRequestDTO request) throws Exception {
         List<TmSkillsExpirationReportSubGroupDTO> skillsExpirationRecords = trainingManagementDAO.getSkillsExpirationRecords(request);
         List<TmSkillsExoirationReportDTO> skillsExpirationReportData = this.prepareSkillExpirationDataForJasperReport(skillsExpirationRecords);
         JRBeanCollectionDataSource skillExpirationDataSource = new JRBeanCollectionDataSource(skillsExpirationReportData);
@@ -89,17 +90,19 @@ public class TrainingManagementReportService {
         return reportDataReponse;
     }
 
-    public ReportResponseDTO generateSkillLevelByPersonnelReport(BaseRequestDTO request) throws Exception {
+    public ReportResponseDTO generateSkillLevelByPersonnelReport(TmSkillsReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
+        if(isNullorEmpty(request.getLoginId())) {
+            request.setLoginId(userInfo.getLoginId());
+        }
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"tmSkillLevelByPersonnelReport" + File.separator + "tmSkillLevelByPersonnelReport.jasper";
         response = this.fillJasperReportForSkillLevelByPersonnel(compiledReportFilePath, request);
         return response;
     }
 
-    private ReportResponseDTO fillJasperReportForSkillLevelByPersonnel(String compiledReportFilePath, BaseRequestDTO request) throws Exception {
-        List<TmSkillLevelByPersonnelReportDTO> skillLevelByPersonnelReportData = trainingManagementDAO.getSkillLevelByPersonnelReportData(
-                userInfo.getLoginId(), request.getBusinessUnit());
+    private ReportResponseDTO fillJasperReportForSkillLevelByPersonnel(String compiledReportFilePath, TmSkillsReportRequestDTO request) throws Exception {
+        List<TmSkillLevelByPersonnelReportDTO> skillLevelByPersonnelReportData = trainingManagementDAO.getSkillLevelByPersonnelReportData(request);
         JRBeanCollectionDataSource skillLevelByPersonnelDataSource = new JRBeanCollectionDataSource(skillLevelByPersonnelReportData);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "Skill Level by Personnel");

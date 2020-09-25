@@ -1,4 +1,4 @@
-// LINT_TAG 2DCF75D752B89956C59452AF05C395547E2C853C88343340FDC4D8A4B3F3F3E0
+// LINT_TAG 9CFBD932C8EBE1E578095A2985757CBEB26BE33D6A098B0DDCED65162AB6B8E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,7 @@ import com.tiptech.tipqadatamodel.dto.TmPersonnelJobListDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
-import com.tiptech.tipqadatamodel.dto.TmSkillsExpirationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmSkillsReportRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
@@ -621,7 +621,7 @@ public class TrainingManagementController {
     }
 
     @RequestMapping(value = "/tm/skillsExpiration", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> getSkillsExpirationReport(@RequestBody TmSkillsExpirationRequestDTO request) {
+    public ResponseEntity<byte[]> getSkillsExpirationReport(@RequestBody TmSkillsReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
         try {
             ReportResponseDTO attachment = trainingManagementReportService.generateSkillsExpirationReport(request);
@@ -647,7 +647,7 @@ public class TrainingManagementController {
     }
 
     @RequestMapping(value = "/tm/skillLevelByPersonnel", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> getSkillsLevelByPersonnelReport(BaseRequestDTO request) {
+    public ResponseEntity<byte[]> getSkillsLevelByPersonnelReport(@RequestBody TmSkillsReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
         try {
             ReportResponseDTO attachment = trainingManagementReportService.generateSkillLevelByPersonnelReport(request);
