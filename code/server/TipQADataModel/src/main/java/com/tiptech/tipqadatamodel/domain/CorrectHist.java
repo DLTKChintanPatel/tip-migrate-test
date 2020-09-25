@@ -1,4 +1,4 @@
-// LINT_TAG 2407E9B237CF8003AC366C807A3A30A644E106FE923D1E291B7997B4496B2B93
+// LINT_TAG DFC75E54ABC93FBEA8A296C766EBEC29B3ED417C1353E48F86EF62CDA4264E55
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -185,6 +187,9 @@ public class CorrectHist  extends DomainBase {
      private String salesOrderLineNumber;
      private Long correctPk;
     private String owner;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateEffectivenessDue;
 
     public CorrectHist() {
     }
@@ -331,6 +336,14 @@ public class CorrectHist  extends DomainBase {
        this.salesOrderNumber = salesOrderNumber;
        this.salesOrderLineNumber = salesOrderLineNumber;
        this.correctPk = correctPk;
+    }
+
+    public Date getDateEffectivenessDue() {
+        return dateEffectivenessDue;
+    }
+
+    public void setDateEffectivenessDue(Date dateEffectivenessDue) {
+        this.dateEffectivenessDue = dateEffectivenessDue;
     }
 
     public String getOwner() {

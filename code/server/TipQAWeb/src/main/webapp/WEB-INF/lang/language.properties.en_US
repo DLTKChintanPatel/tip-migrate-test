@@ -9840,3 +9840,7 @@ PLEASE_SELECT_APQ_TYPE_BEFORE_CONTINUING = Please select APQ Type before continu
 APQ_NEW_MULTI_SELECT = NEW | New APQ Document
 ENTER_VALID_DATE_RANGE_FOR_DATE_CREATED_FIELD = Enter valid date range for Date Created field
 ENTER_VALID_DATE_RANGE_FOR_DATE_DUE_FIELD = Enter valid date range for Date Due field
+DFLT_EFFECTIVENESS_DAYS = Default Effectiveness Days
+USE_DATE_EFFECT_DUE_FOR_CA_WHEN_WCL = Use Date Effectiveness Due for CA Status WCL
+DATE_EFFECTIVENESS_DUE = Date Effectiveness Due
+EFFECTIVENESS_NOT_CONFIRMED = Effectiveness has not been confirmed
