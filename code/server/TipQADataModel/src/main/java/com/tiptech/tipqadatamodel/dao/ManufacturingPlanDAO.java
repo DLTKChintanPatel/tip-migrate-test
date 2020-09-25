@@ -1,4 +1,4 @@
-// LINT_TAG DAAC2DF2057AAC5377441542A0C1C78051676635FC5E6E4F7408562A79AFFAD4
+// LINT_TAG 2CD40DC1A5C474FAA1C9A3E9DEBAA41E4062DFFC7865DFC136A2DDA3D2BDA8A3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1743,6 +1743,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit" ,busienssUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber" ,partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "partRevision" ,partRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         conditions.add(new QueryCondition(isNullorEmpty(alternate) ? ConditionType.NULL: ConditionType.EQ, "alternate", alternate));
         conditions.add(new QueryCondition(isNullorEmpty(mrpRouteRev) ? ConditionType.NULL: ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
         if(ignoringPlanNumber != null){

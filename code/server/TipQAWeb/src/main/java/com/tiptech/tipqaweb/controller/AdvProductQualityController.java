@@ -1,8 +1,11 @@
-// LINT_TAG 4AD1312DAD2974B8DBC8A44E30FF5770621920122B8CF5BEC791D5797533A00C
+// LINT_TAG F29BEB49E1AB20E0EB4495EBF036B457B518DF7834A20F045BD24E86488708CD
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
@@ -11,6 +14,7 @@ import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -19,6 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.ServletContext;
@@ -93,6 +98,39 @@ public class AdvProductQualityController {
         } catch (Exception e) {
             response = new ApqAuxiliaryDataResponseDTO();
             logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/getApqVoidData", method = RequestMethod.PUT)
+    public ApqVoidDataResponseDTO getApqVoidData(@RequestBody ApqVoidDataRequestDTO req) {
+        ApqVoidDataResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = advProductQualityService.getApqVoidData(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqVoidDataResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/voidApqDocument", method = RequestMethod.PUT)
+    public @ResponseBody ResultDTO voidApqDocument(@RequestBody ApqVoidRequestDTO req) {
+        ResultDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.voidApqDocument(req);
+            }
+        } catch (Exception e) {
+            response = new ResultDTO();
+            response.setSuccess(false);
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
         return response;
