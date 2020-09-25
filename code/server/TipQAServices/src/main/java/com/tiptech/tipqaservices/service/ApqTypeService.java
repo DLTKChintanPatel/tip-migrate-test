@@ -1,4 +1,4 @@
-// LINT_TAG CEC257B1BAFEFA8C519712ECE317F12EEC787D724354C51F65326F3783916358
+// LINT_TAG 63D2F8E928B295CF2AA75C7180298ED9E57100095E4B5BB87E2B5BDA653A971B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -23,6 +23,7 @@ import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTypeHistResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateRequestDTO;
@@ -257,6 +258,14 @@ public class ApqTypeService {
         } else {
             apqTypeDAO.deleteObject(apqTaskPlanTmplt);
         }
+        return response;
+    }
+
+    public ApqTypeHistResponseDTO getApqTypeHist(ApqTypeRequestDTO request) {
+        ApqTypeHistResponseDTO response = new ApqTypeHistResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        ApqTypeHist apqTypeHist = apqTypeDAO.getApqTypeHist(request.getType(), request.getTypeRev(), businessUnitList);
+        response.setApqTypeHist(apqTypeHist);
         return response;
     }
 }

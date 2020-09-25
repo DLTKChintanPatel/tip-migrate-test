@@ -1,4 +1,4 @@
-// LINT_TAG 7252736B80E4CEA3C97B1F816E6E78D2C34592F3B6BBDEEE6CFDF9661A5B7A09
+// LINT_TAG 65D2713C76F8864B037F72D174070F0DEEC1DAC563ECF249EBAE5E40E257033C
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     // LINT_TAG 5835A98D137E328A96A0529151DEEAD3F504864CD411D761B1816D5A90935EB6
 package com.tiptech.tipqaweb.controller;
 
@@ -15,6 +15,7 @@ import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTypeHistResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateRequestDTO;
@@ -254,6 +255,22 @@ public class ApqTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/getApqTypeHist", method = RequestMethod.PUT)
+    public ApqTypeHistResponseDTO getApqTypeHist(@RequestBody ApqTypeRequestDTO request) {
+        ApqTypeHistResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = apqTypeService.getApqTypeHist(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqTypeHistResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
