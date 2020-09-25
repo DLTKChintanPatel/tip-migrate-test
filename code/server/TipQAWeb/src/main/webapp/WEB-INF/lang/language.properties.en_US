@@ -9844,3 +9844,5 @@ DFLT_EFFECTIVENESS_DAYS = Default Effectiveness Days
 USE_DATE_EFFECT_DUE_FOR_CA_WHEN_WCL = Use Date Effectiveness Due for CA Status WCL
 DATE_EFFECTIVENESS_DUE = Date Effectiveness Due
 EFFECTIVENESS_NOT_CONFIRMED = Effectiveness has not been confirmed
+ACTIVATE_MATERIAL_ALLOCATION_PROJECT_VALIDATION = Activate Material Allocation Project Validation
+ORIGINAL_PROJECT = Original Project
