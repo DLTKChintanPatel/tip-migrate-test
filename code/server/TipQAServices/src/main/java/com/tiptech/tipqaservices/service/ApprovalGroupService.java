@@ -1,4 +1,4 @@
-// LINT_TAG C8FFC187281AC9117BCBC57A9833D6CC46EFBB56A7C75481B9CCE193815AAD42
+// LINT_TAG 3392F0033C0DBAB767E92A83E54F50D13070B3712FEE0344323812FFD4AFD889
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -535,6 +535,9 @@ public class ApprovalGroupService {
                 break;
             case "GT":
                 result = loginIdObj.getReceiveGtEmail();
+                break;
+            case "APQ":
+                result = "T";
                 break;
               default: 
                 break;
