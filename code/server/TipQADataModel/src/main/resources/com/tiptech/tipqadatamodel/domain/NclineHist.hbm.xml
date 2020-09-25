@@ -181,6 +181,9 @@
     <property name="nclinePk" type="java.lang.Long">
       <column name="NCLINE_PK" precision="10" scale="0"/>
     </property>
+      <property name="splitToNcnumber" type="string">
+          <column length="10" name="SPLIT_TO_NCNUMBER"/>
+      </property>
   </class>
 
   <database-object>
