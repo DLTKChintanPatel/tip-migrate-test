@@ -1,9 +1,14 @@
+// LINT_TAG 1F9F829CFA30E94BA97D256ED8B7E72FE908959959924AFFC92732D82B227960
 'use strict';
 import $log from 'hlog';
 
 class caClosureService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    saveCaRecord ( caRecord ) {
+        return this.dataService.saveCaIdentification( caRecord ).then( result => result.data );
     }
 
     getMemoText(request) {
@@ -19,5 +24,5 @@ class caClosureService {
     }
 }
 
-caClosureService.factory.$inject = ['dataService'];
+caClosureService.factory.$inject = [ 'dataService' ];
 export default caClosureService;

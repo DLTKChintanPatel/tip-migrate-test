@@ -1,4 +1,4 @@
-// LINT_TAG 14B2ABCA5E72FE07E3CF670C14A14DCEA7C61EF2B462D32DECA69F21E2E7134E
+// LINT_TAG D82BF93E24F5413400566E3D145CF751D331C862126325DE385D657C536D97FB
 'use strict';
 
 class genericNotificationTemplateService {
@@ -41,7 +41,8 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'CORRECT.CA_PRIORITY', 'displayValue': 'Priority' },
                 { 'displayKey': 'CORRECT.CA_END_ITEM_SN', 'displayValue': 'CA End Item SN' },
                 { 'displayKey': 'CORRECT.CA_DRAW_NUM', 'displayValue': 'Drawing Number' },
-                { 'displayKey': 'CORRECT.CA_DRAW_REV', 'displayValue': 'Drawing Revision' }
+                { 'displayKey': 'CORRECT.CA_DRAW_REV', 'displayValue': 'Drawing Revision' },
+                { 'displayKey': 'CORRECT.DATE_EFFECTIVENESS_DUE', 'displayValue': 'Date Effectiveness Due' }
             ];
         }
         if (moduleType == 'NC') {

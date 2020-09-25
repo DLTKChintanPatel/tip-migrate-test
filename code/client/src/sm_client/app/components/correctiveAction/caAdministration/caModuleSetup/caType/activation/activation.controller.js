@@ -1,4 +1,4 @@
-// LINT_TAG D6455C0ED1A59BBE4EB86A213CC32010E19CCE6D52311985345EB033D6FE667A
+// LINT_TAG 2E7199A30FEB547CF0B78EEBC85C3D3638A121DD5D3A24B433FA1955FAB5637F
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -52,6 +52,13 @@ class ActivationController extends CaTypeController {
                 }
             });
         }
+    }
+    effectivenessChanged() {
+        if (this.domain.currentSelectedRecord.effectivenessValue == 'F' || this.domain.currentSelectedRecord.effectivenessValue == false) {
+            this.domain.currentSelectedRecord.caTypeExt.dfltEffectivenessDays = "";
+            this.domain.currentSelectedRecord.caTypeExt.useDateEffectivenessDue = "F";
+        }
+        this.dataModified();
     }
 
     openAssigneeFind(assignFor) {

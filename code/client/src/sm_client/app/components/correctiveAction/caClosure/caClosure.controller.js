@@ -1,4 +1,4 @@
-// LINT_TAG E7D6EAD920C3DC6FCC81B569B2D05B2043702410267BFA794E1658E4D5B17FBD
+// LINT_TAG 37747DE87D9EC090239CE123834708611843970DD10D6FCEB967675342202B3F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -89,6 +89,7 @@ class CaClosureController extends CorrectiveActionController {
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CAClosureParentId", displayAdminPane);
+        this.populateDateEffectivenessDueVaule();
 
         this.activate();
     }
@@ -101,6 +102,29 @@ class CaClosureController extends CorrectiveActionController {
         if ( this.caRecord && this.caRecord.casn > 0 ) {
             // super.lockCa( this.caRecord.casn );
             super.setHeaderInfo(this.caRecord, this.parentScope);
+        }
+    }
+
+    populateEscalationDate() {
+        if (this.caType && this.caRecord && this.caType.caTypeExt && this.caType.effectiveness == 'T'
+        && this.caRecord.caStatus == "WCL" && this.caType.caTypeExt.useDateEffectivenessDue && this.caType.caTypeExt.useDateEffectivenessDue == 'T') {
+            this.caRecord.nextEscDate = this.caRecord.dateEffectivenessDue;
+            this.caRecord.lastEscLoginid = null;
+        }
+    }
+
+    DateEffectivenessDueModified() {
+        this.populateEscalationDate();
+        this.dataModified();
+    }
+
+    populateDateEffectivenessDueVaule() {
+        if (this.caType && this.caRecord && this.caType.effectiveness == 'T'
+            && this.caRecord.caStatus == "WCL" && !this.caRecord.dateEffectivenessDue) {
+            let targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + (this.caType.caTypeExt.dfltEffectivenessDays ? this.caType.caTypeExt.dfltEffectivenessDays  : 0));
+            this.caRecord.dateEffectivenessDue = targetDate;
+            this.populateEscalationDate();
         }
     }
 
@@ -143,9 +167,26 @@ class CaClosureController extends CorrectiveActionController {
                 self.updateCaType(self);
             }
         };
+
+        this.sortableOptionsD7EffectivenessView = {
+            "connectWith": '#CAClosureParentId .tipitem',
+            'ui-floating': true,
+            "stop":        () => {
+                this.d7EffectivenessView.map( function ( i ) {
+                    return i.id;
+                } ).join( ', ' );
+                self.updateCaType(self);
+            }
+        };
+
         this.sortableOptionsTeamRecognitionView = {
             "disabled": true
         };
+
+        this.sortableOptionsD7EffectivenessView = {
+            "disabled": true
+        };
+
         //Disable drag and drop when accessType is 'N' or 'V'
         if (  !this.userData.isWebAdmin  || !this.isFromCaUIConfig || this.isViewOnlyUIConfig()) {
             this.sortableOptionsAdminDrawer = {
@@ -157,10 +198,116 @@ class CaClosureController extends CorrectiveActionController {
         }
     }
 
+    saveEffectivenessAttachments ( attachmentGrp ) {
+        this.caRecord.effectAttachmentGrp = attachmentGrp;
+        this.caRecord.isEffectAttachmentRevised = 'T';
+        this.dataModified();
+    }
+
+    setResetEffectiveness () {
+        let today = new Date();
+        this.caRecord.effectVerified === 'T' ? this.caRecord.dateEffectVerified = today : this.caRecord.dateEffectVerified = null;
+        this.caRecord.effectVerified === 'T' ? this.caRecord.effectVerifiedBy = this.userData.loginId : this.caRecord.effectVerifiedBy = null;
+        this.dataModified();
+    }
+
+    updateEffectivenessText () {
+        this.caRecord.isEffectTextRevised = 'T';
+        this.dataModified();
+    }
+
     defaultUiFields () {
         this.adminDrawerView = [
 
         ];
+        this.d7EffectivenessView = [
+            {
+                "id":                      "effectVerified",
+                "elementType":             "checkbox",
+                "displayLabelID":          "CA_EFFECTIVENESS_VERIFIED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "effectVerified",
+                "isRequired":              this.caType.effectiveness === 'T',
+                "drawRedBorder":           false,
+                "ngChangeEventName":       "setResetEffectiveness",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "dateEffectivenessDue",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_EFFECTIVENESS_DUE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "dateEffectivenessDue",
+                "ngChangeEventName":       "DateEffectivenessDueModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "effectVerifiedBy",
+                "elementType":             "input",
+                "displayLabelID":          "EFFECTIVENESS_VERIFIED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "effectVerifiedBy",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownEffectVerifiedBy",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "dateEffectVerified",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_EFFECTIVITY_VERIFIED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "dateEffectVerified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "effectivenessText",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "EFFECTIVENESS_COMMENTS",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "width":                   'col-xs-12 col-sm-12 col-md-12',
+                "dataSourceName":          "caRecord",
+                "attachmentSettingsName":  "effectivenessAttachSettings",
+                "attachmentSaveEventName": "saveEffectivenessAttachments",
+                "isRequired":              this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T',
+                "drawRedBorder":           false,
+                "ngChangeEventName":       "updateEffectivenessText",
+                "bindValue":               "effectivenessText",
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "disableResize":           this.isViewOnlyUIConfig(),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+
+        ];
+
         this.generalView = [
             {
                 "id":                      "caLetter",
@@ -297,6 +444,7 @@ class CaClosureController extends CorrectiveActionController {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.generalView);
             this.disableValidationIcons(this.teamRecognitionView);
+            this.disableValidationIcons(this.d7EffectivenessView);
         }
     }
 
@@ -328,13 +476,27 @@ class CaClosureController extends CorrectiveActionController {
             "viewingDoc":          false
         };
 
+        this.effectivenessAttachSettings = {
+            "isViewOnly":          isViewOnly,
+            "moduleType":          "CA",
+            "canInsertAttachment": !isViewOnly,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
         this.setupAttachBars( this.closureAttachSettings );
+        this.setupAttachBars( this.effectivenessAttachSettings );
     }
 
-    assingViewDataSources ( adminDrawerView, generalView, teamRecognitionView ) {
+    assingViewDataSources ( adminDrawerView, generalView, teamRecognitionView, d7EffectivenessView) {
         this.assignUILayoutDataSources( adminDrawerView );
         this.assignUILayoutDataSources( generalView );
         this.assignUILayoutDataSources( teamRecognitionView );
+        this.assignUILayoutDataSources( d7EffectivenessView);
     }
 
     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
@@ -399,17 +561,60 @@ class CaClosureController extends CorrectiveActionController {
                                 reject('unable to save CA Closure');
                             } else {
                                 this.caData.caClosure = data.calineClsList;
-                                this.resetMemoTextFlags();
                                 this.domain.setIsCaCreating(false);
                                 this.domain.setIsCaUpdating(false);
                                 if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                                     this.unlockCa(this.domain.getCaRecord().casn);
                                 }
-                                resolve([]);
+                                this.updateEffectivenessText ();
+                                this.saveCAData().then( () => {
+                                    this.resetMemoTextFlags();
+                                    resolve([]);
+                                });
                             }
                         } );
                 }
             });
+        });
+    }
+
+    saveCAData() {
+        return new Promise( (resolve, reject) => {
+            let coRecordParams = angular.copy( this.caRecord );
+            coRecordParams.correct = angular.copy(this.caRecord);
+            this.formatDatesDB ( coRecordParams );
+            this.formatDatesDB ( coRecordParams.correct );
+            coRecordParams.loginId = this.userData.loginId;
+            coRecordParams.isCaCreating = false;
+            coRecordParams.isCaUpdating = true;
+            coRecordParams.userAcceptedAllWarnings = true; // don't want server to validate Identification values again, which has both client & server warning validations
+            coRecordParams.businessUnit = this.userData.businessUnit;
+            coRecordParams.followupText = this.caRecord.followupText;
+            coRecordParams.effectivenessText = this.caRecord.effectivenessText;
+            this.caClosureService.saveCaRecord( coRecordParams )
+                .then( data => {
+                    let message = data.message;
+                    if ( message ) {
+                        if (this.vari[0][message]) {
+                            this.warningMessage = this.vari[0][message];
+                        } else {
+                            this.warningMessage = message;
+                        }
+                        angular.element( '#warningMessCaClo' ).modal( 'show' );
+                        reject('unable to save CA Closure');
+                    } else {
+                        this.domain.setIsCaCreating( false );
+                        this.domain.setIsCaUpdating( false );
+                        this.caRecord = this.caData.caResults = angular.copy( data.caRecord );
+                        this.domain.setCaRecord( this.caRecord );
+                        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
+                            this.unlockCa(this.domain.getCaRecord().casn);
+                        }
+                        super.setHeaderInfo( this.caRecord, this.parentScope );
+                        this.updateViews();
+                        resolve([]);
+                    }
+                } );
         });
     }
 
@@ -481,16 +686,21 @@ class CaClosureController extends CorrectiveActionController {
     updateViews () {
         $log.info( 'updateViews' );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
+        this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
         this.loadCustomElementsData(this.caLineItem.caLetter);
         this.closureAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
-        this.assingViewDataSources( this.adminDrawerView, this.generalView, this.teamRecognitionView );
+        this.assingViewDataSources( this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView);
     }
 
     updateMemosTextForLetter () {
         if ( this.caLineItem.isTextRevised == 'T' ) {
             this.domain.setMemoText( this.caLineItem.closureMtsn, this.caLineItem.closureComment );
+        }
+
+        if ( this.caLineItem.isCaTextRevised == 'T' ) {
+            this.domain.setMemoText( this.caRecord.effectMtsn, this.caRecord.effectivenessText );
         }
     }
 
@@ -516,6 +726,29 @@ class CaClosureController extends CorrectiveActionController {
             }
         } else {
             this.caLineItem.closureComment = '';
+        }
+
+        let effectivenessMemoReqDto = {
+            "moduleType":   "CA",
+            "rStatus":      "A",
+            "mtsn":         this.caRecord.effectMtsn,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        if ( effectivenessMemoReqDto.mtsn != null && effectivenessMemoReqDto.mtsn != 0 ) {
+            let effectMemoText = this.domain.getMemoText( effectivenessMemoReqDto.followupMtsn );
+
+            if ( effectMemoText != null ) {
+                this.caRecord.followupText = effectMemoText;
+            } else {
+                this.caClosureService.getMemoText( effectivenessMemoReqDto )
+                    .then( data => {
+                        this.caRecord.effectivenessText = data.text;
+                        this.domain.setMemoText( effectivenessMemoReqDto.mtsn, data.text );
+                    } );
+            }
+        } else {
+            this.caRecord.effectivenessText = '';
         }
     }
 
@@ -544,6 +777,7 @@ class CaClosureController extends CorrectiveActionController {
                 this.caData.caClosure[i].isAttachmentRevised = 'F';
             }
         }
+        this.caRecord.isEffectAttachmentRevised = 'F';
     }
 
     getIsStatusViewOnly () {
@@ -553,21 +787,23 @@ class CaClosureController extends CorrectiveActionController {
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.closureAttachSettings.isViewOnly = true;
+        this.effectivenessAttachSettings.isViewOnly = true;
         setTimeout(() =>{
             $('#closureComment').attr('contenteditable', false);
+            $('#effectivenessText').attr('contenteditable', false);
             if (this.customDataDivArray) {
                 this.customDataDivArray.map(e =>{
                     $("#" + e).attr('contenteditable', false);
                 });
             }
         });
-        let combinedArrayOfAllSection = [ this.adminDrawerView, this.generalView, this.teamRecognitionView ];
+        let combinedArrayOfAllSection = [ this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView, ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
     setIsStatusViewOnly ( disabled ) {
         this.isCaViewOnly = disabled;
-        if (this.caRecord && this.caRecord.caStatus != "WCL" || this.domain.getCaPwadmin().allowProcWcl != "T") {
+        if ((this.caRecord && this.caRecord.caStatus != "WCL") || this.domain.getCaPwadmin().allowProcWcl != "T") {
             disabled = true;
         }
         this.domain.setProcessEnabled( !disabled );
@@ -593,14 +829,73 @@ class CaClosureController extends CorrectiveActionController {
 
     process (reassignTo) {
         let self = this;
-        self.saveData().then( () =>{
-            let promise1 = self.loadCustomElementsDataForValidation(self.caData.caClosure);
-            Promise.all( [ promise1 ] ).then( () => {
-                if ( self.validateCaLines() ) {
-                    self.processToCLS(reassignTo);
-                }
+        if (this.validateCaData()) {
+            self.saveData().then( () =>{
+                let promise1 = self.loadCustomElementsDataForValidation(self.caData.caClosure);
+                Promise.all( [ promise1 ] ).then( () => {
+                    if ( self.validateCaLines() ) {
+                        self.processToCLS(reassignTo);
+                    }
+                });
+            } );
+        }
+    }
+
+    isElementValid(element) {
+        $log.info("isElementValid");
+        if (element.isRequired && (element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue]))) {
+            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.validData = false;
+            if (element.elementType == 'number') {
+                this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+            } else {
+                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+            }
+            if (element.isCustomElement) {
+                this.warningMessage = this.warningMessage.replace("%1%", element.label);
+            } else {
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+            }
+        } else if (element.isRequired) {
+            if (this.isNullOrEmpty(element.dataSource[element.bindValue])) {
+                this.lookUpUIElementById[element.id].drawRedBorder = true;
+            } else if ( element.id === 'caFlwOk' && this.caRecord.caFlwOk === 'F' ) {
+                this.lookUpUIElementById[element.id].drawRedBorder = true;
+            } else {
+                this.lookUpUIElementById[element.id].drawRedBorder = false;
+            }
+        } else {
+            this.lookUpUIElementById[element.id].drawRedBorder = false;
+        }
+    }
+
+    validateCaData() {
+        let self = this;
+        if ( this.caRecord.effectVerified === 'F' && this.caType.effectiveness === 'T' ) {
+            this.warningMessage = this.vari[0].EFFECTIVENESS_NOT_CONFIRMED;
+        } else if ( !this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T' ) {
+            this.warningMessage = this.vari[0].ENTER_EFFECTIVENESS_TEXT_WARN;
+        }
+        this.d7EffectivenessView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+        this.lookUpUIElementById.effectVerified.drawRedBorder = false;
+        if ( this.lookUpUIElementById.effectVerified.isRequired && (this.isNullOrEmpty( this.caRecord.effectVerified ) || this.caRecord.effectVerified == "F") ) {
+            this.lookUpUIElementById.effectVerified.drawRedBorder = true;
+        }
+        this.lookUpUIElementById.effectivenessText.drawRedBorder = false;
+        if ( this.lookUpUIElementById.effectivenessText.isRequired && this.isNullOrEmpty( this.caRecord.effectivenessText ) ) {
+            this.lookUpUIElementById.effectivenessText.drawRedBorder = true;
+        }
+        if ( this.warningMessage ) {
+            angular.element( '#warningMessCaClo' ).modal( 'show' );
+            this.warningMessage = self.warningMessage + "";
+            setTimeout(() => {
+                this.cascope.$apply();
             });
-        } );
+            return false;
+        }
+        return true;
     }
 
     validateCaLines () {
@@ -619,6 +914,7 @@ class CaClosureController extends CorrectiveActionController {
             this.teamRecognitionView.forEach(function (element) {
                 self.isCustomElementValid(element, self.caData.caClosure[i].caLetter);
             });
+
             if (!this.validData) {
                 //TODO - Navigate to letter where error is occurred
                 // this.loadCustomElementsData(this.caLineItem.caLetter);
@@ -627,6 +923,7 @@ class CaClosureController extends CorrectiveActionController {
             }
             /* Custom Element validation ends */
         }
+
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaClo' ).modal( 'show' );
             self.cascope.$apply(function () {
@@ -699,8 +996,8 @@ class CaClosureController extends CorrectiveActionController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.teamRecognitionView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.teamRecognitionView, this.adminDrawerView ]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.teamRecognitionView, uiLayoutObj.adminDrawerView, uiLayoutObj.d7EffectivenessView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView ]);
                         if (uiLayoutObj.generalView) {
                             this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                         }
@@ -710,6 +1007,9 @@ class CaClosureController extends CorrectiveActionController {
                         if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
+                        if (uiLayoutObj.d7EffectivenessView) {
+                            this.d7EffectivenessView = this.mergeUiLayout(uiLayoutObj.d7EffectivenessView, this.d7EffectivenessView, allSavedElements, allDefaultElements);
+                        }
                     }
                 } else {
                     let caTypeLocal = this.caType && this.caType.type ? this.caType.type : "";
@@ -718,8 +1018,9 @@ class CaClosureController extends CorrectiveActionController {
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [ this.generalView, this.teamRecognitionView, this.adminDrawerView ];
+
+                this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView);
+                let combinedArrayOfAllSection = [ this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 setTimeout(() =>{
                     $('#closureComment').attr('contenteditable', !this.lookUpUIElementById["closureComment"].isReadOnly);
@@ -759,11 +1060,74 @@ class CaClosureController extends CorrectiveActionController {
                         }
                     });
                 }
+                let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
+                let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
+                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
+                this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCL" || canEditWithoutReverse);
+
+                this.enableDisableFields();
                 this.drawAsterisks();
                 this.updateViews();
                 this.applyMenuItemAccess();
             });
         });
+    }
+
+    setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
+        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
+            this.lookUpUIElementById[element].isReadOnly = true;
+        } else {
+            this.lookUpUIElementById[element].isReadOnly = !( (this.canEditThisStatus && this.caRecord.caStatus.match(/^(WCL)$/) ) || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
+        }
+        this.lookUpUIElementById[element].validationType = validateValue;
+        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
+        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
+        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessCaType;
+
+        //If field is disabled then move that field to side drawer instead of hiding it completely
+        if (validateValue == 'D') {
+            let alreadyHidden = false;
+            for (let i = 0; i < this.adminDrawerView.length; i++) {
+                let hiddenElement = this.adminDrawerView[i];
+                if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
+                    alreadyHidden = true;
+                    this.lookUpUIElementById[element].isVisible = true;
+                }
+            }
+            if (!alreadyHidden) {
+                //Field is on screen, then move field to side drawer
+                let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
+                delete this.lookUpUIElementById[element];
+                elmentToMove.isVisible = true;
+                this.criticalView = this.criticalView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.quantityView = this.quantityView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.standardView = this.standardView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.partView = this.partView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.adminDrawerView.push(elmentToMove);
+                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+            }
+        }
+    }
+
+    enableDisableFields () {
+        if (this.caType) {
+            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.effectivenessText.displayLabelID = "D7_EFFECTIVENESS_COMMENTS" : this.lookUpUIElementById.effectivenessText.displayLabelID = "EFFECTIVENESS_COMMENTS";
+            this.setElementState( "effectivenessText", "F", "O", this.caType.mustEnterEffectivenessText, "F");
+            setTimeout(() =>{
+                $('#effectivenessText').attr('contenteditable', !this.lookUpUIElementById["effectivenessText"].isReadOnly);
+            });
+        }
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
@@ -802,8 +1166,9 @@ class CaClosureController extends CorrectiveActionController {
         let generalView = this.getViewWithoutDataSources(this.generalView);
         let teamRecognitionView = this.getViewWithoutDataSources(this.teamRecognitionView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let d7EffectivenessView = this.getViewWithoutDataSources(this.d7EffectivenessView);
 
-        let uiLayout = { "generalView": generalView, "teamRecognitionView": teamRecognitionView, "adminDrawerView": adminDrawerView };
+        let uiLayout = { "generalView": generalView, "teamRecognitionView": teamRecognitionView, "adminDrawerView": adminDrawerView, "d7EffectivenessView": d7EffectivenessView };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {
@@ -947,8 +1312,9 @@ class CaClosureController extends CorrectiveActionController {
                 doLogout = false;
                 break;
             case "tip:download":
-                if ( this.closureAttachSettings.viewingDoc ) {
+                if ( this.closureAttachSettings.viewingDoc || this.effectivenessAttachSettings.viewingDoc) {
                     this.closureAttachSettings.viewingDoc = false;
+                    this.effectivenessAttachSettings.viewingDoc = false;
                     doLogout = false;
                 }
                 break;
