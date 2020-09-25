@@ -1,4 +1,4 @@
-// LINT_TAG 37747DE87D9EC090239CE123834708611843970DD10D6FCEB967675342202B3F
+// LINT_TAG 72690664A1284F632F8E59D636EA25325E990B349E0D5814A2CAB845B7F6E0CA
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -871,6 +871,7 @@ class CaClosureController extends CorrectiveActionController {
 
     validateCaData() {
         let self = this;
+        this.warningMessage = "";
         if ( this.caRecord.effectVerified === 'F' && this.caType.effectiveness === 'T' ) {
             this.warningMessage = this.vari[0].EFFECTIVENESS_NOT_CONFIRMED;
         } else if ( !this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T' ) {
