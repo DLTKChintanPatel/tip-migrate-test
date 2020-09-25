@@ -1,4 +1,4 @@
-// LINT_TAG 37EADE0EC24C9AFBE3ACB0C9EF70265BC89BB84D0495AEAB658427C60A535B0B
+// LINT_TAG 7237709F5EBD25E168F3434EF9F7C67A7FDFD2107FD409F761F49BAD2E4F8BAA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2098,12 +2098,12 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         Predicate andPred = builder.isNull(root.get("planningGroup"));
-        if (requestObject.getProjectId() != null) {
+        if ("T".equals(requestObject.getMatlAllocProjectValidate()) && requestObject.getProjectId() != null) {
             andPred = builder.and(andPred, builder.or(builder.equal(root.get("projectId"), requestObject.getProjectId()),
                     builder.isNull(root.get("projectId"))));
         }
 
-        if (requestObject.getTaskId() != null) {
+        if ("T".equals(requestObject.getMatlAllocProjectValidate()) && requestObject.getTaskId() != null) {
             andPred = builder.and(andPred, builder.or(builder.equal(root.get("taskId"), requestObject.getTaskId()),
                     builder.isNull(root.get("taskId"))));
         }
@@ -2142,12 +2142,12 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         Predicate andPred = builder.isNull(root.get("planningGroup"));
-        if (requestObject.getProjectId() != null) {
+        if ("T".equals(requestObject.getMatlAllocProjectValidate()) && requestObject.getProjectId() != null) {
             andPred = builder.and(andPred, builder.or(builder.equal(root.get("projectId"), requestObject.getProjectId()),
                     builder.isNull(root.get("projectId"))));
         }
 
-        if (requestObject.getTaskId() != null) {
+        if ("T".equals(requestObject.getMatlAllocProjectValidate()) && requestObject.getTaskId() != null) {
             andPred = builder.and(andPred, builder.or(builder.equal(root.get("taskId"), requestObject.getTaskId()),
                     builder.isNull(root.get("taskId"))));
         }
@@ -2315,11 +2315,11 @@ public class ShopFloorDAO extends BaseDAO {
 //        } else {
 //            cr.add(Restrictions.isNull("hostOrganization"));
 //        }
-        if (request.getProjectId() != null) {
+        if ("T".equals(request.getMatlAllocProjectValidate())&& request.getProjectId() != null) {
             cr.add(Restrictions.eq("projectId", request.getProjectId()));
         }
 
-        if (request.getTaskId() != null) {
+        if ("T".equals(request.getMatlAllocProjectValidate()) && request.getTaskId() != null) {
             cr.add(Restrictions.eq("taskId", request.getTaskId()));
         }
 

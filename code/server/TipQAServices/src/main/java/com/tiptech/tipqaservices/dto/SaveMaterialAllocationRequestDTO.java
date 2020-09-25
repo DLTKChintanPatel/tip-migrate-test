@@ -1,4 +1,4 @@
-// LINT_TAG ABCAEC28B2593CCDE213CC960B0B28F5A9CB09736AEC067A19CE9A2B85D39582
+// LINT_TAG C38EB9906947FF632D2D689B262C5EA892B2AEABF71DBA37EA5AB176ADF988AA
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -15,6 +15,7 @@ public class SaveMaterialAllocationRequestDTO extends BaseRequestDTO{
     private boolean continueClicked;
     private String partNumber;
     private List<String> serialNumbers;
+    private String matlAllocProjectValidate;
 
     public void setMaterialAllocationList(List<ImMaterialAllocation> materialAllocationList) {
         this.materialAllocationList = materialAllocationList;
@@ -62,5 +63,13 @@ public class SaveMaterialAllocationRequestDTO extends BaseRequestDTO{
 
     public void setSerialNumbers(List<String> serialNumbers) {
         this.serialNumbers = serialNumbers;
+    }
+
+    public String getMatlAllocProjectValidate() {
+        return matlAllocProjectValidate;
+    }
+
+    public void setMatlAllocProjectValidate(String matlAllocProjectValidate) {
+        this.matlAllocProjectValidate = matlAllocProjectValidate;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C548D0AC846C5CAD0D8A86C7348D4AC0A721325D5B694B8D657CC45D703C0894
+// LINT_TAG 6CFC5C7521DA616F8AE1EBCF57E1529952E3BC1C5B228A79AFEB84B6FD6850F1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -58,6 +58,7 @@ public class Ncline  extends DomainBase {
      private String ncDesc;
      private String ncInvestigation;
      private List<NcSerialCreateDTO> ncSerialCreateFromNcline;
+     private String splitToNcnumber;
      
      //Non DB fields
      private boolean deleteTaskPlans;
@@ -131,7 +132,7 @@ public class Ncline  extends DomainBase {
         this.isInvestTextRevised = isInvestTextRevised;
         this.isInvestAttachmentRevised = isInvestAttachmentRevised;
     }
-    public Ncline(long nclinePk, long ncsn, String ncLetter, BigDecimal lineQty, String causeCode, String disposition, String defectCode, Long nclineMtsn, String loginid, Date ndate, String canumber, Long ncLetterOrd, String popupComplete, BigDecimal defectQty, long attachmentGrp, String businessUnit, String defectLocation, String complaintCode, long revision, String isTextRevised, String dispPn, String dispPnSn, Long childDocNcsn, String processCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String modLinkFrom, Long modLinkSn) {
+    public Ncline(long nclinePk, long ncsn, String ncLetter, BigDecimal lineQty, String causeCode, String disposition, String defectCode, Long nclineMtsn, String loginid, Date ndate, String canumber, Long ncLetterOrd, String popupComplete, BigDecimal defectQty, long attachmentGrp, String businessUnit, String defectLocation, String complaintCode, long revision, String isTextRevised, String dispPn, String dispPnSn, Long childDocNcsn, String processCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String modLinkFrom, Long modLinkSn, String splitToNcnumber) {
        this.nclinePk = nclinePk;
        this.ncsn = ncsn;
        this.ncLetter = ncLetter;
@@ -167,6 +168,7 @@ public class Ncline  extends DomainBase {
        this.isInvestAttachmentRevised = isInvestAttachmentRevised;
        this.modLinkFrom = modLinkFrom;
        this.modLinkSn = modLinkSn;
+       this.splitToNcnumber = splitToNcnumber;
     }
    
     public long getNclinePk() {
@@ -437,6 +439,14 @@ public class Ncline  extends DomainBase {
 
     public void setNcSerialCreateFromNcline(List<NcSerialCreateDTO> ncSerialCreateFromNcline) {
         this.ncSerialCreateFromNcline = ncSerialCreateFromNcline;
+    }
+
+    public String getSplitToNcnumber() {
+        return splitToNcnumber;
+    }
+
+    public void setSplitToNcnumber(String splitToNcnumber) {
+        this.splitToNcnumber = splitToNcnumber;
     }
 
     public boolean isDeleteTaskPlans() {
