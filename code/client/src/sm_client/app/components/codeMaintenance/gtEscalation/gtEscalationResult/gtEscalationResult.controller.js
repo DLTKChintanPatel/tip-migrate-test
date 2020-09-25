@@ -128,43 +128,40 @@ class gtEscalationResultController extends gtEscalationController {
     }
 
     saveEscalationResultData() {
-        let deffered = $.Deferred();
         this.dateToString();
-        deffered.then(() => {
-            let params = {
-                "gtype":                 this.userData.gtData.gtype,
-                "stockRoom":             this.userData.gtData.stockRoom,
-                "toolNum":               this.resultObject.toolNum ? this.resultObject.toolNum : null,
-                "businessUnit":          this.userData.businessUnit,
-                "escCalibLoginid":       this.escCalibLoginid,
-                "escCalibDate":          this.escCalibDate ? this.dateToFrmtDate( this.escCalibDate) : null,
-                "escTransLoginid":       this.escTransLoginid,
-                "escTransDate":          this.escTransDate ? this.dateToFrmtDate( this.escTransDate) : null,
-                "gtPreventMaintenances": this.domain.gtEscalationFormGridData,
-                "escalationModified":    this.escalationEdited
-            };
-            this.dataService.saveGtEscalationData(params)
-                .then(data => {
-                    $log.info('saveGtEscalationData: ', data);
-                    if (data.data.message) {
-                        if ( data.data.message == "INVALID_LOGINID") {
-                            this.warningMessage = this.vari[0].INVALID_LOGINID;
-                            angular.element('#gtEscalationWarningModal').modal('show');
-                        } else {
-                            this.warningMessage = this.getVariMessage(data.data.message);
-                            angular.element('#gtEscalationWarningModal').modal('show');
-                        }
+        let params = {
+            "gtype":                 this.userData.gtData.gtype,
+            "stockRoom":             this.userData.gtData.stockRoom,
+            "toolNum":               this.resultObject.toolNum ? this.resultObject.toolNum : null,
+            "businessUnit":          this.userData.businessUnit,
+            "escCalibLoginid":       this.escCalibLoginid,
+            "escCalibDate":          this.escCalibDate ? this.dateToFrmtDate( this.escCalibDate) : null,
+            "escTransLoginid":       this.escTransLoginid,
+            "escTransDate":          this.escTransDate ? this.dateToFrmtDate( this.escTransDate) : null,
+            "gtPreventMaintenances": this.domain.gtEscalationFormGridData,
+            "escalationModified":    this.escalationEdited
+        };
+        this.dataService.saveGtEscalationData(params)
+            .then(data => {
+                $log.info('saveGtEscalationData: ', data);
+                if (data.data.message) {
+                    if (data.data.message == "INVALID_LOGINID") {
+                        this.warningMessage = this.vari[0].INVALID_LOGINID;
+                        angular.element('#gtEscalationWarningModal').modal('show');
                     } else {
-                        this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibLoginid = this.escCalibLoginid;
-                        this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransLoginid = this.escTransLoginid;
-                        this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibDate = this.escCalibDate;
-                        this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransDate = this.escTransDate;
-                        this.domain.escalationDataEdited = false;
-                        this.domain.disabledNavigationBar = false;
-                        this.escalationEdited = false;
+                        this.warningMessage = this.getVariMessage(data.data.message);
+                        angular.element('#gtEscalationWarningModal').modal('show');
                     }
-                });
-        });
+                } else {
+                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibLoginid = this.escCalibLoginid;
+                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransLoginid = this.escTransLoginid;
+                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibDate = this.escCalibDate;
+                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransDate = this.escTransDate;
+                    this.domain.escalationDataEdited = false;
+                    this.domain.disabledNavigationBar = false;
+                    this.escalationEdited = false;
+                }
+            });
     }
 
     dateToString () {
