@@ -1,4 +1,4 @@
-// LINT_TAG AAA3D6B9A77EF9E566BAECD78D74390F44037919EB94D55313D16CB26F008BB
+// LINT_TAG 2A2A613A22417CD9963A94A96B13A11F1E531F8F5DA7D1B6B8BE4E7CB440E4F0
 'use strict';
 
 class AdvProductQualityService {
@@ -32,6 +32,40 @@ class AdvProductQualityService {
 
     updateRecordsToElementsRelation(params) {
         return this.dataService.updateRecordsToElementsRelation(params).then(result => result.data);
+    }
+
+    getApqTypesToCreate() {
+        let userData = this.dataService.getUser().getUserData();
+        let params = {
+            "businessUnit": userData.businessUnit
+        };
+
+        return this.dataService.getApqTypesToCreate(params).then(result => result.data);
+    }
+
+    getApqTypeListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'type',
+                "caption":   lang.APQ_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.TYPE_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+
+    getApqTypeHist(params) {
+        return this.dataService.getApqTypeHist(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

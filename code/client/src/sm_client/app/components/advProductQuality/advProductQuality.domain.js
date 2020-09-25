@@ -1,4 +1,4 @@
-// LINT_TAG 77F6F649BBCF6C867B7FEA60FF4DD2C42A6CA4B1C2682CB3D7EDDF1A945A479
+// LINT_TAG 32CE2AA6BB56F9C753BD24D7F321BDF9BB4F782EBDEC8F2D5EE38E01317B4669
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,10 @@ class AdvProductQualityDomain {
         this.currentApqRecordIndex = 0;
         this.query = null;
         this.clear ();
+        this.isApqCreating = false;
+        this.isApqUpdating = false;
+        this.headerInfo = {};
+        this.originalCurrentSelectedRow = null;
     }
 
     clear () {
@@ -69,6 +73,52 @@ class AdvProductQualityDomain {
 
     getApqRecordAdditionalInfo () {
         return this.apqData.additionalInfo;
+    }
+
+    setIsApqCreating(value) {
+        this.isApqCreating = value;
+    }
+
+    setIsApqUpdating(value) {
+        this.isApqUpdating = value;
+    }
+
+    setSelectedListRow(apqRecord) {
+        this.selectedApqListRow = apqRecord;
+    }
+
+    setHeaderInfo(rowData) {
+        if ( rowData ) {
+            this.headerInfo.apqnumber = rowData.apqnumber;
+            this.headerInfo.apqStatus = rowData.apqStatus;
+            this.headerInfo.apqWhoResp = rowData.apqWhoResp;
+            this.headerInfo.apqsn = rowData.apqsn;
+            this.headerInfo.revision = rowData.revision;
+            this.headerInfo.whoModified = rowData.whoModified;
+            this.headerInfo.dateModified = rowData.dateModified;
+            this.headerInfo.apqSupplier = rowData.apqSupplier;
+            this.headerInfo.siteCode = rowData.siteCode;
+            this.headerInfo.businessUnit = rowData.businessUnit;
+        } else {
+            this.clearHeaderInfo();
+        }
+    }
+
+    clearHeaderInfo() {
+        this.headerInfo.apqnumber = null;
+        this.headerInfo.apqStatus = null;
+        this.headerInfo.apqWhoResp = null;
+        this.headerInfo.apqsn = null;
+        this.headerInfo.revision = null;
+        this.headerInfo.whoModified = null;
+        this.headerInfo.dateModified = null;
+        this.headerInfo.apqSupplier = null;
+        this.headerInfo.siteCode = null;
+        this.headerInfo.businessUnit = null;
+    }
+
+    setOriginalCurrentSelectedRow(record) {
+        this.originalCurrentSelectedRow = record;
     }
 
     static factory () {

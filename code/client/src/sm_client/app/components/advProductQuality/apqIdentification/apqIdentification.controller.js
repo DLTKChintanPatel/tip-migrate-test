@@ -1,8 +1,6 @@
-// LINT_TAG EA1D35D7F5D2B290AB34764C3425D0F42BE2A3522787893A29AB8900E577551A
+// LINT_TAG 28341C98F9D4CEA059C8AB65EC8EB59B2FD3983696531F20044D7F4EEEF3A58
 'use strict';
 import $log from 'hlog';
-import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
-    gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
 import AdvProductQualityController from '../advProductQuality.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
@@ -31,7 +29,6 @@ class ApqIdentificationController extends AdvProductQualityController {
         this.advProductQualityService = advProductQualityService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.findFormLoaded = {};
-        this.apqRecord = {};
         this.stateName = $state.current.name;
         this.isFromUIConfig = false;
         if (this.stateName.includes('apqtypeuiconfig')) {
@@ -41,7 +38,6 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.apqTypeDomain = apqTypeDomain;
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
         }
-        this.initializeUILayout();
 
         $scope.$on('APQ_TYPE_RECORD_CHANGED', (event, recordSaved) => {
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
@@ -57,6 +53,20 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.initializeUILayout();
         });
 
+        $scope.$on(this.BROADCAST_MESSAGES.CREATE_APQ, () => {
+            this.initializeApqIdentificationFields();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.SAVE_APQ, () => {
+            this.saveData();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
+            this.initializeApqIdentificationFields();
+        });
+
+        this.initializeApqIdentificationFields();
+
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQIdentificationParentId", displayAdminPane);
     }
@@ -70,12 +80,18 @@ class ApqIdentificationController extends AdvProductQualityController {
             this.assignUILayoutDataSources(this.standardView);
             this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.enableDisableField();
-            // this.loadCustomElementsData();
             if (this.isFromUIConfig) {
+                this.apqRecord = {};
                 this.setScreenViewOnly();
                 this.uiConfigSetup();
+            } else {
+                this.loadCustomElementsData(this.apqRecord);
             }
         });
+    }
+
+    getApqRecordForIdentification() {
+        this.apqRecord = angular.copy(this.domain.getApqRecord());
     }
 
     getCombinedArrayOfAllSection() {
@@ -84,30 +100,40 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     /** Disable and enable field based on APQ type */
     enableDisableField() {
-        if (this.domain.apqType) {
-            this.setElementState("apqSummary");
-            this.setElementState("apqPo", this.domain.apqType.lockPoFld, this.domain.apqType.poNumberValidate);
-            this.setElementState("apqLn", this.domain.apqType.lockPoLineFld, this.domain.apqType.poNumberValidate);
-            this.setElementState("apqSupplier", this.domain.apqType.lockSupplierFld, this.domain.apqType.snValidate);
-            this.setElementState("siteCode", this.domain.apqType.lockSiteCode, this.domain.apqType.poNumberValidate);
-            this.setElementState("apqPn", this.domain.apqType.lockPnFld, this.domain.apqType.pnValidate);
-            this.setElementState("apqContract", this.domain.apqType.lockContractFld, this.domain.apqType.contractValidate);
-            this.setElementState("apqProject", this.domain.apqType.lockProjectFld, this.domain.apqType.projectValidate);
-            this.setElementState("apqProgramcode", this.domain.apqType.lockProgramFld, this.domain.apqType.programValidate);
-            this.setElementState("planner", this.domain.apqType.lockPlannerFld, this.domain.apqType.poNumberValidate);
-            this.setElementState("apqBuyer", this.domain.apqType.lockBuyerFld, this.domain.apqType.poNumberValidate);
-            this.setElementState("customerNumber", this.domain.apqType.lockCustomerNumber, this.domain.apqType.customerNumberValidate);
+        if (this.domain.getApqType()) {
+            let uiElementsToEnableDisableFields = this.getUiElementsToApqTypeValidationFields();
+            let uiElementsKey = Object.keys(uiElementsToEnableDisableFields);
+            uiElementsKey.forEach(elementId => {
+                let lockAndValidationField = uiElementsToEnableDisableFields[elementId];
+                let lockFieldValue = this.domain.getApqType()[lockAndValidationField.lockField];
+                let validateFieldValue = this.domain.getApqType()[lockAndValidationField.validationField] ?
+                    this.domain.getApqType()[lockAndValidationField.validationField] : "O";
+                let requiredFieldValue = this.domain.getApqType()[lockAndValidationField.requiredField];
+
+                this.setElementState(elementId, lockFieldValue, validateFieldValue, requiredFieldValue);
+            });
         }
     }
 
-    setElementState(element, readOnlyValue, validateValue) {
+    isTrueValue(value) {
+        if (value == 'T') {
+            return true;
+        }
+        if (value == 'F') {
+            return false;
+        }
+        return value;
+    }
+
+    setElementState(element, readOnlyValue, validateValue, isRequired) {
         let uiElement = this.lookUpUIElementById[element];
         if (!uiElement) {
             return;
         }
-        uiElement.isReadOnly = (readOnlyValue == 'T');
+        uiElement.isReadOnly = this.isTrueValue(readOnlyValue);
         uiElement.validationType = validateValue;
-        uiElement.isRequired = validateValue == 'V';
+        uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired));
+        uiElement.isLocked = this.isTrueValue(readOnlyValue);
     }
 
     uiConfigSetup() {
@@ -125,43 +151,29 @@ class ApqIdentificationController extends AdvProductQualityController {
 
     updateApqType(scope) {
         let self = scope;
-        if (self.userData.isWebAdmin) {
+        if (self.isWebAdminAndFromUiConfig()) {
             self.updateCustomElementsValidations(self);
             self.apqTypeDomain.recordEdited = true;
             self.apqTypeDomain.saveDataDisable = false;
-            self.domain.apqType.lockPoFld = self.lookUpUIElementById.apqPo.isLocked ? "T" : "F";
-            self.domain.apqType.lockPoLineFld = self.lookUpUIElementById.apqLn.isLocked ? "T" : "F";
-            self.domain.apqType.lockSupplierFld = self.lookUpUIElementById.apqSupplier.isLocked ? "T" : "F";
-            self.domain.apqType.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? "T" : "F";
-            self.domain.apqType.lockPnFld = self.lookUpUIElementById.apqPn.isLocked ? "T" : "F";
-            self.domain.apqType.lockContractFld = self.lookUpUIElementById.apqContract.isLocked ? "T" : "F";
-            self.domain.apqType.lockProjectFld = self.lookUpUIElementById.apqProject.isLocked ? "T" : "F";
-            self.domain.apqType.lockProgramFld = self.lookUpUIElementById.apqProgramcode.isLocked ? "T" : "F";
-            self.domain.apqType.lockPlannerFld = self.lookUpUIElementById.planner.isLocked ? "T" : "F";
-            self.domain.apqType.lockBuyerFld = self.lookUpUIElementById.apqBuyer.isLocked ? "T" : "F";
-            self.domain.apqType.lockCustomerNumber = self.lookUpUIElementById.customerNumber.isLocked ? "T" : "F";
-
-            self.domain.apqType.poNumberValidate = self.lookUpUIElementById.apqPo.validationType;
-            // self.domain.apqType.poNumberValidate = self.lookUpUIElementById.apqLn.validationType;
-            self.domain.apqType.snValidate = self.lookUpUIElementById.apqSupplier.validationType;
-            // self.domain.apqType.poNumberValidate = self.lookUpUIElementById.siteCode.validationType;
-            self.domain.apqType.pnValidate = self.lookUpUIElementById.apqPn.validationType;
-            self.domain.apqType.contractValidate = self.lookUpUIElementById.apqContract.validationType;
-            self.domain.apqType.projectValidate = self.lookUpUIElementById.apqProject.validationType;
-            self.domain.apqType.programValidate = self.lookUpUIElementById.apqProgramcode.validationType;
-            // self.domain.apqType.poNumberValidate = self.lookUpUIElementById.planner.validationType;
-            // self.domain.apqType.poNumberValidate = self.lookUpUIElementById.apqBuyer.validationType;
-            self.domain.apqType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
-            // if (self.caType.poNumberValidate === 'V') {
-            //     self.lookUpUIElementById.apqPo.isRequired = true;
-            //     self.lookUpUIElementById.apqLn.isRequired = true;
-            //     self.lookUpUIElementById.releaseNum.isRequired = true;
-            // } else {
-            //     self.lookUpUIElementById.apqPo.isRequired = false;
-            //     self.lookUpUIElementById.apqLn.isRequired = false;
-            //     self.lookUpUIElementById.releaseNum.isRequired = false;
-            // }
+            let uiElementsToApqTypeValidationFields = self.getUiElementsToApqTypeValidationFields();
+            let uiElementsForValidation = Object.keys(uiElementsToApqTypeValidationFields);
+            uiElementsForValidation.forEach(elementId => {
+                let validationFields = uiElementsToApqTypeValidationFields[elementId];
+                if (validationFields.lockField) {
+                    self.domain.getApqType()[validationFields.lockField] = self.lookUpUIElementById[elementId].isLocked ? "T" : "F";
+                }
+                if (validationFields.validationField) {
+                    self.domain.getApqType()[validationFields.validationField] = self.lookUpUIElementById[elementId].validationType;
+                }
+            });
+            self.setIsRequiredBasedOnPoNumber(self);
         }
+    }
+
+    setIsRequiredBasedOnPoNumber(self) {
+        self.lookUpUIElementById.apqPo.isRequired = self.domain.getApqType().poNumberValidate == 'V';
+        self.lookUpUIElementById.apqLn.isRequired = self.domain.getApqType().poNumberValidate == 'V';
+        self.lookUpUIElementById.releaseNum.isRequired = self.domain.getApqType().poNumberValidate == 'V';
     }
 
     loadUILayout() {
@@ -170,8 +182,8 @@ class ApqIdentificationController extends AdvProductQualityController {
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
-                "typeCode":     this.domain.apqType.type,
-                "typeRev":      this.domain.apqType.typeRev,
+                "typeCode":     this.domain.getApqType().type,
+                "typeRev":      this.domain.getApqType().typeRev,
                 "businessUnit": this.userData.businessUnit
             };
             return super.loadUILayout(params).then(result => {
@@ -218,8 +230,8 @@ class ApqIdentificationController extends AdvProductQualityController {
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
-            "typeCode":     this.domain.apqType.type,
-            "typeRev":      this.domain.apqType.typeRev,
+            "typeCode":     this.domain.getApqType().type,
+            "typeRev":      this.domain.getApqType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -323,8 +335,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "apqPo",
-                "ngBlurEventName":         "lookUpPO",
-                "ngChangeEventName":       "updateReleaseNum",
+                "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openPoNumberFindForm",
                 "maxlength":               20,
                 "isLockIconVisible":       true,
@@ -344,7 +355,6 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "apqLn",
-                "ngBlurEventName":         "lookUpPO",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -361,7 +371,6 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isReadOnly":              false,
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "releaseNum",
-                "ngBlurEventName":         "lookUpPO",
                 "ngChangeEventName":       "dataModified",
                 "minimum":                 0,
                 "isLockIconVisible":       false,
@@ -399,7 +408,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "apqSupplier",
                 "dropdownselection":       "supplierList",
-                "ngChangeEventName":       "onSupplierChange",
+                "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openSupplierFindForm",
                 "maxlength":               30,
                 "isLockIconVisible":       true,
@@ -449,7 +458,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "searchableinput",
                 "displayLabelID":          "MFG_PART_NUMBER",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -508,7 +517,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "PART_REVISION",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -540,7 +549,7 @@ class ApqIdentificationController extends AdvProductQualityController {
             {
                 "id":                      "apqModelNumber",
                 "elementType":             "input",
-                "displayLabelID":          "FIND_END_USE_PART_MODEL_NUMBER",
+                "displayLabelID":          "END_USE_PART_MODEL_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
@@ -556,14 +565,13 @@ class ApqIdentificationController extends AdvProductQualityController {
             },
             {
                 "id":                      "apqPartCriticality",
-                "elementType":             "dropdown",
+                "elementType":             "input",
                 "displayLabelID":          "PART_CRITICALITY",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
-                "dropdownselection":       "partCriticalityList",
                 "bindValue":               "apqPartCriticality",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -633,7 +641,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "alternate",
                 "ngChangeEventName":       "dataModified",
-                "maxlength":               40,
+                "maxlength":               50,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -738,7 +746,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "DRAWING_REVISION",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -822,7 +830,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownWhoModified",
+                "drilldownClickEventName": "drilldownRevisedBy",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -851,7 +859,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "displayLabelID":          "CUSTOMER",
                 "isVisible":               true,
                 "drawRedBorder":           false,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "customerNumber",
                 "ngClickEventName":        "openCustomerFindForm",
@@ -1225,11 +1233,6 @@ class ApqIdentificationController extends AdvProductQualityController {
         this.viewInfoDrilldown(this.apqRecord.apqInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    drilldownWhoModified() {
-        this.findFormLoaded.infoDrillDown = true;
-        this.viewInfoDrilldown(this.apqRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    }
-
     showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
@@ -1243,6 +1246,195 @@ class ApqIdentificationController extends AdvProductQualityController {
                 showInfoDrilldown(this, caption, params);
             }, 0);
         }
+    }
+
+    initializeApqIdentificationFields() {
+        this.getApqRecordForIdentification();
+        if (this.domain.isApqCreating) {
+            this.setDefaultValues();
+        }
+        this.initializeUILayout();
+    }
+
+    setDefaultValues() {
+        if (this.domain.isApqCreating) {
+            this.apqRecord.apqDateCreat = new Date();
+            this.apqRecord.apqInspector = this.userData.loginId;
+            this.apqRecord.releaseNum = 0;
+        }
+    }
+
+    saveData(userAcceptedAllWarnings) {
+        if (!this.validateRequiredCustomFields()) {
+            return;
+        }
+
+        let apqRecordParams = {
+            "apqRecord":               this.apqRecord,
+            "isCreating":              this.domain.isApqCreating,
+            "isUpdating":              this.domain.isApqUpdating,
+            "isDeleting":              false,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings,
+            "businessUnit":            this.userData.businessUnit
+        };
+        this.formatDatesToString(apqRecordParams.apqRecord);
+
+        this.apqIdentificationService.saveOrUpdateApqRecord(apqRecordParams).then(data => {
+            $log.info('Received: ', data);
+            let message = data.message;
+            if (message) {
+                if (data.validationFailed) {
+                    this.handleValidationErrors(message);
+                } else {
+                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            } else {
+                this.domain.setIsApqCreating(false);
+                this.domain.setIsApqUpdating(false);
+                this.saveCustomElementsData(data.apqRecord).then(() => {
+                    this.domain.setApqRecord(data.apqRecord);
+                    this.apqRecord = angular.copy(data.apqRecord);
+                    this.domain.setHeaderInfo(this.apqRecord);
+                    this.domain.setSelectedListRow(this.apqRecord);
+                    this.domain.setOriginalCurrentSelectedRow(this.domain.selectedListRow);
+                    this.formatStringToDate(this.apqRecord);
+                    this.initializeUILayout();
+                });
+            }
+        });
+    }
+
+    validateRequiredCustomFields() {
+        let isValid = true;
+        let invalidCustomElements = [];
+        let viewList = [ 'criticalView', 'partView', 'standardView' ];
+
+        viewList.forEach(viewName => {
+            this.getInvalidCustomElements(viewName, invalidCustomElements);
+        });
+
+        if (invalidCustomElements && invalidCustomElements.length > 0) {
+            isValid = false;
+            let errorMessage = this.prepareErrorMessageForCustomElements(invalidCustomElements);
+            this.showErrorMessageForInvalidFields(errorMessage);
+        }
+        return isValid;
+    }
+
+    getInvalidCustomElements(viewName, invalidCustomElements) {
+        this[viewName].forEach(element => {
+            if (!this.isElementValid(element)) {
+                invalidCustomElements.push(element.label);
+            }
+        });
+    }
+
+    isElementValid(element) {
+        let isValid = true;
+        if (element.isCustomElement && element.isRequired  && this.isNullOrEmpty(this.customElementData[element.bindValue])) {
+            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.focusId = element.id;
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    prepareErrorMessageForCustomElements(invalidCustomElements) {
+        let errorMessage = '';
+        invalidCustomElements.forEach(key => {
+            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD");
+            errorMessage += str.replace("%1%", this.getVariMessage(key)) + '\n';
+        });
+        return errorMessage;
+    }
+
+    handleValidationErrors(message) {
+        let notFoundFields = [];
+        let invalidFields = [];
+        let errors = JSON.parse(message);
+
+        Object.keys(errors).forEach(key => {
+            if (errors[key] == 'V' || errors[key] == 'N') {
+                this.lookUpUIElementById[key].drawRedBorder = true;
+                invalidFields.push(key);
+            } else {
+                notFoundFields.push(key);
+            }
+        });
+        this.showPreventOrWarningModal(invalidFields, notFoundFields);
+    }
+
+    showPreventOrWarningModal(invalidFields, notFoundFields) {
+        if (invalidFields && invalidFields.length > 0) {
+            let errorMessage = this.prepareErrorMessage(invalidFields);
+            this.showErrorMessageForInvalidFields(errorMessage);
+        } else if (notFoundFields && notFoundFields.length > 0) {
+            let warningMessage = this.prepareWarningMessage(notFoundFields);
+            this.showWarningForNotFoundFields(warningMessage);
+        }
+    }
+
+    prepareErrorMessage(invalidFields) {
+        let errorMessage = '';
+        this.focusId = invalidFields[0];
+        invalidFields.forEach(key => {
+            let str = this.getVariMessage("ENTER_VALID_VARIABLE");
+            if (key == 'apqPo') {
+                errorMessage += this.getVariMessage("PLEASE_ENTER_VALID_PO_NUMBER_AND_LINE_AND_RELEASE_COMBINATION") + '\n';
+            } else {
+                errorMessage += str.replace("%1%", this.getVariMessage(this.lookUpUIElementById[key].displayLabelID)) + '\n';
+            }
+        });
+        return errorMessage;
+    }
+
+    showErrorMessageForInvalidFields(errorMessage) {
+        this.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.doFocus());
+    }
+
+    prepareWarningMessage(notFoundFields) {
+        let warningMessage = '';
+        this.focusId = notFoundFields[0];
+        notFoundFields.forEach(key => {
+            if (key == 'apqPo') {
+                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
+            } else {
+                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
+                warningMessage += str.replace("%1%", this.getVariMessage(this.lookUpUIElementById[key].displayLabelID)) + '\n';
+            }
+        });
+        return warningMessage;
+    }
+
+    showWarningForNotFoundFields(warningMessage) {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.saveData(true);
+            } else {
+                this.doFocus();
+            }
+        });
+    }
+
+    makeApqTypeValidationFieldsObject(lockField, validationField, requiredField) {
+        return { lockField, validationField, requiredField };
+    }
+
+    getUiElementsToApqTypeValidationFields() {
+        return {
+            "apqSummary":     this.makeApqTypeValidationFieldsObject(null, null, "forceApqSummary"),
+            "apqPo":          this.makeApqTypeValidationFieldsObject("lockPoFld", "poNumberValidate", null),
+            "apqLn":          this.makeApqTypeValidationFieldsObject("lockPoLineFld", "poNumberValidate", null),
+            "apqSupplier":    this.makeApqTypeValidationFieldsObject("lockSupplierFld", "snValidate", null),
+            "siteCode":       this.makeApqTypeValidationFieldsObject("lockSiteCode", null, null),
+            "apqPn":          this.makeApqTypeValidationFieldsObject("lockPnFld", "pnValidate", null),
+            "apqContract":    this.makeApqTypeValidationFieldsObject("lockContractFld", "contractValidate", null),
+            "apqProject":     this.makeApqTypeValidationFieldsObject("lockProjectFld", "projectValidate", null),
+            "apqProgramcode": this.makeApqTypeValidationFieldsObject("lockProgramFld", "programValidate", null),
+            "planner":        this.makeApqTypeValidationFieldsObject("lockPlannerFld", null, null),
+            "apqBuyer":       this.makeApqTypeValidationFieldsObject("lockBuyerFld", null, null),
+            "customerNumber": this.makeApqTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null)
+        };
     }
 }
 

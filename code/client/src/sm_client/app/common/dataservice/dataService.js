@@ -1,5 +1,5 @@
 
-// LINT_TAG 997CFA102C70E98186C977EE68E6F4FC5700FC1E7ED4DE92B25A37540B3ED34
+// LINT_TAG FE0AC82B9EB696A694A4CDA9B51B84CC21F810C4450F4B67A18DA0CB1E8CD6FC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9100,6 +9100,18 @@ class DataService {
 
     getApqAuxiliaryData(params) {
         return this.doPut('apq/getApqAuxiliaryData', params);
+    }
+
+    saveOrUpdateApqRecord(params) {
+        return this.doPut('apq/createOrUpdate', params);
+    }
+
+    getApqTypesToCreate(params) {
+        return this.doPut('apq/getApqTypesToCreate', params);
+    }
+
+    getApqTypeHist(params) {
+        return this.doPut('apq/getApqTypeHist', params);
     }
 
     static factory($q, $http, restService) {

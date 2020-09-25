@@ -1,7 +1,9 @@
-// LINT_TAG A559F2FB378079F08473B91DFA4A5A26DDB513A747B9618D0023432F12721C60
-
+// LINT_TAG 8D7ED93CE1C64EF0202E2C07133DF2F50A6FCABFA91BE1D34C8CEA313D0376C4
+import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import GridController from '../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 class AdvProductQualityController extends ComponentController {
     constructor ( name, dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super( name, dataService, $state, $q, $scope, advProductQualityDomain);
@@ -14,6 +16,12 @@ class AdvProductQualityController extends ComponentController {
         this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.getApqAuxiliaryData();
+        this.timeout = $timeout;
+        this.BROADCAST_MESSAGES = {
+            "CREATE_APQ":         'APQ_RECORD_CREATE',
+            "SAVE_APQ":           'APQ_RECORD_SAVE',
+            "APQ_RECORD_CHANGED": 'APQ_RECORD_CHANGED'
+        };
     }
 
     drilldownAssignedTo() {
@@ -31,8 +39,7 @@ class AdvProductQualityController extends ComponentController {
     }
 
     isEditingRecord() {
-        //ToDO
-        return false;
+        return (this.domain.isApqCreating || this.domain.isApqUpdating);
     }
 
     allowPrev() {
@@ -44,18 +51,15 @@ class AdvProductQualityController extends ComponentController {
     }
 
     canCreateApqRecord() {
-        //ToDO
-        return true;
+        return !this.isEditingRecord();
     }
 
     canDeleteApqRecord() {
-        //ToDO
-        return true;
+        return !this.isEditingRecord();
     }
 
     saveOrCancelEnabled() {
-        //ToDO
-        return true;
+        return this.isEditingRecord();
     }
 
     prevRecord () {
@@ -75,7 +79,134 @@ class AdvProductQualityController extends ComponentController {
     }
 
     createApqRecord() {
-        //ToDO
+        this.apqTypeListGridContainer = this.enums.SELECT_APQ_TYPE_LIST_GRID_CONTAINER;
+        this.apqTypeListConfigGenericName = this.enums.SELECT_APQ_TYPE_LIST_GRID_GENERIC_NAME;
+        this.apqTypeListGridConfig = this.getApqTypeListGrid();
+        this.advProductQualityService.getApqTypesToCreate().then( data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.apqTypeListGridData = data.apqTypeList;
+            }
+        });
+        this.showApqTypeModal();
+    }
+
+    getApqTypeListGrid () {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.advProductQualityService.getApqTypeListGridColumns( this.vari[0] );
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var dataGrid = getGridInstance( this.apqTypeListGridContainer );
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                if (this.apqTypeListGridData && this.apqTypeListGridData.length > 0) {
+                    e.component.selectRowsByIndexes( 0 );
+                }
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (e.currentSelectedRowKeys.length > 0) {
+                this.apqTypeSelect = e.currentSelectedRowKeys[0];
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            if ( gridDoubleClick( e ) ) {
+                this.apqTypeSelectOKClick();
+            }
+        };
+        gridConfig.onKeyDown = ( e ) => {
+            $log.info( 'onKeyDown', e.jQueryEvent.key );
+            if (e.jQueryEvent.key == 'Enter') {
+                e.handled = true;
+                this.apqTypeSelectOKClick();
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring( this, this.apqTypeListGridContainer, this.apqTypeListConfigGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.apqTypeListGridContainer, this.apqTypeListConfigGenericName, this.gridConfigList, this.vari[0] );
+
+        return gridConfig;
+    }
+
+    apqTypeSelectOKClick () {
+        if (this.isNullOrEmpty(this.apqTypeSelect)) {
+            return;
+        }
+        let apqType = this.apqTypeSelect;
+        let newApqRecord = this.getNewApqRecord(apqType);
+        this.domain.setHeaderInfo( newApqRecord );
+        this.hideApqTypeModal();
+        this.domain.setApqData({});
+
+        let params = {
+            "type":         apqType.type,
+            "typeRev":      apqType.typeRev,
+            "businessUnit": apqType.businessUnit
+        };
+        this.advProductQualityService.getApqTypeHist( params ).then( data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.setApqRecord( newApqRecord );
+                this.domain.setApqType( data.apqTypeHist );
+                this.setOriginalCurrentApqRecord(this.domain.selectedApqListRow);
+                this.domain.selectedApqListRow = null;
+                this.setDomainFlagsForApqCreation();
+                this.navigateToIdentification({}, this.BROADCAST_MESSAGES.CREATE_APQ);
+            }
+        } );
+    }
+
+    getNewApqRecord(apqType) {
+        let newApqRecord = {
+            "revision":     1,
+            "apqStatus":    'NEW',
+            "whoModified":  'NA',
+            "apqWhoResp":   this.userData.loginId,
+            "apqSupplier":  this.userData.restrictSupplier,
+            "siteCode":     this.userData.restrictSupplierSite,
+            "businessUnit": this.userData.businessUnit,
+            "modLinkFrom":  '',
+            "apqnumber":    apqType ? apqType.type + '-NEW' : 'APQ-NEW',
+            "apqRev":       'A',
+            "apqType":      apqType ? apqType.type : null,
+            "typeRev":      apqType ? apqType.typeRev : null
+        };
+        return newApqRecord;
+    }
+
+    navigateToIdentification (stateParams = {}, alternateBroadcastMessage = null) {
+        if (this.objectIsEmpty(stateParams) && this.$state.current.name.includes('app.advproductquality.apqidentification')) {
+            if (alternateBroadcastMessage) {
+                this.scope.$broadcast( alternateBroadcastMessage );
+            }
+        } else {
+            this.$state.go( 'app.advproductquality.apqidentification', stateParams );
+        }
+    }
+
+    showApqTypeModal() {
+        angular.element( '#apqTypeSelectId' ).modal( 'show' );
+    }
+
+    hideApqTypeModal() {
+        angular.element( '#apqTypeSelectId' ).modal( 'hide' );
+    }
+
+    setDomainFlagsForApqCreation() {
+        this.domain.setIsApqCreating(true);
+        this.domain.setIsApqUpdating(false);
+    }
+
+    setOriginalCurrentApqRecord() {
+        let currentSelectedRow = angular.copy(this.domain.selectedApqListRow);
+        this.domain.setOriginalCurrentSelectedRow(currentSelectedRow);
     }
 
     deleteApqRecord() {
@@ -83,11 +214,19 @@ class AdvProductQualityController extends ComponentController {
     }
 
     saveChanges() {
-        //ToDO
+        this.scope.$broadcast( this.BROADCAST_MESSAGES.SAVE_APQ );
     }
 
     cancelChanges() {
-        //ToDO
+        this.domain.setIsApqCreating(false);
+        this.domain.setIsApqUpdating(false);
+        if (this.domain.originalCurrentSelectedRow) {
+            this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
+        } else {
+            this.domain.clear();
+            this.domain.setApqData({});
+            this.$state.go('app.advproductquality.apqlist');
+        }
     }
 
     downloadReport() {
@@ -120,6 +259,7 @@ class AdvProductQualityController extends ComponentController {
 
     setCurrentRecord ( record ) {
         this.domain.selectedApqListRow = record;
+        this.setOriginalCurrentApqRecord(this.domain.selectedApqListRow);
         this.domain.setApqData({});
         this.getApqData( record )
             .then( data => {
@@ -127,7 +267,8 @@ class AdvProductQualityController extends ComponentController {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if ( data.apqRecord ) {
                     this.domain.setApqData(data);
-                    this.scope.$broadcast( 'APQ_RECORD_CHANGED' );
+                    this.domain.setHeaderInfo(this.domain.getApqRecord());
+                    this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
                 }
             } );
     }
@@ -142,11 +283,6 @@ class AdvProductQualityController extends ComponentController {
             "apqsn":        record.apqsn,
         };
         return this.advProductQualityService.getApqData( params ).then( result => result );
-    }
-
-    navigateToIdentification () {
-        // TODO
-        // this.$state.go( 'app.correctiveaction.caidentification', {} );
     }
 
     getApqAuxiliaryData () {
@@ -168,6 +304,43 @@ class AdvProductQualityController extends ComponentController {
         } else {
             this.scope.$broadcast( 'APQPWADMIN_LOADED' );
         }
+    }
+
+    doFocus() {
+        if (this.focusId) {
+            $('#' + this.focusId).focus();
+            this.focusId = "";
+        }
+    }
+
+    getAllDateFieldsOfApqRecord() {
+        return [ 'apqDateCreat', 'dateModified', 'dueDate', 'apqExtension', 'dateRiskCompleted',
+            'processDateWp', 'processDateAppr', 'processDateWcl', 'processDateCls', 'nextEscDate' ];
+    }
+
+    /** formate Date field to save the record */
+    formatDatesToString (apqRecord) {
+        if (apqRecord) {
+            let allDateFields = this.getAllDateFieldsOfApqRecord();
+            allDateFields.forEach(dateField => {
+                apqRecord[dateField] = apqRecord[dateField] ? this.dateToFrmtDateDetailedCorrectHours(apqRecord[dateField]) : null;
+            });
+        }
+    }
+
+    /** formate Date fields for UI */
+    formatStringToDate (apqRecord) {
+        if (apqRecord) {
+            let allDateFields = this.getAllDateFieldsOfApqRecord();
+            allDateFields.forEach(dateField => {
+                apqRecord[dateField] = apqRecord[dateField] ? this.frmtDateToDate(apqRecord[dateField]) : null;
+            });
+        }
+    }
+
+    dataModified() {
+        this.domain.setIsApqUpdating(true);
+        this.setOriginalCurrentApqRecord(this.domain.selectedApqListRow);
     }
 
     isWebAdminAndFromUiConfig() {
@@ -280,8 +453,8 @@ class AdvProductQualityController extends ComponentController {
 
     /**Load custom element in screen */
     loadCustomElements() {
-        let moduleFk = lodash.get(this.domain, 'apqType.apqTypePk');
-        let moduleRev = lodash.get(this.domain, 'apqType.typeRev');
+        let moduleFk = this.domain.getApqType() ? this.domain.getApqType().apqTypePk : 0;
+        let moduleRev = this.domain.getApqType() ? this.domain.getApqType().typeRev : 0;
         let moduleSn = 0;
         let params = {
             "moduleFk":     moduleFk,
@@ -497,8 +670,8 @@ class AdvProductQualityController extends ComponentController {
                 elementSpecData.push(spec);
             }
         }
-        let moduleFk = lodash.get(this.domain, 'apqType.apqTypePk');
-        let moduleRev = lodash.get(this.domain, 'apqType.typeRev');
+        let moduleFk = this.domain.getApqType() ? this.domain.getApqType().apqTypePk : 0;
+        let moduleRev = this.domain.getApqType() ? this.domain.getApqType().typeRev : 0;
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params = {
                 "enableDataCapture": true,

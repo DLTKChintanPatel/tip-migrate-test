@@ -17,13 +17,13 @@
             </span>
         </div>
         <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].APQ_NUMBER}}">{{vm.vari[0].APQ_NUMBER}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.apqnumber}}">{{vm.domain.getApqRecord().apqnumber}}</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.domain.headerInfo.apqnumber}}">{{vm.domain.headerInfo.apqnumber}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
         <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.apqStatus]}}">{{vm.domain.getApqRecord().apqStatus}}</div>
+        <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.domain.headerInfo.apqStatus]}}">{{vm.domain.headerInfo.apqStatus}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
         <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.apqWhoResp}}">{{vm.domain.getApqRecord().apqWhoResp}}</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.domain.headerInfo.apqWhoResp}}">{{vm.domain.headerInfo.apqWhoResp}}</div>
         <div class="hidden-xs" style="display: inline-block;">
             <a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
         </div>
@@ -57,16 +57,16 @@
 
     <div style="clear:both;">
         <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-            <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.domain.getApqRecord().apqsn}}</span></p>
-            <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.domain.getApqRecord().revision}}</span></p>
-            <p>{{vm.vari[0].REVISION_LETTER}}: <span class="blue-text">{{vm.domain.getApqRecord().apqRev}}</span></p>
-            <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.domain.getApqRecord().apqStatus}}</span></p>
-            <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.domain.getApqRecord().whoModified}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy()"></i></p>
-            <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.domain.getApqRecord().dateModified}}</span></p>
-            <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.domain.getApqRecord().apqWhoResp}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></p>
-            <p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.domain.getApqRecord().apqSupplier}}</span></p>
-            <p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.domain.getApqRecord().siteCode}}</span></p>
-            <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.domain.getApqRecord().businessUnit}}</span></p>
+            <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.domain.headerInfo.apqsn}}</span></p>
+            <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.domain.headerInfo.revision}}</span></p>
+            <p>{{vm.vari[0].REVISION_LETTER}}: <span class="blue-text">{{vm.domain.headerInfo.apqRev}}</span></p>
+            <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.domain.headerInfo.apqStatus}}</span></p>
+            <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.domain.headerInfo.whoModified}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy()"></i></p>
+            <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.domain.headerInfo.dateModified}}</span></p>
+            <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.domain.headerInfo.apqWhoResp}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></p>
+            <p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.domain.headerInfo.apqSupplier}}</span></p>
+            <p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.domain.headerInfo.siteCode}}</span></p>
+            <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.domain.headerInfo.businessUnit}}</span></p>
         </div>
     </div>
 
@@ -101,4 +101,41 @@
 
 </div>
 
+<!-- typeSelect -->
+<div class="modal" id="apqTypeSelectId" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_APQ_TYPE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid
+                                    gridcontainer="vm.apqTypeListGridContainer"
+                                    gridconfig="vm.apqTypeListGridConfig"
+                                    results="vm.apqTypeListGridData"
+                                    gridcanedit= "vm.apqListgridCanEdit",
+                                    stategenericname= "vm.apqTypeListConfigGenericName",
+                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.apqTypeListGridContainer]"
+                                    lang= "vm.vari[0]",
+                                    securitygroups= "vm.securityGroups"
+                                    savestate= "vm.saveGridConfigOkClick"
+                                    deletestate= "vm.onGridConfigDeleteClick"
+                                    pagescope= "vm">
+                                </tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.apqTypeSelectOKClick()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>

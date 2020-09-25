@@ -1,4 +1,4 @@
-// LINT_TAG D65284261E24E867AD7EE78FE0144FBF3DD1B40A207A42722718EF7553975701
+// LINT_TAG 5700410E3DBB079B985D1BA9BF92B606E76FAA68703F86D3C3E5788DC52BBC67
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -82,7 +82,7 @@ class ApqListController extends AdvProductQualityController {
             $scope.$broadcast( "PREP_QUERYBUILDER", self.queryArg );
         } );
 
-        $scope.$on( 'APQ_RECORD_CHANGED', function () {
+        $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, function () {
             self.changeSelectedRow(false);
         } );
 
@@ -268,6 +268,7 @@ class ApqListController extends AdvProductQualityController {
                     this.domain.currentGridResults = this.apqListGridData;
                     this.domain.currentapqRecordIndex = 0;
                     this.domain.selectedApqListRow = this.apqListGridData[0];
+                    this.domain.setHeaderInfo(this.domain.selectedApqListRow);
                     if (this.apqListGridData && this.apqListGridData.length == 1) {
                         this.getDataAndGo(this.domain.selectedApqListRow);
                     }
