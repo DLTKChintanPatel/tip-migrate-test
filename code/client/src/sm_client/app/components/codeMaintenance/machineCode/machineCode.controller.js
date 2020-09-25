@@ -1,4 +1,4 @@
-// LINT_TAG A4CB2D053124D52195C88096E9A65631018D9A67852200BB6F071CDA5F975F41
+// LINT_TAG B43F77CE4083424F1725ACADD6FCEC02C2AF3ECB68F45CE9B149EDC8BC3E9CDE
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -42,6 +42,7 @@ class MachineCodeController extends CodeMaintenanceController {
     }
 
     setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmMachineCode953", "NOT_AUTHORIZED");
         if (this.domain && this.domain.currentSelectedRecord && this.userData.menuAccessMap.MDfrmMachineCode953 && this.userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {

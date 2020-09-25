@@ -1,4 +1,4 @@
-// LINT_TAG F474921C4BF1684AD12318D0401345D2E73E462D8ACC951DE70D30AEE1797BC6
+// LINT_TAG D48D1E3ABC8373A39D4A25DBAF0608D43A03ABDFE413B990660118A124228921
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -900,6 +900,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.businessUnit = this.userData.businessUnit;
         this.critRecord.machineCapable = "F";
         this.critRecord.machineDataRetrievalMethod = "S";
+        this.critRecord.validateAlphanumVal = "F";
+        this.critRecord.alphaNumericTarget = null;
+        this.critRecord.configurationReportable = "F";
         this.dateExpires = null;
         this.critRecord.critDate = null;
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
@@ -1018,6 +1021,20 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = false;
                 this.negativeToleranceDisable = false;
                 this.targetDisable = false;
+            } else if (this.critRecord.toleranceType == "A") {
+                this.specMinDisable = true;
+                this.specMaxDisable = true;
+                this.bilateralToleranceDisable = true;
+                this.positiveToleranceDisable = true;
+                this.negativeToleranceDisable = true;
+                this.targetDisable = true;
+            } else if (this.critRecord.toleranceType == "K") {
+                this.specMinDisable = true;
+                this.specMaxDisable = true;
+                this.bilateralToleranceDisable = true;
+                this.positiveToleranceDisable = true;
+                this.negativeToleranceDisable = true;
+                this.targetDisable = true;
             }
             this.emptyCharecteristicFields();
             this.dataChanged();
@@ -1082,6 +1099,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.critRecord.positiveTolerance = null;
             this.critRecord.bilateralTolerance = null;
             this.critRecord.target = null;
+            this.critRecord.validateAlphanumVal = 'F';
+            this.critRecord.alphaNumericTarget = null;
         }
     }
 
@@ -1481,7 +1500,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     disableCustomFunction() {
-        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true : true;
+        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.isScreenReadOnly  ? true : false) : true : true;
     }
 
     loadCustomElements() {
@@ -1550,6 +1569,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "appliesToCH":        'F',
             "appliesToRI":        'F',
             "appliesToIP":        'T',
+            "appliesToSR":        "F",
             "dataCaptureLevel":   'O'
         };
     }

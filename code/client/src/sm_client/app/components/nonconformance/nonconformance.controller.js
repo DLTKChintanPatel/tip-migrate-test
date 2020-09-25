@@ -1,4 +1,4 @@
-// LINT_TAG 15770DB73E666E8D4F56850B351A8A006D1C2C789F552A388564CF732DA74DED
+// LINT_TAG 9E73D7477738928E83AF756E6A194AA1D0B1E0E70E069108358098C86CDC1A66
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -174,8 +174,8 @@ class NonconformanceController extends ComponentController {
     }
 
     initModals () {
-        $('#ncSubscriptionModal').find('.modal-content').resizable({minWidth: 600, handles: 'e'});
-        $('#workflowModal').find('.modal-content').resizable({minWidth: 600, handles: 'e'});
+        $('#ncSubscriptionModal').find('.modal-content').resizable({ "minWidth": 600, "handles": 'e' });
+        $('#workflowModal').find('.modal-content').resizable({ "minWidth": 600, "handles": 'e' });
     }
 
     getPwadmin() {
@@ -1944,6 +1944,33 @@ class NonconformanceController extends ComponentController {
         }
     }
 
+    processNcToNxtState() {
+        let request = {
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "ncsn":           this.domain.getNcData().ncRecord.modLinkSn,
+            "isNcViewOnly":   false,
+            "securityGroups": this.userData.securityGroups,
+        };
+        this.nonconformanceservice.getNcRecord(request)
+            .then(data => {
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.setNcData(data);
+                    this.domain.setNcType(this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType());
+                    this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
+                    this.setHeaderInfo( this.domain.getNcData().ncRecord, this );
+                    this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
+                    let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };
+                    //let stateToGo = 'app.nonconformance.ncidentification';
+                    let stateToGo = 'app.nonconformance.ncdisposition';
+                    this.$state.go(stateToGo, params, { "reload": stateToGo });
+                    this.domain.stateToReturn = null;
+                    this.domain.previousState = null;
+                    this.domain.siState = null;
+                }
+            });
+    }
+
     onDoneClick() {
         let ncRec = this.domain.getNcData();
         if (this.domain.previousState) {
@@ -1966,30 +1993,18 @@ class NonconformanceController extends ComponentController {
             this.domain.siState = null;
         } else {
             if (this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
-                let request = {
-                    "loginId":        this.userData.loginId,
-                    "businessUnit":   this.userData.businessUnit,
-                    "ncsn":           this.domain.getNcData().ncRecord.modLinkSn,
-                    "isNcViewOnly":   false,
-                    "securityGroups": this.userData.securityGroups,
-                };
-                this.nonconformanceservice.getNcRecord(request)
-                    .then(data => {
-                        if (!data.message || data.messageType === 'INFO') {
-                            this.domain.setNcData(data);
-                            this.domain.setNcType(this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType());
-                            this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
-                            this.setHeaderInfo( this.domain.getNcData().ncRecord, this );
-                            this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
-                            let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };
-                            //let stateToGo = 'app.nonconformance.ncidentification';
-                            let stateToGo = 'app.nonconformance.ncdisposition';
-                            this.$state.go(stateToGo, params, { "reload": stateToGo });
-                            this.domain.stateToReturn = null;
-                            this.domain.previousState = null;
-                            this.domain.siState = null;
+                if (this.isEditingRecord()) {
+                    let message = this.vari[0]["UNSAVED_QUERIES"];
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.domain.childNcNotSaved = true;
+                            this.processNcToNxtState();
                         }
                     });
+                } else {
+                    this.domain.dispositionNeedsToBeSaved = true;
+                    this.processNcToNxtState();
+                }
             } else if (this.domain.getNcData().ncRecord.modLinkFrom == "CH") {
                 let params = { 'chsn': this.domain.getNcData().ncRecord.modLinkSn };
                 let stateToGo = 'app.complainthandling.chidentification';
@@ -4241,6 +4256,12 @@ class NonconformanceController extends ComponentController {
                 }
             }
         });
+    }
+
+    canEditThisRecord(record) {
+        let setup = this.domain.ncData.ncTypeObject;
+        let currentLoginId = this.userData.loginId;
+        return !(record && setup && currentLoginId && record.ncStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.ncWhoResp);
     }
 }
 

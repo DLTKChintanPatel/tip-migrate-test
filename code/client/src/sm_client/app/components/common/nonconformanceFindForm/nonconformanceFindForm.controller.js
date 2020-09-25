@@ -1,4 +1,4 @@
-// LINT_TAG 34932DC6AFED5757444A5CD8AF03B88A6E4121E7445208A61030B20D4BA5ACE1
+// LINT_TAG 433386B5442571B8B17DF63389FBD4C754D667F8CA42CC5D075BA2BC31A2C4E4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -273,12 +273,12 @@ class NonconformanceFindFormController {
     }
 
     nonconformanceGridClickOK() {
-        angular.element('#nonconformanceQueryTab').modal('hide');
+        angular.element('#nonconformanceQuery').modal('hide');
         parentScope.nonconformanceFindFormGridClickOK(this.nonconformanceRowData);
     }
 
     nonconformanceGridClickCancel() {
-        angular.element('#nonconformanceQueryTab').modal('hide');
+        angular.element('#nonconformanceQuery').modal('hide');
         this.clearFields();
     }
 
@@ -361,6 +361,7 @@ class NonconformanceFindFormController {
     partNumberFindFormGridClickOK (rowsData) {
         angular.element('#partNumberQuery').modal('hide');
         this.findForm.partNumber = rowsData[0].partNumber;
+        this.findForm.partCriticalityCode = rowsData[0].partCriticalityCode;
         this.handleOK('partNumberQuery');
     }
 

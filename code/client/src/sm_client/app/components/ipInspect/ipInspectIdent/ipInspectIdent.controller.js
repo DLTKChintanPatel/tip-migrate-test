@@ -1,4 +1,4 @@
-// LINT_TAG 1BB338AFC176BA7DE00F6CC9CBDFCDFA26DD4590817A8E19D622C8E143F562C3
+// LINT_TAG 50F0C21CD530D9D61AA99352653C3B3DEB1565656B0C6F9F2CA0BD3199ACFB88
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1333,9 +1333,116 @@ class IpInspectIdentController extends IpInspectController {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
                 angular.element('#warningMess').modal('show');
             }
+            this.updateCreateUi(adminDrawerView, criticalView);
         });
         //     }
         // });
+    }
+
+    updateCreateUi(identAdminDrawerView, identCriticalView) {
+        // need to update create UI so hidden elements no longer appear
+        let ipType = this.iptypeparamsdomain.selectedListRow.typeCode;
+        let typeRev = this.iptypeparamsdomain.selectedListRow.typeRev;
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all([ loadCustomElementPromise ]).then(() => {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   'ipInspectCreateUi',
+                "typeCode":     ipType,
+                "typeRev": 		   typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            let self = this;
+            super.loadUILayout( params ).then( result =>{
+                let criticalView = [];
+                let adminDrawerView = [];
+                if ( result && angular.isString( result.layoutObject ) ) {
+                    let uiLayoutObj = angular.fromJson( result.layoutObject );
+                    if ( uiLayoutObj ) {
+                        $log.info( "Loading custom layout from server" );
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ self.criticalView, self.adminDrawerView ]);
+                        if (uiLayoutObj.criticalView && uiLayoutObj.criticalView.length > 0) {
+                            criticalView = self.mergeUiLayout(uiLayoutObj.criticalView, self.criticalView, allDefaultElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.adminDrawerView && uiLayoutObj.adminDrawerView.length > 0) {
+                            adminDrawerView = self.mergeUiLayout(uiLayoutObj.adminDrawerView, self.adminDrawerView, allDefaultElements, allDefaultElements);
+                        }
+                        this.updateCreateElements(identAdminDrawerView, identCriticalView, criticalView, adminDrawerView);
+                    }
+                } else {
+                    $log.info( "using default UI Layout for screen:" + params.screenName );
+                    if ( result && result.message ) {
+                        $log.warn( "Error from server on uiLoad: ", result.message );
+                    }
+                    //need to create ui layout for create
+                    adminDrawerView = this.ipIdentService.defaultUiFieldsAdmin();
+                    criticalView = this.ipIdentService.defaultUiFieldsCrit();
+                    this.updateCreateElements(identAdminDrawerView, identCriticalView, criticalView, adminDrawerView);
+                }
+            } );
+        });
+    }
+
+    updateCreateElements(identAdminDrawerView, identCriticalView, criticalView, adminDrawerView) {
+        //find elements that need to be hidden
+        for (var i = 0; i < identAdminDrawerView.length; i++) {
+            for (var c = 0; c < criticalView.length; c++) {
+                if (criticalView[c].id == identAdminDrawerView[i].id) {
+                    criticalView.splice(c, 1);
+                    break;
+                }
+            }
+            for (var e = 0; e < adminDrawerView.length; e++) {
+                if (adminDrawerView[e].id == identAdminDrawerView[i].id) {
+                    adminDrawerView.splice(e, 1);
+                    break;
+                }
+            }
+        }
+
+        for (var a = 0; a < identCriticalView.length; a++) {
+            let found = false;
+            if (found == false) {
+                for (var b = 0; b < criticalView.length; b++) {
+                    if (criticalView[b].id == identCriticalView[a].id) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            if (found == false) {
+                for (var d = 0; d < adminDrawerView.length; d++) {
+                    if (adminDrawerView[d].id == identCriticalView[a].id) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            if (found == false) {
+                adminDrawerView.push(identCriticalView[a]);
+            }
+        }
+
+        let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let ipType = this.iptypeparamsdomain.selectedListRow.typeCode;
+        let typeRev = this.iptypeparamsdomain.selectedListRow.typeRev;
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   'ipInspectCreateUi',
+            "typeCode":     ipType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
     }
 
     setScreenViewOnly () {
@@ -1395,6 +1502,7 @@ class IpInspectIdentController extends IpInspectController {
             this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
             this.domain.inspectDetails.ipRec.partDesc = rowData[0].partDesc;
             this.domain.inspectDetails.ipRec.partRevision = rowData[0].partRevision;
+            this.domain.inspectDetails.ipRec.partCriticalityCode = rowData[0].partCriticalityCode;
             this.valChanged();
         }
     }
@@ -1865,61 +1973,6 @@ class IpInspectIdentController extends IpInspectController {
                 }
             }
         }
-    }
-
-    /**Call this function for each custom element */
-    prepareElementToDisplay( elementToView ) {
-        elementToView.id = elementToView.elementId;
-        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
-        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
-        elementToView.isVisible = true;
-        elementToView.isCustomElement = true;
-        elementToView.canDelete = false;
-        if (elementToView.elementType === 'timeControlled') {
-            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
-        }
-        //Convert String to JSON object
-        if (elementToView.attributes) {
-            let lData = JSON.parse(elementToView.attributes);
-            for (var key in lData) {
-                elementToView[key] = lData[key];
-            }
-        }
-        elementToView.dataSourceName = 'customElementData';
-        elementToView.ngChangeEventName = "dataModified";
-        elementToView.bindValue = elementToView.elementId;
-        elementToView.bindValue2 = elementToView.elementId + 'ev2';
-        elementToView.bindValue3 = elementToView.elementId + 'ev3';
-        if ( elementToView.defaultSelectedOption ) {
-            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
-        }
-        if ( elementToView.maxLimitTc ) {
-            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
-            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
-        }
-        if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            elementToView.attachmentSettings = this.getAttachmentSettings();
-            elementToView.attachmentSaveEvent = ( ) => {
-                this[elementToView.ngChangeEventName]( );
-            };
-        }
-    }
-
-    getAttachmentSettings() {
-        let attachmentSetting = {
-            "isViewOnly":          false,
-            "moduleType":          "IP",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-        this.setupAttachBars(attachmentSetting);
-        return attachmentSetting;
     }
 
     /**Load custom element in screen */

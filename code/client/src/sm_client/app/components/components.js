@@ -1,4 +1,4 @@
-// LINT_TAG FB10E01924F2A7F113393E1EB8001BF9A766A9DB1B43C2932E89D32D4D658A1C
+// LINT_TAG 65C249809386447C5063CFD3C07409DD0F70EC91F05912DC7AEB9A7686297D9E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -31,7 +31,6 @@ import './serializedTestInspection/snModuleSetup/snProcReportType/snProcReportTy
 import './serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
-import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
 import './complaintHandling/complaintHandling';
 import './ncvoid/ncvoid';
@@ -190,6 +189,13 @@ import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/c
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
+import './advProductQuality/advProductQuality';
+import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
+import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
+import apqVoid from './codeMaintenance/apqVoid/apqVoid';
+import aqpReports from './advProductQuality/apqReports/apqReports';
+import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
+
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
@@ -251,7 +257,6 @@ export default angular.module('app.components', [
     'app.workinstruction',
     'app.itemmaster',
     'app.ncprocessreporttype',
-    apqProcessReportType.name,
     'app.ncreports',
     error.name,
     'angularjs-dropdown-multiselect',
@@ -368,6 +373,12 @@ export default angular.module('app.components', [
     caNotificationTemplate.name,
     amNotificationTemplate.name,
     "app.motd",
-    testInspection.name
+    testInspection.name,
+    'app.advproductquality',
+    apqNotificationTemplate.name,
+    apqType.name,
+    apqVoid.name,
+    aqpReports.name,
+    apqProcessReportType.name
 ])
     .controller('ComponentController', ComponentController);

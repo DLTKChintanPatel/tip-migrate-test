@@ -11,7 +11,7 @@
             </div>
         </div>
     </div>
-    <div class="row">
+    <div class="row" ng-keyup="$event.keyCode == 13 && vm.runQuery()">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>

@@ -1,4 +1,4 @@
-// LINT_TAG 20167494C151A05B20B7F67D1B02739DDB3BA35855198A4251347BB94A35B95A
+// LINT_TAG D42CEFF04EFCF17FD9F8A9665C4C8CA2735459DCD9AB9111FB2FBC678CE3E234
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,8 @@ class FactoryToDefectRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.MDfrmFactoryToDefect953.accessType == "V" || !this.userData.menuAccessMap.MDfrmFactoryToDefect953.accessType ) {
+        this.validateUnAuthorizedAccess("MDfrmFactoryToDefect953", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.MDfrmFactoryToDefect953.accessType == "V") {
             this.domain.screenIsViewOnly = true;
         } else {
             this.domain.screenIsViewOnly = false;

@@ -1,5 +1,5 @@
 
-// LINT_TAG 6B30BEEAE4B4F220C26666CB7FAA4A8489298DC881653815377335F29BB75AF5
+// LINT_TAG F097012105C5BCB12D0D0736DFFC31BA735261CEF630A5EC30B52E64E016596C
 'use strict';
 
 class Enums {
@@ -1385,6 +1385,29 @@ class Enums {
         this.HISTORY_ROUTE_CODE_GENERIC_NAME = "historyRouteCodeGenericName";
         this.HISTORY_OP_STEPS_GRID_CONTAINER = "historyOpStepsGridContainer";
         this.HISTORY_OP_STEPS_GENERIC_NAME = "historyOpStepsGenericName";
+
+        // APQ Type List
+        this.APQ_TYPE_LIST_GRID_CONTAINER = "apqTypeListGridContainer";
+        this.APQ_TYPE_LIST_GRID_GENERIC_NAME = "apqTypeListGridGenericName";
+
+        // APQ Type Approval Group Relation
+        this.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "apqTypeRelApprovalGroupGridContainer";
+        this.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "apqTypeRelApprovalGroupGridGenericName";
+
+        // APQ Type Process Report Relation
+        this.APQ_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "apqTypeRelProcessReportGridContainer";
+        this.APQ_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "apqTypeRelProcessReportGridGenericName";
+
+        // APQ Type Task Plan Template Relation
+        this.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "apqTypeRelTaskPlanTemplateGridContainer";
+        this.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "apqTypeRelTaskPlanTemplateGridGenericName";
+
+        //APQ Process List
+        this.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER = "advProductQualityGridContainer";
+        this.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME = "advProductQualityGridGenericName";
+
+        //APQ Void Grid
+        this.APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName";
 
         //APQ Process Report Type
         this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "apqProcessReportTypeListGridContainer";

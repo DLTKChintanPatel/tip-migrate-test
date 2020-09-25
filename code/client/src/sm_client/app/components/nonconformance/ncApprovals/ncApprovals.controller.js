@@ -1,4 +1,4 @@
-// LINT_TAG B25D317B325862CF3002C68C769925F5AE972363EC0987B1C31DDCACADA13983
+// LINT_TAG E049674DD21AF42551224A64D5100C871710E97984C8FA40C83479F1594DAF09
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -84,6 +84,10 @@ class NcApprovalsController extends NonconformanceController {
 
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
+        }
+
+        if (!this.canEditThisRecord(this.ncRecord)) {
+            this.setScreenViewOnly(false);
         }
 
         this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
@@ -530,6 +534,9 @@ class NcApprovalsController extends NonconformanceController {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
                         angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                         angular.element( '#warningMessNcAppr' ).modal( 'show' );
@@ -766,7 +773,7 @@ class NcApprovalsController extends NonconformanceController {
                                 //alert('Admin as approver');
                                 this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
                                 angular.element( '#markAsApproval' ).modal( 'show' );
-                            } else if(this.userData.loginId !== 'admin') {
+                            } else if (this.userData.loginId !== 'admin') {
                                 var url = "https://tiptech.oktapreview.com/app/tiptechnologiesdev832756_tipqaweb_1/exk8d0s6n2AApW4jC0h7/sso/saml"; //This will be changed dynamically in futrue.
                                 //alert(this.userData.loginId);
                                 let params = 'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=600,height=600,left=600,top=400';

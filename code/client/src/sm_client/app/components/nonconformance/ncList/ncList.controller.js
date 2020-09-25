@@ -1,4 +1,4 @@
-// LINT_TAG 6AADDA9BDC6ABCBC5583261C7258A9EA4F40579E547AC6698FEC86FA1383E6C7
+// LINT_TAG 5C67414329678E0299457D1376DDE50BD41DC79C37464C58028FD31503DB6849
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -580,44 +580,46 @@ class NcListController extends NonconformanceController {
         var self = this;
         if (params) {
             $log.info(`queryNcList start: ${new Date().getTime() - this.domain.startMs}`);
-            this.ncListGridData = this.dataService.queryNcList(params)
-                .then(data => {
-                    $log.info(`queryNcList received: ${new Date().getTime() - this.domain.startMs}`);
-                    $log.info('loadNcListGrid Received: ', data);
-                    if (data.data.message) {
-                        self.$state.go('error', { "data": data.data.message });
-                    } else {
-                        let datagrid = getGridInstance(this.ncListGridContainer);
-                        datagrid.beginUpdate();
-                        self.ncListGridData = data.data.ncList ? data.data.ncList : [];
-
-                        self.buildAdditionalGridColumns(self);
-                        self.updateDateGridColumnsToMapSource(self);
-
-                        self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData);
-                        self.mapSource = new DevExpress.data.DataSource({
-                            "store":    self.ncListGridData,
-                            "paginate": false,
-                            "pageSize": 8
-                        });
-                        self.domain.pwAdmin = data.data.ncPwadmin;
-                        self.ncPwAdmin = data.data.ncPwadmin;
-                        self.setGridOptions();
-                        self.domain.setNcList(self.ncListGridData);
-                        self.domain.currentRecordIndex = 0;
-                        self.firstLoad = true;
-                        self.repaintGrid = false;
-                        if (self.ncListGridData && self.ncListGridData.length == 1) {
-                            self.autoSelectFirst = true;
-                            // self.listGridSelect(self.ncListGridData[0], true);
-                        }
-                        datagrid.endUpdate();
+            this.ncListGridData = this.dataService.queryNcList(params).then(result => {
+                $log.info(`queryNcList received: ${new Date().getTime() - this.domain.startMs}`);
+                $log.info('loadNcListGrid Received: ', result);
+                let data = result.data;
+                if (data.message && data.messageType != "INFO") {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.message) {
+                        self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                     }
-                    self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
-                    // var dataGrid = getGridInstance(self.ncListGridContainer);
-                    // dataGrid.refresh();
-                    $log.info('RESULTS: ', data);
-                });
+                    let datagrid = getGridInstance(this.ncListGridContainer);
+                    datagrid.beginUpdate();
+                    self.ncListGridData = data.ncList ? data.ncList : [];
+
+                    self.buildAdditionalGridColumns(self);
+                    self.updateDateGridColumnsToMapSource(self);
+
+                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData);
+                    self.mapSource = new DevExpress.data.DataSource({
+                        "store":    self.ncListGridData,
+                        "paginate": false,
+                        "pageSize": 8
+                    });
+                    self.domain.pwAdmin = data.ncPwadmin;
+                    self.ncPwAdmin = data.ncPwadmin;
+                    self.setGridOptions();
+                    self.domain.setNcList(self.ncListGridData);
+                    self.domain.currentRecordIndex = 0;
+                    self.firstLoad = true;
+                    self.repaintGrid = false;
+                    if (self.ncListGridData && self.ncListGridData.length == 1) {
+                        self.autoSelectFirst = true;
+                        // self.listGridSelect(self.ncListGridData[0], true);
+                    }
+                    datagrid.endUpdate();
+                }
+                self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
+                // var dataGrid = getGridInstance(self.ncListGridContainer);
+                // dataGrid.refresh();
+            });
         }
     }
 

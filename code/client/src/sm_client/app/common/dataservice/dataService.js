@@ -1,5 +1,5 @@
 
-// LINT_TAG 41967688DE639E648675F97AE118264884B411FE1C1B10B5B26D27DC5789B783
+// LINT_TAG F7AB33DA49A7D0D0F74A85B1C49B8EE727F7B352DFD97B50D922569BF1CA5351
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1574,11 +1574,13 @@ class DataService {
         return this.doPut('ri/getRiSpecificCriteriaHistory', params);
     }
 
-    getNCListForPartNumber(partNumber) {
+    getNCListForPartNumber(partNumber, isShowLimitedRecord, ncStatus) {
         const params = {
             "partNum":            partNumber,
             "businessUnit":       this.getUser().getUserData().businessUnit,
-            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "showLimitedRecord":  isShowLimitedRecord,
+            "ncStatus":           ncStatus
         };
         return this.doPut('/getNonconformanceList', params, true);
     }
@@ -2111,9 +2113,9 @@ class DataService {
 
     //Corrective Action
     // TODO Remove
-    getCAList(params) {
-        return this.doPut('ca/list', params);
-    }
+    // getCAList(params) {
+    //     return this.doPut('ca/list', params);
+    // }
 
     queryCAList(params) {
         return this.doPut('ca/queryCAList', params);
@@ -2121,6 +2123,10 @@ class DataService {
 
     getCAApprovals(params) {
         return this.doPut('ca/ApprovalsList', params);
+    }
+
+    getCorrectHistList(params) {
+        return this.doPut('ca/getCorrectHistList', params);
     }
 
     getCaRecord(params) {
@@ -2998,6 +3004,10 @@ class DataService {
 
     getNcTaskPlanTemplateList(params) {
         return this.doPut('nc/getNcTaskPlanTemplateList', params);
+    }
+
+    getConfirmationChildNcSaving(params) {
+        return this.doPut('nc/confirmChildNcSave', params);
     }
 
     saveNcDisposition(params) {
@@ -4339,6 +4349,10 @@ class DataService {
     }
     getTcLowerLevelAudit(params) {
         return this.doPut('traceableConfiguration/snLowerLevelAuditTrail', params);
+    }
+
+    getValidationResultForUpplorLevel(params) {
+        return this.doPut('tc/getValidationResultForUpplorLevel', params);
     }
 
     getTcUpperLevelAudit(params) {
@@ -6304,11 +6318,11 @@ class DataService {
 
     //DM Task Code
     //query
-    getDMTaskCode(params) {
+    getMDTaskCode(params) {
         return this.doPut("dm/getDMTaskCode", params);
     }
     //Update
-    updateDMTaskCode(params) {
+    updateMDTaskCode(params) {
         return this.doPut("dm/updateDMTaskCode", params);
     }
     //Task code list
@@ -6531,11 +6545,11 @@ class DataService {
     listissuetoUpdate(params) {
         return this.doPut("cm/getInTransactions", params);
     }
-    getGtEscalationResultList2(params) {
-        return this.doPut("gt/getGtPreventMaintenance", params);
+    getGtEscalationResultList(params) {
+        return this.doPut("gt/getGtListForEsc", params);
     }
-    updateGtEscalationVoidDocument(params) {
-        return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
+    saveGtEscalationData(params) {
+        return this.doPut("gt/saveGtEscalationData", params);
     }
 
     getAssetFamilyList(params) {
@@ -8990,6 +9004,110 @@ class DataService {
 
     saveCustomElementDataForSr(params) {
         return this.doPut('sr/dataCapture/saveData', params);
+    }
+
+    validateGtMaster(params) {
+        return this.doPut('gt/validateGtMaster', params);
+    }
+
+    getTmTrainingClassHist(params) {
+        return this.doPut('tm/getTmTrainingClassHist', params);
+    }
+
+    saveOrUpdateApqType(params) {
+        return this.doPut('apq/saveOrUpdateApqType', params);
+    }
+
+    getApqTypeList(params) {
+        return this.doPut('apq/getApqTypeList', params);
+    }
+
+    deleteApqType(params) {
+        return this.doPut('apq/deleteApqType', params);
+    }
+
+    getApqTypeHistList(params) {
+        return this.doPut('apq/getApqTypeHistList', params);
+    }
+
+    getApqTypeApprGroupRelList(params) {
+        return this.doPut('apq/getApqTypeApprGroupRelList', params);
+    }
+
+    getApqTypesForReport(params) {
+        return this.doPut('apq/getApqTypesForReport', params);
+    }
+
+    printApqTrackingReport(params) {
+        return this.doPut("apq/getApqTrackingReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    updateSaveApqApprGroupRelRecord(params) {
+        return this.doPut('apq/updateSaveApqApprGroupRelRecord', params);
+    }
+
+    deleteApqTypeApprGroupRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeApprGroupRelRecord', params);
+    }
+
+    queryApqList(params) {
+        return this.doPut('apq/queryApqList', params);
+    }
+
+    saveOrUpdateAdvProductQualityModule(params) {
+        return this.doPut('saveOrUpdateAdvProductQualityModule', params);
+    }
+
+    getSecGrpToApqTypeRelList(params) {
+        return this.doPut("securityGroup/apqTypeRel/list", params);
+    }
+
+    updateSecGrpToApqTypeRel(params) {
+        return this.doPut("securityGroup/apqTypeRel/update", params);
+    }
+
+    getApqProcessReportList(params) {
+        return this.doPut('apq/getApqProcessReportList', params);
+    }
+
+    getApqTypeReportTypeRelList(params) {
+        return this.doPut('apq/getApqTypeReportTypeRelList', params);
+    }
+
+    updateSaveApqReportTypeRelRecord(params) {
+        return this.doPut('apq/updateSaveApqReportTypeRelRecord', params);
+    }
+
+    deleteApqTypeReportTypeRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeReportTypeRelRecord', params);
+    }
+
+    getApqTypeTaskPlanTempRelList(params) {
+        return this.doPut('apq/getApqTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveApqTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('apq/updateSaveApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteApqTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    getApqData(params) {
+        return this.doPut('apq/getApqData', params);
+    }
+
+    getApqAuxiliaryData(params) {
+        return this.doPut('apq/getApqAuxiliaryData', params);
+    }
+
+    getApqVoidList(params) {
+        return this.doPut('apq/getApqVoidData', params);
+    }
+
+    voidApq(params) {
+        return this.doPut('apq/voidApqDocument', params);
     }
 
     getApqProcessReportList(params) {

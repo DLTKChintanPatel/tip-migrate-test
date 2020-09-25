@@ -1,4 +1,4 @@
-// LINT_TAG 56AD9C23FB3C2EC2783AFF412DB5A6FE4EE6F384034A5DD6B3D6A3FC9B4B84A1
+// LINT_TAG 11537A9E0CDFE6E3C88DFD426BEA03C9EAAE9D6FEF0061EF81489C6F639182B5
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -2612,6 +2612,12 @@ class CorrectiveActionController extends ComponentController {
                 }
             }
         });
+    }
+
+    canEditThisRecord(record) {
+        let setup = this.domain.getCaType();
+        let currentLoginId = this.userData.loginId;
+        return !(record && setup && currentLoginId && record.caStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.caWhoResp);
     }
 }
 

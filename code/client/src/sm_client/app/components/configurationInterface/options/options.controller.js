@@ -1,4 +1,4 @@
-// LINT_TAG C960262E9C3E04093F1503DF3F00F4F6A82E5DC2A6EE87850938619A64EF50A8
+// LINT_TAG C51323E5503F62437EF12F41072A4D9D616CF51768B356BAA4C9C5FEEB651C9
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -43,6 +43,9 @@ class optionsController extends configurationInterface {
                         break;
                     case 'TIPQA':
                         this.inboundOptionsDataKey = 'THostToQAOptions.Data';
+                        break;
+                    case 'SAP':
+                        this.inboundOptionsDataKey = 'TSAPOptions.Data';
                         break;
                     default:
                         break;

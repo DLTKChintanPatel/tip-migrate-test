@@ -17,6 +17,9 @@
                 <h4>{{vm.vari[0].COMMON_CRITERIA}}</h4>
             </div>
             <div class="col-md-4 col-sm-4">
+                <div style="text-align: center; color: red;" ng-hide="vm.displayToleranceWarning != true">
+                    <h4>{{vm.vari[0].CUSTOM_DATA_NOT_DEFINED}}</h4>
+                </div>
             </div>
             <div id="buttonbar" class="col-md-4 col-sm-4">
                 <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true">

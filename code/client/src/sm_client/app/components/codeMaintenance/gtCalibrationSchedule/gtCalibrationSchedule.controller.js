@@ -1,4 +1,4 @@
-// LINT_TAG B85D63737EE64A00017357C1F34DDF5888B6206A64FF0C4DD7DC0D030CEF98D5
+// LINT_TAG D3DD651C0AD72F603AB85A9DD2DE7B4003A91EA1848B1F19FAE89C116F045C8
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -35,7 +35,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
         if (this.userData.gtData) {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
-            this.record.groupBy = "S";
+            this.record.groupBy = "N";
             this.record.reportSelection = "D";
             this.record.reportOption = "P";
             this.record.orderBy = "D";

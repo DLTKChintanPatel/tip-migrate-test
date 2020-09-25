@@ -1,4 +1,4 @@
-// LINT_TAG 60E31842EBEE048519BFD236E653019401A3B7CF3BA2531CBA38C60845C6D6B8
+// LINT_TAG 4099919AAB4573EFC89774E51BB3EEAB91A81A81CB88D4CA08271454D16C144
 'use strict';
 import $log from 'hlog';
 
@@ -473,6 +473,11 @@ class supplierQueryService {
                 "alignment": 'center',
                 "dataField": 'entidDCageCode',
                 "caption":   lang.ENTID_D_CAGE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateLastSurveyed',
+                "caption":   lang.DATE_LAST_SURVEYED
             }
         ];
         return columns;

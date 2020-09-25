@@ -18,7 +18,7 @@
                         </a>
                     </li>
                 </ul>
-                <div id="findCustomerQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findCustomerQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findCustomers()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
@@ -84,7 +84,7 @@
                         </div>
                     </div>              
                 </div>
-                <div id="findCustomerQueryResult" class="tabcontent white-bk">
+                <div id="findCustomerQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.clickCustomerOkFunction()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.customerGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                

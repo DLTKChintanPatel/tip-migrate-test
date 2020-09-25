@@ -1,8 +1,9 @@
-// LINT_TAG 39B8D1C741399A0B58EBD6F1B72CC6659BFA616362C9271449A20EF135F66FD1
+// LINT_TAG FF233E57BF60EB94BE76FA3DE6C4579FAC237DCA2250E4BCBBC1A870B578CA49
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
+import GridController, { getGridInstance, gridDeleteRow, gridDoubleClick, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../../grid/grid.controller';
 
 class TmClassSchedulingController extends ComponentController {
     constructor ( name, dataService, tmclassschedulingdomain, tmclassschedulingservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService ) {
@@ -67,6 +68,7 @@ class TmClassSchedulingController extends ComponentController {
             record.classPurpose = this.removeHeadAndBodyTagsFromHTML(record.classPurpose);
             record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
             this.convertDateBackToDbCompatible(record);
+            record.trainingClassDesc = angular.copy(record.courseDesc);
             let params = {
                 "isNew":                 this.domain.newRecord,
                 "tmClassScheduleDTO":    record,
@@ -437,6 +439,170 @@ class TmClassSchedulingController extends ComponentController {
                 this.domain.tmSetup = data.data.setup;
             }
         });
+    }
+
+    trainingClassAuditDisabled() {
+        return !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.trainingClassSn;
+    }
+
+    trainingClassAudit() {
+        this.tmTrainingClassHistInstructorMemo = "";
+        this.tmTrainingClassHistPurposeMemo = "";
+        this.instructorHistCommentsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "TM",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.instructorHistCommentsAttachSettings );
+
+        this.classPurposeHistAttachments = {
+            "isViewOnly":          true,
+            "moduleType":          "TM",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.classPurposeHistAttachments );
+
+        let params = {
+            "trainngClassSn": this.domain.currentSelectedRecord.trainingClassSn,
+            "businessUnit":   this.domain.currentSelectedRecord.businessUnit
+        };
+        this.dataService.getTmTrainingClassHist(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element("#tmSkillLevelParentWarningModal").modal("show");
+            } else {
+                this.tmTrainingClassHistList = data.data.classHist;
+                this.tmTrainingClassAuditContainer = "tmTrainingClassAuditContainer";
+                this.tmTrainingClassAuditGridConfig = this.getTrainingClassAuditGridConfig();
+                angular.element("#tmTrainingClassAudit").modal("show");
+            }
+        });
+    }
+
+    getTrainingClassAuditGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.tmClassSchedulingService.getClassAuditColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 250;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let dataGrid = getGridInstance( this.tmTrainingClassAuditContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.setAuditMemo(e.component.getSelectedRowsData( 0 )[0]);
+            } else {
+                this.setAuditMemo( e.component.getSelectedRowsData( 0 ) );
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            this.setAuditMemo( e.data );
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        return gridConfig;
+    }
+
+    setAuditMemo(record) {
+        this.classPurposeHistAttachments.attachmentGrp = record.attachmentGrp;
+        this.instructorHistCommentsAttachSettings.attachmentGrp = record.attachmentGrp2;
+        if (record.tiMtsn && record.tiMtsn != 0) {
+            let params = {
+                "moduleType":   "TM",
+                "rStatus":      "A",
+                "mtsn":         record.tiMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            this.tmClassSchedulingService.getMemoText( params ).then( data => {
+                if ( data.message ) {
+                    if ( this.vari[0][data.message] ) {
+                        this.warningMessage = this.vari[0][data.message];
+                    } else {
+                        this.warningMessage = data.message;
+                    }
+                    angular.element( '#tmSkillLevelParentWarningModal' ).modal( 'show' );
+                } else {
+                    this.tmTrainingClassHistInstructorMemo = data.text;
+                }
+            } );
+        } else {
+            this.tmTrainingClassHistInstructorMemo = "";
+        }
+        if (record.tcMtsn && record.tcMtsn != 0) {
+            let params = {
+                "moduleType":   "TM",
+                "rStatus":      "A",
+                "mtsn":         record.tcMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            this.tmClassSchedulingService.getMemoText( params ).then( data => {
+                if ( data.message ) {
+                    if ( this.vari[0][data.message] ) {
+                        this.warningMessage = this.vari[0][data.message];
+                    } else {
+                        this.warningMessage = data.message;
+                    }
+                    angular.element( '#tmSkillLevelParentWarningModal' ).modal( 'show' );
+                } else {
+                    this.tmTrainingClassHistPurposeMemo = data.text;
+                }
+            } );
+        } else {
+            this.tmTrainingClassHistPurposeMemo = "";
+        }
+    }
+
+    getEditorConfigForRemarksHist() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.tmTrainingClassHistInstructorMemo',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForClassPurposeHist() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.tmTrainingClassHistPurposeMemo',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

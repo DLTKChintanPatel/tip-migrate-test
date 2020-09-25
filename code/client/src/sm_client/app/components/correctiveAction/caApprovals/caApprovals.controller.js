@@ -1,4 +1,4 @@
-// LINT_TAG A5BAF158BDE82F9446BF01791D14DD269890C993571E41813C335A00C2E96325
+// LINT_TAG 536523AEC0C28848525EF273F35E648037901DC110C48135E6A6FE0D32AB4D15
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -44,6 +44,8 @@ class CaApprovalsController extends CorrectiveActionController {
                 self.caApprovalsGridConfig = self.getApprovalsGridConfig( self.vari );
             } );
         }
+
+        this.getHistory();
 
         this.commentsAttachSettings = {
             "isViewOnly":          true,
@@ -187,6 +189,28 @@ class CaApprovalsController extends CorrectiveActionController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            let selectedRow = e.component.getSelectedRowsData()[0];
+            this.commentsReadOnly = selectedRow.revision != this.curruntRevision;
+            if (!this.commentsReadOnly) {
+                this.caData.currentDescriptionText = this.caData.descriptionText;
+                this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
+            } else {
+                for (let item of this.correctHistList) {
+                    if (selectedRow.revision == item.caRev) {
+                        this.commentsAttachSettings.attachmentGrp = item.attachGrpAppr;
+                        let descriptionMemoReqDto = {
+                            "moduleType":   "CA",
+                            "rStatus":      "A",
+                            "mtsn":         item.approvalMtsn ? item.approvalMtsn : 0,
+                            "businessUnit": item.businessUnit
+                        };
+                        this.caApprovalsService.getMemoText( descriptionMemoReqDto ).then( data => {
+                            this.caData.currentDescriptionText = data.text;
+                        } );
+                        break;
+                    }
+                }
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -786,6 +810,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 this.domain.setCaRecord( data.caRecord );
                 super.unlockCa( this.caRecord.casn );
                 angular.element( '#approvalCommentsModel' ).modal( 'hide' );
+                this.caData.currentDescriptionText = this.caData.descriptionText;
             } );
     }
 
@@ -935,6 +960,29 @@ class CaApprovalsController extends CorrectiveActionController {
         angular.element( '#warningMessCaAppr' ).modal( 'show' );
     }
 
+    getHistory () {
+        if ( this.domain.selectedListRow ) {
+            let params = {
+                "casn":         this.domain.selectedListRow.casn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getCorrectHistList( params ).then(result => result.data).then( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( "#warningMessCaAction" ).modal( "show" );
+                } else {
+                    if ( data.correctHistList ) {
+                        this.correctHistList = data.correctHistList;
+                    } else {
+                        this.correctHistList = [];
+                    }
+                }
+            });
+        } else {
+            this.correctHistList = [];
+        }
+    }
+
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
@@ -950,7 +998,7 @@ class CaApprovalsController extends CorrectiveActionController {
         };
         editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
-            "value":    'vm.caData.descriptionText',
+            "value":    'vm.caData.currentDescriptionText',
             "readOnly": 'true',
             "disabled": 'false'
         };
@@ -970,11 +1018,12 @@ class CaApprovalsController extends CorrectiveActionController {
 
             });
         };
+        this.curruntRevision;
         editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {
             "value":    'vm.caData.descriptionText',
-            "readOnly": 'false',
-            "disabled": 'false'
+            "readOnly": 'vm.commentsReadOnly',
+            "disabled": 'vm.commentsReadOnly'
         };
         return editorConfig;
     }

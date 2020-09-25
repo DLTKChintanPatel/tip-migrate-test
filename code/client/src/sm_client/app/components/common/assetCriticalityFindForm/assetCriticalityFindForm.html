@@ -8,19 +8,19 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findassetCriticalityQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findassetCriticalityQuery')">
-                        <a id="assetCriticalityQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
+                        <a id="assetCriticalityQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel "
                             aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findassetCriticalityQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findassetCriticalityQueryResult')">
-                        <a id="findassetCriticalityList" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
+                        <a id="findassetCriticalityList" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel "
                             aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findassetCriticalityQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findassetCriticalityQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findassetCriticalityCodes()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR
@@ -49,7 +49,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="findassetCriticalityQueryResult" class="tabcontent white-bk">
+                <div id="findassetCriticalityQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.clickassetCriticalityOkFunction()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal"

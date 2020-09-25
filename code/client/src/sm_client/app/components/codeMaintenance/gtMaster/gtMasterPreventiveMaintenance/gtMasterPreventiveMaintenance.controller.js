@@ -1,4 +1,4 @@
-// LINT_TAG 69B006384827B9C37092FEF466786A1B356EF21B6BD59F5D947254F8CBAAA9FD
+// LINT_TAG 88D0E40F264474999ACEB0B11266D28E8474334A66778F7D2445861B8E3B1A40
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -507,6 +507,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             } else if (e.dataField == "intervalsQtyToDate") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.intervalsQtyToDate = args.value;
+                    e.row.data.pmIntervalsDue = args.value + e.row.data.pmIntervalFrequency;
                     self.dataModified();
                 };
             } else if (e.dataField == "pmLastIntervalCompleted") {
@@ -517,7 +518,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             } else if (e.dataField == "pmIntervalFrequency") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.pmIntervalFrequency = args.value;
-                    e.row.data.pmIntervalsDue = args.value;
+                    e.row.data.pmIntervalsDue = args.value + e.row.data.intervalsQtyToDate;
                     self.dataModified();
                 };
             } else if (e.dataField == "pmIntervalsDue") {

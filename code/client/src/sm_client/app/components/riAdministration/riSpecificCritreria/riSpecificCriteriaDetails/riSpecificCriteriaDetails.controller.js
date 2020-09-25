@@ -1438,7 +1438,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     disableCustomFunction() {
-        return this.critRecord ? this.critRecord.toleranceType == 'C' ? (this.rispecificcriteriadomain.saveDataDisable ? false : true) : true : true;
+        return this.critRecord ? this.critRecord.toleranceType == 'C' ?  (this.isScreenReadOnly  ? true : false) : true : true;
     }
 
     initializeCustomDataVariables() {
@@ -1770,6 +1770,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "appliesToCH":        'F',
             "appliesToRI":        'T',
             "appliesToIP":        'F',
+            "appliesToSR":        'F',
             "dataCaptureLevel":   'O'
         };
     }

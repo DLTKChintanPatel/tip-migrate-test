@@ -1,4 +1,4 @@
-// LINT_TAG D8CC3E599692DB89129AF2C619F89F186E2D9DF02C2D16DD2665C0F5010AC751
+// LINT_TAG A68592FE4FA1EA8CC6CBD5F5077656DAD394E6FD7BE997B27D05C1D12EFE3A7B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -29,6 +29,20 @@ class IpTypeParamsController extends ComponentController {
         }, {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
+        } ];
+
+        this.validateOptions = [ {
+            "id":   'O',
+            "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
+        }, {
+            "id":   'L',
+            "name": this.vari[0].L_TO_TURN_LOOKUPS_ON
+        }, {
+            "id":   'V',
+            "name": this.vari[0].V_TO_TURN_VALIDATIONS_ON
+        }, {
+            "id":   'N',
+            "name": this.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
         } ];
 
         let self = this;
@@ -247,7 +261,11 @@ class IpTypeParamsController extends ComponentController {
                 if (params.isUpdating || params.isCreating) {
                     this.ipTypeParamsScope.$broadcast( 'SAVE_CONFIGURATION' );
                     if (this.$state.current.name.includes('iptypeparamsuiconfig')) {
-                        this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification' } );
+                        if (this.$state.current.name.includes('iptypeparamsuiconfig.ipinspectidentuiconfigidentification')) {
+                            this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification' } );
+                        } else if (this.$state.current.name.includes('iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate')) {
+                            this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate' } );
+                        }
                     }
                 }
             }
@@ -369,6 +387,7 @@ class IpTypeParamsController extends ComponentController {
         this.domain.selectedListRow.noCritCmnt2 = "Please contact your Supervisor";
         this.domain.selectedListRow.statusRequried = "T";
         this.domain.selectedListRow.critRmrkHeaderToNc = "T";
+        this.domain.selectedListRow.gageValidate = "O";
         $( "#ipTypeComments" ).html( "" );
         $( "#reportHeaderComments" ).html( "" );
         $( "#reportFooterComments" ).html( "" );

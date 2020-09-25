@@ -1,4 +1,4 @@
-// LINT_TAG 52B480D65F8FE032D3C7AC2D19BAA096F29C36D89C7D8EA7BE6C9789DB5D37AB
+// LINT_TAG 5211D949CF5D06FFED0F1CD6441A34AC9F1E54B170CAAE327275842ADEDB178
 'use strict';
 import $log from 'hlog';
 
@@ -503,7 +503,7 @@ class ipInspectInspectService {
                 "dataField":    'operationStatus',
                 "caption":      lang.CRITERIA_STATUS,
                 "cellTemplate": function (container, options) {
-                    if (options.data && (options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
+                    if (options.data && (options.data.attribute || options.data.dataCollection || options.data.dateCapture || (options.data.measure !== null && options.data.measure !== undefined))) {
                         container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
                     } else {
                         container[0].innerText = '';
@@ -523,6 +523,30 @@ class ipInspectInspectService {
                         container[0].innerText = '';
                     }
                 }
+            },
+            {
+                "id":           'dataCollection',
+                "alignment":    'center',
+                "dataField":    'dataCollection',
+                "caption":      lang.DATA_COLLECTION,
+                "cellTemplate": function (container, options) {
+                    container[0].innerText = options.data.dataCollection;
+                    if (options.data.measurementType == 'V'
+                            && options.data.toleranceType == 'A'
+                            && options.data.validateAlphanumVal == 'T'
+                            && options.data.dataCollection
+                            && options.data.alphaNumericTarget
+                            && options.data.dataCollection != options.data.alphaNumericTarget) {
+                        container.css('background-color', 'red');
+                    }
+                }
+            },
+            {
+                "id":        'dateCapture',
+                "alignment": 'center',
+                "dataField": 'dateCapture',
+                "dataType":  'date',
+                "caption":   lang.DATE_CAPTURE
             },
             // {
             //     alignment: "center",

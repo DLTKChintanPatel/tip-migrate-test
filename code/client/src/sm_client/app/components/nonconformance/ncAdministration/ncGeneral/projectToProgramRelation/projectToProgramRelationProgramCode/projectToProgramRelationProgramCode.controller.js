@@ -1,9 +1,10 @@
-// LINT_TAG 44E36572C4F73CD3E2A930DA910000BFC62427FB7584712C9DA5D4DB1BD1AF95
+// LINT_TAG 6594B6FCA0FF7D7EA1EA220E3FA684463166D09D0C844BCD474212B52A126C07
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
 import { openProgramFindForm } from '../../../../../common/programFindForm/programFindForm.controller';
 import GridController from '../../../../../grid/grid.controller';
+import lodash from 'lodash';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 
 class projectToProgramRelationProgramCodeController extends projectToProgramRelationController {
@@ -22,6 +23,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         this.oldRecord = {};
         this.gridListContainer = this.enums.MD_PROJECT_CODE_TO_PROGRAM_RELATION_GRID_CONTAINER;
         this.gridListConfig = this.getListGridConfigs();
+        this.getProgramCodeList();
 
         if (this.domain.projectProgramData && this.domain.projectProgramData.length > 0 && this.domain.selectedProject.project == this.domain.projectProgramData[0].project) {
             this.projectToProgramRelationGridData = this.domain.projectProgramData;
@@ -175,7 +177,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
     }
 
     getListGridConfigs() {
-        var self = this;
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = self.projectToProgramRelationProgramCodeService.getListGridColumns(this.vari[0], this.userData);
         gridConfig.columnAutoWidth = true;
@@ -186,8 +188,8 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            let dataGrid = getGridInstance(self.gridListContainer);
-            var keys = e.component.getSelectedRowKeys();
+            let dataGrid = e.component;
+            var keys = dataGrid.getSelectedRowKeys();
             let lastSelectedRow = self.selectedRelation;
             if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                 e.component.selectRowsByIndexes(0);
@@ -222,15 +224,67 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                 e.component.columnOption("programCode", "allowEditing", true);
             }
             if (self.relationDataEdited == false) {
+                let idx = self.projectToProgramRelationGridData.indexOf(e.data);
+                e.component.selectRowsByIndexes(idx);
                 self.selectedRelationCopy = angular.copy(e.data);
             } else {
                 e.cancel = true;
             }
         };
 
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+
+            e.editorOptions.onKeyDown = (f) => {
+                if (e.dataField == "programCode") {
+                    if (f.jQueryEvent.keyCode == 13 || f.jQueryEvent.keyCode == 9) {
+                        $log.info('onKeyDown', f);
+                        let programCode = f.event.target.value.toUpperCase();
+                        let programObj = self.programCodeList.find(item => {
+                            if (item.programCode === programCode) {
+                                return item;
+                            }
+                        });
+                        if (programObj) {
+                            self.selectedRelation.programCode = programObj.programCode;
+                            self.selectedRelation.programDesc = programObj.programDesc;
+                            self.selectedRelation.whoModified = this.userData.loginId;
+                            self.selectedRelation.dataModified = new Date();
+                            self.selectedRelation.origBusinessUnit = programObj.businessUnit;
+                        } else {
+                            self.selectedRelation.programDesc = '';
+                        }
+                        e.component.refresh();
+                    }
+                }
+            };
+
+            e.editorOptions.onValueChanged = function (args) {
+                $log.info('onValueChanged', args);
+                if (e.dataField == "programCode") {
+                    let programCode = f.event.target.value.toUpperCase();
+                    let programObj = self.programCodeList.find(item => {
+                        if (item.programCode === programCode) {
+                            return item;
+                        }
+                    });
+                    if (programObj) {
+                        self.selectedRelation.programCode = programObj.programCode;
+                        self.selectedRelation.programDesc = programObj.programDesc;
+                        self.selectedRelation.whoModified = this.userData.loginId;
+                        self.selectedRelation.dataModified = new Date();
+                        self.selectedRelation.origBusinessUnit = programObj.businessUnit;
+                    } else {
+                        self.selectedRelation.programDesc = '';
+                    }
+                    e.component.refresh();
+                }
+            };
+        };
+
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            var index = self.projectToProgramRelationGridData.indexOf(e.data);
+            //var index = self.projectToProgramRelationGridData.indexOf(e.data);
             if (self.relationDataEdited == true && e.data != self.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -269,8 +323,45 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    let programCode = e.value ? e.value.toUpperCase() : '';
+                                    options.setValue(programCode);
+                                    let programObj = self.programCodeList.find(item => {
+                                        if (item.programCode === programCode) {
+                                            return item;
+                                        }
+                                    });
+                                    if (programObj) {
+                                        options.data.programCode = programObj.programCode;
+                                        options.data.programDesc = programObj.programDesc;
+                                        options.data.whoModified = self.userData.loginId;
+                                        options.data.dataModified = new Date();
+                                        options.data.origBusinessUnit = programObj.businessUnit;
+                                    } else {
+                                        options.data.programDesc = '';
+                                    }
                                     self.relationDataEdited = true;
+                                },
+                                "onKeyDown": (e) => {
+                                    if (e.event.keyCode == 9 || e.event.keyCode == 13) {
+                                        let programCode = lodash.get(e, 'event.target.value');
+                                        options.setValue(programCode ? programCode.toUpperCase() : null);
+
+                                        let programObj = self.programCodeList.find(item => {
+                                            if (item.programCode === programCode) {
+                                                return item;
+                                            }
+                                        });
+                                        if (programObj) {
+                                            options.data.programCode = programObj.programCode;
+                                            options.data.programDesc = programObj.programDesc;
+                                            options.data.whoModified = self.userData.loginId;
+                                            options.data.dataModified = new Date();
+                                            options.data.origBusinessUnit = programObj.businessUnit;
+                                        } else {
+                                            options.data.programDesc = '';
+                                        }
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
@@ -290,19 +381,6 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                 }
             });
         };
-
-        gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
-
-            // if (e.dataField == "programCode") {
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info('onValueChanged', args);
-            //         e.row.data.programCode = args.value;
-            //         self.relationDataEdited = true;
-            //     };
-            // }
-        };
-
         return gridConfig;
     }
 
@@ -340,7 +418,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
             this.ProgramGridkey.programDesc = data[0].programDesc;
             this.ProgramGridkey.whoModified = this.userData.loginId;
             this.ProgramGridkey.dateRevised = this.getCurrentDate();
-            this.ProgramGridkey.businessUnit = data[0].businessUnit;
+            this.ProgramGridkey.businessUnit = this.userData.businessUnit;
             this.ProgramGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
         }
@@ -434,6 +512,19 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
+    }
+
+    getProgramCodeList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getProgramCodeList(params).then(data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.programCodeList = data.data.programCodes;
+            }
+        });
     }
 }
 

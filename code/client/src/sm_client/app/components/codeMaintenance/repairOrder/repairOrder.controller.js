@@ -1,4 +1,4 @@
-// LINT_TAG 51759AD0A0C5462C7487DF74CED547F59AA8020BA48FC5BB4BC1D2BA25695CFB
+// LINT_TAG 542FF2DF9AC9BAFA4B10FBA5C1B4C316CDC30F03720707E88852A04CA587ED19
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -37,6 +37,8 @@ class RepairOrderController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
+
+        this.validateUnAuthorizedAccess("MDfrmRepairOrders953", "NOT_AUTHORIZED");
     }
 
     triggerSave() {

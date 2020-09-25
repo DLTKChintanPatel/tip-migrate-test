@@ -9,6 +9,7 @@ import { openWorkOrderOperationStepsFindForm } from "../../../common/workOrderOp
 import { openPartNumberFindForm } from "../../../common/partNumberFindForm/partNumberFindForm.controller";
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 // import { openUidForm } from '../../../common/uidForm/uidForm.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class TetsInspectionCreateController extends TestInspectController {
     constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
@@ -1519,7 +1520,7 @@ class TetsInspectionCreateController extends TestInspectController {
 
         if (dupExits) {
             validation.validated = false;
-            validation.message = "The Tool " + toolNum + ", has already been entered.";
+            validation.message = "The Asset Number " + toolNum + ", has already been entered.";
             validation.askToContinue = false;
             validation.toolNumDesc = "";
             deferred.resolve(validation);
@@ -1529,6 +1530,20 @@ class TetsInspectionCreateController extends TestInspectController {
             });
         }
         return deferred.promise;
+    }
+
+    openAssetNumberFindForm() {
+        if (!this.toolNumEntry.toolBeingValidated) {
+            angular.element('#assetNumberQuery').modal('show');
+            openAssetNumberFindForm(this, false, null, null);
+        }
+    }
+
+    assetNumberFindFormGridClickOK(dataList, multiple) {
+        if (dataList && dataList.length > 0) {
+            this.toolNumEntry.toolNum = dataList[0].toolNum;
+        }
+        angular.element('#assetNumberQuery').modal('hide');
     }
 
     doToolValidation(toolNum, gageValidate) {

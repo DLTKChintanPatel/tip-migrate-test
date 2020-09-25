@@ -1,4 +1,4 @@
-// LINT_TAG A3C34963C5AF724C46BBF539F441F1EF53AB3FCDDEBA63DCAA4E9728C910B901
+// LINT_TAG D4EEFB9BDBA59C0DF7D24BBC17DF6C8FD4AC66602C37B08E090DC86F882A27A1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -290,6 +290,7 @@ class AlternatePartFindFormController {
 
     alternatePartGridClickOK() {
         parentScope.alternatePartGridClickOK(this.alternatePartRowData);
+        angular.element('#alternatePartQuery').modal('hide');
     }
 
     alternatePartGridClickCancel() {

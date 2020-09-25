@@ -1,4 +1,4 @@
-// LINT_TAG F3068D5B8C64680654B4235A90279181C3F89ABE12FBD7C12F4BE8E7DBAE6DFA
+// LINT_TAG BCA8D768284502B56ABAA38673945C408FA8B4D5FDFD4318A4113BEA214A1C24
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2060,6 +2060,9 @@ class ncDiscrepancyController extends NonconformanceController {
                                 this.processToNextStatus(isAutoClose);
                             }
                         });
+                    } else if (data.message && data.message.includes(self.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                        self.warningMessage = data.message;
+                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                     } else {
                         self.warningMessage = self.vari[0][data.message];
                         if ( !self.warningMessage ) {
@@ -2762,6 +2765,10 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.creatingNC = true;
                         this.clickAdd();
                     }
+                }
+
+                if (!this.canEditThisRecord(this.ncRecord)) {
+                    this.setScreenViewOnly(false);
                 }
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {

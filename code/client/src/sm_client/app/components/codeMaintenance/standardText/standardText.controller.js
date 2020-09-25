@@ -1,4 +1,4 @@
-// LINT_TAG 27C55AD89BE497B69D0D641024F5619B734BF5028D6C81F2E04E0859FF21BEC7
+// LINT_TAG ACE0261D863B1AF01A6AF81B491B03B48479DB995CEC36E0DDFA161A22CC8CF2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -46,6 +46,7 @@ class StandardTextController extends ComponentController {
     }
 
     setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmStandardText953", "NOT_AUTHORIZED");
         if (this.domain && this.domain.currentSelectedRecord && this.userData.menuAccessMap.MDfrmStandardText953 && this.userData.menuAccessMap.MDfrmStandardText953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {

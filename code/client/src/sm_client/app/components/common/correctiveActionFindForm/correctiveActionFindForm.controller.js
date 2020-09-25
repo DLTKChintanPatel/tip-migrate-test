@@ -1,4 +1,4 @@
-// LINT_TAG 6EA0FEA742D156F131DEAA9FDA3D22A8DF740064C1E3B58CB64F1F01EF05CA09
+// LINT_TAG AAAA2424472E4780733318AE03BAE658D3907D549E5DCE1ADA26181CCBA316ED
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -261,6 +261,7 @@ class CorrectiveActionFindFormController {
 
     correctiveActionGridClickOK() {
         parentScope.correctiveActionFindFormGridClickOK(this.correctiveActionRowData);
+        angular.element('#correctiveActionQuery').modal('hide');
     }
 
     correctiveActionGridClickCancel() {
@@ -334,6 +335,7 @@ class CorrectiveActionFindFormController {
 
     partNumberFindFormGridClickOK(rows) {
         this.findForm.partNumber = this.singleValueFromArray(rows, 'partNumber');
+        this.findForm.partCriticalityCode = this.singleValueFromArray(rows, 'partCriticalityCode');
         this.handleOK('partNumberQuery');
     }
 

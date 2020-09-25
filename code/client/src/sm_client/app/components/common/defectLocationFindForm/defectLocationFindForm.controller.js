@@ -1,4 +1,4 @@
-// LINT_TAG 27A06E5EC191289BCB9BE29C0159DC0897D28425E97658050D6C25386592BA
+// LINT_TAG E30B8C13E25D5499401C59D306FCF961FA0E512C6A771C818531A32B5D3119EB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -132,6 +132,7 @@ class DefectLocationFindFormController {
             let getSelectedRowsData = gridGetSelectedRowKeys(this.defectLocationListGridContainer);
             parentScope.defectLocationFindFormGridMutipleClickOK(getSelectedRowsData);
         }
+        angular.element('#defectLocationQuery').modal('hide');
     }
 
     defectLocationGridClickCancel() {

@@ -1,4 +1,4 @@
-// LINT_TAG 4757D50654F7BA53E9D4E64D6D9977FBF7DD1ECDDF73BE3063A22208FE589105
+// LINT_TAG 21FE9680BC28A2EA2E76DF510F3BD9084EB790869317B7DAB5553C26A2DE5151
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -38,13 +38,13 @@ class WOQueryController extends MasterDataController {
         this.toggleBtn = this.vari[0].CLEAR;
 
         //Bring this access code from mdWorkOrder.controller.js and done some refactor.
-        this.domain.screenIsViewOnly = false;
-        if ( !this.userData.menuAccessMap.MDfrmWorkOrder953 ) {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-            this.$state.go( 'error', { "data": this.warningMessage } );
-        } else if ( this.userData.menuAccessMap.MDfrmWorkOrder953.accessType == "V" || !this.userData.menuAccessMap.MDfrmWorkOrder953.accessType ) {
-            this.domain.screenIsViewOnly = true;
-        }
+        // this.domain.screenIsViewOnly = false;
+        // if ( !this.userData.menuAccessMap.MDfrmWorkOrder953 ) {
+        //     this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
+        //     this.$state.go( 'error', { "data": this.warningMessage } );
+        // } else if ( this.userData.menuAccessMap.MDfrmWorkOrder953.accessType == "V" || !this.userData.menuAccessMap.MDfrmWorkOrder953.accessType ) {
+        //     this.domain.screenIsViewOnly = true;
+        // }
 
         this.domain.fromSfeWoPriorty = false;
         this.domain.isReadOnlyFromSfeWoPriority = true;

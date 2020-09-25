@@ -1,0 +1,124 @@
+// LINT_TAG F1AB286808F675F9C159441C433932FE3ED1C9787C0A68BEE56843AD4CE7B475
+'use strict';
+import $log from 'hlog';
+import MDTaskCodeController from '../mdTaskCode.controller'
+import GridController from './../../../grid/grid.controller';
+import { 
+    getGridInstance, 
+    getToolBarConfig,
+    initGridStateStoring,
+    gridDoubleClick 
+} from './../../../grid/grid.controller';
+
+class MDTaskCodeListController extends MDTaskCodeController {
+    constructor(mdTaskCodeListService, dataService, $state, mdTaskCodeDomain, $stateParams, $q, $scope, $timeout, $location, mdTaskCodeService, messageDialogBoxService) {
+        super('mdTaskCodeList', dataService, mdTaskCodeDomain, mdTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        this.scope = $scope;
+        this.location = $location;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
+        this.mdTaskCodeListService = mdTaskCodeListService;
+        this.parentScope = $scope.$parent.$parent.vm;
+
+        this.taskCodeGridContainer = this.enums.TASK_CODE_GRID_CONTAINER;
+        this.taskCodeGridGenericName = this.enums.TASK_CODE_GRID_GENERIC_NAME;
+
+        let self = this;
+
+        $scope.$on('RECORD_CHANGED', function (event, arg) {
+            self.changeSelectedRow();
+        });
+        this.domain.createMapSource();
+        this.loadData();
+    } 
+
+    loadData(){
+        this.taskCodeGridConfig = this.getListGridConfigs(this);
+    }
+
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.taskCodeGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    getListGridConfigs(self){
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.mdTaskCodeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        };
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.taskCodeGridContainer);
+
+            if (this.domain.originalGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.taskCodeRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.taskCodeRowData) {
+                        this.domain.currentSelectedRecord = self.taskCodeRowData
+                    }
+                } else if (lastSelectedRow) {
+                    this.changeSelectedRow();
+                }
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.originalGridDataResults = self.domain.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.originalGridDataResults = items;
+                            if (!self.domain.firstLoad) {
+                                self.domain.currentRecordIndex = 0;
+                                self.setRecord(self.domain.originalGridDataResults[self.domain.currentRecordIndex]);
+                                self.changeSelectedRow();
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
+                }
+            }
+            this.setAccess();
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.taskCodeGridContainer, self.taskCodeGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.taskCodeGridContainer, self.taskCodeGridGenericName, self.gridConfigList, self.vari[0]);
+        };
+        gridConfig.onRowClick = (e) => {
+            if (gridDoubleClick(e)) {
+                this.$state.go('app.codemaintenance.mdtaskcode.mdtaskcodeformview');
+            } else {
+                this.domain.currentSelectedRecord = e.data
+                this.setAccess();
+                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
+                this.changeSelectedRow();
+            }
+        };
+
+        return gridConfig;
+    }
+}
+
+export default MDTaskCodeListController;

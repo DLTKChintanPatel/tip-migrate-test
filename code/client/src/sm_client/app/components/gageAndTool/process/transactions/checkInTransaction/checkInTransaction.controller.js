@@ -1,4 +1,4 @@
-// LINT_TAG C495845FDE46F0810770CC987B020A29EC3AC91026A7C021649BA4F10D416F4C
+// LINT_TAG 790183DEF9654FF98FA188143B1F9FA81F3D5C95B445E7CDBE404BAD93B1DF86
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -848,13 +848,14 @@ class CheckInTransactionController extends ComponentController {
 
     getGtData() {
         let gtData = {
-            "gtype":     this.userData.gtData.gtype,
-            "stockRoom": this.userData.gtData.stockRoom,
-            "readOnly":  true
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "stockRoomList": this.userData.gtData.stockRoomList,
+            "readOnly":      true
         };
         if (this.domain.screenName == "TransferIn") {
             gtData.isForTransfer = true;
-            gtData.readOnly = false;
+            // gtData.readOnly = false;
         }
         return gtData;
     }

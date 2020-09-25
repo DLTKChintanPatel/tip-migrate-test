@@ -4,6 +4,17 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].RI_NC_HISTORY}}</h5>
+                <div ng-if="vm.showLimitedRecord" class="row">
+                    <div class="col-xs-9 col-md-9 col-lg-9">
+                        <label>{{vm.vari[0].OPEN_CLOSED_HISTORY_RECORDS}} </label>
+                    </div>
+                    <div class="col-xs-3 col-md-3 col-lg-3">
+                        <button type="button" class="btn-sm btn-primary pull-right" ng-click="vm.getAllHistory()" data-dismiss="modal" ng-disable="false">{{vm.vari[0].ALL_HISTORY}}</button>
+                    </div>
+                </div>
+                <div ng-if="!vm.showLimitedRecord" style="display: inline-block" class="pull-right">
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.getLimitedHistory()" data-dismiss="modal" ng-disable="false">{{vm.vari[0].LIMIT_HISTORY}}</button>
+                </div>
             </div>
             <div class="modal-body">
                 <div class="row" ng-if="vm.domain.riSetup.dispRiNcBthHst == 'R' || vm.domain.riSetup.dispRiNcBthHst == 'B'">

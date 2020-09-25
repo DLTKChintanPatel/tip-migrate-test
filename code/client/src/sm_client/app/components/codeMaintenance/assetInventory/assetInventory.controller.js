@@ -1,4 +1,4 @@
-// LINT_TAG 18EFD9E94FC67C2870924D46E5C1C84CD7681B73372542A7798F76B9028FC107
+// LINT_TAG 8C3957086C614A472F4758F7178565C6C0A2E6204B0691D1FBEF62B977CF333A
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -162,8 +162,14 @@ class AssetInventoryController extends CodeMaintenanceController {
     // }
 
     openToolNumberFindForm() {
-        angular.element('#assetNumberQuery').modal('show');
-        openAssetNumberFindForm(this);
+        angular.element("#assetNumberQuery").modal("show");
+        let gtData = {
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "stockRoomList": this.userData.gtData.stockRoomList,
+            "readOnly":      true
+        };
+        openAssetNumberFindForm(this, false, gtData, null);
     }
 
     assetNumberFindFormGridClickOK(rows) {

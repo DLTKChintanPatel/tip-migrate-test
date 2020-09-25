@@ -1,4 +1,4 @@
-// LINT_TAG F70349DFDE9B04493FE6A15D08FFE568EB215089648ED1AC854E952DEBF150A9
+// LINT_TAG 900F09D86225B2D9948A13B0B7C69C8EFD0800C7485787EA7BD3276F05A9D27
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -49,21 +49,23 @@ class BidCalculatorService {
             "partNumber":         pn,
             "businessUnit":       userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit
-        }; 
+        };
         return this.dataService.getPartInfo(params).then(result => result.data);
     }
 
     getGridColumns(lang) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'supplierId',
-                "caption":   lang.SUPPLIER
+                "alignment":    'center',
+                "dataField":    'supplierId',
+                "caption":      lang.SUPPLIER,
+                "allowEditing": false,
             },
             {
-                "alignment": 'center',
-                "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE
+                "alignment":    'center',
+                "dataField":    'siteCode',
+                "caption":      lang.SITE_CODE,
+                "allowEditing": false,
             },
             {
                 "alignment":    'center',

@@ -62,7 +62,7 @@
                             <label for="cb1">{{vm.lang[vm.qbContext.addCol.showLine.display]}}</label>
                         </div>
                         <div style="display:inline-block" ng-if="vm.qbContext.addCol.showTrace.display">
-                            <input id="cb2" type="checkbox" ng-model="vm.qbContext.addCol.showTrace.val" ng-disabled="!vm.qbContext.addCol.showLine.val" />
+                            <input id="cb2" type="checkbox" ng-model="vm.qbContext.addCol.showTrace.val" ng-disabled="vm.qbContext.addCol.showLine && !vm.qbContext.addCol.showLine.val" />
                             <label for="cb2">{{vm.lang[vm.qbContext.addCol.showTrace.display]}}</label>
                         </div>
                         <div style="display:inline-block" ng-if="vm.qbContext.addCol.limitToLevelOne.display">
@@ -231,6 +231,7 @@
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.workOrder"></tipworkorderfindform>
 <tipdmcategoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.dmCategory"></tipdmcategoryfindform>
 <tipkeywordfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.keyword"></tipkeywordfindform>
+<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.productSubGroup"></tipproductsubgroupfindform>
 
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">

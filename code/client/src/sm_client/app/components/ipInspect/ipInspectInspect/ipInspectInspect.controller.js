@@ -1,4 +1,4 @@
-// LINT_TAG 526E667961A740149E60DC92B97ADCD53F888AFDFB044E60F15BFAF925E49077
+// LINT_TAG BD1FF4B732AD4011BCFC2AC9B3849DE64FFDDB0CCC2A508C741EFB2C2DDE0CE0
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -502,6 +502,32 @@ class IpInspectInspectController extends IpInspectController {
                         self.calculatePassFailQty(e.row.data);
                     }
 
+                    if ( e.dataField == "dateCapture" ) {
+                        $log.info( 'onValueChanged', args );
+                        if ( e.row.data.measurementType != 'V' || e.row.data.toleranceType != 'K' ) {
+                            e.cancel = true;
+                        }
+                        e.row.data.dateCapture = args.value;
+                        if ( args.value != args.previousValue ) {
+                            self.setHasChanged();
+                            self.dataModified();
+                        }
+                        self.calculatePassFailQty(e.row.data);
+                    }
+
+                    if ( e.dataField == "dataCollection" ) {
+                        $log.info( 'onValueChanged', args );
+                        if ( e.row.data.measurementType != 'V' || e.row.data.toleranceType != 'A' ) {
+                            e.cancel = true;
+                        }
+                        e.row.data.dataCollection = args.value;
+                        if ( args.value != args.previousValue ) {
+                            self.setHasChanged();
+                            self.dataModified();
+                        }
+                        self.calculatePassFailQty(e.row.data);
+                    }
+
                     if ( e.dataField == "passQty" ) {
                         $log.info( 'onValueChanged', args );
                         e.row.data.passQty = args.value;
@@ -567,11 +593,19 @@ class IpInspectInspectController extends IpInspectController {
                 if ( e.data.measurementType === 'A' ) {
                     e.cancel = true;
                 }
-                if (e.data.measurementType === 'V' && e.data.toleranceType === 'C') {
+                if (e.data.measurementType === 'V' && (e.data.toleranceType === 'C' || e.data.toleranceType == 'A' || e.data.toleranceType == 'K')) {
                     e.cancel = true;
                 }
             } else if ( e.column.dataField == "attribute" ) {
                 if ( e.data.measurementType === 'V' ) {
+                    e.cancel = true;
+                }
+            } else if ( e.column.dataField == 'dataCollection' ) {
+                if (e.data.measurementType != 'V' || e.data.toleranceType != 'A') {
+                    e.cancel = true;
+                }
+            } else if ( e.column.dataField == 'dateCapture' ) {
+                if (e.data.measurementType != 'V' || e.data.toleranceType != 'K') {
                     e.cancel = true;
                 }
             } else if (e.column.dataField === 'passQty' || e.column.dataField === 'failQty') {
@@ -1589,7 +1623,7 @@ class IpInspectInspectController extends IpInspectController {
             this.focusId = "txtToolNumber";
             if ( !validation.validated ) {
                 this.toolNumEntry.toolBeingValidated = false;
-                let warningMessage = validation.message;
+                let warningMessage = validation.message.replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if ( validation.askToContinue ) {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -2011,9 +2045,9 @@ class IpInspectInspectController extends IpInspectController {
     setMeasurementFailed() {
         for (let row of this.ipInspectInspectionGridData) {
             if (row.measurementType == "V") {
-                if (row.measure != null && this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.target, row.toleranceType)) {
+                if ((row.measure != null || row.dataCollection || row.dateCapture) && this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.target, row.toleranceType, row.validateAlphanumVal, row.alphaNumericTarget, row.dataCollection, row.dateCapture)) {
                     row.isMeasurementFailed = false;
-                } else if (row.measure != null) {
+                } else if (row.measure != null || (row.validateAlphanumVal == 'T' && row.dataCollection)) {
                     row.isMeasurementFailed = true;
                 }
             }
@@ -2098,15 +2132,15 @@ class IpInspectInspectController extends IpInspectController {
                 if (dupRows.length == data.sampleSize) {
                     let multiComplete = 0;
                     let multiFailed = 0;
-                    if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
+                    if ((data.measure != null || data.dataCollection || data.dateCapture) && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType, data.validateAlphanumVal, data.alphaNumericTarget, data.dataCollection, data.dateCapture)) {
                         data.isMeasurementFailed = false;
-                    } else if (data.measure != null) {
+                    } else if (data.measure != null || (data.validateAlphanumVal == 'T' && data.dataCollection)) {
                         data.isMeasurementFailed = true;
                     }
                     for (let j = 0; j < dupRows.length; j++) {
-                        if (dupRows[j].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
+                        if ((dupRows[j].measure != null || dupRows[j].dataCollection || dupRows[j].dateCapture) && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType, dupRows[j].validateAlphanumVal, dupRows[j].alphaNumericTarget, dupRows[j].dataCollection, dupRows[j].dateCapture)) {
                             multiComplete++;
-                        } else if (dupRows[j].measure != null) {
+                        } else if (dupRows[j].measure != null || (dupRows[j].validateAlphanumVal == 'T' && dupRows[j].dataCollection)) {
                             multiFailed++;
                         }
                     }
@@ -2120,12 +2154,12 @@ class IpInspectInspectController extends IpInspectController {
                             "serialNumber": dupRows[j].serialNumber,
                             "piece":        dupRows[j].piece
                         };
-                        if (dupRows[j].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
+                        if ((dupRows[j].measure != null || dupRows[j].dataCollection || dupRows[j].dateCapture) && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType, dupRows[j].validateAlphanumVal, dupRows[j].alphaNumericTarget, dupRows[j].dataCollection, dupRows[j].dateCapture)) {
                             dupRows[j].isMeasurementFailed = false;
                             if (!this.isSerialPiecePairMember(failures, pair) && !this.isSerialPiecePairMember(passes, pair)) {
                                 passes.push(pair);
                             }
-                        } else if (dupRows[j].measure != null) {
+                        } else if (dupRows[j].measure != null || (dupRows[j].validateAlphanumVal == 'T' && dupRows[j].dataCollection)) {
                             dupRows[j].isMeasurementFailed = true;
                             if (this.isSerialPiecePairMember(passes, pair)) {
                                 this.removeSerialPiecePairFromArray(passes, pair);
@@ -2141,11 +2175,15 @@ class IpInspectInspectController extends IpInspectController {
                     data.failQty = failures.length;
                 }
             } else { //one row per criteria
-                if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
+                if ((data.measure != null || data.dataCollection || data.dateCapture) && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType, data.validateAlphanumVal, data.alphaNumericTarget, data.dataCollection, data.dateCapture)) {
                     data.passQty = data.sampleSize;
                     data.failQty = 0;
                     data.isMeasurementFailed = false;
-                } else if (data.measure != null) {
+                } else if ((data.toleranceType == 'A' && !data.dataCollection) || (data.toleranceType == 'K' && !data.dateCapture)) {
+                    data.passQty = 0;
+                    data.failQty = 0;
+                    data.isMeasurementFailed = false;
+                } else if (data.measure != null || (data.validateAlphanumVal == 'T' && data.dataCollection)) {
                     data.passQty = 0;
                     data.failQty = data.sampleSize;
                     data.isMeasurementFailed = true;
@@ -2365,7 +2403,7 @@ class IpInspectInspectController extends IpInspectController {
     //     }
     // }
 
-    isMeasurementPass(measure, specMin, specMax, target, toleranceType) {
+    isMeasurementPass(measure, specMin, specMax, target, toleranceType, validateAlphanumVal, alphaNumericTarget, dataCollection, dateCapture) {
         let measurementPass = true;
         if (toleranceType == null) toleranceType = "T"; //JPC - Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
         switch (toleranceType.toUpperCase()) {
@@ -2383,6 +2421,20 @@ class IpInspectInspectController extends IpInspectController {
             case "T":
             case "D":
                 measurementPass = true;
+                break;
+            case "A":
+                if (validateAlphanumVal == 'T') {
+                    if (alphaNumericTarget) {
+                        measurementPass = dataCollection === alphaNumericTarget;
+                    } else {
+                        measurementPass = true;
+                    }
+                } else {
+                    measurementPass = dataCollection ? true : false;
+                }
+                break;
+            case "K":
+                measurementPass = dateCapture ? true : false;
                 break;
             default:
                 $log.warn("Unknown Tolernace type when evaluating new measurement.");
