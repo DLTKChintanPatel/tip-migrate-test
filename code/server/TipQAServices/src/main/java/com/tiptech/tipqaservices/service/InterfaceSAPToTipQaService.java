@@ -1,4 +1,4 @@
-// LINT_TAG 38365FCE19EDD9F94FE80D8878BDCD278D5FF395340776CF66982A73784989A
+// LINT_TAG E12C1372848268F9C5E2DB1281AA0991893B7B72456116C276F2496C8EFB68C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.VendorOrganizationList;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -407,43 +408,49 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
-            if(isNullorEmpty(sapOptions.purchasingOrganization)) {
+//            if(isNullorEmpty(sapOptions.purchasingOrganization)) {
+//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+//                        "Vendor agent Error: 'Purchasing Organization' is Empty");
+//                return false;
+//            }
+//            if(isNullorEmpty(sapOptions.companyCode)) {
+//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+//                        "Vendor agent Error: 'Company Code' is Empty");
+//                return false;
+//            }
+            if(sapOptions.vendorOrganizationLists.isEmpty()) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Vendor agent Error: 'Purchasing Organization' is Empty");
-                return false;
-            }
-            if(isNullorEmpty(sapOptions.companyCode)) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Vendor agent Error: 'Company Code' is Empty");
+                        "Vendor agent Error: 'Organization mapping' is Empty");
                 return false;
             }
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
             Date lastRan = hostDateObj.getDateModified();
             Date hostRecordDate = null;
             Date currentDate = lastRan;
+            InterfaceRestService restService = getSAPRestService(agentInfo);
             String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR);
             url = url.replace("%lastRanDate%", dateFormatter.format(lastRan));
-            url = url.replace("%po%", sapOptions.purchasingOrganization);
-            url = url.replace("%companyCode%", sapOptions.companyCode);
-
-            InterfaceRestService restService = getSAPRestService(agentInfo);
             try {
-                ArrayNode hostVendors = getHostRecords(restService, url);
-                for(JsonNode vendor : hostVendors) {
-                    StgVendor stgVendor = populateVendorFromJSON(vendor, agentInfo);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Vendor record: " + stgVendor.getvNumber(), logs);
-                    response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
+                for(VendorOrganizationList vendorOrganizationItem : sapOptions.vendorOrganizationLists) {
+                    url = url.replace("%po%", vendorOrganizationItem.purchasingOrganization);
+                    url = url.replace("%companyCode%", vendorOrganizationItem.companyCode);
+                    ArrayNode hostVendors = getHostRecords(restService, url);
+                    for (JsonNode vendor : hostVendors) {
+                        StgVendor stgVendor = populateVendorFromJSON(vendor, agentInfo);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Vendor record: " + stgVendor.getvNumber(), logs);
+                        response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
 
-                    JsonNode vendorSite = vendor.get("Etvaddress");
-                    response = processSubAgentVendorSites(vendorSite, agentInfo, logId, logs);
+                        JsonNode vendorSite = vendor.get("Etvaddress");
+                        response = processSubAgentVendorSites(vendorSite, agentInfo, logId, logs);
 
-                    hostRecordDate = stgVendor.getHostLastModifiedDate();
-                    if (hostRecordDate.after(currentDate)) {
-                        currentDate = hostRecordDate;
+                        hostRecordDate = stgVendor.getHostLastModifiedDate();
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
                     }
                 }
-            } finally {
+            }  finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
