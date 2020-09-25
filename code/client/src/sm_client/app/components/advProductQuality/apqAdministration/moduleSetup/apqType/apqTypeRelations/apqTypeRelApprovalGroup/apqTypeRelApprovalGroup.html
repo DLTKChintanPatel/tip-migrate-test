@@ -8,7 +8,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.relationDataEdited == true || vm.relationIsScreenReadOnly" ng-click="vm.addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.relationDataEdited == true  || vm.relationIsScreenReadOnly || vm.disableDeleteButton" ng-click="vm.openDeleteRelationConfirmation()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.relationDataEdited == true  || vm.relationIsScreenReadOnly || vm.disableDeleteButton || vm.gridData.length == 0" ng-click="vm.openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.relationDataEdited == false || vm.relationIsScreenReadOnly" ng-click="vm.saveRelationChanges()">

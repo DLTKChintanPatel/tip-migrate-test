@@ -1,4 +1,4 @@
-// LINT_TAG EEE6C35C78C528825FC280D960E16552BAFB3C920F9C5B00DB83AB0F52189065
+// LINT_TAG 65C249809386447C5063CFD3C07409DD0F70EC91F05912DC7AEB9A7686297D9E
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -189,7 +189,11 @@ import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/c
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
+import './advProductQuality/advProductQuality';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
+import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
+import apqVoid from './codeMaintenance/apqVoid/apqVoid';
+import aqpReports from './advProductQuality/apqReports/apqReports';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -369,6 +373,10 @@ export default angular.module('app.components', [
     amNotificationTemplate.name,
     "app.motd",
     testInspection.name,
-    apqNotificationTemplate.name
+    'app.advproductquality',
+    apqNotificationTemplate.name,
+    apqType.name,
+    apqVoid.name,
+    aqpReports.name
 ])
     .controller('ComponentController', ComponentController);

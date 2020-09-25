@@ -1,9 +1,10 @@
-// LINT_TAG 7A2281A6CE26431044602223F442E21252D2CD9821EC783DA10BC290E51E6971
+// LINT_TAG 6594B6FCA0FF7D7EA1EA220E3FA684463166D09D0C844BCD474212B52A126C07
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
 import { openProgramFindForm } from '../../../../../common/programFindForm/programFindForm.controller';
 import GridController from '../../../../../grid/grid.controller';
+import lodash from 'lodash';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 
 class projectToProgramRelationProgramCodeController extends projectToProgramRelationController {
@@ -234,8 +235,8 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.parentType == 'dataRow' && e.dataField == "programCode") {
-                e.editorOptions.onKeyDown = (f) => {
+            e.editorOptions.onKeyDown = (f) => {
+                if (e.dataField == "programCode") {
                     if (f.jQueryEvent.keyCode == 13 || f.jQueryEvent.keyCode == 9) {
                         $log.info('onKeyDown', f);
                         let programCode = f.event.target.value.toUpperCase();
@@ -254,16 +255,31 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                             self.selectedRelation.programDesc = '';
                         }
                         e.component.refresh();
-                        // e.row.data.programCode = args.value;
-                        // self.relationDataEdited = true;
                     }
-                };
-                // e.editorOptions.onValueChanged = function (args) {
-                //     $log.info('onValueChanged', args);
-                //     e.row.data.programCode = args.value;
-                //     self.relationDataEdited = true;
-                // };
-            }
+                }
+            };
+
+            e.editorOptions.onValueChanged = function (args) {
+                $log.info('onValueChanged', args);
+                if (e.dataField == "programCode") {
+                    let programCode = f.event.target.value.toUpperCase();
+                    let programObj = self.programCodeList.find(item => {
+                        if (item.programCode === programCode) {
+                            return item;
+                        }
+                    });
+                    if (programObj) {
+                        self.selectedRelation.programCode = programObj.programCode;
+                        self.selectedRelation.programDesc = programObj.programDesc;
+                        self.selectedRelation.whoModified = this.userData.loginId;
+                        self.selectedRelation.dataModified = new Date();
+                        self.selectedRelation.origBusinessUnit = programObj.businessUnit;
+                    } else {
+                        self.selectedRelation.programDesc = '';
+                    }
+                    e.component.refresh();
+                }
+            };
         };
 
         gridConfig.onEditingStart = (e) => {
@@ -324,6 +340,28 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                                         options.data.programDesc = '';
                                     }
                                     self.relationDataEdited = true;
+                                },
+                                "onKeyDown": (e) => {
+                                    if (e.event.keyCode == 9 || e.event.keyCode == 13) {
+                                        let programCode = lodash.get(e, 'event.target.value');
+                                        options.setValue(programCode ? programCode.toUpperCase() : null);
+
+                                        let programObj = self.programCodeList.find(item => {
+                                            if (item.programCode === programCode) {
+                                                return item;
+                                            }
+                                        });
+                                        if (programObj) {
+                                            options.data.programCode = programObj.programCode;
+                                            options.data.programDesc = programObj.programDesc;
+                                            options.data.whoModified = self.userData.loginId;
+                                            options.data.dataModified = new Date();
+                                            options.data.origBusinessUnit = programObj.businessUnit;
+                                        } else {
+                                            options.data.programDesc = '';
+                                        }
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {

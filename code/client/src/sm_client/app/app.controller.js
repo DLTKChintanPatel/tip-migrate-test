@@ -1,4 +1,4 @@
-// LINT_TAG AD81BEF3C64B88AD53389A6E6BAA119F956E06DAAB13B7581126105974A0C87F
+// LINT_TAG 4937456562ADBC2393FBE7FD54CB547AB022B4A1315D2F9D70867198A6BF6C44
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3915,6 +3915,13 @@ class AppController extends ComponentController {
                         "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477.accessType : "N"
                     },
                     {
+                        "isVisible":  (this.userCanViewPageForGt('GTfrmGtEscalation476') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
+                        "name":       lang.ESCALATION,
+                        "url":        "app.gtescalation.gtescalationquery",
+                        "parentName": "app.gtescalation",
+                        "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
+                    },
+                    {
                         "isVisible":  (this.userCanViewPageForGt('GTfrmGtCommToCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
                         "name":       lang.PROCEDURE_TO_COMMON_RELATION,
                         "url":        "app.proceduretocommonrelation.proceduretocommonrelationquery",
@@ -3935,13 +3942,6 @@ class AppController extends ComponentController {
                         "parentName": "app.specificcalibration",
                         "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType : "N"
                     }
-                    // Backend code is not ready. -tab
-                    // {
-                    //     "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
-                    //     "name": lang.ESCALATION,
-                    //     "url": "app.gtescalation.gtescalationquery",
-                    //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
-                    // },
                 ]
             });
         }
@@ -5213,11 +5213,12 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  true, //this.userCanViewPage('APQAccessKey'),
+                                        "isVisible":  this.userCanViewPage('APQfrmApqProcess1075'),
                                         "name":       lang.ADV_PRODUCT_QUALITY,
-                                        "url":        "app.....",
-                                        "parentName": "app.....",
-                                        "accessType": "E"
+                                        "url":        "app.advproductquality.apqlist",
+                                        "parentName": "app.advproductquality",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqProcess1075 ? this.userData.menuAccessMap.APQfrmApqProcess1075.accessType : "N",
+                                        "module":     "APQ"
                                     }
                                 ]
                             }
@@ -5228,13 +5229,13 @@ class AppController extends ComponentController {
                         "ul":       [
                             {
                                 "li": [
-                                    // {
-                                    //     "isVisible":  true, //this.userCanViewPage('APQAccessKey'),
-                                    //     "name":       lang.ADV_PRODUCT_QUALITY,
-                                    //     "url":        "app.....",
-                                    //     "parentName": "app.....",
-                                    //     "accessType": "E"
-                                    // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqTracking1076'),
+                                        "name":       lang.APQ_TRACKING,
+                                        "url":        "app.apqreports.apqtrackingreport",
+                                        "parentName": "app.apqreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTracking1076 ? this.userData.menuAccessMap.APQfrmApqTracking1076.accessType : "N",
+                                    }
                                 ]
                             }
                         ]
@@ -5265,6 +5266,13 @@ class AppController extends ComponentController {
                                     //     "parentName": "app.....",
                                     //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
                                     // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqVoid1079'),
+                                        "name":       lang.VOID_APQ,
+                                        "url":        "app.apqvoid.apqvoidquery",
+                                        "parentName": "app.apqvoid",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqVoid1079 ? this.userData.menuAccessMap.APQfrmApqVoid1079.accessType : "N"
+                                    },
                                 ]
                             },
                             {
@@ -5278,13 +5286,13 @@ class AppController extends ComponentController {
                                     //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
                                     // }
                                     {
-                                        "isVisible":  true,
+                                        "isVisible":  this.userCanViewPage('APQfrmApqType1080'),
                                         "name":       lang.APQ_TYPE,
                                         "url":        "app.apqtype.apqtypelist",
                                         "parentName": "app.apqtype",
-                                        "accessType": "E"
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqType1080 ? this.userData.menuAccessMap.APQfrmApqType1080.accessType : "N"
                                     },
-				                    {
+                                    {
                                         "isVisible":  this.userCanViewPage('APQfrmNotificationTemplate1080'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,
                                         "url":        "app.apqnotificationtemplate",

@@ -156,6 +156,7 @@
           <canvas id="imageCanvas" width="320" height="240" ng-show="state.showImage"></canvas>
           <video id="recordVideo" width="320" height="240" autoplay controls ng-show="state.showVideo"></video>
           <label>{{modalMessage}}</label><input type="text" class="form-control " ng-model="modalInput"  name="none" autocomplete="off"/>
+          <label>{{modalSelectCameraText}}</label><select class="form-control" ng-model="selectedDevice" ng-options="device as device.label for device in devices" ng-change="deviceChange()"></select>
         </div>
         <div class="modal-footer">
           <button class="btn btn-primary" ng-attr-title="{{modalRecordVideoText}}" type="button" id="startRecord" ng-show="!state.recording" ng-click="startRecord()"><i class="glyphicon glyphicon-record"></i></button>

@@ -1,5 +1,5 @@
 
-// LINT_TAG FB273753633CC457D9D63AC13847FA0104F85DDBF5C2E90794B39DB9879B2916
+// LINT_TAG F097012105C5BCB12D0D0736DFFC31BA735261CEF630A5EC30B52E64E016596C
 'use strict';
 
 class Enums {
@@ -1401,6 +1401,13 @@ class Enums {
         // APQ Type Task Plan Template Relation
         this.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "apqTypeRelTaskPlanTemplateGridContainer";
         this.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "apqTypeRelTaskPlanTemplateGridGenericName";
+
+        //APQ Process List
+        this.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER = "advProductQualityGridContainer";
+        this.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME = "advProductQualityGridGenericName";
+
+        //APQ Void Grid
+        this.APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName";
     }
 }
 

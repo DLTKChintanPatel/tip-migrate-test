@@ -1,4 +1,4 @@
-// LINT_TAG 67A0570569F245EDB4827137D94A2F53D09A8CA73664E553883E90A3569A7332
+// LINT_TAG B499AF1016C3A4915827D49EEF5DAC42EA74C71F9FCF405C8F98698F930B9965
 'use strict';
 
 import $log from 'hlog';
@@ -15,7 +15,6 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
     constructor(apqTypeRelProcessReportService, dataService, $state, apqTypeDomain, $q, $scope, $timeout, $compile, apqTypeService, messageDialogBoxService) {
         super("apqTypeRelProcessReport", apqTypeService, dataService, $state, apqTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.$state = $state;
         this.$compile = $compile;
         this.apqTypeRelProcessReportService = apqTypeRelProcessReportService;
         let self = this;
@@ -27,12 +26,8 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
         this.isAddingProcessReportRelation = true;
         this.gridContainer = this.enums.APQ_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER;
         this.apqTypeRelProcessReportListGenericName = this.enums.APQ_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME;
-        // if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
-        //     this.relationIsScreenReadOnly = false;
-        // } else {
-        //     this.relationIsScreenReadOnly = true;
-        // }
         this.loadProcessReportList();
+        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
 
         this.scope.$on('APQ_TYPE_RECORD_CHANGED', (event, arg) => {
             self.loadGridData.call(self);
@@ -130,10 +125,10 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
             $log.info('onCellClick', e);
             if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
-                e.component.columnOption("caRptType", "allowEditing", false);
+                e.component.columnOption("apqRptType", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
-                e.component.columnOption("caRptType", "allowEditing", true);
+                e.component.columnOption("apqRptType", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {
@@ -157,7 +152,7 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             $.each( columns, function ( index, col ) {
-                if (col.dataField === 'caRptType') {
+                if (col.dataField === 'apqRptType') {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
@@ -165,8 +160,8 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'caRptType',
-                        "displayExpr": 'caRptType'
+                        "valueExpr":   'apqRptType',
+                        "displayExpr": 'apqRptType'
                     };
                 }
             } );
@@ -174,10 +169,10 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            if (e.parentType == 'dataRow' && e.dataField == 'caRptType') {
+            if (e.parentType == 'dataRow' && e.dataField == 'apqRptType') {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.caRptType = args.value;
+                    e.row.data.apqRptType = args.value;
                     self.domain.relationDataEdited = true;
                 };
             }
@@ -196,7 +191,7 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
         this.domain.relationDataEdited = true;
         let newRelation = {
             "apqType":      this.domain.currentSelectedRecord.type,
-            "caRptType":    "",
+            "apqRptType":   "",
             "businessUnit": this.userData.businessUnit
         };
         this.gridData.push(newRelation);
@@ -226,11 +221,9 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
     saveRelationChanges() {
         let params = {
             "apqTypeProcessReportRelRecord": this.selectedRelation,
-            "isNew":                         this.isCreatingNewRelation,
             "businessUnit":                  this.userData.businessUnit
         };
-
-        if (params.apqTypeProcessReportRelRecord.caRptType) {
+        if (params.apqTypeProcessReportRelRecord.apqRptType) {
             this.apqTypeRelProcessReportService.updateSaveApqReportTypeRelRecord(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -263,11 +256,9 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
             "apqRptType":   this.selectedRelation.apqRptType,
             "businessUnit": this.selectedRelation.businessUnit
         };
-
         this.apqTypeRelProcessReportService.deleteApqTypeProcessReportRelRecord(params).then(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
