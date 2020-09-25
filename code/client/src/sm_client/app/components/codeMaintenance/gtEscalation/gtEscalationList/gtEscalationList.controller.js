@@ -128,25 +128,25 @@ class gtEscalationListController extends gtEscalationController {
             {
                 "alignment": 'center',
                 "dataField": 'escCalibDate',
-                "caption":   lang.DATE_NEXT_CALIBRATION_EXCALATION_DUE,
+                "caption":   lang.DATE_NEXT_CALIBRATION_ESCALATION_DUE,
                 "dataType":  'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'escCalibLoginid',
-                "caption":   lang.LAST_DATE_NEXT_CALIBRATION_EXCALATION_ID,
+                "caption":   lang.LAST_CALIBRATION_ESCALATION_ID,
                 "dataType":  'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'escTransDate',
-                "caption":   lang.DATE_NEXT_TRANSACTION_EXCALATION_DUE,
+                "caption":   lang.DATE_NEXT_TRANSACTION_ESCALATION_DUE,
                 "dataType":  'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'escTransLoginid',
-                "caption":   lang.LAST_NEXT_TRANSACTION_EXCALATION_ID,
+                "caption":   lang.LAST_TRANSACTION_ESCALATION_ID,
             },
             {
                 "alignment":    'center',
