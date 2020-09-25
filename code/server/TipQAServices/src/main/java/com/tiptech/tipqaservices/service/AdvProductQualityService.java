@@ -1,4 +1,4 @@
-// LINT_TAG DCC544A0B341C123408E881C3899BFC5EE7AFD033A33FF648F60255A9A5CFEA7
+// LINT_TAG 6E4D5E0321808115FD9E2AAD39DBE2D1BCB03B32FD2EC2606D64BAFCF18EF044
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -35,6 +37,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -42,6 +48,13 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import javax.imageio.ImageIO;
+import javax.servlet.ServletContext;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.text.SimpleDateFormat;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -92,6 +105,12 @@ public class AdvProductQualityService extends BaseDAO {
 
     @Autowired
     private ValidationService validationService;
+
+    @Autowired
+    private ServletContext context;
+
+    @Autowired
+    private ReportService reportService;
 
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
@@ -421,6 +440,41 @@ public class AdvProductQualityService extends BaseDAO {
         apqRecord.setWhoModified(loginId);
         apqRecord.setDateModified(dateNow);
         apqRecord.setRevision(apqRecord.getRevision() + 1);
+    }
+
+    public ReportResponseDTO getApqTrackingReport(ApqTrackingReportRequestDTO req) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "apqTrackingReport" + File.separator + "apqTrackingReport.jasper";
+        response = fillApqTrackingReport(compiledReportFilePath, req);
+        return response;
+    }
+
+    private ReportResponseDTO fillApqTrackingReport(String compiledReportFilePath, ApqTrackingReportRequestDTO req) throws Exception {
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
+
+        Map parameters = new HashMap();
+        parameters.put("reportTime", sdfLong.format(new Date()));
+        parameters.put("businessUnit", req.getBusinessUnit());
+        byte headerImageByteArray[] = userInfo.getReportHeaderImage();
+        if (headerImageByteArray != null) {
+            InputStream companyLogoStream = new ByteArrayInputStream(headerImageByteArray);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
+
+        List<ApqTrackingReportResultDTO> apqRecordList = advProductQualityDAO.getApqRecordsForTrackingReport(buList, req);
+        JRBeanCollectionDataSource apqRecord = new JRBeanCollectionDataSource(apqRecordList);
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, apqRecord);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "ApqTrackingReport.pdf");
+        return response;
     }
 
 }
