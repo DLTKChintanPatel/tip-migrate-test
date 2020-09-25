@@ -1,4 +1,4 @@
-// LINT_TAG ABA057A78C575AE991AF3C317BD4FB132EF2BDF11563D6C01533880D0D5ED93F
+// LINT_TAG 39C7762B7953B9C287D31EF5A2E7B7C5C96198F8FBF886749E6064DBC11E706F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1204,6 +1204,25 @@ public class ManufacturingPlanService {
         
         return changeRecord;
     }
+
+    public GManufacturingChangeRecord updateChangeEventForAll(Session session, Long planNumber, Long planRevision, List<String> businessUnitList, String changeType, String status) throws SQLException {
+        List<GManufacturingChangeRecord> changeRecordList = manufacturingPlanDAO.getSummaryChangeEventRecord(
+                session,
+                planNumber,
+                planRevision,
+                businessUnitList,
+                changeType);
+        GManufacturingChangeRecord changeRecord = null;
+        if(changeRecordList != null && changeRecordList.size() > 0) {
+            changeRecord = changeRecordList.get(0);
+            changeRecord.setApprovalStatus(status);
+            changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+            changeRecord.setWhoModified(userInfo.getLoginId());
+            changeRecord.setChanged("T");
+        }
+
+        return changeRecord;
+    }
     
     public SaveUpdateManufacturingPlanResponseDTO saveUpdateManufacturingPlan(SaveUpdateManufacturingPlanRequestDTO request) throws SQLException, InvalidParameterException, IOException {
         SaveUpdateManufacturingPlanResponseDTO response = new SaveUpdateManufacturingPlanResponseDTO();
@@ -1769,37 +1788,40 @@ public class ManufacturingPlanService {
             approval.setPlanRevision(req.getPlanRevision());
             switch (req.getPlanApprovalStatus()) {
                 case "ACC":
-//                    if("ROUTING".equals(approval.getPlanItem())) {
-//                        GManufacturingChangeRecord changeRecord = updateChangeEventForAll(approval.getPlanNumber(),
-//                                approval.getPlanRevision(),
-//                                businessUnitList,
-//                                "R", "APPROVED");
-//                        if (!isNull(changeRecord)) {
-//                            GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
-//                            copyProperties(changeRecord, newRecord);
-//                            saveObjectList.add(newRecord);
-//                        }
-//                    } else if("OPERATION CODE".equals(approval.getPlanItem())) {
-//                        GManufacturingChangeRecord changeRecord = updateChangeEventForAll(approval.getPlanNumber(),
-//                                approval.getPlanRevision(),
-//                                businessUnitList,
-//                                "O", "APPROVED");
-//                        if (!isNull(changeRecord)) {
-//                            GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
-//                            copyProperties(changeRecord, newRecord);
-//                            saveObjectList.add(newRecord);
-//                        }
-//                    } else if("INSTRUCTIONS".equals(approval.getPlanItem())) {
-//                        GManufacturingChangeRecord changeRecord = updateChangeEventForAll(approval.getPlanNumber(),
-//                                approval.getPlanRevision(),
-//                                businessUnitList,
-//                                "S", "APPROVED");
-//                        if (!isNull(changeRecord)) {
-//                            GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
-//                            copyProperties(changeRecord, newRecord);
-//                            saveObjectList.add(newRecord);
-//                        }
-//                    }
+// Stating changes
+                    if("ROUTING".equals(approval.getPlanItem())) {
+                        GManufacturingChangeRecord changeRecord = updateChangeEventForAll(
+                                approval.getPlanNumber(),
+                                approval.getPlanRevision(),
+                                businessUnitList,
+                                "R", "APPROVED");
+                        if (!isNull(changeRecord)) {
+                            GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
+                            copyProperties(changeRecord, newRecord);
+                            saveObjectList.add(newRecord);
+                        }
+                    } else if("OPERATION CODE".equals(approval.getPlanItem())) {
+                        GManufacturingChangeRecord changeRecord = updateChangeEventForAll(approval.getPlanNumber(),
+                                approval.getPlanRevision(),
+                                businessUnitList,
+                                "O", "APPROVED");
+                        if (!isNull(changeRecord)) {
+                            GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
+                            copyProperties(changeRecord, newRecord);
+                            saveObjectList.add(newRecord);
+                        }
+                    } else if("INSTRUCTIONS".equals(approval.getPlanItem())) {
+                        GManufacturingChangeRecord changeRecord = updateChangeEventForAll(approval.getPlanNumber(),
+                                approval.getPlanRevision(),
+                                businessUnitList,
+                                "S", "APPROVED");
+                        if (!isNull(changeRecord)) {
+                            GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
+                            copyProperties(changeRecord, newRecord);
+                            saveObjectList.add(newRecord);
+                        }
+                    }
+// Ending changes
                     approval.setTransactedBy(userInfo.getLoginId());
                     approval.setTransactionCompleted(dateUtils.getCurrentDBDate());
                     approval.setPlanApprovalStatus(req.getPlanApprovalStatus());
@@ -2117,7 +2139,9 @@ public class ManufacturingPlanService {
                          gPlanAppr.setTransactedBy(gRouteCodeResponse.getWhoModified());
                          gPlanAppr.setItemValue(gRouteCodeResponse.getRouteCode());
                          response.setgRouteCodeResponse(gRouteCodeResponse);
-                         changeRecord = updateChangeEventForAll(request.planNumber,
+                         changeRecord = updateChangeEventForAll(
+                                 session,
+                                 request.planNumber,
                                  request.planRevision,
                                  businessUnitList,
                                  "R", "WAITING");
@@ -2142,7 +2166,9 @@ public class ManufacturingPlanService {
                          gPlanAppr.setTransactedBy(gOperationResponse.getWhoModified());
                          gPlanAppr.setItemValue(gOperationResponse.getOperationCode());
                          response.setgOperationResponse(gOperationResponse);
-                         changeRecord = updateChangeEventForAll(request.planNumber,
+                         changeRecord = updateChangeEventForAll(
+                                 session,
+                                 request.planNumber,
                                  request.planRevision,
                                  businessUnitList,
                                  "O", "WAITING");
@@ -2167,7 +2193,9 @@ public class ManufacturingPlanService {
                          gPlanAppr.setSpecInstSn(snSpecInstructionsResponse.getSpecInstSn());
                          gPlanAppr.setItemValue(snSpecInstructionsResponse.getOperationCode());
                          response.setSnSpecInstructionsResponse(snSpecInstructionsResponse);
-                         changeRecord = updateChangeEventForAll(request.planNumber,
+                         changeRecord = updateChangeEventForAll(
+                                 session,
+                                 request.planNumber,
                                  request.planRevision,
                                  businessUnitList,
                                  "S", "WAITING");
@@ -2271,43 +2299,51 @@ public class ManufacturingPlanService {
                 else {
                     manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList, null);
                 }
-//                if("ROUTING".equals(request.getPlanItem())) {
-//                    GManufacturingChangeRecord changeRecord = updateChangeEventForAll(request.getPlanNumber(),
-//                            request.getPlanRevision(),
-//                            businessUnitList,
-//                            "R", "APPROVED");
-//                    session.flush();
-//                    session.clear();
-//                    if (!isNull(changeRecord)) {
-//                        GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
-//                        copyProperties(changeRecord, newRecord);
-//                        session.saveOrUpdate(newRecord);
-//                    }
-//                } else if("OPERATION CODE".equals(request.getPlanItem())) {
-//                    GManufacturingChangeRecord changeRecord = updateChangeEventForAll(request.getPlanNumber(),
-//                            request.getPlanRevision(),
-//                            businessUnitList,
-//                            "O", "APPROVED");
-//                    session.flush();
-//                    session.clear();
-//                    if (!isNull(changeRecord)) {
-//                        GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
-//                        copyProperties(changeRecord, newRecord);
-//                        session.saveOrUpdate(newRecord);
-//                    }
-//                } else if("INSTRUCTIONS".equals(request.getPlanItem())) {
-//                    GManufacturingChangeRecord changeRecord = updateChangeEventForAll(request.getPlanNumber(),
-//                            request.getPlanRevision(),
-//                            businessUnitList,
-//                            "S", "APPROVED");
-//                    session.flush();
-//                    session.clear();
-//                    if (!isNull(changeRecord)) {
-//                        GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
-//                        copyProperties(changeRecord, newRecord);
-//                        session.saveOrUpdate(newRecord);
-//                    }
-//                }
+// Starting changes
+                if("ROUTING".equals(request.getPlanItem())) {
+                    GManufacturingChangeRecord changeRecord = updateChangeEventForAll(
+                            session,
+                            request.getPlanNumber(),
+                            request.getPlanRevision(),
+                            businessUnitList,
+                            "R", "APPROVED");
+                    session.flush();
+                    session.clear();
+                    if (!isNull(changeRecord)) {
+                        GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
+                        copyProperties(changeRecord, newRecord);
+                        session.saveOrUpdate(newRecord);
+                    }
+                } else if("OPERATION CODE".equals(request.getPlanItem())) {
+                    GManufacturingChangeRecord changeRecord = updateChangeEventForAll(
+                            session,
+                            request.getPlanNumber(),
+                            request.getPlanRevision(),
+                            businessUnitList,
+                            "O", "APPROVED");
+                    session.flush();
+                    session.clear();
+                    if (!isNull(changeRecord)) {
+                        GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
+                        copyProperties(changeRecord, newRecord);
+                        session.saveOrUpdate(newRecord);
+                    }
+                } else if("INSTRUCTIONS".equals(request.getPlanItem())) {
+                    GManufacturingChangeRecord changeRecord = updateChangeEventForAll(
+                            session,
+                            request.getPlanNumber(),
+                            request.getPlanRevision(),
+                            businessUnitList,
+                            "S", "APPROVED");
+                    session.flush();
+                    session.clear();
+                    if (!isNull(changeRecord)) {
+                        GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
+                        copyProperties(changeRecord, newRecord);
+                        session.saveOrUpdate(newRecord);
+                    }
+                }
+// Ending changes
 
                 responsePlanAppr.setPlanApprovalStatus("APPROVED");
                 responsePlanAppr.setItemValue(request.itemValue);

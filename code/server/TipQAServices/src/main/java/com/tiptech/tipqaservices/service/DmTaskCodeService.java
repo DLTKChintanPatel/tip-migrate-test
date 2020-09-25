@@ -1,4 +1,4 @@
-// LINT_TAG B0393EC5420F8FD98B626D0392AC505987B8F3FC326A312962C1F08B3A70C247
+// LINT_TAG B372551B09A90B0E3FA7BAE579BC496CC844B77E5775230B7BF3335D8E4E41E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,7 +92,7 @@ public class DmTaskCodeService {
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";
         }
-        List<GTaskCode> result = dmTaskCodeDAO.getDMTaskCode(buList, req.getTaskCode(), req.getTaskDesc(), req.getTaskPlanCompletion(), req.getAppliesToDM(), rstat);
+        List<GTaskCode> result = dmTaskCodeDAO.getDMTaskCode(buList, req.getTaskCode(), req.getTaskDesc(), req.getTaskPlanCompletion(), req.getAppliesToDM(), rstat, req.getAppliesToAPQ(), req.getHeader(), req.getRiskAssesmentRequired());
         if(result.size()>0){
             for(GTaskCode gTaskCodeObj:result){
                 gTaskCodeObj.setStringTaskPlanMtsn(getConvertedTextOfMemo("G", gTaskCodeObj.getBusinessUnit(), gTaskCodeObj.getTaskPlanMtsn(), gTaskCodeObj.getRStatus()));

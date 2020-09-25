@@ -1,4 +1,4 @@
-// LINT_TAG 16B3AC1B00352122D2753745E43BB94C1B2F57009E5BB8305DF90DA5F1984133
+// LINT_TAG 2C887FF514501225005A4E7B04D7C1E573E242228CE504932EBD6E1F8301B7A7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -1413,7 +1413,7 @@ public class TrainingManagementDAO extends BaseDAO {
         List<TmPersonnelAudit> response = (List<TmPersonnelAudit>) cr.list();
         return response;
     }
-    
+
         
     public List<TmClassScheduleHist> getTmClassScheduleHist(String businessUnit, long trainingClassSn) {
         Session session = sessionFactory.getCurrentSession();
@@ -1427,6 +1427,21 @@ public class TrainingManagementDAO extends BaseDAO {
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TmClassScheduleHist> resultList = session.createQuery(criteria).getResultList();
+        return resultList;
+    }
+
+    public List<TmTrainingClassHist> getTmTrainingClassHist(String businessUnit, long trainingClassSn) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmTrainingClassHist> criteria = builder.createQuery(TmTrainingClassHist.class);
+        Root<TmTrainingClassHist> root = criteria.from(TmTrainingClassHist.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("trainingClassSn"), trainingClassSn));
+
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TmTrainingClassHist> resultList = session.createQuery(criteria).getResultList();
         return resultList;
     }
 

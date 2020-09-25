@@ -1,3 +1,4 @@
+// LINT_TAG AB2A1D1B7108B41FDD0ED70C7B6976144773064CE7649CB3985EABBB1DA6740C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +43,8 @@ public class SnDevHistRptDAO extends BaseDAO{
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        criteria.orderBy(builder.asc(root.get("snRptTypeOrder")));
+        criteria.orderBy(builder.asc(root.get("snRptTypeOrder")), builder.asc(root.get("snRptType")));
+
         List<SnDevHistRpt> chTypeList = session.createQuery(criteria).getResultList();
         return chTypeList;
     }

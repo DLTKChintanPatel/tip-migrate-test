@@ -1,4 +1,4 @@
-// LINT_TAG 3AFDC09EE72554FD770F8FC35497D5706DC866A2A98B6A803419021E55D01BB2
+// LINT_TAG 3289E30BD73BD8935ACF0942B80F98F8FED14141E2C6F337BACB81F88735124F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,17 +27,20 @@ import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import java.lang.reflect.InvocationTargetException;
-import java.math.BigDecimal;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
-//import org.springframework.beans.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+
+import static java.util.Objects.isNull;
+
+//import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -409,8 +412,8 @@ public class SupplierPerformanceBlendService {
                 ncRate.setTotalPieces(riQualPc.getQtyAccepted().add(riQualPc.getQtyRejected()));
                 ncRate.setTotalLots(riQualLot.getQtyAccepted().add(riQualLot.getQtyRejected()));
             }
-            ncRate.setWtPcs(new BigDecimal(srSetup.getNcWeightPieces()));
-            ncRate.setWtlots(new BigDecimal(srSetup.getNcWeightLots()));
+            ncRate.setWtPcs(!isNull(srSetup.getNcWeightPieces()) ? new BigDecimal(srSetup.getNcWeightPieces()) : BigDecimal.ZERO);
+            ncRate.setWtlots(!isNull(srSetup.getNcWeightLots()) ? new BigDecimal(srSetup.getNcWeightLots()) : BigDecimal.ZERO);
 
             BigDecimal trueRating = BigDecimal.ZERO;
             BigDecimal finalRating = BigDecimal.ZERO;

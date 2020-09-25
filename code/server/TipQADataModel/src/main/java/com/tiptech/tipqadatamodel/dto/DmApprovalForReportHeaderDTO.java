@@ -1,4 +1,4 @@
-// LINT_TAG CD40943847BECB1E346ABFB6AE3DA3DDFD7C44018C3CF654443FF32EA7D4C030
+// LINT_TAG 7A11B7409BF5D13F0617A4FF9E62FFB7B9086BD105DF7ED713922171506F9FFE
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -12,6 +12,7 @@ public class DmApprovalForReportHeaderDTO {
     private String approvalStatus;
     private String approvalFirstName;
     private String approvalLastName;
+    private String whoResp;
 
     public String getTitle() {
         return title;
@@ -67,6 +68,14 @@ public class DmApprovalForReportHeaderDTO {
 
     public void setApprovalLastName(String approvalLastName) {
         this.approvalLastName = approvalLastName;
+    }
+
+    public String getWhoResp() {
+        return whoResp;
+    }
+
+    public void setWhoResp(String whoResp) {
+        this.whoResp = whoResp;
     }
     
 }

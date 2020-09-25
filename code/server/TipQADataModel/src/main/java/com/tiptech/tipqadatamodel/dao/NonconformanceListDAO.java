@@ -1,4 +1,4 @@
-// LINT_TAG 9C0DE5BB58A5A43AC121C9A991CE40879FB2FC75DD25442D5421338FE6DFE3FC
+// LINT_TAG 4E91E3396EF28F2EB30A7D421CB2FE21619C9F7248273236CD0FA23BCEAA3FCD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -286,7 +287,8 @@ public class NonconformanceListDAO extends BaseDAO {
 
     }
 
-    public List<NonconformanceListDTO> getNonconformanceList(String atRework, List<String> businessUnits, String serials, String orderNum, String operation, String stepOrder, String subStepOrder, String partNum) throws Exception {
+    public List<NonconformanceListDTO> getNonconformanceList(String atRework, List<String> businessUnits, String serials,
+                         String orderNum, String operation, String stepOrder, String subStepOrder, String partNum, String ncStatus, boolean isShowLimitedRecord) throws Exception {
         List<NonconformanceListDTO> response = new ArrayList();
 
 //        if (businessUnits != null && orderNum != null) {
@@ -343,6 +345,13 @@ public class NonconformanceListDAO extends BaseDAO {
             if ("Y".equalsIgnoreCase(atRework)) {
                 sql.append("AND N.NC_STATUS = 'WCL' \n");
             }
+            if(!StringHelper.isNullorEmpty(ncStatus)) {
+                sql.append("AND N.NC_STATUS = :ncStatus \n");
+            }
+            if(isShowLimitedRecord) {
+                sql.append("AND N.NC_DATE_CREAT > :ncDateCreat ");
+            }
+
             sql.append("UNION \n"); //mwi 10/19/2016 - 32653 - add in records for the work order that have the disposition manager active
             sql.append("SELECT ");
             if (serials != null) {
@@ -376,6 +385,14 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append("AND N.NC_STATUS = 'WCL' \n");
             }
 
+            if(!StringHelper.isNullorEmpty(ncStatus)) {
+                sql.append("AND N.NC_STATUS = :ncStatus \n");
+            }
+
+            if(isShowLimitedRecord) {
+                sql.append("AND N.NC_DATE_CREAT > :ncDateCreat ");
+            }
+
             sql.append("ORDER BY NCSN \n");
             
             //Get current session and create query:
@@ -405,6 +422,16 @@ public class NonconformanceListDAO extends BaseDAO {
 //            }
             if (partNum != null) {
                 query.setParameter("partNum", partNum);
+            }
+
+            if(!StringHelper.isNullorEmpty(ncStatus)) {
+                query.setParameter("ncStatus", ncStatus);
+            }
+
+            if(isShowLimitedRecord) {
+                Date currentDate = dateUtils.getCurrentDBDate();
+                Date filteredDate = DateUtils.addOrSubtractMonths(currentDate, -12);
+                query.setParameter("ncDateCreat", filteredDate);
             }
 
             logger.log(Level.DEBUG, "The query information is: " + sql.toString());
@@ -483,7 +510,7 @@ public class NonconformanceListDAO extends BaseDAO {
     }
     
 
-    public List<NcSQMListDTO> getListNc(List<String> suppliers, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions) {
+    public List<NcSQMListDTO> getListNc(List<String> suppliers, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions, int limit) {
 
         logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
 
@@ -627,6 +654,10 @@ public class NonconformanceListDAO extends BaseDAO {
 
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
+            if(limit > 0L) {
+                query.setMaxResults(limit);
+            }
+
             if (suppliers != null && !suppliers.isEmpty()) {
                 query.setParameterList("supplier", suppliers);
             }

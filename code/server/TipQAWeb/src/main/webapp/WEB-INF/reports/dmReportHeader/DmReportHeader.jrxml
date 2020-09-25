@@ -298,42 +298,64 @@
 				<text><![CDATA[Revision]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="96" y="177" width="53" height="24" uuid="7257cf78-7edf-4edb-bfac-12668e7ae16d"/>
+				<reportElement x="88" y="177" width="60" height="24" uuid="223d5fd8-7731-4ebe-9435-ccdfdb287481">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Who Responsible]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="152" y="177" width="53" height="24" uuid="7257cf78-7edf-4edb-bfac-12668e7ae16d">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Transacted By]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="166" y="177" width="53" height="24" uuid="9fe11126-d772-42cb-bc81-db361894ecf4"/>
+				<reportElement x="216" y="177" width="53" height="24" uuid="9fe11126-d772-42cb-bc81-db361894ecf4">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Approval First Name]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="239" y="177" width="53" height="24" uuid="8e937bd0-1a4d-40c8-9520-9c0ac1f7c3a8"/>
+				<reportElement x="280" y="177" width="53" height="24" uuid="8e937bd0-1a4d-40c8-9520-9c0ac1f7c3a8">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Approval Last Name]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="315" y="177" width="53" height="24" uuid="87c866fc-ce65-42a9-8edf-832e4decc4ad"/>
+				<reportElement x="344" y="177" width="53" height="24" uuid="87c866fc-ce65-42a9-8edf-832e4decc4ad">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Title]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="390" y="177" width="53" height="24" uuid="c1b8e3a3-6fca-4052-b98e-ec49754f5db3"/>
+				<reportElement x="408" y="177" width="53" height="24" uuid="c1b8e3a3-6fca-4052-b98e-ec49754f5db3">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Transaction Completed]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="465" y="177" width="53" height="24" uuid="a9bfdaac-30e1-416f-9867-1f8a4e32c602"/>
+				<reportElement x="472" y="177" width="53" height="24" uuid="a9bfdaac-30e1-416f-9867-1f8a4e32c602">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>

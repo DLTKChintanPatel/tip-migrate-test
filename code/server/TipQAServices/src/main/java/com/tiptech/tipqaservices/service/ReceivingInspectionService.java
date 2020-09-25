@@ -1,4 +1,4 @@
-// LINT_TAG 27833E9219105BCF12B1730E8D89547D190ADCAF02AA537F59D9E636C31A4745
+// LINT_TAG BCB0E26645EFC9C6FD8022B8BE345D45013C8CFC934887D5C00B699F11F01E28
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -10,13 +10,14 @@ import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
-import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
+import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSubtiersDAO;
@@ -66,6 +67,7 @@ import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
@@ -158,6 +160,7 @@ import com.tiptech.tipqadatamodel.dto.RiTransactHistListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactWithInventoriesDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveRiSubTierAssociationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
@@ -169,9 +172,9 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.QIFValidator;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqadatamodel.util.QIFValidator;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
@@ -332,6 +335,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private GAutoLevelDAO gAutoLevelDAO;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
 
     @Autowired
     private ItemMasterService itemMasterService;
@@ -1080,15 +1086,93 @@ public class ReceivingInspectionService {
         }
     }
 
+    private void addShowTrace(QueryOptionsDTO qOptions) {
+        List<SelectDTO> selects = qOptions.getSelects();
+        SelectDTO dto;
+
+        // add fields to select
+        // We'll be inserting starting at the beginning
+        int i = 0;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.QTY_SN");
+        dto.setSelectAs("QTY_SN");
+        dto.setDisplayKey("QUANTITY");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.BEGINNING_SN");
+        dto.setSelectAs("BEGINNING_SN");
+        dto.setDisplayKey("SERIAL_NUMBER");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.LOT_CODE");
+        dto.setSelectAs("LOT_CODE");
+        dto.setDisplayKey("LOT_CODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.HEAT_CODE");
+        dto.setSelectAs("HEAT_CODE");
+        dto.setDisplayKey("HEAT_CODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.DATE_CODE");
+        dto.setSelectAs("DATE_CODE");
+        dto.setDisplayKey("DATE_CODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.TRACE_CODE");
+        dto.setSelectAs("TRACE_CODE");
+        dto.setDisplayKey("TRACE_CODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("RI_TRANSACT.RI_TRANSACT_SN");
+        dto.setSelectAs("RI_TRANSACT_SN");
+        dto.setDisplayKey("RI_TRANSACT_SN");
+        selects.add(i, dto);
+    }
+
+    private void addShowTraceJoins(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+
+        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN RI_TRANSACT ")) {
+            String join = "LEFT JOIN RI_TRANSACT ON RI_TRANSACT.RECEIVER_NUM = RI_RECORD.RECEIVER_NUM AND RI_TRANSACT.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT";
+            joins.add(join);
+        }
+    }
+
     public RIListResponseDTO queryRiList(QueryRequestDTO req) throws Throwable {
         RIListResponseDTO response = new RIListResponseDTO();
         String skippable = req.getSkippable();
+
+        GSetup setup = gSetupDAO.getGSetup();
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
 
         RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());//BAD
 
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
 
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+
+        // handle showTrace
+        if(req.getShowTrace() != null && req.getShowTrace()) {
+            addShowTrace(qOptions);
+            addShowTraceJoins(qOptions);
+        }
 
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
@@ -1177,18 +1261,37 @@ public class ReceivingInspectionService {
             qOptions.getCriteria().add(sb.toString());
         }
 
-        List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus());
+        List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus(), maxplus);
+        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
+        // clear dups
+        List<ReceivingInspectionRecordDTO> dedupList = new LinkedList<>();
+        Map<Long,Integer> pkSet = new HashMap<>();
+        int idx = 0;
+        for(ReceivingInspectionRecordDTO item : tlist) {
+            if (!pkSet.containsKey(item.getRiRecordPk()) ) {
+                pkSet.put(item.getRiRecordPk(), idx++);
+                dedupList.add(item);
+            }
+        }
 
         List<ExportItemDTO<ReceivingInspectionRecordDTO>> explist = new ArrayList<>();
 
-        for(ReceivingInspectionRecordDTO rec : tlist) {
+        for(ReceivingInspectionRecordDTO rec : dedupList) {
             if(skippable != null && !skippable.equals(rec.getSkippable())) {
                 continue;
             }
             explist.add(new ExportItemDTO<>(rec.getPartNumber(), rec.getProprietary(), rec.getCountryCode(), rec));
         }
 
-        response.setRiRecords(exportLicenseSvc.filterExportUnrestricted(explist));
+        List<ReceivingInspectionRecordDTO> resultList = exportLicenseSvc.filterExportUnrestricted(explist);
+
+        while (max > 0 && resultList.size() > max) {
+            resultList.remove(max);
+        }
+        response.setRiRecords(resultList);
 
         return response;
     }
@@ -4977,6 +5080,10 @@ public class ReceivingInspectionService {
         response.setRiRecords(rirecs);
         FindFormNCRequestDTO ncFind = new FindFormNCRequestDTO();
         ncFind.setPartNumber(req.getPartNumber());
+        ncFind.setShowLimitedRecord(req.isShowLimitedRecord());
+        if(!req.isShowLimitedRecord()) {
+            ncFind.setNcStatus("CLS");
+        }
         response.setNonconform(nonconformanceDAO.getNonconformanceList(session, ncFind, buList));
 
         return response;

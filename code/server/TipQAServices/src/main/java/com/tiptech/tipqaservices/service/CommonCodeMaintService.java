@@ -339,6 +339,7 @@ import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterHistRequestDTO;
@@ -422,6 +423,7 @@ import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveGtEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanApprTypeApprGrpRequestDTO;
@@ -536,6 +538,7 @@ import com.tiptech.tipqaservices.dto.GtCommToCritResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCustTransResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCustTransResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtCustTransResposesListDTO;
+import com.tiptech.tipqaservices.dto.GtEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
@@ -4389,6 +4392,59 @@ public class CommonCodeMaintService {
         GtPreventMaintenanceResponseListDTO gtPreventMaintenanceList = getGtPreventMaintenance(request);
         response.setGtPreventMaintenanceList(gtPreventMaintenanceList.getGtPreventMaintenanceList());
 
+        return response;
+    }
+
+    public GtMasterResponseListDTO getGtListForEsc(GtListEscalationRequestDTO req) throws Exception {
+        GtMasterResponseListDTO responseList = new GtMasterResponseListDTO();
+        List<GtMaster> getGtListForEscList = gtMasterDAO.getGtListForEscalation(req);
+        List<GtMasterResponseDTO> gtMasterlist = new ArrayList<GtMasterResponseDTO>();
+        for(GtMaster gtmast : getGtListForEscList) {
+            GtMasterResponseDTO response = new GtMasterResponseDTO();
+            PropertyHelper.copyProperties(gtmast, response);
+            gtMasterlist.add(response);
+
+        }
+        responseList.setGtMasterResponseList(gtMasterlist);
+        return responseList;
+    }
+
+    public GtEscalationResponseDTO saveGtEscalationData(SaveGtEscalationDataRequestDTO req) throws Exception {
+        GtEscalationResponseDTO response = new GtEscalationResponseDTO();
+        List<GtPreventMaintenance> responseList = new ArrayList<>();
+        List<GtPreventMaintenance> gtPreventMaintenances = req.getGtPreventMaintenances();
+        List<GtPreventMaintenance> gtPreventMaintenancesFromDb = gtPreventMaintenanceDAO.getGtPreventMaintenance(req.getBusinessUnit(), req.getToolNum(), 0);
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+
+        if (req.isEscalationModified()) {
+            gtMaster.setEscCalibLoginid(req.getEscCalibLoginid());
+            gtMaster.setEscCalibDate(req.getEscCalibDate());
+            gtMaster.setEscTransLoginid(req.getEscTransLoginid());
+            gtMaster.setEscTransDate(req.getEscTransDate());
+            gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+            gtMaster.setWhoModified(userInfo.getLoginId());
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+            gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+        }
+
+        for (GtPreventMaintenance gtPreventMaintenance : gtPreventMaintenancesFromDb) {
+            for (int i = 0; i < gtPreventMaintenances.size(); i++) {
+                boolean canSave = false;
+                if (gtPreventMaintenances.get(i).getGtPmSn() == gtPreventMaintenance.getGtPmSn()) {
+                    String[] excludedProperties = {"dateModified"};
+                    canSave = (PropertyHelper.isModified(gtPreventMaintenances.get(i), gtPreventMaintenance, false, excludedProperties));
+                    if (canSave) {
+                        gtPreventMaintenance.setEscPmLoginid(gtPreventMaintenances.get(i).getEscPmLoginid());
+                        gtPreventMaintenance.setEscPmDate(gtPreventMaintenances.get(i).getEscPmDate());
+                        gtPreventMaintenance.setWhoModified(userInfo.getLoginId());
+                        gtPreventMaintenance.setDateModified(dateUtils.getCurrentDBDate());
+                        gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(gtPreventMaintenance, false);
+                    }
+                    responseList.add(gtPreventMaintenance);
+                    response.setGtPreventMaintenances(responseList);
+                }
+            }
+        }
         return response;
     }
 

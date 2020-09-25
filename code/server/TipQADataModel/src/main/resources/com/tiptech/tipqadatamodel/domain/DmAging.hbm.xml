@@ -70,6 +70,11 @@
                 system.</comment>
       </column>
     </property>
+    <property name="attachmentGrp" type="java.lang.Long">
+      <column name="ATTACHMENT_GRP" precision="10" scale="0">
+        <comment>A numeric value to refer void attachments</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

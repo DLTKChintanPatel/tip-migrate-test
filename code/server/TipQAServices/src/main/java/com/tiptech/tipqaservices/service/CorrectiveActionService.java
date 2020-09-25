@@ -1,4 +1,4 @@
-// LINT_TAG 1B1FD2250B0CBD56581F7A59EF1142C87B875F50E96118B4C14A2ED488EC9EC9
+// LINT_TAG D6AB4472857ED07B7180CA79F368BA1142443888728B496892DB49D39E5D3C87
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -73,6 +74,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -162,7 +164,6 @@ import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
@@ -184,6 +185,8 @@ import com.tiptech.tipqaservices.dto.CaVoidDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
 import com.tiptech.tipqaservices.dto.CalineClsListDTO;
 import com.tiptech.tipqaservices.dto.CalineDListDTO;
+import com.tiptech.tipqaservices.dto.CorrectHistListRequestDTO;
+import com.tiptech.tipqaservices.dto.CorrectHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
@@ -339,6 +342,9 @@ public class CorrectiveActionService extends BaseDAO {
     private FactoryDAO factoryDAO;
 
     @Autowired
+    private GSetupDAO gSetupDAO;
+
+    @Autowired
     private WorkOrderDAO workOrderDAO;
 
     @Autowired
@@ -414,7 +420,7 @@ public class CorrectiveActionService extends BaseDAO {
     }
 
     // TODO Remove
-    public CaListResponseDTO getCAList(CaListRequestDTO request) throws Exception {
+    /*public CaListResponseDTO getCAList(CaListRequestDTO request) throws Exception {
         CaListResponseDTO response = new CaListResponseDTO();
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -478,7 +484,7 @@ public class CorrectiveActionService extends BaseDAO {
         response.setCAResponseDTO(caRecords);
         response.setCaPwadmin(caPwAdmin);
         return response;
-    }
+    }*/
 
     private void appToFracas(StringBuilder sql) {
         sql.append("((EXISTS (SELECT CASN FROM CALINE_CA_CO \n");
@@ -684,14 +690,20 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CaListResponseDTO queryCAList(QueryRequestDTO request) throws Throwable {
         CaListResponseDTO response = new CaListResponseDTO();
+
+        GSetup setup = gSetupDAO.getGSetup();
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
+
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
 
         if (!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
-
-
 
         //Project access
         String cond = projectAccess.createProjectSQL("CORRECT.CA_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
@@ -701,7 +713,11 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus);
+        if (!tempCaRecords.isEmpty() && max > 0 && tempCaRecords.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
         List<CAListResultDTO> caRecords = new ArrayList<>();
 
         List<ExportItemDTO<CAListResultDTO>> expitems = new ArrayList<>();
@@ -764,8 +780,14 @@ public class CorrectiveActionService extends BaseDAO {
             HashSet<Object> seen = new HashSet<>();
             caRecords.removeIf(e -> !seen.add(e.getCasn()));  
         }
+
+        while (max > 0 && caRecords.size() > max) {
+            caRecords.remove(max);
+        }
         response.setCAResponseDTO(caRecords);
+
         response.setCaPwadmin(caPwAdmin);
+
         return response;
     }
 
@@ -785,7 +807,9 @@ public class CorrectiveActionService extends BaseDAO {
         if (request.getCaType() != null) {
             caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());
         } else {
-            caTypes = caTypeDAO.getCaType(businessUnitList, caRecords.getTypeRev(), caRecords.getCaType());
+            caTypes = caTypeDAO.getCaType(businessUnitList,
+                    ((caRecords.getTypeRev() !=null) ? caRecords.getTypeRev():-1L),
+                    caRecords.getCaType());
         }
         if (isNull(caRecords) && caTypes.getDfltRespDays() != null) {
             caDateReq = nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caTypes.getDfltRespDays().intValue(), request.getBusinessUnit());
@@ -1456,6 +1480,12 @@ public class CorrectiveActionService extends BaseDAO {
             return 0;
         }
         return agingDAO.getAgingDelayMinutes(anActionDate, aPrevActionDate, businessUnit);
+    }
+
+    public CorrectHistListResponseDTO getCorrectHistList(CorrectHistListRequestDTO req) throws Exception {
+        CorrectHistListResponseDTO response = new CorrectHistListResponseDTO();
+        response.setCorrectHistList(correctiveActionDAO.getCorrectHistList(req.getCasn(), req.getBusinessUnit()));
+        return response;
     }
 
     public CalineDListDTO saveDiscrepancy(CalineDListDTO req) throws Exception {
@@ -2562,13 +2592,13 @@ public class CorrectiveActionService extends BaseDAO {
         CAApprovalCommentsResponseDTO response = new CAApprovalCommentsResponseDTO();
         Correct caRecord = null;
         caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        if(caRecord.getAttachGrpAppr() != req.getCaRecord().getAttachGrpAppr()) {
+            caRecord.setIsApprovalAttachmentRevised("T");
+        }
         BeanUtils.copyProperties(req.getCaRecord(), caRecord);
         caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), 0L));
         caRecord.setRevision(caRecord.getRevision()+1);
         caRecord.setIsApprovalTextRevised("T");
-        if(caRecord.getAttachGrpAppr() != req.getCaRecord().getAttachGrpAppr()) {
-            caRecord.setIsApprovalAttachmentRevised("T");
-        }
         correctiveActionDAO.updateCaRecord(caRecord);
         response.setCaRecord(caRecord);
         return response;
@@ -2813,6 +2843,17 @@ public class CorrectiveActionService extends BaseDAO {
                 && !userAcceptedWarnings && isNullorEmpty(aCorrect.getCustomerCanumber())) {
             validation = ValidationType.Lookup;
             fails.put("customerCanumber", validation.getText());
+        }
+
+        boolean validateNewCaRecord = (!userAcceptedWarnings && "NEW".equals(aCorrect.getCaStatus()));
+        if (validateNewCaRecord && "MP".contains(aType.getCustDueDateValidate()) && aCorrect.getCustomerDueDate() == null) {
+            validation = "M".equals(aType.getCustDueDateValidate()) ? ValidationType.Lookup : ValidationType.Validation;
+            fails.put("customerDueDate", validation.getText());
+        }
+
+        if (validateNewCaRecord && "MP".contains(aType.getDateSubmitToCustValidate()) && aCorrect.getDateSubmitToCust() == null) {
+            validation = "M".equals(aType.getDateSubmitToCustValidate()) ? ValidationType.Lookup : ValidationType.Validation;
+            fails.put("dateSubmitToCust", validation.getText());
         }
 
 //        validation = ValidationType.fromString(aType.getWoValidate());
@@ -3403,7 +3444,7 @@ public class CorrectiveActionService extends BaseDAO {
             // create new aging record.
             agingDAO.saveAgingInfo("CA", req.getCasn(), last.getAfterStat(), "VD", last.getAfterResp(),
                     last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
-                    now, last.getActionDate(), mtsn, delay, session);
+                    now, last.getActionDate(), mtsn, delay, req.getAttachmentGrp(), session);
 
             tx.commit();
             response.setSuccess(true);
@@ -3436,6 +3477,8 @@ public class CorrectiveActionService extends BaseDAO {
 
         String previousStatus = fetched.getCaStatus();
         String newCaRev = StringHelper.IncRevLetter(fetched.getCaRev());
+        fetched.setApprovalMtsn(null);
+        fetched.setAttachGrpAppr(0);
         fetched.setCaStatus(newCaStatus);
         fetched.setCaRev(newCaRev);
         fetched.setCaWhoResp(userInfo.getLoginId());

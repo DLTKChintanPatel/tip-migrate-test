@@ -26,16 +26,22 @@
     </composite-id>
     <property name="MdAccess" type="string">
       <column length="1" name="MD_ACCESS" not-null="true" default="'F'">
-        <comment>This field holds T or F indicating whether the user has access to Master Data menu items for the Business Unit. 
+        <comment>This field holds T or F indicating whether the user has access to Master Data menu items for the Business Unit.
             If T, the user has access and if not T, the user does not have access.</comment>
       </column>
     </property>
     <property name="tcmAccess" type="string">
       <column length="1" name="TCM_ACCESS" not-null="true" default="'F'">
-        <comment>This field holds T or F indicating whether the user has access to Temperature Controlled Material menu items for the Business Unit. 
+        <comment>This field holds T or F indicating whether the user has access to Temperature Controlled Material menu items for the Business Unit.
             If T, the user has access and if not T, the user does not have access.</comment>
       </column>
     </property>
+      <property name="apqAccess" type="string">
+          <column length="1" name="APQ_ACCESS" not-null="true" default="'F'">
+              <comment>This field holds T or F indicating whether the user has access to Advance Product Quality menu items for the Business Unit.
+                  If T, the user has access and if not T, the user does not have access.</comment>
+          </column>
+      </property>
       <property name="dmViewerOnly" type="string">
           <column length="1" name="DM_VIEWER_ONLY" not-null="true">
               <comment>Creates user who can only view dm viewer</comment>
@@ -45,7 +51,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "AC_IDS_BUM_EXT_AUDIT_PK" ON "AC_IDS_BUM_AUDIT_EXT" ("LOGINID", "REVISION", "BUSINESS_UNIT") 
+      CREATE UNIQUE INDEX "AC_IDS_BUM_EXT_AUDIT_PK" ON "AC_IDS_BUM_AUDIT_EXT" ("LOGINID", "REVISION", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG F73FDD843F6DDE959798F1DFD8910E869DC5DD8438B10E8D19026AED78A4AE39
+// LINT_TAG C895C793AA698F6C86B017CCF8E78F74606D018411C848AD124AFD8E67977933
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,8 @@ public class FindFormNCRequestDTO extends BaseRequestDTO{
     private String productGroup;
     private String serialNumber;
     private String workCenterDesc;
+    private boolean showLimitedRecord;
+    private String ncStatus;
 
     public String getWorkCenterDesc() {
         return workCenterDesc;
@@ -279,6 +281,20 @@ public class FindFormNCRequestDTO extends BaseRequestDTO{
     public void setProductGroup(String productGroup) {
         this.productGroup = productGroup;
     }
-    
-    
+
+    public boolean isShowLimitedRecord() {
+        return showLimitedRecord;
+    }
+
+    public void setShowLimitedRecord(boolean showLimitedRecord) {
+        this.showLimitedRecord = showLimitedRecord;
+    }
+
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
+    }
 }

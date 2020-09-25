@@ -1,4 +1,4 @@
-// LINT_TAG C08467E2289871C086B07976C0148D4070CE61777FC94A367F2CBEACC842E897
+// LINT_TAG 7F9662EE42B9E7E9B4F30F2CC65E2DB5B97066A4CF98CCA6956C0287D6393949
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,7 +63,7 @@ public class AgingDAO extends BaseDAO {
     
     public void saveAgingInfo ( String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
             String deptResp, String revision, String actionBy, String businessUnit,
-            Date actionDate, Date prevActionDate, long mtsn, long delayMinutes ) throws Exception {
+            Date actionDate, Date prevActionDate, long mtsn, long delayMinutes, Long attachmentGrp ) throws Exception {
         
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -73,7 +73,7 @@ public class AgingDAO extends BaseDAO {
         
             saveAgingInfo( module, sequenceNumber, beforeStatus, afterStatus, whoResp, 
                 deptResp, revision, actionBy, businessUnit,
-                actionDate, prevActionDate, mtsn, delayMinutes, session );
+                actionDate, prevActionDate, mtsn, delayMinutes, attachmentGrp, session );
             
             tx.commit();
         } catch ( Exception e ) {
@@ -89,7 +89,7 @@ public class AgingDAO extends BaseDAO {
 
     public void saveAgingInfo ( String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
             String deptResp, String revision, String actionBy, String businessUnit,
-            Date actionDate, Date prevActionDate, long mtsn, long delayMinutes, Session session ) throws Exception {
+            Date actionDate, Date prevActionDate, long mtsn, long delayMinutes, Long attachmentGrp, Session session ) throws Exception {
 
         String agingTableName = module + "_AGING";
         String agingSeqFieldName = module + "SN";
@@ -109,10 +109,10 @@ public class AgingDAO extends BaseDAO {
                 .append( ", " )
                 .append( revisionFieldName )
                 .append( ", ACTION_DATE, BEFORE_STAT, AFTER_STAT, AFTER_RESP, AFTER_DEPT, ACTION_BY, " )
-                .append( " PREV_ACTION_DATE, DELAY_MIN, AGING_MTSN, BUSINESS_UNIT) " )
+                .append( " PREV_ACTION_DATE, DELAY_MIN, AGING_MTSN, BUSINESS_UNIT, ATTACHMENT_GRP) " )
                 .append( " VALUES (:SN, :REV, " )
                 .append( " :ACTION_DATE ,:BEFORE_STAT, :AFTER_STAT, :AFTER_RESP, :AFTER_DEPT, :ACTION_BY, " )
-                .append( " :PREV_ACTION_DATE, :DELAY_MIN, :AGING_MTSN, :BUSINESS_UNIT)" );
+                .append( " :PREV_ACTION_DATE, :DELAY_MIN, :AGING_MTSN, :BUSINESS_UNIT, :ATTACHMENT_GRP)" );
 
         logger.debug( "saveAgingInfo: " + sql.toString() );
         
@@ -130,6 +130,7 @@ public class AgingDAO extends BaseDAO {
         query.setParameter( "DELAY_MIN", delayMinutes );
         query.setParameter( "AGING_MTSN", mtsn );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter("ATTACHMENT_GRP", attachmentGrp);
 
         query.executeUpdate();
     }

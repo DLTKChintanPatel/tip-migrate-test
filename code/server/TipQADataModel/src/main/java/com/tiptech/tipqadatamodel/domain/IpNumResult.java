@@ -1,4 +1,4 @@
-// LINT_TAG DC1C9737A1B45B1106CB16954A7787EEED65D0AE8F636C58E4BAE4905566467B
+// LINT_TAG E3437B02C4E2B2EF25F2025A88EC77B2D6943DA7AA47F7809DB124A3BEF81A15
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -30,7 +30,25 @@ public class IpNumResult  extends DomainBase {
      private String actionCode;
      private String findingCode;
      private Long displayNumber;//Added for issue 31427.
-     
+     private Date dateCapture;
+     private String dataCollection;
+
+    public String getDataCollection() {
+        return dataCollection;
+    }
+
+    public void setDataCollection(String dataCollection) {
+        this.dataCollection = dataCollection;
+    }
+
+    public Date getDateCapture() {
+        return dateCapture;
+    }
+
+    public void setDateCapture(Date dateCapture) {
+        this.dateCapture = dateCapture;
+    }
+
     public IpNumResult() {
     }
 

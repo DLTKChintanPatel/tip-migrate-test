@@ -1,4 +1,4 @@
-// LINT_TAG 11CA87335DD9349FE738B41CAD16D92B3FEBE1B07F652970AA070E0616AB01FD
+// LINT_TAG CE3D993842A97773951C034DFB3974503F4E8CBB852646299583CCDD2993A2CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ public class FindCustomElementsRequestDTO {
     private String appliesToDM;
     private String appliesToGT;
     private String appliesToSR;
+    private String appliesToAPQ;
     private String dataCaptureLevel;
     private boolean isFromDataSegmentQuery;
     private String machineCapable;
@@ -179,4 +180,11 @@ public class FindCustomElementsRequestDTO {
         return result;
     }
 
+    public String getAppliesToAPQ() {
+        return appliesToAPQ;
+    }
+
+    public void setAppliesToAPQ(String appliesToAPQ) {
+        this.appliesToAPQ = appliesToAPQ;
+    }
 }

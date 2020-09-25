@@ -1,4 +1,4 @@
-// LINT_TAG 713002D1A3396E1AA3B91C5801313505DB67C621D0B1AEBEF9C921984E757DD0
+// LINT_TAG 6DF257EF71C33BE5F4A098D7BDDABA11AC8B8E24CBEF75BD35DAC1F0527DB22B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -584,7 +584,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     }
     
-    public List<CAListResultDTO> getCAList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> caTypes, QueryOptionsDTO qOptions) {
+    public List<CAListResultDTO> getCAList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> caTypes, QueryOptionsDTO qOptions, int limit) {
 
         List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
         List<SelectDTO> selects = qOptions.getSelects();
@@ -714,8 +714,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("G_WORK_CENTER.WC_DESC, \n");
             sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
             sql.append("G_ITEM_MASTER.COUNTRY_CODE, \n");
-            sql.append("CORRECT.OWNER \n");
-    
+            sql.append("CORRECT.OWNER, \n");
+            sql.append("CORRECT.PROCESS_DATE_APPR \n");
+
             // handle selection additions here
             for(SelectDTO s : selects) {
                 sql.append(", \n");
@@ -777,6 +778,10 @@ public class CorrectiveActionDAO extends BaseDAO {
 
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
+            if(limit > 0L) {
+                query.setMaxResults(limit);
+            }
+
             if (suppliers != null && !suppliers.isEmpty() ) {
                 query.setParameterList("caSupplier", suppliers);
             }
@@ -945,6 +950,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setProprietary((String) item[137]);
                 ca.setCountryCode((String) item[138]);
                 ca.setOwner((String) item[139]);
+                ca.setProcessDateAppr((Date) item[140]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
@@ -1032,6 +1038,16 @@ public class CorrectiveActionDAO extends BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+
+    public List<CorrectHist> getCorrectHistList(long casn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CorrectHist.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("casn", casn));
+        ca.addOrder(Order.desc("revision"));
+        List<CorrectHist> correctHistList = (List<CorrectHist>) ca.list();
+        return correctHistList;
     }
 
     public List<CalineD> getCalineDList(long casn, String businessUnit){

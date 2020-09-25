@@ -1,4 +1,4 @@
-// LINT_TAG 940B90AFADCCFDAB20C00CE7F2F9B105070B559BF949D5D545EC8A2700780E2B
+// LINT_TAG 165A7571354C53F4DA4A29CBB31F9E27FCF61C651C446ED938079D1C724134E9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -12,6 +12,7 @@ import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.service.IPInspectionListingService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -124,9 +125,9 @@ public class IPInspectionListingController {
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            
             response = new InspectListResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

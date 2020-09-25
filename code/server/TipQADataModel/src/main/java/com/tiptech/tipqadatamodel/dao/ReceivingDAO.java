@@ -1,4 +1,4 @@
-// LINT_TAG 6D94CED2AFBDCB46B9E0CDBD58838F13A3B63741468CD79DF19C7C64D837318E
+// LINT_TAG 173F4AFAA336D34F62ECF33FB0733372B1E690EBA2C29BB2CABE950B3BDDF33E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -80,10 +81,8 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -1382,7 +1381,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, String customer, QueryOptionsDTO qOptions, String def1, String def2, String rStatus) throws Exception {
+    public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, String customer, QueryOptionsDTO qOptions, String def1, String def2, String rStatus, int limit) throws Exception {
         List<ReceivingInspectionRecordDTO> results = new ArrayList<>();
 
         String defVal = def1 == null ? "N/A" : def1;
@@ -1565,6 +1564,9 @@ public class ReceivingDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        if(limit > 0L) {
+            query.setMaxResults(limit);
+        }
 
         query.setParameter("busUnit", buList.get(0));
         query.setParameterList("buList", buList);
@@ -1582,20 +1584,12 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         List<Object[]> queryResponse = query.list();
-        Set<Long> risnSet = new HashSet<Long>();
         Date d = dateUtils.getCurrentDBDate();
         for(Object item[] : queryResponse) {
             ReceivingInspectionRecordDTO dto = new ReceivingInspectionRecordDTO();
 
             dto.setReceiverNum((String)item[0]);
             dto.setRisn(((BigDecimal)item[1]).longValue());
-            
-            if(risnSet.contains(dto.getRisn())) {
-                continue;
-            }
-            
-            risnSet.add(dto.getRisn());
-            
             dto.setInspOrigin((String)item[2]);
             dto.setInspStatus((String)item[3]);
             dto.setInspPriority((String)item[4]);

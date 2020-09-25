@@ -1,4 +1,4 @@
-// LINT_TAG B2357788C6699D1A1AB7D987241D2432879C9BBC341ED2CEA6C28C2F5647D800
+// LINT_TAG AF0EEADD67D266923C7ECEF7091FE61B2960E8A31BE9FE7B7ED7DCB2E943A956
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataResponseDTO;
 import com.tiptech.tipqaservices.service.NonconformanceListService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -71,7 +72,8 @@ public class NonconformanceListController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new NcSQMListResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         logger.debug("queryListNc end: " + Long.toString(System.currentTimeMillis()));

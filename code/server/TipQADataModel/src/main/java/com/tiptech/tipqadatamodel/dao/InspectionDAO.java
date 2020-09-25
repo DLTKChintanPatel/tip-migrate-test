@@ -1,4 +1,4 @@
-// LINT_TAG C7C05482A401531FE17EAFE88CD2D9B3B80F8A42EB766FD611FA9A8545E8A032
+// LINT_TAG 617F0FE03B709A188A3B694E98DCE20233B66B0201B13DE7940F2059399A095C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2076,6 +2076,10 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public IpTransact getLastIpTransact ( List<String> buList, List<String> partList, String serialNum ) {
+        return getLastIpTransact( sessionFactory.getCurrentSession(), buList, partList, serialNum );
+    }
+
+    public IpTransact getLastIpTransact ( Session session, List<String> buList, List<String> partList, String serialNum ) {
         StringBuilder sb = new StringBuilder( 256 );
 
         sb.append( "SELECT * \n" );
@@ -2085,8 +2089,6 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "AND SERIAL_NUM = :serialNum \n" );
         sb.append( "AND R_STATUS = 'A' \n" );
         sb.append( "ORDER BY DATE_TRANSACT DESC \n" );
-
-        Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( IpTransact.class );
@@ -2882,7 +2884,7 @@ public class InspectionDAO extends BaseDAO {
         return null;
     }
 
-    public List<IPInspectRecord> queryIpList(List<String> buList, QueryOptionsDTO qOptions, String rStatus) {
+    public List<IPInspectRecord> queryIpList(List<String> buList, QueryOptionsDTO qOptions, String rStatus, int limit) {
         Session session = sessionFactory.getCurrentSession();
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -2948,6 +2950,9 @@ public class InspectionDAO extends BaseDAO {
         logger.debug("queryIpList: " + sql.toString());
         
         NativeQuery query = session.createNativeQuery(sql.toString());
+        if(limit > 0L) {
+            query.setMaxResults(limit);
+        }
 
         query.setParameter("busUnit", buList.get(0));
         query.setParameterList("buList", buList);

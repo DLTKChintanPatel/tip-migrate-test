@@ -1,4 +1,4 @@
-// LINT_TAG B2293914580224EE5007DB0282DE2E40AB89758811964F8EE32AA08DF7BFF16A
+// LINT_TAG 3FD10C120E6BD1497718206F68C4DCBB05BF5E1FE074856B69C1B394D59A2663
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -888,11 +888,14 @@ public class DMDocumentController {
             } else {
                 response = new DmDocumentListResultDTO();
                 response.setMessage("Missing/Null parameters");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new DmDocumentListResultDTO();
-            response.setMessage(e.getMessage());
+            String message = org.apache.commons.lang.StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

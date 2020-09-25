@@ -1,4 +1,4 @@
-// LINT_TAG 6DF41223FCDAE1CA685B72DCD963BDDF114E6E5A558543867D6B4962A184980D
+// LINT_TAG A9CBFC83911C6F46DC7D8339241FC0989EFCAFFA07E4F314407E2B6845F1DED8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private Boolean isInitiating;
     private GWorkOrders workOrder;
     private boolean updateComment;
+    private String traceableWarningMessage;
 
     //added for for grid of processCode's
     private List<IpRecordToProcDTO> processCodeRel;
@@ -233,5 +234,13 @@ public class IPInspectionResponseDTO extends BaseDTO {
 
     public void setUpdateComment(boolean updateComment) {
         this.updateComment = updateComment;
+    }
+
+    public String getTraceableWarningMessage() {
+        return traceableWarningMessage;
+    }
+
+    public void setTraceableWarningMessage(String traceableWarningMessage) {
+        this.traceableWarningMessage = traceableWarningMessage;
     }
 }

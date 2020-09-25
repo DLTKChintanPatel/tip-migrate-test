@@ -1,4 +1,4 @@
-// LINT_TAG CD22B123AD577117E9C55AD6F8223635AFFC4A5CD9B8373FC8BEDE237249178
+// LINT_TAG DC26421C5BB0AF1AFB1A7B5E5BDB08DAE086F6E7EA4D73FD8877B0320CA20C01
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
@@ -163,11 +163,11 @@ public class SerialNumberRangeTest {
         LogMessage( "serialRangeNoPatternBadQty" );
 
         request.setStartingSerial( "RJW-001" );
-        request.setEndingSerial( "RJW-010" );
-        request.setQuantity( 20 );
+        request.setEndingSerial( "RJW-020" );
+        request.setQuantity( 10 );
         
         SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberList( request );
-        assertEquals( true, response.getMessageCode() == 1 );
+        assertEquals( true, (response != null && response.getMessageCode() == 1) );
     }
 
     @Test

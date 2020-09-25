@@ -1,4 +1,4 @@
-// LINT_TAG C019C95ED9F5C3D8D9862090E1FFFC8D67F6499CB52F71895DAF2E6881BAE6F6
+// LINT_TAG AFBBED2F21DCDD7D468AA21A6B8787F7E48FCAA77111CB7A520C9C3F89CC3D27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
@@ -77,6 +78,7 @@ import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -308,7 +310,10 @@ public class ComplaintHandlingService {
     
     @Autowired
     private GComplaintCodeDAO complaintCodeDao;
-    
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
+
     @Autowired
     private NextDateInRange nextDateInRange;
     
@@ -2382,6 +2387,14 @@ public class ComplaintHandlingService {
         logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
         
         ChListResponseDTO response = new ChListResponseDTO();
+
+        GSetup setup = gSetupDAO.getGSetup();
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
+
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> chTypesToView = allowDenyMap.get("CHTypesView");
@@ -2405,8 +2418,11 @@ public class ComplaintHandlingService {
             specialHandling(qOptions);
         }
 
-        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, userInfo.getRestrictCustomer(), chTypesToView, qOptions);
-        
+        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, userInfo.getRestrictCustomer(), chTypesToView, qOptions, maxplus);
+        if (!tempChRecords.isEmpty() && max > 0 && tempChRecords.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
         List<ExportItemDTO<ChListDTO>> expitems = new ArrayList<>();
         
         //Filtering with export license
@@ -2442,7 +2458,11 @@ public class ComplaintHandlingService {
                 chRecord.setIsChViewOnly(Boolean.TRUE);
             }
         }
-       
+
+        while (max > 0 && chRecords.size() > max) {
+            chRecords.remove(max);
+        }
+
         response.setChList(chRecords); 
        
         //Set Pwadmin object for CA in response
@@ -3824,7 +3844,7 @@ public class ComplaintHandlingService {
             complaintHandlingDAO.updateChRecord(chRecord);
             agingService.saveAgingInfo("CH", chRecord.getChsn(), previousStatus, chRecord.getChStatus(),
                     chRecord.getChWhoResp(), chRecord.getChDeptResp(), chRecord.getChRev(),
-                    request.getCommentText(), userInfo.getLoginId(), chRecord.getBusinessUnit());
+                    request.getCommentText(), userInfo.getLoginId(), chRecord.getBusinessUnit(), request.getAttachmentGrp());
         }
         return response;
     }

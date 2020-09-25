@@ -1,4 +1,4 @@
-// LINT_TAG 4C425A44E537A262430D805338D0738950A8D9307838B1735E3FA48CF5933668
+// LINT_TAG 5E38D0430FCF1327E46F785ACC9AAFAA444D08ACBB78C1BA9A98522D77219F55
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,17 +25,19 @@ import com.tiptech.tipqadatamodel.domain.SupplierNCLineRecords;
 import com.tiptech.tipqadatamodel.domain.SupplierNCRecord;
 import com.tiptech.tipqadatamodel.domain.SupplierNcLetterAndLineLevel;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -192,12 +194,17 @@ public class SupplierPerformanceNonconformanceService {
         for (SupplierNCLineRecords ncRecord : nonconformances) {
             
             if ("T".equals(srSetup.getUseNcScales())){
-                scaleFactor = ncScales.stream().filter(scale ->
+
+                List<SrNcScale> scaleFactors = ncScales.stream().filter(scale ->
                         (scale.getSrCategory().equals(srSetup.getSrCategory()))
                                 && (scale.getNcDisposition().equals(ncRecord.getDisposition()))
                                 && (scale.getBusinessUnit().equals(srSetup.getBusinessUnit())))
-                        .findFirst()  //orElse(null)
-                        .get().getScaleFactor();
+                        .collect(Collectors.toList());
+                if(scaleFactors.size() > 0) {
+                    scaleFactor = scaleFactors.get(0).getScaleFactor();
+                } else {
+                    scaleFactor = BigDecimal.ONE;
+                }
             } else {
                 scaleFactor = BigDecimal.ONE;                
             }

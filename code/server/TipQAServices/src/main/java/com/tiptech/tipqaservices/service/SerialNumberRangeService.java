@@ -1,4 +1,4 @@
-// LINT_TAG 22CE55B8956F741C7916F02561A5C3E6145422D67926D67EA2C4F842832BCBE0
+// LINT_TAG EE7EEA821CBC3C89C13533F826F0AF83A853C2DE54EAE307A96B3983D37F24D1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -233,7 +233,7 @@ public class SerialNumberRangeService {
             }
         }
         if (isSuccessful && req.getQuantity() >= 0 && serials.size() + req.getPreexistSerialNumbers().size() > req.getQuantity()) {
-            errMessage = "TOO_MANY_SERIALS";
+            errMessage = "SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY";
             messageCode = 0;
             messageText = errMessage;
             isSuccessful = false;
@@ -398,18 +398,18 @@ public class SerialNumberRangeService {
             serials = getSerialNumbers( startingSn, endingSn, quantity, "", patternEnd.toString(), intRange );
 
             String lastSn = serials.get( serials.size() - 1 );
-            if ( ( quantity > 0 && serials.size() != quantity ) || !lastSn.equals( endingSn ) ) {
+            if (!isNullorEmpty( endingSn ) && !lastSn.equals( endingSn ) ) {
                 isSuccessful = false;
-                if(serials.size() == 1000) {
+                if ( serials.size() == 1000) {
                     errMessage = "START_END_SERIAL_INVALID";
                     messageCode = 0;
                 } else {
+                    messageCode = 1;
+                    messageText = lastSn;
                     errMessage = "Ending Serial Number does not match expected value of " + lastSn;
-                messageCode = 1;
-                messageText = lastSn;
-            }
+                }
                 serials.clear();
-        }
+            }
         }
 
         return serials;
@@ -505,7 +505,7 @@ public class SerialNumberRangeService {
             serials = getSerialNumbers( midstr, endingSn, quantity, prefix, suffix, intRange );
 
             String lastSn = serials.get( serials.size() - 1 );
-            if ( !isNullorEmpty( endingSn ) && ( ( quantity > 0 && serials.size() != quantity ) || !lastSn.equals( endingSn ) ) ) {
+            if ( !isNullorEmpty( endingSn ) && !lastSn.equals( endingSn ) ) {
                 serials.clear();
                 isSuccessful = false;
                 messageCode = 1;
@@ -728,15 +728,19 @@ public class SerialNumberRangeService {
     private List<String> getSerialNumbers ( String startingSn, String endingSn, Integer quantity, String prefix, String suffix, boolean useIntRange ) {
         List<String> response = new ArrayList<>();
         String nextSn = startingSn;
+        String thisSn = "";
         int i;
 
         if ( quantity > 0 ) {
             for ( i = 0; i < quantity; i++ ) {
-                response.add( prefix + nextSn + suffix );
+                thisSn = prefix + nextSn + suffix;
+                response.add( thisSn );
                 nextSn = increment( nextSn, useIntRange );
+                if ( thisSn.equals( endingSn ) ) {
+                    break;
+                }
             }
         } else if ( !"".equals( endingSn ) ) {
-            String thisSn = "";
             for ( i = 0; i < 1000; i++ ) {  // Sanity check so we don't go into an infinite loop if ending SN will never match due to a pattern issue
                 thisSn = prefix + nextSn + suffix;
                 response.add( thisSn );

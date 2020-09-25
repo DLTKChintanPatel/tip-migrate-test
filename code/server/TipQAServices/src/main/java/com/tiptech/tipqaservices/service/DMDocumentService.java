@@ -1,4 +1,4 @@
-// LINT_TAG 6B7968DA10D59BA9CCB64209277C0C24900C9850C5204FF123BF504FB55DCAA
+// LINT_TAG EAA3812FB778C5FFF4E33AC487079A08C887B6FF98EC86A1E39CB6F7E73420F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
@@ -57,6 +58,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -245,6 +247,9 @@ public class DMDocumentService {
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
     
     @Autowired
     private GTaskPlanTemplateService gTaskPlanTemplateService;
@@ -2488,6 +2493,13 @@ public class DMDocumentService {
     
     public DmDocumentListResultDTO queryDmDocList(QueryRequestDTO req) throws Exception {
         DmDocumentListResultDTO response = new DmDocumentListResultDTO();
+
+        GSetup setup = gSetupDAO.getGSetup();
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
         
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> dmTypesToView = allowDenyMap.get("DMTypesView");
@@ -2517,8 +2529,11 @@ public class DMDocumentService {
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         
         List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions,
-                isNullorEmpty(userInfo.getRestrictSupplier()) ? null: userInfo.getSuppliers());
-        
+                (isNullorEmpty(userInfo.getRestrictSupplier()) ? null: userInfo.getSuppliers()), maxplus);
+        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
         // Get set of those which are ONLY view
         Set<String> dmTypesAvailableToViewOnly = new HashSet<>();
         dmTypesAvailableToViewOnly.addAll(dmTypesToView);
@@ -2546,6 +2561,10 @@ public class DMDocumentService {
                 }
                 resultList.add(doc);
             }
+        }
+
+        while (max > 0 && resultList.size() > max) {
+            resultList.remove(max);
         }
         
         response.setResultList(resultList);
@@ -2715,7 +2734,7 @@ public class DMDocumentService {
                 dmDocumentDAO.saveOrUpdateDmDocument(dmRecord);
                 agingService.saveAgingInfo("DM", dmRecord.getDmsn(), previousStatus, dmRecord.getDmStatus(),
                         dmRecord.getWhoResp(), "", dmRecord.getDocRev(), req.getCommentText(), userInfo.getLoginId(),
-                        dmRecord.getBusinessUnit());
+                        dmRecord.getBusinessUnit(), req.getAttachmentGrp());
             }
 
         }
@@ -3123,6 +3142,7 @@ public class DMDocumentService {
                         approvalForReportHeader.setApprovalStatus(approval.getApprovalStatus());
                         approvalForReportHeader.setRevision(approval.getDocRev());
                         approvalForReportHeader.setTransactionCompleted(approval.getDatetimeAppr());
+                        approvalForReportHeader.setWhoResp(approval.getPresp());
                         approvalListForReportHeader.add(approvalForReportHeader);
                     }
                 }

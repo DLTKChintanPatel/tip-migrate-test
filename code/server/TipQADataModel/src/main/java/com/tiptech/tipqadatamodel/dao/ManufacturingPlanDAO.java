@@ -1,4 +1,4 @@
-// LINT_TAG CE2F621B44FB291AFEF03986CCC8DC075EFA136B7CB08DC182D01DAF5B260572
+// LINT_TAG 2CD40DC1A5C474FAA1C9A3E9DEBAA41E4062DFFC7865DFC136A2DDA3D2BDA8A3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -652,6 +652,17 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         return queryList(GManufacturingChangeRecord.class, conditions);
+    }
+
+    public List<GManufacturingChangeRecord> getSummaryChangeEventRecord(Session session, Long planNumber, Long planRevision, List<String> businessUnitList, String changeEvent) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if(!isNullorEmpty(changeEvent)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "changeEvent", changeEvent));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        return queryList(GManufacturingChangeRecord.class, conditions, session);
     }
     
     public List<GPlanAppr> getGPlanApprovalList(String planItem, 
@@ -1732,6 +1743,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit" ,busienssUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber" ,partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "partRevision" ,partRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         conditions.add(new QueryCondition(isNullorEmpty(alternate) ? ConditionType.NULL: ConditionType.EQ, "alternate", alternate));
         conditions.add(new QueryCondition(isNullorEmpty(mrpRouteRev) ? ConditionType.NULL: ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
         if(ignoringPlanNumber != null){

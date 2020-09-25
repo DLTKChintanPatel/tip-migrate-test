@@ -1,4 +1,4 @@
-// LINT_TAG 70496F89B9DD805FD75AA470BEA78C17452D5B880799422FEA6470D8A685185D
+// LINT_TAG 3392F0033C0DBAB767E92A83E54F50D13070B3712FEE0344323812FFD4AFD889
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -393,6 +393,7 @@ public class ApprovalGroupService {
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.SPR.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.TM.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.IP.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.APQ.toString(), new HashSet<>() );
     }
 
     public List<String> getApprovalGroupsModulePrimaryUsers ( String group, String businessUnit, String module ) {
@@ -534,6 +535,9 @@ public class ApprovalGroupService {
                 break;
             case "GT":
                 result = loginIdObj.getReceiveGtEmail();
+                break;
+            case "APQ":
+                result = "T";
                 break;
               default: 
                 break;

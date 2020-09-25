@@ -1,4 +1,4 @@
-// LINT_TAG 1911BAA41FE9B2556ED25DFC6FD229CA0C52240A3D802EFB5B05C7783E7CD73A
+// LINT_TAG 28C68958ACDF363690D22D0A34B57FCB1CBB35237F244C64D7B0054D96C06B70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -703,10 +703,7 @@ public class DMDocumentDAO extends BaseDAO {
 
     }
     
-    public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions) {
-        return getDmDocumentList(buList, dmTypes, qOptions, null);
-    }
-    public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions, List<String> supplierList) {
+    public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions, List<String> supplierList, int limit) {
 
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -838,6 +835,10 @@ public class DMDocumentDAO extends BaseDAO {
         logger.debug(sql.toString());
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
+        if(limit > 0L) {
+            query.setMaxResults(limit);
+        }
+
         query.setParameterList("dmTypes", dmTypes);
         query.setParameterList("buList", buList);
 
@@ -1393,11 +1394,11 @@ public class DMDocumentDAO extends BaseDAO {
         if ( session == null ) {
             agingDAO.saveAgingInfo( "DM", aging.getDmsn(), aging.getBeforeStat(), aging.getAfterStat(), aging.getAfterResp(),
                 aging.getAfterDept(), aging.getDocRev(), aging.getActionBy(), aging.getBusinessUnit(),
-                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin() );
+                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), aging.getAttachmentGrp() );
         } else {
             agingDAO.saveAgingInfo( "DM", aging.getDmsn(), aging.getBeforeStat(), aging.getAfterStat(), aging.getAfterResp(),
                 aging.getAfterDept(), aging.getDocRev(), aging.getActionBy(), aging.getBusinessUnit(),
-                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), session );
+                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), aging.getAttachmentGrp(), session);
         }
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG D733F2A16FDB2FEF57615DC2FD9066E521241F1F7753B43EC9E96C37FA142D2C
+// LINT_TAG 18B02D914A4F81AC693B9EF54A89009AE2D9C9F7FACA9F3EEB4101044F99F09D
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -49,6 +49,7 @@ public class GUiElements  extends DomainBase {
      private String appliesToDM;
      private String appliesToGT;
      private String appliesToSR;
+     private String appliesToAPQ;
      private String dataCaptureLevel;
      private String carryForwardData;
      private String machineCapable;
@@ -61,7 +62,7 @@ public class GUiElements  extends DomainBase {
         this.carryForwardData = "F";
     }
 
-    public GUiElements(String label, String elementType, long revision, String RStatus, String mruCapable, String groupName, String whoModified, Date dateModified, String businessUnit, String appliesToOperation, String appliesToNC, String appliesToCH, String appliesToRI, String appliesToIP, String appliesToCA, String appliesToAM, String appliesToDM, String appliesToGT, String appliesToSR, String dataCaptureLevel, String carryForwardData) {
+    public GUiElements(String label, String elementType, long revision, String RStatus, String mruCapable, String groupName, String whoModified, Date dateModified, String businessUnit, String appliesToOperation, String appliesToNC, String appliesToCH, String appliesToRI, String appliesToIP, String appliesToCA, String appliesToAM, String appliesToDM, String appliesToGT, String appliesToSR, String appliesToAPQ, String dataCaptureLevel, String carryForwardData) {
         this.label = label;
         this.elementType = elementType;
         this.revision = revision;
@@ -81,6 +82,7 @@ public class GUiElements  extends DomainBase {
         this.appliesToDM = appliesToDM;
         this.appliesToGT = appliesToGT;
         this.appliesToSR = appliesToSR;
+        this.appliesToAPQ = appliesToAPQ;
         this.dataCaptureLevel = dataCaptureLevel;
         this.carryForwardData = carryForwardData;
     }
@@ -313,6 +315,12 @@ public class GUiElements  extends DomainBase {
          }
         return "GUiElements{" + "GUiElementsPk=" + GUiElementsPk + ", elementId=" + elementId + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attr + ", revision=" + revision + ", RStatus=" + RStatus + ", mruCapable=" + mruCapable + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToNC=" + appliesToNC + ", appliesToCH=" + appliesToCH + ", appliesToRI=" + appliesToRI + ", appliesToIP=" + appliesToIP + ", appliesToCA=" + appliesToCA + ", appliesToAM=" + appliesToAM + ", appliesToDM=" + appliesToDM + ", appliesToGT=" + appliesToGT + ", dataCaptureLevel=" + dataCaptureLevel + ", machineCapable=" + machineCapable + ", machineDataRetrievalMethod=" + machineDataRetrievalMethod +", machineDataDeviceId=" + machineDataDeviceId + '}';
     }
-    
-    
+
+    public String getAppliesToAPQ() {
+        return appliesToAPQ;
+    }
+
+    public void setAppliesToAPQ(String appliesToAPQ) {
+        this.appliesToAPQ = appliesToAPQ;
+    }
 }
