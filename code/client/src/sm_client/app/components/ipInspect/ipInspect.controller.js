@@ -1,4 +1,4 @@
-// LINT_TAG C8EF200D3E1A14A78D97030974FDCAF28BA74466122B56A60A114C6122092FC
+// LINT_TAG 5B724E36ED3B399D8C2AF068EEDFAACD302430BCE445184A882D8372353BAA8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1517,30 +1517,31 @@ class IpInspectController extends ComponentController {
             partNumber = this.domain.ipSelectRow.partNumber;
         }
 
-        if (partNumber) {
-            if ( this.displayIPInspectList ) {
-                let prom = this.dataService.getIPInspectListForPartNumber(partNumber).then(data => {
-                    self.ipInspectGridData = data.data.records;
-                    $log.info("ipInspectGridData", self.ipInspectGridData);
-                });
-                promises.push(prom);
-            }
-            if ( this.displayNCList ) {
-                let prom = this.dataService.getNCListForPartNumber( partNumber, showLimitedRecord, ncStatus ).then( data1 => {
-                    self.ncGridData = data1.data.nonconformanceList;
-                    $log.info("ncGridData", self.ncGridData);
-                });
-                promises.push(prom);
-            }
-            Promise.all(promises).then( () => {
-                if ( self.displayIPInspectList || self.displayNCList ) {
-                    angular.element( "#historyModal" ).modal( "show" );
-                    // self.refreshHistoryGrids(self);
-                } else {
-                    self.navigateToTab();
-                }
-            });
+        if (!partNumber) {
+            partNumber = "N/A";
         }
+        if ( this.displayIPInspectList ) {
+            let prom = this.dataService.getIPInspectListForPartNumber(partNumber).then(data => {
+                self.ipInspectGridData = data.data.records;
+                $log.info("ipInspectGridData", self.ipInspectGridData);
+            });
+            promises.push(prom);
+        }
+        if ( this.displayNCList ) {
+            let prom = this.dataService.getNCListForPartNumber( partNumber, showLimitedRecord, ncStatus ).then( data1 => {
+                self.ncGridData = data1.data.nonconformanceList;
+                $log.info("ncGridData", self.ncGridData);
+            });
+            promises.push(prom);
+        }
+        Promise.all(promises).then( () => {
+            if ( self.displayIPInspectList || self.displayNCList ) {
+                angular.element( "#historyModal" ).modal( "show" );
+                // self.refreshHistoryGrids(self);
+            } else {
+                self.navigateToTab();
+            }
+        });
     }
 
     // Handle user selected row.
