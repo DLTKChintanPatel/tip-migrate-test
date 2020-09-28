@@ -1,4 +1,4 @@
-// LINT_TAG A6B51E802191FC18D39C32EA51E6D61B9D45D1FFA476A5D109379E2EA005692F
+// LINT_TAG 95B87E97F03B991C3D55F20EA424FCA5F443EC04C8439FC514202191ADADEA73
 'use strict';
 
 class inventoryMasterListService {
@@ -181,7 +181,7 @@ class inventoryMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   lang.PROJECT
+                "caption":   lang.ORIGINAL_PROJECT
             },
             {
                 "alignment": 'center',

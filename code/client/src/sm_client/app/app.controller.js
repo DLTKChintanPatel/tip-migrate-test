@@ -1,4 +1,4 @@
-// LINT_TAG 4937456562ADBC2393FBE7FD54CB547AB022B4A1315D2F9D70867198A6BF6C44
+// LINT_TAG EFB21144BC419118C3F3B981227EBA0D85FA7DA440BC7CAA767FEF9C9E20C2C9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -34,7 +34,6 @@ class AppController extends ComponentController {
         this.openedModules = [];
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
-
         context = this;
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "GT", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM", "TCM" ];
         this.selectedModule = this.module[0];
@@ -173,6 +172,8 @@ class AppController extends ComponentController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+
+        this.sessionTimoutCounter = -1;
 
         $(document).ready(function () {
             $(".page-sidebar .page-sidebar-menu > li").click(function () {
@@ -1104,6 +1105,17 @@ class AppController extends ComponentController {
                 this.$scope.$parent.$broadcast("tip:logout", "logout");
                 console.log("app.controller logout invoked");
             }
+        };
+
+        this.extendSession = () => {
+            console.log("extendSession", this);
+            this.sessionTimoutCounter = -1;
+            this.dataService.getCurrentDBTime().then(data => {
+                if (data.data.message) {
+                    self.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
         };
 
         this.goHome = () => { //Called from session timeout logout modal dialog.
@@ -5652,6 +5664,25 @@ class AppController extends ComponentController {
     linkMenuClicked(eleId) {
         $("*").removeClass("bold-main-menu");
         $("#" + eleId).addClass("bold-main-menu");
+    }
+
+    startSessionTimoutCountdown() {
+        this.sessionTimoutCounter = 30;
+        this.$scope.$apply();
+        this.sessionTimoutCountdown();
+    }
+
+    sessionTimoutCountdown() {
+        let self = this;
+        self.$scope.$apply();
+        if (self.sessionTimoutCounter > 0) {
+            setTimeout(function() {
+                self.sessionTimoutCounter--;
+                self.sessionTimoutCountdown(self);
+            }, 1000);
+        } else if (self.sessionTimoutCounter == 0) {
+            self.logout();
+        }
     }
 }
 
