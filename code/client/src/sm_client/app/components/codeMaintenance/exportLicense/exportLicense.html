@@ -19,7 +19,7 @@
                     class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.saveData()"><i
                     class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.cancelData()"><i
+            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-mousedown="vm.cancelData()"><i
                     class="glyphicon glyphicon-remove noMargin"></i></button>
         </div>
 

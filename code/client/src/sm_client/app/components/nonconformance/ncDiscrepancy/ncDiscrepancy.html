@@ -85,7 +85,7 @@
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" ng-if="vm.isFromNcUIConfig || (vm.standardView && vm.standardView.length > 0)">
             <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-hide="vm.isNcNonTraceable">
                 <button class="btn" title="Save" ng-disabled="vm.saveCancelQtyDisable" ng-click="vm.saveQtyEditClick()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.saveCancelQtyDisable" ng-click="vm.cancelQtyEditChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>    
+                <button class="btn" title="Cancel" ng-disabled="vm.saveCancelQtyDisable" ng-mousedown="vm.cancelQtyEditChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>    
                 <tipgrid gridcontainer="vm.serialAssignGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.serialAssignGridData"></tipgrid>
             </div>
             <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-6 col-lg-6': element.isVisible}" ng-repeat="element in vm.standardView">
@@ -553,7 +553,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" ng-click="vm.saveWcaComments()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.cancelWcaComments()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-mousedown="vm.cancelWcaComments()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

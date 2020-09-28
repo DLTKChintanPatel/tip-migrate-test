@@ -14,7 +14,7 @@
                     <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled='vm.domain.dataChanged  || vm.domain.viewOnly || vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled='vm.domain.dataChanged  || vm.domain.viewOnly || !vm.domain.selectedListRow || vm.domain.selectedListRow.gtRrHeaderPk == 0 || vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     <button class="btn" title="Save" ng-click="vm.saveDataToDb(false)" ng-disabled="!vm.domain.dataChanged || vm.domain.viewOnly" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="!vm.domain.dataChanged || vm.domain.viewOnly" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-mousedown="vm.cancelEdit()" ng-disabled="!vm.domain.dataChanged || vm.domain.viewOnly" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
                     <button class="btn" title="Report" ng-disabled="vm.disableDownloadReport()" data-toggle="modal" data-target="#GtRRReportModal"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>

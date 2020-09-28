@@ -67,7 +67,7 @@
                         <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-click="vm.saveKeywordRelation()" ng-disabled="!vm.keywordGridEdited">
                             <i class="glyphicon glyphicon-ok noMargin"></i>
                         </button>
-                        <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelKeywordChanges()" ng-disabled="!vm.keywordGridEdited">
+                        <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-mousedown="vm.cancelKeywordChanges()" ng-disabled="!vm.keywordGridEdited">
                             <i class="glyphicon glyphicon-remove noMargin"></i>
                         </button>
                     </div>
