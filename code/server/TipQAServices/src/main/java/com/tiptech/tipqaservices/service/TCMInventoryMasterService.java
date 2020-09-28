@@ -1,4 +1,4 @@
-// LINT_TAG 2B1D2AAD3C1D446D823487B702489420414CBB75482D92B9E8EE3DC41A5D6DA4
+// LINT_TAG B62B53ECBC7985F8C8F9F3C7E2360B2760293043A0BD3167C441314AAFF3DEAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -557,9 +557,12 @@ public class TCMInventoryMasterService {
             throw new Exception("LOW_LEVEL_PART_NUM_DOES_NOT_EXIST");
         }
 
-        GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(workOrder.getPartNumber(), businessUnitList);
-        if (!"T".equals(itemMasterExt.getSuppressMatAllocToHost()) && !StringHelper.isNullorEmpty(workOrder.getProject()) && !validateProject(workOrder, inventory, businessUnitList)) {
-            throw new Exception("MATERIAL_PROJECT_VALIDATION_FAILED");
+        ImSetup imSetup = getImSetup(request);
+        if("T".equals(imSetup.getMatlAllocProjectValidate())){
+            GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(workOrder.getPartNumber(), businessUnitList);
+            if (!"T".equals(itemMasterExt.getSuppressMatAllocToHost()) && !StringHelper.isNullorEmpty(workOrder.getProject()) && !validateProject(workOrder, inventory, businessUnitList)) {
+                throw new Exception("MATERIAL_PROJECT_VALIDATION_FAILED");
+            }
         }
 
         response.setSnBomLower(snBomLower);
@@ -618,7 +621,7 @@ public class TCMInventoryMasterService {
         }
 
         List<GLotTransactions> gLotTransactions = gLotTransactionsDAO.getLotTransaction(inventory.getLotCode(),
-                projectId, taskId, commonPlanningGrp, workOrder.getBusinessUnit());
+                taskId, projectId, commonPlanningGrp, workOrder.getBusinessUnit());
 
         return  !isNull(gLotTransactions) && !gLotTransactions.isEmpty();
     }
@@ -645,8 +648,9 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    private void validateMaterialAllocation(List<ImMaterialAllocation> materialAllocations, BigDecimal transactionQuantity, boolean continueClicked) throws Exception {
+    private void validateMaterialAllocation(List<ImMaterialAllocation> materialAllocations, BigDecimal transactionQuantity, SaveMaterialAllocationRequestDTO request) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        boolean continueClicked = request.isContinueClicked();
         for(ImMaterialAllocation materialAllocation : materialAllocations) {
             TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
             TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
@@ -673,12 +677,13 @@ public class TCMInventoryMasterService {
 
                 }
             }
-
-            ValidateGLotTransResponseDTO gLotTransResponse = gLotTransactionsDAO.validateGLotTransactions(
-                    new ValidateGLotTransRequestDTO(snLowerLevel.getLlPartNumber(), snLowerLevel.getLotCode())
-            );
-            if (!gLotTransResponse.isValid()) {
-                throw new Exception("MATERIAL_IS_NOT_ALLOCATED_TO_PROJECT");
+            if("T".equals(request.getMatlAllocProjectValidate())) {
+                ValidateGLotTransResponseDTO gLotTransResponse = gLotTransactionsDAO.validateGLotTransactions(
+                        new ValidateGLotTransRequestDTO(snLowerLevel.getLlPartNumber(), snLowerLevel.getLotCode())
+                );
+                if (!gLotTransResponse.isValid()) {
+                    throw new Exception("MATERIAL_IS_NOT_ALLOCATED_TO_PROJECT");
+                }
             }
         }
     }
@@ -748,7 +753,9 @@ public class TCMInventoryMasterService {
                 SnLowerLevel snLowerLevel = snLowerLevelList.get(0);
 
                 BigDecimal transactionQuantity = workingQty.multiply(snLowerLevel.getLlQuantity());
-                validateMaterialAllocation(materialAllocations, transactionQuantity, request.isContinueClicked());
+                ImSetup imSetup = getImSetup(request);
+                request.setMatlAllocProjectValidate(imSetup.getMatlAllocProjectValidate());
+                validateMaterialAllocation(materialAllocations, transactionQuantity, request);
             }
             Date currentDate = dateUtils.getCurrentDBDate();
             materialAllocations = materialAllocations.stream().map(item -> {

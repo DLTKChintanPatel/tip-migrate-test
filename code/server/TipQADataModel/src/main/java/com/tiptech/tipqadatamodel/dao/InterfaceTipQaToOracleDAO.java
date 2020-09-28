@@ -1,4 +1,4 @@
-// LINT_TAG 3E6B59C8EB4CDE56B7015E459AD3FC04A9B66E51E6F7C6717004F1692D807B14
+// LINT_TAG 7D794FE8555D3A89E42C979C9360A555D2359CBCAA5B5E8E2DA99B74C09CD17E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -511,7 +511,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             }
                             StringBuilder aslSql = new StringBuilder();
                             aslSql.append("SELECT STATUS_ID FROM TIPQA_ASL_STATUSES_V ");
-                            aslSql.append("WHERE UPPER(STATUS) = UPPER(:supplierStatus) ");
+                            aslSql.append("WHERE STATUS = :supplierStatus ");
 
                             SQLQuery aslQuery = session.createSQLQuery(aslSql.toString());
                             aslQuery.setParameter("supplierStatus", status.getSupplierStatus());
@@ -781,7 +781,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             }
                             StringBuilder aslSql = new StringBuilder();
                             aslSql.append("SELECT STATUS_ID FROM TIPQA_ASL_STATUSES_V ");
-                            aslSql.append("WHERE UPPER(STATUS) = UPPER(:supplierStatus) ");
+                            aslSql.append("WHERE STATUS = :supplierStatus ");
 
                             SQLQuery aslQuery = session.createSQLQuery(aslSql.toString());
                             aslQuery.setParameter("supplierStatus", status.getSupplierStatus());
@@ -2828,26 +2828,25 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             if (notNull(gHostTransDeliver.getInterfaceTransactionId())) {
                 interfaceTransactionId = gHostTransDeliver.getInterfaceTransactionId().longValue();
             }
+            if(interfaceTransactionId != null) {
+                sql.append(" SELECT TRANSACTION_ID ");
+                sql.append(" FROM APPS.RCV_TRANSACTIONS ");
+                sql.append(" WHERE INTERFACE_TRANSACTION_ID = ");
+                addSqlValue(sql, interfaceTransactionId, false);
 
-            sql.append(" SELECT TRANSACTION_ID ");
-            sql.append(" FROM APPS.RCV_TRANSACTIONS ");
-            sql.append(" WHERE INTERFACE_TRANSACTION_ID = ");
-            addSqlValue(sql, interfaceTransactionId, false);
+                SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
+                List<Object> queryResult = sqlQuery.list();
 
-            SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
-            List<Object> queryResult = sqlQuery.list();
-
-            if (queryResult != null && !queryResult.isEmpty()) {
-                Number result = (Number) queryResult.get(0);
-                response = result.longValue();
+                if (queryResult != null && !queryResult.isEmpty()) {
+                    Number result = (Number) queryResult.get(0);
+                    response = result.longValue();
+                }
             }
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.getTransactionIdForCorrections Exception[2120] ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
-        } finally {
-
         }
         return response;
     }
