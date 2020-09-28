@@ -91,7 +91,7 @@
                         ng-click="vm.acceptChange()">
                         <i class="glyphicon glyphicon-ok noMargin"></i></button>
                     <button class="btn" title="Cancel" ng-disabled="vm.domain.viewOnly || vm.disableBtn.Cancel" ng-hide="vm.hideBtn.Cancel"
-                        ng-click="vm.cancelChange()">
+                        ng-mousedown="vm.cancelChange()">
                         <i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>

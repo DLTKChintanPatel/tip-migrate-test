@@ -1,4 +1,4 @@
-// LINT_TAG BC1050CD9344703F80728F535D0E54700AE3811D7574C61CC8341B322BF760F1
+// LINT_TAG 50E72700C07A016FDC32922FD15EED33FCEAAC397F5E00FB2A1F2F621145EA65
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
@@ -24,6 +24,8 @@ class dmTaskPlanTemplateDomain {
         this.currentRelationGridResults = [];
         this.currentSelectedRelation = {};
         this.originalRelationData = {};
+        this.fromModule = null;
+        this.screenReadOnly = false;
     }
 
     dumpToLog() {

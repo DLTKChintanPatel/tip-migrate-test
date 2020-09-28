@@ -157,7 +157,7 @@
                                         <button class="btn btn-default" title="Save" ng-disabled="!vm.notificationEdited" ng-click="vm.saveDmNotifications()">
                                             <span class="glyphicon glyphicon-ok noMargin"></span>
                                         </button>
-                                        <button class="btn btn-default" ng-disabled="!vm.notificationEdited" ng-click="vm.cancelNotification()">
+                                        <button class="btn btn-default" ng-disabled="!vm.notificationEdited" ng-mousedown="vm.cancelNotification()">
                                             <span class="glyphicon glyphicon-remove"></span>
                                         </button>
                                     </div>

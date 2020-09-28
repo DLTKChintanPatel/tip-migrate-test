@@ -79,7 +79,7 @@
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInstCustomElementsData()" ng-disabled="vm.disableSaveInstDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelInstCustomElementsData()" ng-disabled="vm.disableSaveInstDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelInstCustomElementsData()" ng-disabled="vm.disableSaveInstDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}" >{{vm.vari[0].WO_QUANTITY}}</label>
@@ -102,7 +102,7 @@
                     <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="Forward" ng-disabled="!vm.allowNextInstDataCapture()" ng-click="vm.nextRecordInstDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                     <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="End" ng-disabled="!vm.allowNextInstDataCapture()" ng-click="vm.lastRecordInstDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> --> 
                     <!-- <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInstCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || !vm.domain.customElementsUpdated"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelInstCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || !vm.domain.customElementsUpdated"><i class="glyphicon glyphicon-remove noMargin"></i></button>           -->
+                    <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelInstCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || !vm.domain.customElementsUpdated"><i class="glyphicon glyphicon-remove noMargin"></i></button>           -->
                 </div>
             </div>
         </div>
