@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200925c';
   res := update_begin_step(filename, '10.0.0.15');
@@ -25,23 +27,48 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Execute Immediate
-		'ALTER TABLE CORRECT ADD DATE_EFFECTIVENESS_DUE DATE';
+		BEGIN
+			Execute Immediate 'ALTER TABLE CORRECT ADD DATE_EFFECTIVENESS_DUE DATE';
+		EXCEPTION
+		WHEN column_exists THEN
+			NULL;
+		END;	
 
-		Execute Immediate
-		'ALTER TABLE CORRECT_HIST ADD DATE_EFFECTIVENESS_DUE DATE';
+		BEGIN
+			Execute Immediate'ALTER TABLE CORRECT_HIST ADD DATE_EFFECTIVENESS_DUE DATE';
+		EXCEPTION
+		WHEN column_exists THEN
+			NULL;
+		END;	
 
-		Execute Immediate
-		'ALTER TABLE CA_TYPE_EXT ADD DFLT_EFFECTIVENESS_DAYS NUMBER(10,0)';
+		BEGIN
+			Execute Immediate 'ALTER TABLE CA_TYPE_EXT ADD DFLT_EFFECTIVENESS_DAYS NUMBER(10,0)';
+		EXCEPTION
+		WHEN column_exists THEN
+			NULL;
+		END;	
 
-		Execute Immediate
-		'ALTER TABLE CA_TYPE_EXT_HIST ADD DFLT_EFFECTIVENESS_DAYS NUMBER(10,0)';
+		BEGIN
+			Execute Immediate 'ALTER TABLE CA_TYPE_EXT_HIST ADD DFLT_EFFECTIVENESS_DAYS NUMBER(10,0)';
+		EXCEPTION
+		WHEN column_exists THEN
+			NULL;
+		END;	
 
-		Execute Immediate
-		'ALTER TABLE CA_TYPE_EXT ADD USE_DATE_EFFECTIVENSS_DUE VARCHAR2(1)';
+		BEGIN
+			Execute Immediate 'ALTER TABLE CA_TYPE_EXT ADD USE_DATE_EFFECTIVENSS_DUE VARCHAR2(1)';
+		EXCEPTION
+		WHEN column_exists THEN
+			NULL;
+		END;	
 
-		Execute Immediate
-		'ALTER TABLE CA_TYPE_EXT_HIST ADD USE_DATE_EFFECTIVENSS_DUE VARCHAR2(1)';
+		BEGIN
+			Execute Immediate 'ALTER TABLE CA_TYPE_EXT_HIST ADD USE_DATE_EFFECTIVENSS_DUE VARCHAR2(1)';
+		EXCEPTION
+		WHEN column_exists THEN
+			NULL;
+		END;	
+
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -52,4 +79,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;
