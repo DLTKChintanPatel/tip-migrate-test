@@ -227,10 +227,9 @@ class AppController extends ComponentController {
         this.waitForUserData = () => {
             if (typeof (this.dataService.getUser()) == 'object') {
                 //variable exists, do what you want
-                this.userData = this.dataService.getUser().getUserData();
-
+                this.userData = this.dataService.getUser().getUserData();                
                 this.vari = this.dataService.returnLanguage();
-
+                
                 if (!this.vari) {
                     this.initLanguage($timeout);
                 }
@@ -296,7 +295,7 @@ class AppController extends ComponentController {
             self.loadGtAllAccessItem = true;
             self.getUserFavorites();
             self.updateAssetTypeStockRoom();
-        });
+        });   
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.disableGT = true;
@@ -571,7 +570,7 @@ class AppController extends ComponentController {
                     if (result.data.message) {
                         angular.element("#selectBU").modal("hide");
                         angular.element("#buChangeFailed").modal("hide");
-                    } else {
+                    } else {                             
                         this.dataService.getUser().setUserData(result.data);
                         console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
                         this.openedModules = [];
@@ -585,6 +584,25 @@ class AppController extends ComponentController {
                         self.loadGtAllAccessItem = true;
                         // self.getUserFavorites();
                         self.updateAssetTypeStockRoom();
+                        let isSamlUser =  this.userData.samlUser;
+                        $log.info("isSAMLAuthentication :", isSamlUser);
+                        $log.info("UserData Values1", this.userData);
+
+                        if (isSamlUser) {
+                            window.localStorage.setItem('ssoapproverlogin', true);   
+                        } else {                        
+                            window.localStorage.removeItem('ssoapproverlogin');
+                            window.localStorage.removeItem('moduleSn');
+                            window.localStorage.removeItem('ncType');
+                            window.localStorage.removeItem('businessUnit');                                        
+                            window.localStorage.removeItem('groupId');
+                            window.localStorage.removeItem('responsibleForAppr');
+                            window.localStorage.removeItem('ncApprPk');
+                            window.localStorage.removeItem('asmntOrder');
+                            window.localStorage.removeItem('revision');
+                            window.localStorage.removeItem('markNoNaAppr');
+                            window.localStorage.removeItem('apprGroup');
+                        }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                         if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
@@ -1265,11 +1283,26 @@ class AppController extends ComponentController {
             if (result.data.message) {
                 // angular.element("#selectBU").modal("hide");
                 // angular.element("#buChangeFailed").modal("hide");
-            } else {
+            } else {                  
                 this.dataService.getUser().setUserData(result.data);
                 this.openedModules = [];
-                this.userData = this.dataService.getUser().getUserData();
+                this.userData = this.dataService.getUser().getUserData();               
                 this.openItemsArray = [];
+                if(this.userData.samlUser === true) {
+                    window.localStorage.setItem('ssoapproverlogin', true);   
+                } else {
+                    window.localStorage.removeItem('ssoapproverlogin');
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('ncType');
+                    window.localStorage.removeItem('businessUnit');                                        
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('responsibleForAppr');
+                    window.localStorage.removeItem('ncApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('apprGroup');
+                }   
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
                 // self.getUserFavorites();
