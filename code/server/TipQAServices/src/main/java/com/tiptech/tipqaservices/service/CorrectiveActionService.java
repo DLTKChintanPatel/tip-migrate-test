@@ -1,4 +1,4 @@
-// LINT_TAG D6AB4472857ED07B7180CA79F368BA1142443888728B496892DB49D39E5D3C87
+// LINT_TAG E55E08E37763E12EFF73E955144532609756EFCEF14CDDA648169EB90150F2D0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2414,9 +2414,11 @@ public class CorrectiveActionService extends BaseDAO {
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWFL, businessUnit));
                 }
             }
-            if ("WCL".equals(correctObj.getCaStatus())) {
+            if ("WCL".equals(correctObj.getCaStatus()) &&!(caTypeObj.getEffectiveness() != null && "T".equals(caTypeObj.getEffectiveness()) &&
+                        caTypeObj.getUseDateEffectivenessDue() != null && "T".equals(caTypeObj.getUseDateEffectivenessDue()))) {
                 Integer escNotifyWCL = caTypeObj.getEscNotifyWcl();
                 correctObj.setNextEscDate(null);
+
                 if (escNotifyWCL != null) {
                     Date dateToday = dateUtils.getCurrentDBDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWCL, businessUnit));

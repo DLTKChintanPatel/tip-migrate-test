@@ -1,4 +1,4 @@
-// LINT_TAG 2B104B5DB822923CFE8C3E562DC0FD373F04002D8134E8FBC4AC05BF7ED9FA41
+// LINT_TAG A1DD4A7097EF737D9751C5359476C3C681804FD431B302D4BF4ADB5BAA615158
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -18,6 +18,7 @@ public class ImSetup extends DomainBase {
     private String matlOverConsNotifTemplate;
     private Long imSetupPk;
     private String autoGenLabel;
+    private String matlAllocProjectValidate;
 
     public ImSetup() {
     }
@@ -125,6 +126,12 @@ public class ImSetup extends DomainBase {
     public void setAutoGenLabel(String autoGenLabel) {
         this.autoGenLabel = autoGenLabel;
     }
-    
-    
+
+    public String getMatlAllocProjectValidate() {
+        return matlAllocProjectValidate;
+    }
+
+    public void setMatlAllocProjectValidate(String matlAllocProjectValidate) {
+        this.matlAllocProjectValidate = matlAllocProjectValidate;
+    }
 }
