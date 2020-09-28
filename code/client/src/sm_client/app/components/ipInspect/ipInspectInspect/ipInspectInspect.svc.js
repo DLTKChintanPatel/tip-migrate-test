@@ -1,4 +1,4 @@
-// LINT_TAG 76AFBC66E9D912457CD2E801BE8E5A22815C42966F84A4811E8F1FFF8F9DE117
+// LINT_TAG 5211D949CF5D06FFED0F1CD6441A34AC9F1E54B170CAAE327275842ADEDB178
 'use strict';
 import $log from 'hlog';
 
@@ -503,7 +503,7 @@ class ipInspectInspectService {
                 "dataField":    'operationStatus',
                 "caption":      lang.CRITERIA_STATUS,
                 "cellTemplate": function (container, options) {
-                    if (options.data && (options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
+                    if (options.data && (options.data.attribute || options.data.dataCollection || options.data.dateCapture || (options.data.measure !== null && options.data.measure !== undefined))) {
                         container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
                     } else {
                         container[0].innerText = '';

@@ -1,0 +1,22 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div class="white-bk" id="ipInspectCreateUiId">
+        <div id="ipInspectCreateParentId" class="white-bk">
+            <tipadminuidrawer ng-show="vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]"  is-visible="true"></tipadminuidrawer>
+            <div class="row">
+                <div class="col-md-2"></div>
+                <div class="col-md-8">
+                    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+                        <div ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.criticalView">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.userData.isWebAdmin"></div>
+    </div>
+</div>
+
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

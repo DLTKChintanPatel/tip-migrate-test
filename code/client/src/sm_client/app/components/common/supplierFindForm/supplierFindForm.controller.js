@@ -1,4 +1,4 @@
-// LINT_TAG 6D7DC69A0070583824E093003044296287383C9349E34A25818B59A74E50C6AE
+// LINT_TAG 555FFCE45DFCA5FD0D1A12B243E389536E7FE1911641E58306D2D9B1BF8995D0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -202,6 +202,7 @@ class SupplierFindFormController extends ComponentController {
                 parentScope.validateSupplierAndGetSiteCodes();
             }
         }
+        angular.element('#supplierQuery').modal('hide');
     }
 
     supplierGridClickCancel() {
@@ -229,6 +230,10 @@ export function openSupplierFindForm(pageScope, params, multi, siteReturn) {
     if (params && params.mfgOnly) {
         currentScope.findForm.mfgOnly = true;
         currentScope.mfgReadOnly = true;
+    }
+    if (params.supplierId) {
+        currentScope.findForm.supplier = params.supplierId;
+        currentScope.findSuppliers();
     }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }

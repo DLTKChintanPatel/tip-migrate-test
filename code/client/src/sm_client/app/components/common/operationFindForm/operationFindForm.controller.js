@@ -1,4 +1,4 @@
-// LINT_TAG 3FAEFDD769C89EAD6C16B07D7D9218103A2F3B6F80FAA5C82EC1128CF6200C6C
+// LINT_TAG 95494424FC9C291E13B98B59C892C7FF41F4A5C1A50F689A088C8A18B53AD52E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -23,6 +23,7 @@ class OperationFindFormController extends ComponentController {
         this.methodTypes = [];
         this.setupDone = false;
         this.isOKDisabled = true;
+        this.findForm = {};
         this.disableAllAppliesToFields = false;
         this.vari = this.dataService.returnLanguage();
         ffo = this;
@@ -116,8 +117,8 @@ class OperationFindFormController extends ComponentController {
         this.disableAllAppliesToFields = lookupParams.disableAllAppliesToFields && lookupParams.disableAllAppliesToFields == "T" ? true : false;
     }
 
-    findOperation () {
-        $log.info( "findOperation" );
+    findOperation(e) {
+        $log.info("findOperation: ", e);
         this.timeout(() => {
             angular.element('#ffoResultTab').trigger('click');
 
@@ -377,7 +378,7 @@ class OperationFindFormController extends ComponentController {
         return columns;
     }
 
-    clickOperationOkFunction () {
+    clickOperationOkFunction() {
         $log.info( "clickOperationOkFunction" );
         let dataGrid = getGridInstance( this.operationListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();

@@ -1,4 +1,4 @@
-// LINT_TAG C960262E9C3E04093F1503DF3F00F4F6A82E5DC2A6EE87850938619A64EF50A8
+// LINT_TAG 6DDD0506F4B01DC254297B774BE656C25B8413BFBF15D89B17DBA3FC856BC5A7
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -19,6 +19,7 @@ class optionsController extends configurationInterface {
         this.outboundAgentOptionsData = {};
         this.messageDialogBoxService = messageDialogBoxService;
         this.gridAgentWipOperationContainer = this.enums.GRID_AGENT_WIP_OPERATION_CONTAINER;
+        this.sapVendorGridContainer = this.GRID_AGET_SAP_VENDOR_CONTAINER;
         this.updateSendComplete = false;
         //this.getActiveRecords();
         if ($stateParams) {
@@ -43,6 +44,9 @@ class optionsController extends configurationInterface {
                         break;
                     case 'TIPQA':
                         this.inboundOptionsDataKey = 'THostToQAOptions.Data';
+                        break;
+                    case 'SAP':
+                        this.inboundOptionsDataKey = 'TSAPOptions.Data';
                         break;
                     default:
                         break;
@@ -73,6 +77,7 @@ class optionsController extends configurationInterface {
             this.saveOptionsData();
         });
         this.gridAgentWipOperationConfig = this.getGridAgentWipOperationConfig();
+        this.sapVendorGridConfig = this.getSAPVendorGridConfig();
     }
 
     formatPropertiesForUI() {
@@ -161,11 +166,24 @@ class optionsController extends configurationInterface {
             'SNAssignOperation',
             'RSTATUS',
         ];
+
+        let allowedSAPVendorColums = [ "companyCode", "purchasingOrganization" ];
         this.formatPropertiesForAPI();
         if (!this.objectIsEmpty(this.interfaceAgentOptionsData) && this.queryData.mrpType == 'ORACLE' && this.interfaceAgentOptionsData.SNAssignTransTypeList) { //// ............
             this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList.map(row => {
                 let newObj = {};
                 allowedSnColumns.forEach(col => {
+                    newObj[col] = row[col];
+                });
+                return newObj;
+            });
+            agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
+        }
+
+        if (!this.objectIsEmpty(this.interfaceAgentOptionsData) && this.queryData.mrpType == 'SAP' && this.interfaceAgentOptionsData.vendorOrganizationList) { //// ............
+            this.interfaceAgentOptionsData.vendorOrganizationList = this.interfaceAgentOptionsData.vendorOrganizationList.map(row => {
+                let newObj = {};
+                allowedSAPVendorColums.forEach(col => {
                     newObj[col] = row[col];
                 });
                 return newObj;
@@ -297,6 +315,32 @@ class optionsController extends configurationInterface {
         this.outboundAgentOptionsData.TransactionOption = this.origReceverOutTransactionOption;
         this.domain.recordEdited = false;
         angular.element('#warningMessYesNo').modal('hide');
+    }
+
+    getSAPVendorGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.optionsService.getSAPVendorGridColumns(this.vari[0]);
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.editing = {
+            "mode":          'row',
+            "allowUpdating": !this.screenIsViewOnly,
+            "allowAdding":   !this.screenIsViewOnly,
+            "allowDeleting": !this.screenIsViewOnly
+        };
+        gridConfig.onRowInserted = (e) => {
+            self.domain.recordEdited = true;
+        };
+        gridConfig.onRowRemoved = (e) => {
+            self.domain.recordEdited = true;
+        };
+        gridConfig.onRowUpdated = (e) => {
+            self.domain.recordEdited = true;
+        };
+        return gridConfig;
     }
 }
 

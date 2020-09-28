@@ -1,4 +1,4 @@
-// LINT_TAG 4D00096E01ED004FC9E965B6A585718C8C6A5FBF231C463C3E83A24C5CF9E41E
+// LINT_TAG CABEADBA395EC2A43EC16487DE0B9CE1BD8F04E65B19BA136C8F5252BEABADD5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -30,6 +30,7 @@ import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCent
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openDMCategoryFindForm } from '../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
 import { openkeywordFindForm } from '../../common/keywordFindForm/keywordFindForm.controller';
+import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 
 // var qbContext;
 var qbc;
@@ -207,7 +208,7 @@ class QueryBuilderController extends ComponentController {
         if ( op.valAllowed == "T" ) {
             element = this.lookUpUIElementById[-1];
             condition.criteriaValue = this.captureValue(this, element, op);
-            if (!this.validateCriteriaValueBasedOnValidationType(op.valType, condition.criteriaValue)) {
+            if (!this.validateCriteriaValueBasedOnValidationType(op.valType, condition.criteriaValue, op.name)) {
                 this.warningMessage = this.vari[0].QUERY_CRIT_REQUIRED;
                 angular.element('#warningMess').modal('show');
                 return;
@@ -603,6 +604,7 @@ class QueryBuilderController extends ComponentController {
             if (this.qbContext.barCodeHandleMethod && typeof (this.qbContext.barCodeHandleMethod) == 'function') {
                 this.qbContext.barCodeHandleMethod.bind(this)();
             }
+            this.quickFind();
         };
 
         this.quickFindView.push(column);
@@ -1561,7 +1563,7 @@ class QueryBuilderController extends ComponentController {
                 if ( operation.valAllowed == "T" ) {
                     let criteriaValue = this.captureValue(this, row.elements[2], operation);
                     $log.info("criteriaValue: " + criteriaValue);
-                    isValid = this.validateCriteriaValueBasedOnValidationType( operation.valType, criteriaValue);
+                    isValid = this.validateCriteriaValueBasedOnValidationType( operation.valType, criteriaValue, operation.name);
                     if (!isValid) {
                         break validate;
                     }
@@ -1594,7 +1596,7 @@ class QueryBuilderController extends ComponentController {
         return isValid;
     }
 
-    validateCriteriaValueBasedOnValidationType(valType, criteriaValue) {
+    validateCriteriaValueBasedOnValidationType(valType, criteriaValue, opName) {
         let isValid = true;
         let dateRegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
         $log.info("validate dateRegExp: " + dateRegExp);
@@ -1640,9 +1642,14 @@ class QueryBuilderController extends ComponentController {
                         isValid = false;
                     //break validate;
                     }
-                    if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
+                    if ((typeof criteriaValue[0] === 'number')) {
+                        if (criteriaValue[0] == 0 && opName == "Is greater than") {
+                            isValid = true;
+                        } else if (!isFinite(criteriaValue[0])) {
+                            isValid = false;
+                        }
+                    } else {
                         isValid = false;
-                    // break validate;
                     }
                     break;
                 case "date":
@@ -2525,6 +2532,28 @@ class QueryBuilderController extends ComponentController {
     moveToQueryTab(event) {
         this.buildFindElements();
         openQueryTab(event, 'queryFind');
+    }
+
+    productSubGroupFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.productSubGroup = true;
+        qbc.$timeout( () => {
+            angular.element( '#productSubGroupQuery' ).modal( 'show' );
+            openProductSubGroupFindForm(qbc, multi);
+        });
+    }
+
+    productSubGroupFindFormGridClickOK(rows) {
+        angular.element( '#productSubGroupQuery' ).modal( 'hide' );
+        let res = rows.map(item => {
+            return item.productSubGroup;
+        }).join();
+        qbc.setFindValue(res);
+    }
+    productSubGroupFindFormClickCancel() {
+        angular.element( '#productSubGroupQuery' ).modal( 'hide' );
+        qbc.landCancel();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 64AFCFF67F5D3F15EAEADAABE0773E11310F5CE31ACFB5A821CCD033356A8129
+// LINT_TAG E108A1012AE5936A193DD08D3F32DB643C96A9CCA9B81EB74CC8A51D01A66440
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -125,6 +125,7 @@ class CommodityFindFormController {
         let selectedRows = dataGrid.getSelectedRowsData();
         $log.info("clickCommodityOkFundion parentScope: ", parentScope);
         parentScope.commodityFindFormGridClickOK( selectedRows );
+        angular.element('#commodityQuery').modal('hide');
     }
 
     commodityGridClickCancel () {

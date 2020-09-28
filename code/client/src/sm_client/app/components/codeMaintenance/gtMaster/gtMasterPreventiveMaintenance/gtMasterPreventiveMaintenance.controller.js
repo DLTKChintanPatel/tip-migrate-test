@@ -1,4 +1,4 @@
-// LINT_TAG 69B006384827B9C37092FEF466786A1B356EF21B6BD59F5D947254F8CBAAA9FD
+// LINT_TAG F544E857528BEB4C97F88D1D3A13FA27DE168A29693ABA7D403840EF5460DF41
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -253,7 +253,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     e.component.columnOption("pmIntervalFrequency", "allowEditing", e.data.pmType == 'Interval' ? true : false);
                 }
                 if (e.rowType == 'data' && e.column.dataField == 'pmIntervalsDue') {
-                    e.component.columnOption("pmIntervalsDue", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                    e.component.columnOption("pmIntervalsDue", "allowEditing", false);
                 }
                 if (e.rowType == 'data' && e.column.dataField == 'pmFrequency') {
                     e.component.columnOption("pmFrequency", "allowEditing", e.data.pmType == 'Uses' ? true : false);
@@ -507,6 +507,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             } else if (e.dataField == "intervalsQtyToDate") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.intervalsQtyToDate = args.value;
+                    e.row.data.pmIntervalsDue = args.value + e.row.data.pmIntervalFrequency;
                     self.dataModified();
                 };
             } else if (e.dataField == "pmLastIntervalCompleted") {
@@ -517,7 +518,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             } else if (e.dataField == "pmIntervalFrequency") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.pmIntervalFrequency = args.value;
-                    e.row.data.pmIntervalsDue = args.value;
+                    e.row.data.pmIntervalsDue = args.value + e.row.data.intervalsQtyToDate;
                     self.dataModified();
                 };
             } else if (e.dataField == "pmIntervalsDue") {
@@ -660,7 +661,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 "alignment":    'center',
                 "dataField":    'pmIntervalsDue',
                 // "cssClass":     'readonly',
-                "allowEditing": true,
+                "allowEditing": false,
                 "dataType":     'number',
                 "caption":      lang.INTERVAL_DUE
             }

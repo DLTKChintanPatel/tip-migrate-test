@@ -1,4 +1,4 @@
-// LINT_TAG 753C627AE679153D1BA8ADDB531DA7A1123D663D769726D6F995E5FC9AA5B763
+// LINT_TAG 6BA20D40A77748C0561D3ADA4CE7603D78C85B171A08FCBC90499B1CBC90E08C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -145,6 +145,7 @@ class ContractFindFormController {
         let dataGrid = getGridInstance(this.contractListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.contractFindFormGridClickOK(selectedRows);
+        angular.element('#contractQuery').modal('hide');
     }
 
     contractGridClickCancel() {

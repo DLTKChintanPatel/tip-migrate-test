@@ -1,4 +1,4 @@
-// LINT_TAG A761021756C1FBF0EEF650EB6B109AC9B3EEDBC7E44B834BD71BA0D253D3BF3C
+// LINT_TAG 94C6AC2F28ED2A93A005CFC9AC85DE830A4CB30E21650DE1E85D084873563F87
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -23,6 +23,7 @@ class CustomerMasterController extends ComponentController {
             this.initLanguage($timeout);
         }
 
+        this.validateUnAuthorizedAccess("MDfrmCustomerMaster953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

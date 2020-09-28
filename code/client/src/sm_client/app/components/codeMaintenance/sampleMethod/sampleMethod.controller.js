@@ -1,4 +1,4 @@
-// LINT_TAG B7FF1C70BF409D71966C74300D9765FF1C7C1AC8EF21C70CDC68235341B3070A
+// LINT_TAG 4E58B6F5E52F802F7D321CD3ED5773FB1076865C1922092F353603C581BAD065
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -34,12 +34,13 @@ class SampleMethodController extends ComponentController {
                 this.springlogout();
             }
         });
-        
+
         if (!this.$state.previousState.name.includes("app.codemaintenance.samplemethod")) {
             this.domain.clear();
         }
 
         this.domain.screenReadOnly = true;
+        this.validateUnAuthorizedAccess("MDfrmSampleMethod953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap["MDfrmSampleMethod953"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }

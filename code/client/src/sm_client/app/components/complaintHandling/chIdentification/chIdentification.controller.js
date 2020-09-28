@@ -1,4 +1,4 @@
-// LINT_TAG 6FED3459B9D414780E236F242E5FA2F2F83421FA5A04E8D30F78C384FFF30497
+// LINT_TAG AF8C2572DEC82EBF92054886E9E5FFCB2B2F46C6A5EC2415A5481850B4430923
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1015,11 +1015,12 @@ class ChIdentificationController extends ComplaintHandlingController {
 
     generateSerialNums() {
         let serialsList = this.traceBySerialGridData;
+        this.numberOfSn = serialsList.length;
         let params = {
             "serialPattern":  this.serialPattern,
             "startingSerial": this.startSerialNum,
             "endingSerial":   this.endSerialNum,
-            "quantity":       this.chRecord.chLotQty
+            "quantity":       this.chRecord.chLotQty && this.chRecord.chLotQty > 0 ? this.chRecord.chLotQty - serialsList.length : 0
         };
 
         this.dataService.getSerialNumberRange(params).then(data => {
@@ -1050,18 +1051,23 @@ class ChIdentificationController extends ComplaintHandlingController {
                         this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
-                let serialNum = '';
-                for (let i = 0; i < data.data.serialNumbers.length; i++) {
-                    serialNum = data.data.serialNumbers[i];
-                    let serialNumObj = {
-                        "serialNumber": serialNum
-                    };
-                    serialsList.push(serialNumObj);
-                    this.disOkRemoveSerialBtn = false;
-                }
+                if (!this.chRecord.chLotQty || data.data.serialNumbers.length + this.numberOfSn <= this.chRecord.chLotQty) {
+                    let serialNum = '';
+                    for (let i = 0; i < data.data.serialNumbers.length; i++) {
+                        serialNum = data.data.serialNumbers[i];
+                        let serialNumObj = {
+                            "serialNumber": serialNum
+                        };
+                        serialsList.push(serialNumObj);
+                        this.disOkRemoveSerialBtn = false;
+                    }
 
-                this.traceBySerialGridData = serialsList;
-                this.numberOfSn = this.traceBySerialGridData.length;
+                    this.traceBySerialGridData = serialsList;
+                    this.numberOfSn = this.traceBySerialGridData.length;
+                } else {
+                    this.invalidSerialRange = true;
+                    this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
+                }
             }
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 74A84BE53E79DBC256C82BB731C172A7CA9A2D6669D7BC70B11BA9C691AA18A2
+// LINT_TAG 830F4FEFAA794454D1D2B1FE15C86F1234444D1C04DEE0169DF245A26BFED73A
 'use strict';
 
 import ComponentController from '../../../components.controller';
@@ -16,7 +16,8 @@ class ProjectToPlanApprovalRelationController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
-        if (this.userData.menuAccessMap.MDfrmProjectToPlanApprovalRelation953.accessType == "V" || !this.userData.menuAccessMap.MDfrmProjectToPlanApprovalRelation953.accessType) {
+        this.validateUnAuthorizedAccess("MDfrmProjectToPlanApprovalRelation953", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.MDfrmProjectToPlanApprovalRelation953.accessType == "V") {
             this.domain.isScreenReadOnly = true;
         } else {
             this.domain.isScreenReadOnly = false;

@@ -35,8 +35,16 @@
 	</div>
 	<div class="row margin-btn-rows">
 		<div class="col-sm-6">
+			<div class="row">
 			<label><div dx-check-box="{value: true,bindingOptions:{ disabled: 'vm.isFieldReadOnly()' }, text: vm.vari[0].REQUIRE_AN_INVENTORY_MASTER_STORAGE_LOCATION_ASSET_NUMBER}"
-			    class="dx-check-box-font-fix" ng-model="vm.domain.currentSelectedRecord.reqToolNum"></div></label>
+				class="dx-check-box-font-fix" ng-model="vm.domain.currentSelectedRecord.reqToolNum"></div></label>
+			</div>
+			<div class="row">
+				<label>
+					<div dx-check-box="{value: true,bindingOptions:{ disabled: 'vm.isFieldReadOnly()' }, text: vm.vari[0].ACTIVATE_MATERIAL_ALLOCATION_PROJECT_VALIDATION}"
+					class="dx-check-box-font-fix" ng-model="vm.domain.currentSelectedRecord.matlAllocProjectValidate"></div>
+				</label>
+			</div>
 		</div>
 		<div class="col-md-6">
 			<div class="row">

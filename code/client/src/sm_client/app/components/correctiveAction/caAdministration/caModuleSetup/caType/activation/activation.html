@@ -227,25 +227,37 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12">
+                                <label>{{vm.vari[0].EFFECTIVENESS}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.isTypeStyleStandard'}}" ng-change="vm.effectivenessChanged()"
+                                ng-model="vm.domain.currentSelectedRecord.effectivenessValue"
+                                ng-focus="vm.helpModalListener(vm.vari[0].EFFECTIVENESS, 'Enhanced_CA_Section_GB', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:22')" ></div>
+                            </div>
+                        </div>
+                        <div class = "row equal-margin">
+                            <div class="col-sm-12">
+                                <div class="col-sm-6"> 
+                                    <label>{{vm.vari[0].DFLT_EFFECTIVENESS_DAYS}}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="text" validate-number ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.effectivenessValue" class="form-control" ng-change="vm.dataModified()"
+                                    ng-model="vm.domain.currentSelectedRecord.caTypeExt.dfltEffectivenessDays"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DFLT_EFFECTIVENESS_DAYS, 'Dflt_Effectiveness_DAYS', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:38')">
+                                </div>
+                            </div> 
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <div class="col-sm-12">
                                 <label>{{vm.vari[0].RISK_ASSESSMENT}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                                 ng-model="vm.domain.currentSelectedRecord.useRiskAssessmentValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESSMENT, 'Enhanced_CA_Section_GB', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:21')" ></div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-sm-6">
                         <div class="row equal-margin">
                             <div class="col-sm-12">
-                                <label>{{vm.vari[0].EFFECTIVENESS}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.isTypeStyleStandard'}}" ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.effectivenessValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].EFFECTIVENESS, 'Enhanced_CA_Section_GB', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:22')" ></div>
-                            </div>
-                        </div>
-                        <div class="row equal-margin">
-                            <div class="col-sm-12">
-                                <label>{{vm.vari[0].MUST_ENTER_CONTAINMENT_TEXT}}</label>
+                                <label ng-class="{'label-disabled': !vm.domain.currentSelectedRecord.containmentValue}">{{vm.vari[0].MUST_ENTER_CONTAINMENT_TEXT}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.containmentValue'}}"
                                 ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.mustEnterContainmentTextValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].MUST_ENTER_CONTAINMENT_TEXT, 'Enhanced_CA_Section_GB', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:23')" ></div>
@@ -253,7 +265,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12">
-                                <label>{{vm.vari[0].MUST_ENTER_EFFECTIVENESS_TEXT}}</label>
+                                <label ng-class="{'label-disabled': !vm.domain.currentSelectedRecord.effectivenessValue}">{{vm.vari[0].MUST_ENTER_EFFECTIVENESS_TEXT}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.effectivenessValue'}}"
                                 ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.mustEnterEffectivenessTextValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].MUST_ENTER_EFFECTIVENESS_TEXT, 'Enhanced_CA_Section_GB', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:24')"></div>

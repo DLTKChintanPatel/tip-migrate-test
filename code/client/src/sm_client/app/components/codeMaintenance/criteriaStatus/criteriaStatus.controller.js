@@ -1,4 +1,4 @@
-// LINT_TAG B2874BB9F1513250CA2ABC25514D49BE8900239133B98A159118006C4317F442
+// LINT_TAG F8E8CE47E2D32D99F0536276CF5F50D22E32A8606E503B5E8C609778D6D1B3A6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -46,6 +46,7 @@ class CriteriaStatusController extends ComponentController {
     }
 
     setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmCriteriaStatus953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap.MDfrmCriteriaStatus953 && this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {

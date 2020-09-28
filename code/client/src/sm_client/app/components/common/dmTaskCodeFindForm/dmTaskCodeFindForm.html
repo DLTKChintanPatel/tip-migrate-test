@@ -8,17 +8,17 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findDmTaskCodeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findDmTaskCodeQuery')">
-                        <a id="fndDmTaskCodeQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="fndDmTaskCodeQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findDmTaskCodeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findDmTaskCodeQueryResult')">
-                        <a id="fndDmTaskCoResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="fndDmTaskCoResult" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findDmTaskCodeQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findDmTaskCodeQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findDmTaskCodes()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR
@@ -76,7 +76,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="findDmTaskCodeQueryResult" class="tabcontent white-bk">
+                <div id="findDmTaskCodeQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.clickDmTaskCodeOkFunction()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.taskCodeGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div

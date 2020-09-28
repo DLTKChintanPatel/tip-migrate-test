@@ -1,4 +1,4 @@
-// LINT_TAG 578D1676701D3630EA7A569AF8A5D32DBA697483B7E2C2E0AD35ABC35A4F8453
+// LINT_TAG 7AE36DE46CD61845579D101AD7BBF99329ECC452EB3BFBA25BFEEBE6434F6212
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,8 @@ class DefectLocationToDefectRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.MDfrmDefectLocToDefect953.accessType == "V" || !this.userData.menuAccessMap.MDfrmDefectLocToDefect953.accessType ) {
+        this.validateUnAuthorizedAccess("MDfrmDefectLocToDefect953", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.MDfrmDefectLocToDefect953.accessType == "V") {
             this.domain.screenIsViewOnly = true;
         } else {
             this.domain.screenIsViewOnly = false;

@@ -654,6 +654,42 @@
             </div>
         </div>
     </div>
+    <div class="row" ng-if="vm.queryData.mrpType == 'SAP'">
+        <div ng-if="vm.queryData.agentType == 'Vendor'">
+<!--            <div class="col-sm-8 col-md-8">-->
+<!--                <div class="row margin-btn-rows">-->
+<!--                    <div class="col-md-3" style="text-align:right; padding-top:8px">-->
+<!--                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPANY_CODE}}">{{vm.vari[0].COMPANY_CODE}}</label>-->
+<!--                    </div>-->
+<!--                    <div class="col-md-5">-->
+<!--                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.companyCode" name="none" autocomplete="off">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="row margin-btn-rows">-->
+<!--                    <div class="col-md-3" style="text-align:right">-->
+<!--                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PURCHASING_ORGANIZATION}}">{{vm.vari[0].PURCHASING_ORGANIZATION}}</label>-->
+<!--                    </div>-->
+<!--                    <div class="col-md-5">-->
+<!--                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.interfaceAgentOptionsData.purchasingOrganization" name="none" autocomplete="off">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border">{{ vm.vari[0].HOST_ORGANIZATION_MAPPING }}}</legend>
+                        <tipgrid
+                            gridcontainer="vm.sapVendorGridContainer"
+                            gridconfig="vm.sapVendorGridConfig"
+                            results="vm.interfaceAgentOptionsData.vendorOrganizationList"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.sapVendorGridContainer]"
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </fieldset>
+            </div>
+        </div>
+    </div>
 </div>
 
 <tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>

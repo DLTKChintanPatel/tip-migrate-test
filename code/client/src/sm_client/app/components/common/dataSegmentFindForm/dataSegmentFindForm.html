@@ -8,17 +8,17 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findDataSegmentQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findDataSegmentQuery', 'tabcontent-dataSegment')">
-                        <a id="fdatasegmentQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="fdatasegmentQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findDataSegmentQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findDataSegmentQueryResult', 'tabcontent-dataSegment')">
-                        <a id="fdatasegmentResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="fdatasegmentResult" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findDataSegmentQuery" class="tabcontent-dataSegment white-bk" style="display: block;">
+                <div id="findDataSegmentQuery" class="tabcontent-dataSegment white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findDataSegment()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
@@ -76,6 +76,10 @@
                                         <div id="appliesToSR" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromSR'}}" ng-model="vm.appliesToSR"></div>
                                         <label>{{vm.vari[0].SR_MODULE}}</label>
                                     </div>
+                                    <div class="col-sm-3 col-md-3">
+                                        <div id="appliesToAPQ" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromAPQ'}}" ng-model="vm.appliesToAPQ"></div>
+                                        <label>{{vm.vari[0].APQ_MODULE}}</label>
+                                    </div>
                                 </div>
                                 <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">
                                 <div class="row">
@@ -109,7 +113,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="findDataSegmentQueryResult" class="tabcontent-dataSegment white-bk">
+                <div id="findDataSegmentQueryResult" class="tabcontent-dataSegment white-bk" ng-keyup="$event.keyCode == 13 && vm.dataSegmentGridClickOK()">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-7 col-sm-7">
                             <!-- <button type="button" class="btn btn-default" ng-hide="vm.isFromSpecificInstruction" data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD}}" ng-click="vm.addNewDataSegment()" >{{vm.vari[0].ADD }}</button> -->

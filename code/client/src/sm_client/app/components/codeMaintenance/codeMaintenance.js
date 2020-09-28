@@ -1,4 +1,4 @@
-// LINT_TAG A886CA8130EAE1776565D34015E5CB310B795406D17C8437FA7CB5E90DE43C54
+// LINT_TAG AFD0B7BEF67FAF253C65923867BA387671FE605BE239082683A68CFD5C104F22
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -48,7 +48,7 @@ import exportLicense from './exportLicense/exportLicense';
 import exportClassification from './exportClassification/exportClassification';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
-import dmTaskCode from './dmTaskCode/dmTaskCode';
+import mdTaskCode from './mdTaskCode/mdTaskCode';
 
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
@@ -168,7 +168,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     manufacturerSite.name,
     sourceCode.name,
     repairOrder.name,
-    dmTaskCode.name,
+    mdTaskCode.name,
     productGroup.name,
     productSubgroup.name,
     popupCodeSetup.name,

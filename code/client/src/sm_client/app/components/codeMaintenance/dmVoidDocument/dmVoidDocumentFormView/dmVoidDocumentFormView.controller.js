@@ -1,4 +1,4 @@
-// LINT_TAG 4B27315288026A63580BA9F928CC27B3597787689C11CBCA91EE735042CAC3DC
+// LINT_TAG B2BAA4EF71C581264492BB4FA41318302F24005D881A2530C5B482F5B3E075F8
 'use strict';
 import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
@@ -79,7 +79,27 @@ class dmVoidDocumentFormViewController extends dmVoidDocumentController {
 
     clickWarningYes() {
         angular.element('#warningVoidYesNo').modal('hide');
+        this.getVoidAttachmentSetting();
         angular.element('#voidCommentModal').modal('show');
+    }
+
+    getVoidAttachmentSetting() {
+        this.commentsAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "DM",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.commentsAttachSettings);
+    }
+
+    commentsAttachmentSaveEvent(grp) {
+        this.attachmentGrp = grp;
     }
 
     clickWarningNo() {
@@ -97,16 +117,17 @@ class dmVoidDocumentFormViewController extends dmVoidDocumentController {
         if (this.commentText == "") {
             this.commentText = null;
         }
-        this.doVoid()
+        this.doVoid();
     }
 
     doVoid() {
         let params = {
-            dmDocument :{
+            "dmDocument": {
                 ...this.resultObject
             },
-            businessUnit: this.userData.businessUnit,
-            commentText: this.commentText,
+            "businessUnit":  this.userData.businessUnit,
+            "commentText":   this.commentText,
+            "attachmentGrp": this.attachmentGrp
         };
         this.dataService.voidDocument(params).then(result => {
             let data = result.data;

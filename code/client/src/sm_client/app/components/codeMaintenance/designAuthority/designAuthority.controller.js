@@ -1,4 +1,4 @@
-// LINT_TAG D4BBC1621EEEDEA0E3D879EA064335CA10CD99E3D0A1BFE1610F0CE964D0EB26
+// LINT_TAG 5341F27F936F690212F5A7EEDC15C17FD1C265763C12A7AE6C66B8A8674AA62D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -19,6 +19,7 @@ class DesignAuthorityController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        this.validateUnAuthorizedAccess("MDfrmDesignAuthority953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

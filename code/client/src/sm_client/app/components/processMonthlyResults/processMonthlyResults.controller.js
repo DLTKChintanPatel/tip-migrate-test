@@ -1,4 +1,4 @@
-// LINT_TAG 114548D0066AB6620E867EE03B8A39DAFC8C2914C7F3F08ABD1E48D6C7D0D310
+// LINT_TAG C6FC81EC82943CAA4CFD7ACAB225C349A002CE47511FF717E8C8BE1211A1077
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -9,6 +9,7 @@ import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberF
 class ProcessMonthlyResultsController extends ComponentController {
     constructor(name, dataService, processmonthlyresultsdomain, processmonthlyresultsservice, $state, $stateParams, $q, $scope, $timeout) {
         super(name, dataService, $state, $q, $scope);
+        this.scope = $scope;
         this.domain = processmonthlyresultsdomain;
         this.dataService = dataService;
         this.processmonthlyresultsservice = processmonthlyresultsservice;
@@ -18,7 +19,8 @@ class ProcessMonthlyResultsController extends ComponentController {
         //menu item is selected.  I brought up the possibility to design of having
         //the radio group added to the header section of processMonthlyResults.
         //As of 8/24/2017, a decision has not been made.
-        this.resultType = 'bySupplier';
+        this.domain.resultType = 'bySupplier';
+        this.domain.currentResultType = 'bySupplier';
         this.warningMessage = "";
 
         this.ratingBySupplier = true;
@@ -70,6 +72,10 @@ class ProcessMonthlyResultsController extends ComponentController {
         this.setToFromDates();
     }
 
+    selectResultType () {
+        this.scope.$broadcast('UPDATE_GRID');
+    }
+
     dateChange() {
         //TODO do some future data validation
         //if (this.validateRequestData()) {
@@ -110,9 +116,9 @@ class ProcessMonthlyResultsController extends ComponentController {
             } else {
                 params = {
                     "businessUnit":          userData.businessUnit,
-                    "ratingBySupplier":      this.resultType == "bySupplier",
-                    "ratingByPartNumber":    this.resultType == "byPartNumber",
-                    "ratingByCommodityCode": this.resultType == "byCommodityCode",
+                    "ratingBySupplier":      this.domain.resultType == "bySupplier",
+                    "ratingByPartNumber":    this.domain.resultType == "byPartNumber",
+                    "ratingByCommodityCode": this.domain.resultType == "byCommodityCode",
                     "supplier":              this.supplier,
                     "siteCode":              this.siteCode,
                     "partNumber":            this.partNumber,
@@ -132,6 +138,7 @@ class ProcessMonthlyResultsController extends ComponentController {
                     data = data.data;
                     $log.info('Received: ', data);
                     let message = data.message;
+                    this.domain.currentResultType = this.domain.resultType;
 
                     if (message && message.indexOf("exception") >= 0) {
                         this.warningMessage = message;

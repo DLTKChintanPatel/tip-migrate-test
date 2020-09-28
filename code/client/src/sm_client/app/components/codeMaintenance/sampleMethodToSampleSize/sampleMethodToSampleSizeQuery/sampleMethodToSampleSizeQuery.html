@@ -1,5 +1,5 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-    <div class="white-bk">
+    <div class="white-bk" ng-keyup="$event.keyCode == 13 && vm.queryOk()">
         <div class="col-md-12">
             <div class="row">
                 <div class="col-sm-9 col-xs-6"></div>
@@ -11,7 +11,7 @@
                 </div>
             </div>
         </div>
-        <div class="row">
+        <div class="row" >
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">

@@ -1,4 +1,4 @@
-// LINT_TAG 39FA2626BF69921B79FF8778B1614A0D6E8092BC436DDDAFB6808312A777F4C4
+// LINT_TAG ED2B87A8814F69A182545DA07A270E4E998C73E9D814002B8078F2B3F341E0B2
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -266,7 +266,7 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
             "serialPattern":  this.serialNumberParams.serialPattern,
             "startingSerial": this.serialNumberParams.startSerialNum,
             "endingSerial":   this.serialNumberParams.endSerialNum,
-            "quantity":       this.domain.inspectDetails.ipRec.lotQty,
+            "quantity":       this.domain.inspectDetails.ipRec.lotQty - this.rangeGridData.length,
             "moduleType":     "IP",
             "checkDupPnSn":   "F",
             "businessUnit":   this.domain.inspectDetails.ipRec.businessUnit
@@ -305,14 +305,19 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
                 }
             } else {
                 let serialsList = data.data.serialNumbers;
-                this.rangeGridData = this.rangeGridData.concat(serialsList.map(row => {
-                    return {
-                        "beginningSn": this.serialNumberParams.endingSerial,
-                        "serialNum":   row,
-                    };
-                }));
-                this.serialNumberParams.numberOfSn = this.rangeGridData.length;
-                this.invalidInput = false;
+                if (serialsList.length + this.serialNumberParams.numberOfSn <= this.domain.inspectDetails.ipRec.lotQty) {
+                    this.rangeGridData = this.rangeGridData.concat(serialsList.map(row => {
+                        return {
+                            "beginningSn": this.serialNumberParams.endingSerial,
+                            "serialNum":   row,
+                        };
+                    }));
+                    this.serialNumberParams.numberOfSn = this.rangeGridData.length;
+                    this.invalidInput = false;
+                } else {
+                    this.invalidSerialRange = true;
+                    this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
+                }
             }
         });
     }
