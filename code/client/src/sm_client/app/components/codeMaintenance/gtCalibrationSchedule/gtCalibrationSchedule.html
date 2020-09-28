@@ -117,23 +117,6 @@
                     <label>{{vm.vari[0].USE_TOOL_STATUS_FILTER}}</label>
                     <input type="checkbox" ng-model="vm.record.useToolFilter" ng-focus="vm.helpModalListener(vm.vari[0].USE_TOOL_STATUS_FILTER, 'Use_Tool_Status_Filters', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:14')"/>
                 </div>
-                <div class="col-md-6 col-sm-12">
-                    <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GROUP_BY}}">{{vm.vari[0].GROUP_BY}}</legend>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.groupBy" value="S" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:15')" />
-                                <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.groupBy" value="T" ng-focus="vm.helpModalListener(vm.vari[0].GT_TECHNICIAN, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
-                                <label>{{vm.vari[0].GT_TECHNICIAN}}</label>
-                            </div>
-                        </div>
-                    </fieldset>
-                </div>
             </div>
         </div>
         <div class="col-md-4 col-sm-12">
@@ -204,6 +187,37 @@
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.orderBy" value="G" ng-focus="vm.helpModalListener(vm.vari[0].GT_LOGIN_ID, 'Order_By_GB', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:24')" />
                                 <label>{{vm.vari[0].GT_LOGIN_ID}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div  class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GROUP_BY}}">{{vm.vari[0].GROUP_BY}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="N" ng-focus="vm.helpModalListener(vm.vari[0].NO_GROUPING, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
+                                <label>{{vm.vari[0].NO_GROUPING}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="S" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:15')" />
+                                <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="L" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
+                                <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="T" ng-focus="vm.helpModalListener(vm.vari[0].GT_TECHNICIAN, 'Group_By', '0c0866501e8fbda2d76b72bbd5547e23a22718c16c8cdb08818e2d5dc08a445c:16')" />
+                                <label>{{vm.vari[0].GT_TECHNICIAN}}</label>
                             </div>
                         </div>
                     </fieldset>

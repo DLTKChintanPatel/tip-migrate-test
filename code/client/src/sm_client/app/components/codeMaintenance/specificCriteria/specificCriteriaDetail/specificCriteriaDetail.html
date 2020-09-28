@@ -429,7 +429,7 @@
                                     <button class="btn" title="Save" ng-click="vm.saveRequiredToolRecord()"
                                         ng-disabled=" vm.isToolNumberDisable || vm.toolNumberBtnDisable.save" ><i class=" glyphicon glyphicon-ok
                                         noMargin"></i></button>
-                                    <button class="btn" title="Cancel" ng-click="vm.cancelEdit()"
+                                    <button class="btn" title="Cancel" ng-mousedown="vm.cancelEdit()"
                                         ng-disabled="vm.isToolNumberDisable || vm.toolNumberBtnDisable.cancel" ><i class=" glyphicon glyphicon-remove
                                         noMargin"></i></button>
                                 </div>
@@ -588,10 +588,10 @@
                 </div>   
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VALIDATE}}">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VALIDATE_ALPHA_NUMERIC}}">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-disabled="vm.isScreenReadOnly || vm.critRecord.toleranceType != 'A'" ng-change="vm.dataChanged()"
-                                ng-model="vm.critRecord.validateAlphanumVal" name="none" autocomplete="off"/>{{vm.vari[0].VALIDATE }}
+                                ng-model="vm.critRecord.validateAlphanumVal" name="none" autocomplete="off"/>{{vm.vari[0].VALIDATE_ALPHA_NUMERIC}}
                         </label>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
@@ -1015,7 +1015,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-sm btn-danger" ng-click="vm.deleteTool()">{{vm.vari[0].DELETE_SELECTED_TOOLS
                         }}</button>
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.cancelToolUsage()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-mousedown="vm.cancelToolUsage()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                     <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK }}</button>
                 </div>
             </div>
@@ -1162,7 +1162,7 @@
                         <button class="btn" title="New" ng-click="vm.addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                         <button class="btn" title="Delete"  ng-click="vm.clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" ng-disabled=" !vm.editCustomDataRow" ng-click="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-disabled=" !vm.editCustomDataRow" ng-mousedown="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
                     </div>
                 </div>

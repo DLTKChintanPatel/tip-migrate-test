@@ -22,7 +22,7 @@
                 <button class="btn" title="New" ng-disabled="vm.domain.isScreenReadOnly || !vm.canCreateDateDetail()" ng-click="vm.createDateDetail()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || !vm.canDeleteDateDetail()" ng-click="vm.deleteDateDetail()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="!vm.canSaveDateDetail()" ng-click="vm.saveDateDetailChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.canCancelDateDetail()" ng-click="vm.cancelDateDetailChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="!vm.canCancelDateDetail()" ng-mousedown="vm.cancelDateDetailChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
             </div>

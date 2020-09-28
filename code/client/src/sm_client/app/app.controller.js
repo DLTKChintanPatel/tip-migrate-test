@@ -1,4 +1,4 @@
-// LINT_TAG 70E175DF2B0C8252D8829687070913914E900AAECB3C1C27843F4AD62228C2A0
+// LINT_TAG 8D960DC4A85CA4752EE1B0192A0D53BF99BB1590EED11EB481A5DD8960AAB7F8
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -34,7 +34,6 @@ class AppController extends ComponentController {
         this.openedModules = [];
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
-
         context = this;
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "GT", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM", "TCM" ];
         this.selectedModule = this.module[0];
@@ -173,6 +172,8 @@ class AppController extends ComponentController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+
+        this.sessionTimoutCounter = -1;
 
         $(document).ready(function () {
             $(".page-sidebar .page-sidebar-menu > li").click(function () {
@@ -1122,6 +1123,17 @@ class AppController extends ComponentController {
                 this.$scope.$parent.$broadcast("tip:logout", "logout");
                 console.log("app.controller logout invoked");
             }
+        };
+
+        this.extendSession = () => {
+            console.log("extendSession", this);
+            this.sessionTimoutCounter = -1;
+            this.dataService.getCurrentDBTime().then(data => {
+                if (data.data.message) {
+                    self.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
         };
 
         this.goHome = () => { //Called from session timeout logout modal dialog.
@@ -2955,7 +2967,8 @@ class AppController extends ComponentController {
                                         "name":       lang.TASK_PLAN_TEMPLATE,
                                         "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
                                         "parentName": "app.dmtaskplantemplate",
-                                        "accessType": this.userData && this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657 ? this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657 ? this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType : "N",
+                                        "module":     "DM"
                                     },
                                 ]
                             }
@@ -3948,6 +3961,13 @@ class AppController extends ComponentController {
                         "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477.accessType : "N"
                     },
                     {
+                        "isVisible":  (this.userCanViewPageForGt('GTfrmGtEscalation476') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
+                        "name":       lang.ESCALATION,
+                        "url":        "app.gtescalation.gtescalationquery",
+                        "parentName": "app.gtescalation",
+                        "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
+                    },
+                    {
                         "isVisible":  (this.userCanViewPageForGt('GTfrmGtCommToCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
                         "name":       lang.PROCEDURE_TO_COMMON_RELATION,
                         "url":        "app.proceduretocommonrelation.proceduretocommonrelationquery",
@@ -3968,13 +3988,6 @@ class AppController extends ComponentController {
                         "parentName": "app.specificcalibration",
                         "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType : "N"
                     }
-                    // Backend code is not ready. -tab
-                    // {
-                    //     "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
-                    //     "name": lang.ESCALATION,
-                    //     "url": "app.gtescalation.gtescalationquery",
-                    //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
-                    // },
                 ]
             });
         }
@@ -5246,11 +5259,12 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  true, //this.userCanViewPage('APQAccessKey'),
+                                        "isVisible":  this.userCanViewPage('APQfrmApqProcess1075'),
                                         "name":       lang.ADV_PRODUCT_QUALITY,
-                                        "url":        "app.....",
-                                        "parentName": "app.....",
-                                        "accessType": "E"
+                                        "url":        "app.advproductquality.apqlist",
+                                        "parentName": "app.advproductquality",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqProcess1075 ? this.userData.menuAccessMap.APQfrmApqProcess1075.accessType : "N",
+                                        "module":     "APQ"
                                     }
                                 ]
                             }
@@ -5261,13 +5275,13 @@ class AppController extends ComponentController {
                         "ul":       [
                             {
                                 "li": [
-                                    // {
-                                    //     "isVisible":  true, //this.userCanViewPage('APQAccessKey'),
-                                    //     "name":       lang.ADV_PRODUCT_QUALITY,
-                                    //     "url":        "app.....",
-                                    //     "parentName": "app.....",
-                                    //     "accessType": "E"
-                                    // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqTracking1076'),
+                                        "name":       lang.APQ_TRACKING,
+                                        "url":        "app.apqreports.apqtrackingreport",
+                                        "parentName": "app.apqreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTracking1076 ? this.userData.menuAccessMap.APQfrmApqTracking1076.accessType : "N",
+                                    }
                                 ]
                             }
                         ]
@@ -5298,6 +5312,21 @@ class AppController extends ComponentController {
                                     //     "parentName": "app.....",
                                     //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
                                     // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqVoid1079'),
+                                        "name":       lang.VOID_APQ,
+                                        "url":        "app.apqvoid.apqvoidquery",
+                                        "parentName": "app.apqvoid",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqVoid1079 ? this.userData.menuAccessMap.APQfrmApqVoid1079.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqTaskPlanTemplates1079'),
+                                        "name":       lang.TASK_PLAN_TEMPLATE,
+                                        "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
+                                        "parentName": "app.dmtaskplantemplate",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079 ? this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079.accessType : "N",
+                                        "module":     "APQ"
+                                    }
                                 ]
                             },
                             {
@@ -5310,6 +5339,13 @@ class AppController extends ComponentController {
                                     //     "parentName": "app.....",
                                     //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
                                     // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqType1080'),
+                                        "name":       lang.APQ_TYPE,
+                                        "url":        "app.apqtype.apqtypelist",
+                                        "parentName": "app.apqtype",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqType1080 ? this.userData.menuAccessMap.APQfrmApqType1080.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('APQfrmNotificationTemplate1080'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,
@@ -5670,6 +5706,25 @@ class AppController extends ComponentController {
     linkMenuClicked(eleId) {
         $("*").removeClass("bold-main-menu");
         $("#" + eleId).addClass("bold-main-menu");
+    }
+
+    startSessionTimoutCountdown() {
+        this.sessionTimoutCounter = 30;
+        this.$scope.$apply();
+        this.sessionTimoutCountdown();
+    }
+
+    sessionTimoutCountdown() {
+        let self = this;
+        self.$scope.$apply();
+        if (self.sessionTimoutCounter > 0) {
+            setTimeout(function() {
+                self.sessionTimoutCounter--;
+                self.sessionTimoutCountdown(self);
+            }, 1000);
+        } else if (self.sessionTimoutCounter == 0) {
+            self.logout();
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG B529856EFED048CABC7BDF4667A1EEF97E4069059CFF3D7F7FAEB24BBBAD3C02
+// LINT_TAG 555FFCE45DFCA5FD0D1A12B243E389536E7FE1911641E58306D2D9B1BF8995D0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -230,6 +230,10 @@ export function openSupplierFindForm(pageScope, params, multi, siteReturn) {
     if (params && params.mfgOnly) {
         currentScope.findForm.mfgOnly = true;
         currentScope.mfgReadOnly = true;
+    }
+    if (params.supplierId) {
+        currentScope.findForm.supplier = params.supplierId;
+        currentScope.findSuppliers();
     }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }

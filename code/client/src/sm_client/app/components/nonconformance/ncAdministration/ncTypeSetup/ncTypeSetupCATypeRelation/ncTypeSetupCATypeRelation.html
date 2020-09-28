@@ -21,7 +21,7 @@
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
                     <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.gridCanEdit == false || !vm.domain.ncType || vm.isEdited == false || vm.domain.ncType.ncTypePk == 0"
-                        ng-click="vm.cancelRelation()">
+                        ng-mousedown="vm.cancelRelation()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
                 </div>

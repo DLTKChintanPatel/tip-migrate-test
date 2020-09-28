@@ -1,5 +1,5 @@
 
-// LINT_TAG 6633443083F0486A43198742E3BA1789D4DCF05D660DFE2A4B47B5150EE6CD8C
+// LINT_TAG E0BD28064E8AEB9F9DDF8AABBB7E16EAE888C0579A83D957F0BC80AC14E7DB53
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -38,6 +38,7 @@ class DataService {
         this.startMs = null;
         this.lastUserActivityUpdated = 0;
         this.userActivityCheckInterval = 20 * 60 * 1000;
+        this.sessionTimeout = {};
     }
 
     isUndefinedOrNull(obj) {
@@ -365,6 +366,7 @@ class DataService {
         return HTTP.get(this).put(url, queryJson, customHeader).then(data => {
             $log.info('DataService::doPut Url and ms: ', [ url, new Date().getTime() - ms ]);
             this.updateReponses(hideLoadPanel);
+            this.updateSessionTimout();
             return data;
         }, response => {
             $log.error('Server Request Error: ', response);
@@ -376,6 +378,14 @@ class DataService {
             return Q.get(this).reject(response);
         });
     }
+
+    updateSessionTimout() {
+        clearTimeout(this.sessionTimeout);
+        this.sessionTimeout = setTimeout(function() {
+            $('#timeoutWarning').modal('show');
+        }, 1000 * 60 * 29.5);
+    }
+
     doGet(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
@@ -4351,6 +4361,10 @@ class DataService {
         return this.doPut('traceableConfiguration/snLowerLevelAuditTrail', params);
     }
 
+    getValidationResultForUpplorLevel(params) {
+        return this.doPut('tc/getValidationResultForUpplorLevel', params);
+    }
+
     getTcUpperLevelAudit(params) {
         return this.doPut('traceableConfiguration/snUpperLevelAuditTrail', params);
     }
@@ -6541,11 +6555,11 @@ class DataService {
     listissuetoUpdate(params) {
         return this.doPut("cm/getInTransactions", params);
     }
-    getGtEscalationResultList2(params) {
-        return this.doPut("gt/getGtPreventMaintenance", params);
+    getGtEscalationResultList(params) {
+        return this.doPut("gt/getGtListForEsc", params);
     }
-    updateGtEscalationVoidDocument(params) {
-        return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
+    saveGtEscalationData(params) {
+        return this.doPut("gt/saveGtEscalationData", params);
     }
 
     getAssetFamilyList(params) {
@@ -9008,6 +9022,106 @@ class DataService {
 
     getTmTrainingClassHist(params) {
         return this.doPut('tm/getTmTrainingClassHist', params);
+    }
+
+    saveOrUpdateApqType(params) {
+        return this.doPut('apq/saveOrUpdateApqType', params);
+    }
+
+    getApqTypeList(params) {
+        return this.doPut('apq/getApqTypeList', params);
+    }
+
+    deleteApqType(params) {
+        return this.doPut('apq/deleteApqType', params);
+    }
+
+    getApqTypeHistList(params) {
+        return this.doPut('apq/getApqTypeHistList', params);
+    }
+
+    getApqTypeApprGroupRelList(params) {
+        return this.doPut('apq/getApqTypeApprGroupRelList', params);
+    }
+
+    getApqTypesForReport(params) {
+        return this.doPut('apq/getApqTypesForReport', params);
+    }
+
+    printApqTrackingReport(params) {
+        return this.doPut("apq/getApqTrackingReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    updateSaveApqApprGroupRelRecord(params) {
+        return this.doPut('apq/updateSaveApqApprGroupRelRecord', params);
+    }
+
+    deleteApqTypeApprGroupRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeApprGroupRelRecord', params);
+    }
+
+    queryApqList(params) {
+        return this.doPut('apq/queryApqList', params);
+    }
+
+    saveOrUpdateAdvProductQualityModule(params) {
+        return this.doPut('saveOrUpdateAdvProductQualityModule', params);
+    }
+
+    getSecGrpToApqTypeRelList(params) {
+        return this.doPut("securityGroup/apqTypeRel/list", params);
+    }
+
+    updateSecGrpToApqTypeRel(params) {
+        return this.doPut("securityGroup/apqTypeRel/update", params);
+    }
+
+    getApqProcessReportList(params) {
+        return this.doPut('apq/getApqProcessReportList', params);
+    }
+
+    getApqTypeReportTypeRelList(params) {
+        return this.doPut('apq/getApqTypeReportTypeRelList', params);
+    }
+
+    updateSaveApqReportTypeRelRecord(params) {
+        return this.doPut('apq/updateSaveApqReportTypeRelRecord', params);
+    }
+
+    deleteApqTypeReportTypeRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeReportTypeRelRecord', params);
+    }
+
+    getApqTypeTaskPlanTempRelList(params) {
+        return this.doPut('apq/getApqTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveApqTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('apq/updateSaveApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteApqTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    getApqData(params) {
+        return this.doPut('apq/getApqData', params);
+    }
+
+    getApqAuxiliaryData(params) {
+        return this.doPut('apq/getApqAuxiliaryData', params);
+    }
+
+    getApqVoidList(params) {
+        return this.doPut('apq/getApqVoidData', params);
+    }
+
+    voidApq(params) {
+        return this.doPut('apq/voidApqDocument', params);
+    }
+
+    updateGtEscalationVoidDocument(params) {
+        return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
     }
 
     static factory($q, $http, restService) {

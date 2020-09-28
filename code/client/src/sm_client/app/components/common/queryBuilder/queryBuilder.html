@@ -123,7 +123,7 @@
                         <div class="col-sm-4">
                             <button class="btn btn-md" type="button" ng-click="vm.addQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="vm.showList">{{vm.lang.ADD_QUERY}}</button>
                             <button class="btn btn-md" type="button" ng-click="vm.saveQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.SAVE}}</button>
-                            <button class="btn btn-md" type="button" ng-click="vm.cancelQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.CANCEL}}</button>
+                            <button class="btn btn-md" type="button" ng-mousedown="vm.cancelQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.CANCEL}}</button>
                         </div>
                         <div class="col-sm-6" ng-if="vm.showSavePublicQueryOption && !vm.showList">
                             <div>
@@ -231,6 +231,7 @@
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.workOrder"></tipworkorderfindform>
 <tipdmcategoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.dmCategory"></tipdmcategoryfindform>
 <tipkeywordfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.keyword"></tipkeywordfindform>
+<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoad.productSubGroup"></tipproductsubgroupfindform>
 
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">

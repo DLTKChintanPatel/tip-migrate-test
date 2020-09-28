@@ -1,10 +1,10 @@
-// LINT_TAG D88FA7293D45384573064E5238CC8FFB9E8271FD4E92D5ED21E9FA82EE06C54E
+// LINT_TAG 916B01C1AB1D934CE66EA470F5283DB45D0727D00CE30589B324BB0B9FE5C8D6
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
 import GridController from '../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridSelectRows } from '../../../grid/grid.controller';
 
 class gtEscalationResultController extends gtEscalationController {
     constructor(gtEscalationResultService,   dataService, $state, gtescalationdomain, $stateParams, $q, $scope, $compile, $timeout) {
@@ -15,86 +15,36 @@ class gtEscalationResultController extends gtEscalationController {
         this.$compile = $compile;
         this.domain = gtescalationdomain;
         this.gtEscalationResultService = gtEscalationResultService;
+        this.gtEscalationListGridContainer = 'gtEscalationListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.domain.escalationDataEdited = false;
         this.domain.disabledNavigationBar = false;
-        this.EscalationListGridData = [];
-        this.gridListContainer = 'gridListContainer';
-
-        this.record = {};
-        let self = this;
-        $scope.$on('NONCONFORM_CHANGED', function (event, arg) {
-            self.updateGridRow();
-        });
-
-        // if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
-        //     this.record = angular.copy(this.domain.currentSelectedRecord);
-        //     this.record.priority =(this.domain.currentSelectedRecord.priority).toString();
-        //     this.record.isDefault =  this.record.isDefault === 'T' ? true:false;
-        // }
-
-        // this.gridListContainer = 'gridListContainer';
+        this.escalationEdited = false;
         this.gridListConfig = this.getListGridConfigs(this);
+        this.gridCanEdit = true;
+        if (this.domain.screenIsViewOnly) {
+            this.gridCanEdit = false;
+        }
+        this.orignalEscalationListGridData = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
         if (this.domain.selectedEscalation) {
-            //this.resultObjsect = this.domain.selectedEscalation;
+            this.resultObject = this.domain.selectedEscalation;
             this.copySelectedEscalation = this.domain.selectedEscalation;
-            //this.nextEscDate = this.frmtDateToDate( this.gtMasterResponseList.nextEscDate , true);
-            //this.lastEscLoginid = this.gtMasterResponseList.lastEscLoginid;
-            let params = {
-                // toolNum:this.domain.selectedEscalation.toolNum,
-                "toolNum":      "",
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getGtEscalationResultList2(params)
-                .then(data => {
-                    $log.info('getGtEscalationResultList2: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element('#gtEscalationQueryWarningModal').modal('show');
-                    } else {
-                        this.gridListConfig = this.getListGridConfigs(this);
-                        this.domain.EscalationFormGridData = data.data.gtPreventMaintenanceList;
-                        this.domain.selectedEscalation = null;
-                        this.record = data.data.gtPreventMaintenanceList[0];
-                        // this.navigateToListTab();
-                    }
-                });
+            this.escCalibDate = this.frmtDateToDate( this.resultObject.escCalibDate, true);
+            this.escCalibLoginid = this.resultObject.escCalibLoginid;
+            this.escTransDate = this.frmtDateToDate( this.resultObject.escTransDate, true);
+            this.escTransLoginid = this.resultObject.escTransLoginid;
+
+            this.loadGtMasterPreventiveMaintenanceGrid();
         }
 
-        /* NEW FROM CRITICALITY CODE */
-        // $scope.$on( 'RECORD_CHANGED', function ( ) {
-        //     self.resultObject = self.domain.selectedEscalation;
-        //     self.record = angular.copy(self.domain.currentSelectedRecord);
-        //     self.record.priority =(self.domain.currentSelectedRecord.priority).toString();
-        // } );
-        // $scope.$on( 'SAVE_DATA', function ( ) {
-        //     if(self.record.toolCriticalityCode && self.record.toolCriticalityCode != ""){
-        //         self.saveData(self.record);
-        //     }else{
-        //         self.warningMessage = self.vari[0].ENTER_ASSET_CRITICALITY_CODE;
-        //         this.warningMessOkClickAction = () => {
-        //             setTimeout(() => { $('#assetCriticalitycode').focus(); }, 500);
-        //         }
-
-        //         angular.element('#warningMessAssetCriticalityFormView').modal('show');
-        //     }
-        // } );
-
-        // $scope.$on( 'CANCEL_DATA', function ( ) {
-        //     self.record = angular.copy(self.domain.currentSelectedRecord);
-        // });
-
-        /*END OF CRITICALITY*/
-
-        $scope.$on('NONCONFORM_CHANGED', function (event, arg) {
-            // self.resultObject = self.domain.selectedEscalation;
-            self.selectedEscalation = angular.copy(self.domain.currentSelectedRecord);
-            // self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
-            // self.lastEscLoginid = self.resultObject.lastEscLoginid;
-            self.domain.escalationDataEdited = false;
+        this.record = {};
+        let self = this;
+        $scope.$on('GT_CHANGED', function (event, arg) {
+            self.gtChanged(self);
         });
 
         $scope.$on('SAVE_ESCALATION_DATA', function (event, arg) {
@@ -104,10 +54,13 @@ class gtEscalationResultController extends gtEscalationController {
 
         $scope.$on('CANCEL_ESCALATION_UPDATE', function (event, arg) {
             self.resultObject = self.copySelectedEscalation;
-            // self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
-            // self.lastEscLoginid = self.resultObject.lastEscLoginid;
+            self.escCalibDate = self.frmtDateToDate( self.resultObject.escCalibDate, true);
+            self.escCalibLoginid = self.resultObject.escCalibLoginid;
+            self.escTransDate = self.frmtDateToDate( self.resultObject.escTransDate, true);
+            self.escTransLoginid = self.resultObject.escTransLoginid;
             self.domain.escalationDataEdited = false;
             self.domain.disabledNavigationBar = false;
+            self.domain.gtEscalationFormGridData = angular.copy(self.orignalEscalationListGridData);
         });
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
@@ -132,149 +85,162 @@ class gtEscalationResultController extends gtEscalationController {
             }
         });
 
-        /*new started*/
-
-        // var self = this;
-        $scope.$on('NONCONFORM_CHANGED', function (event, arg) {
-            self.updateGridRow();
-        });
-
         this.activate();
+    }
+
+    gtChanged(self) {
+        self.resultObject = self.domain.selectedEscalation;
+        self.escCalibDate = self.frmtDateToDate( self.resultObject.escCalibDate, true);
+        self.escCalibLoginid = self.resultObject.escCalibLoginid;
+        self.escTransDate = self.frmtDateToDate( self.resultObject.escTransDate, true);
+        self.escTransLoginid = self.resultObject.escTransLoginid;
+        self.domain.escalationDataEdited = false;
+        self.loadGtMasterPreventiveMaintenanceGrid();
+    }
+
+    loadGtMasterPreventiveMaintenanceGrid() {
+        let params = {
+            "toolNum":      this.resultObject.toolNum,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getgtMasterPreventiveMaintenance(params)
+            .then(data=>{
+                data = data.data;
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#gtEscalationWarningModal').modal('show');
+                } else {
+                    this.domain.gtEscalationFormGridData = data.gtPreventMaintenanceList;
+                    this.orignalEscalationListGridData = angular.copy(this.domain.gtEscalationFormGridData);
+                }
+            });
     }
 
     escalationUpdated() {
         this.domain.escalationDataEdited = true;
         this.domain.disabledNavigationBar = true;
+        this.escalationEdited = true;
+    }
+
+    escalationPmUpdated() {
+        this.domain.escalationDataEdited = true;
+        this.domain.disabledNavigationBar = true;
     }
 
     saveEscalationResultData() {
-        let deffered = $.Deferred();
-        this.validateEscalationId(deffered);
-        deffered.then(() => {
-            //this.domain.selectedEscalation.whoModified = this.userData.loginId;
-            //this.domain.selectedEscalation.dateModified = this.getCurrentDate();
-            //this.domain.selectedEscalation.lastEscLoginid = this.lastEscLoginid;
-
-        // this.domain.selectedEscalation.nextEscDate =  this.dateToFrmtDate(this.nextEscDate);
-            let params = {
-
-                "businessUnit":            this.userData.businessUnit,
-                "certificateNum":          this.record.certificateNum,
-                "commRefNum":              this.record.commRefNum,
-                "completeDate":            this.record.completeDate,
-                "dateModified":            this.record.dateModified,
-                "escPmDate":               "12012018",
-                "escPmLoginid":            this.record.PmLoginid,
-                "gtPmSn":                  this.record.gtPmSn,
-                "gtsn":                    this.record.gtsn,
-                "intervalType":            this.record.intervalType,
-                "intervalsQtyToDate":      this.record.intervalsQtyToDate,
-                "lastPmDate":              this.record.lastPmDate,
-                "maintainedIntOrExt":      "",
-                "ncsn":                    this.record.ncsn,
-                "nextPmDate":              "",
-                "pmCalUses":               this.record.pmCalUses,
-                "pmComplete":              this.record.pmComplete,
-                "pmDueDate":               this.record.pmDueDate,
-                "pmFrequency":             this.record.pmDueDate,
-                "pmIntervalFrequency":     this.record.pmIntervalFrequency,
-                "pmIntervalsDue":          "",
-                "pmLastIntervalCompleted": this.record.pmLastIntervalCompleted,
-                "pmMaintUpdated":          this.record.pmMaintUpdated,
-                "pmStatus":                this.record.pmStatus,
-                "pmTotalNumUses":          this.record.pmTotalNumUses,
-                "pmType":                  this.record.pmType,
-                "toolNum":                 this.record.toolNum,
-                "vnumber":                 this.record.vnumber,
-                "whoModified":             this.record.whoModified,
-                "isNew":                   false
-
-            // toolNum : "YOURS",
-            // pmType : "LOVING",
-            // businessUnit : this.userData.businessUnit,
-            // commRefNum : null,
-            // maintainedIntOrExt : null,
-            // lastPmDate : null,
-            // pmDueDate : null,
-            // certificateNum : null,
-            // whoModified: null,
-            // dateModified: null,
-            // escPmDate: "12012019",
-            // escPmLoginid: "sri",
-            // pmStatus: "Y",
-            // pmComplete: "T",
-            // completeDate: null,
-            // ncsn: null,
-            // gtsn: null,
-            // nextPmDate: null,
-            // pmFrequency: null,
-            // pmTotalNumUses: null,
-            // pmCalUses: null,
-            // intervalType: null,
-            // pmIntervalFrequency: null,
-            // intervalsQtyToDate: null,
-            // gtPmSn: 0,
-            // pmMaintUpdated: "T",
-            // pmIntervalsDue: null,
-            // pmLastIntervalCompleted: null,
-            // vnumber: null,
-            // isNew : false,
-
-            };
-            this.dataService.updateGtEscalationVoidDocument(params)
-                .then(data => {
-                    $log.info('updateGtEscalationVoidDocument: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = this.getVariMessage(data.data.message);
+        this.dateToString();
+        let params = {
+            "gtype":                 this.userData.gtData.gtype,
+            "stockRoom":             this.userData.gtData.stockRoom,
+            "toolNum":               this.resultObject.toolNum ? this.resultObject.toolNum : null,
+            "businessUnit":          this.userData.businessUnit,
+            "escCalibLoginid":       this.escCalibLoginid,
+            "escCalibDate":          this.escCalibDate ? this.dateToFrmtDate( this.escCalibDate) : null,
+            "escTransLoginid":       this.escTransLoginid,
+            "escTransDate":          this.escTransDate ? this.dateToFrmtDate( this.escTransDate) : null,
+            "gtPreventMaintenances": this.domain.gtEscalationFormGridData,
+            "escalationModified":    this.escalationEdited
+        };
+        this.dataService.saveGtEscalationData(params)
+            .then(data => {
+                $log.info('saveGtEscalationData: ', data);
+                if (data.data.message) {
+                    if (data.data.message == "INVALID_LOGINID") {
+                        this.warningMessage = this.vari[0].INVALID_LOGINID;
                         angular.element('#gtEscalationWarningModal').modal('show');
                     } else {
-                        this.domain.EscalationList = data.data.gtPreventMaintenanceList;
-                        this.domain.escalationDataEdited = false;
-                        this.domain.disabledNavigationBar = false;
+                        this.warningMessage = this.getVariMessage(data.data.message);
+                        angular.element('#gtEscalationWarningModal').modal('show');
                     }
-                });
-        });
+                } else {
+                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibLoginid = this.escCalibLoginid;
+                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransLoginid = this.escTransLoginid;
+                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibDate = this.escCalibDate;
+                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransDate = this.escTransDate;
+                    this.domain.escalationDataEdited = false;
+                    this.domain.disabledNavigationBar = false;
+                    this.escalationEdited = false;
+                }
+            });
+    }
+
+    dateToString () {
+        /**Convert date object to string before saving */
+        for ( var i = 0; i <  this.domain.gtEscalationFormGridData.length; i++ ) {
+            /**Check if object is date type
+                 * If we modify date in grid, it change string into yyyy/mm/dd format instead of mm/dd/yyyy
+                 * So we need to convert date yyyy/mm/dd strig into date object then convert that date object into mm/dd/yyyy string.
+             */
+            this.domain.gtEscalationFormGridData[i].escPmDate = this.domain.gtEscalationFormGridData[i].escPmDate instanceof Date ? this.dateToFrmtDate( this.domain.gtEscalationFormGridData[i].escPmDate ) : this.domain.gtEscalationFormGridData[i].escPmDate ? this.dateToFrmtDate( new Date( this.domain.gtEscalationFormGridData[i].escPmDate ) ) : null;
+        }
     }
 
     //Find Form Start
-    openLoginIdFindForm() {
+    openLoginIdFindFormCalib() {
         angular.element('#loginIdQuery').modal('show');
+        this.openFrom = "CalibID";
+        openLoginIdFindForm(this, false);
+    }
+    openLoginIdFindFormTrans() {
+        angular.element('#loginIdQuery').modal('show');
+        this.openFrom = "Trans";
+        openLoginIdFindForm(this, false);
+    }
+    openLoginIdFindFormPm(index) {
+        angular.element('#loginIdQuery').modal('show');
+        this.loginIdFindFormClickIndex = index;
+        this.openFrom = "PM";
         openLoginIdFindForm(this, false);
     }
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-        this.lastEscLoginid = data[0].loginId;
+        if (this.openFrom == "CalibID") {
+            this.escCalibLoginid = data[0].loginId;
+        }
+        if (this.openFrom == "Trans") {
+            this.escTransLoginid = data[0].loginId;
+        }
+        if (this.openFrom == "PM") {
+            let index = this.loginIdFindFormClickIndex;
+            let datagrid = getGridInstance(this.gtEscalationListGridContainer);
+            let key = datagrid.getKeyByRowIndex(index);
+            if (data && data[0]) {
+                datagrid.byKey(key).then(dataField => {
+                    if (data[0].loginId) {
+                        dataField.escPmLoginid = data[0].loginId;
+                        this.escalationPmUpdated();
+                    }
+                });
+            }
+        }
     }
     //Find Form End
 
-    validateEscalationId(deffered) {
-        if (this.domain.escalationDataEdited && this.lastEscLoginid) {
+    validateEscalationId(loginId) {
+        if (this.domain.escalationDataEdited && loginId) {
             let params = {
-                // "loginId":      this.record.escPmLoginid,
+                "loginId":      loginId,
                 "businessUnit": this.userData.businessUnit
             };
-            this.gtEscalationResultService.validateAssignToDataForNc( params ).then( data =>{
-                if ( data.message ) {
-                    if ( data.message.includes( "INVALID" ) ) {
+            this.gtEscalationResultService.validateAssignToDataForNc(params).then(data => {
+                if (data.message) {
+                    if (data.message.includes("INVALID")) {
                         this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-                        angular.element( '#gtEscalationWarningModal' ).modal( 'show' );
-                        deffered.reject();
+                        angular.element('#gtEscalationWarningModal').modal('show');
                     }
-                } else {
-                    deffered.resolve();
                 }
-            } );
-        } else {
-            deffered.resolve();
+            });
         }
     }
 
-    drilldownEscalationId () {
-        this.viewInfoDrilldown( this.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+    drilldownEscalationCalibLoginId () {
+        this.viewInfoDrilldown( this.escCalibLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
-    /*grid started*/
+    drilldownEscalationTransLoginId () {
+        this.viewInfoDrilldown( this.escTransLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+    }
 
     activate() {
         if (this.domain.EscalationList) {
@@ -283,81 +249,119 @@ class gtEscalationResultController extends gtEscalationController {
     }
 
     updateGridRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
+        let dataGrid = getGridInstance(this.gtEscalationListGridContainer);
         dataGrid.selectRows(this.domain.selectedEscalation, false);
     }
 
     getListGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.getListGridColumns(this.vari[0], self, self.scope, self.$compile);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'row'
+            "mode": 'cell'
         };
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
+            'editing.allowUpdating': 'vm.gridcanedit',
             'editing.allowAdding':   false,
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 400;
+        gridConfig.paging = {
+            "pageSize": 8
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.selectedEscalation == null) {
-                e.component.selectRowsByIndexes(0);
-                self.domain.selectedEscalationIndex = 0;
-                self.domain.selectedEscalation = (self.domain.EscalationList && self.domain.EscalationList.length > 0) ? self.domain.EscalationList[0] : {};
-            } else {
-                // if (self.domain.EscalationList.length > 0) {
-                e.component.selectRowsByIndexes(self.domain.EscalationList.indexOf(self.domain.selectedEscalation));
-                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(self.domain.selectedEscalation);
-                self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
-                //  }
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.gtRowData = e.component.getSelectedRowsData( 0 )[0];
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(e.selectedRowsData[0])];
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.gtescalation.gtescalationresult');
-            } else {
-                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.data);
-                self.domain.selectedEscalation = e.data;
-                this.record = e.data;
+        gridConfig.onCellClick = ( e ) =>{
+            $log.info( 'onCellClick ', e );
+            if ( e.columnIndex != 0 ) { //Exclude multi select checkbox
+                e.component.selectRows( e.key, false );
             }
         };
+        gridConfig.onEditingStart = ( e ) => {
+            $log.info( 'onEditingStart', e );
+            let currentRow = gridGetRowIndexByKey( this.gtEscalationListGridContainer, e.key );
+            if ( this.selectedRowIndex !== currentRow ) {
+                gridSelectRows( this.gtEscalationListGridContainer, e.key, false );
+            }
+        };
+        gridConfig.onRowUpdated = ( e ) =>{
+            $log.info( 'onRowUpdated', e );
+        };
+        gridConfig.onRowUpdating = ( e ) =>{
+            $log.info( 'onRowUpdating', e );
+            this.escalationPmUpdated();
+            let d = $.Deferred();
+            e.cancel = d.promise();
+            if ( ( e.oldData.escPmLoginid != e.newData.escPmLoginid ) && e.newData.escPmLoginid ) {
+                let params = {
+                    "loginId":      e.newData.escPmLoginid,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.gtEscalationResultService.validateAssignToDataForNc( params ).then( data =>{
+                    if ( data.message ) {
+                        if ( data.message.includes( "INVALID" ) ) {
+                            e.component.cancelEditData();
+                            this.warningMessage = this.vari[0][data.message] || this.vari[0].ENTER_VALID_LOGINID;
+                            angular.element( '#gtEscalationWarningModal' ).modal( 'show' );
+                        }
+                        d.reject();
+                    } else {
+                        e.key.escPmLoginid = e.newData.escPmLoginid;
+                        this.escalationPmUpdated();
+                        d.resolve();
+                    }
+                } );
+            } else {
+                d.resolve();
+            }
+        };
+        gridConfig.hoverStateEnabled = true;
         return gridConfig;
     }
-    // getListGridColumns ( lang, userData) {
-    getListGridColumns ( lang) {
+
+    getListGridColumns ( lang, self, $scope, $compile) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'pmType',
-                //  "dataField":    'toolNum',
-                "caption":   lang.PREVENTIVE_MAINTENANCE_TYPE,
-                "cssClass":  'readonly'
+                "alignment":    'center',
+                "dataField":    'pmType',
+                "caption":      lang.PREVENTIVE_MAINTENANCE_TYPE,
+                "cssClass":     'readonly',
+                "allowEditing": false,
             },
             {
-                "alignment": 'center',
-                "dataField": 'nextEscDate',
-                //"dataType":     'escPmDate',
-                "caption":   lang.DATE_NEXT_PM_ESCALATION_DUE,
-                "cssClass":  'readonly',
-                "dataType":  'date'
+                "alignment":    'center',
+                "dataField":    'escPmDate',
+                "caption":      lang.DATE_NEXT_PM_ESC_DUE,
+                "dataType":     'date',
+                "allowEditing": true
             },
             {
-                "alignment": 'center',
-                "dataField": 'escCalibLoginid',
-                "caption":   lang.LAST_PM_ESCALATION_PM_ID,
-                "cssClass":  'readonly'
+                "alignment":    'center',
+                "dataField":    'escPmLoginid',
+                "caption":      lang.LAST_PM_ESC_ID,
+                "allowEditing": true,
+                "cellTemplate": (container, options) => {
+                    if (options.data.escPmLoginid) {
+                        container.append(`${options.data.escPmLoginid} `);
+                    }
+                    if (this.gridCanEdit) {
+                        container.append($compile(`<i class="fa fa-ellipsis-v cell-findform" style="pointer-events: auto;cursor:pointer; margin-left: 80%;" ng-click="vm.openLoginIdFindFormPm(${options.rowIndex})"></i>`)($scope));
+                    }
+                },
             },
-
         ];
         return columns;
     }

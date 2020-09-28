@@ -1,5 +1,5 @@
 
-// LINT_TAG 1E97896A9063F43D227CAD7C3E33793CB9751707A2C27089D88E63CDBBA9214F
+// LINT_TAG D7350485B014A78793C2A65FE954180C42D28E9E8458DB99D9ECDEEC93FEDBCB
 'use strict';
 
 class Enums {
@@ -1204,7 +1204,7 @@ class Enums {
         this.NCLETTER_LIST_GENERIC_NAME = 'ncLetterListGenericName';
         this.GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer';
         this.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER = 'gridAgentOverwriteSettingsContainer';
-
+        this.GRID_AGET_SAP_VENDOR_CONTAINER = 'gridAgentSAPVendorContainer';
         // Repair Order constants
         this.REPAIR_ORDER_LIST_GRID_CONTAINER = 'repairOrderListGridContainer';
         this.REPAIR_ORDER_LIST_GENERIC_NAME = 'repairOrderListGenericName';
@@ -1385,6 +1385,29 @@ class Enums {
         this.HISTORY_ROUTE_CODE_GENERIC_NAME = "historyRouteCodeGenericName";
         this.HISTORY_OP_STEPS_GRID_CONTAINER = "historyOpStepsGridContainer";
         this.HISTORY_OP_STEPS_GENERIC_NAME = "historyOpStepsGenericName";
+
+        // APQ Type List
+        this.APQ_TYPE_LIST_GRID_CONTAINER = "apqTypeListGridContainer";
+        this.APQ_TYPE_LIST_GRID_GENERIC_NAME = "apqTypeListGridGenericName";
+
+        // APQ Type Approval Group Relation
+        this.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "apqTypeRelApprovalGroupGridContainer";
+        this.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "apqTypeRelApprovalGroupGridGenericName";
+
+        // APQ Type Process Report Relation
+        this.APQ_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "apqTypeRelProcessReportGridContainer";
+        this.APQ_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "apqTypeRelProcessReportGridGenericName";
+
+        // APQ Type Task Plan Template Relation
+        this.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "apqTypeRelTaskPlanTemplateGridContainer";
+        this.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "apqTypeRelTaskPlanTemplateGridGenericName";
+
+        //APQ Process List
+        this.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER = "advProductQualityGridContainer";
+        this.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME = "advProductQualityGridGenericName";
+
+        //APQ Void Grid
+        this.APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName";
     }
 }
 

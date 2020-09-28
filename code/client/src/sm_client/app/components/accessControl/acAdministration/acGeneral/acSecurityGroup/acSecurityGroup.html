@@ -22,7 +22,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.addSecurityGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.recordEdited || vm.domain.currentSelectedRecord == null || vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.cancelSecurityGroup()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-mousedown="vm.cancelSecurityGroup()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.RStatus != 'I'" ng-click="vm.reactivateSelectedRecord()"> {{ vm.vari[0].REACTIVATE }} </i></button>
             </div>
         </div>
@@ -114,6 +114,12 @@
                     <a id="tab_0" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.acsecuritygroup.itemmasteruiconfig.query"
                         aria-controls="" role="tab">
                         {{vm.vari[0].ITEM_MASTER_UI_CONFIG}}
+                    </a>
+                </li>
+                <li id="approvalRel" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a ng-attr-title="{{vm.vari[0].APQ_TYPE_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.acsecuritygroup.acsecuritygroupapqtyperel"
+                        aria-controls="" role="tab">
+                        {{vm.vari[0].APQ_TYPE_RELATION}}
                     </a>
                 </li>
             </ul>

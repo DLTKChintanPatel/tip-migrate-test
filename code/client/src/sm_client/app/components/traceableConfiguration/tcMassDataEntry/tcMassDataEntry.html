@@ -17,7 +17,7 @@
                 <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.apply()">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.cancel()">
+                <button class="btn btn-default btn-sm" ng-disabled=""  ng-mousedown="vm.cancel()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -77,7 +77,7 @@
             </div>
             <div class='col-md-2 col-sm-2 col-xs-12'>
                 <div class='pull-right'>
-                    <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
+                    <button class="btn btn-primary btn-sm" type="button" name="button" ng-mousedown="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
                     <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.apply()">{{vm.vari[0].APPLY}}</button>
                 </div>
             </div>

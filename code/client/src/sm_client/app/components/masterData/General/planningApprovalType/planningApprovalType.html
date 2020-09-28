@@ -26,7 +26,7 @@
                 <button class="btn" title="Save" ng-disabled="vm.domain.disableBtn.Accept || vm.domain.screenIsViewOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.acceptChange()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.disableBtn.Cancel || vm.domain.screenIsViewOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChange()">
+                <button class="btn" title="Cancel" ng-disabled="vm.domain.disableBtn.Cancel || vm.domain.screenIsViewOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-mousedown="vm.cancelChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>     
                 <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="vm.domain.disableBtn.Reactive || vm.domain.screenIsViewOnly" ng-hide="!vm.domain.currentSelectedRecord.rstatus || vm.domain.currentSelectedRecord.rstatus != 'I'" ng-click="vm.deleteOrReactiveRecord('Reactive')">

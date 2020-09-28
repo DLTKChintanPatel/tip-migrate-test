@@ -64,7 +64,7 @@
             <div class="modal-body">
                 <button type="button" class="btn btn-primary" ng-click="vm.downloadReportSelect()" data-dismiss="modal"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 <button type="button" style="margin-left: 10px; margin-right: 10px;" class="btn btn-default" ng-click="vm.emailReportSelect()" data-dismiss="modal"><i class="glyphicon glyphicon-envelope noMargin"></i></button></button>
-                <button type="button" style="margin-left: 10px; margin-right: 10px;" class="btn btn-default" ng-click="vm.cancelReportSelect()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" style="margin-left: 10px; margin-right: 10px;" class="btn btn-default" ng-mousedown="vm.cancelReportSelect()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

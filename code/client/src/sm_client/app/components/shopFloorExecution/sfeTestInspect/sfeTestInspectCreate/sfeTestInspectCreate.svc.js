@@ -296,7 +296,7 @@ class sfeTestInspectCreateService {
 
         if (dupExits) {
             validation.validated = false;
-            validation.message = "ERROR: The Tool, " + toolNum + ", has already been entered.";
+            validation.message = "ERROR: The Asset Number, " + toolNum + ", has already been entered.";
             validation.askToContinue = false;
             validation.toolNumDesc = "";
             deferred.resolve(validation);

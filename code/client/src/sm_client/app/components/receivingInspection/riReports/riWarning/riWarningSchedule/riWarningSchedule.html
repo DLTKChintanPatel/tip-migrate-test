@@ -3,7 +3,7 @@
         <div class="col-sm-9 col-sm-9"></div>
         <div class="col-md-2 col-sm-2" style="float: right;">
             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}"
-                ng-click="vm.cancelSaving()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
+                ng-mousedown="vm.cancelSaving()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
                 {{vm.vari[0].CANCEL}}
             </button>
             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}"

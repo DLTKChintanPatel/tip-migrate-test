@@ -1,4 +1,4 @@
-// LINT_TAG D392E8613A6406C0FBA7FBA406D38A7703BFB61E4BC821F1B04D9CEC6AF6CEDA
+// LINT_TAG 229BF45B18E8C092A3E63669E66424F4A7911A4DAF6B49F47851845DB93ACFB6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2744,7 +2744,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
                 let str = this.getVariMessage(validation.message);
-                this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER);
+                this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
                     this.modalYesEvent = this.saveToolNumEntered;
                     angular.element('#warningMessYesNo').modal('show');
@@ -2768,7 +2768,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         if (dupExits) {
             validation.validated = false;
-            validation.message = "The Tool " + toolNum + ", has already been entered.";
+            validation.message = "The Asset Number " + toolNum + ", has already been entered.";
             validation.askToContinue = false;
             validation.toolNumDesc = "";
             deferred.resolve(validation);
@@ -9065,57 +9065,59 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     prevalidatePreReleaseMaterial( completeAll, groupManagementInfo ) {
-        let allowProcessPreReleaseTcm = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.allowProcessPreReleaseTcm : groupManagementInfo.allowProcessPreReleaseTcm;
-        let customDataCaptureSource = this.objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
-        if (allowProcessPreReleaseTcm == 'T') {
-            return;
-        }
+        // Per discussion with Jim, TCM pre-release materials check is out of scope for this ticket. -tab 9/24/2020
 
-        let batches = [];
-        if (completeAll && this.domain.batchList && this.domain.batchList.length > 0) {
-            batches = angular.copy(this.domain.batchList);
-        } else if (!completeAll) {
-            if (!this.objectIsEmpty(groupManagementInfo)) {
-                let batch = {
-                    "sfeBatchRecordsPk": groupManagementInfo.sfeBatchRecordsPk,
-                    "revision":          groupManagementInfo.batchRevision,
-                    "status":            groupManagementInfo.status,
-                    "quantity":          groupManagementInfo.quantity,
-                    "snsn":              groupManagementInfo.minStepSn,
-                    "batchNumber":       groupManagementInfo.batchNumber
-                };
-                batches.push(batch);
-            } else if (!this.objectIsEmpty(this.domain.currentSelectedBatch)) {
-                batches.push(this.domain.currentSelectedBatch);
-            }
-        }
-        let timeControlledEvents = [];
-        for (let batchIndex in batches) {
-            let batchRecord = batches[batchIndex];
-            timeControlledEvents.concat(this.customElementsDataFromDb.filter(row => {
-                let timeControlledDataCapture = customDataCaptureSource.filter(record => record.elementId === row.elementId && row.batchNumber == batchRecord.batchNumber);
-                if (timeControlledDataCapture && timeControlledDataCapture.length > 0) {
-                    return timeControlledDataCapture[0].elementType === 'timeControlled';
-                } else {
-                    return false;
-                }
-            }));
-        }
+        // let allowProcessPreReleaseTcm = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.allowProcessPreReleaseTcm : groupManagementInfo.allowProcessPreReleaseTcm;
+        // let customDataCaptureSource = this.objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
+        // if (allowProcessPreReleaseTcm == 'T') {
+        //     return;
+        // }
+
+        // let batches = [];
+        // if (completeAll && this.domain.batchList && this.domain.batchList.length > 0) {
+        //     batches = angular.copy(this.domain.batchList);
+        // } else if (!completeAll) {
+        //     if (!this.objectIsEmpty(groupManagementInfo)) {
+        //         let batch = {
+        //             "sfeBatchRecordsPk": groupManagementInfo.sfeBatchRecordsPk,
+        //             "revision":          groupManagementInfo.batchRevision,
+        //             "status":            groupManagementInfo.status,
+        //             "quantity":          groupManagementInfo.quantity,
+        //             "snsn":              groupManagementInfo.minStepSn,
+        //             "batchNumber":       groupManagementInfo.batchNumber
+        //         };
+        //         batches.push(batch);
+        //     } else if (!this.objectIsEmpty(this.domain.currentSelectedBatch)) {
+        //         batches.push(this.domain.currentSelectedBatch);
+        //     }
+        // }
+        // let timeControlledEvents = [];
+        // for (let batchIndex in batches) {
+        //     let batchRecord = batches[batchIndex];
+        //     timeControlledEvents.concat(this.customElementsDataFromDb.filter(row => {
+        //         let timeControlledDataCapture = customDataCaptureSource.filter(record => record.elementId === row.elementId && row.batchNumber == batchRecord.batchNumber);
+        //         if (timeControlledDataCapture && timeControlledDataCapture.length > 0) {
+        //             return timeControlledDataCapture[0].elementType === 'timeControlled';
+        //         } else {
+        //             return false;
+        //         }
+        //     }));
+        // }
 
         this.domain.failedPreReleaseMaterialSerialNumbers = {};
 
-        for (let event of timeControlledEvents) {
-            let allocatedMaterials = this.customElementMaterialAllocation[event.elementId];
-            let isPreRelease = event.serialNum in this.domain.failedPreReleaseMaterialSerialNums ?
-                this.domain.failedPreReleaseMaterialSerialNums[event.serialNum] : false;
-            for (let material of allocatedMaterials) {
-                if (material.preReleaseState == 'T') {
-                    isPreRelease = true;
-                    break;
-                }
-            }
-            this.domain.failedPreReleaseMaterialSerialNumbers[event.serialNum] = isPreRelease;
-        }
+        // for (let event of timeControlledEvents) {
+        //     let allocatedMaterials = this.customElementMaterialAllocation[event.elementId];
+        //     let isPreRelease = event.serialNum in this.domain.failedPreReleaseMaterialSerialNums ?
+        //         this.domain.failedPreReleaseMaterialSerialNums[event.serialNum] : false;
+        //     for (let material of allocatedMaterials) {
+        //         if (material.preReleaseState == 'T') {
+        //             isPreRelease = true;
+        //             break;
+        //         }
+        //     }
+        //     this.domain.failedPreReleaseMaterialSerialNumbers[event.serialNum] = isPreRelease;
+        // }
     }
 
     prevalidate(serialNumberList, completeAll, groupManagementInfo) {

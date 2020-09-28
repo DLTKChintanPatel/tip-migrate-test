@@ -1,4 +1,4 @@
-// LINT_TAG D56F5AA8EA41AAC0CCB641AB58D41784F1D72F94E5134EBABC718F798E4F3572
+// LINT_TAG F19A7305BA0D163A57397B1A4B55821B53BD498440F97AAFF2B2F2E783867F00
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -30,7 +30,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         this.oldData = {};
         let newDmTemplateUpper = {
             "businessUnit": this.userData.businessUnit,
-            "appliesToDM":  'T',
+            "appliesToDM":  this.domain.fromModule == 'DM' ? true : false,
+            "appliesToAPQ": this.domain.fromModule == 'APQ' ? true : false,
         };
 
         if (this.domain.newRecord) {
@@ -43,10 +44,10 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
         $scope.$on('DM_TASK_TEMPLATE_UPPER_RECORD_CHANGED', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
-            if (!this.objectIsEmpty(this.domain.currentSelectedRecord) && this.objectIsEmpty(this.domain.originalRelationData[this.domain.currentSelectedRecord.templateName])) {
-                this.loadData();
+            if (!self.objectIsEmpty(self.domain.currentSelectedRecord) && self.objectIsEmpty(self.domain.originalRelationData[self.domain.currentSelectedRecord.templateName])) {
+                self.loadData();
             } else {
-                this.loadGridData();
+                self.loadGridData();
             }
         });
 
@@ -107,8 +108,9 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         let params = {
             "taskTemplate": {
                 ...this.record,
-                "appliesToDM": this.record.appliesToDM ? 'T' : 'F',
-                "rstatus":     this.domain.newRecord ? 'A' : this.record.rstatus
+                "appliesToDM":  this.record.appliesToDM ? 'T' : 'F',
+                "appliesToAPQ": this.record.appliesToAPQ ? 'T' : 'F',
+                "rstatus":      this.domain.newRecord ? 'A' : this.record.rstatus
             },
             "isNew":        this.domain.newRecord,
             "businessUnit": this.userData.businessUnit,
@@ -119,8 +121,10 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 let message = data.message;
                 this.showWarningMessage(message);
             } else if (data.taskTemplate) {
+                let taskTemplate = angular.copy(data.taskTemplate);
+                taskTemplate.appliesToDM = taskTemplate.appliesToDM == 'T' ? true : false;
+                taskTemplate.appliesToAPQ = taskTemplate.appliesToAPQ == 'T' ? true : false;
                 if (!params.isNew) {
-                    let taskTemplate = angular.copy(data.taskTemplate);
                     let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
                     if (index != -1) {
                         this.domain.originalGridData[index] = taskTemplate;
@@ -129,7 +133,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                         this.domain.currentUpperGridResults[this.domain.currentRecordIndex] = taskTemplate;
                     }
                     this.domain.currentSelectedRecord = taskTemplate;
-                    this.record = data.taskTemplate;
+                    this.record = taskTemplate;
                 } else {
                     this.record = data.taskTemplate;
                     this.domain.originalGridData.push(this.record);
@@ -151,9 +155,10 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        "",
-            "attachmentGrp":       0,
+            "attachmentGrp":       this.domain.currentSelectedRelation.attachGrpTaskPlan,
             "viewingDoc":          false
         };
+        this.setupAttachBars(this.taskCodeAttachSettings);
     }
 
     saveAttachments(grp) {
@@ -300,6 +305,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 row.cancel = true;
             } else if (row.data.businessUnit != this.userData.businessUnit) {
                 row.cancel = true;
+            } else if (row.rowType == 'data' && row.column.dataField == 'assignTo') {
+                row.component.columnOption("assignTo", "allowEditing", row.data.header == 'F');
             } else {
                 this.domain.currentSelectedRelation = row.data;
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] ? this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] : [];
@@ -369,8 +376,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
-                                    this.domain.relationRecordEdited = true;
-                                    this.refreshDataGrid();
+                                    self.domain.relationRecordEdited = true;
+                                    self.refreshDataGrid();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
@@ -452,7 +459,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     openPersonApprovalGroupModal(rowIndex) {
-        if (this.domain.recordEdited) {
+        if (this.domain.recordEdited || this.domain.currentRelationGridResults[rowIndex].header == 'T') {
             return;
         }
         if (!this.domain.relationRecordEdited || this.domain.currentSelectedRelation == this.domain.currentRelationGridResults[rowIndex]) {
@@ -471,7 +478,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     openInsertMultiple() {
         angular.element("#dmTaskCodeQuery").modal('show');
         this.insertMultiple = true;
-        openDmTaskCodeFindForm(this, true, true);
+        openDmTaskCodeFindForm(this, true, this.domain.fromModule);
     }
 
     dmTaskCodeFindFormGridClickOK(data) {
@@ -481,6 +488,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.dmTaskInsertMultiple(data);
         } else {
             this.domain.currentSelectedRelation.taskCode = data[0].taskCode;
+            this.domain.currentSelectedRelation.taskDesc = data[0].taskDesc;
+            this.domain.currentSelectedRelation.header = data[0].header;
             this.domain.relationRecordEdited = true;
             if (this.templateText == "" || this.templateText == null || this.templateText == undefined) {
                 this.findFormMtsn = data[0].taskPlanMtsn;
@@ -531,7 +540,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         this.insertMultiple = false;
         if (!this.domain.relationRecordEdited || this.domain.currentSelectedRelation == this.domain.currentRelationGridResults[rowIndex]) {
             angular.element("#dmTaskCodeQuery").modal('show');
-            openDmTaskCodeFindForm(this, false, true);
+            openDmTaskCodeFindForm(this, false, this.domain.fromModule);
             this.domain.currentSelectedRelation = this.domain.currentRelationGridResults[rowIndex];
             this.loadOldData();
             this.changeSelectedRow();
@@ -649,7 +658,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         let params = {
             "lowerTemplateList": [ this.domain.currentSelectedRelation ],
             "isNew":             this.domain.newRecord ? true : false,
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit":      this.userData.businessUnit,
+            "appliesTo":         this.domain.fromModule
         };
 
         params.lowerTemplateList[0].taskCode = params.lowerTemplateList[0].taskCode.toUpperCase();
@@ -662,9 +672,22 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         this.dmTaskPlanTemplateResultService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
                 let message = data.message;
-                this.showWarningMessage(message);
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        let gridInstance = getGridInstance(this.gridContainer);
+                        let rowIndex = gridInstance.getRowIndexByKey(this.domain.currentSelectedRelation);
+                        if (rowIndex != -1) {
+                            gridInstance.editRow(rowIndex);
+                            if (message == 'INVALID_TASK_CODE') {
+                                gridInstance.focus(gridInstance.getCellElement(rowIndex, 'taskCode'));
+                            } else if (message == 'A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER' && this.domain.currentSelectedRelation.header != 'T') {
+                                gridInstance.focus(gridInstance.getCellElement(rowIndex, 'assignTo'));
+                            }
+                        }
+                    }
+                });
             } else {
-                if (this.checkForWarnings(data) && data.lowerTemplateList && data.lowerTemplateList.length) {
+                if (data.lowerTemplateList && data.lowerTemplateList.length) {
                     this.domain.currentSelectedRelation = data.lowerTemplateList[0];
                     this.domain.currentRelationGridResults.forEach((row, i) => {
                         if (row.taskCode == this.domain.currentSelectedRelation.taskCode) {

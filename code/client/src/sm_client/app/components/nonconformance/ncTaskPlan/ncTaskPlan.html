@@ -3,7 +3,7 @@
         <div class="tipitem">
             <div class="row pull-right">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveAndNavBack()">{{vm.vari[0].OK}}</button>
-                <!-- <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button> -->
+                <!-- <button class="btn btn-primary btn-md" type="button" name="button" ng-mousedown="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button> -->
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.openNcTaskCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.openTaskPlanTemplatesGrid()">{{vm.vari[0].TASK_PLAN_TEMPLATES}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.deleteTasks()">{{vm.vari[0].DELETE_TASKS}}</button>

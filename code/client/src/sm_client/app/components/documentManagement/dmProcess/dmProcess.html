@@ -51,7 +51,7 @@
                             <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                             <button class="btn" title="CREATE" ng-click="vm.findDmTypeCodes()" ng-disabled="vm.allowCreate()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button class="btn" title="Save" ng-click="vm.saveData()" ng-disabled="vm.domain.saveDataDisable"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn" title="Cancel" ng-click="vm.cancelChanges()" ng-disabled="vm.domain.saveDataDisable"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            <button class="btn" title="Cancel" ng-mousedown="vm.cancelChanges()" ng-disabled="vm.domain.saveDataDisable"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -460,7 +460,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" ng-click="vm.reverseRestore()">{{vm.vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.cancelCommentsClick()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-mousedown="vm.cancelCommentsClick()">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-primary" ng-click="vm.reverseCommentsClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
@@ -519,7 +519,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" ng-click="vm.reassignRestore()">{{vm.vari[0].RESTORE}}</button>
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.cancelReassignClick()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-mousedown="vm.cancelReassignClick()">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-primary" ng-disabled="vm.reassignModalOkDisabled()" ng-click="vm.reassignCommentsClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>

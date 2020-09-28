@@ -83,7 +83,7 @@
                 <button type="button" class="btn btn-default pull-left" ng-disabled="vm.readOnly || vm.newRecord"
                     ng-click="vm.copyTemplate()">{{vm.vari[0].COPY}}</button>
                 <button type="button" class="btn btn-default pull-right" ng-disabled="vm.readOnly || !vm.recordEdited" ng-click="vm.saveEditTemplate()" >{{vm.vari[0].SAVE}}</button>
-                <button type="button" class="btn btn-default pull-right" ng-click="vm.cancelEditTemplate()"
+                <button type="button" class="btn btn-default pull-right" ng-mousedown="vm.cancelEditTemplate()"
                     >{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>

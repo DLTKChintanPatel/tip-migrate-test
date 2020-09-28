@@ -26,7 +26,7 @@
                 <button class="btn" id="saveRecordButton" title="Save" ng-click="vm.saveRecord()" ng-disabled="!vm.domain.recordChanged" ng-hide="!vm.domain.query.active || vm.domain.isScreenReadOnly || vm.domain.selectedListRow.rstatus == 'I'">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" id="cancelRecordChangesButton" title="Cancel" ng-click="vm.cancelRecordChanges()" ng-disabled="!vm.domain.recordChanged" ng-hide="!vm.domain.query.active || vm.domain.isScreenReadOnly || vm.domain.selectedListRow.rstatus == 'I'">
+                <button class="btn" id="cancelRecordChangesButton" title="Cancel" ng-mousedown="vm.cancelRecordChanges()" ng-disabled="!vm.domain.recordChanged" ng-hide="!vm.domain.query.active || vm.domain.isScreenReadOnly || vm.domain.selectedListRow.rstatus == 'I'">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
                 <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" 

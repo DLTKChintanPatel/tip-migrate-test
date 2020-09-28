@@ -14,7 +14,7 @@
             <div class="pull-right">
                 <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].CANCEL}}" 
                     ng-disabled="(!vm.domain.lowerRelDataEdited || vm.domain.isScreenReadOnly  || vm.traceableOnly)"
-                    ng-click="vm.cancelModification()">
+                    ng-mousedown="vm.cancelModification()">
                     {{ vm.vari[0].CANCEL }}
                 </button>
                 <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].COMPLETE}}" 
@@ -63,7 +63,7 @@
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" 
                     ng-disabled="!vm.domain.lowerRelDataEdited || vm.domain.isScreenReadOnly || vm.traceableOnly || vm.saveDeleteEnabled"
-                    ng-click="vm.cancelCurrentChange()">
+                    ng-mousedown="vm.cancelCurrentChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>

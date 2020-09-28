@@ -132,7 +132,7 @@
                             ng-click="vm.saveChanges(vm.domain.currentSelectedAgent.agentStatus)">{{vm.vari[0].SAVE}}</button>
                         <button class="btn btn-default" ng-hide = "vm.domain.saveCloseDisabled"
                             ng-disabled="!vm.domain.recordEdited"
-                            ng-click="vm.cancelChanges()">{{vm.vari[0].CANCEL}}
+                            ng-mousedown="vm.cancelChanges()">{{vm.vari[0].CANCEL}}
                         </button>
                     </div>
                 </div>
