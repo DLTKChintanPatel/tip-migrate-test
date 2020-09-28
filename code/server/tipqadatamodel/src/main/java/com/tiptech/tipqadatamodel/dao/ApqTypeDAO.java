@@ -267,4 +267,20 @@ public class ApqTypeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "type", apqTypes));
         return queryList(ApqType.class, conditions);
     }
+
+    public List<String> getAllApqTypeHist(List<String> buList) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT DISTINCT TYPE \n");
+        sql.append("FROM APQ_TYPE_HIST \n");
+        sql.append("WHERE BUSINESS_UNIT IN (:buList) \n");
+        sql.append("ORDER BY TYPE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("buList", buList);
+
+        List<String> response = query.list();
+        return response;
+    }
 }

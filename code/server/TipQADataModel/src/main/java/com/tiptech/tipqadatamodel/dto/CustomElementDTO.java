@@ -1,4 +1,4 @@
-// LINT_TAG 3FFC3036423AB8F4AC55ABE3AECC8C8AB6370B2CE469B7F6B15C3009EFB68EC3
+// LINT_TAG C9A4F999969282144AF30D7C164CC782E6C7850CE5A5220A6409FFA299466ACC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ public class CustomElementDTO extends BaseDTO{
     private String appliesToRI;
     private String appliesToSN;
     private String appliesToSR;
+    private String appliesToAPQ;
     private String dataCaptureLevel;
     private String carryForwardData;
     private String machineCapable;
@@ -289,9 +290,17 @@ public class CustomElementDTO extends BaseDTO{
         this.machineDataTestName = machineDataTestName;
     }
 
+    public String getAppliesToAPQ() {
+        return appliesToAPQ;
+    }
+
+    public void setAppliesToAPQ(String appliesToAPQ) {
+        this.appliesToAPQ = appliesToAPQ;
+    }
+
     @Override
     public String toString() {
-        return "CustomElementDTO{" + "elementId=" + elementId + ", GUiElementsPk=" + GUiElementsPk + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attributes + ", mruCapable=" + mruCapable + ", isRequired=" + isRequired + ", screenName=" + screenName + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToAM=" + appliesToAM + ", appliesToCA=" + appliesToCA + ", appliesToCH=" + appliesToCH + ", appliesToDM=" + appliesToDM + ", appliesToGT=" + appliesToGT + ", appliesToIP=" + appliesToIP + ", appliesToNC=" + appliesToNC + ", appliesToRI=" + appliesToRI + ", appliesToSN=" + appliesToSN + ", appliesToSR=" + appliesToSR + '}';
+        return "CustomElementDTO{" + "elementId=" + elementId + ", GUiElementsPk=" + GUiElementsPk + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attributes + ", mruCapable=" + mruCapable + ", isRequired=" + isRequired + ", screenName=" + screenName + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToAM=" + appliesToAM + ", appliesToCA=" + appliesToCA + ", appliesToCH=" + appliesToCH + ", appliesToDM=" + appliesToDM + ", appliesToGT=" + appliesToGT + ", appliesToIP=" + appliesToIP + ", appliesToNC=" + appliesToNC + ", appliesToRI=" + appliesToRI + ", appliesToSN=" + appliesToSN + ", appliesToSR=" + appliesToSR + ", appliesToAPQ=" + appliesToAPQ + '}';
     }
 
 }

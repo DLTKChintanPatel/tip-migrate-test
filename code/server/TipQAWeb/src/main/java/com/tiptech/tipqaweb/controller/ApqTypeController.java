@@ -1,4 +1,4 @@
-// LINT_TAG 65D2713C76F8864B037F72D174070F0DEEC1DAC563ECF249EBAE5E40E257033C
+// LINT_TAG F0CEB106E30680E427C1C60745AED6A0757783836B4DE5431DF97DD6724E5122
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     // LINT_TAG 5835A98D137E328A96A0529151DEEAD3F504864CD411D761B1816D5A90935EB6
 package com.tiptech.tipqaweb.controller;
 
@@ -22,6 +22,7 @@ import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.service.ApqTypeService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -271,6 +272,22 @@ public class ApqTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ApqTypeHistResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/getApqTypesForReport", method = RequestMethod.PUT)
+    public ApqTypesForReportResponseDTO getApqTypesForReport(@RequestBody BaseRequestDTO request) {
+        ApqTypesForReportResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = apqTypeService.getApqTypesForReport(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqTypesForReportResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

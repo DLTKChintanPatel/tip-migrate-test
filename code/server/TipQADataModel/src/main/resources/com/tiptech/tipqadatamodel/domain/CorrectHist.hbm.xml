@@ -599,6 +599,11 @@
         <comment>Owner Information for identification</comment>
       </column>
     </property>
+    <property name="dateEffectivenessDue" type="timestamp">
+      <column length="7" name="DATE_EFFECTIVENESS_DUE">
+        <comment>It defines next escalation time for next Cycle,if CaType Effectiveness Parameter is checked.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

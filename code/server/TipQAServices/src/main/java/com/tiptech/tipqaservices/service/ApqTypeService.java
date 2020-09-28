@@ -1,4 +1,4 @@
-// LINT_TAG 63D2F8E928B295CF2AA75C7180298ED9E57100095E4B5BB87E2B5BDA653A971B
+// LINT_TAG FA6E047FDC52CF316E3D3AF1903E6B58043ED1B3D89B9048334A4E357F0E3FFA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -30,6 +30,7 @@ import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTypesForReportResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -40,6 +41,7 @@ import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -266,6 +268,20 @@ public class ApqTypeService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         ApqTypeHist apqTypeHist = apqTypeDAO.getApqTypeHist(request.getType(), request.getTypeRev(), businessUnitList);
         response.setApqTypeHist(apqTypeHist);
+        return response;
+    }
+
+    public ApqTypesForReportResponseDTO getApqTypesForReport(BaseRequestDTO request) {
+        ApqTypesForReportResponseDTO response = new ApqTypesForReportResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+
+        List<ApqType> activeApqTypeRecords = apqTypeDAO.getApqTypeList(businessUnitList);
+        List<String> activeApqTypes = activeApqTypeRecords.stream().map(ApqType::getType).distinct().sorted().collect(Collectors.toList());
+        response.setActiveApqTypes(activeApqTypes);
+
+        List<String> allApqTypes = apqTypeDAO.getAllApqTypeHist(businessUnitList);
+        response.setAllApqTypes(allApqTypes);
+
         return response;
     }
 }
