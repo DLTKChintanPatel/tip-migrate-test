@@ -1,4 +1,4 @@
-// LINT_TAG 88D0E40F264474999ACEB0B11266D28E8474334A66778F7D2445861B8E3B1A40
+// LINT_TAG F544E857528BEB4C97F88D1D3A13FA27DE168A29693ABA7D403840EF5460DF41
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -253,7 +253,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     e.component.columnOption("pmIntervalFrequency", "allowEditing", e.data.pmType == 'Interval' ? true : false);
                 }
                 if (e.rowType == 'data' && e.column.dataField == 'pmIntervalsDue') {
-                    e.component.columnOption("pmIntervalsDue", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                    e.component.columnOption("pmIntervalsDue", "allowEditing", false);
                 }
                 if (e.rowType == 'data' && e.column.dataField == 'pmFrequency') {
                     e.component.columnOption("pmFrequency", "allowEditing", e.data.pmType == 'Uses' ? true : false);
@@ -661,7 +661,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 "alignment":    'center',
                 "dataField":    'pmIntervalsDue',
                 // "cssClass":     'readonly',
-                "allowEditing": true,
+                "allowEditing": false,
                 "dataType":     'number',
                 "caption":      lang.INTERVAL_DUE
             }
