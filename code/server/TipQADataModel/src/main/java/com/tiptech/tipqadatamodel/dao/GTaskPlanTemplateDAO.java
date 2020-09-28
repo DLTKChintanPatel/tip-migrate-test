@@ -1,4 +1,4 @@
-// LINT_TAG 8B3C2BC1E2C89CE426FF2AB4501878C37B35787660E12F1A543C366800BA0C
+// LINT_TAG C354A1FB4D1255A832F12F517185422372416EA98CC6F5C7D720323A08E8BFB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -175,7 +175,7 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         return dmTaskCodeRecord;
     }
      
-    public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(String templateName, String templateDesc, String appliesToDM, String rStatus, List<String> businessUnitList) {
+    public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ, String rStatus, List<String> businessUnitList) {
         
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GTaskPlanTemplateUpper.class);
@@ -199,16 +199,24 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(appliesToDM)) {
                 ca.add(Restrictions.eq("appliesToDM", appliesToDM));
         }
+        if (!StringHelper.isNullorEmpty(appliesToAPQ)) {
+            ca.add(Restrictions.eq("appliesToAPQ", appliesToAPQ));
+        }
         List<GTaskPlanTemplateUpper> dmTaskPlanList = ca.list();
         return dmTaskPlanList;
     }
     
-    public GTaskCode getUniqueGTaskCode(String taskCode, List<String> businessUnitList) {
+    public GTaskCode getUniqueGTaskCode(String taskCode, List<String> businessUnitList, String appliesTo) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GTaskCode.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         ca.add(Restrictions.eq("RStatus", "A"));
-        ca.add(Restrictions.eq("appliesToDM", "T"));
+        if (!StringHelper.isNullorEmpty(appliesTo) && "DM".equals(appliesTo)) {
+            ca.add(Restrictions.eq("appliesToDM", "T"));
+        }
+        if (!StringHelper.isNullorEmpty(appliesTo) && "APQ".equals(appliesTo)) {
+            ca.add(Restrictions.eq("appliesToAPQ", "T"));
+        }
         ca.add(Restrictions.eq("taskCode", taskCode));
 
         return (GTaskCode) ca.uniqueResult();
@@ -240,7 +248,8 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.DATE_MODIFIED,");
         sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE,");
         sql.append(" G_TASK_PLAN_TEMPLATE_LOWER.ASSIGN_TO,");
-        sql.append(" G_TASK_CODE.TASK_COMPLETION");
+        sql.append(" G_TASK_CODE.TASK_COMPLETION, ");
+        sql.append(" G_TASK_CODE.HEADER ");
         sql.append(" FROM G_TASK_PLAN_TEMPLATE_LOWER");
         sql.append(" LEFT JOIN G_TASK_CODE");
         sql.append(" ON  G_TASK_PLAN_TEMPLATE_LOWER.TASK_CODE = G_TASK_CODE.TASK_CODE AND G_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT = G_TASK_CODE.BUSINESS_UNIT");

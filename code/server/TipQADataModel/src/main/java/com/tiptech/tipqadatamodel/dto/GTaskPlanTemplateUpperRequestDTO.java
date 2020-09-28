@@ -1,4 +1,4 @@
-// LINT_TAG 2F9EB0DD66CEB9BDDFFAF345946504D9D60EA16A2B329028BDBD5EE1D30CE476
+// LINT_TAG 7720D4948E8E715F26E0B5FC4DDB1C6A837129DA6A26931B5DB1D144CAB34554
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ public class GTaskPlanTemplateUpperRequestDTO extends RequestDTO {
     private String whoModified;
     private boolean isDeleted;
     private List<GTaskPlanTemplateLower> gtaskPlanTemplateLower;
+    private String appliesToAPQ;
 
     public GTaskPlanTemplateUpperRequestDTO() {
     }
@@ -115,6 +116,14 @@ public class GTaskPlanTemplateUpperRequestDTO extends RequestDTO {
 
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
+    }
+
+    public String getAppliesToAPQ() {
+        return appliesToAPQ;
+    }
+
+    public void setAppliesToAPQ(String appliesToAPQ) {
+        this.appliesToAPQ = appliesToAPQ;
     }
 
     @Override
