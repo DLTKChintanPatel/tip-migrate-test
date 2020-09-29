@@ -1,4 +1,4 @@
-// LINT_TAG CABEADBA395EC2A43EC16487DE0B9CE1BD8F04E65B19BA136C8F5252BEABADD5
+// LINT_TAG A0ADCAA4973A1253A50C65BA44946B066D49FA92108016165CE6258AD90F71E4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1113,13 +1113,21 @@ class QueryBuilderController extends ComponentController {
                 return;
             }
         } else {
-            opmenu.dataSource[opmenu.bindValue] = 0;
+            if (ogName == "tfOnly") {
+                opmenu.dataSource[opmenu.bindValue] = opmenu.dataSource[opmenu.dropdownselection][0].id;
+            } else {
+                opmenu.dataSource[opmenu.bindValue] = 0;
+            }
         }
 
         let valField = this.lookUpUIElementById[id + 2];
         valField.elementType = "QBinput";
         valField.defaultValue = "";
         valField.dataSource[valField.bindValue] = "";
+
+        if (ogName == "tfOnly") {
+            this.onOperationChange(opmenu.bindValue, id + 1);
+        }
     }
 
     onOperationChange(bindValue, id) {
@@ -1153,6 +1161,7 @@ class QueryBuilderController extends ComponentController {
                     case "choice":
                         element.elementType = "QBchoice";
                         element.dropdownselection = "op" + oid;
+                        element.dataSource[element.bindValue] = element.dataSource[element.dropdownselection][1].id;
                         break;
                     case "choicemulti":
                         element.elementType = "QBchoicemulti";
