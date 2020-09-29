@@ -116,7 +116,7 @@ public class ApprovalGroupService {
         if ( req.getLoginid().equals( req.getResponsibleForAppr() ) ) {
             /** Handles the scenario where the approver is same as the person
              * logged in */
-            if ( !req.isUserChanged() ) {
+            if ( !req.isUserChanged() || req.isSamlUser()) {
                 response.setIsValid( true );
             } else {
                 response = validateLoginIdAndPassword( req, response );
@@ -126,13 +126,23 @@ public class ApprovalGroupService {
             //Validate if Login id is same as responsible for approvale. If not then validate if login id is valid member of approval group
             if ( req.getResponsibleForAppr().toUpperCase().equals( req.getResponsibleForAppr() ) ) {
                 if ( this.validateLoginIdOrApprGrp( req.getLoginid(), req.getBusinessUnit(), req.getResponsibleForAppr(), req.getModuleName(), response, req.getModuleSn() ) && req.isUserChanged() ) {
-                    response = validateLoginIdAndPassword( req, response );
+                    if(!req.isSamlUser()) {
+                        response = validateLoginIdAndPassword(req, response);
+                    }
+                    else {
+                        response.setIsValid( true );
+                    }
                 }
             } else {
                 //NC program to ncr
                 if(EnumTypes.MODULE_NAME.NC == req.getModuleName() && req.getModuleSn() != 0 && this.ncNcrApprovalCheck(req.getLoginid(), req.getBusinessUnit(), req.getModuleSn())){
                     response.setIsValid(Boolean.TRUE);
-                    response = validateLoginIdAndPassword( req, response );
+                    if(!req.isSamlUser()) {
+                        response = validateLoginIdAndPassword(req, response);
+                    }else {
+                        response.setIsValid( true );
+                    }
+
                 } else {
                     response.setIsValid( Boolean.FALSE );
                 }

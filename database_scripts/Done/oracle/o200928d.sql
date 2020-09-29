@@ -1,22 +1,18 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
-    mods by: Enosis
-       date: 09/25/2020
+    mods by: Paul K.
+       date: 09/28/2020
    versions: 10.0.0.15
-      issue: TWJ-1582
-       desc: Set default MATL_ALLOC_PROJECT_VALIDATE value in TCM_SETUP table
+      issue: TWJ-1701
+       desc: Add Assigned To to the quickfind for Receiving Inspection
 */
 
 DECLARE 
-  filename VARCHAR2(10);
+  filename varchar(10);
   res NUMBER;
-  BusinessUnit VARCHAR2(3 char);
-  MaxRevision NUMBER := 0;
-  CURSOR business_unit_cursor is 
-    SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
 BEGIN
-  filename := 'o200925e';
+  filename := 'o200928d';
   res := update_begin_step(filename, '10.0.0.15');
   if res = 1 then
     Begin
@@ -30,21 +26,12 @@ BEGIN
       --            Put all SQL statements here
       -- ----------------------------------------------------------------------
 
-		BEGIN
-			OPEN business_unit_cursor; 
-				LOOP 
-				FETCH business_unit_cursor into BusinessUnit; 
-				  EXIT WHEN business_unit_cursor%notfound;   
-					BEGIN
-					    SELECT MAX(REVISION) INTO MaxRevision FROM TCM_SETUP WHERE BUSINESS_UNIT = BusinessUnit;      	
-					    UPDATE TCM_SETUP SET MATL_ALLOC_PROJECT_VALIDATE = 'T' WHERE BUSINESS_UNIT = BusinessUnit AND REVISION = MaxRevision;
-					    EXCEPTION 
-						WHEN NO_DATA_FOUND THEN
-							MaxRevision := 0;
-					END;
-				END LOOP;
-			CLOSE business_unit_cursor;
-		END;
+          BEGIN
+            insert into q_type_quickfield (q_type, q_field_id, q_order, q_op_group_name, modal_name) values('RI', 342, 4, 'textfind', 'approvalFindForm');
+          EXCEPTION
+            WHEN DUP_VAL_ON_INDEX THEN
+              NULL;
+          END;
 
       -- ----------------------------------------------------------------------
       -- This EXECUTE MUST be here to prevent this batch from running again
@@ -56,3 +43,5 @@ BEGIN
   End If;     
 END;
 /
+
+

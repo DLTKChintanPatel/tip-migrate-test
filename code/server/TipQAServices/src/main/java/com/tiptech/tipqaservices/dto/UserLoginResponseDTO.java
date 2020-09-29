@@ -64,6 +64,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private List<GMotd> motdList;
     private List<InterfaceProfileToBuDTO> interfaceProfileListForCurrentBU;
     private String primarySecurityGroup;
+    private boolean samlUser;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -433,6 +434,14 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setDmViewerOnly(boolean dmViewerOnly) {
         isDmViewerOnly = dmViewerOnly;
+    }
+
+    public boolean isSamlUser() {
+        return samlUser;
+    }
+
+    public void setSamlUser(boolean samlUser) {
+        this.samlUser = samlUser;
     }
 
     @Override
