@@ -1,4 +1,4 @@
-// LINT_TAG 875DF49A90F2B0C9D1CF36DFE4A301E95DE5B64010C94DF6169760BB11C28E41
+// LINT_TAG A3CC5906C92ABAFF947A04EC1DA63830DAD132D8252A4145937CCDDEEDE03CDC
 'use strict';
 import $log from 'hlog';
 
@@ -107,11 +107,9 @@ class dmTaskPlanService {
     getTaskPlanGridColumns(lang, self) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'taskCode',
-                "caption":      lang.TASK_CODE,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'taskCode',
+                "caption":   lang.TASK_CODE
             },
             {
                 "alignment":   'center',
@@ -123,12 +121,22 @@ class dmTaskPlanService {
                 // cssClass: (self.dmPwadmin.allowEditDescTaskPlanTemp == 'F') ? 'readonly':''
             },
             {
-                "alignment":    'center',
-                "dataField":    'taskSequence',
-                "caption":      lang.TASK_SEQUENCE,
+                "alignment":          'center',
+                "dataField":          'header',
+                "caption":            lang.HEADER,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.header == 'T') ? true : false;
+                    return cellvalue;
+                },
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "sortOrder":    'asc',
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskSequence',
+                "caption":   lang.TASK_SEQUENCE,
+                "sortOrder": 'asc'
             },
             // {
             //     alignment: 'center',

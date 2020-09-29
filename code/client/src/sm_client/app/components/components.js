@@ -1,4 +1,4 @@
-// LINT_TAG B1EC57B0D3BB21E274C5949944B76624003B0C220DAB0587942E2E2563A7D727
+// LINT_TAG E6C76E840DEE49768D748654A73A180A37B9DE0DE095F2461731AE1978376664
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -161,7 +161,6 @@ import checkOutTransaction from './gageAndTool/process/transactions/checkOutTran
 import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
-import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
 import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
 import './correctiveAction/caAdministration/caCodeMaintenance/caRiskAssessmentLevel/caRiskAssessmentLevel';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
@@ -194,6 +193,8 @@ import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNo
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import apqVoid from './codeMaintenance/apqVoid/apqVoid';
 import aqpReports from './advProductQuality/apqReports/apqReports';
+import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
+import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -332,7 +333,6 @@ export default angular.module('app.components', [
     //'app.issuetoupdate',
     'app.rimasterrelation',
     'app.rimaintenance',
-    'app.cacategory',
     'app.chlettertype',
     'app.chreports',
     'app.cahumanfactorycategory',
@@ -377,6 +377,8 @@ export default angular.module('app.components', [
     apqNotificationTemplate.name,
     apqType.name,
     apqVoid.name,
-    aqpReports.name
+    aqpReports.name,
+    apqProcessReportType.name,
+    apqEscalation.name
 ])
     .controller('ComponentController', ComponentController);

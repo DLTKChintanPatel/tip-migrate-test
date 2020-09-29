@@ -1204,7 +1204,7 @@ class Enums {
         this.NCLETTER_LIST_GENERIC_NAME = 'ncLetterListGenericName';
         this.GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer';
         this.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER = 'gridAgentOverwriteSettingsContainer';
-        this.GRID_AGET_SAP_VENDOR_CONTAINER = 'gridAgentSAPVendorContainer';
+        this.GRID_AGENT_SAP_VENDOR_CONTAINER = 'gridAgentSAPVendorContainer';
         // Repair Order constants
         this.REPAIR_ORDER_LIST_GRID_CONTAINER = 'repairOrderListGridContainer';
         this.REPAIR_ORDER_LIST_GENERIC_NAME = 'repairOrderListGenericName';
@@ -1408,6 +1408,18 @@ class Enums {
 
         //APQ Void Grid
         this.APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName";
+
+        //APQ Process Report Type
+        this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "apqProcessReportTypeListGridContainer";
+        this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "apqProcessReportTypeListGridGenericName";
+
+        //APQ Escalation Grid
+        this.APQ_ESCALATION_LIST_GENERIC_NAME =  "apqEscalationListGenericName";
+        this.APQ_ESCALATION_LIST_GRID_CONTAINER =  "apqEscalationListContainer";
+        
+	//MD Category Code
+        this.MD_CATEGORY_CODE_LIST_GRID_CONTAINER = "mdCategoryCodeGridContainer";
+        this.MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME = "mdCategoryCodeGridGenericName";
     }
 }
 
