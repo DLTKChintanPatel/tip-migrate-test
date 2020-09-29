@@ -1,4 +1,4 @@
-// LINT_TAG F2B10BC607E581E88A9C911ED6787C0582D45732E745D163E9A337C08D938E61
+// LINT_TAG 1FAB853D6F953FC5507E39E9C25638AF9CE495D8429BC01D397A99692C8E4248
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1181,15 +1181,17 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                 state.showVideo = false;
                                 state.showImage = false;
                                 state.captured = true;
-                                createImageBitmap(fileData).then(image => {
-                                    state.showImage = true;
-                                    if ( navigator.platform != "iPad" && navigator.platform != "iPhone" && navigator.platform != "iPod" ) {
-                                        context.drawImage(image, 0, 0, canvas.width, canvas.height);
-                                    } else {
-                                        context.drawImage(image, 0, 0, 320, 240);
-                                    }
-                                    thisScope_.$apply();
-                                });
+                                if (createImageBitmap) {
+                                    createImageBitmap(fileData).then(image => {
+                                        state.showImage = true;
+                                        if ( navigator.platform != "iPad" && navigator.platform != "iPhone" && navigator.platform != "iPod" ) {
+                                            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                                        } else {
+                                            context.drawImage(image, 0, 0, 320, 240);
+                                        }
+                                        thisScope_.$apply();
+                                    });
+                                }
                             }
                         }, false);
                         fileElem.click();
