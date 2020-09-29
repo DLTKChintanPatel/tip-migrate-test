@@ -1,4 +1,4 @@
-// LINT_TAG 294DC671691105EDC14FFA2B06DED54F12C16AEADC148EE4057108EF570D4AA0
+// LINT_TAG E29C6EA71BEB42C93AB46FFB3AA97A8722D7C6E367384DA4710FB0A3821E6126
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1160,108 +1160,114 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             };
 
             thisScope_.devices = [];
-            navigator.mediaDevices.enumerateDevices().then(devices => {
-                thisScope_.devices = devices.filter(device => device.kind == "videoinput");
-                thisScope_.selectedDevice = thisScope_.devices ? (thisScope_.devices.length > 0 ? thisScope_.devices[0] : null) : null;
-                thisScope_.deviceChange = function () {
-                    cleanup();
-                    doActive();
-                };
-                doActive = function () {
-                    if (thisScope_.selectedDevice && thisScope_.selectedDevice.deviceId) {
-                        setTimeout(function () {
-                            let previewVideo = document.getElementById('previewVideo');
-                            canvas = document.getElementById('imageCanvas');
-                            let recordVideo = document.getElementById('recordVideo');
-                            let context = canvas.getContext('2d');
-                            let recorder = null;
-                            fileData = null;
-
-                            navigator.mediaDevices.getUserMedia({ "video": true, "deviceId": { "exact": thisScope_.selectedDevice.deviceId } }).then(function (stream) {
-                                $log.info('got user media!');
-                                previewVideo.srcObject = stream;
-                                previewVideo.onloadmetadata = function (e) {
-                                    previewVideo.play();
-                                };
-                                thisScope_.imageCapture = function () {
-                                    $log.info('clicked capture');
-                                    if (recorder && recorder.state == 'recording') {
-                                        $log.info('stopping preexisting record');
-                                        let oldRecorder = recorder;
-                                        recorder = null;
-                                        oldRecorder.stop();
-                                    }
-                                    fileData = null;
-                                    state.showImage = true;
-                                    state.showVideo = false;
-                                    state.captured = true;
-                                    context.drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
-                                };
-                                thisScope_.startRecord = function () {
-                                    $log.info('clicked start record');
-                                    if (!recorder) {
-                                        $log.info('starting record');
-                                        recorder = new MediaRecorder(stream, { "mimeType": 'video/webm' });
-                                        let data = [];
-                                        let handleRecordStop = function () {
-                                            $log.info('handling record stop');
-                                            if (recorder) {
-                                                $log.info('actually handling record stop');
-                                                fileData = new Blob(data, { "type": 'video/webm' });
-                                                if (state.recordedUrl) {
-                                                    URL.revokeObjectURL(state.recordedUrl);
-                                                }
-                                                state.recordedUrl = URL.createObjectURL(fileData);
-                                                state.showImage = false;
-                                                state.showVideo = true;
-                                                state.captured = true;
-                                                recorder = null;
-                                                recordVideo.src = state.recordedUrl;
-                                                recordVideo.load();
-                                                recordVideo.play();
-                                            }
-                                            state.recording = false;
-                                            thisScope_.$apply();
-                                        };
-                                        recorder.onstop = handleRecordStop;
-                                        recorder.onerror = handleRecordStop;
-                                        recorder.ondataavailable = function (e) {
-                                            data.push(e.data);
-                                        };
-                                        state.recording = true;
-                                        recorder.start();
-                                    }
-                                };
-                                thisScope_.stopRecord = function () {
-                                    $log.info('clicked stop record');
-                                    if (recorder && recorder.state == 'recording') {
-                                        $log.info('stopping record');
-                                        recorder.stop();
-                                    }
-                                };
-                            }).catch(function (error) {
-                                $log.info('rejected', error);
-                            });
-                            cleanup = function () {
-                                if (state.recordedUrl) {
-                                    URL.revokeObjectURL(state.recordedUrl);
-                                }
-                                if (previewVideo.srcObject) {
-                                    previewVideo.srcObject.getVideoTracks().forEach(function (track) {
-                                        track.stop();
-                                    });
-                                }
-                                thisScope_.imageCapture = function () {
-                                };
-                                thisScope_.startRecord = function () {
-                                };
-                                thisScope_.stopRecord = function () {
-                                };
-                            };
-                        });
+            navigator.mediaDevices.getUserMedia({ "video": true }).then(function (fullStream) {
+                navigator.mediaDevices.enumerateDevices().then(devices => {
+                    thisScope_.devices = devices.filter(device => device.kind == "videoinput");
+                    thisScope_.selectedDevice = thisScope_.devices ? (thisScope_.devices.length > 0 ? thisScope_.devices[0] : null) : null;
+                    for (let track of fullStream.getTracks()) {
+                        track.stop();
                     }
-                };
-                doActive();
+                    thisScope_.$apply();
+                    thisScope_.deviceChange = function () {
+                        cleanup();
+                        doActive();
+                    };
+                    doActive = function () {
+                        if (thisScope_.selectedDevice && thisScope_.selectedDevice.deviceId) {
+                            setTimeout(function () {
+                                let previewVideo = document.getElementById('previewVideo');
+                                canvas = document.getElementById('imageCanvas');
+                                let recordVideo = document.getElementById('recordVideo');
+                                let context = canvas.getContext('2d');
+                                let recorder = null;
+                                fileData = null;
+
+                                navigator.mediaDevices.getUserMedia({ "video": { "deviceId": { "exact": thisScope_.selectedDevice.deviceId } } }).then(function (stream) {
+                                    $log.info('got user media!');
+                                    previewVideo.srcObject = stream;
+                                    previewVideo.onloadmetadata = function (e) {
+                                        previewVideo.play();
+                                    };
+                                    thisScope_.imageCapture = function () {
+                                        $log.info('clicked capture');
+                                        if (recorder && recorder.state == 'recording') {
+                                            $log.info('stopping preexisting record');
+                                            let oldRecorder = recorder;
+                                            recorder = null;
+                                            oldRecorder.stop();
+                                        }
+                                        fileData = null;
+                                        state.showImage = true;
+                                        state.showVideo = false;
+                                        state.captured = true;
+                                        context.drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
+                                    };
+                                    thisScope_.startRecord = function () {
+                                        $log.info('clicked start record');
+                                        if (!recorder) {
+                                            $log.info('starting record');
+                                            recorder = new MediaRecorder(stream, { "mimeType": 'video/webm' });
+                                            let data = [];
+                                            let handleRecordStop = function () {
+                                                $log.info('handling record stop');
+                                                if (recorder) {
+                                                    $log.info('actually handling record stop');
+                                                    fileData = new Blob(data, { "type": 'video/webm' });
+                                                    if (state.recordedUrl) {
+                                                        URL.revokeObjectURL(state.recordedUrl);
+                                                    }
+                                                    state.recordedUrl = URL.createObjectURL(fileData);
+                                                    state.showImage = false;
+                                                    state.showVideo = true;
+                                                    state.captured = true;
+                                                    recorder = null;
+                                                    recordVideo.src = state.recordedUrl;
+                                                    recordVideo.load();
+                                                    recordVideo.play();
+                                                }
+                                                state.recording = false;
+                                                thisScope_.$apply();
+                                            };
+                                            recorder.onstop = handleRecordStop;
+                                            recorder.onerror = handleRecordStop;
+                                            recorder.ondataavailable = function (e) {
+                                                data.push(e.data);
+                                            };
+                                            state.recording = true;
+                                            recorder.start();
+                                        }
+                                    };
+                                    thisScope_.stopRecord = function () {
+                                        $log.info('clicked stop record');
+                                        if (recorder && recorder.state == 'recording') {
+                                            $log.info('stopping record');
+                                            recorder.stop();
+                                        }
+                                    };
+                                }).catch(function (error) {
+                                    $log.info('rejected', error);
+                                });
+                                cleanup = function () {
+                                    if (state.recordedUrl) {
+                                        URL.revokeObjectURL(state.recordedUrl);
+                                    }
+                                    if (previewVideo.srcObject) {
+                                        previewVideo.srcObject.getVideoTracks().forEach(function (track) {
+                                            track.stop();
+                                        });
+                                    }
+                                    thisScope_.imageCapture = function () {
+                                    };
+                                    thisScope_.startRecord = function () {
+                                    };
+                                    thisScope_.stopRecord = function () {
+                                    };
+                                };
+                            });
+                        }
+                    };
+                    doActive();
+                });
             });
         };
 

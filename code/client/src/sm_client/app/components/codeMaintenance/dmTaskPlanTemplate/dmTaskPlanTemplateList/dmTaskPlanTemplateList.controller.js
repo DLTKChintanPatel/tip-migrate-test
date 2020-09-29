@@ -1,4 +1,4 @@
-// LINT_TAG E02A515C8BA860AB8F3D50797B1E81D8125542FC3CBBD30F9A06198FC65E10A
+// LINT_TAG 2B28E86E87724749E4E3DDC0AFE5C08BB4DE3FAC27B00635DBB255098FBEDFAA
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -43,8 +43,8 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
             this.gridData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.gridData.slice(),
-            paginate: false
+            "store":    this.gridData.slice(),
+            "paginate": false
         });
         this.gridConfig = this.getListGridConfig(this);
     }
@@ -56,18 +56,20 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
 
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.dmTaskPlanTemplateListService.getListGridColumns(this.vari[0]);
+        let columns = self.dmTaskPlanTemplateListService.getListGridColumns(this.vari[0]);
+        columns = self.filterGridColumns(columns);
+        gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -86,7 +88,7 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
                     e.component.selectRowsByIndexes(0);
                     self.dmTemplateRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.dmTemplateRowData) {
-                        this.domain.currentSelectedRecord = self.dmTemplateRowData
+                        this.domain.currentSelectedRecord = self.dmTemplateRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -121,7 +123,7 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.dmtaskplantemplate.dmtaskplantemplateresult');
             }
-            this.domain.currentSelectedRecord = e.data
+            this.domain.currentSelectedRecord = e.data;
             this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             this.changeSelectedRow();
         };
@@ -129,6 +131,20 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
         return gridConfig;
     }
 
+    filterGridColumns(columns) {
+        let index = -1;
+        if (this.domain.fromModule == "DM") {
+            index = columns.findIndex(item => item.dataField == 'appliesToAPQ');
+        } else {
+            index = columns.findIndex(item => item.dataField == 'appliesToDM');
+        }
+
+        if (index > -1) {
+            columns.splice(index, 1);
+        }
+
+        return columns;
+    }
 }
 
 export default dmTaskPlanTemplateListController;

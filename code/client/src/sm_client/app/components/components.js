@@ -1,6 +1,5 @@
-// LINT_TAG E4440D1664B42C377C14F398A8659831ADDF8328FDCFDECDB17B3A29D9CA73A3
+// LINT_TAG B1EC57B0D3BB21E274C5949944B76624003B0C220DAB0587942E2E2563A7D727
 // import '../../styles/devExTheme.css!';
-// LINT_TAG 3B7BCAE3DA43A7FDB3F605A63794FE559D87D69A12CE1EF52314C3C12ACC6704
 import angular from 'angular';
 
 import './nonconformance/nonconformance';
@@ -194,6 +193,8 @@ import './advProductQuality/advProductQuality';
 import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import apqVoid from './codeMaintenance/apqVoid/apqVoid';
+import aqpReports from './advProductQuality/apqReports/apqReports';
+import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -376,6 +377,8 @@ export default angular.module('app.components', [
     'app.advproductquality',
     apqNotificationTemplate.name,
     apqType.name,
-    apqVoid.name
+    apqVoid.name,
+    aqpReports.name,
+    apqProcessReportType.name
 ])
     .controller('ComponentController', ComponentController);

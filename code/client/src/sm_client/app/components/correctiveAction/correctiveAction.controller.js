@@ -1,4 +1,4 @@
-// LINT_TAG 11537A9E0CDFE6E3C88DFD426BEA03C9EAAE9D6FEF0061EF81489C6F639182B5
+// LINT_TAG E09692E5214FE2750B0DEAE0524D16B335691FDA36500A834B4775F60EEB1151
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -631,6 +631,7 @@ class CorrectiveActionController extends ComponentController {
             caRecord.dateResponseReceived = caRecord.dateResponseReceived ? this.frmtDateToDate( caRecord.dateResponseReceived ) : null;
             caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.frmtDateToDate( caRecord.dateSubmitToCust ) : null;
             caRecord.flwDateModified = caRecord.flwDateModified ? this.frmtDateToDate( caRecord.flwDateModified ) : null;
+            caRecord.dateEffectivenessDue = caRecord.dateEffectivenessDue ? this.frmtDateToDate( caRecord.dateEffectivenessDue ) : null;
         }
     }
 
@@ -655,6 +656,7 @@ class CorrectiveActionController extends ComponentController {
             caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.dateToFrmtDate( caRecord.dateSubmitToCust ) : null;
             caRecord.flwDateModified = caRecord.flwDateModified ? this.dateToFrmtDate( caRecord.flwDateModified ) : null;
             caRecord.nextEscDate = caRecord.nextEscDate ? this.dateToFrmtDate( caRecord.nextEscDate ) : null;
+            caRecord.dateEffectivenessDue = caRecord.dateEffectivenessDue ? this.dateToFrmtDate( caRecord.dateEffectivenessDue ) : null;
         }
     }
 

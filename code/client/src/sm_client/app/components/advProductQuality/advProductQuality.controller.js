@@ -1,4 +1,4 @@
-// LINT_TAG 80C04FDE251E815F4090316AC837EC2B3C25E1A8DEB95648EC8A49D34C120B12
+// LINT_TAG 104A2D7259006010A4BFB0CED1020B891AD5C790C4ECB3C6568621FD65F62139
 
 import ComponentController from '../components.controller';
 import { openApqSubscriptionPrompt } from './apqSubscription/apqSubscription.controller';

@@ -1,10 +1,10 @@
-// LINT_TAG D88FA7293D45384573064E5238CC8FFB9E8271FD4E92D5ED21E9FA82EE06C54E
+// LINT_TAG 916B01C1AB1D934CE66EA470F5283DB45D0727D00CE30589B324BB0B9FE5C8D6
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
 import GridController from '../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridSelectRows }from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridSelectRows } from '../../../grid/grid.controller';
 
 class gtEscalationResultController extends gtEscalationController {
     constructor(gtEscalationResultService,   dataService, $state, gtescalationdomain, $stateParams, $q, $scope, $compile, $timeout) {
@@ -101,7 +101,7 @@ class gtEscalationResultController extends gtEscalationController {
     loadGtMasterPreventiveMaintenanceGrid() {
         let params = {
             "toolNum":      this.resultObject.toolNum,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.dataService.getgtMasterPreventiveMaintenance(params)
             .then(data=>{
@@ -128,43 +128,40 @@ class gtEscalationResultController extends gtEscalationController {
     }
 
     saveEscalationResultData() {
-        let deffered = $.Deferred();
         this.dateToString();
-        deffered.then(() => {
-            let params = {
-                "gtype":        this.userData.gtData.gtype,
-                "stockRoom":    this.userData.gtData.stockRoom,
-                "toolNum":      this.resultObject.toolNum ? this.resultObject.toolNum : null,
-                "businessUnit": this.userData.businessUnit,
-                "escCalibLoginid":  this.escCalibLoginid,
-                "escCalibDate":   this.escCalibDate ? this.dateToFrmtDate( this.escCalibDate) : null,
-                "escTransLoginid":   this.escTransLoginid,
-                "escTransDate":  this.escTransDate ? this.dateToFrmtDate( this.escTransDate) : null,
-                "gtPreventMaintenances":    this.domain.gtEscalationFormGridData,
-                "escalationModified": this.escalationEdited
-            };
-            this.dataService.saveGtEscalationData(params)
-                .then(data => {
-                    $log.info('saveGtEscalationData: ', data);
-                    if (data.data.message) {
-                        if ( data.data.message == "INVALID_LOGINID") {
-                            this.warningMessage = this.vari[0].INVALID_LOGINID;
-                            angular.element('#gtEscalationWarningModal').modal('show');
-                        } else {
+        let params = {
+            "gtype":                 this.userData.gtData.gtype,
+            "stockRoom":             this.userData.gtData.stockRoom,
+            "toolNum":               this.resultObject.toolNum ? this.resultObject.toolNum : null,
+            "businessUnit":          this.userData.businessUnit,
+            "escCalibLoginid":       this.escCalibLoginid,
+            "escCalibDate":          this.escCalibDate ? this.dateToFrmtDate( this.escCalibDate) : null,
+            "escTransLoginid":       this.escTransLoginid,
+            "escTransDate":          this.escTransDate ? this.dateToFrmtDate( this.escTransDate) : null,
+            "gtPreventMaintenances": this.domain.gtEscalationFormGridData,
+            "escalationModified":    this.escalationEdited
+        };
+        this.dataService.saveGtEscalationData(params)
+            .then(data => {
+                $log.info('saveGtEscalationData: ', data);
+                if (data.data.message) {
+                    if (data.data.message == "INVALID_LOGINID") {
+                        this.warningMessage = this.vari[0].INVALID_LOGINID;
+                        angular.element('#gtEscalationWarningModal').modal('show');
+                    } else {
                         this.warningMessage = this.getVariMessage(data.data.message);
                         angular.element('#gtEscalationWarningModal').modal('show');
-                        }
-                    } else {
-                        this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibLoginid = this.escCalibLoginid;
-                        this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransLoginid = this.escTransLoginid;
-                        this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibDate = this.escCalibDate;
-                        this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransDate = this.escTransDate;
-                        this.domain.escalationDataEdited = false;
-                        this.domain.disabledNavigationBar = false;
-                        this.escalationEdited = false;
                     }
-                });
-        });
+                } else {
+                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibLoginid = this.escCalibLoginid;
+                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransLoginid = this.escTransLoginid;
+                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escCalibDate = this.escCalibDate;
+                    this.domain.EscalationList[this.domain.selectedEscalationIndex].escTransDate = this.escTransDate;
+                    this.domain.escalationDataEdited = false;
+                    this.domain.disabledNavigationBar = false;
+                    this.escalationEdited = false;
+                }
+            });
     }
 
     dateToString () {
@@ -194,9 +191,7 @@ class gtEscalationResultController extends gtEscalationController {
         this.loginIdFindFormClickIndex = index;
         this.openFrom = "PM";
         openLoginIdFindForm(this, false);
-
     }
-
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
@@ -219,14 +214,13 @@ class gtEscalationResultController extends gtEscalationController {
                 });
             }
         }
-        
     }
     //Find Form End
 
     validateEscalationId(loginId) {
         if (this.domain.escalationDataEdited && loginId) {
             let params = {
-                "loginId": loginId,
+                "loginId":      loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.gtEscalationResultService.validateAssignToDataForNc(params).then(data => {
@@ -341,23 +335,23 @@ class gtEscalationResultController extends gtEscalationController {
     getListGridColumns ( lang, self, $scope, $compile) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'pmType',
-                "caption":   lang.PREVENTIVE_MAINTENANCE_TYPE,
-                "cssClass":  'readonly',
+                "alignment":    'center',
+                "dataField":    'pmType',
+                "caption":      lang.PREVENTIVE_MAINTENANCE_TYPE,
+                "cssClass":     'readonly',
                 "allowEditing": false,
             },
             {
-                "alignment": 'center',
-                "dataField": 'escPmDate',
-                "caption":   lang.DATE_NEXT_PM_ESC_DUE,
-                "dataType":  'date',
+                "alignment":    'center',
+                "dataField":    'escPmDate',
+                "caption":      lang.DATE_NEXT_PM_ESC_DUE,
+                "dataType":     'date',
                 "allowEditing": true
             },
             {
-                "alignment": 'center',
-                "dataField": 'escPmLoginid',
-                "caption":   lang.LAST_PM_ESC_ID,
+                "alignment":    'center',
+                "dataField":    'escPmLoginid',
+                "caption":      lang.LAST_PM_ESC_ID,
                 "allowEditing": true,
                 "cellTemplate": (container, options) => {
                     if (options.data.escPmLoginid) {

@@ -1,4 +1,4 @@
-// LINT_TAG 757DB35F4C3DB83F181A2AFF2BFCC9B9D7433EF66A4C182098FEB73CFE27A7E7
+// LINT_TAG 4B20DF42A3B93A6D08564A096A93FDA9D88C8E01DD23AB1AEFDA361B3AA4874B
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -65,9 +65,23 @@ let appModule = angular.module( 'app', [
                         }
                         var userObj = dataService.getUserFromServerWhenChangeBusinessUnit(userLoginReq).then( data => {
                             console.log( "User Data: ", data.data );
-
                             window.localStorage.setItem('loginId', data.data.loginId);
-
+                            $log.info("isSamlUser :", data.data.samlUser);
+                            if (data.data.samlUser === true) {
+                                window.localStorage.setItem('ssoapproverlogin', true);
+                            } else {
+                                window.localStorage.removeItem('ssoapproverlogin');
+                                window.localStorage.removeItem('moduleSn');
+                                window.localStorage.removeItem('ncType');
+                                window.localStorage.removeItem('businessUnit');                                        
+                                window.localStorage.removeItem('groupId');
+                                window.localStorage.removeItem('responsibleForAppr');
+                                window.localStorage.removeItem('ncApprPk');
+                                window.localStorage.removeItem('asmntOrder');
+                                window.localStorage.removeItem('revision');
+                                window.localStorage.removeItem('markNoNaAppr');
+                                window.localStorage.removeItem('apprGroup');
+                            }
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );
                             return myuser;

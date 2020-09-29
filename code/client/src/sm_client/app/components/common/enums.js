@@ -1,5 +1,5 @@
 
-// LINT_TAG DAC89E411F4FF0680308894CA1DFC3E21727C2C57F8F02902A1B5DA92BD47B8D
+// LINT_TAG FBC817871285B01374BCB75CC809C31530100B5B6218E1BFAE439DFDFACC7CCF
 'use strict';
 
 class Enums {
@@ -1204,7 +1204,7 @@ class Enums {
         this.NCLETTER_LIST_GENERIC_NAME = 'ncLetterListGenericName';
         this.GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer';
         this.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER = 'gridAgentOverwriteSettingsContainer';
-
+        this.GRID_AGET_SAP_VENDOR_CONTAINER = 'gridAgentSAPVendorContainer';
         // Repair Order constants
         this.REPAIR_ORDER_LIST_GRID_CONTAINER = 'repairOrderListGridContainer';
         this.REPAIR_ORDER_LIST_GENERIC_NAME = 'repairOrderListGenericName';
@@ -1408,6 +1408,10 @@ class Enums {
 
         //APQ Void Grid
         this.APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName";
+
+        //APQ Process Report Type
+        this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "apqProcessReportTypeListGridContainer";
+        this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "apqProcessReportTypeListGridGenericName";
 
         //APQ Subscription Grid
         this.APQ_SUBSCRIPTION_GRID_CONTAINER = "apqSubscriptionGridContainer";

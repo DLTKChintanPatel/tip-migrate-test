@@ -13,7 +13,7 @@
                         class="glyphicon glyphicon-minus noMargin"></i></button>
     
                 <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancelSize()" ng-click="vm.saveChangesSize()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancelSize()" ng-click="vm.cancelChangesSize()"><i
+                <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancelSize()" ng-mousedown="vm.cancelChangesSize()"><i
                         class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>

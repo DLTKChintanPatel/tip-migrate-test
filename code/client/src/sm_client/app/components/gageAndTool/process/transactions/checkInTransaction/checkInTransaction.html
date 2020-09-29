@@ -131,7 +131,7 @@
             <!-- <div class="text-center"> TODO: ng-click -->
             <button type="button" class="btn btn-md btn-primary" ng-click="vm.checkInTransactionData()" ng-disabled="!vm.allowCheckIn()">
                 <i class="glyphicon glyphicon-ok noMargin"></i> {{vm.vari[0].CHECK_IN}}</button>
-            <button type="button" class="btn btn-md btn-primary" ng-click="vm.cancelCheckInTransaction()" ng-disabled="!vm.allowCancelCheckIn()">
+            <button type="button" class="btn btn-md btn-primary" ng-mousedown="vm.cancelCheckInTransaction()" ng-disabled="!vm.allowCancelCheckIn()">
                 <i class="glyphicon glyphicon-remove noMargin"></i> {{vm.vari[0].CANCEL_CHECK_IN}}</button>
             <!-- </div> -->
         </div>

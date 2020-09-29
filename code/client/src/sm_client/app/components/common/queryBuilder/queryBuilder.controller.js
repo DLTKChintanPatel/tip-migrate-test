@@ -1,4 +1,4 @@
-// LINT_TAG 57646BBE79DCE5BAB0167463861DAD174914C0A77BDC34912F19782CD36CD064
+// LINT_TAG 28B8F8F27084D783173BF81FBC5C2305BE1AB55370E151D98787BE011C8BB226
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -2525,7 +2525,7 @@ class QueryBuilderController extends ComponentController {
     productSubGroupFindFormGridClickOK(rows) {
         angular.element( '#productSubGroupQuery' ).modal( 'hide' );
         let res = rows.map(item => {
-            return item.productSubGroup;
+            return item.productSubgroup;
         }).join();
         qbc.setFindValue(res);
     }

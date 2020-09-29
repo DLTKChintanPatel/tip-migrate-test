@@ -1,20 +1,16 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="parentDocumentId" class="white-bk">
         <div class="row">
-            <div class="col-md-2">
-                <!-- <button class="btn" title="Save" ng-click="vm.saveData()" ng-disabled="vm.domain.saveDataDisable"><i
-                        class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-click="vm.cancelChanges()" ng-disabled="vm.domain.saveDataDisable"><i
-                        class="glyphicon glyphicon-remove noMargin"></i></button> -->
-            </div>
-            <div class="col-md-10">
-                <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
+            <div class="col-md-12">
+                <div class="margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.checkOutPrepare()"
                         ng-disabled="!vm.allowCheckOut()" >{{vm.vari[0].CHECK_OUT}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.checkInPrepare()"
                         ng-disabled="!vm.allowCheckIn()">{{vm.vari[0].CHECK_IN}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.undoCheckOut()"
                         ng-disabled="!vm.allowUndoCheckout()">{{vm.vari[0].UNDO_CHECK_OUT}}</button>
+                </div>
+                <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isFromUIConfiguration" ng-click="vm.viewDocFamily()">{{vm.vari[0].VIEW_DOCUMENT_FAMILY}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].GENERATE_NC}}"
                         ng-disabled="!vm.allowNc()" ng-click="vm.generateNc()">{{vm.vari[0].GENERATE_NC}}</button>
@@ -71,7 +67,7 @@
                         <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-click="vm.saveKeywordRelation()" ng-disabled="!vm.keywordGridEdited">
                             <i class="glyphicon glyphicon-ok noMargin"></i>
                         </button>
-                        <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelKeywordChanges()" ng-disabled="!vm.keywordGridEdited">
+                        <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-mousedown="vm.cancelKeywordChanges()" ng-disabled="!vm.keywordGridEdited">
                             <i class="glyphicon glyphicon-remove noMargin"></i>
                         </button>
                     </div>
@@ -253,3 +249,4 @@
 <!-- <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.tipdatasegmentfindform"></tipdatasegmentfindform> -->
 <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
 <tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipreassigneefindform"></tipreassigneefindform>
+<tipfileform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipfileform"></tipfileform>

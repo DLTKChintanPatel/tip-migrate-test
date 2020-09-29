@@ -1,4 +1,4 @@
-// LINT_TAG 38AB8626A4E4DFBEA697560FAEE0EBA02A9FD01CF33DC42F0EB968D889C5B26A
+// LINT_TAG B31EE78D52088EAC62989366E468CEC5248DBCC87243F5259E881DCF78D586B2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -34,7 +34,6 @@ class AppController extends ComponentController {
         this.openedModules = [];
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
-
         context = this;
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "GT", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM", "TCM" ];
         this.selectedModule = this.module[0];
@@ -174,6 +173,8 @@ class AppController extends ComponentController {
             "viewingDoc":          false
         };
 
+        this.sessionTimoutCounter = -1;
+
         $(document).ready(function () {
             $(".page-sidebar .page-sidebar-menu > li").click(function () {
                 $(".page-sidebar .page-sidebar-menu > li").removeClass("active");
@@ -228,7 +229,6 @@ class AppController extends ComponentController {
             if (typeof (this.dataService.getUser()) == 'object') {
                 //variable exists, do what you want
                 this.userData = this.dataService.getUser().getUserData();
-
                 this.vari = this.dataService.returnLanguage();
 
                 if (!this.vari) {
@@ -585,6 +585,25 @@ class AppController extends ComponentController {
                         self.loadGtAllAccessItem = true;
                         // self.getUserFavorites();
                         self.updateAssetTypeStockRoom();
+                        let isSamlUser =  this.userData.samlUser;
+                        $log.info("isSAMLAuthentication :", isSamlUser);
+                        $log.info("UserData Values1", this.userData);
+
+                        if (isSamlUser) {
+                            window.localStorage.setItem('ssoapproverlogin', true);
+                        } else {
+                            window.localStorage.removeItem('ssoapproverlogin');
+                            window.localStorage.removeItem('moduleSn');
+                            window.localStorage.removeItem('ncType');
+                            window.localStorage.removeItem('businessUnit');
+                            window.localStorage.removeItem('groupId');
+                            window.localStorage.removeItem('responsibleForAppr');
+                            window.localStorage.removeItem('ncApprPk');
+                            window.localStorage.removeItem('asmntOrder');
+                            window.localStorage.removeItem('revision');
+                            window.localStorage.removeItem('markNoNaAppr');
+                            window.localStorage.removeItem('apprGroup');
+                        }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                         if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
@@ -1106,6 +1125,17 @@ class AppController extends ComponentController {
             }
         };
 
+        this.extendSession = () => {
+            console.log("extendSession", this);
+            this.sessionTimoutCounter = -1;
+            this.dataService.getCurrentDBTime().then(data => {
+                if (data.data.message) {
+                    self.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        };
+
         this.goHome = () => { //Called from session timeout logout modal dialog.
             $log.info('Redirect to home.html.');
             this.cleanup(); //Remove listeners.
@@ -1270,6 +1300,21 @@ class AppController extends ComponentController {
                 this.openedModules = [];
                 this.userData = this.dataService.getUser().getUserData();
                 this.openItemsArray = [];
+                if (this.userData.samlUser === true) {
+                    window.localStorage.setItem('ssoapproverlogin', true);
+                } else {
+                    window.localStorage.removeItem('ssoapproverlogin');
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('ncType');
+                    window.localStorage.removeItem('businessUnit');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('responsibleForAppr');
+                    window.localStorage.removeItem('ncApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('apprGroup');
+                }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
                 // self.getUserFavorites();
@@ -2922,7 +2967,8 @@ class AppController extends ComponentController {
                                         "name":       lang.TASK_PLAN_TEMPLATE,
                                         "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
                                         "parentName": "app.dmtaskplantemplate",
-                                        "accessType": this.userData && this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657 ? this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657 ? this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType : "N",
+                                        "module":     "DM"
                                     },
                                 ]
                             }
@@ -3068,7 +3114,27 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.REPORTS
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('TMfrmTMSkillExpirationRPT573'),
+                                        "name":       lang.SKILLS_EXPIRATION,
+                                        "url":        "app.trainingmanagement.tmreports.skillsexpiration",
+                                        "parentName": "app.trainingmanagement.tmreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMSkillExpirationRPT573 ? this.userData.menuAccessMap.TMfrmTMSkillExpirationRPT573.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TMfrmTMSkillLevelByEmpRpt573'),
+                                        "name":       lang.SKILL_LEVEL_BY_PERSONNEL,
+                                        "url":        "app.trainingmanagement.tmreports.skilllevelbypersonnel",
+                                        "parentName": "app.trainingmanagement.tmreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMSkillLevelByEmpRpt573 ? this.userData.menuAccessMap.TMfrmTMSkillLevelByEmpRpt573.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -5229,13 +5295,13 @@ class AppController extends ComponentController {
                         "ul":       [
                             {
                                 "li": [
-                                    // {
-                                    //     "isVisible":  true, //this.userCanViewPage('APQAccessKey'),
-                                    //     "name":       lang.ADV_PRODUCT_QUALITY,
-                                    //     "url":        "app.....",
-                                    //     "parentName": "app.....",
-                                    //     "accessType": "E"
-                                    // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqTracking1076'),
+                                        "name":       lang.APQ_TRACKING,
+                                        "url":        "app.apqreports.apqtrackingreport",
+                                        "parentName": "app.apqreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTracking1076 ? this.userData.menuAccessMap.APQfrmApqTracking1076.accessType : "N",
+                                    }
                                 ]
                             }
                         ]
@@ -5273,6 +5339,14 @@ class AppController extends ComponentController {
                                         "parentName": "app.apqvoid",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqVoid1079 ? this.userData.menuAccessMap.APQfrmApqVoid1079.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqTaskPlanTemplates1079'),
+                                        "name":       lang.TASK_PLAN_TEMPLATE,
+                                        "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
+                                        "parentName": "app.dmtaskplantemplate",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079 ? this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079.accessType : "N",
+                                        "module":     "APQ"
+                                    }
                                 ]
                             },
                             {
@@ -5298,6 +5372,13 @@ class AppController extends ComponentController {
                                         "url":        "app.apqnotificationtemplate",
                                         "parentName": "app.apqnotificationtemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmNotificationTemplate1080 ? this.userData.menuAccessMap.APQfrmNotificationTemplate1080.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqPrcessReport1080'),
+                                        "name":       lang.APQ_PROCESS_REPORT_TYPE,
+                                        "url":        "app.apqprocessreporttype.apqprocessreporttypelist",
+                                        "parentName": "app.apqprocessreporttype",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqPrcessReport1080 ? this.userData.menuAccessMap.APQfrmApqPrcessReport1080.accessType : "N"
                                     },
                                 ]
                             }
@@ -5652,6 +5733,25 @@ class AppController extends ComponentController {
     linkMenuClicked(eleId) {
         $("*").removeClass("bold-main-menu");
         $("#" + eleId).addClass("bold-main-menu");
+    }
+
+    startSessionTimoutCountdown() {
+        this.sessionTimoutCounter = 30;
+        this.$scope.$apply();
+        this.sessionTimoutCountdown();
+    }
+
+    sessionTimoutCountdown() {
+        let self = this;
+        self.$scope.$apply();
+        if (self.sessionTimoutCounter > 0) {
+            setTimeout(function() {
+                self.sessionTimoutCounter--;
+                self.sessionTimoutCountdown(self);
+            }, 1000);
+        } else if (self.sessionTimoutCounter == 0) {
+            self.logout();
+        }
     }
 }
 

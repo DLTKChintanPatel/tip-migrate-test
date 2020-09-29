@@ -1,5 +1,5 @@
 
-// LINT_TAG 3CA2DA60371091949825897CBBEB554674848EB9D3C2C63126C5A788BB93E7D
+// LINT_TAG E388AD6906B1FE3F2E26B5E4C3022A7C8C9F90E6925FC6458DDACFC6BAB415BE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -38,6 +38,7 @@ class DataService {
         this.startMs = null;
         this.lastUserActivityUpdated = 0;
         this.userActivityCheckInterval = 20 * 60 * 1000;
+        this.sessionTimeout = {};
     }
 
     isUndefinedOrNull(obj) {
@@ -365,6 +366,7 @@ class DataService {
         return HTTP.get(this).put(url, queryJson, customHeader).then(data => {
             $log.info('DataService::doPut Url and ms: ', [ url, new Date().getTime() - ms ]);
             this.updateReponses(hideLoadPanel);
+            this.updateSessionTimout();
             return data;
         }, response => {
             $log.error('Server Request Error: ', response);
@@ -376,6 +378,14 @@ class DataService {
             return Q.get(this).reject(response);
         });
     }
+
+    updateSessionTimout() {
+        clearTimeout(this.sessionTimeout);
+        this.sessionTimeout = setTimeout(function() {
+            $('#timeoutWarning').modal('show');
+        }, 1000 * 60 * 29.5);
+    }
+
     doGet(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
@@ -846,9 +856,37 @@ class DataService {
         return this.doPut('getIpToolUsage', params, true);
     }
     login(loginId, businessUnit) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');                                        
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
         return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit });
     }
     logout(loginId, businessUnit, loginSessionID, sync) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');                                        
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         } else {
@@ -856,6 +894,20 @@ class DataService {
         }
     }
     springLogout(sync) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');                                        
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             this.doSyncPut('j_spring_security_logout', {});
         } else {
@@ -863,6 +915,20 @@ class DataService {
         }
     }
     deleteLoggedInUsers(loginId, businessUnit) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');                                        
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');  
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');      
         let params = {
             "loginId":      loginId,
             "businessUnit": businessUnit
@@ -9010,6 +9076,14 @@ class DataService {
         return this.doPut('gt/validateGtMaster', params);
     }
 
+    getSkillsExpirationReport(params) {
+        return this.doPut("tm/skillsExpiration", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getSkillLevelByPersonnelReport(params) {
+        return this.doPut('tm/skillLevelByPersonnel', params, undefined, { "responseType": "arraybuffer" });
+    }
+
     getTmTrainingClassHist(params) {
         return this.doPut('tm/getTmTrainingClassHist', params);
     }
@@ -9032,6 +9106,14 @@ class DataService {
 
     getApqTypeApprGroupRelList(params) {
         return this.doPut('apq/getApqTypeApprGroupRelList', params);
+    }
+
+    getApqTypesForReport(params) {
+        return this.doPut('apq/getApqTypesForReport', params);
+    }
+
+    printApqTrackingReport(params) {
+        return this.doPut("apq/getApqTrackingReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
     updateSaveApqApprGroupRelRecord(params) {
@@ -9100,6 +9182,22 @@ class DataService {
 
     voidApq(params) {
         return this.doPut('apq/voidApqDocument', params);
+    }
+
+    updateGtEscalationVoidDocument(params) {
+        return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
+    }
+
+    getApqProcessReportList(params) {
+        return this.doPut('apq/getApqProcessReportList', params);
+    }
+
+    updateSaveApqProcessReportRecord(params) {
+        return this.doPut('apq/updateSaveApqProcessReportRecord', params);
+    }
+
+    deleteApqProcessReportRecord(params) {
+        return this.doPut('apq/deleteApqProcessReportRecord', params);
     }
 
     getApqSubscriptionList(params) {

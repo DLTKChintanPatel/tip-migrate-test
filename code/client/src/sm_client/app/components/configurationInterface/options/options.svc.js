@@ -1,4 +1,4 @@
-// LINT_TAG 2AFC28A2F057F76EAB7F6981205F37304A9A9581CFBB49F2F9535D48BD227DF8
+// LINT_TAG C05A61C009CADEC5A93EB51E368D74310E96F2D1FFA07B39A730225CC11F707D
 'use strict';
 import $log from 'hlog';
 
@@ -80,6 +80,22 @@ class optionsService {
                             }
                         });
                 }
+            },
+        ];
+        return columns;
+    }
+
+    getSAPVendorGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'purchasingOrganization',
+                "caption":   lang.PURCHASING_ORGANIZATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'companyCode',
+                "caption":   lang.COMPANY_CODE
             },
         ];
         return columns;

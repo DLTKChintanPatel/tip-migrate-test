@@ -27,7 +27,7 @@
                         <button type = "button" class ="btn btn-md btn-sm btn-primary" ng-hide = "vm.disableAddSubTier()" ng-click = "vm.openRIAssociatedSubTierModal()">{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}</button>
                     </div>
                     <div class="col-sm-12 col-md-3">
-                        <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.cancelChanges()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                        <button type="button" class="btn btn-md btn-sm btn-primary" ng-mousedown="vm.cancelChanges()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-12 col-md-2">
                             <button type="submit" class="btn btn-md btn-sm btn-primary" ng-click="vm.clickOK()">{{vm.vari[0].OK}}</button>

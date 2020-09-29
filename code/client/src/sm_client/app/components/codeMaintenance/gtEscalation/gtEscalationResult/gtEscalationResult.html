@@ -10,13 +10,13 @@
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_CALIBRATION_EXCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_EXCALATION_DUE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}</label>
                     <input type="date" class="form-control" ng-model="vm.escCalibDate" ng-change="vm.escalationUpdated()" ng-disabled="vm.domain.screenIsViewOnly">
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NEXT_CALIBRATION_EXCALATION_ID}}">{{vm.vari[0].LAST_NEXT_CALIBRATION_EXCALATION_ID}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_CALIBRATION_ESCALATION_ID}}">{{vm.vari[0].LAST_CALIBRATION_ESCALATION_ID}}</label>
                     <div class="col-sm-12 input-group add-on has-feedback">
                         <input type="text" class="form-control" ng-model="vm.escCalibLoginid" maxlength="8" ng-change="vm.escalationUpdated()" ng-blur="vm.validateEscalationId(vm.escCalibLoginid)"
                             ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
@@ -31,13 +31,13 @@
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_TRANSACTION_EXCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_TRANSACTION_EXCALATION_DUE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}</label>
                     <input type="date" class="form-control" ng-model="vm.escTransDate" ng-change="vm.escalationUpdated()" ng-disabled="vm.domain.screenIsViewOnly">
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NEXT_TRANSACTION_EXCALATION_ID}}">{{vm.vari[0].LAST_NEXT_TRANSACTION_EXCALATION_ID}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_TRANSACTION_ESCALATION_ID}}">{{vm.vari[0].LAST_TRANSACTION_ESCALATION_ID}}</label>
                     <div class="col-sm-12 input-group add-on has-feedback">
                         <input type="text" class="form-control" ng-model="vm.escTransLoginid" maxlength="8" ng-change="vm.escalationUpdated()" ng-blur="vm.validateEscalationId(vm.escTransLoginid)"
                             ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">

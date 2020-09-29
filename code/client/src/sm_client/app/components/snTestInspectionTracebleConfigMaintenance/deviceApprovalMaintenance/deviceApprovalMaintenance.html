@@ -3,7 +3,7 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="equal-margin pull-right">
-                    <button class="btn btn-md btn-default" ng-disabled="!vm.isDataModified" ng-click="vm.cancelChange()">{{vm.vari[0].CANCEL}}</button>
+                    <button class="btn btn-md btn-default" ng-disabled="!vm.isDataModified" ng-mousedown="vm.cancelChange()">{{vm.vari[0].CANCEL}}</button>
                     <button class="btn btn-md btn-primary" ng-disabled="!vm.isDataModified" ng-click="vm.saveDeviceApprSetup()">{{vm.vari[0].SAVE}}</button>
                 </div>
                 <div >

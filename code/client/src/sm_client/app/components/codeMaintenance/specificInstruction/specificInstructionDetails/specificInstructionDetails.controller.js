@@ -1,4 +1,4 @@
-// LINT_TAG 52026B6BBA5584F72283D83A8BC469BBD416CD4E07DFCEC83054F7441B482AC3
+// LINT_TAG 176FEB2D737EFA943ADFA3BCF3F1D08B1936EE5C90E17F74DA3698D05689EEBD
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -99,8 +99,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             self.dataSegmentFindFormClickCancel();
         } );
         if (this.domain.createNewRecord) {
-            this.domain.createNewRecord = false;
-            this.createNewSpecificInstruction();
+            this.timeout(() => {
+                this.domain.createNewRecord = false;
+                this.createNewSpecificInstruction();
+            }, 0);
         } else {
             this.initializeVariables();
         }
