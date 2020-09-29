@@ -1,4 +1,4 @@
-// LINT_TAG E1B2B00DAE642979DCEFD521005B21EEE1F66A5EF65C85A51F13907616488A4F
+// LINT_TAG CA88042400F165CD3AA5ED5B6CE514BA900F7412EE34B0A8912D415CB636BEB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -246,8 +246,12 @@ public class GtReportService {
             CalibrationScheduleListDTO tmp = new CalibrationScheduleListDTO(grp.getGroupBy(), grp.getGroupByDesc(), grp.getgType(), grp.getStockRoom());
             if("T".equals(req.getGroupBy())){
                 tmp.setGroupType("Technician");
-            } else {
+            } else if("S".equals(req.getGroupBy())) {
                 tmp.setGroupType("Stock Room Location");
+            }else if("L".equals(req.getGroupBy())) {
+                tmp.setGroupType("Location Code");
+            } else {
+                tmp.setGroupType("");
             }
             List<CalibrationScheduleObjDTO> objList = gtReportsDAO.calibrationScheduleObj(req, businessUnitList, grp.getGroupBy(), grp.getgType(), grp.getStockRoom());
             for(CalibrationScheduleObjDTO obj : objList) {

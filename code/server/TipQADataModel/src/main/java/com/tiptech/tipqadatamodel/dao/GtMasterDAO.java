@@ -6,14 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GtMaster;
-import com.tiptech.tipqadatamodel.domain.GtMasterHist;
-import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalRecordFamilyDTO;
+import com.tiptech.tipqadatamodel.dto.GtListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
@@ -45,6 +43,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 /**
@@ -1677,6 +1676,49 @@ public class GtMasterDAO extends BaseDAO {
         List<GtMaster> response = query.list();
         return response;
 
+    }
+
+    public List<GtMaster> getGtListForEscalation(GtListEscalationRequestDTO request) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtMaster.class);
+
+
+        if (!isNullorEmpty(request.getToolNum())) {
+            if (request.getToolNum().contains("%") || request.getToolNum().contains("_")) {
+                cr.add(Restrictions.ilike("toolNum", request.getToolNum()));
+            } else {
+                cr.add(Restrictions.eq("toolNum", request.getToolNum()));
+            }
+        }
+        if (!isNull(request.getEscCalibDate())) {
+            cr.add(Restrictions.ge("escCalibDate", request.getEscCalibDate()));
+            cr.add(Restrictions.lt("escCalibDate", dateUtils.addDay(request.getEscCalibDate(), 1)));
+        }
+
+        if (!isNull(request.getEscTransDate())) {
+            cr.add(Restrictions.ge("escTransDate", request.getEscTransDate()));
+            cr.add(Restrictions.lt("escTransDate", dateUtils.addDay(request.getEscTransDate(), 1)));
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getGtype())) {
+            if (request.getGtype().contains("%") || request.getGtype().contains("_")) {
+                cr.add(Restrictions.like("gtype", request.getGtype()));
+            } else {
+                cr.add(Restrictions.eq("gtype", request.getGtype()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(request.getStockRoom())) {
+            if (request.getStockRoom().contains("%") || request.getStockRoom().contains("_")) {
+                cr.add(Restrictions.like("stockRoom", request.getStockRoom()));
+            } else {
+                cr.add(Restrictions.eq("stockRoom", request.getStockRoom()));
+            }
+        }
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+
+        List<GtMaster> gtMaster = cr.list();
+        return gtMaster;
     }
 
     public GtMaster getGtMaster(String toolNum, String businessUnit, String gtype, String stockRoom) {

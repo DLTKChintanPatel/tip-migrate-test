@@ -178,6 +178,9 @@
         <comment>Module Link Sequence Number: Denotes the module sequence number from which the CA or NC was generated.</comment>
       </column>
     </property>
+    <property name="splitToNcnumber" type="string">
+        <column length="10" name="SPLIT_TO_NCNUMBER"/>
+    </property>
   </class>
 
   <database-object>

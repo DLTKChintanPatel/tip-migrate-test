@@ -46,6 +46,11 @@ and open the template in the editor.
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
     </property>
+    <property name="appliesToAPQ" type="string">
+      <column length="1" name="APPLIES_TO_APQ" default="'F'">
+        <comment>Applies to APQ</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

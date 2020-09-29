@@ -1,4 +1,4 @@
-// LINT_TAG 238403D0291C0A8848EB91C2FA0ACD4B31B50913D75633B796E75E8FFD971F3
+// LINT_TAG 50439F95A99755344E4237F9C71CB433F1690A2FDA601E5CE389A73E2ADD8B48
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -161,6 +161,10 @@ public class IpType  extends DomainBase {
      private String reportFooterCommentsText;
      private String isHeaderTextRevised;
      private String isFooterTextRevised;
+
+     //one to one field
+    private IpTypeExt ipTypeExt;
+
 
     public IpType() {
     }
@@ -1375,8 +1379,13 @@ public class IpType  extends DomainBase {
         this.isFooterTextRevised = isFooterTextRevised;
     }
 
+    public IpTypeExt getIpTypeExt() {
+        return ipTypeExt;
+    }
 
-
+    public void setIpTypeExt(IpTypeExt ipTypeExt) {
+        this.ipTypeExt = ipTypeExt;
+    }
 
 }
 

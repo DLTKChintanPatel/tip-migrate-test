@@ -1,4 +1,4 @@
-// LINT_TAG 91B4DFF1DBB6E8E8D99EAFDA568AC93A10D5716477AAE543FCAE87196D3A7723
+// LINT_TAG 22D74C1A387C2089ACA5B95E0BCD9A5D2115C7B9BE248C0AEB865142E0E64C38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -197,6 +197,10 @@ public class GtMasterRequestDTO extends BaseDTO {
     private Date hostLastImportDate;
     private String hostMrpType;
     private String hostOrganization;
+
+    //For copy wizard
+    private String fromCopyWizard;
+    private String sourceToolNum;
 
     /**
      * @return the toolNum
@@ -1964,4 +1968,21 @@ public class GtMasterRequestDTO extends BaseDTO {
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
     }
+
+    public String getFromCopyWizard() {
+        return fromCopyWizard;
+    }
+
+    public void setFromCopyWizard(String fromCopyWizard) {
+        this.fromCopyWizard = fromCopyWizard;
+    }
+
+    public String getSourceToolNum() {
+        return sourceToolNum;
+    }
+
+    public void setSourceToolNum(String sourceToolNum) {
+        this.sourceToolNum = sourceToolNum;
+    }
+
 }

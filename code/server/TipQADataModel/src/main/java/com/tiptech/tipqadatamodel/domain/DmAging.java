@@ -1,4 +1,4 @@
-// LINT_TAG D5761C083CA49279E6BD3470DFA31E2E297958A410FBF8EA36E20BE000EAB377
+// LINT_TAG 42CD3B5C534DC28EB21FD6D61AEB4CBCE8D2E811497570F827E5BE31D2CDC31E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -34,6 +34,7 @@ public class DmAging  extends DomainBase {
      private Long delayMin;
      private Long agingMtsn;
      private String businessUnit;
+     private Long attachmentGrp;
 
     public DmAging() {
     }
@@ -152,6 +153,15 @@ public class DmAging  extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
 
 
 

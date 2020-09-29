@@ -1,4 +1,4 @@
-// LINT_TAG 598005E728F2D71BBC130908886FA1488D559BEC9CC76678CFBF42072D1D628B
+// LINT_TAG B0B2CAB5C4702CEEE3FB1812B88123DEF7EE95638D96DCC19DB9B102E3925254
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
@@ -38,6 +38,7 @@ public class StgWorkOrder extends StgMasterBase {
     private String alternate;
     private String lotCode;
     private Long hostWorkOrderPriority;
+    private Long workOrderNoteMtsn;
 
     public StgWorkOrder() {
         super();
@@ -302,6 +303,14 @@ public class StgWorkOrder extends StgMasterBase {
 
     public void setTotalIncurredCost(BigDecimal totalIncurredCost) {
         this.totalIncurredCost = totalIncurredCost;
+    }
+
+    public Long getWorkOrderNoteMtsn() {
+        return workOrderNoteMtsn;
+    }
+
+    public void setWorkOrderNoteMtsn(Long workOrderNoteMtsn) {
+        this.workOrderNoteMtsn = workOrderNoteMtsn;
     }
 
     @Override

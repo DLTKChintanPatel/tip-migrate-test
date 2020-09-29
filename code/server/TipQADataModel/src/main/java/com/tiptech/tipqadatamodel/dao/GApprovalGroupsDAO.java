@@ -1,4 +1,4 @@
-// LINT_TAG 2B0B36D19FD59A96E83D4F8B274DF3D572A1424216CA00C08B8350FE424E4DE9
+// LINT_TAG ECB96FE227315CB0AA0AADE2139322A43573C5762E30E6FD5BEA88BC90FF648D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,12 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -25,6 +19,13 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -51,7 +52,13 @@ public class GApprovalGroupsDAO extends BaseDAO{
     }
     
     public GApprGroups getGApprovalGroups(List<String> businessUnitList, String approvalGroup, String rstatus) {
-        Session session = sessionFactory.getCurrentSession();
+        return getGApprovalGroups(null, businessUnitList, approvalGroup, rstatus);
+    }
+
+    public GApprGroups getGApprovalGroups(Session session, List<String> businessUnitList, String approvalGroup, String rstatus) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         Criteria cr = session.createCriteria(GApprGroups.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         if (StringUtils.isNotEmpty(rstatus)) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3FEAD803B9C9D05093673187EFA38C64232724798F270FEADCE8D6EBCF337B4
+// LINT_TAG 2BA216A775A0FDC4B1CA29F9FA3D1A80FFA25F04C7AC8C15A83DBF064C6C34F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -151,7 +151,7 @@ public class QueryService {
         for (LoginIdSecurityGroupDTO elem : secGroups) {
             secGroupPkList.add(elem.getAcIdSecGrpPk());
         }
-        List<QSavedQuery> tlist = queryDAO.getPrivateAndPublicQueries(userInfo.getLoginId(), req.getQueryType(), secGroupPkList);
+        List<QSavedQuery> tlist = queryDAO.getPrivateAndPublicQueries(userInfo.getLoginId(), req.getQueryType(), secGroupPkList, userInfo.getBusinessUnit());
 
         Collections.sort(tlist, new Comparator() {
             @Override
@@ -177,7 +177,7 @@ public class QueryService {
     }
 
     public QSavedQuery getUserDefaultQuery(String queryType) {
-        QSavedQuery temp = queryDAO.getDefaultQuery(userInfo.getLoginId(), queryType);
+        QSavedQuery temp = queryDAO.getDefaultQuery(userInfo.getLoginId(), queryType, userInfo.getBusinessUnit());
         return temp;
     }
 
@@ -185,7 +185,7 @@ public class QueryService {
         QuerySaveResponseDTO response = new QuerySaveResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         
-        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions(), req.getSavePublic());
+        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions(), req.getSavePublic(), userInfo.getBusinessUnit());
         List<QSavedQuerySecGrpRel> existingSecGroups = queryDAO.getActiveQSavedQuerySecGrpRelList(sq.getId());
         List<Long> updatedSecGroups = req.getSecurityGroups();
         if ("T".equals(req.getSavePublic())) {
@@ -679,6 +679,9 @@ public class QueryService {
         StringBuilder newCrit = new StringBuilder(200);
         newCrit.append(" ").append(isFirst ? "" : relation).append(" ");
         if ( newSelect == null ) {
+            if(template.contains("IS NULL") && value.size() > 0 && !value.contains("N/A")) {
+                template = template.replace("OR col IS NULL", "");
+            }
             template = template.replace("col", colName);
         } else {
             template = template.replace("col", newSelect.getDbField());

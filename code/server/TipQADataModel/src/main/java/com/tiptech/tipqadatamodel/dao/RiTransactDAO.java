@@ -1,4 +1,4 @@
-// LINT_TAG 3DBBEE266B1B81A0909EB90F21A6A4D51DBFCBC629BD1C82198030156414DEA0
+// LINT_TAG D9542DA8F7E54E028A0EC594E28AEAC7D794D9F9EB8CEB960614A01160A01FAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -254,6 +254,10 @@ public class RiTransactDAO extends BaseDAO {
 
     @Transactional
     public RiTransact getLastRiTransact(List<String> buList, List<String> partList, String serialNum) {
+        return getLastRiTransact(sessionFactory.getCurrentSession(), buList, partList, serialNum);
+    }
+
+    public RiTransact getLastRiTransact(Session session, List<String> buList, List<String> partList, String serialNum) {
         StringBuilder sb = new StringBuilder(256);
 
         sb.append("SELECT * \n");
@@ -263,8 +267,6 @@ public class RiTransactDAO extends BaseDAO {
         sb.append("AND BEGINNING_SN = :serialNum \n");
         sb.append("AND R_STATUS = 'A' \n");
         sb.append("ORDER BY DATE_TRANSACT DESC \n");
-
-        Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(RiTransact.class);
@@ -280,7 +282,6 @@ public class RiTransactDAO extends BaseDAO {
             response = qlist.get(0);
         }
         return response;
-
     }
     
     @Transactional

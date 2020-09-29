@@ -1,4 +1,4 @@
-// LINT_TAG 9215CAEE49ABB93AE8442A5A414AF5FD5D7851B03954B0D4402CC294F6635232
+// LINT_TAG 12E20A96CE0DC22CAB693C39B218870C7B7DD3F93B1B7D37B98E2D58A4C9B4B6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroupExt;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
+import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
@@ -332,9 +333,9 @@ public class SecurityDAO extends BaseDAO {
      */
     public MenuAccessDataDTO getMenuAccess(List securityGroupList, String businessUnit, List<String> modules, List<Long> gtsnGroup) {
         if (modules == null || modules.isEmpty()) {
-            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA", 
-                    "NC", "RI", "SFE", "SN", "MD", 
-                    "AC", "SPC", "TM","TCM"));
+            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA",
+                    "NC", "RI", "SFE", "SN", "MD",
+                    "AC", "SPC", "TM","TCM", "APQ"));
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
@@ -818,8 +819,12 @@ public class SecurityDAO extends BaseDAO {
         return gtPwadminList;
     }
 
-    //# Module Setup Methods Ends
     public List getAllowTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeSecurityTable, String allowDenyField, String allowTypeField) {
+        return getAllowTypes(businessUnit, businessUnitList, securityGroupList, typeField, typeSecurityTable, allowDenyField, allowTypeField, false);
+    }
+
+    //# Module Setup Methods Ends
+    public List getAllowTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeSecurityTable, String allowDenyField, String allowTypeField, boolean fromExt) {
         StringBuilder businessUnitListStr = new StringBuilder();
         for (int i = 0; i < businessUnitList.size(); i++) {
             businessUnitListStr.append(" '").append(businessUnitList.get(i)).append("'");
@@ -832,12 +837,23 @@ public class SecurityDAO extends BaseDAO {
         sqlStr.append(" from ").append(typeSecurityTable).append(" \n");
         sqlStr.append(" where BUSINESS_UNIT in (").append(businessUnitListStr).append(") \n");
         sqlStr.append(" and SECURITY_GROUP in ( \n");
-        sqlStr.append("     select SECURITY_GROUP \n");
-        sqlStr.append("     from AC_SECURITY_GROUP \n");
-        sqlStr.append("     where (").append(allowDenyField).append(" = 'A') \n");
-        sqlStr.append("     and ( \n");
-        sqlStr.append("         (R_STATUS = 'A') \n");
-        sqlStr.append("         and (BUSINESS_UNIT = :BUSINESS_UNIT) \n");
+        if (fromExt) {
+            sqlStr.append("     select A.SECURITY_GROUP \n");
+            sqlStr.append("     from AC_SECURITY_GROUP A \n");
+            sqlStr.append("     LEFT JOIN AC_SECURITY_GROUP_EXT B ON A.AC_SECURITY_GROUP_PK = B.AC_SECURITY_GROUP_PK \n");
+            sqlStr.append("     where (B.").append(allowDenyField).append(" = 'A') \n");
+            sqlStr.append("     and ( \n");
+            sqlStr.append("         (A.R_STATUS = 'A') \n");
+            sqlStr.append("         and (A.BUSINESS_UNIT = :BUSINESS_UNIT) \n");
+        } else {
+            sqlStr.append("     select SECURITY_GROUP \n");
+            sqlStr.append("     from AC_SECURITY_GROUP \n");
+            sqlStr.append("     where (").append(allowDenyField).append(" = 'A') \n");
+            sqlStr.append("     and ( \n");
+            sqlStr.append("         (R_STATUS = 'A') \n");
+            sqlStr.append("         and (BUSINESS_UNIT = :BUSINESS_UNIT) \n");
+        }
+
         //Build up block of SQL based on securityGroupList:
         StringBuilder securityBlock = new StringBuilder();
         securityBlock.append("         and (");
@@ -866,6 +882,10 @@ public class SecurityDAO extends BaseDAO {
     }
 
     public List getDenyTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeTable, String securityField, String securityTable, String allowField, String allowDenyField) {
+        return getDenyTypes(businessUnit, businessUnitList, securityGroupList, typeField, typeTable, securityField, securityTable, allowField, allowDenyField, false);
+    }
+
+    public List getDenyTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeTable, String securityField, String securityTable, String allowField, String allowDenyField, boolean fromExt) {
         StringBuilder businessUnitListStr = new StringBuilder();
         for (int i = 0; i < businessUnitList.size(); i++) {
             businessUnitListStr.append(" '").append(businessUnitList.get(i)).append("'");
@@ -889,15 +909,29 @@ public class SecurityDAO extends BaseDAO {
             securityBlock.append(" and (").append(allowField).append("= 'F')\n");
             securityBlock.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)\n");
             securityBlock.append(" and SECURITY_GROUP in (\n");
-            securityBlock.append("     select SECURITY_GROUP\n");
-            securityBlock.append("     from AC_SECURITY_GROUP\n");
-            securityBlock.append("     where (").append(allowDenyField).append("='D')\n");
-            securityBlock.append("     and (BUSINESS_UNIT = :BUSINESS_UNIT)))\n");
-            securityBlock.append("     and 'D' in (\n");
-            securityBlock.append("         select ").append(allowDenyField).append("\n");
-            securityBlock.append("         from AC_SECURITY_GROUP\n");
-            securityBlock.append("         where (SECURITY_GROUP = '").append(securityGroup).append("')\n");
-            securityBlock.append("         and BUSINESS_UNIT = :BUSINESS_UNIT)");
+            if (fromExt) {
+                securityBlock.append("     select B.SECURITY_GROUP\n");
+                securityBlock.append("     from AC_SECURITY_GROUP B\n");
+                securityBlock.append("     LEFT JOIN AC_SECURITY_GROUP_EXT A ON A.AC_SECURITY_GROUP_PK = B.AC_SECURITY_GROUP_PK\n");
+                securityBlock.append("     where (A.").append(allowDenyField).append("='D')\n");
+                securityBlock.append("     and (B.BUSINESS_UNIT = :BUSINESS_UNIT)))\n");
+                securityBlock.append("     and 'D' in (\n");
+                securityBlock.append("         select A.").append(allowDenyField).append("\n");
+                securityBlock.append("         from AC_SECURITY_GROUP_EXT A\n");
+                securityBlock.append("         LEFT JOIN AC_SECURITY_GROUP B ON A.AC_SECURITY_GROUP_PK = B.AC_SECURITY_GROUP_PK\n");
+                securityBlock.append("         where (B.SECURITY_GROUP = '").append(securityGroup).append("')\n");
+                securityBlock.append("         and B.BUSINESS_UNIT = :BUSINESS_UNIT)");
+            } else {
+                securityBlock.append("     select SECURITY_GROUP\n");
+                securityBlock.append("     from AC_SECURITY_GROUP\n");
+                securityBlock.append("     where (").append(allowDenyField).append("='D')\n");
+                securityBlock.append("     and (BUSINESS_UNIT = :BUSINESS_UNIT)))\n");
+                securityBlock.append("     and 'D' in (\n");
+                securityBlock.append("         select ").append(allowDenyField).append("\n");
+                securityBlock.append("         from AC_SECURITY_GROUP\n");
+                securityBlock.append("         where (SECURITY_GROUP = '").append(securityGroup).append("')\n");
+                securityBlock.append("         and BUSINESS_UNIT = :BUSINESS_UNIT)");
+            }
             if (i < securityGroupList.size() - 1) {
                 securityBlock.append("      or ");
             }
@@ -1056,6 +1090,38 @@ public class SecurityDAO extends BaseDAO {
         temp.removeAll(userNCTypesEditList);//Remove duplicate entries.
         userNCTypesEditList.addAll(temp);//Join lists together.
         return userNCTypesEditList;
+    }
+
+    public List getUserAPQTypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userAPQTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "APQ_TYPE", "G_SEC_TO_APQ_TYPE", "ALLOW_DENY_APQ_TYPE", "ALLOW_VIEW", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "APQ_TYPE_HIST", "APQ_TYPE", "G_SEC_TO_APQ_TYPE", "ALLOW_VIEW", "ALLOW_DENY_APQ_TYPE", true);
+        temp.removeAll(userAPQTypesViewList);
+        userAPQTypesViewList.addAll(temp);
+        return userAPQTypesViewList;
+    }
+
+    public List getUserAPQTypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userAPQTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "APQ_TYPE", "G_SEC_TO_APQ_TYPE", "ALLOW_DENY_APQ_TYPE", "ALLOW_CREATE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "APQ_TYPE_HIST", "APQ_TYPE", "G_SEC_TO_APQ_TYPE", "ALLOW_CREATE", "ALLOW_DENY_APQ_TYPE", true);
+        temp.removeAll(userAPQTypesCreateList);
+        userAPQTypesCreateList.addAll(temp);
+        return userAPQTypesCreateList;
+    }
+
+    public List getUserAPQTypesEdit(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userAPQTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "APQ_TYPE", "G_SEC_TO_APQ_TYPE", "ALLOW_DENY_APQ_TYPE", "ALLOW_EDIT", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "APQ_TYPE_HIST", "APQ_TYPE", "G_SEC_TO_APQ_TYPE", "ALLOW_EDIT", "ALLOW_DENY_APQ_TYPE", true);
+        temp.removeAll(userAPQTypesEditList);
+        userAPQTypesEditList.addAll(temp);
+        return userAPQTypesEditList;
+    }
+
+    public List getUserAPQTypesClose(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userAPQTypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "APQ_TYPE", "G_SEC_TO_APQ_TYPE", "ALLOW_DENY_APQ_TYPE", "ALLOW_CLOSE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "APQ_TYPE_HIST", "APQ_TYPE", "G_SEC_TO_APQ_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_APQ_TYPE", true);
+        temp.removeAll(userAPQTypesCloseList);
+        userAPQTypesCloseList.addAll(temp);
+        return userAPQTypesCloseList;
     }
 
     public List<GridConfigAccessDTO> getGridConfigPermission(String loginId, String businessUnit) {
@@ -1353,6 +1419,7 @@ public class SecurityDAO extends BaseDAO {
         modulePropertyMap.put("tmTrace", "TM");
         modulePropertyMap.put("mdAccess", "MD");
         modulePropertyMap.put("tcmAccess", "TCM");
+        modulePropertyMap.put("apqAccess", "APQ");
 
         return modulePropertyMap;
     }
@@ -1429,5 +1496,12 @@ public class SecurityDAO extends BaseDAO {
         } else {
             return null;
         }
+    }
+
+    public ApqPwadmin getAdvProductQualityModuleData(String securityGroup, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(ApqPwadmin.class, conditions);
     }
 }

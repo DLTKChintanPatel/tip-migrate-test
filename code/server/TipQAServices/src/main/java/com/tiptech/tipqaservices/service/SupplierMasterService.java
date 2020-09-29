@@ -1,4 +1,4 @@
-// LINT_TAG F10662000A0770A7A9E9954FF4ED4F2428FC76862C5A76808876A5E4AE16A385
+// LINT_TAG 2B8B13F5CBE850450B92D09EE8AFAC9B35F1DD79408E0630D017071F5AE6376A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1497,7 +1497,7 @@ public class SupplierMasterService {
         //get record from G_HOST_VENDOR_PART_STATUS for associated supplier, siteCode, part Number, BU and Host organization
         //create new record in G_HOST_VENDOR_PART_STATUS if doesn't exist
         //If record already exist than updateRelation TRANSTAT = 'R'
-
+        GVendor vendor = gVendorDAO.getGVendor(partStatus.getSupplierNumber(), partStatus.getBusinessUnit());
         GHostVendorPartStatus gHostVendorPartStatus = srPartNumberStatusDAO.getGHostVendorPartStatus( partStatus.getSupplierNumber(), partStatus.getPartNumber(), partStatus.getBusinessUnit(), partStatus.getSiteCode(), partStatus.getHostOrganization() );
         if ( gHostVendorPartStatus == null ) {
             gHostVendorPartStatus = new GHostVendorPartStatus();
@@ -1510,6 +1510,7 @@ public class SupplierMasterService {
         BeanUtils.copyProperties( partStatus, gHostVendorPartStatus );
         gHostVendorPartStatus.setHostOrganizationAsl( partStatus.getHostOrganization() );
         gHostVendorPartStatus.setHostOrganizationPart( partStatus.getHostOrganization() );
+        gHostVendorPartStatus.setHostOrganizationVendor(vendor.getHostOrganization());
         if ( isDeleting ) {
             gHostVendorPartStatus.setTransType( "D" );
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG DCEABDBCA5E9FD2A80CF8F3032A8730BD1E70A4F131BA97A5C2D9F85B29E472E
+// LINT_TAG 5B21417450599C4A98118DFC055DA729C540215BA4FC55415257A33AB558FC06
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -159,7 +159,7 @@ public class GTaskPlanTemplateService {
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";
         }
-        List<GTaskPlanTemplateUpper> result = gTaskPlanTemplateDAO.getGTaskPlanTemplateUpperList(req.getTemplateName(), req.getTemplateDesc(), req.getAppliesToDM(), rstat, buList);
+        List<GTaskPlanTemplateUpper> result = gTaskPlanTemplateDAO.getGTaskPlanTemplateUpperList(req.getTemplateName(), req.getTemplateDesc(), req.getAppliesToDM(), req.getAppliesToAPQ(), rstat, buList);
         response.setGtaskPlanTemplateUpper(result);
         return response;
     }
@@ -213,7 +213,7 @@ public class GTaskPlanTemplateService {
                     response.setMessage("INVALID_TASK_CODE");
                     continue;
                 } else {
-                    currentTaskCode = gTaskPlanTemplateDAO.getUniqueGTaskCode(lowerRecord.getTaskCode(), buList);
+                    currentTaskCode = gTaskPlanTemplateDAO.getUniqueGTaskCode(lowerRecord.getTaskCode(), buList, req.getAppliesTo());
                     if(currentTaskCode == null) {
                         response.setMessage("INVALID_TASK_CODE");
                         continue;
@@ -224,9 +224,11 @@ public class GTaskPlanTemplateService {
                         lowerRecord.getTemplateULSN(), lowerRecord.getTaskCode(), buList);
                 if((req.isIsNew() || req.isMultipleInsert()) && duplicateLower != null) {
                     response.setIsDuplicate(true);
+                    response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
                     continue;
                 } else if ((!(req.isIsNew() || req.isMultipleInsert())) && lowerRecord.getTemplateLLSN() != duplicateLower.getTemplateLLSN()) {
                     response.setIsDuplicate(true);
+                    response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
                     continue;
                 }
                 if(!isNullorEmpty(lowerRecord.getAssignTo())){

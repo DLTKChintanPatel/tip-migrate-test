@@ -75,6 +75,9 @@ Contributor(s):
     <property name="savePublic" type="string">
       <column length="1" name="SAVE_PUBLIC" not-null="true" default="'F'"/>
     </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT"/>
+    </property>
   </class>
 
   <database-object>

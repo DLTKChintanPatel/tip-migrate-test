@@ -1,4 +1,4 @@
-// LINT_TAG FA3A6A8D187227BA49753F494BA24A10CED6309BFF8A3281C4CE134A5B1F240B
+// LINT_TAG B840A89B989F536E3565F02AD8FF88F72B2A63CF8613C250CAAA9BB7BB5C3A2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ public class GTaskPlanTemplateUpper extends DomainBase {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
+     private String appliesToAPQ;
      private List<GTaskPlanTemplateLower> gtaskPlanTemplateLower;
 
     public GTaskPlanTemplateUpper() {
@@ -51,6 +52,17 @@ public class GTaskPlanTemplateUpper extends DomainBase {
        this.businessUnit = businessUnit;
        this.appliesToDM = appliesToDM;
        this.gtaskPlanTemplateLower = gtaskPlanTemplateLower;
+    }
+
+    public GTaskPlanTemplateUpper(long templateULSN, String templateName, String templateDesc, String RStatus, String businessUnit, String appliesToDM, String appliesToAPQ, List<GTaskPlanTemplateLower> gtaskPlanTemplateLower) {
+        this.templateULSN = templateULSN;
+        this.templateName = templateName;
+        this.templateDesc = templateDesc;
+        this.RStatus = RStatus;
+        this.businessUnit = businessUnit;
+        this.appliesToDM = appliesToDM;
+        this.appliesToAPQ = appliesToAPQ;
+        this.gtaskPlanTemplateLower = gtaskPlanTemplateLower;
     }
 
     public long getTemplateULSN() {
@@ -126,5 +138,12 @@ public class GTaskPlanTemplateUpper extends DomainBase {
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
     }
-    
+
+    public String getAppliesToAPQ() {
+        return appliesToAPQ;
+    }
+
+    public void setAppliesToAPQ(String appliesToAPQ) {
+        this.appliesToAPQ = appliesToAPQ;
+    }
 }

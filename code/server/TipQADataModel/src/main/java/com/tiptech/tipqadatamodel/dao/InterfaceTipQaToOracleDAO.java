@@ -1,4 +1,4 @@
-// LINT_TAG 1AA99CC7A2420BE79476B1D916D351842FC884C52255E176FF3B1B39419E49B0
+// LINT_TAG 7D794FE8555D3A89E42C979C9360A555D2359CBCAA5B5E8E2DA99B74C09CD17E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -511,7 +511,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             }
                             StringBuilder aslSql = new StringBuilder();
                             aslSql.append("SELECT STATUS_ID FROM TIPQA_ASL_STATUSES_V ");
-                            aslSql.append("WHERE UPPER(STATUS) = UPPER(:supplierStatus) ");
+                            aslSql.append("WHERE STATUS = :supplierStatus ");
 
                             SQLQuery aslQuery = session.createSQLQuery(aslSql.toString());
                             aslQuery.setParameter("supplierStatus", status.getSupplierStatus());
@@ -754,18 +754,34 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             tx = session.beginTransaction();
                             tx.setTimeout(1000);
                             now = dateUtils.getDateTime();
-                            String orgIdForAsl = null;
-                            String orgIdKey = null;
+                            Long orgIdForAsl = null;
+                            Long orgIdKey = null;
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "ASL OUT ID: " + status.getGHostVendorPartStatusPk(), logs);
                             if (status.getHostOrganizationAsl() != null && !status.getHostOrganizationAsl().isEmpty()) {
-                                orgIdForAsl = status.getHostOrganizationAsl();
+                                //orgIdForAsl = status.getHostOrganizationAsl();
+                                StringBuilder hostAslSql = new StringBuilder();
+                                hostAslSql.append("SELECT ORGANIZATION_ID FROM TIPQA_ORG_DEFINITIONS_V  ");
+                                hostAslSql.append("WHERE 1=1 AND ORGANIZATION_CODE = :orgCode ");
+
+                                SQLQuery hostAslQuery = session.createSQLQuery(hostAslSql.toString());
+                                hostAslQuery.setParameter("orgCode", status.getHostOrganizationAsl());
+
+                                orgIdForAsl = ((BigDecimal) hostAslQuery.uniqueResult()).longValue();
                             }
                             if (status.getHostOrganizationPart() != null && !status.getHostOrganizationPart().isEmpty()) {
-                                orgIdKey = status.getHostOrganizationPart();
+                                //orgIdKey = status.getHostOrganizationPart();
+                                StringBuilder hostPartSql = new StringBuilder();
+                                hostPartSql.append("SELECT ORGANIZATION_ID FROM TIPQA_ORG_DEFINITIONS_V  ");
+                                hostPartSql.append("WHERE 1=1 AND ORGANIZATION_CODE = :orgCode ");
+
+                                SQLQuery hostPartQuery = session.createSQLQuery(hostPartSql.toString());
+                                hostPartQuery.setParameter("orgCode", status.getHostOrganizationPart());
+
+                                orgIdKey = ((BigDecimal) hostPartQuery.uniqueResult()).longValue();
                             }
                             StringBuilder aslSql = new StringBuilder();
                             aslSql.append("SELECT STATUS_ID FROM TIPQA_ASL_STATUSES_V ");
-                            aslSql.append("WHERE UPPER(STATUS) = UPPER(:supplierStatus) ");
+                            aslSql.append("WHERE STATUS = :supplierStatus ");
 
                             SQLQuery aslQuery = session.createSQLQuery(aslSql.toString());
                             aslQuery.setParameter("supplierStatus", status.getSupplierStatus());
@@ -820,7 +836,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             if (buObject.getHostOrganizationAslEnabled().equals("T") && hostOrgDefaultInOrgId) {
                                 usingOrgId = -1L;
                             } else if (buObject.getHostOrganizationAslEnabled().equals("T") && !hostOrgDefaultInOrgId) {
-                                usingOrgId = Long.parseLong(orgIdForAsl);
+                                usingOrgId = orgIdForAsl;
                             } else if (!buObject.getHostOrganizationAslEnabled().equals("T")) {
                                 usingOrgId = -1L;
                             }
@@ -881,7 +897,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 SQLQuery gettingIdQuery = session.createSQLQuery(gettingIdSql.toString());
                                 newAslId = gettingIdQuery.uniqueResult();
                                 insertIntoQuery.setParameter("aslId", Long.parseLong(newAslId.toString()));
-                                insertIntoQuery.setParameter("owningOrganizationId", Long.parseLong(orgIdForAsl));
+                                insertIntoQuery.setParameter("owningOrganizationId", orgIdForAsl);
                                 insertIntoQuery.setParameter("usingOrganizationId", usingOrgId);
                                 insertIntoQuery.setParameter("vendorBusinessType", "DIRECT");
                                 insertIntoQuery.setParameter("creationDate", now);
@@ -909,7 +925,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                                 newAslId = aslId;
                                 updateQuery.setParameter("aslId", Long.parseLong(aslId.toString()));
-                                updateQuery.setParameter("owningOrganizationId", Long.parseLong(orgIdForAsl));
+                                updateQuery.setParameter("owningOrganizationId", orgIdForAsl);
                                 updateQuery.setParameter("usingOrganizationId", usingOrgId);
                                 updateQuery.setParameter("vendorBusinessType", "DIRECT");
                                 updateQuery.setParameter("creationDate", now);
@@ -2812,26 +2828,25 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             if (notNull(gHostTransDeliver.getInterfaceTransactionId())) {
                 interfaceTransactionId = gHostTransDeliver.getInterfaceTransactionId().longValue();
             }
+            if(interfaceTransactionId != null) {
+                sql.append(" SELECT TRANSACTION_ID ");
+                sql.append(" FROM APPS.RCV_TRANSACTIONS ");
+                sql.append(" WHERE INTERFACE_TRANSACTION_ID = ");
+                addSqlValue(sql, interfaceTransactionId, false);
 
-            sql.append(" SELECT TRANSACTION_ID ");
-            sql.append(" FROM APPS.RCV_TRANSACTIONS ");
-            sql.append(" WHERE INTERFACE_TRANSACTION_ID = ");
-            addSqlValue(sql, interfaceTransactionId, false);
+                SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
+                List<Object> queryResult = sqlQuery.list();
 
-            SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
-            List<Object> queryResult = sqlQuery.list();
-
-            if (queryResult != null && !queryResult.isEmpty()) {
-                Number result = (Number) queryResult.get(0);
-                response = result.longValue();
+                if (queryResult != null && !queryResult.isEmpty()) {
+                    Number result = (Number) queryResult.get(0);
+                    response = result.longValue();
+                }
             }
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.getTransactionIdForCorrections Exception[2120] ", e);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
-        } finally {
-
         }
         return response;
     }

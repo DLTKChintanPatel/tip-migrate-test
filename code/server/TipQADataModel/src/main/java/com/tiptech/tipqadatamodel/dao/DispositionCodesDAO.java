@@ -1,4 +1,4 @@
-// LINT_TAG 7B9EED44942531E02483E8C587F9643E7D9F480EAA48600B4E4B433628C66BD2
+// LINT_TAG 681D27E08CABFC1A545CB995A982933D16F0E0AA072D3C7AA3C747AEC142B703
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,16 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import static com.tiptech.tipqadatamodel.dao.NonconformanceListDAO.logger;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GSecToDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 import org.apache.logging.log4j.Level;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -30,6 +25,13 @@ import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import static com.tiptech.tipqadatamodel.dao.NonconformanceListDAO.logger;
 
 /**
  *
@@ -179,7 +181,10 @@ public class DispositionCodesDAO {
     }
     
     public List<GDispCodes> getDispositionCodeList(List<String> businessUnits, List<String> mrpList) {
-        Session session = sessionFactory.getCurrentSession();
+        return getDispositionCodeList(sessionFactory.getCurrentSession(), businessUnits, mrpList);
+    }
+
+    public List<GDispCodes> getDispositionCodeList(Session session, List<String> businessUnits, List<String> mrpList) {
         Criteria cr = session.createCriteria( GDispCodes.class );
         cr.add( Restrictions.in( "businessUnit", businessUnits ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );

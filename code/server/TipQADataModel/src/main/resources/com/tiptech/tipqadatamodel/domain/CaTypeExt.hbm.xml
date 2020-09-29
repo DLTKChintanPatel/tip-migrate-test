@@ -65,6 +65,16 @@
                 <comment>To validate owner with values.</comment>
             </column>
         </property>
+        <property name="dfltEffectivenessDays" type="java.lang.Long">
+            <column name="DFLT_EFFECTIVENESS_DAYS" precision="10" scale="0">
+                <comment>Dflt Effectiveness Days : It Holds number of days that will be added with current date to define next escalation date</comment>
+            </column>
+        </property>
+        <property name="useDateEffectivenessDue" type="string">
+            <column length="1" name="USE_DATE_EFFECTIVENSS_DUE">
+                <comment>It defines whether it will use effectiveness due or not.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

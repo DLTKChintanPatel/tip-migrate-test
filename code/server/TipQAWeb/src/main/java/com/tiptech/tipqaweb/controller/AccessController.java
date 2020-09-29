@@ -1,9 +1,11 @@
-// LINT_TAG 4F9FA413510599038765616692EDC9A6178150AF707B43D0E3A265361A553B63
+// LINT_TAG 926481EA24C29419F24EDE8D1734769FD8E074FE4CD35D52CB85395F99FBF26B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AmPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqPwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
@@ -186,6 +188,9 @@ public class AccessController {
                     break;
                 case "MD":
                     response = accessService.getMasterDataModuleData(request);
+                    break;
+                case "APQ":
+                    response = accessService.getAdvProductQualityModuleData(request);
                     break;
                 default:
                     break;
@@ -625,5 +630,18 @@ public class AccessController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "/saveOrUpdateAdvProductQualityModule", method = RequestMethod.PUT)
+    public ApqPwAdminResponseDTO saveOrUpdateAdvProductQualityModule(@RequestBody ApqPwAdminRequestDTO request) {
+        ApqPwAdminResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateAdvProductQualityModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 54A5C39CCC24B64C5F5D32A18E22408B5B2EB746646CEA287E38D26593384C2
+// LINT_TAG 1AD9D83C55363572B33E452882AAB05C0DD6FEB18C4AF2ACC6AB7D88449A3003
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -715,7 +715,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
             sql.append("G_ITEM_MASTER.COUNTRY_CODE, \n");
             sql.append("CORRECT.OWNER, \n");
-            sql.append("CORRECT.PROCESS_DATE_APPR \n");
+            sql.append("CORRECT.PROCESS_DATE_APPR, \n");
+            sql.append(" CORRECT.DATE_EFFECTIVENESS_DUE ");
 
             // handle selection additions here
             for(SelectDTO s : selects) {
@@ -951,6 +952,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setCountryCode((String) item[138]);
                 ca.setOwner((String) item[139]);
                 ca.setProcessDateAppr((Date) item[140]);
+                ca.setDateEffectivenessDue((Date) item[141]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
@@ -1038,6 +1040,16 @@ public class CorrectiveActionDAO extends BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+
+    public List<CorrectHist> getCorrectHistList(long casn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CorrectHist.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("casn", casn));
+        ca.addOrder(Order.desc("revision"));
+        List<CorrectHist> correctHistList = (List<CorrectHist>) ca.list();
+        return correctHistList;
     }
 
     public List<CalineD> getCalineDList(long casn, String businessUnit){

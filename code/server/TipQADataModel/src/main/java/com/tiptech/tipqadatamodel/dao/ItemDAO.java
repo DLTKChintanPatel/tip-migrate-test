@@ -1,4 +1,4 @@
-// LINT_TAG 2DA38A2A5DB66C9ED9DBBE9F9D38E11B4F14FA5C6EE9ABD62541086012C27411
+// LINT_TAG A61D388BAAB05EF87904943ACF614399A779A62D5E209E4063EFCBE2ABF5B84C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
@@ -247,6 +248,36 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("ulsn", ulsn));
         cr.add(Restrictions.eq("ulRev", ulRev));
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
+        return snUpperLevel;
+    }
+
+
+    @Transactional
+    public List<SnUpperLevel> getSnUpperLevel( ConfigHistReportRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.in("businessUnit", req.getBusinessUnit()));
+        cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!isNullorEmpty(req.getSerialNumber())) {
+            cr.add(Restrictions.eq("ulSerialNumber", req.getSerialNumber()));
+        }
+        cr.add(Restrictions.eq("ulPartNumber", req.getPartNumber()));
+        if("byTrace".equals(req.getReportType())){
+            if(!isNullorEmpty(req.getHeatCode())) {
+                cr.add(Restrictions.eq("heatCode", req.getHeatCode()));
+            }
+            if(!isNullorEmpty(req.getTraceCode())) {
+                cr.add(Restrictions.eq("traceCode", req.getTraceCode()));
+            }
+            if(!isNullorEmpty(req.getLotCode())) {
+                cr.add(Restrictions.eq("lotCode", req.getLotCode()));
+            }
+            if(!isNullorEmpty(req.getDateCode())) {
+                cr.add(Restrictions.eq("dateCode", req.getDateCode()));
+            }
+        }
+        List<SnUpperLevel> snUpperLevel = cr.list();
         return snUpperLevel;
     }
     
@@ -1103,12 +1134,17 @@ public class ItemDAO extends BaseDAO {
         return result;
     }
 
+    @Transactional
     public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount) {
-        return findPartNumberList(buList, request, maxRecordCount, null);
+        return findPartNumberList(buList, request, maxRecordCount, null, sessionFactory.getCurrentSession());
     }
 
     @Transactional
     public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, String restrictSupplier) {
+        return findPartNumberList(buList, request, maxRecordCount, restrictSupplier, sessionFactory.getCurrentSession());
+    }
+
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, String restrictSupplier, Session session) {
         String partNumber = request.getPartNumber();
         if(request.isIsTypeAhead()){
             partNumber = partNumber + "%";  //When using with auto complete text box
@@ -1118,7 +1154,6 @@ public class ItemDAO extends BaseDAO {
         String routeCode = request.getRouteCode();
         String altMfgPart = request.getAltMfgPart();
         
-        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GItemMaster.class);
         cr.add(Restrictions.in("businessUnit", buList));
 //        if (!isNullorEmpty(restrictSupplier)) {

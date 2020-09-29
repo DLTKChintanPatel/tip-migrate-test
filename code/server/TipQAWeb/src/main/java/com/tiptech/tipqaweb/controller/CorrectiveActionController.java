@@ -1,4 +1,4 @@
-// LINT_TAG 7CA7AE481B309B6E33506B4F5270692B784F8A0EA20B255A877FE8919A6FBEC1
+// LINT_TAG 485D7E89CFB4B05F974D4038B4457B8C2C05959E5336958715A74847C557F726
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,6 +109,8 @@ import com.tiptech.tipqaservices.dto.CaVoidDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
 import com.tiptech.tipqaservices.dto.CalineClsListDTO;
 import com.tiptech.tipqaservices.dto.CalineDListDTO;
+import com.tiptech.tipqaservices.dto.CorrectHistListRequestDTO;
+import com.tiptech.tipqaservices.dto.CorrectHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
@@ -431,6 +433,23 @@ public class CorrectiveActionController {
             }
         } catch (Exception e) {
             response = new CalineDListDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ca/getCorrectHistList", method = RequestMethod.PUT)
+    public @ResponseBody
+    CorrectHistListResponseDTO getCorrectHistList(@RequestBody CorrectHistListRequestDTO req) {
+        CorrectHistListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCorrectHistList(req);
+            }
+        } catch (Exception e) {
+            response = new CorrectHistListResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());

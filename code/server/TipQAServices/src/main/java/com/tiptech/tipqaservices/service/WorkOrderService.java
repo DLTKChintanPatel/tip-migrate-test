@@ -1,4 +1,4 @@
-// LINT_TAG 2D844CCAD1F521A7517DD1A0F6FAD1F6E0B27AB603F7BB026133502579B53ADA
+// LINT_TAG C6CE79333C495FC16689F94517515C27BA0E262DD8B50B0C4C61C006CB825F50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,10 +128,13 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.servlet.ServletContext;
 import java.io.File;
@@ -244,6 +247,9 @@ public class WorkOrderService {
 
     @Autowired
     private SerialNumberRangeService serialNumberRangeService;
+
+    @Autowired
+    private SessionFactory sessionFactory;
 
 //    @Autowired
 //    private ShopFloorDAO shopFloorDAO;
@@ -449,14 +455,16 @@ public class WorkOrderService {
 
     }
 
+    @Transactional
     public GetGSerialAssignRecordsResponseDTO getGSerialAssignRecords(GetGSerialAssignRecordsRequestDTO request) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
         GetGSerialAssignRecordsResponseDTO response = new GetGSerialAssignRecordsResponseDTO();
-        List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(request.getWorkOrder(), request.getBusinessUnit());
+        List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(session, request.getWorkOrder(), request.getBusinessUnit());
         if(!gSerialAssignList.isEmpty()) {
             String partNumber = gSerialAssignList.get(0).getPartNumber();
             List<String> assignedSerials = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
             //Get serials which are dispositioned to scrap or distroyed
-            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, request.getBusinessUnit(), assignedSerials );
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( session, partNumber, request.getBusinessUnit(), assignedSerials );
             for(String serialNuber : serialWithFailedDisposition.getSerialList()) {
                 for(GSerialAssign serialAssignObj : gSerialAssignList) {
                     if(serialAssignObj.getSerialnum().equals(serialNuber) ) {

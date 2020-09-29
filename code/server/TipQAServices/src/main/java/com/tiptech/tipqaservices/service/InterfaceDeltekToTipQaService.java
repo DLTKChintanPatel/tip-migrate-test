@@ -1,4 +1,4 @@
-// LINT_TAG AF10686479BFF76AB2FE69930F4AAEC4D8C50C8E73CF1770DE93AF7897CD89DF
+// LINT_TAG FEBD4139F3539EC7ECB3D9F53DDBDFA7466C524C1EA21DC14BE3A7069CC4FE62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -197,6 +197,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Autowired
     private StgAltItemDAO stgAltItemDAO;
+
+    @Autowired
+    private MemoService memoService;
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
@@ -595,7 +598,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return this.processAgentWorkOrder(agentInfo, logId, null);
     }
 
-    private void populateWorkOrderFromView(StgWorkOrder stgWorkOrder, Object[] queryResult) {
+    private void populateWorkOrderFromView(StgWorkOrder stgWorkOrder, Object[] queryResult, String businessUnit) {
         stgWorkOrder.setWorkOrder(Objects.toString(queryResult[0], null));
         stgWorkOrder.setPartNumber(Objects.toString(queryResult[1], null));
         stgWorkOrder.setOrderQty((BigDecimal) queryResult[2]);
@@ -612,10 +615,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrder.setWorkOrderStatus(StringHelper.getStringValueFromQueryResult(queryResult[17], "REL"));
         stgWorkOrder.setWarehouse(Objects.toString(queryResult[23], null));
         stgWorkOrder.setWorkOrderType(StringHelper.getStringValueFromQueryResult(queryResult[25], "P"));
-
+        stgWorkOrder.setWorkOrderNoteMtsn(memoService.saveMemo("G", businessUnit, Objects.toString(queryResult[26], null), 0L));
     }
-
-
 
     public Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent
             throws Exception {
@@ -660,7 +661,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     for (Object[] queryResult : hostWorkOrders) {
                         hostRecordDate = (Date) queryResult[9];
                         StgWorkOrder stgWorkOrder = new StgWorkOrder();
-                        populateWorkOrderFromView(stgWorkOrder, queryResult);
+                        populateWorkOrderFromView(stgWorkOrder, queryResult, agentInfo.getBusinessUnit());
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "WorkOrder record: " + stgWorkOrder.getWorkOrder(), logs);
                         stgWorkOrder.generateDefaultValues(agentInfo);

@@ -1,4 +1,4 @@
-// LINT_TAG 82B27CFD76A47D198BF77360687E3288653CD819A25A6DFA09160C0B48980F1F
+// LINT_TAG BBBDFC031A28B5FC611446B192C961C35E59A3316670EBEEB12B9A64767F63A8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -94,6 +94,8 @@ public class NonconformanceListService {
         String stepOrder = request.getStepOrder();
         String subStepOrder = request.getSubStepOrder();
         String partNum = request.getPartNum();
+        String ncStatus = request.getNcStatus();
+        boolean showLimitedRecord = request.isShowLimitedRecord();
         List<String> serialsList = request.getSerialsList();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) {
@@ -137,7 +139,8 @@ public class NonconformanceListService {
         }
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
 //        response.setNonconformanceList(nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum));
-        List<NonconformanceListDTO> nonconformanceTempList = nonconformanceListDAO.getNonconformanceList(atRework, businessUnits, serials, orderNum, operation, stepOrder, subStepOrder, partNum);
+        List<NonconformanceListDTO> nonconformanceTempList = nonconformanceListDAO.getNonconformanceList(atRework, businessUnits,
+                serials, orderNum, operation, stepOrder, subStepOrder, partNum, ncStatus, showLimitedRecord);
         List<NonconformanceListDTO> nonconformanceList = new ArrayList();
         for(NonconformanceListDTO nonconformanceItem: nonconformanceTempList){
             if (!exportLicenseSvc.exportRestricted(nonconformanceItem.getNcPn(), "", false)) {

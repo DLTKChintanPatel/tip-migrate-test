@@ -1,4 +1,4 @@
-// LINT_TAG 981616459E55E88332BF955DAB746DFC59C81EFB547B67AA3BB26BB2B89CA1AD
+// LINT_TAG EE7EEA821CBC3C89C13533F826F0AF83A853C2DE54EAE307A96B3983D37F24D1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -233,7 +233,7 @@ public class SerialNumberRangeService {
             }
         }
         if (isSuccessful && req.getQuantity() >= 0 && serials.size() + req.getPreexistSerialNumbers().size() > req.getQuantity()) {
-            errMessage = "TOO_MANY_SERIALS";
+            errMessage = "SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY";
             messageCode = 0;
             messageText = errMessage;
             isSuccessful = false;

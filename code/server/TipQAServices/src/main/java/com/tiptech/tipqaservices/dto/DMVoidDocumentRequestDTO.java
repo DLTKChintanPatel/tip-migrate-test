@@ -1,4 +1,4 @@
-// LINT_TAG 55CEF600B750596BC6350CECE179D0D118F486D880A34273CE055490117ECFD1
+// LINT_TAG 806118D735FD078B1D244E8A3DEE0AD8DD0450A78612ACAABE2008AE7E65FA64
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.DmDocument;
@@ -8,6 +8,7 @@ public class DMVoidDocumentRequestDTO extends BaseRequestDTO {
 
     private DmDocument dmDocument;
     private String commentText;
+    private Long attachmentGrp;
 
     public DMVoidDocumentRequestDTO() {
     }
@@ -27,5 +28,14 @@ public class DMVoidDocumentRequestDTO extends BaseRequestDTO {
     public void setCommentText(String commentText) {
         this.commentText = commentText;
     }
+
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
 
 }
