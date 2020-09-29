@@ -9188,6 +9188,18 @@ class DataService {
         return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
     }
 
+    getApqProcessReportList(params) {
+        return this.doPut('apq/getApqProcessReportList', params);
+    }
+
+    updateSaveApqProcessReportRecord(params) {
+        return this.doPut('apq/updateSaveApqProcessReportRecord', params);
+    }
+
+    deleteApqProcessReportRecord(params) {
+        return this.doPut('apq/deleteApqProcessReportRecord', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

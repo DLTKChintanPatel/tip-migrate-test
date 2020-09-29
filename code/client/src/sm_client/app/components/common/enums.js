@@ -1408,6 +1408,10 @@ class Enums {
 
         //APQ Void Grid
         this.APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName";
+
+        //APQ Process Report Type
+        this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "apqProcessReportTypeListGridContainer";
+        this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "apqProcessReportTypeListGridGenericName";
     }
 }
 

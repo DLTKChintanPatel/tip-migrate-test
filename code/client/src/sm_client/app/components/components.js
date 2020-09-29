@@ -194,6 +194,7 @@ import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNo
 import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
 import apqVoid from './codeMaintenance/apqVoid/apqVoid';
 import aqpReports from './advProductQuality/apqReports/apqReports';
+import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -377,6 +378,7 @@ export default angular.module('app.components', [
     apqNotificationTemplate.name,
     apqType.name,
     apqVoid.name,
-    aqpReports.name
+    aqpReports.name,
+    apqProcessReportType.name
 ])
     .controller('ComponentController', ComponentController);
