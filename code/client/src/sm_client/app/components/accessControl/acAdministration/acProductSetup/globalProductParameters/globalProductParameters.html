@@ -26,7 +26,7 @@
                 <button class="btn" title="Forward" ng-if="vm.domain.historyVisible" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" ng-if="vm.domain.historyVisible" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>

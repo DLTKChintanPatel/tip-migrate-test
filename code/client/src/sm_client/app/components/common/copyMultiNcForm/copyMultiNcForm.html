@@ -14,7 +14,7 @@
                     <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.createNc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.saveToListCheck()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.cancelChangesWarn()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancel()" ng-mousedown="vm.cancelChangesWarn()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>
             <div class="modal-body" ng-style="vm.pheight">
@@ -433,7 +433,7 @@
                 <div>
                     <div class="center">
                         <button class="btn btn-sm btn-primary" type="button" name="okEndSessionButton"  ng-attr-title="{{vm.vari[0].OK_END}}" ng-click="vm.endSession()" ng-disabled="vm.newNcList.length == 0 || vm.changed">{{vm.vari[0].OK_END }}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="cancelButton"  ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelSessionWarn()">{{vm.vari[0].CANCEL }}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="cancelButton"  ng-attr-title="{{vm.vari[0].CANCEL}}" ng-mousedown="vm.cancelSessionWarn()">{{vm.vari[0].CANCEL }}</button>
                     </div>
                 </div>
             </div>

@@ -49,7 +49,7 @@
         <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || vm.canSave() || !vm.domain.currentSelectedRI.risn" ng-click="vm.deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
         <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-click="vm.saveChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-click="vm.cancelChanges()"><i
+        <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-mousedown="vm.cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
     </div>
 </h4>

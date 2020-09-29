@@ -14,7 +14,7 @@
                 <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.readOnly || vm.domain.selectedRow.businessUnit != vm.userData.businessUnit" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.readOnly" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.readOnly" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.readOnly" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
             </div>
         </div>
     </div>

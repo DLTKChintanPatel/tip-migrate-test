@@ -528,7 +528,7 @@
                                                 <button class="btn" title="Save" ng-click="vm.saveRequiredToolRecord()"
                                                     ng-disabled="vm.toolNumberBtnDisable.save || vm.isScreenReadOnly" ><i class=" glyphicon glyphicon-ok
                                                     noMargin"></i></button>
-                                                <button class="btn" title="Cancel" ng-click="vm.cancelEdit()"
+                                                <button class="btn" title="Cancel" ng-mousedown="vm.cancelEdit()"
                                                     ng-disabled="vm.toolNumberBtnDisable.cancel || vm.isScreenReadOnly" ><i class=" glyphicon glyphicon-remove
                                                     noMargin"></i></button>
                                             </div>

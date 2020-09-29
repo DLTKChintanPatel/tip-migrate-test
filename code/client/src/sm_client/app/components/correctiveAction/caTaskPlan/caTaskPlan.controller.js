@@ -521,11 +521,11 @@ class CaTaskPlanController extends CorrectiveActionController {
     }
 
     updateTaskPlanText (scope) {
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
         if (!scope) {
             scope = this;
+        }
+        if (scope.domain.lockedSn != scope.caRecord.casn) {
+            scope.lockCa(scope.caRecord.casn);
         }
         $log.info( 'updateTaskPlanText ' );
         let row = scope.getSelectedRow();
@@ -537,11 +537,11 @@ class CaTaskPlanController extends CorrectiveActionController {
     }
 
     updateFollowupText (scope) {
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
         if (!scope) {
             scope = this;
+        }
+        if (scope.domain.lockedSn != scope.caRecord.casn) {
+            scope.lockCa(scope.caRecord.casn);
         }
         $log.info( 'updateFollowupText ' );
         let row = scope.getSelectedRow();

@@ -9120,6 +9120,10 @@ class DataService {
         return this.doPut('apq/voidApqDocument', params);
     }
 
+    updateGtEscalationVoidDocument(params) {
+        return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
+    }
+
     getApqProcessReportList(params) {
         return this.doPut('apq/getApqProcessReportList', params);
     }

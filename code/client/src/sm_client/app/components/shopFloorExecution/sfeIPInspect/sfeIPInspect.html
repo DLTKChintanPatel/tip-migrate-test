@@ -24,7 +24,7 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIpChanges()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelIpChanges()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-mousedown="vm.cancelIpChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
             <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W'|| vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' " ng-click="vm.reverseIP()">

@@ -1,4 +1,4 @@
-// LINT_TAG EFB21144BC419118C3F3B981227EBA0D85FA7DA440BC7CAA767FEF9C9E20C2C9
+// LINT_TAG 8D960DC4A85CA4752EE1B0192A0D53BF99BB1590EED11EB481A5DD8960AAB7F8
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -228,10 +228,9 @@ class AppController extends ComponentController {
         this.waitForUserData = () => {
             if (typeof (this.dataService.getUser()) == 'object') {
                 //variable exists, do what you want
-                this.userData = this.dataService.getUser().getUserData();
-
+                this.userData = this.dataService.getUser().getUserData();                
                 this.vari = this.dataService.returnLanguage();
-
+                
                 if (!this.vari) {
                     this.initLanguage($timeout);
                 }
@@ -297,7 +296,7 @@ class AppController extends ComponentController {
             self.loadGtAllAccessItem = true;
             self.getUserFavorites();
             self.updateAssetTypeStockRoom();
-        });
+        });   
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.disableGT = true;
@@ -572,7 +571,7 @@ class AppController extends ComponentController {
                     if (result.data.message) {
                         angular.element("#selectBU").modal("hide");
                         angular.element("#buChangeFailed").modal("hide");
-                    } else {
+                    } else {                             
                         this.dataService.getUser().setUserData(result.data);
                         console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
                         this.openedModules = [];
@@ -586,6 +585,25 @@ class AppController extends ComponentController {
                         self.loadGtAllAccessItem = true;
                         // self.getUserFavorites();
                         self.updateAssetTypeStockRoom();
+                        let isSamlUser =  this.userData.samlUser;
+                        $log.info("isSAMLAuthentication :", isSamlUser);
+                        $log.info("UserData Values1", this.userData);
+
+                        if (isSamlUser) {
+                            window.localStorage.setItem('ssoapproverlogin', true);   
+                        } else {                        
+                            window.localStorage.removeItem('ssoapproverlogin');
+                            window.localStorage.removeItem('moduleSn');
+                            window.localStorage.removeItem('ncType');
+                            window.localStorage.removeItem('businessUnit');                                        
+                            window.localStorage.removeItem('groupId');
+                            window.localStorage.removeItem('responsibleForAppr');
+                            window.localStorage.removeItem('ncApprPk');
+                            window.localStorage.removeItem('asmntOrder');
+                            window.localStorage.removeItem('revision');
+                            window.localStorage.removeItem('markNoNaAppr');
+                            window.localStorage.removeItem('apprGroup');
+                        }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                         if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
@@ -1277,11 +1295,26 @@ class AppController extends ComponentController {
             if (result.data.message) {
                 // angular.element("#selectBU").modal("hide");
                 // angular.element("#buChangeFailed").modal("hide");
-            } else {
+            } else {                  
                 this.dataService.getUser().setUserData(result.data);
                 this.openedModules = [];
-                this.userData = this.dataService.getUser().getUserData();
+                this.userData = this.dataService.getUser().getUserData();               
                 this.openItemsArray = [];
+                if(this.userData.samlUser === true) {
+                    window.localStorage.setItem('ssoapproverlogin', true);   
+                } else {
+                    window.localStorage.removeItem('ssoapproverlogin');
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('ncType');
+                    window.localStorage.removeItem('businessUnit');                                        
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('responsibleForAppr');
+                    window.localStorage.removeItem('ncApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('apprGroup');
+                }   
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
                 // self.getUserFavorites();
@@ -2934,7 +2967,8 @@ class AppController extends ComponentController {
                                         "name":       lang.TASK_PLAN_TEMPLATE,
                                         "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
                                         "parentName": "app.dmtaskplantemplate",
-                                        "accessType": this.userData && this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657 ? this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657 ? this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType : "N",
+                                        "module":     "DM"
                                     },
                                 ]
                             }
@@ -5285,6 +5319,14 @@ class AppController extends ComponentController {
                                         "parentName": "app.apqvoid",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqVoid1079 ? this.userData.menuAccessMap.APQfrmApqVoid1079.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqTaskPlanTemplates1079'),
+                                        "name":       lang.TASK_PLAN_TEMPLATE,
+                                        "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
+                                        "parentName": "app.dmtaskplantemplate",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079 ? this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079.accessType : "N",
+                                        "module":     "APQ"
+                                    }
                                 ]
                             },
                             {

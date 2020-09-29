@@ -43,7 +43,7 @@
                 <button class="btn" id="saveRecordButton" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.domain.saveDataDisable">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" id="cancelRecordChangesButton" title="Cancel" ng-click="vm.cancelRecordChanges()" ng-disabled="vm.domain.saveDataDisable">
+                <button class="btn" id="cancelRecordChangesButton" title="Cancel" ng-mousedown="vm.cancelRecordChanges()" ng-disabled="vm.domain.saveDataDisable">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
