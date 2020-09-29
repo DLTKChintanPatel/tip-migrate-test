@@ -34,7 +34,10 @@
             (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
             || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>  
+            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="vm.disableAuditTrail()" ng-click="vm.openAuditTrailModal()">
+                    <i class="fa fa-history noMargin"></i>
+            </button>                     
         </div>
     </div>
     <div ng-if="vm.displayDetail">
@@ -280,6 +283,40 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].CANCEL}}</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.copyOperation()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Audit Trail Modal -->
+<div class="modal" id="operationCodeAuditTrailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].OPERATION_CODE_HISTORY}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                        <tipgrid 
+                            gridcontainer="vm.operationCodeAuditTrailListGridContainer" 
+                            gridconfig="vm.operationCodeAuditTrailListGridConfig" 
+                            results="vm.operationCodeAuditTrailListGridData" 
+                            gridcanedit="vm.operationCodeAuditTrailListGridCanEdit"
+                            stategenericname="vm.operationCodeAuditTrailListGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.operationCodeAuditTrailListGridContainer]"
+                            lang="vm.vari[0]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
+                            pagescope="vm">
+                        </tipgrid> 
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
