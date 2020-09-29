@@ -1,4 +1,4 @@
-// LINT_TAG B6C869F8826D118C8557F9A88702C4952C9B699738185AF4F4FB905C1E1DF0D3
+// LINT_TAG 78EBC6C69117456090FBB4E3E4A85036241B69B441835D6249C39682EEE9E58
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -228,9 +228,9 @@ class AppController extends ComponentController {
         this.waitForUserData = () => {
             if (typeof (this.dataService.getUser()) == 'object') {
                 //variable exists, do what you want
-                this.userData = this.dataService.getUser().getUserData();                
+                this.userData = this.dataService.getUser().getUserData();
                 this.vari = this.dataService.returnLanguage();
-                
+
                 if (!this.vari) {
                     this.initLanguage($timeout);
                 }
@@ -296,7 +296,7 @@ class AppController extends ComponentController {
             self.loadGtAllAccessItem = true;
             self.getUserFavorites();
             self.updateAssetTypeStockRoom();
-        });   
+        });
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.disableGT = true;
@@ -571,7 +571,7 @@ class AppController extends ComponentController {
                     if (result.data.message) {
                         angular.element("#selectBU").modal("hide");
                         angular.element("#buChangeFailed").modal("hide");
-                    } else {                             
+                    } else {
                         this.dataService.getUser().setUserData(result.data);
                         console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
                         this.openedModules = [];
@@ -590,12 +590,12 @@ class AppController extends ComponentController {
                         $log.info("UserData Values1", this.userData);
 
                         if (isSamlUser) {
-                            window.localStorage.setItem('ssoapproverlogin', true);   
-                        } else {                        
+                            window.localStorage.setItem('ssoapproverlogin', true);
+                        } else {
                             window.localStorage.removeItem('ssoapproverlogin');
                             window.localStorage.removeItem('moduleSn');
                             window.localStorage.removeItem('ncType');
-                            window.localStorage.removeItem('businessUnit');                                        
+                            window.localStorage.removeItem('businessUnit');
                             window.localStorage.removeItem('groupId');
                             window.localStorage.removeItem('responsibleForAppr');
                             window.localStorage.removeItem('ncApprPk');
@@ -1295,18 +1295,18 @@ class AppController extends ComponentController {
             if (result.data.message) {
                 // angular.element("#selectBU").modal("hide");
                 // angular.element("#buChangeFailed").modal("hide");
-            } else {                  
+            } else {
                 this.dataService.getUser().setUserData(result.data);
                 this.openedModules = [];
-                this.userData = this.dataService.getUser().getUserData();               
+                this.userData = this.dataService.getUser().getUserData();
                 this.openItemsArray = [];
-                if(this.userData.samlUser === true) {
-                    window.localStorage.setItem('ssoapproverlogin', true);   
+                if (this.userData.samlUser === true) {
+                    window.localStorage.setItem('ssoapproverlogin', true);
                 } else {
                     window.localStorage.removeItem('ssoapproverlogin');
                     window.localStorage.removeItem('moduleSn');
                     window.localStorage.removeItem('ncType');
-                    window.localStorage.removeItem('businessUnit');                                        
+                    window.localStorage.removeItem('businessUnit');
                     window.localStorage.removeItem('groupId');
                     window.localStorage.removeItem('responsibleForAppr');
                     window.localStorage.removeItem('ncApprPk');
@@ -1314,7 +1314,7 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('revision');
                     window.localStorage.removeItem('markNoNaAppr');
                     window.localStorage.removeItem('apprGroup');
-                }   
+                }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
                 // self.getUserFavorites();
@@ -5346,6 +5346,14 @@ class AppController extends ComponentController {
                                         "parentName": "app.dmtaskplantemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079 ? this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079.accessType : "N",
                                         "module":     "APQ"
+                                    },
+
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqEscalation1079'),
+                                        "name":       lang.ESCALATION,
+                                        "url":        "app.apqescalation.apqescalationquery",
+                                        "parentName": "app.apqescalation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqEscalation1079 ? this.userData.menuAccessMap.APQfrmApqEscalation1079.accessType : "N"
                                     }
                                 ]
                             },
@@ -5372,6 +5380,13 @@ class AppController extends ComponentController {
                                         "url":        "app.apqnotificationtemplate",
                                         "parentName": "app.apqnotificationtemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmNotificationTemplate1080 ? this.userData.menuAccessMap.APQfrmNotificationTemplate1080.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqPrcessReport1080'),
+                                        "name":       lang.APQ_PROCESS_REPORT_TYPE,
+                                        "url":        "app.apqprocessreporttype.apqprocessreporttypelist",
+                                        "parentName": "app.apqprocessreporttype",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqPrcessReport1080 ? this.userData.menuAccessMap.APQfrmApqPrcessReport1080.accessType : "N"
                                     },
                                 ]
                             }

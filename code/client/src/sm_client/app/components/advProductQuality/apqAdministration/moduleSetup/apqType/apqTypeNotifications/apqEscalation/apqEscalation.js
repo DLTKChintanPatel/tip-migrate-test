@@ -1,4 +1,4 @@
-// LINT_TAG BF151BA3223AFE49EE4F9BCA7BF328F8BF53B101128ADF6BEE65D1F04105516D
+// LINT_TAG 93B311F9C1CE5647AEF619D02A8BF1DE108EF23363D65558C53CCE463AA30D8A
 'use strict';
 
 import angular from 'angular';
@@ -16,12 +16,12 @@ let apqEscalation = angular.module('apqEscalation', [
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
         $stateProvider
-            .state('app.apqtype.apqtypenotifications.apqescalation', {
-                "url":      '/apqescalation',
-                "template": '<apqescalation></apqescalation>'
+            .state('app.apqtype.apqtypenotifications.apqtypeescalation', {
+                "url":      '/apqtypeescalation',
+                "template": '<apqtypeescalation></apqtypeescalation>'
             });
     })
-    .directive('apqescalation', apqEscalationComponent)
+    .directive('apqtypeescalation', apqEscalationComponent)
     .factory('apqEscalationService', apqEscalationService.factory);
 
 export default apqEscalation;
