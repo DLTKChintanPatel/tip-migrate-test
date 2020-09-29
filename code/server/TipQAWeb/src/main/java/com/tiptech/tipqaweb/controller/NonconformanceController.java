@@ -98,6 +98,8 @@ import com.tiptech.tipqaservices.dto.NclineListDTO;
 import com.tiptech.tipqaservices.dto.NonconformListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitTraceResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitLetterResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
@@ -1936,17 +1938,15 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "nc/splitTraceable", method = RequestMethod.PUT)
-    public @ResponseBody NonconformanceDTO splitTraceable(@RequestBody NonconformSplitTraceRequestDTO req) {
-        NonconformanceDTO response = null;
+    public @ResponseBody
+    NonconformSplitTraceResponseDTO splitTraceable(@RequestBody NonconformSplitTraceRequestDTO req) {
+        NonconformSplitTraceResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                NonconformanceGetRequestDTO dto =  nonconformSplitService.splitTraceable(req);
-                if (dto != null) {
-                    response = nonconformanceService.getNcRecord(dto);
-                }
+                 response =  nonconformSplitService.splitTraceable(req);
             }
         } catch (Throwable e) {
-            response = new NonconformanceDTO();
+            response = new NonconformSplitTraceResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
@@ -1955,18 +1955,15 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "nc/splitLetter", method = RequestMethod.PUT)
-    public @ResponseBody NonconformanceDTO splitLetter(@RequestBody NonconformSplitLetterRequestDTO req) {
-        NonconformanceDTO response = null;
+    public @ResponseBody NonconformSplitLetterResponseDTO splitLetter(@RequestBody NonconformSplitLetterRequestDTO req) {
+        NonconformSplitLetterResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                NonconformanceGetRequestDTO dto =  nonconformSplitService.splitLetter(req);
-                if (dto != null) {
-                    response = nonconformanceService.getNcRecord(dto);
-                }
+                response = nonconformSplitService.splitLetter(req);
             }
-            
+
         } catch (Throwable e) {
-            response = new NonconformanceDTO();
+            response = new NonconformSplitLetterResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());

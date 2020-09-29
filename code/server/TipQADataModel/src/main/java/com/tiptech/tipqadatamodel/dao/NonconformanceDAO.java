@@ -842,6 +842,13 @@ public class NonconformanceDAO extends BaseDAO {
         session.save(ncLineDHist);
     }
 
+    public void updateNclineD(Session session, NclineD ncl) {
+        session.update(ncl);
+        NclineDHist ncLineDHist = new NclineDHist();
+        BeanUtils.copyProperties(ncl, ncLineDHist);
+        session.save(ncLineDHist);
+    }
+
     public void deleteNcLetterFromNclineD(NclineD ncl) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -2343,6 +2350,19 @@ public class NonconformanceDAO extends BaseDAO {
         }
 
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<Nonconform> ncList = cr.list();
+        return ncList;
+    }
+
+    public List<Nonconform> getNcSplitList(Long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getNcSplitList(session, ncsn, businessUnit);
+    }
+
+    public List<Nonconform> getNcSplitList(Session session,Long ncsn, String businessUnit) {
+        Criteria cr = session.createCriteria(Nonconform.class);
+        cr.add(Restrictions.eq("ncnumber", ncsn));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
         List<Nonconform> ncList = cr.list();
         return ncList;
     }

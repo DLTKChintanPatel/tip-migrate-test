@@ -16,6 +16,7 @@ public class NonconformSplitTraceRequestDTO extends RequestDTO {
     private String businessUnit;
     private String splitToSingle;
     private List<TraceableElementDTO> splitList;
+    private boolean splitFromDisposition;
     
     public NonconformSplitTraceRequestDTO() {
     }
@@ -51,7 +52,15 @@ public class NonconformSplitTraceRequestDTO extends RequestDTO {
     public void setSplitList(List<TraceableElementDTO> splitList) {
         this.splitList = splitList;
     }
-          
+
+    public boolean isSplitFromDisposition() {
+        return splitFromDisposition;
+    }
+
+    public void setSplitFromDisposition(boolean splitFromDisposition) {
+        this.splitFromDisposition = splitFromDisposition;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
