@@ -1,5 +1,6 @@
 // LINT_TAG E2282426D5283180AA5A178ACF66EFDE7885178559BF547F7C09C22FB6FF2B43
 'use strict';
+
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
@@ -7,10 +8,10 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import 'angular-ui-sortable';
-import template from './caCategoryFindForm.html!text';
-import controller from './caCategoryFindForm.controller';
+import template from './categoryCodeFindForm.html!text';
+import controller from './categoryCodeFindForm.controller';
 
-let caCategoryFindFormComponent = function(){
+let categoryCodeFindFormComponent = function() {
 	return {
 		template,
 		controller,
@@ -25,4 +26,4 @@ let caCategoryFindFormComponent = function(){
 	};
 };
 
-export default caCategoryFindFormComponent;
+export default categoryCodeFindFormComponent;

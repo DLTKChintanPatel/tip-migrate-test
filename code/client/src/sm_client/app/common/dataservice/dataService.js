@@ -1,5 +1,5 @@
 
-// LINT_TAG 5CC76424AD14B2E43235E35430EA4C6F54C03CFE6B3FE9C63120036C0CB5868B
+// LINT_TAG CE0408E5B560E09C2BED32CB866ABA8C1A249324E68A8A2D9C726F7A46F310AD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9210,6 +9210,14 @@ class DataService {
 
     saveApqEscalationData(params) {
         return this.doPut('apq/saveApqEscalationData', params);
+    }
+
+    getGCategoryList(params) {
+        return this.doPut("cm/getGCategoryList", params);
+    }
+
+    saveUpdateGCategory(params) {
+        return this.doPut("cm/saveUpdateGCategory", params);
     }
 
     static factory($q, $http, restService) {

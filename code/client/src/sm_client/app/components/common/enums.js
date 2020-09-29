@@ -1,5 +1,5 @@
 
-// LINT_TAG D3D744918CB9035E3FCFB98B6D27EE7C02832E447C07C83D3F944B08F11291C3
+// LINT_TAG D7350485B014A78793C2A65FE954180C42D28E9E8458DB99D9ECDEEC93FEDBCB
 'use strict';
 
 class Enums {
@@ -1416,6 +1416,10 @@ class Enums {
         //APQ Escalation Grid
         this.APQ_ESCALATION_LIST_GENERIC_NAME =  "apqEscalationListGenericName";
         this.APQ_ESCALATION_LIST_GRID_CONTAINER =  "apqEscalationListContainer";
+        
+	//MD Category Code
+        this.MD_CATEGORY_CODE_LIST_GRID_CONTAINER = "mdCategoryCodeGridContainer";
+        this.MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME = "mdCategoryCodeGridGenericName";
     }
 }
 

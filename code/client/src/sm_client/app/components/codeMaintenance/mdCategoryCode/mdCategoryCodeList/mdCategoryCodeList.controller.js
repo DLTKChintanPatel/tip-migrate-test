@@ -1,23 +1,17 @@
-// LINT_TAG 6E36B38BD14E061FB4C7F646DEDA18BB446708AF95CF73A8B919BFE74268C582
 'use strict';
-import $log from 'hlog';
-import CACategoryController from './../caCategory.controller';
-import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../../../grid/grid.controller';
 
-class CACategoryListController extends CACategoryController {
-    constructor(caCategoryListService, dataService, $state, cacategorydomain, $stateParams, $q, $scope, $location, $timeout, cacategoryservice) {
-        super('caCategoryList', dataService, cacategorydomain, caCategoryListService, $state, $stateParams, $q, $scope, $timeout, $location);
-        super.activate();
-        this.parentScope = $scope.$parent.$parent.vm;
-        this.caCategoryListService = caCategoryListService;
-        this.caCategoryService = cacategoryservice;
-        this.domain = cacategorydomain;
-        this.caCategoryListGridContainer = this.enums.APPROVAL_GROUP_LIST_GRID_CONTAINER;
-        this.caCategoryListGenericName = this.enums.APPROVAL_GROUP_LIST_GENERIC_NAME;
-        this.caCategoryListGridCanEdit = false;
-        this.caCategoryGridData = [];
-        this.warningMessage = "";
+import $log from 'hlog';
+import MDCategoryCodeController from './../mdCategoryCode.controller';
+import GridController from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
+
+class MDCategoryCodeListController extends MDCategoryCodeController {
+    constructor(mdCategoryCodeListService, dataService, $state, mdCategoryCodeDomain, $stateParams, $q, $scope, $timeout, mdCategoryCodeService, messageDialogBoxService) {
+        super('mdCategoryCodeList', dataService, mdCategoryCodeDomain, mdCategoryCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+        this.mdCategoryCodeListService = mdCategoryCodeListService;
+        this.mdCategoryCodeListGridContainer = this.enums.MD_CATEGORY_CODE_LIST_GRID_CONTAINER;
+        this.mdCategoryCodeListGenericName = this.enums.MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME;
+        this.mdCategoryCodeListGridCanEdit = false;
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
@@ -36,33 +30,31 @@ class CACategoryListController extends CACategoryController {
             }
         });
 
-        let self1 = this;
-        $scope.$on('LANGUAGE_READY', function ( event ) {
-            self1.vari = self.dataService.returnLanguage();
-            self1.caCategoryListGridConfig = self1.listGetGridConfig(self1);
-        });
-        $scope.$on('RECORD_CHANGED', function( event ) {
-            self1.changeSelectedRow();
+        let self = this;
+        $scope.$on('LANGUAGE_READY', function (event) {
+            self.vari = self.dataService.returnLanguage();
+            self.mdCategoryCodeListGridConfig = self.listGetGridConfig(self);
         });
 
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.caCategoryGridData,
-            "paginate": false
+        $scope.$on('RECORD_CHANGED', function( event ) {
+            self.changeSelectedRow();
         });
+
+        this.domain.createMapSource();
     }
 
     loadData() {
-        if (this.domain.caCategoryGridData) {
-            this.caCategoryGridData = this.domain.caCategoryGridData;
+        if (this.domain.mdCategoryCodeGridData) {
+            this.mdCategoryCodeGridData = this.domain.mdCategoryCodeGridData;
         } else {
-            this.caCategoryGridData = [];
+            this.mdCategoryCodeGridData = [];
         }
-        this.caCategoryListGridConfig = this.listGetGridConfig(this);
+        this.mdCategoryCodeListGridConfig = this.listGetGridConfig(this);
     }
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.caCategoryListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.mdCategoryCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
             "mode": 'standard'
         };
@@ -71,9 +63,9 @@ class CACategoryListController extends CACategoryController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.caCategoryListGridContainer);
+            let dataGrid = getGridInstance(self.mdCategoryCodeListGridContainer);
 
-            if (this.domain.caCategoryGridData.length > 0) {
+            if (this.domain.mdCategoryCodeGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -92,14 +84,14 @@ class CACategoryListController extends CACategoryController {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.originalGridData = self.mapSource.store()._array;
+                self.domain.originalGridData = self.domain.mapSource.store()._array;
 
                 let self_ = this;
                 if (filter || sortOptions) {
-                    self_.mapSource.load()
+                    self_.domain.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self_.domain.originalGridData = items;
@@ -123,24 +115,24 @@ class CACategoryListController extends CACategoryController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.$state.go("app.cacategory.cacategoryformview");
+                this.$state.go("app.codemaintenance.mdcategorycodeformview");
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.caCategoryListGridContainer, self.caCategoryListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.mdCategoryCodeListGridContainer, self.mdCategoryCodeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.caCategoryListGridContainer, self.caCategoryListGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.mdCategoryCodeListGridContainer, self.mdCategoryCodeListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }
 
     changeSelectedRow() {
-        let dataGrid = getGridInstance(this.caCategoryListGridContainer);
+        let dataGrid = getGridInstance(this.mdCategoryCodeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
     }
 }
 
-export default CACategoryListController;
+export default MDCategoryCodeListController;

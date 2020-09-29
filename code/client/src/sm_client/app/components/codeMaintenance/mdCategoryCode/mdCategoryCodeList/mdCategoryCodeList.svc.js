@@ -1,8 +1,7 @@
-// LINT_TAG 2CCF0785A4D770534F3C86167711EE2CD4F6E70E5C0FA17343A538A80C56F4C
 'use strict';
 
-class caCategoryListService {
-    constructor ( dataService ) {
+class MDCategoryCodeListService {
+    constructor (dataService) {
         this.dataService = dataService;
     }
 
@@ -10,18 +9,28 @@ class caCategoryListService {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'caCategory',
-                "caption":   lang.CA_CATEGORY_CODE
+                "dataField": 'category',
+                "caption":   lang.CATEGORY_CODE
             },
             {
                 "alignment": 'center',
-                "dataField": 'caCategoryDesc',
+                "dataField": 'categoryDesc',
                 "caption":   lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'appliesToCa',
+                "caption":   lang.APPLIES_TO_CA
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'appliesToApq',
+                "caption":   lang.APPLIES_TO_APQ
             },
             {
                 "alignment": 'center',
@@ -39,10 +48,11 @@ class caCategoryListService {
         return columns;
     }
 
-    static factory ( dataService ) {
-        return new caCategoryListService( dataService );
+    static factory(dataService) {
+        return new MDCategoryCodeListService(dataService);
     }
 }
 
-caCategoryListService.factory.$inject = [ 'dataService' ];
-export default caCategoryListService;
+MDCategoryCodeListService.factory.$inject = [ 'dataService' ];
+
+export default MDCategoryCodeListService;

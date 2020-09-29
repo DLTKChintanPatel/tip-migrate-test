@@ -1,10 +1,10 @@
-// LINT_TAG 6A048B2D769164AB921B88BF69948781E3AE125AD5462AB8837B947E7F975EFD
+// LINT_TAG 781BB66D85F07D0DAB35F6B79241DBAA0BB27E718746A9A6F11DAC99C5192D20
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openCaCategoryFindForm } from '../../../common/caCategoryFindForm/caCategoryFindForm.controller';
+import { openCategoryCodeFindForm } from '../../../common/categoryCodeFindForm/categoryCodeFindForm.controller';
 import { openPoNumberFindForm } from '../../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
@@ -219,13 +219,13 @@ class assetRepairFormViewController extends AssetRepairController {
         this.record.workOrder = rowData.workOrder;
         this.recordEdited();
     }
-    openCaCategoryFindForm() {
-        angular.element('#caCategoryQuery').modal('show');
-        openCaCategoryFindForm(this);
+    openCategoryCodeFindForm() {
+        angular.element('#categoryCodeQuery').modal('show');
+        openCategoryCodeFindForm(this, false, "CA");
     }
-    caCategoryFindFormGridClickOK(rowData) {
-        angular.element('#caCategoryQuery').modal('hide');
-        this.record.categoryCode = rowData.caCategory;
+    categoryCodeFindFormGridClickOK(rowData) {
+        angular.element('#categoryCodeQuery').modal('hide');
+        this.record.categoryCode = rowData.category;
         this.recordEdited();
     }
     openPoNumberFindForm() {

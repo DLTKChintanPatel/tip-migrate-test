@@ -1,10 +1,10 @@
-// LINT_TAG 28B8F8F27084D783173BF81FBC5C2305BE1AB55370E151D98787BE011C8BB226
+// LINT_TAG CABEADBA395EC2A43EC16487DE0B9CE1BD8F04E65B19BA136C8F5252BEABADD5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 import { openBinLocationFindForm } from '../../common/binLocationFindForm/binLocationFindForm.controller';
-import { openCaCategoryFindForm } from '../../common/caCategoryFindForm/caCategoryFindForm.controller';
+import { openCategoryCodeFindForm } from '../../common/categoryCodeFindForm/categoryCodeFindForm.controller';
 import { openCaCodeFindForm } from '../../common/caCodeFindForm/caCodeFindForm.controller';
 import { openCauseCodeFindForm } from '../../common/causeCodeFindForm/causeCodeFindForm.controller';
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
@@ -1827,20 +1827,20 @@ class QueryBuilderController extends ComponentController {
         qbc.landCancel();
     }
 
-    caCategoryFindFormGridClickOK(row) {
-        let res = row.caCategory;
-        angular.element( '#caCategoryQuery' ).modal( 'hide' );
+    categoryCodeFindFormGridClickOK(row) {
+        let res = row.category;
+        angular.element( '#categoryCodeQuery' ).modal( 'hide' );
         qbc.setFindValue(res);
     }
-    caCategoryFindFormGridMutipleClickOK(rows) {
+    categoryCodeFindFormGridMutipleClickOK(rows) {
         let res = rows.map(item => {
-            return item.caCategory;
+            return item.category;
         }).join();
-        angular.element( '#caCategoryQuery' ).modal( 'hide' );
+        angular.element( '#categoryCodeQuery' ).modal( 'hide' );
         qbc.setFindValue(res);
     }
     caCategoryFindFormGridClickCancel() {
-        angular.element( '#caCategoryQuery' ).modal( 'hide' );
+        angular.element( '#categoryCodeQuery' ).modal( 'hide' );
         qbc.landCancel();
     }
 
@@ -1876,8 +1876,8 @@ class QueryBuilderController extends ComponentController {
         qbc.findElementMulti = multi;
         qbc.findFormLoad.caCategory = true;
         qbc.$timeout( () => {
-            angular.element( '#caCategoryQuery' ).modal( 'show' );
-            openCaCategoryFindForm(qbc, multi);
+            angular.element( '#categoryCodeQuery' ).modal( 'show' );
+            openCategoryCodeFindForm(qbc, multi, "CA");
         });
     }
 
