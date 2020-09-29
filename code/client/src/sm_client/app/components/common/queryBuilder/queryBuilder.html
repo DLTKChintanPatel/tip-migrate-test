@@ -123,7 +123,7 @@
                         <div class="col-sm-4">
                             <button class="btn btn-md" type="button" ng-click="vm.addQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="vm.showList">{{vm.lang.ADD_QUERY}}</button>
                             <button class="btn btn-md" type="button" ng-click="vm.saveQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.SAVE}}</button>
-                            <button class="btn btn-md" type="button" ng-click="vm.cancelQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.CANCEL}}</button>
+                            <button class="btn btn-md" type="button" ng-mousedown="vm.cancelQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.CANCEL}}</button>
                         </div>
                         <div class="col-sm-6" ng-if="vm.showSavePublicQueryOption && !vm.showList">
                             <div>

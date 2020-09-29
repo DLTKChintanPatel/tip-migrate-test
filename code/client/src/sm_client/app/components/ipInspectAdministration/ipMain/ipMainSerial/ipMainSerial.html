@@ -125,7 +125,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelSerialChanges()">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-mousedown="vm.cancelSerialChanges()">
                     <div class="fixed-length" style="width: 50px;">{{vm.vari[0].CANCEL}}</div>
                 </button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.traceBySerialOk()">

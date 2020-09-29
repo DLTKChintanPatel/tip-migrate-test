@@ -40,7 +40,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.requestSave()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.cancelRouting()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.domain.recordEdited == true" ng-mousedown="vm.cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
                 <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-hide="vm.domain.routingData.routeCode.rstatus != 'I' || vm.domain.routingData.routeCode.planNumber != 0" ng-click="vm.reactivateRoutingInit()">
@@ -297,7 +297,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.cancelRouting()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-default" ng-mousedown="vm.cancelRouting()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].CANCEL}}</div></button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.copyRouting()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>

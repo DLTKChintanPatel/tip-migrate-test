@@ -1420,14 +1420,19 @@ class NonconformanceController extends ComponentController {
         params.businessUnit = this.userData.businessUnit;
         params.splitToSingle = this.splitToSingle;
         params.splitList = selected;
+        if (this.domain.selectedListRow.ncStatus === 'WD') {
+            params.splitFromDisposition = true;
+        } else {
+            params.splitFromDisposition = false;
+        }
         let self = this;
         this.splitNcTraceable(params).then(data => {
             $log.info("splitNcTraceable result: ", data);
             if (data.message) {
                 self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.domain.setNcData(data);
-                self.setHeaderInfo(data.ncRecord, this.ncscope);
+                self.domain.setNcData(data.nonconformanceDTO);
+                self.setHeaderInfo(data.nonconformanceDTO.ncRecord, this.ncscope);
                 self.clearSelectedLetterAndLine();
                 self.ncscope.$broadcast('NC_RECORD_CHANGED');
                 self.splitByChoices();
@@ -1450,6 +1455,11 @@ class NonconformanceController extends ComponentController {
         let params = {};
         params.ncsn = this.domain.selectedListRow.ncsn;
         params.businessUnit = this.userData.businessUnit;
+        if (this.domain.selectedListRow.ncStatus === 'WD') {
+            params.splitFromDisposition = true;
+        } else {
+            params.splitFromDisposition = false;
+        }
         params.splitList = selected;
         let self = this;
         this.splitNcLetter(params).then(data => {
@@ -1457,8 +1467,8 @@ class NonconformanceController extends ComponentController {
             if (data.message) {
                 self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.domain.setNcData(data);
-                self.setHeaderInfo(data.ncRecord, self.Scope);
+                self.domain.setNcData(data.nonconformanceDTO);
+                self.setHeaderInfo(data.nonconformanceDTO.ncRecord, self.Scope);
                 self.clearSelectedLetterAndLine();
                 self.ncscope.$broadcast('NC_RECORD_CHANGED');
                 self.splitByChoices();

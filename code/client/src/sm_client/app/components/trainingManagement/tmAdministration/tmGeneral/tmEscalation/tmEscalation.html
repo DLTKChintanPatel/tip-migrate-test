@@ -11,7 +11,7 @@
                 <button class="btn" title="End" ng-disabled="vm.disableNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
                 <button class="btn" title="Save" ng-disabled="vm.disableSaveOrCancel()" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.disableSaveOrCancel()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn" title="Cancel" ng-disabled="vm.disableSaveOrCancel()" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
             </div>
         </div>
     </div>

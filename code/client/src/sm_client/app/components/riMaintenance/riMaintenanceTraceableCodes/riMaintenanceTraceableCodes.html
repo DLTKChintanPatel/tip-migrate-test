@@ -130,7 +130,7 @@
                 <button class="btn" title="End" ng-disabled="!vm.allowLastTraceableCode()" ng-click="vm.lastTraceableCode()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || !vm.canDeleteTraceableCode()" ng-click="vm.deleteTraceableCode()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="!vm.canSaveTraceableCode()" ng-click="vm.saveTraceableCodeChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.canCancelTraceableCode()" ng-click="vm.cancelTraceableCodeChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="!vm.canCancelTraceableCode()" ng-mousedown="vm.cancelTraceableCodeChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn" title="{{vm.vari[0].ADDREMOVE_SN}}" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.riRecord.isSerialized === 'F'" ng-click="vm.openRiMaintenanceSerialNumberModal()">{{vm.vari[0].ADDREMOVE_SN}}</button>
             </div>
         </div>

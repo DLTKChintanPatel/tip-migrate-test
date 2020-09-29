@@ -31,8 +31,11 @@
             maxlength="50" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:3')" />
         </div>
         <div class="col-sm-6 col-md-4 col-lg-4">
-            <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"}, text: vm.vari[0].APPLIES_TO_DM}'
+            <div ng-if="vm.domain.fromModule =='DM'" dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"}, text: vm.vari[0].APPLIES_TO_DM}'
                 ng-model="vm.record.appliesToDM" ng-change="vm.valueChanged()" class="dx-check-box-font-fix">
+            </div>
+            <div ng-if="vm.domain.fromModule =='APQ'" dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"}, text: vm.vari[0].APPLIES_TO_APQ}'
+                ng-model="vm.record.appliesToAPQ" ng-change="vm.valueChanged()" class="dx-check-box-font-fix">
             </div>
         </div>
     </div>
@@ -57,7 +60,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.saveChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.cancelChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancel()" ng-mousedown="vm.cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>

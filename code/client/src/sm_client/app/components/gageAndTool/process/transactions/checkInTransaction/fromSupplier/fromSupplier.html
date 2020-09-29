@@ -17,7 +17,7 @@
                             class="glyphicon glyphicon-minus noMargin"></i></button>
                     <button class="btn" title="Save" ng-disabled="!vm.allowSaveOrCancel()" ng-click="vm.saveChanges()"><i
                             class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-disabled="!vm.allowSaveOrCancel()" ng-click="vm.cancelChanges()"><i
+                    <button class="btn" title="Cancel" ng-disabled="!vm.allowSaveOrCancel()" ng-mousedown="vm.cancelChanges()"><i
                             class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
                 <div style="margin-top: 5px">
