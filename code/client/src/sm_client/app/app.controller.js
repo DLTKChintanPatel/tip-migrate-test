@@ -1,4 +1,4 @@
-// LINT_TAG 8D960DC4A85CA4752EE1B0192A0D53BF99BB1590EED11EB481A5DD8960AAB7F8
+// LINT_TAG B6C869F8826D118C8557F9A88702C4952C9B699738185AF4F4FB905C1E1DF0D3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -229,7 +229,6 @@ class AppController extends ComponentController {
             if (typeof (this.dataService.getUser()) == 'object') {
                 //variable exists, do what you want
                 this.userData = this.dataService.getUser().getUserData();
-
                 this.vari = this.dataService.returnLanguage();
 
                 if (!this.vari) {
@@ -586,6 +585,25 @@ class AppController extends ComponentController {
                         self.loadGtAllAccessItem = true;
                         // self.getUserFavorites();
                         self.updateAssetTypeStockRoom();
+                        let isSamlUser =  this.userData.samlUser;
+                        $log.info("isSAMLAuthentication :", isSamlUser);
+                        $log.info("UserData Values1", this.userData);
+
+                        if (isSamlUser) {
+                            window.localStorage.setItem('ssoapproverlogin', true);
+                        } else {
+                            window.localStorage.removeItem('ssoapproverlogin');
+                            window.localStorage.removeItem('moduleSn');
+                            window.localStorage.removeItem('ncType');
+                            window.localStorage.removeItem('businessUnit');
+                            window.localStorage.removeItem('groupId');
+                            window.localStorage.removeItem('responsibleForAppr');
+                            window.localStorage.removeItem('ncApprPk');
+                            window.localStorage.removeItem('asmntOrder');
+                            window.localStorage.removeItem('revision');
+                            window.localStorage.removeItem('markNoNaAppr');
+                            window.localStorage.removeItem('apprGroup');
+                        }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                         if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
@@ -1282,6 +1300,21 @@ class AppController extends ComponentController {
                 this.openedModules = [];
                 this.userData = this.dataService.getUser().getUserData();
                 this.openItemsArray = [];
+                if (this.userData.samlUser === true) {
+                    window.localStorage.setItem('ssoapproverlogin', true);
+                } else {
+                    window.localStorage.removeItem('ssoapproverlogin');
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('ncType');
+                    window.localStorage.removeItem('businessUnit');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('responsibleForAppr');
+                    window.localStorage.removeItem('ncApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('apprGroup');
+                }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
                 // self.getUserFavorites();
@@ -3081,7 +3114,27 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.REPORTS
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('TMfrmTMSkillExpirationRPT573'),
+                                        "name":       lang.SKILLS_EXPIRATION,
+                                        "url":        "app.trainingmanagement.tmreports.skillsexpiration",
+                                        "parentName": "app.trainingmanagement.tmreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMSkillExpirationRPT573 ? this.userData.menuAccessMap.TMfrmTMSkillExpirationRPT573.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TMfrmTMSkillLevelByEmpRpt573'),
+                                        "name":       lang.SKILL_LEVEL_BY_PERSONNEL,
+                                        "url":        "app.trainingmanagement.tmreports.skilllevelbypersonnel",
+                                        "parentName": "app.trainingmanagement.tmreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMSkillLevelByEmpRpt573 ? this.userData.menuAccessMap.TMfrmTMSkillLevelByEmpRpt573.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
@@ -3650,11 +3703,12 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('CAfrmCaDiscrepCatCodes168'),
-                                        "name":       lang.CATEGORY,
-                                        "url":        "app.cacategory.cacategoryquery",
-                                        "parentName": "app.cacategory",
-                                        "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168 ? this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168.accessType : "N"
+                                        "isVisible":  true,
+                                        "name":       lang.CATEGORY_CODE,
+                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
+                                        "parentName": "app.codemaintenance.mdcategorycode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
+                                        "module":     "CA"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('CAfrmCaHumanFactorCategory168'),
@@ -4730,6 +4784,14 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmBinLocation953 ? this.userData.menuAccessMap.MDfrmBinLocation953.accessType : "N"
                                     },
                                     {
+                                        "isVisible":  true,
+                                        "name":       lang.CATEGORY_CODE,
+                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
+                                        "parentName": "app.codemaintenance.mdcategorycode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
+                                        "module":     "MD"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmCause953'),
                                         "name":       lang.CAUSE_CODE,
                                         "url":        "app.codemaintenance.causecode.causecodequery",
@@ -5260,6 +5322,14 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
+                                        "isVisible":  true,
+                                        "name":       lang.CATEGORY_CODE,
+                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
+                                        "parentName": "app.codemaintenance.mdcategorycode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
+                                        "module":     "APQ"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),
                                         "name":       lang.TASK_CODE,
                                         "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
@@ -5293,6 +5363,14 @@ class AppController extends ComponentController {
                                         "parentName": "app.dmtaskplantemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079 ? this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079.accessType : "N",
                                         "module":     "APQ"
+                                    },
+
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqEscalation1079'),
+                                        "name":       lang.ESCALATION,
+                                        "url":        "app.apqescalation.apqescalationquery",
+                                        "parentName": "app.apqescalation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqEscalation1079 ? this.userData.menuAccessMap.APQfrmApqEscalation1079.accessType : "N"
                                     }
                                 ]
                             },
@@ -5319,6 +5397,13 @@ class AppController extends ComponentController {
                                         "url":        "app.apqnotificationtemplate",
                                         "parentName": "app.apqnotificationtemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmNotificationTemplate1080 ? this.userData.menuAccessMap.APQfrmNotificationTemplate1080.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqPrcessReport1080'),
+                                        "name":       lang.APQ_PROCESS_REPORT_TYPE,
+                                        "url":        "app.apqprocessreporttype.apqprocessreporttypelist",
+                                        "parentName": "app.apqprocessreporttype",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqPrcessReport1080 ? this.userData.menuAccessMap.APQfrmApqPrcessReport1080.accessType : "N"
                                     },
                                 ]
                             }

@@ -1,4 +1,4 @@
-// LINT_TAG AFD0B7BEF67FAF253C65923867BA387671FE605BE239082683A68CFD5C104F22
+// LINT_TAG 806A9F7FDC8343A0A8351E34855A3C73C50CC6BD062D4A7E334A61153AD11226
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -90,6 +90,7 @@ import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
 import endUsePartModel from './endUsePartModel/endUsePartModel';
+import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 
 import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
@@ -175,6 +176,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     assetFamily.name,
     fracas.name,
     endUsePartModel.name,
+    mdCategoryCode.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

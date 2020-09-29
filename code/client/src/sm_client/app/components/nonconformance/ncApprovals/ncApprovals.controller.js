@@ -13,6 +13,7 @@ class NcApprovalsController extends NonconformanceController {
         this.stateName = $state.current.name;
         this.location = $location;
         this.ncScope = $scope;
+        this.scope = $scope;
         this.stateParams = $stateParams;
         this.fromState = $stateParams.fromState;
         this.ncApprovalsService = ncApprovalsService;
@@ -28,6 +29,9 @@ class NcApprovalsController extends NonconformanceController {
         this.$compile = $compile;
         this.messageDialogBoxService = messageDialogBoxService;
         this.forceLoginChange = null;
+        // if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" ) {     
+        //     this.ncRecord.ncsn = $stateParams.ncsn;
+        // }
         this.setIsStatusViewOnly( false );
         this.loadData( this );
 
@@ -79,7 +83,7 @@ class NcApprovalsController extends NonconformanceController {
         // No need to check where it came from, ncList always loads current record
         this.ncData = this.domain.getNcData();
         this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();        
         this.ncPwAdmin = this.domain.getPwadmin();
 
         if ( this.userData.restrictSupplier ) {
@@ -746,9 +750,11 @@ class NcApprovalsController extends NonconformanceController {
         }
     }
 
-    markAsApprove ( clickedYes, approvalGroup ) {
-        //alert('Entering to Mark As Approved');
+    markAsApprove ( clickedYes, approvalGroup ) {        
         super.lockNc(this.ncRecord.ncsn);
+        if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+            window.localStorage.setItem('ncType', this.ncType.type);
+        }
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
                 this.warningMessage = "This approval has already been marked.";
@@ -771,20 +777,30 @@ class NcApprovalsController extends NonconformanceController {
                         } else {
                             if ( data.isValid == true ) {
                                 //alert('Admin as approver');
-                                this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
-                                angular.element( '#markAsApproval' ).modal( 'show' );
-                            } else if (this.userData.loginId !== 'admin') {
-                                var url = "https://tiptech.oktapreview.com/app/tiptechnologiesdev832756_tipqaweb_1/exk8d0s6n2AApW4jC0h7/sso/saml"; //This will be changed dynamically in futrue.
-                                //alert(this.userData.loginId);
-                                let params = 'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=600,height=600,left=600,top=400';
-                                window.open(url, "sso_window", params);
-                            } else {
+                                this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.userData.loginId + " ?";
+                                angular.element( '#markAsApproval' ).modal( 'show' );                            
+                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {                                
+                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                window.localStorage.setItem('groupId', this.selectedRowData.presp);                                
+                                window.localStorage.setItem('responsibleForAppr',this.userData.loginId);
+                                window.localStorage.setItem('approvalStatus', 'ACC');
+                                window.localStorage.setItem('ncApprPk', this.selectedRowData.ncApprPk);
+                                window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                                window.localStorage.setItem('revision', this.selectedRowData.revision);
+                                window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
+                                window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
+                                window.localStorage.setItem('userChanged', true);                                        
+                                window.localStorage.setItem('moduleName', 'NC');
+                                window.localStorage.setItem('moduleSn',this.ncRecord.ncsn);    
+                                                      
+                                window.open("../saml/login", '_blank');
+                            } else {                                
                                 //alert('Tip Authentication Approval');
                                 angular.element( '#changeApprovalModel' ).modal( 'show' );
                             }
                         }
                     });
-            }
+            } 
         } else {
             let params = {
                 "ncsn":           this.ncRecord.ncsn,
@@ -868,7 +884,7 @@ class NcApprovalsController extends NonconformanceController {
                             angular.element( '#changeLoginModel' ).modal( 'show' );
                         }
                     }
-                } );
+                });
         }
     }
 
