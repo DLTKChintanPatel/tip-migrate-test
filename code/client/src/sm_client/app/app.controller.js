@@ -1,4 +1,4 @@
-// LINT_TAG 8D960DC4A85CA4752EE1B0192A0D53BF99BB1590EED11EB481A5DD8960AAB7F8
+// LINT_TAG B6C869F8826D118C8557F9A88702C4952C9B699738185AF4F4FB905C1E1DF0D3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3114,7 +3114,27 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.REPORTS
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('TMfrmTMSkillExpirationRPT573'),
+                                        "name":       lang.SKILLS_EXPIRATION,
+                                        "url":        "app.trainingmanagement.tmreports.skillsexpiration",
+                                        "parentName": "app.trainingmanagement.tmreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMSkillExpirationRPT573 ? this.userData.menuAccessMap.TMfrmTMSkillExpirationRPT573.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('TMfrmTMSkillLevelByEmpRpt573'),
+                                        "name":       lang.SKILL_LEVEL_BY_PERSONNEL,
+                                        "url":        "app.trainingmanagement.tmreports.skilllevelbypersonnel",
+                                        "parentName": "app.trainingmanagement.tmreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMSkillLevelByEmpRpt573 ? this.userData.menuAccessMap.TMfrmTMSkillLevelByEmpRpt573.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
