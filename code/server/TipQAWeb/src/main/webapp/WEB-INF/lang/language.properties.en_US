@@ -9860,3 +9860,4 @@ MASS_REASSIGN = Mass Reassign
 ALLOW_MASS_UPDATE_RI = Allow Mass Update of Receiving Inspections
 MASS_REASSIGN_HEADER = Receipt and Source Inspection Mass Reassignment
 DEFAULT_ALL_ASSIGNED_TO = Default All Assigned To
+NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED = No results exist based on the values specified
