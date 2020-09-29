@@ -1,4 +1,4 @@
-// LINT_TAG 1B135CD319A0FABA36F7FB095F673EA6F448AECD3CEBF6023FEEC85F48A61DFC
+// LINT_TAG 92ADEB45AFE7447C8233F7EF4CC70B5E3F64A8624F93B8A3A48F49DF68FB34C2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1120,6 +1120,9 @@ public class InspectionService {
 
         if("T".equals(itemMaster.getTraceByDateCode()) && !isDateCodePopulated) {
             failedValidation.add(PropertyUtil.getString("DATE_CODE"));
+        }
+        if(failedValidation.size() == 0) {
+            return "";
         }
         String validationErrors = String.join(",", failedValidation);
         return errorMessage.replace("%1%", validationErrors);
