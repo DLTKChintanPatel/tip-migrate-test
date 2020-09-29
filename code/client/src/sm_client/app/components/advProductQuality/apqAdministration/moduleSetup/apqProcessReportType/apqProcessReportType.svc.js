@@ -1,4 +1,4 @@
-// LINT_TAG 860ADECD174D2B18D682EC8F856E323016F428585E7099696336F302C2433600
+// LINT_TAG EA9681694A9FBDF22EF18AFA89A3619CCEE8B44B2873C29B4A1B5B7367A72D31
 'use strict';
 
 class ApqProcessReportTypeService {
@@ -14,10 +14,14 @@ class ApqProcessReportTypeService {
         return this.dataService.updateSaveApqProcessReportRecord(params).then(result => result.data);
     }
 
+    getMemoText(params) {
+        return this.dataService.getMemo(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new ApqProcessReportTypeService(dataService);
     }
 }
 
-ApqProcessReportTypeService.factory.$inject = ['dataService'];
+ApqProcessReportTypeService.factory.$inject = [ 'dataService' ];
 export default ApqProcessReportTypeService;

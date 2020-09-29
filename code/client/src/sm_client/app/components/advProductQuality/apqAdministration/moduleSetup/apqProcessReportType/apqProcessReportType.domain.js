@@ -1,4 +1,4 @@
-// LINT_TAG C9DCD2138B1D857F4E6B0A04AE0D5B4084BF81367AD686ACD73D82623CF00518
+// LINT_TAG 2AEBA0BFD8CC7363E48EB406D655128476D8A7A635DC1A276EF12E95C92C0DFE
 'use strict';
 import $log from 'hlog';
 
@@ -10,35 +10,15 @@ class ApqProcessReportTypeDomain {
 
     clear () {
         AP.set(this, {});
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
-        this.isScreenReadOnly = false;
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = {};
         this.currentSelectedRecordOriginalData = {};
         this.apqProcessReportTypeGridData = [];
         this.apqProcessReportTypeGridResults = [];
-    }
-
-    updateApqProcessReportTypeGridData() {
-        if(!this.newRecord) {
-            if(this.apqProcessReportTypeGridData && this.apqProcessReportTypeGridData.length > 0) {
-                let rowIndex = this.apqProcessReportTypeGridData.findIndex(item => item.caRptType == this.currentSelectedRecordOriginalData.caRptType);
-                if(rowIndex != -1) {
-                    this.apqProcessReportTypeGridData[rowIndex] = this.currentSelectedRecordOriginalData;
-                }
-            }
-            if(this.apqProcessReportTypeGridResults && this.apqProcessReportTypeGridResults.length > 0) {
-                let rowIndex = this.apqProcessReportTypeGridResults.findIndex(item => item.caRptType == this.currentSelectedRecordOriginalData.caRptType);
-                if(rowIndex != -1) {
-                    this.apqProcessReportTypeGridResults[rowIndex] = this.currentSelectedRecordOriginalData;
-                }
-            }
-        } else {
-            this.apqProcessReportTypeGridData.push(this.currentSelectedRecordOriginalData);
-            this.apqProcessReportTypeGridResults.push(this.currentSelectedRecordOriginalData);
-        }
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.isScreenReadOnly = false;
     }
 
     convertDataForUi(item) {

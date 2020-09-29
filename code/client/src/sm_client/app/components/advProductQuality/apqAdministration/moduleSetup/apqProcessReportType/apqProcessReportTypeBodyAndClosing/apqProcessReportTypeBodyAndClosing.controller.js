@@ -1,115 +1,30 @@
-// LINT_TAG 6122155A6EBCF90BD3F630BD77FC5EAFEC57271136F3F3A7CB21BD9B9241224B
+// LINT_TAG D013FF9661C335040123772B53CF0DEB4FE47442BD54ED43E6C0CF3E209D72A9
 'use strict';
 import $log from 'hlog';
 import ApqProcessReportTypeController from '../apqProcessReportType.controller';
 import { openZoomMemoForm } from '../../../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ApqProcessReportTypeBodyAndClosingController extends ApqProcessReportTypeController {
-    constructor(apqProcessReportTypeBodyAndClosingService, dataService, $state, apqProcessReportTypeDomain, $stateParams, $q, $scope, $location, $timeout, apqProcessReportTypeService, messageDialogBoxService) {
-        super("apqProcessReportTypeBodyAndClosing", apqProcessReportTypeService, dataService, $state, apqProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(apqProcessReportTypeBodyAndClosingService, dataService, $state, apqProcessReportTypeDomain, $q, $scope, $timeout, apqProcessReportTypeService, messageDialogBoxService) {
+        super("apqProcessReportTypeBodyAndClosing", apqProcessReportTypeService, dataService, $state, apqProcessReportTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
         this.apqProcessReportTypeBodyAndClosingService = apqProcessReportTypeBodyAndClosingService;
-        this.parentScope = $scope.$parent.$parent;
+
         let self = this;
-        this.pageFooterLoading = false;
-        this.loadApqProcessReportTypePageFooter();
-        this.closeLoading = false;
-        this.loadApqProcessReportTypeClose();
+        this.loadApqProcessReportIntroductionMemoText();
 
         this.scope.$on('APQ_PROCESS_REPORT_TYPE_RECORD_CHANGED', (event, arg) => {
-            this.loadApqProcessReportTypePageFooter();
-            this.loadApqProcessReportTypeClose();
+            this.loadApqProcessReportIntroductionMemoText();
         });
-
-        this.closeTextEdit = () => {
-            self.domain.currentSelectedRecord.closeTextUpdated = true;
-            this.dataModified()
-        }; 
-    
-        this.pageFooterTextEdit = () => {
-            self.domain.currentSelectedRecord.pageFooterTextUpdated = true;
-            this.dataModified()
-        };
     }
 
-    loadApqProcessReportTypeClose() {
+    loadApqProcessReportIntroductionMemoText() {
         if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.closeTextUpdated) {
-            let apqProcessReportTypeCloseRequestDto = {
-                "moduleType":   "APQ",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedRecord.closeMtsn,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
-            };
-            if (apqProcessReportTypeCloseRequestDto.mtsn != null && apqProcessReportTypeCloseRequestDto.mtsn != 0) {
-                this.apqProcessReportTypeBodyAndClosingService.getMemoText( apqProcessReportTypeCloseRequestDto ).then( data => {
-                    if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.closeLoading = true;
-                        this.domain.currentSelectedRecord.closeTextUpdated = false;
-                        this.domain.currentSelectedRecord.closeText = data.memoHtml;
-                        setTimeout(() => {
-                            this.closeLoading = false;
-                        }, 300);
-                    }
-                });
-            } else {
-                this.domain.currentSelectedRecord.closeTextUpdated = false;
-                this.domain.currentSelectedRecord.closeText = '';
-            }
+            this.loadApqProcessReportTypeMemoText('closeText', this.domain.currentSelectedRecord.closeMtsn);
         }
-    }
-
-    loadApqProcessReportTypePageFooter() {
         if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.pageFooterTextUpdated) {
-            let apqProcessReportTypePageFooterRequestDto = {
-                "moduleType":   "APQ",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedRecord.pageFooterMtsn,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
-            };
-            if (apqProcessReportTypePageFooterRequestDto.mtsn != null && apqProcessReportTypePageFooterRequestDto.mtsn != 0) {
-                this.apqProcessReportTypeBodyAndClosingService.getMemoText( apqProcessReportTypePageFooterRequestDto ).then( data => {
-                    if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.pageFooterLoading = true;
-                        this.domain.currentSelectedRecord.pageFooterTextUpdated = false;
-                        this.domain.currentSelectedRecord.pageFooterText = data.memoHtml;
-                        setTimeout(() => {
-                            this.pageFooterLoading = false;
-                        }, 300);
-                    }
-                });
-            } else {
-                this.domain.currentSelectedRecord.pageFooterTextUpdated = false;
-                this.domain.currentSelectedRecord.pageFooterText = '';
-            }
+            this.loadApqProcessReportTypeMemoText('footerText', this.domain.currentSelectedRecord.pageFooterMtsn);
         }
-    }
-
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange": {
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                let goingToState = super.getGoingToState();
-                if (this.domain.recordEdited && (goingToState.includes("app.apqprocessreporttype.apqprocessreporttypelist") || !goingToState.includes("app.apqprocessreporttype"))) {
-                    event.preventDefault();
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                doLogout = false;
-                break;
-            }
-        }
-        return doLogout;
     }
 
     getEditorConfigForClose() {
@@ -158,13 +73,13 @@ class ApqProcessReportTypeBodyAndClosingController extends ApqProcessReportTypeC
         return editorConfig;
     }
 
-    openZoomMemo( ) {
+    openZoomMemoClosing( ) {
         this.closeTextElement = {
             "id":            "pageHeader",
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'closeText',
-            "ngChangeEvent": this.closeTextEdit,
+            "ngChangeEvent": this.closeTextEdit(),
         };
 
         this.zoomElement = this.closeTextElement;
@@ -172,18 +87,28 @@ class ApqProcessReportTypeBodyAndClosingController extends ApqProcessReportTypeC
         openZoomMemoForm( this );
     }
 
-    openZoomMemo1( ) {
+    openZoomMemoFooter( ) {
         this.pageFooterElement = {
             "id":            "pageIntro",
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'pageFooterText',
-            "ngChangeEvent": this.pageFooterTextEdit,
+            "ngChangeEvent": this.pageFooterTextEdit(),
         };
 
         this.zoomElement = this.pageFooterElement;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    closeTextEdit() {
+        this.domain.currentSelectedRecord.closeTextUpdated = true;
+        this.dataModified();
+    }
+
+    pageFooterTextEdit() {
+        this.domain.currentSelectedRecord.pageFooterTextUpdated = true;
+        this.dataModified();
     }
 }
 

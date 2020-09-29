@@ -1,15 +1,15 @@
-// LINT_TAG 8DC4C7D0AED82CDD6DF25DA710B06CA5BF9B516635C62D971C82C0BC09FBFF81
+// LINT_TAG D7AA6851B67D31DFC86296E489BE443DB4178FA601C10E834194BC381FBAD3AB
 'use strict';
-import ApqProcessReportTypeController from './apqProcessReportType.controller'
+import ApqProcessReportTypeController from './apqProcessReportType.controller';
 
 class ApqProcessReportTypeStateController extends ApqProcessReportTypeController {
-    constructor(dataService, apqProcessReportTypeDomain, apqProcessReportTypeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
-        super('apqProcessReportType', apqProcessReportTypeService, dataService, $state, apqProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(dataService, apqProcessReportTypeDomain, apqProcessReportTypeService, $state, $q, $scope, $timeout, messageDialogBoxService) {
+        super('apqProcessReportType', apqProcessReportTypeService, dataService, $state, apqProcessReportTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }
 
-    activate(){
+    activate() {
         super.activate();
     }
 }

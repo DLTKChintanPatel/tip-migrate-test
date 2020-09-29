@@ -55,12 +55,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-4 text-center" style="margin-top: 100px !important;">
-                        <label>{{vm.vari[0].SHOW_PART_COST}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.showPartCostValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_PART_COST, 'Show_Part_Cost', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:0')" ></div>
-                    </div>
                 </div>
             </fieldset>
         </div>
@@ -127,7 +121,7 @@
                         <div id="closeMemoContainer" dx-html-editor="vm.getEditorConfigForClose()"></div>
                     </div>
                     <div class="col-sm-1">
-                        <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        <label ng-click="vm.openZoomMemoClosing()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </div>
                 </div>
             </fieldset>
@@ -148,7 +142,7 @@
                         <div id="pageFooterMemoContainer" dx-html-editor="vm.getEditorConfigForFooter()"></div>
                     </div>
                     <div class="col-sm-1">
-                        <label ng-click="vm.openZoomMemo1()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        <label ng-click="vm.openZoomMemoFooter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </div>
                 </div>
             </fieldset>

@@ -1,7 +1,8 @@
-// LINT_TAG 3DEA19F51363A0A01B2BF703F08BC059AAE0BAC8D3A303D304ED4E14F76A476C
+// LINT_TAG EBA2E64B89B178CB8F17CE22DC5009E0732C2C91E841D6684E0D08A3CD30ACD8
 'use strict';
 import $log from 'hlog';
-import ApqProcessReportTypeController from '../apqProcessReportType.controller'
+import { last } from 'lodash';
+import ApqProcessReportTypeController from '../apqProcessReportType.controller';
 import GridController from './../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -11,46 +12,50 @@ import {
 } from './../../../../../grid/grid.controller';
 
 class ApqProcessReportTypeListController extends ApqProcessReportTypeController {
-    constructor(apqProcessReportTypeListService, dataService, $state, apqProcessReportTypeDomain, $stateParams, $q, $scope, $location, $timeout, apqProcessReportTypeService, messageDialogBoxService) {
-        super("apqProcessReportTypeList", apqProcessReportTypeService, dataService, $state, apqProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
-        this.scope = $scope;
-        this.location = $location;
+    constructor(apqProcessReportTypeListService, dataService, $state, apqProcessReportTypeDomain, $q, $scope, $timeout, apqProcessReportTypeService, messageDialogBoxService) {
+        super("apqProcessReportTypeList", apqProcessReportTypeService, dataService, $state, apqProcessReportTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.apqProcessReportTypeListService = apqProcessReportTypeListService;
-        this.parentScope = $scope.$parent.$parent;
         this.apqProcessReportTypeListGridContainer = this.enums.APQ_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER;
         this.apqProcessReportTypeListGridGenericName = this.enums.APQ_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME;
+        this.apqProcessReportMapSource = null;
+        this.firstLoad = true;
+        this.filter = null;
+        this.sortOptions = null;
         let self = this;
+        this.setIsReadOnlyValue();
 
         this.scope.$on('APQ_PROCESS_REPORT_TYPE_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
 
+        this.apqProcessReportTypeListGridConfig = this.getApqProcessReportTypeListGridConfig(this);
         this.loadData();
     }
 
     loadData() {
-        this.apqProcessReportTypeListGridConfig = this.getApqProcessReportTypeListGridConfig(this);
         if (!this.domain.apqProcessReportTypeGridData || this.domain.apqProcessReportTypeGridData.length < 1) {
             let params = {
-                businessUnit: this.userData.businessUnit
-            }
+                "businessUnit": this.userData.businessUnit
+            };
             this.apqProcessReportTypeListService.getApqProcessReportList(params).then(data => {
-                if(data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.apqProcessReportList) {
+                    if (data.apqProcessReportList) {
                         let dateModifiedData = data.apqProcessReportList.map(row => {
-                            this.domain.convertDataForUi(row);
+                            this.convertDataForUi(row);
                             return row;
                         });
                         this.domain.apqProcessReportTypeGridData = dateModifiedData;
                     } else {
                         this.domain.apqProcessReportTypeGridData = [];
                     }
-                    this.domain.firstLoad = true;
+                    this.firstLoad = true;
+                    this.setMapSource();
                 }
             });
+        } else {
+            this.setMapSource();
         }
     }
 
@@ -60,41 +65,68 @@ class ApqProcessReportTypeListController extends ApqProcessReportTypeController 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'virtual'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.apqProcessReportTypeListGridContainer);
 
             if (this.domain.apqProcessReportTypeGridData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 let lastSelectedRow = self.domain.currentSelectedRecord;
-                let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0 && this.objectIsEmpty(lastSelectedRow)) {
                     e.component.selectRowsByIndexes(0);
                     self.apqProcessReportTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.apqProcessReportTypeRowData) {
-                        this.domain.currentSelectedRecord = self.apqProcessReportTypeRowData
-                        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                        self.domain.currentSelectedRecordOriginalData = self.apqProcessReportTypeRowData;
+                        self.domain.currentSelectedRecord = angular.copy(self.apqProcessReportTypeRowData);
                     }
                 } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
+                    self.changeSelectedRow();
                 }
 
-                self.domain.apqProcessReportTypeGridResults = e.component.getVisibleRows().map(row => row.data);
+                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
+                    self.sortOptions = newSortOptions;
+                    self.filter = newFilter;
+                    if (self.apqProcessReportMapSource) {
+                        self.apqProcessReportMapSource.filter(self.filter ? self.filter : null);
+                        self.apqProcessReportMapSource.sort(self.sortOptions ? self.sortOptions : null);
 
-                this.setIsReadOnlyValue();
+                        self.domain.apqProcessReportTypeGridResults = self.apqProcessReportMapSource.store() ?
+                            self.apqProcessReportMapSource.store()._array : [];
+
+                        if (self.filter || self.sortOptions) {
+                            self.apqProcessReportMapSource.load()
+                                .done(function (items) {
+                                    $log.info('My filtered datasource', items);
+                                    self.domain.apqProcessReportTypeGridResults = items;
+                                    if (!self.firstLoad) {
+                                        let newCurrentRecordIndex = items.findIndex(row => row.apqRptType === self.domain.currentSelectedRecord.apqRptType);
+                                        if (newCurrentRecordIndex === -1) {
+                                            self.domain.currentRecordIndex = 0;
+                                            self.setRecord(self.domain.apqProcessReportTypeGridResults[self.domain.currentRecordIndex]);
+                                            self.changeSelectedRow();
+                                        } else {
+                                            self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                            self.changeSelectedRow();
+                                        }
+                                    } else {
+                                        self.firstLoad = false;
+                                    }
+                                });
+                        }
+                    }
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.apqProcessReportTypeListGridContainer, self.apqProcessReportTypeListGridGenericName);
@@ -105,15 +137,22 @@ class ApqProcessReportTypeListController extends ApqProcessReportTypeController 
             if (gridDoubleClick(e)) {
                 this.$state.go('app.apqprocessreporttype.apqprocessreporttypegeneral');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                 this.domain.currentRecordIndex = this.domain.apqProcessReportTypeGridResults.indexOf(e.data);
                 this.changeSelectedRow();
-                this.setIsReadOnlyValue();
             }
         };
 
         return gridConfig;
+    }
+
+    setMapSource() {
+        this.apqProcessReportMapSource = new DevExpress.data.DataSource({
+            "store":    angular.copy(this.domain.apqProcessReportTypeGridData),
+            "paginate": false
+        });
+        this.domain.apqProcessReportTypeGridResults = this.apqProcessReportMapSource.store()._array;
     }
 
     changeSelectedRow() {
