@@ -195,7 +195,10 @@
     </bean>
 
     <!-- Provider of default SAML Context -->
-    <bean id="contextProvider" class="org.springframework.security.saml.context.SAMLContextProviderImpl"/>
+<!--    <bean id="contextProvider" class="org.springframework.security.saml.context.SAMLContextProviderImpl"/>-->
+    <bean id="contextProvider" class="org.springframework.security.saml.context.SAMLContextProviderImpl">
+        <property name="storageFactory"><bean class="org.springframework.security.saml.storage.EmptyStorageFactory"/></property>
+    </bean>
 
     <!-- Processing filter for WebSSO profile messages -->
     <bean id="samlWebSSOProcessingFilter" class="org.springframework.security.saml.SAMLProcessingFilter">
@@ -391,8 +394,8 @@
         <security:intercept-url pattern="/handheldasset/**" access="permitAll"/>
         <security:intercept-url pattern="/HandHeldAssetManagement/**" access="permitAll"/>
         <security:intercept-url pattern="/AssetManagement/**" access="permitAll"/>
-<!--        <security:intercept-url pattern="/nc/cleanup" access="permitAll"/>
-        <security:intercept-url pattern="/Nonconformances/Unlock" access="permitAll"/>-->
+        <!--        <security:intercept-url pattern="/nc/cleanup" access="permitAll"/>
+                <security:intercept-url pattern="/Nonconformances/Unlock" access="permitAll"/>-->
         <security:intercept-url pattern="/**" access="isAuthenticated()"/>
         <security:custom-filter ref="loginFilter" position="FORM_LOGIN_FILTER"/>
         <!--<security:custom-filter before="FORM_LOGIN_FILTER" ref="jwtAuthenticationFilter"/>--> 

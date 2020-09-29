@@ -1,4 +1,4 @@
-// LINT_TAG DAC0B32974410BFA4082F8A044E41DE892F6B7E3C04A4015D488CF022CA855EF
+// LINT_TAG 29EF0F5739B2FB9189F36B5041A7F90707ADDA0E1669C2647D197400B0F78C3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dao.GActionCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
@@ -133,6 +134,7 @@ import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GAutoLevelExt;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GClassCodeExt;
@@ -304,6 +306,10 @@ import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GAqlSampleDTO;
 import com.tiptech.tipqadatamodel.dto.GAutoLevelDTO;
+import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GCategoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GCategorySaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GCategorySaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GDllCodeTypesDTO;
 import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListResponseDTO;
@@ -994,6 +1000,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private GCategoryDAO gCategoryDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -6402,6 +6411,35 @@ public class CommonCodeMaintService {
                 response.setSuccess(gModelNumberDAO.saveOrUpdateObjects(relationsToSave));
             }
         }
+        return response;
+    }
+
+    public GCategoryListResponseDTO getGCategoryList(GCategoryListRequestDTO request) {
+        GCategoryListResponseDTO response = new GCategoryListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setgCategoryList(gCategoryDAO.getGCategoryList(request, businessUnitList));
+        return response;
+    }
+
+    public GCategorySaveUpdateResponseDTO saveUpdateGCategory(GCategorySaveUpdateRequestDTO request) {
+        GCategorySaveUpdateResponseDTO response = new GCategorySaveUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GCategory gCategory = null;
+        if (request.getgCategory().getGCategoryPk() == 0) {
+            gCategory = gCategoryDAO.getGCategoryByCategory(request.getgCategory().getCategory(), businessUnitList);
+            if (gCategory != null) {
+                response.setMessage("DUPLICATE_CATEGORY_CODE");
+                return response;
+            } else {
+                gCategory = request.getgCategory();
+            }
+        } else {
+            gCategory = request.getgCategory();
+        }
+        gCategory.setDateRevised(dateUtils.getCurrentDBDate());
+        gCategory.setRevisedBy(userInfo.getLoginId());
+        gCategoryDAO.saveOrUpdate(gCategory);
+        response.setgCategory(gCategoryDAO.getGCategoryByCategory(gCategory.getCategory(), businessUnitList));
         return response;
     }
 }

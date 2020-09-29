@@ -1,4 +1,4 @@
-// LINT_TAG 48511E82C3E8B65F25ABEBC0BABA54999CF60CF15BA4C9EDD6EB911AD9DA2BE6
+// LINT_TAG 45F3FF1DE16F331015087151CEAC1C6FB22B7395A13B0595AEE7F016BA9D1BE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,11 +56,12 @@ public class GTaskPlan extends DomainBase {
     private Long taskResultMtsn;
     private long attachGrpTaskResult;
     private String isTaskResultTextRevised;
+    private String header;
 
     public GTaskPlan() {
     }
 
-    public GTaskPlan(long tpsn, String businessUnit, long parentTpsn, long sn, String moduleType, String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String isTaskPlanTextRevised, String assignTo, Long daysRequired, Date dateActionDue, Date dateExtended, String extendedBy, Date dateVerified, String verifiedBy, Date nextEscDate, String lastEscLoginid, long revision, String whoModified, Date dateModified, Long taskId, Long predecessorId, Long escsn, Long taskSequence, Long taskResultMtsn, long attachGrpTaskResult, String isTaskResultTextRevised) {
+    public GTaskPlan(long tpsn, String businessUnit, long parentTpsn, long sn, String moduleType, String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String isTaskPlanTextRevised, String assignTo, Long daysRequired, Date dateActionDue, Date dateExtended, String extendedBy, Date dateVerified, String verifiedBy, Date nextEscDate, String lastEscLoginid, long revision, String whoModified, Date dateModified, Long taskId, Long predecessorId, Long escsn, Long taskSequence, Long taskResultMtsn, long attachGrpTaskResult, String isTaskResultTextRevised, String header) {
         this.tpsn = tpsn;
         this.businessUnit = businessUnit;
         this.parentTpsn = parentTpsn;
@@ -90,6 +91,7 @@ public class GTaskPlan extends DomainBase {
         this.taskResultMtsn = taskResultMtsn;
         this.attachGrpTaskResult = attachGrpTaskResult;
         this.isTaskResultTextRevised = isTaskResultTextRevised;
+        this.header = header;
     }
 
     public long getTpsn() {
@@ -324,5 +326,11 @@ public class GTaskPlan extends DomainBase {
         this.isTaskResultTextRevised = isTaskResultTextRevised;
     }
 
-    
+    public String getHeader() {
+        return header;
+    }
+
+    public void setHeader(String header) {
+        this.header = header;
+    }
 }
