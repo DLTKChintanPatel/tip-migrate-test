@@ -4,10 +4,10 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import skillsExpirationService from './skillsExpiration.svc';
-import skillsExpirationComponent from './skillsExpiration.component';
+import tmSkillsExpirationService from './tmSkillsExpiration.svc';
+import tmSkillsExpirationComponent from './tmSkillsExpiration.component';
 
-let skillsExpiration = angular.module('skillsexpiration', [
+let tmSkillsExpiration = angular.module('skillsexpiration', [
     'ui.router',
     'ui.bootstrap',
 ])
@@ -20,7 +20,7 @@ let skillsExpiration = angular.module('skillsexpiration', [
                 'template': '<skillsexpiration></skillsexpiration>'
             });
     })
-    .directive('skillsexpiration', skillsExpirationComponent)
-    .factory('skillsExpirationService', skillsExpirationService.factory);
+    .directive('skillsexpiration', tmSkillsExpirationComponent)
+    .factory('skillsExpirationService', tmSkillsExpirationService.factory);
 
-export default skillsExpiration;
+export default tmSkillsExpiration;

@@ -1,5 +1,5 @@
 
-// LINT_TAG 47BFD2A1DC51D95AFC8DF249889EB728780B8D43E0EB70F521EDB13FBA83EE51
+// LINT_TAG E388AD6906B1FE3F2E26B5E4C3022A7C8C9F90E6925FC6458DDACFC6BAB415BE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9011,7 +9011,7 @@ class DataService {
     }
 
     getSkillsExpirationReport(params) {
-        return this.doPut("tm/skillsexpiration", params, undefined, { "responseType": "arraybuffer" });
+        return this.doPut("tm/skillsExpiration", params, undefined, { "responseType": "arraybuffer" });
     }
 
     getSkillLevelByPersonnelReport(params) {

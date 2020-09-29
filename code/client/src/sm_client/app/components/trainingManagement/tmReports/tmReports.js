@@ -1,4 +1,4 @@
-// LINT_TAG D2F61B812CD21F62873BAD66A652EFAEB29D48FF7E5C22D3F56CF9BB13A8C09C
+// LINT_TAG 6AE26D634428E7F4245F2D5FE4D543765474DADE0F3EB889D88960A4DB3A6BFF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,13 +7,13 @@ import 'angular-sanitize';
 import tmReportsService from './tmReports.svc';
 import tmReportsComponent from './tmReports.component';
 import tmReportsDomain from './tmReports.domain';
-import skillsExpiration from './skillsExpiration/skillsExpiration';
+import tmSkillsExpiration from './skillsExpiration/tmSkillsExpiration';
 import tmSkillLevelByPersonnel from './skillLevelByPersonnel/tmSkillLevelByPersonnel';
 
 let tmReports = angular.module('app.trainingmanagement.tmreports', [
     'ui.router',
     'ui.bootstrap',
-    skillsExpiration.name,
+    tmSkillsExpiration.name,
     tmSkillLevelByPersonnel.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {

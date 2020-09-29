@@ -1,4 +1,4 @@
-// LINT_TAG A276834F908621A800EAF8F5DCDFCC7813D7D9968FFF3DF2E87488EEC7956058
+// LINT_TAG 7A5A3E694F97C86C8BAE44128B87C3A4DC5A828EC40EF223CAF315047F7037B0
 'use strict';
 
 import TmReportsController from "../tmReports.controller";
@@ -11,6 +11,9 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
         super('skillLevelByPersonnel', dataService, tmreportsdomain, tmSkillLevelByPersonnelService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.scope = $scope;
+        this.domain = tmreportsdomain;
+        this.record = {};
+        this.getTmPwadmin();
         let self = this;
         $scope.$on('tip:logout', () => {
             self.removeOrAddListeners(false);
@@ -39,14 +42,25 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
     }
 
     openPersonnelIdFindFormModal() {
+        this.isSupervisorFindForm = false;
         angular.element("#personnelIdQuery").modal("show");
         openPersonnelIdFindForm(this, false, true);
     }
 
     personnelIdFindFormGridClickOK(selectedRowData) {
         if (selectedRowData) {
-            this.record.personnelId = selectedRowData.personnelId;
+            if (this.isSupervisorFindForm) {
+                this.record.supervisor  = selectedRowData.personnelId;
+            } else {
+                this.record.personnelId = selectedRowData.personnelId;
+            }
         }
+    }
+
+    openSupervisorFindForm() {
+        this.isSupervisorFindForm = true;
+        angular.element("#personnelIdQuery").modal("show");
+        openPersonnelIdFindForm(this, false, true);
     }
 
     openSkillFindForm() {
@@ -66,7 +80,12 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
         };
         this.dataService.getSkillLevelByPersonnelReport(params)
             .then(result => {
-                this.downloadReport(result);
+                if (result.data.byteLength === 0) {
+                    this.warningMessage = this.vari[0].NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED;
+                    angular.element('#warningSkillLevelByPersonnel').modal('show');
+                } else {
+                    this.downloadReport(result);
+                }
             });
     }
 }

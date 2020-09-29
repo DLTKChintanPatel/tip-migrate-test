@@ -5,7 +5,7 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-disabled = "vm.screenIsViewOnly" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" ng-disabled="vm.screenIsViewOnly || !vm.record.dateSkillExpiresFrom || !vm.record.dateSkillExpiresTo" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -27,8 +27,8 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                    <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control" name="none" autocomplete="off" ng-model="vm.record.loginId" >
-                    <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                    <input type="text" ng-disabled = "vm.screenIsViewOnly || vm.domain.tmPwadmin.personnelAccess == 0" class="form-control" name="none" autocomplete="off" ng-model="vm.record.loginId" >
+                    <span ng-if="vm.domain.tmPwadmin.personnelAccess != 0" ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
@@ -57,7 +57,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly"
+                    <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly || vm.domain.tmPwadmin.personnelAccess == 1"
                            ng-model="vm.record.departmentNumber" autocomplete="off">
                 </div>
             </div>
@@ -65,6 +65,9 @@
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPERVISOR}}">{{vm.vari[0].SUPERVISOR}}</label>
                     <input type="text" class="form-control"  ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.supervisor" autocomplete="off">
+                    <span ng-click="vm.openSupervisorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
                 </div>
             </div>
             <div class="row">
@@ -145,6 +148,20 @@
 <!--                    </div>-->
 <!--                </div>-->
 <!--            </div>-->
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal" id="warningSkillsExpirationReport" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
         </div>
     </div>
 </div>

@@ -1,9 +1,9 @@
 // LINT_TAG 99999D1010AE4AAC6685F795215782CA0BC9889912B5217639855FCCFAE777A0
 'use strict';
-import template from './skillsExpiration.html!text';
-import controller from './skillsExpiration.controller';
+import template from './tmSkillsExpiration.html!text';
+import controller from './tmSkillsExpiration.controller';
 
-let skillsExpirationComponent = function () {
+let tmSkillsExpirationComponent = function () {
     return {
         template,
         controller,
@@ -14,4 +14,4 @@ let skillsExpirationComponent = function () {
     };
 };
 
-export default skillsExpirationComponent;
+export default tmSkillsExpirationComponent;

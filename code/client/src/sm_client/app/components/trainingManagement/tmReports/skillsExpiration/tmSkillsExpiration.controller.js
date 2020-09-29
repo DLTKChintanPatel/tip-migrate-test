@@ -4,14 +4,16 @@
 import TmReportsController from "../tmReports.controller";
 import { openLoginIdFindForm } from "../../../common/loginIdFindForm/loginIdFindForm.controller";
 import { openPersonnelIdFindForm } from "../../../common/personnelIdFindForm/personnelIdFindForm.controller";
+import { openSkillLevelFindForm } from "../../../common/skillLevelFindForm/skillLevelFindForm.controller";
 
-class SkillsExpirationController extends TmReportsController {
+class TmSkillsExpirationController extends TmReportsController {
     constructor(skillsExpirationService,  dataService, $state,  tmreportsdomain, $stateParams, $q, $scope, $timeout) {
         super('skillsExpiration', dataService, tmreportsdomain, skillsExpirationService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.scope = $scope;
+        this.domain = tmreportsdomain;
         this.initObject();
-
+        this.getTmPwadmin();
         let self = this;
         $scope.$on('tip:logout', () => {
             self.removeOrAddListeners(false);
@@ -51,14 +53,35 @@ class SkillsExpirationController extends TmReportsController {
     }
 
     openPersonnelIdFindFormModal() {
+        this.isSupervisorFindForm = false;
         angular.element("#personnelIdQuery").modal("show");
         openPersonnelIdFindForm(this, false, true);
     }
 
     personnelIdFindFormGridClickOK(selectedRowData) {
         if (selectedRowData) {
-            this.record.personnelId = selectedRowData.personnelId;
+            if (this.isSupervisorFindForm) {
+                this.record.supervisor  = selectedRowData.personnelId;
+            } else {
+                this.record.personnelId = selectedRowData.personnelId;
+            }
         }
+    }
+
+    openSupervisorFindForm() {
+        this.isSupervisorFindForm = true;
+        angular.element("#personnelIdQuery").modal("show");
+        openPersonnelIdFindForm(this, false, true);
+    }
+
+    openSkillFindForm() {
+        angular.element('#skillLevelQuery').modal('show');
+        openSkillLevelFindForm(this, "TM");
+    }
+
+    skillLevelFindFormGridClickOK(row) {
+        angular.element('#skillLevelQuery').modal('hide');
+        this.record.skillLevel = row.skillLevel;
     }
 
     triggerReport() {
@@ -68,9 +91,13 @@ class SkillsExpirationController extends TmReportsController {
         };
         this.dataService.getSkillsExpirationReport(params)
             .then(result => {
+                if (result.data.byteLength === 0) {
+                    this.warningMessage = this.vari[0].NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED;
+                    angular.element('#warningSkillsExpirationReport').modal('show');
+                }
                 this.downloadReport(result);
             });
     }
 }
 
-export default SkillsExpirationController;
+export default TmSkillsExpirationController;

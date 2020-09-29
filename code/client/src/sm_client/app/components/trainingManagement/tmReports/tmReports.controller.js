@@ -1,4 +1,4 @@
-// LINT_TAG D815AC757BFE98B5817D0E81A8127C15BD3365A0F92260A594CB593BCBFDDA0A
+// LINT_TAG A133319BC2BD7F145A36C38DB7CAC1EAF4F9D16DC8E8B094A33CE939DB281BD4
 'use strict';
 
 import ComponentController from '../../components.controller';
@@ -24,6 +24,21 @@ class TmReportsController extends ComponentController {
                 self.springlogout();
             }
         });
+    }
+
+    getTmPwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getTmPwadmin(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.message });
+                } else {
+                    this.domain.tmPwadmin = data.data.tmPwadmin;
+                }
+            });
     }
 
     downloadReport(result) {
