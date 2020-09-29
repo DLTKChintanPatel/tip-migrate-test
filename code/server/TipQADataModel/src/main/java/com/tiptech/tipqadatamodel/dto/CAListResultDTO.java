@@ -1,4 +1,4 @@
-// LINT_TAG 14EDD8270B09272793D9FD79F47BA3C6ABCA8FD3903E7337CC18549DF2EBA9CC
+// LINT_TAG 2BFAA1F2F6182176FA33AD67FB753D7E0318C4C0A76FFC0CB095A4C3D948C7C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,6 +94,10 @@ public class CAListResultDTO extends Correct{
     private String proprietary;
     private String countryCode;
 
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateEffectivenessDue;
+
     public String getWorkCenterDesc() {
         return workCenterDesc;
     }
@@ -151,6 +155,16 @@ public class CAListResultDTO extends Correct{
 //    private String salesOrderLineNumber;
     
     private List<CustomDataDTO> additionalFields;
+
+    @Override
+    public Date getDateEffectivenessDue() {
+        return dateEffectivenessDue;
+    }
+
+    @Override
+    public void setDateEffectivenessDue(Date dateEffectivenessDue) {
+        this.dateEffectivenessDue = dateEffectivenessDue;
+    }
 
     public Boolean getIsCaViewOnly() {
         return isCaViewOnly;

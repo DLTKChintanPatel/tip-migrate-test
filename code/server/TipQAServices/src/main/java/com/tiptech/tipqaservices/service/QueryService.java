@@ -1,4 +1,4 @@
-// LINT_TAG 50DE3E9F2A3845971D74CD1FBA56F39C0C9766CCF1AE9A17D5772B414880711
+// LINT_TAG 2BA216A775A0FDC4B1CA29F9FA3D1A80FFA25F04C7AC8C15A83DBF064C6C34F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -679,6 +679,9 @@ public class QueryService {
         StringBuilder newCrit = new StringBuilder(200);
         newCrit.append(" ").append(isFirst ? "" : relation).append(" ");
         if ( newSelect == null ) {
+            if(template.contains("IS NULL") && value.size() > 0 && !value.contains("N/A")) {
+                template = template.replace("OR col IS NULL", "");
+            }
             template = template.replace("col", colName);
         } else {
             template = template.replace("col", newSelect.getDbField());

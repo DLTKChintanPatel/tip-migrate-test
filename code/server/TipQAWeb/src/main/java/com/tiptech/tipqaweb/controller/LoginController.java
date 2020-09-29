@@ -3,27 +3,27 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VersionInfoResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
-import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.SQMDashboardPrefsRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.TransactionLogDTO;
-import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
-import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserModuleSkillsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserModuleSkillsResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidatePasswordRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePasswordResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateUserSkillsResponseDTO;
 import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
@@ -34,23 +34,9 @@ import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.VersionInfoService;
-import com.tiptech.tipqaservices.dto.ValidatePasswordRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidatePasswordResponseDTO;
 import com.tiptech.tipqaweb.security.TipUser;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.sql.Clob;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import static java.util.Objects.isNull;
-import java.util.concurrent.ExecutionException;
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
-import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationServiceException;
@@ -69,6 +55,22 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
+import javax.sql.rowset.serial.SerialClob;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.sql.Clob;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.ExecutionException;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
+
 
 @RestController(value = "LoginController")
 public class LoginController {
@@ -80,7 +82,7 @@ public class LoginController {
     
     @Autowired
     private UserService userService;
-    
+
     @Autowired
     private UserInfo userInfo;
        
@@ -140,7 +142,7 @@ public class LoginController {
             return response;
         }
    }
-    
+
     @RequestMapping(value = "/authorize", method = RequestMethod.PUT)
     public Object authorization(@RequestBody String client, HttpServletRequest request) throws FileNotFoundException, IOException{
         return PropertyUtil.getSystemPropertyObjectAsJSON(context.getRealPath(""));
@@ -152,7 +154,8 @@ public class LoginController {
         logger.info("sessionId :"+request.getSession().getId());
         logger.info("authentication.getName :"+authentication.getName());
         UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
-        boolean addTipInfoToAuth = false; 
+        boolean addTipInfoToAuth = false;
+         boolean samlAuthEnabled = false;
         try{
             SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
             logger.info("credential:"+ credential); 
@@ -160,6 +163,8 @@ public class LoginController {
             logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
             requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
             addTipInfoToAuth = true;
+            logger.info("SAML Login Enabled");
+            samlAuthEnabled = true;
         }catch(Throwable e){
             logger.info(e.getMessage());
             requestDTO.setLoginId(authentication.getName());
@@ -167,6 +172,7 @@ public class LoginController {
         try {
             requestDTO.setRemoteHost(request.getRemoteHost());
             response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED, context.getRealPath(""));
+
             if (addTipInfoToAuth) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", response.getIsSupplier(), response.getModuleId(), grantedAuths);     
@@ -177,6 +183,9 @@ public class LoginController {
         } catch (Throwable e) {
             e.printStackTrace();
             throw new AuthenticationServiceException(e.getMessage());
+        }
+        if(samlAuthEnabled) {
+            response.setSamlUser(true);
         }
         return response;
     }
@@ -275,12 +284,15 @@ public class LoginController {
         UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
         boolean addTipInfoToAuth = false; 
         String applicationId = null;
+        boolean samlAuthEnabled = false;
         try {
             Object credentialObj = authentication.getCredentials();
             SAMLCredential credential = (SAMLCredential)credentialObj;
             logger.info("credential attribute:"+ credential.getAttributes().toString()); 
             logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
             requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
+            logger.info("SAML Login Enabled");
+            samlAuthEnabled = true;
             logger.info("RelayState attribute:"+ credential.getRelayState());
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
                 //when switching to SFE from TIPQA
@@ -315,9 +327,14 @@ public class LoginController {
             //If module id doesn't work in request then default it to SQM for now
             if(applicationId != null && "SFE".equals(applicationId)) {
                 response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""));
+
             } else {
                 response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
             }
+            if(samlAuthEnabled) {
+                response.setSamlUser(true);
+            }
+
             if (addTipInfoToAuth) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", response.getIsSupplier(), response.getModuleId(), grantedAuths);     
@@ -579,9 +596,9 @@ public class LoginController {
         transactLog.setUserType(StringUtils.isNotEmpty(userInfo.getRestrictSupplier()) ? "Supplier" : "Internal");
         transactLog.setOperation("/getTransactionLog");
         Clob clob;
-        clob = new javax.sql.rowset.serial.SerialClob(transactionLogDTO.getRequest().toCharArray());
+        clob = new SerialClob(transactionLogDTO.getRequest().toCharArray());
         transactLog.setRequest(clob);
-        clob = new javax.sql.rowset.serial.SerialClob(transactionLogDTO.getResponse().toCharArray());
+        clob = new SerialClob(transactionLogDTO.getResponse().toCharArray());
         transactLog.setResponse(clob);
         
         transactionLogService.processTransactionLog(transactLog);

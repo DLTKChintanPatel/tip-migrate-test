@@ -1,4 +1,4 @@
-// LINT_TAG 63B79CE3E8C2F4BA2966C31733D4EA16B13B2373C51EF1B06937074A877446D3
+// LINT_TAG 41030ADC8FD340B2CEEE0309F36825C42E157E2166B3B08735C858521DA75CD6
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -24,6 +24,8 @@ public class CaTypeExtHist {
     private String sendTaskEmailPrior;
     private String notiTempltAssigned;
     private String ownerValidate;
+    private Long dfltEffectivenessDays;
+    private String useDateEffectivenessDue;
     @JsonIgnore
     private CaTypeHist caTypeHist;
 
@@ -31,6 +33,22 @@ public class CaTypeExtHist {
         this.notiTempltWarnUser = "Default CA Escalation Template";
         this.notiTempltEscalation = "Default CA Escalation Template";
         this.notiTempltReassigned = "Default CA Notification Template";
+    }
+
+    public String getUseDateEffectivenessDue() {
+        return useDateEffectivenessDue;
+    }
+
+    public void setUseDateEffectivenessDue(String useDateEffectivenessDue) {
+        this.useDateEffectivenessDue = useDateEffectivenessDue;
+    }
+
+    public Long getDfltEffectivenessDays() {
+        return dfltEffectivenessDays;
+    }
+
+    public void setDfltEffectivenessDays(Long dfltEffectivenessDays) {
+        this.dfltEffectivenessDays = dfltEffectivenessDays;
     }
 
     public long getCaTypeHistPk() {

@@ -1,4 +1,4 @@
-// LINT_TAG AA140CE1BBC07EB95DDE7571961A3F2BD09DD5F4663F028F6907C000452B29FE
+// LINT_TAG 48CB188C9F8138A7C06D12AE6486B7EE2892357C030C25D7B502A00FE060E56E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -14,6 +14,7 @@ public class GTaskPlanTemplateLowerListResponseDTO extends BaseDTO{
     private String businessUnit;
     private String templateText;
     private boolean templateTextUpdated;
+    private String appliesTo;
 
     public GTaskPlanTemplateLowerListResponseDTO() {
     }
@@ -81,7 +82,15 @@ public class GTaskPlanTemplateLowerListResponseDTO extends BaseDTO{
     public void setIsDuplicate(boolean isDuplicate) {
         this.isDuplicate = isDuplicate;
     }
-    
+
+    public String getAppliesTo() {
+        return appliesTo;
+    }
+
+    public void setAppliesTo(String appliesTo) {
+        this.appliesTo = appliesTo;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
