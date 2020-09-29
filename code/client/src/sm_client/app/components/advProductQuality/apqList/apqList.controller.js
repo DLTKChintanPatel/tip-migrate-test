@@ -1,4 +1,4 @@
-// LINT_TAG 85112CE418B9D68BC9198B1ABF3F2F961EC85DD96F692913FFAC7B891987D018
+// LINT_TAG A20B2AE0C95DFA8C0D8CD6B030E7CCB41C9194F3E055787799341DA4E598806B
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -153,16 +153,6 @@ class ApqListController extends AdvProductQualityController {
                                 .done(function (items) {
                                     $log.info('My filtered datasource', items);
                                     self.domain.currentGridResults = items;
-                                    if (!self.firstLoad) {
-                                        let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                        if (newCurrentRecordIndex === -1) {
-                                            self.domain.currentApqRecordIndex = 0;
-                                            self.setCurrentRecord(self.domain.apqProcessReportTypeGridResults[self.domain.currentRecordIndex]);
-                                            self.changeSelectedRow(false);
-                                        }
-                                    } else {
-                                        self.firstLoad = false;
-                                    }
                                 });
                         }
                     }
