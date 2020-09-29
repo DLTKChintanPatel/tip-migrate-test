@@ -1,5 +1,5 @@
 
-// LINT_TAG E388AD6906B1FE3F2E26B5E4C3022A7C8C9F90E6925FC6458DDACFC6BAB415BE
+// LINT_TAG 5CC76424AD14B2E43235E35430EA4C6F54C03CFE6B3FE9C63120036C0CB5868B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -859,7 +859,7 @@ class DataService {
         window.localStorage.removeItem('ssoapproverlogin');
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('ncType');
-        window.localStorage.removeItem('businessUnit');                                        
+        window.localStorage.removeItem('businessUnit');
         window.localStorage.removeItem('groupId');
         window.localStorage.removeItem('responsibleForAppr');
         window.localStorage.removeItem('ncApprPk');
@@ -876,7 +876,7 @@ class DataService {
         window.localStorage.removeItem('ssoapproverlogin');
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('ncType');
-        window.localStorage.removeItem('businessUnit');                                        
+        window.localStorage.removeItem('businessUnit');
         window.localStorage.removeItem('groupId');
         window.localStorage.removeItem('responsibleForAppr');
         window.localStorage.removeItem('ncApprPk');
@@ -897,7 +897,7 @@ class DataService {
         window.localStorage.removeItem('ssoapproverlogin');
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('ncType');
-        window.localStorage.removeItem('businessUnit');                                        
+        window.localStorage.removeItem('businessUnit');
         window.localStorage.removeItem('groupId');
         window.localStorage.removeItem('responsibleForAppr');
         window.localStorage.removeItem('ncApprPk');
@@ -918,17 +918,17 @@ class DataService {
         window.localStorage.removeItem('ssoapproverlogin');
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('ncType');
-        window.localStorage.removeItem('businessUnit');                                        
+        window.localStorage.removeItem('businessUnit');
         window.localStorage.removeItem('groupId');
         window.localStorage.removeItem('responsibleForAppr');
         window.localStorage.removeItem('ncApprPk');
         window.localStorage.removeItem('asmntOrder');
         window.localStorage.removeItem('revision');
         window.localStorage.removeItem('markNoNaAppr');
-        window.localStorage.removeItem('apprGroup');  
+        window.localStorage.removeItem('apprGroup');
         window.localStorage.removeItem('userChanged');
         window.localStorage.removeItem('approvalStatus');
-        window.localStorage.removeItem('moduleName');      
+        window.localStorage.removeItem('moduleName');
         let params = {
             "loginId":      loginId,
             "businessUnit": businessUnit
@@ -9198,6 +9198,18 @@ class DataService {
 
     deleteApqProcessReportRecord(params) {
         return this.doPut('apq/deleteApqProcessReportRecord', params);
+    }
+
+    getApqListForEscApq(params) {
+        return this.doPut('apq/getApqListForEscApq', params);
+    }
+
+    getApqTypeListforCurrentBu(params) {
+        return this.doPut('apq/getApqTypeListForEscApq', params);
+    }
+
+    saveApqEscalationData(params) {
+        return this.doPut('apq/saveApqEscalationData', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG B31EE78D52088EAC62989366E468CEC5248DBCC87243F5259E881DCF78D586B2
+// LINT_TAG 78EBC6C69117456090FBB4E3E4A85036241B69B441835D6249C39682EEE9E58
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5346,6 +5346,14 @@ class AppController extends ComponentController {
                                         "parentName": "app.dmtaskplantemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079 ? this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079.accessType : "N",
                                         "module":     "APQ"
+                                    },
+
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqEscalation1079'),
+                                        "name":       lang.ESCALATION,
+                                        "url":        "app.apqescalation.apqescalationquery",
+                                        "parentName": "app.apqescalation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqEscalation1079 ? this.userData.menuAccessMap.APQfrmApqEscalation1079.accessType : "N"
                                     }
                                 ]
                             },

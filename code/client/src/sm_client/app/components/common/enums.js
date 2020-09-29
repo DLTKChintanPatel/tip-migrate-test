@@ -1,5 +1,5 @@
 
-// LINT_TAG D7350485B014A78793C2A65FE954180C42D28E9E8458DB99D9ECDEEC93FEDBCB
+// LINT_TAG 97D13FA8CB2809499B4168E54188D9ECE1AB765EDAA7BF995ED9CC021BFB9E7A
 'use strict';
 
 class Enums {
@@ -1412,6 +1412,10 @@ class Enums {
         //APQ Process Report Type
         this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "apqProcessReportTypeListGridContainer";
         this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "apqProcessReportTypeListGridGenericName";
+
+        //APQ Escalation Grid
+        this.APQ_ESCALATION_LIST_GENERIC_NAME =  "apqEscalationListGenericName";
+        this.APQ_ESCALATION_LIST_GRID_CONTAINER =  "apqEscalationListContainer";
     }
 }
 
