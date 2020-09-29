@@ -1,8 +1,7 @@
-// LINT_TAG F0CEB106E30680E427C1C60745AED6A0757783836B4DE5431DF97DD6724E5122
+// LINT_TAG 752859F30817F5C4A68162800E97B2D4CB3E3BC2828E1EC3F7EEEC54DDDD0F9D
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     // LINT_TAG 5835A98D137E328A96A0529151DEEAD3F504864CD411D761B1816D5A90935EB6
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.ApqProcessReportListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelSaveUpdateRequestDTO;
@@ -155,20 +154,6 @@ public class ApqTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "apq/getApqProcessReportList", method = RequestMethod.PUT)
-    public ApqProcessReportListResponseDTO getApqProcessReportList(@RequestBody BaseRequestDTO request){
-        ApqProcessReportListResponseDTO response = null;
-        try {
-            response = apqTypeService.getApqProcessReportList(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new ApqProcessReportListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

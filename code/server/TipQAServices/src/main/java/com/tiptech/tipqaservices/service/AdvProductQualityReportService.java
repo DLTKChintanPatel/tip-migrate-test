@@ -1,19 +1,14 @@
-// LINT_TAG 9ACC08E36DD6ADEC8DA0047607FE7C3CF36F4FF3E7EE7F21DA21EC3372214ED8
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG 9A4BA70D860ADDFB3428A96938B6AB9B48996789BB326AB0CF15B11ED097874A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
-import com.tiptech.tipqadatamodel.dto.ApqProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveResponseDTO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -31,73 +26,67 @@ public class AdvProductQualityReportService {
     @Autowired
     private ApqProcessReportDAO apqProcessReportDAO;
 
-//    @Autowired
-//    private MemoService memoService;
+    @Autowired
+    private MemoService memoService;
 
-    public BaseDTO deleteApqProcessReportRecord(ApqProcessReportDeleteRequestDTO request) throws Exception {
+    public BaseDTO deleteApqProcessReportRecord(ApqProcessReportDeleteRequestDTO request){
         BaseDTO response = new BaseDTO();
         ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(request.getApqRptType(),
                 request.getBusinessUnit());
         if (!isNull(apqProcessReport)) {
             apqProcessReportDAO.deleteObject(apqProcessReport);
         } else {
-            response.setMessage("CA_PROCESS_REPORT_NOT_FOUND");
+            response.setMessage("APQ_PROCESS_REPORT_NOT_FOUND");
         }
         return response;
     }
 
     public ApqProcessReportListResponseDTO getApqProcessReportList(BaseRequestDTO request) {
         ApqProcessReportListResponseDTO response = new ApqProcessReportListResponseDTO();
-        List<ApqProcessReportFullDTO> apqProcessReportList = apqProcessReportDAO.getApqProcessReportTypeRecordsList(request.getBusinessUnit());
+        List<ApqProcessReport> apqProcessReportList = apqProcessReportDAO.getApqProcessReportTypeRecordsList(request.getBusinessUnit());
         response.setApqProcessReportList(apqProcessReportList);
         return response;
     }
 
-    public ApqProcessReportUpdateSaveRequestDTO updateSaveApqProcessReportRecord(
+    public ApqProcessReportUpdateSaveResponseDTO updateSaveApqProcessReportRecord(
             ApqProcessReportUpdateSaveRequestDTO request) {
-        ApqProcessReportUpdateSaveRequestDTO response = new ApqProcessReportUpdateSaveRequestDTO();
+        ApqProcessReportUpdateSaveResponseDTO response = new ApqProcessReportUpdateSaveResponseDTO();
         ApqProcessReport apqProcessReportRecord = apqProcessReportDAO.getApqProcessReportRecordData(
                 request.getApqProcessReportRecord().getApqRptType(), request.getApqProcessReportRecord().getBusinessUnit());
         ApqProcessReport newApqProcessReportRecord = new ApqProcessReport();
         if (request.isIsNew()) {
             if (!isNull(apqProcessReportRecord)) {
-                response.setMessage("DUPLICATE_CA_PROCESS_REPORT");
+                response.setMessage("DUPLICATE_APQ_PROCESS_REPORT");
                 return response;
             }
-            BeanUtils.copyProperties(request.getApqProcessReportRecord(), newApqProcessReportRecord);
-        } else if (!isNull(apqProcessReportRecord)) {
-            BeanUtils.copyProperties(apqProcessReportRecord, newApqProcessReportRecord);
-        } else {
-            response.setMessage("CA_PROCESS_REPORT_NOT_FOUND");
+        } else if (isNull(apqProcessReportRecord)) {
+            response.setMessage("APQ_PROCESS_REPORT_NOT_FOUND");
             return response;
         }
-        if (request.isIsNew()) {
-            newApqProcessReportRecord.setBusinessUnit(request.getApqProcessReportRecord().getBusinessUnit());
+
+        BeanUtils.copyProperties(request.getApqProcessReportRecord(), newApqProcessReportRecord);
+        if (request.getApqProcessReportRecord().isIntroTextUpdated()) {
+            newApqProcessReportRecord.setIntroMtsn(memoService.saveMemo("APQ", newApqProcessReportRecord.getBusinessUnit(),
+                    request.getApqProcessReportRecord().getIntroText(), newApqProcessReportRecord.getIntroMtsn()));
         }
-//        if (request.getApqProcessReportRecord().isIntroTextUpdated()) {
-//            newApqProcessReportRecord.setIntroMtsn(memoService.saveMemo("APQ", newApqProcessReportRecord.getBusinessUnit(),
-//                    request.getApqProcessReportRecord().getIntroText(), 0L));
-//        }
-//        if (request.getApqProcessReportRecord().isCloseTextUpdated()) {
-//            newApqProcessReportRecord.setCloseMtsn(memoService.saveMemo("APQ", newApqProcessReportRecord.getBusinessUnit(),
-//                    request.getApqProcessReportRecord().getCloseText(), 0L));
-//        }
-//        if (request.getApqProcessReportRecord().isPageHeaderTextUpdated()) {
-//            newApqProcessReportRecord.setPageHeaderMtsn(
-//                    memoService.saveMemo("APQ", newApqProcessReportRecord.getBusinessUnit(),
-//                            request.getApqProcessReportRecord().getPageHeaderText(), 0L));
-//        }
-//        if (request.getApqProcessReportRecord().isPageFooterTextUpdated()) {
-//            newApqProcessReportRecord.setPageFooterMtsn(
-//                    memoService.saveMemo("APQ", newApqProcessReportRecord.getBusinessUnit(),
-//                            request.getApqProcessReportRecord().getPageFooterText(), 0L));
-//        }
+        if (request.getApqProcessReportRecord().isCloseTextUpdated()) {
+            newApqProcessReportRecord.setCloseMtsn(memoService.saveMemo("APQ", newApqProcessReportRecord.getBusinessUnit(),
+                    request.getApqProcessReportRecord().getCloseText(), newApqProcessReportRecord.getCloseMtsn()));
+        }
+        if (request.getApqProcessReportRecord().isPageHeaderTextUpdated()) {
+            newApqProcessReportRecord.setPageHeaderMtsn(
+                    memoService.saveMemo("APQ", newApqProcessReportRecord.getBusinessUnit(),
+                            request.getApqProcessReportRecord().getPageHeaderText(), newApqProcessReportRecord.getPageHeaderMtsn()));
+        }
+        if (request.getApqProcessReportRecord().isPageFooterTextUpdated()) {
+            newApqProcessReportRecord.setPageFooterMtsn(
+                    memoService.saveMemo("APQ", newApqProcessReportRecord.getBusinessUnit(),
+                            request.getApqProcessReportRecord().getPageFooterText(), newApqProcessReportRecord.getPageFooterMtsn()));
+        }
         apqProcessReportDAO.saveOrUpdate(newApqProcessReportRecord);
         apqProcessReportRecord = apqProcessReportDAO.getApqProcessReportRecordData(
                 request.getApqProcessReportRecord().getApqRptType(), request.getApqProcessReportRecord().getBusinessUnit());
-        ApqProcessReportFullDTO apqResponse = new ApqProcessReportFullDTO();
-        BeanUtils.copyProperties(apqProcessReportRecord, apqResponse);
-        response.setApqProcessReportRecord(apqResponse);
+        response.setApqProcessReportRecord(apqProcessReportRecord);
         return response;
     }
 }

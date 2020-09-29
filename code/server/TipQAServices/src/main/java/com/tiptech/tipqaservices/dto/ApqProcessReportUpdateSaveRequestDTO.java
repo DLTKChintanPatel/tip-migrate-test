@@ -1,18 +1,10 @@
-// LINT_TAG DF79FE37A1CAD2C1DFB07C7EA72EF82781F7ABA6D51CC945C417F85007911C92
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG B56E7B4C26FD07FDB0548E7BFEA93ECF04BD5F57874AF98AFBB98F98C17FFDAE
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
-/**
- *
- * @author lgh
- */
+
 public class ApqProcessReportUpdateSaveRequestDTO extends BaseRequestDTO {
 
     private ApqProcessReportFullDTO apqProcessReportRecord;

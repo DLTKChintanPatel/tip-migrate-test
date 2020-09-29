@@ -1,28 +1,19 @@
-// LINT_TAG 32EA869FE6649233321CB8C614C2387B8F5F6D4AD1C72EEE53B29209AFFCA15F
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG D8358EC0EDFE4B6EF77B6286942B95945A1076F13B0178F2A6C4D5162A45C077
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.dto.ApqProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 import java.util.List;
 
-/**
- *
- * @author tab
- */
 public class ApqProcessReportListResponseDTO extends BaseDTO{
-    List<ApqProcessReportFullDTO> apqProcessReportList;
+    List<ApqProcessReport> apqProcessReportList;
 
-    public List<ApqProcessReportFullDTO> getApqProcessReportList() {
+    public List<ApqProcessReport> getApqProcessReportList() {
         return apqProcessReportList;
     }
 
-    public void setApqProcessReportList(List<ApqProcessReportFullDTO> apqProcessReportList) {
+    public void setApqProcessReportList(List<ApqProcessReport> apqProcessReportList) {
         this.apqProcessReportList = apqProcessReportList;
     }
 }

@@ -1,8 +1,9 @@
-// LINT_TAG 4CA4A594EA2D771280759799FEDCC238DB6E90B47E09B155DBEE330494AEA17E
+// LINT_TAG 4756EF6897B64FD74E8572EB25A92F313DAF032C9CBA8610BBFF5D14CE4F018F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
@@ -14,10 +15,15 @@ import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityService;
+import com.tiptech.tipqaservices.service.AdvProductQualityReportService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -30,7 +36,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.ServletContext;
@@ -131,7 +136,7 @@ public class AdvProductQualityController {
     }
 
     @RequestMapping(value = "apq/voidApqDocument", method = RequestMethod.PUT)
-    public @ResponseBody ResultDTO voidApqDocument(@RequestBody ApqVoidRequestDTO req) {
+    public ResultDTO voidApqDocument(@RequestBody ApqVoidRequestDTO req) {
         ResultDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -173,12 +178,11 @@ public class AdvProductQualityController {
     }
    
     @RequestMapping(value = "apq/getApqProcessReportList", method = RequestMethod.PUT)
-    public @ResponseBody
-    ApqProcessReportListResponseDTO getApqProcessReportList(@RequestBody BaseRequestDTO aRequest) {
+    public ApqProcessReportListResponseDTO getApqProcessReportList(@RequestBody BaseRequestDTO req) {
         ApqProcessReportListResponseDTO response = null;
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = advProductQualityReportService.getApqProcessReportList(aRequest);
+            if (req != null && req.validate()) {
+                response = advProductQualityReportService.getApqProcessReportList(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -190,16 +194,15 @@ public class AdvProductQualityController {
     }
 
     @RequestMapping(value = "apq/updateSaveApqProcessReportRecord", method = RequestMethod.PUT)
-    public @ResponseBody
-    ApqProcessReportUpdateSaveRequestDTO updateSaveApqProcessReportRecord(@RequestBody ApqProcessReportUpdateSaveRequestDTO aRequest) {
-        ApqProcessReportUpdateSaveRequestDTO response = null;
+    public ApqProcessReportUpdateSaveResponseDTO updateSaveApqProcessReportRecord(@RequestBody ApqProcessReportUpdateSaveRequestDTO req) {
+        ApqProcessReportUpdateSaveResponseDTO response = null;
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = advProductQualityReportService.updateSaveApqProcessReportRecord(aRequest);
+            if (req != null && req.validate()) {
+                response = advProductQualityReportService.updateSaveApqProcessReportRecord(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new ApqProcessReportUpdateSaveRequestDTO();
+            response = new ApqProcessReportUpdateSaveResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -207,12 +210,11 @@ public class AdvProductQualityController {
     }
 
     @RequestMapping(value = "apq/deleteApqProcessReportRecord", method = RequestMethod.PUT)
-    public @ResponseBody
-    BaseDTO deleteApqProcessReportRecord(@RequestBody ApqProcessReportDeleteRequestDTO aRequest) {
+    public BaseDTO deleteApqProcessReportRecord(@RequestBody ApqProcessReportDeleteRequestDTO req) {
         BaseDTO response = null;
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = advProductQualityReportService.deleteApqProcessReportRecord(aRequest);
+            if (req != null && req.validate()) {
+                response = advProductQualityReportService.deleteApqProcessReportRecord(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

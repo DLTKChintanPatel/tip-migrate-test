@@ -9861,3 +9861,6 @@ ALLOW_MASS_UPDATE_RI = Allow Mass Update of Receiving Inspections
 MASS_REASSIGN_HEADER = Receipt and Source Inspection Mass Reassignment
 DEFAULT_ALL_ASSIGNED_TO = Default All Assigned To
 SHOW_PROCESSING = Show Processing
+APQ_PROCESS_REPORT_TYPE=APQ Process Report Type
+DUPLICATE_APQ_PROCESS_REPORT=A duplicate APQ Process Report Type already exists. Please re-enter.
+APQ_PROCESS_REPORT_NOT_FOUND=The APQ Process Report Type Record was not found.
