@@ -1,4 +1,4 @@
-// LINT_TAG B372551B09A90B0E3FA7BAE579BC496CC844B77E5775230B7BF3335D8E4E41E2
+// LINT_TAG 7334664E778D819BB064B78B32F7551C063211B1371EAED315E614C8ABD946AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 //import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 //import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 //import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.DmTaskCodeRequestDTO;
@@ -119,9 +120,10 @@ public class DmTaskCodeService {
         return response;
     }
 
-    public DmTaskCodeResponseDTO getDmTaskCodeList() {
+    public DmTaskCodeResponseDTO getDmTaskCodeList(BaseRequestDTO req) {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
-        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCodeList();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(buList, null, null, null, "T", "A", null, null, null);
         response.setDmTaskCodeList(dmTaskCodeList);
         return response;
     }
