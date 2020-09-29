@@ -1,4 +1,4 @@
-// LINT_TAG 757DB35F4C3DB83F181A2AFF2BFCC9B9D7433EF66A4C182098FEB73CFE27A7E7
+// LINT_TAG 4B20DF42A3B93A6D08564A096A93FDA9D88C8E01DD23AB1AEFDA361B3AA4874B
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -99,7 +99,7 @@ let appModule = angular.module( 'app', [
     .config( ( restServiceProvider ) => {
         //njp 8/2/2018 : Do not format following block. Build script specificaly search for this text and it will remove the base URL and leave it blank. Build script is not able to find formated text with whitespace.
         /* eslint-disable */ 
-        restServiceProvider.setBaseUrl('');
+        restServiceProvider.setBaseUrl('http://localhost:8080');
         restServiceProvider.setApiPath('/TipQAWeb/');
         /* eslint-enable */
     } )
