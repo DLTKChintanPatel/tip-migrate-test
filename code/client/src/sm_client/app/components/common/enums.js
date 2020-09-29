@@ -1,5 +1,5 @@
 
-// LINT_TAG 97D13FA8CB2809499B4168E54188D9ECE1AB765EDAA7BF995ED9CC021BFB9E7A
+// LINT_TAG D3D744918CB9035E3FCFB98B6D27EE7C02832E447C07C83D3F944B08F11291C3
 'use strict';
 
 class Enums {
@@ -1204,7 +1204,7 @@ class Enums {
         this.NCLETTER_LIST_GENERIC_NAME = 'ncLetterListGenericName';
         this.GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer';
         this.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER = 'gridAgentOverwriteSettingsContainer';
-        this.GRID_AGET_SAP_VENDOR_CONTAINER = 'gridAgentSAPVendorContainer';
+        this.GRID_AGENT_SAP_VENDOR_CONTAINER = 'gridAgentSAPVendorContainer';
         // Repair Order constants
         this.REPAIR_ORDER_LIST_GRID_CONTAINER = 'repairOrderListGridContainer';
         this.REPAIR_ORDER_LIST_GENERIC_NAME = 'repairOrderListGenericName';
