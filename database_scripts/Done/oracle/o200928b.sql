@@ -1,11 +1,11 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
-    mods by: Enosis
-       date: 09/25/2020
+    mods by: Riley 
+       date: 09/28/2020
    versions: 10.0.0.15
-      issue: TWJ-1804
-       desc: Insert APQ_PWADMIN records for exisiting Security Groups from AC_SECURITY_GROUP
+      issue: TWJ-1320
+      desc: Fast Find and Query Builder 'Contained in List' not always showing list of values - Module Code
 */
 
 DECLARE 
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o20MMDDx';
+  filename := 'o200928b';
   res := update_begin_step(filename, '10.0.0.15');
   if res = 1 then
     Begin
@@ -27,27 +27,34 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-    Execute Immediate
-    'INSERT
-      INTO
-      APQ_PWADMIN (SECURITY_GROUP, BUSINESS_UNIT, MOD_SPECIFIC_MOTD, ALLOW_DOCUMENT_CREATION, ALW_APPR_GROUP_ADD, APPR_OVERRIDE, ALW_REASSIGN, ALW_RVRS_RVS_OTHER, ALW_RVRS_RVS_CLS, ALLOW_PROC_NEW, ALLOW_PROC_WP, ALLOW_PROC_WCL, ALLOW_SUBSCRIBE_OWN_LOGIN, ALLOW_SUBSCRIBE_ALL_LOGIN)
-    SELECT
-      asg.SECURITY_GROUP, asg.BUSINESS_UNIT, ''F'', ''T'', ''T'', ''T'', ''T'', ''T'', ''T'', ''T'', ''T'', ''T'', ''T'', ''T''
-    FROM
-      AC_SECURITY_GROUP asg
-    LEFT JOIN APQ_PWADMIN ap ON
-      asg.SECURITY_GROUP = ap.SECURITY_GROUP
-      AND asg.BUSINESS_UNIT = ap.BUSINESS_UNIT
-    WHERE
-      ap.SECURITY_GROUP IS NULL';
+	
+	  BEGIN
+        UPDATE Q_CHOICE SET Q_VALUE = 'N/A' WHERE OP_ID = 328 AND Q_ORDER = 1;
+	  END;
+	  
+	  BEGIN
+        UPDATE Q_CHOICE SET Q_VALUE = 'AM' WHERE OP_ID = 328 AND Q_ORDER = 2;
+	  END;
+	  
+	  BEGIN
+        UPDATE Q_CHOICE SET Q_VALUE = 'RI' WHERE OP_ID = 328 AND Q_ORDER = 3;
+	  END;
+	  
+	  BEGIN
+        UPDATE Q_CHOICE SET Q_VALUE = 'PO' WHERE OP_ID = 328 AND Q_ORDER = 4;
+	  END;
+	  
+	  BEGIN
+        UPDATE Q_OPERATION SET TEMPLATE = '( col in (snip) OR col IS NULL )' WHERE ID = 328;
+	  END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
       commit;
-
+	  
     end;
-  End If;
+  End If;	 
 END;
 /

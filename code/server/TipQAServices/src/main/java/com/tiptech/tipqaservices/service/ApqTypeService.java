@@ -1,4 +1,4 @@
-// LINT_TAG CEC257B1BAFEFA8C519712ECE317F12EEC787D724354C51F65326F3783916358
+// LINT_TAG 2A764612F50677F40DCFEA92954999BABBA81D011AD6C03ABEE06E2C6CAFE91
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -8,7 +8,6 @@ import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
-import com.tiptech.tipqadatamodel.dto.ApqProcessReportListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelSaveUpdateRequestDTO;
@@ -29,6 +28,7 @@ import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeTaskPlanTempRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTypesForReportResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -39,6 +39,7 @@ import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -183,12 +184,6 @@ public class ApqTypeService {
         return response;
     }
 
-    public ApqProcessReportListResponseDTO getApqProcessReportList(BaseRequestDTO request) {
-        ApqProcessReportListResponseDTO response = new ApqProcessReportListResponseDTO();
-        response.setApqReportTypeList(apqTypeDAO.getApqProcessReportList(request.getBusinessUnit()));
-        return response;
-    }
-
     public ApqProcessReportTypeRelListResponseDTO getApqTypeReportTypeRelList(ApqProcessReportTypeRelListRequestDTO request) {
         ApqProcessReportTypeRelListResponseDTO response = new ApqProcessReportTypeRelListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -257,6 +252,20 @@ public class ApqTypeService {
         } else {
             apqTypeDAO.deleteObject(apqTaskPlanTmplt);
         }
+        return response;
+    }
+
+    public ApqTypesForReportResponseDTO getApqTypesForReport(BaseRequestDTO request) {
+        ApqTypesForReportResponseDTO response = new ApqTypesForReportResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+
+        List<ApqType> activeApqTypeRecords = apqTypeDAO.getApqTypeList(businessUnitList);
+        List<String> activeApqTypes = activeApqTypeRecords.stream().map(ApqType::getType).distinct().sorted().collect(Collectors.toList());
+        response.setActiveApqTypes(activeApqTypes);
+
+        List<String> allApqTypes = apqTypeDAO.getAllApqTypeHist(businessUnitList);
+        response.setAllApqTypes(allApqTypes);
+
         return response;
     }
 }

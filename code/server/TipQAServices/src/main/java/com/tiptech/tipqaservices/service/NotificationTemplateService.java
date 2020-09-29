@@ -1,4 +1,4 @@
-// LINT_TAG 19BC915EAC5AFD020F44EBFDDCAE521791AB9EB8181B837DC6946A9687E17FC6
+// LINT_TAG 30C21FE1962471DB28281F9E335F641CE19A24DC500CA23CE31C39A21E85852
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -714,6 +714,7 @@ public class NotificationTemplateService {
                                 TEmailOptions emailOptions, String rtype, String ncTaskPlanAssignTo, String comments,
                                 Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
                                 Map<String, String> nameByLogin) throws SQLException {
+        logger.debug(nameByLogin);
         if (!primaryLogins.isEmpty()) {
             //Format assigned to
             String formattedWhoResp = "";
@@ -1336,6 +1337,7 @@ public class NotificationTemplateService {
                                 boolean escalation, Correct caRecord, TEmailOptions emailOptions, String rtype,
                                 String comments, Set<String> primaryLogins, Set<String> ccLogins,
                                 Map<String, String> emailByLogin, Map<String, String> nameByLogin, String taskCode, String taskDescription) throws SQLException {
+        logger.debug(nameByLogin);
         if (!primaryLogins.isEmpty()) {
             //Format assigned to
             String formattedWhoResp = "";
@@ -1589,6 +1591,7 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("CORRECT.CA_END_ITEM_SN"), sanitizeString(caRecord.getCaEndItemSn()));
             text = text.replace(generateKeyForFields("CORRECT.CA_DRAW_NUM"), sanitizeString(caRecord.getCaDrawNum()));
             text = text.replace(generateKeyForFields("CORRECT.CA_DRAW_REV"), sanitizeString(caRecord.getCaDrawRev()));
+            text = text.replace(generateKeyForFields("CORRECT.DATE_EFFECTIVENESS_DUE"), sanitizeString(getDateString(caRecord.getDateEffectivenessDue())));
 
             if (StringHelper.isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");

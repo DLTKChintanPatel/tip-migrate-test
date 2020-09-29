@@ -1,4 +1,4 @@
-// LINT_TAG 38365FCE19EDD9F94FE80D8878BDCD278D5FF395340776CF66982A73784989A
+// LINT_TAG 8B93620AC2588EFBB58B9B8AE68E9FDA8B2E4CF74D3540B4604499F6D1F8F902
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.VendorOrganizationList;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -201,11 +202,13 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
 
-    private ArrayNode getHostRecords(InterfaceRestService restService, String url) throws Exception {
+    private ArrayNode getHostRecords(InterfaceRestService restService, String url, AgentInfoDTO agentInfo,
+                                     Long logId, List<AgentLogDTO> logs) throws Exception {
         ResponseEntity<String> restResponse = restService.get(url);
         HttpStatus responseStatus = restResponse.getStatusCode();
         if(responseStatus != HttpStatus.OK) {
-            //TODO add log if necessary.
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Can not get host records : " + responseStatus.getReasonPhrase(), logs);
             return new ArrayNode(JsonNodeFactory.instance);
         }
         ObjectMapper objectMapper = new ObjectMapper();
@@ -231,7 +234,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 InterfaceRestService restService = getSAPRestService(agentInfo);
                 url = url.replace("%plantCode%", plantCode);
                 try {
-                   ArrayNode hostItemMaster = getHostRecords(restService, url);
+                   ArrayNode hostItemMaster = getHostRecords(restService, url, agentInfo, logId, logs);
                     for (JsonNode itemMasterObject : hostItemMaster) {
                         StgItemMaster stgItemMaster = populateItemMasterFromJSON(itemMasterObject, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -289,7 +292,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
             String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.COMMODITY);
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            ArrayNode hostCommodity = getHostRecords(restService, url);
+            ArrayNode hostCommodity = getHostRecords(restService, url, agentInfo, logId, logs);
             for(JsonNode commodityObject : hostCommodity) {
                 StgCommCode stgCommCode = populateCommodityFromJSON(commodityObject, agentInfo);
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -362,7 +365,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgVendor.setSubtierType("P"); //default value
         stgVendor.setvType(vendorObject.get("Ktokk").asText());
         String transType = vendorObject.get("Loevm").asText();
-        stgVendor.setTransType(isNullorEmpty(transType) ? "A" : transType);
+        stgVendor.setTransType(isNullorEmpty(transType) ? "A" : transType); //TODO update logic when requirement available
         stgVendor.setHostLastModifiedDate(parseDateFromJSON(vendorObject.get("Erdat").asText()));
         stgVendor.setHostLastImportDate(dateUtils.getCurrentDBDate());
         return stgVendor;
@@ -372,6 +375,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         StgVendorSites stgVendorSites = new StgVendorSites();
         stgVendorSites.generateDefaultValues(agentInfo);
         stgVendorSites.setvNumber(vendorSitesObject.get("Lifnr").asText());
+        stgVendorSites.setSiteCode(vendorSitesObject.get("City").asText());
         stgVendorSites.setAdd1(vendorSitesObject.get("Add1").asText());
         stgVendorSites.setAdd2(vendorSitesObject.get("Add2").asText());
         stgVendorSites.setAdd3(vendorSitesObject.get("Add3").asText());
@@ -395,7 +399,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgVendorSites.setAdd5(vendorSitesObject.get("Add5").asText());
         stgVendorSites.setAdd6(vendorSitesObject.get("Add6").asText());
         stgVendorSites.setvName2(vendorSitesObject.get("VName2").asText());
-        String transType = vendorSitesObject.get("TransType").asText();
+        String transType = vendorSitesObject.get("TransType").asText(); //TODO update logic when requirement available
         stgVendorSites.setTransType(isNullorEmpty(transType) ? "A" : transType);
         return stgVendorSites;
     }
@@ -407,43 +411,38 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
-            if(isNullorEmpty(sapOptions.purchasingOrganization)) {
+            if(sapOptions.vendorOrganizationLists.isEmpty()) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Vendor agent Error: 'Purchasing Organization' is Empty");
-                return false;
-            }
-            if(isNullorEmpty(sapOptions.companyCode)) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Vendor agent Error: 'Company Code' is Empty");
+                        "Vendor agent Error: 'Organization mapping' is Empty");
                 return false;
             }
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
             Date lastRan = hostDateObj.getDateModified();
             Date hostRecordDate = null;
             Date currentDate = lastRan;
+            InterfaceRestService restService = getSAPRestService(agentInfo);
             String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR);
             url = url.replace("%lastRanDate%", dateFormatter.format(lastRan));
-            url = url.replace("%po%", sapOptions.purchasingOrganization);
-            url = url.replace("%companyCode%", sapOptions.companyCode);
-
-            InterfaceRestService restService = getSAPRestService(agentInfo);
             try {
-                ArrayNode hostVendors = getHostRecords(restService, url);
-                for(JsonNode vendor : hostVendors) {
-                    StgVendor stgVendor = populateVendorFromJSON(vendor, agentInfo);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Vendor record: " + stgVendor.getvNumber(), logs);
-                    response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
+                for(VendorOrganizationList vendorOrganizationItem : sapOptions.vendorOrganizationLists) {
+                    url = url.replace("%po%", vendorOrganizationItem.purchasingOrganization);
+                    url = url.replace("%companyCode%", vendorOrganizationItem.companyCode);
+                    ArrayNode hostVendors = getHostRecords(restService, url, agentInfo, logId, logs);
+                    for (JsonNode vendor : hostVendors) {
+                        StgVendor stgVendor = populateVendorFromJSON(vendor, agentInfo);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Vendor record: " + stgVendor.getvNumber(), logs);
+                        response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
 
-                    JsonNode vendorSite = vendor.get("Etvaddress");
-                    response = processSubAgentVendorSites(vendorSite, agentInfo, logId, logs);
-
-                    hostRecordDate = stgVendor.getHostLastModifiedDate();
-                    if (hostRecordDate.after(currentDate)) {
-                        currentDate = hostRecordDate;
+                        JsonNode vendorSite = vendor.get("Etvaddress");
+                        response = processSubAgentVendorSites(vendorSite, agentInfo, logId, logs);
+                        hostRecordDate = stgVendor.getHostLastModifiedDate();
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
                     }
                 }
-            } finally {
+            }  finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
@@ -475,6 +474,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     private Date parseDateFromJSON(String dateString) {
+        if(isNullorEmpty(dateString)) {
+            return null;
+        }
         Date date = null;
         Pattern pattern = Pattern.compile("\\d+");
         Matcher matcher = pattern.matcher(dateString);

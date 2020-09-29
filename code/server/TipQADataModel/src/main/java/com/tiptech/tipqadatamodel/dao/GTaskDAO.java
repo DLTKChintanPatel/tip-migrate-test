@@ -1,4 +1,4 @@
-// LINT_TAG 750FC9C8B7B6ECFE88D9795D3865678DFFD6CE3E6EF4D15B34D9DE2745CF54A0
+// LINT_TAG C7A29BA7816C0E037A6021AF6305DA62A9DC387FA5D779BBED4C782AA3EF2E89
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -322,7 +322,7 @@ public class GTaskDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GTaskPlanTemplateUpper.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         if(!isNull(moduleType) && "DM".equals(moduleType)) {
-            cr.add(Restrictions.eq("appliesToDm", "T"));
+            cr.add(Restrictions.eq("appliesToDM", "T"));
         }
         List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = cr.list();   
         return gTaskPlanTemplateUpperList;

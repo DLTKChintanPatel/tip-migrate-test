@@ -1,10 +1,11 @@
-// LINT_TAG DCE5B78EE73A772C5C7B63F838DAA78CB856512E7B43EACD4F0B4FA408776FC2
+// LINT_TAG FC9B084ACDC804D737DA1F549D9AF59597EEAE6C8C040670A825125A9D1B01B0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
+import com.tiptech.tipqadatamodel.dao.ApqEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ApqVoidDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -15,19 +16,26 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.ApqAging;
 import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
+import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.dto.ApqListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqListForEscResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveApqEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -55,6 +63,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -62,6 +74,13 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import javax.imageio.ImageIO;
+import javax.servlet.ServletContext;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.text.SimpleDateFormat;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -132,6 +151,15 @@ public class AdvProductQualityService extends BaseDAO {
 
     @Autowired
     private ApqVoidDAO apqVoidDAO;
+
+    @Autowired
+    private ServletContext context;
+
+    @Autowired
+    private ReportService reportService;
+
+    @Autowired
+    private ApqEscalationDAO apqEscalationDAO;
 
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
@@ -542,6 +570,83 @@ public class AdvProductQualityService extends BaseDAO {
                 recordLockingService.unLockRecord(req.getApqsn(), "APQ", userInfo.getLoginId(), req.getBusinessUnit());
             }
         }
+        return response;
+    }
+
+    public ReportResponseDTO getApqTrackingReport(ApqTrackingReportRequestDTO req) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "apqTrackingReport" + File.separator + "apqTrackingReport.jasper";
+        response = fillApqTrackingReport(compiledReportFilePath, req);
+        return response;
+    }
+
+    private ReportResponseDTO fillApqTrackingReport(String compiledReportFilePath, ApqTrackingReportRequestDTO req) throws Exception {
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
+
+        Map parameters = new HashMap();
+        parameters.put("reportTime", sdfLong.format(new Date()));
+        parameters.put("businessUnit", req.getBusinessUnit());
+        byte headerImageByteArray[] = userInfo.getReportHeaderImage();
+        if (headerImageByteArray != null) {
+            InputStream companyLogoStream = new ByteArrayInputStream(headerImageByteArray);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
+
+        List<ApqTrackingReportResultDTO> apqRecordList = advProductQualityDAO.getApqRecordsForTrackingReport(buList, req);
+        JRBeanCollectionDataSource apqRecord = new JRBeanCollectionDataSource(apqRecordList);
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, apqRecord);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "ApqTrackingReport.pdf");
+        return response;
+    }
+    public ApqListForEscResponseDTO getApqListForEscApq(ApqListEscalationRequestDTO request) {
+        ApqListForEscResponseDTO response = new ApqListForEscResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        if(request.getSelectedAPQType() == null || request.getSelectedAPQType().isEmpty()) {
+            List<ApqType> types = apqEscalationDAO.getApqTypeListForBU(buList);
+            List<String> typeList = new ArrayList<>();
+            for (ApqType item : types) {
+                typeList.add(item.getType());
+            }
+            request.setSelectedAPQType(typeList);
+        }
+        List<ApqRecord> getApqListForEscApq = apqEscalationDAO.getApqListForEscApq(request, buList);
+        response.setApqList(getApqListForEscApq);
+
+        return response;
+    }
+
+    public ApqTypeListResponseDTO getApqTypeListForEscApq(BaseRequestDTO request) {
+        ApqTypeListResponseDTO responseDTO = new ApqTypeListResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        responseDTO.setApqTypeList(apqEscalationDAO.getApqTypeListForBU(buList));
+        return responseDTO;
+    }
+
+    @Transactional
+    public ApqListForEscResponseDTO saveApqEscalationData(SaveApqEscalationDataRequestDTO request) throws Exception {
+        ApqListForEscResponseDTO response = new ApqListForEscResponseDTO();
+        ApqListEscalationRequestDTO req = new ApqListEscalationRequestDTO();
+
+        request.getApqRecord().setDateModified(dateUtils.getCurrentDBDate());
+        request.getApqRecord().setWhoModified(userInfo.getLoginId());
+
+        Session session = sessionFactory.getCurrentSession();
+        advProductQualityDAO.updateApqRecord(session,request.getApqRecord());
+
+        PropertyHelper.copyProperties(request, req);
+        req.setSelectedAPQStatus(request.getSelectedStatus());
+        req.setSelectedAPQType(request.getApqType());
+        response = getApqListForEscApq(req);
+
         return response;
     }
 

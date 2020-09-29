@@ -1,4 +1,4 @@
-// LINT_TAG 8B7482317C0575C577E3060F5B9478AA218F567A5C13FCB28F376363730B78F2
+// LINT_TAG FE42B7F3F2C2721B4167F0691985502DF0E82465666F8C2E4102A2ABB732269A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,7 @@ public class GTaskPlanDTO {
     private Long taskResultMtsn;
     private long attachGrpTaskResult;
     private String isTaskResultTextRevised;
+    private String header;
 
     public int getIndex() {
         return index;
@@ -337,9 +338,17 @@ public class GTaskPlanDTO {
         this.isTaskResultTextRevised = isTaskResultTextRevised;
     }
 
+    public String getHeader() {
+        return header;
+    }
+
+    public void setHeader(String header) {
+        this.header = header;
+    }
+
     @Override
     public String toString() {
-        return "GTaskPlanDTO{" + "index=" + index + ", isExistInDb=" + isExistInDb + ", resultsText=" + resultsText + ", taskPlanText=" + taskPlanText + ", taskPlanType=" + taskPlanType + ", tpsn=" + tpsn + ", businessUnit=" + businessUnit + ", parentTpsn=" + parentTpsn + ", sn=" + sn + ", moduleType=" + moduleType + ", taskCode=" + taskCode + ", taskDesc=" + taskDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", isTaskPlanTextRevised=" + isTaskPlanTextRevised + ", assignTo=" + assignTo + ", daysRequired=" + daysRequired + ", dateActionDue=" + dateActionDue + ", dateExtended=" + dateExtended + ", extendedBy=" + extendedBy + ", dateVerified=" + dateVerified + ", verifiedBy=" + verifiedBy + ", nextEscDate=" + nextEscDate + ", lastEscLoginid=" + lastEscLoginid + ", revision=" + revision + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskId=" + taskId + ", predecessorId=" + predecessorId + ", escsn=" + escsn + ", taskSequence=" + taskSequence + ", taskResultMtsn=" + taskResultMtsn + ", attachGrpTaskResult=" + attachGrpTaskResult + ", isTaskResultTextRevised=" + isTaskResultTextRevised + '}';
+        return "GTaskPlanDTO{" + "index=" + index + ", isExistInDb=" + isExistInDb + ", resultsText=" + resultsText + ", taskPlanText=" + taskPlanText + ", taskPlanType=" + taskPlanType + ", tpsn=" + tpsn + ", businessUnit=" + businessUnit + ", parentTpsn=" + parentTpsn + ", sn=" + sn + ", moduleType=" + moduleType + ", taskCode=" + taskCode + ", taskDesc=" + taskDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", isTaskPlanTextRevised=" + isTaskPlanTextRevised + ", assignTo=" + assignTo + ", daysRequired=" + daysRequired + ", dateActionDue=" + dateActionDue + ", dateExtended=" + dateExtended + ", extendedBy=" + extendedBy + ", dateVerified=" + dateVerified + ", verifiedBy=" + verifiedBy + ", nextEscDate=" + nextEscDate + ", lastEscLoginid=" + lastEscLoginid + ", revision=" + revision + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskId=" + taskId + ", predecessorId=" + predecessorId + ", escsn=" + escsn + ", taskSequence=" + taskSequence + ", taskResultMtsn=" + taskResultMtsn + ", attachGrpTaskResult=" + attachGrpTaskResult + ", isTaskResultTextRevised=" + isTaskResultTextRevised + ", header=" + header + '}';
     }
     
 }

@@ -1,8 +1,7 @@
-// LINT_TAG 7C988126DBF83D25B013761FB9635017A14177A7AA3CBDC37B225550F04A88E8
+// LINT_TAG 52A9EDC6448414016A2B92A77A8F977A17FAA7E7502CB268976668E8535AD1B4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
-import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
@@ -163,12 +162,6 @@ public class ApqTypeDAO extends BaseDAO {
         return queryResponse == null ? null : new ApqTypeApprGroupRelDTO(queryResponse);
     }
 
-    public List<ApqProcessReport> getApqProcessReportList(String businessUnit) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        return queryList(ApqProcessReport.class, conditions);
-    }
-
     public List<ApqTypeRptTypeRel> getApqTypeReportTypeRelList(String apqType, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "apqType", apqType));
@@ -266,5 +259,21 @@ public class ApqTypeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.IN, "type", apqTypes));
         return queryList(ApqType.class, conditions);
+    }
+
+    public List<String> getAllApqTypeHist(List<String> buList) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT DISTINCT TYPE \n");
+        sql.append("FROM APQ_TYPE_HIST \n");
+        sql.append("WHERE BUSINESS_UNIT IN (:buList) \n");
+        sql.append("ORDER BY TYPE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("buList", buList);
+
+        List<String> response = query.list();
+        return response;
     }
 }
