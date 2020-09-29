@@ -1,4 +1,4 @@
-// LINT_TAG B94C346A01A0C9D0A8FB8159AEE60FEF9BD3ECE3D905B6B44BAE195682A8DEE6
+// LINT_TAG 41E40C99B2D63B4605483F3DED2AF4D7F0A5443159ED239C6C3B32489760704F
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -134,7 +134,7 @@ class ApqListController extends AdvProductQualityController {
                         self.changeSelectedRow(false);
                     }
                 } else if (lastSelectedRow) {
-                    self.changeSelectedRow(false);
+                    self.setCurrentRecord(lastSelectedRow);
                 }
             }
 
