@@ -1,4 +1,4 @@
-// LINT_TAG ADFD1CDD81AFB4131B003B6218D788721366C4DD995A3EDC60831DDD4B6796D0
+// LINT_TAG B431A83F46E93AA9AC0FE8C73ABF3DD9CBC35D8EC36EA7EBE3B0511305691612
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -234,8 +234,9 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RICriteriaListResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            logger.error(message, e);
+            response.setMessage(message);
         }
         return response;
     }

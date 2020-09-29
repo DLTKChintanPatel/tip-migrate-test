@@ -1,4 +1,4 @@
-// LINT_TAG EF2EFCC3D4958B0D9126BC7CB5CB683A167C069EFC98BAA14113B97DED64B44A
+// LINT_TAG 4864BB5987E801DE71497167CE8B3545E485B01FDE108970C9A6A43118E3E823
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -16,6 +16,7 @@ public class GTaskPlanTemplateLowerDetailsDTO {
      private Long taskSequence;
      private String assignTo;
      private String taskCompletion;
+     private String header;
 
     public GTaskPlanTemplateLowerDetailsDTO() {
     }
@@ -33,6 +34,7 @@ public class GTaskPlanTemplateLowerDetailsDTO {
         this.taskSequence = element[9] == null ? null : ((Number) element[9]).longValue();
         this.assignTo = (String) element[10];
         this.taskCompletion = (String) element[11];
+        this.header = (element[12] == null) ? "F" : (String) element[12];
     }
     
 
@@ -130,5 +132,13 @@ public class GTaskPlanTemplateLowerDetailsDTO {
 
     public void setTaskCompletion(String taskCompletion) {
         this.taskCompletion = taskCompletion;
+    }
+
+    public String getHeader() {
+        return header;
+    }
+
+    public void setHeader(String header) {
+        this.header = header;
     }
 }
