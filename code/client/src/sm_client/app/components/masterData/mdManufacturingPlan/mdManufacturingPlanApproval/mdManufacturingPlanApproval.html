@@ -17,7 +17,7 @@
                 ng-attr-title="{{vm.vari[0].READY_FOR_APPROVAL}}">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
         </div>
         <div class="row">
-            <button class="btn btn-md btn-primary ng-binding" ng-click="vm.cancelPlanApproval()"
+            <button class="btn btn-md btn-primary ng-binding" ng-mousedown="vm.cancelPlanApproval()"
                 ng-disabled="vm.isCancelPlanApprovalDisabled()"
                 ng-attr-title="{{vm.vari[0].CANCEL_PLAN_APPROVAL}}">{{vm.vari[0].CANCEL_PLAN_APPROVAL}}</button>
         </div>

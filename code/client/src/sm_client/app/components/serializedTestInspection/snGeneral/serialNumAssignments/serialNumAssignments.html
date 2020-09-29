@@ -13,7 +13,7 @@
                 <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || !vm.domain.selectedListRow || vm.domain.selectedListRow.gserialAssignPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-click="vm.saveDataToDb(false)" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                <button class="btn" title="Cancel" ng-mousedown="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
                 <button class="btn" title="Cancel" ng-click="vm.modifyKeyDataPrompt()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || !vm.domain.selectedListRow || vm.domain.selectedListRow.gserialAssignPk == 0" >{{ vm.vari[0].MODIFY_KEY_DATA }}</button>                      
             </div>
         </div>
@@ -134,7 +134,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.cancelModifyKeyData()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-mousedown="vm.cancelModifyKeyData()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
                 <button type="button" class="btn btn-primary" ng-disabled="!vm.newSn || !vm.newPn || !vm.newWo || !vm.valueChanged" ng-click="vm.performModifyKeyData()" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>

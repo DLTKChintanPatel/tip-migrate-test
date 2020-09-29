@@ -89,7 +89,7 @@
                     </button>
                     <button class="btn btn-md btn-primary ng-binding" ng-disabled="vm.cancelChangeEventEnabled()"
                         ng-if="vm.domain.workInstructions.queryType != 'routing' && (vm.domain.workInstructions.selectedWo &&
-                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-click="vm.cancelChangeEvent()"
+                        vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T')" ng-mousedown="vm.cancelChangeEvent()"
                         ng-attr-title="{{vm.vari[0].CANCEL_CHANGE_EVENT}}">
                         {{vm.vari[0].CANCEL_CHANGE_EVENT}}
                     </button>

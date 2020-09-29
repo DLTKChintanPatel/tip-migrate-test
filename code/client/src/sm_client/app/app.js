@@ -65,9 +65,23 @@ let appModule = angular.module( 'app', [
                         }
                         var userObj = dataService.getUserFromServerWhenChangeBusinessUnit(userLoginReq).then( data => {
                             console.log( "User Data: ", data.data );
-
                             window.localStorage.setItem('loginId', data.data.loginId);
-
+                            $log.info("isSamlUser :", data.data.samlUser);
+                            if (data.data.samlUser === true) {
+                                window.localStorage.setItem('ssoapproverlogin', true);
+                            } else {
+                                window.localStorage.removeItem('ssoapproverlogin');
+                                window.localStorage.removeItem('moduleSn');
+                                window.localStorage.removeItem('ncType');
+                                window.localStorage.removeItem('businessUnit');                                        
+                                window.localStorage.removeItem('groupId');
+                                window.localStorage.removeItem('responsibleForAppr');
+                                window.localStorage.removeItem('ncApprPk');
+                                window.localStorage.removeItem('asmntOrder');
+                                window.localStorage.removeItem('revision');
+                                window.localStorage.removeItem('markNoNaAppr');
+                                window.localStorage.removeItem('apprGroup');
+                            }
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );
                             return myuser;
@@ -85,7 +99,7 @@ let appModule = angular.module( 'app', [
     .config( ( restServiceProvider ) => {
         //njp 8/2/2018 : Do not format following block. Build script specificaly search for this text and it will remove the base URL and leave it blank. Build script is not able to find formated text with whitespace.
         /* eslint-disable */ 
-        restServiceProvider.setBaseUrl('http://localhost:8080');
+        restServiceProvider.setBaseUrl('');
         restServiceProvider.setApiPath('/TipQAWeb/');
         /* eslint-enable */
     } )

@@ -34,7 +34,6 @@ class AppController extends ComponentController {
         this.openedModules = [];
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
-
         context = this;
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "GT", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM", "TCM" ];
         this.selectedModule = this.module[0];
@@ -174,6 +173,8 @@ class AppController extends ComponentController {
             "viewingDoc":          false
         };
 
+        this.sessionTimoutCounter = -1;
+
         $(document).ready(function () {
             $(".page-sidebar .page-sidebar-menu > li").click(function () {
                 $(".page-sidebar .page-sidebar-menu > li").removeClass("active");
@@ -227,10 +228,9 @@ class AppController extends ComponentController {
         this.waitForUserData = () => {
             if (typeof (this.dataService.getUser()) == 'object') {
                 //variable exists, do what you want
-                this.userData = this.dataService.getUser().getUserData();
-
+                this.userData = this.dataService.getUser().getUserData();                
                 this.vari = this.dataService.returnLanguage();
-
+                
                 if (!this.vari) {
                     this.initLanguage($timeout);
                 }
@@ -296,7 +296,7 @@ class AppController extends ComponentController {
             self.loadGtAllAccessItem = true;
             self.getUserFavorites();
             self.updateAssetTypeStockRoom();
-        });
+        });   
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.disableGT = true;
@@ -571,7 +571,7 @@ class AppController extends ComponentController {
                     if (result.data.message) {
                         angular.element("#selectBU").modal("hide");
                         angular.element("#buChangeFailed").modal("hide");
-                    } else {
+                    } else {                             
                         this.dataService.getUser().setUserData(result.data);
                         console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
                         this.openedModules = [];
@@ -585,6 +585,25 @@ class AppController extends ComponentController {
                         self.loadGtAllAccessItem = true;
                         // self.getUserFavorites();
                         self.updateAssetTypeStockRoom();
+                        let isSamlUser =  this.userData.samlUser;
+                        $log.info("isSAMLAuthentication :", isSamlUser);
+                        $log.info("UserData Values1", this.userData);
+
+                        if (isSamlUser) {
+                            window.localStorage.setItem('ssoapproverlogin', true);   
+                        } else {                        
+                            window.localStorage.removeItem('ssoapproverlogin');
+                            window.localStorage.removeItem('moduleSn');
+                            window.localStorage.removeItem('ncType');
+                            window.localStorage.removeItem('businessUnit');                                        
+                            window.localStorage.removeItem('groupId');
+                            window.localStorage.removeItem('responsibleForAppr');
+                            window.localStorage.removeItem('ncApprPk');
+                            window.localStorage.removeItem('asmntOrder');
+                            window.localStorage.removeItem('revision');
+                            window.localStorage.removeItem('markNoNaAppr');
+                            window.localStorage.removeItem('apprGroup');
+                        }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                         if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
@@ -1106,6 +1125,17 @@ class AppController extends ComponentController {
             }
         };
 
+        this.extendSession = () => {
+            console.log("extendSession", this);
+            this.sessionTimoutCounter = -1;
+            this.dataService.getCurrentDBTime().then(data => {
+                if (data.data.message) {
+                    self.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        };
+
         this.goHome = () => { //Called from session timeout logout modal dialog.
             $log.info('Redirect to home.html.');
             this.cleanup(); //Remove listeners.
@@ -1265,11 +1295,26 @@ class AppController extends ComponentController {
             if (result.data.message) {
                 // angular.element("#selectBU").modal("hide");
                 // angular.element("#buChangeFailed").modal("hide");
-            } else {
+            } else {                  
                 this.dataService.getUser().setUserData(result.data);
                 this.openedModules = [];
-                this.userData = this.dataService.getUser().getUserData();
+                this.userData = this.dataService.getUser().getUserData();               
                 this.openItemsArray = [];
+                if(this.userData.samlUser === true) {
+                    window.localStorage.setItem('ssoapproverlogin', true);   
+                } else {
+                    window.localStorage.removeItem('ssoapproverlogin');
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('ncType');
+                    window.localStorage.removeItem('businessUnit');                                        
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('responsibleForAppr');
+                    window.localStorage.removeItem('ncApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('apprGroup');
+                }   
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
                 // self.getUserFavorites();
@@ -2922,7 +2967,8 @@ class AppController extends ComponentController {
                                         "name":       lang.TASK_PLAN_TEMPLATE,
                                         "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
                                         "parentName": "app.dmtaskplantemplate",
-                                        "accessType": this.userData && this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657 ? this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657 ? this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType : "N",
+                                        "module":     "DM"
                                     },
                                 ]
                             }
@@ -5249,13 +5295,13 @@ class AppController extends ComponentController {
                         "ul":       [
                             {
                                 "li": [
-                                    // {
-                                    //     "isVisible":  true, //this.userCanViewPage('APQAccessKey'),
-                                    //     "name":       lang.ADV_PRODUCT_QUALITY,
-                                    //     "url":        "app.....",
-                                    //     "parentName": "app.....",
-                                    //     "accessType": "E"
-                                    // }
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqTracking1076'),
+                                        "name":       lang.APQ_TRACKING,
+                                        "url":        "app.apqreports.apqtrackingreport",
+                                        "parentName": "app.apqreports",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTracking1076 ? this.userData.menuAccessMap.APQfrmApqTracking1076.accessType : "N",
+                                    }
                                 ]
                             }
                         ]
@@ -5293,6 +5339,14 @@ class AppController extends ComponentController {
                                         "parentName": "app.apqvoid",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqVoid1079 ? this.userData.menuAccessMap.APQfrmApqVoid1079.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqTaskPlanTemplates1079'),
+                                        "name":       lang.TASK_PLAN_TEMPLATE,
+                                        "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
+                                        "parentName": "app.dmtaskplantemplate",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079 ? this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079.accessType : "N",
+                                        "module":     "APQ"
+                                    }
                                 ]
                             },
                             {
@@ -5672,6 +5726,25 @@ class AppController extends ComponentController {
     linkMenuClicked(eleId) {
         $("*").removeClass("bold-main-menu");
         $("#" + eleId).addClass("bold-main-menu");
+    }
+
+    startSessionTimoutCountdown() {
+        this.sessionTimoutCounter = 30;
+        this.$scope.$apply();
+        this.sessionTimoutCountdown();
+    }
+
+    sessionTimoutCountdown() {
+        let self = this;
+        self.$scope.$apply();
+        if (self.sessionTimoutCounter > 0) {
+            setTimeout(function() {
+                self.sessionTimoutCounter--;
+                self.sessionTimoutCountdown(self);
+            }, 1000);
+        } else if (self.sessionTimoutCounter == 0) {
+            self.logout();
+        }
     }
 }
 

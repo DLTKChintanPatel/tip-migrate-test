@@ -1,4 +1,4 @@
-// LINT_TAG 415B60964EECC3B4C1D5CBB7FB78B4A6F1D7CB4B2EBA21D81D65A4AB6042C3EB
+// LINT_TAG C8A014AC41A17295D1646CC246CCAEC2F008CED6169ACE4567A289BC9008B0BF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -38,9 +38,19 @@ class DMTaskPlanTemplateController extends ComponentController {
             }
         });
 
-        this.domain.screenReadOnly = true;
-        if (this.userData.menuAccessMap["DMfrmGTaskPlanTemplates657"].accessType == 'E') {
-            this.domain.screenReadOnly = false;
+        if ($stateParams && $stateParams.module != this.domain.fromModule) {
+            this.domain.clear();
+            this.domain.fromModule = $stateParams.module;
+            this.domain.screenReadOnly = ($stateParams.accessType != 'E');
+            this.setDefaultFieldValues();
+        }
+    }
+
+    setDefaultFieldValues() {
+        if (this.domain.fromModule == 'DM') {
+            this.domain.queryData.appliesToDM = true;
+        } else if (this.domain.fromModule == 'APQ') {
+            this.domain.queryData.appliesToAPQ = true;
         }
     }
 
@@ -129,8 +139,9 @@ class DMTaskPlanTemplateController extends ComponentController {
         let params = {
             "taskTemplate": {
                 ...this.domain.currentSelectedRecord,
-                "appliesToDM": this.domain.currentSelectedRecord.appliesToDM ? 'T' : 'F',
-                "rstatus":     reactivate ? 'A' : 'I',
+                "appliesToDM":  this.domain.currentSelectedRecord.appliesToDM ? 'T' : 'F',
+                "appliesToAPQ": this.domain.currentSelectedRecord.appliesToAPQ ? 'T' : 'F',
+                "rstatus":      reactivate ? 'A' : 'I',
             },
             "isNew":        false,
             "businessUnit": this.userData.businessUnit,

@@ -19,7 +19,9 @@ let transferModule = angular.module('transfer', [
         $stateProvider
             .state('app.transfer', {
                 url: '/transfer',
-                template: '<transfer></transfer>'
+                template: '<transfer></transfer>',
+                "params": {
+                    "ncsn": null                },
             });
     })
     .directive('transfer', transferComponent)

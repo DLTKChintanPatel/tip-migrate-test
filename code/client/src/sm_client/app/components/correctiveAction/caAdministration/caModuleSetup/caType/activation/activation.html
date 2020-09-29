@@ -228,11 +228,23 @@
                         <div class="row equal-margin">
                             <div class="col-sm-12">
                                 <label>{{vm.vari[0].EFFECTIVENESS}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.isTypeStyleStandard'}}" ng-change="vm.dataModified()"
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.isTypeStyleStandard'}}" ng-change="vm.effectivenessChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.effectivenessValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].EFFECTIVENESS, 'Enhanced_CA_Section_GB', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:22')" ></div>
                             </div>
-                        </div> 
+                        </div>
+                        <div class = "row equal-margin">
+                            <div class="col-sm-12">
+                                <div class="col-sm-6"> 
+                                    <label>{{vm.vari[0].DFLT_EFFECTIVENESS_DAYS}}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="text" validate-number ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.effectivenessValue" class="form-control" ng-change="vm.dataModified()"
+                                    ng-model="vm.domain.currentSelectedRecord.caTypeExt.dfltEffectivenessDays"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DFLT_EFFECTIVENESS_DAYS, 'Dflt_Effectiveness_DAYS', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:38')">
+                                </div>
+                            </div> 
+                        </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="row">

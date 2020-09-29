@@ -12,14 +12,14 @@
             </div>
             <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_CALIBRATION_EXCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_EXCALATION_DUE}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}</label>
                         <input type="date" class="form-control" ng-model="vm.queryData.escCalibDate">
                     </div><br />
                 </div>
 
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_TRANSACTION_EXCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_TRANSACTION_EXCALATION_DUE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}</label>
                     <input type="date" class="form-control" ng-model="vm.queryData.escTransDate">
                 </div><br />
             </div><br />
@@ -28,8 +28,8 @@
        
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.clearQueryData()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.queryGt()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearQueryData()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.queryGt()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

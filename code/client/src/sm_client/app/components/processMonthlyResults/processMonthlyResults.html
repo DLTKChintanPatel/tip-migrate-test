@@ -19,24 +19,24 @@
         <div class="col-sm-4">
             <div class="col-sm-12">
                 <label class="radio-inline">
-                    <input type="radio" name="processType" ng-model="vm.resultType" id="bySupplier" value="bySupplier" checked="checked" > 
+                    <input type="radio" name="processType" ng-model="vm.domain.resultType" ng-change="vm.selectResultType()" id="bySupplier" value="bySupplier" checked="checked" > 
                     {{vm.vari[0].BY_SUPPLIER}}
                 </label>
             </div>
             <div class="col-sm-12">
                 <label class="radio-inline">
-                    <input type="radio" name="processType" ng-model="vm.resultType" id="byPartNumber" value="byPartNumber"> 
+                    <input type="radio" name="processType" ng-model="vm.domain.resultType" ng-change="vm.selectResultType()" id="byPartNumber" value="byPartNumber"> 
                     {{vm.vari[0].BY_PART_NUMBER}}
                 </label>
             </div>
             <div class="col-sm-12">
                 <label class="radio-inline">
-                    <input type="radio" name="processType" ng-model="vm.resultType" id="byCommodityCode" value="byCommodityCode">
+                    <input type="radio" name="processType" ng-model="vm.domain.resultType" ng-change="vm.selectResultType()" id="byCommodityCode" value="byCommodityCode">
                     {{vm.vari[0].BY_COMMODITY_CODE}}
                 </label>
             </div>
         </div>
-        <div class="col-sm-8 " ng-show="vm.resultType == 'bySupplier'">
+        <div class="col-sm-8 " ng-show="vm.domain.resultType == 'bySupplier'">
             <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
             <div class="input-group add-on" style="width: 17%;">
                 <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-disabled="vm.userData.restrictSupplier" ng-change="vm.findSupplier()" size="15" class="form-control input-sm"
@@ -46,7 +46,7 @@
             </div>
             <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionBySupplier" readonly ng-model="vm.supplierDescription" name="supplierDescriptionBySupplier" name="supplierDescriptionBySupplier" autocomplete="off">
         </div>
-        <div class="col-sm-8" ng-show="vm.resultType == 'byPartNumber'">
+        <div class="col-sm-8" ng-show="vm.domain.resultType == 'byPartNumber'">
             <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
             <div class="input-group add-on" style="width: 17%;">
                 <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-disabled="vm.userData.restrictSupplier" ng-change="vm.findSupplier()" size="15" class="form-control input-sm"
@@ -65,7 +65,7 @@
                 <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
             </div>
         </div>
-        <div class="col-sm-8" ng-show="vm.resultType == 'byCommodityCode'">
+        <div class="col-sm-8" ng-show="vm.domain.resultType == 'byCommodityCode'">
             <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
             <div class="input-group add-on" style="width: 17%;">
                 <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-disabled="vm.userData.restrictSupplier" ng-change="vm.findSupplier()" size="15" class="form-control input-sm"

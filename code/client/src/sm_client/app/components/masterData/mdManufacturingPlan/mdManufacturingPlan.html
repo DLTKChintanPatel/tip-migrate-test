@@ -43,7 +43,7 @@
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}"
                     ng-disabled="!vm.isRecordChanged() || vm.domain.isScreenReadOnly"
-                    ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.cancelChanges()">
+                    ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-mousedown="vm.cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}"
@@ -63,7 +63,7 @@
             <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].UPDATE_PLAN}}" ng-disabled="!vm.canUpdatePlan()"
                 ng-click="vm.updatePlanClick()">{{vm.vari[0].UPDATE_PLAN}}</button>
             <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].CANCEL_PLAN_REVISION}}"
-                ng-click="vm.cancelPlanRevision()"
+                ng-mousedown="vm.cancelPlanRevision()"
                 ng-disabled="vm.disabledCancelPlanRivision()">{{vm.vari[0].CANCEL_PLAN_REVISION}}</button>
             <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}"
                 ng-click="vm.applyPriorReleasedPlan()"

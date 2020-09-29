@@ -5,7 +5,7 @@
                 <button class="btn" title="New" ng-disabled="vm.isEditable() || vm.recordEdited || !vm.getCurrentSelectedWorkOrder() || vm.isSfePriorityExist()" ng-click="vm.addNewSfeWoPriority()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="vm.isEditable() || vm.recordEdited || !vm.getCurrentSelectedWorkOrder() || !vm.isSfePriorityExist()" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || !vm.recordEdited" ng-click="vm.saveSfePriorityRecord()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || !vm.recordEdited" ng-click="vm.cancelChange()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || !vm.recordEdited" ng-mousedown="vm.cancelChange()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
