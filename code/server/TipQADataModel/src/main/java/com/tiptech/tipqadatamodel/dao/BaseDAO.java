@@ -1,4 +1,4 @@
-// LINT_TAG 48741B4BABA268B7BFF7C2E6B1792FC063BAD782C847050BE584604E7AF218D5
+// LINT_TAG 4C71083F0CE22337FC526C1DD8A9CE4454CC1F6D1D79CEC3ADADD2332D4D0EC5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -165,7 +165,7 @@ public class BaseDAO {
     }
 
     public enum ConditionType {
-        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL //, GE, GT, LE, LT, NOT,
+        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL, GE, GT, LE, LT,// NOT,
     }
 
     public static class QueryCondition {
@@ -195,6 +195,7 @@ public class BaseDAO {
     }
 
     private static Predicate getPredicate(QueryCondition queryCondition, CriteriaBuilder builder, Root root) {
+        Comparable comparable;
         switch (queryCondition.conditionType) {
             case EQ:
                 return builder.equal(root.get(queryCondition.fieldName), queryCondition.fieldValue);
@@ -210,6 +211,18 @@ public class BaseDAO {
                return builder.not(root.get(queryCondition.fieldName).in(queryCondition.fieldValue));
             case NOT_NULL:
                 return builder.isNotNull(root.get(queryCondition.fieldName));
+            case GE:
+                comparable = ( Comparable ) queryCondition.fieldValue;
+                return builder.greaterThanOrEqualTo(root.get(queryCondition.fieldName), comparable);
+            case GT:
+                comparable = ( Comparable ) queryCondition.fieldValue;
+                return builder.greaterThan(root.get(queryCondition.fieldName), comparable);
+            case LE:
+                comparable = ( Comparable ) queryCondition.fieldValue;
+                return builder.lessThanOrEqualTo(root.get(queryCondition.fieldName), comparable);
+            case LT:
+                comparable = ( Comparable ) queryCondition.fieldValue;
+                return builder.lessThan(root.get(queryCondition.fieldName), comparable);
             default:
                 return null;
         }

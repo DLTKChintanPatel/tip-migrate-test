@@ -1,13 +1,17 @@
-// LINT_TAG 4CA4A594EA2D771280759799FEDCC238DB6E90B47E09B155DBEE330494AEA17E
+// LINT_TAG E9FBFDDF0CC3CA49F542B2F2F30824B7097DFB383E558409A72DD870C4F0CABB
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.dto.ApqListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqListForEscResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveApqEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
 import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
@@ -164,6 +168,54 @@ public class AdvProductQualityController {
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/getApqListForEscApq", method = RequestMethod.PUT)
+    public ApqListForEscResponseDTO getApqListForEscApq(@RequestBody ApqListEscalationRequestDTO req) {
+        ApqListForEscResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.getApqListForEscApq(req);
+            }
+        } catch (Exception e) {
+            response = new ApqListForEscResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/getApqTypeListForEscApq", method = RequestMethod.PUT)
+    public ApqTypeListResponseDTO getApqTypeListForEscApq(@RequestBody BaseRequestDTO req) {
+        ApqTypeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.getApqTypeListForEscApq(req);
+            }
+        } catch (Exception e) {
+            response = new ApqTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/saveApqEscalationData", method = RequestMethod.PUT)
+    public ApqListForEscResponseDTO saveApqEscalationData(@RequestBody SaveApqEscalationDataRequestDTO req) {
+        ApqListForEscResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.saveApqEscalationData(req);
+            }
+        } catch (Exception e) {
+            response = new ApqListForEscResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
