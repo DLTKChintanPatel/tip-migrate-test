@@ -1,7 +1,9 @@
-// LINT_TAG 2514A51A62185D15B59D7C4FD9C9B3AAC853C02F9984BA2C3D16D339B14A53E8
+// LINT_TAG 645E9D8E73BABB7BB4D373E8C4B2EC66C3D0AB9B380DEEFFC63A0C4E44DA421
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
+import com.tiptech.tipqadatamodel.domain.TmPwadmin;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmSkillLevelByPersonnelReportDTO;
 import com.tiptech.tipqadatamodel.dto.TmSkillsExoirationReportDTO;
 import com.tiptech.tipqadatamodel.dto.TmSkillsExpirationReportSubGroupDTO;
@@ -27,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Service(value = "TrainingManagementReportService")
 @Scope("singleton")
@@ -43,10 +46,20 @@ public class TrainingManagementReportService {
     private ReportService reportService;
 
     @Autowired
-    TrainingManagementDAO trainingManagementDAO;
+    private TrainingManagementDAO trainingManagementDAO;
+
+    @Autowired
+    private TrainingManagementService trainingManagementService;
 
     public ReportResponseDTO generateSkillsExpirationReport(TmSkillsReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
+        Long personnelAccessType = getTmPersonnelAccessType(request);
+        if(personnelAccessType == 0) {
+            request.setLoginId(userInfo.getLoginId());
+        }
+        if(personnelAccessType ==  1) {
+            request.setDepartmentNumber(userInfo.getDeptResp());
+        }
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"tmSkillsExpirationReport" + File.separator + "tmSkillsExpirationReport.jasper";
         response = this.fillJasperReportForSkillsExpiration(compiledReportFilePath, request);
@@ -54,21 +67,23 @@ public class TrainingManagementReportService {
     }
 
     private ReportResponseDTO fillJasperReportForSkillsExpiration(String compiledReportFilePath, TmSkillsReportRequestDTO request) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
         List<TmSkillsExpirationReportSubGroupDTO> skillsExpirationRecords = trainingManagementDAO.getSkillsExpirationRecords(request);
+        if(skillsExpirationRecords.isEmpty()) {
+            return response;
+        }
+
         List<TmSkillsExoirationReportDTO> skillsExpirationReportData = this.prepareSkillExpirationDataForJasperReport(skillsExpirationRecords);
         JRBeanCollectionDataSource skillExpirationDataSource = new JRBeanCollectionDataSource(skillsExpirationReportData);
         Map parameters = new HashMap();
 
         parameters.put("reportHeader", "Skill Expiration Report");
-        parameters.put("dateExpiresRange", formatDateforReport(request.getDateSkillExpiresFrom(), request.getDateSkillExpiresTo()));
-        parameters.put("dateExtendedRange", formatDateforReport(request.getDateExtendedFrom(), request.getDateExtendedTo()));
+        parameters.put("dateExpiresRange", formatDateRangeForReport(request.getDateSkillExpiresFrom(), request.getDateSkillExpiresTo()));
+        parameters.put("dateExtendedRange", formatDateRangeForReport(request.getDateExtendedFrom(), request.getDateExtendedTo()));
         parameters.put("groupByName", trainingManagementDAO.getGroupByMapForSkillExpirationReport(request.getGroupBy()).get("header"));
         parameters.put("skillExpirationDataSource", skillExpirationDataSource);
-        parameters.put("sqlString", "");
-        parameters.put("hasSqlString", false);
 
         long start = System.currentTimeMillis();
-        ReportResponseDTO response = new ReportResponseDTO();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         reportService.exportToPdf(jasperPrint, response, "Skills Expiration.pdf");
@@ -92,8 +107,12 @@ public class TrainingManagementReportService {
 
     public ReportResponseDTO generateSkillLevelByPersonnelReport(TmSkillsReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        if(isNullorEmpty(request.getLoginId())) {
+        Long personnelAccessType = getTmPersonnelAccessType(request);
+        if(personnelAccessType == 0 || isNullorEmpty(request.getLoginId()) ) {
             request.setLoginId(userInfo.getLoginId());
+        }
+        if(personnelAccessType ==  1) {
+            request.setDepartmentNumber(userInfo.getDeptResp());
         }
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"tmSkillLevelByPersonnelReport" + File.separator + "tmSkillLevelByPersonnelReport.jasper";
@@ -102,7 +121,11 @@ public class TrainingManagementReportService {
     }
 
     private ReportResponseDTO fillJasperReportForSkillLevelByPersonnel(String compiledReportFilePath, TmSkillsReportRequestDTO request) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
         List<TmSkillLevelByPersonnelReportDTO> skillLevelByPersonnelReportData = trainingManagementDAO.getSkillLevelByPersonnelReportData(request);
+        if(skillLevelByPersonnelReportData.isEmpty()) {
+            return response;
+        }
         JRBeanCollectionDataSource skillLevelByPersonnelDataSource = new JRBeanCollectionDataSource(skillLevelByPersonnelReportData);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "Skill Level by Personnel");
@@ -110,7 +133,6 @@ public class TrainingManagementReportService {
         parameters.put("skillLevelByPersonnelDataSource", skillLevelByPersonnelDataSource);
 
         long start = System.currentTimeMillis();
-        ReportResponseDTO response = new ReportResponseDTO();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         reportService.exportToPdf(jasperPrint, response, "Skill Level by Personnel.pdf");
@@ -118,12 +140,17 @@ public class TrainingManagementReportService {
     }
 
 
-    private String formatDateforReport(Date fromDate, Date toDate) {
+    private String formatDateRangeForReport(Date fromDate, Date toDate) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
         if(fromDate == null && toDate == null) {
-            return "\tTo\t";
+            return "\tTO\t";
         }
         return  simpleDateFormat.format(fromDate) + " TO " + simpleDateFormat.format(toDate);
+    }
+
+    private Long getTmPersonnelAccessType(BaseRequestDTO request) throws Exception {
+        TmPwadmin tmPwadmin = trainingManagementService.getTmPwadmin(request).getTmPwadmin();
+        return isNull(tmPwadmin) ? 2L : tmPwadmin.getPersonnelAccess();
     }
 
 }

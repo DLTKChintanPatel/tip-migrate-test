@@ -1,4 +1,4 @@
-// LINT_TAG 9CFBD932C8EBE1E578095A2985757CBEB26BE33D6A098B0DDCED65162AB6B8E7
+// LINT_TAG 3FCDC5216D96CF15C1E4947F5AAED0DDA0C3D06A9A6339284A38BFFEAEAEE2B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -624,18 +624,20 @@ public class TrainingManagementController {
     public ResponseEntity<byte[]> getSkillsExpirationReport(@RequestBody TmSkillsReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
         try {
-            ReportResponseDTO attachment = trainingManagementReportService.generateSkillsExpirationReport(request);
-            byte[] contents = attachment.getAttachment();
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(request != null && request.validate()) {
+                ReportResponseDTO attachment = trainingManagementReportService.generateSkillsExpirationReport(request);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
             HttpHeaders headers = new HttpHeaders();
@@ -650,18 +652,20 @@ public class TrainingManagementController {
     public ResponseEntity<byte[]> getSkillsLevelByPersonnelReport(@RequestBody TmSkillsReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
         try {
-            ReportResponseDTO attachment = trainingManagementReportService.generateSkillLevelByPersonnelReport(request);
-            byte[] contents = attachment.getAttachment();
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(request != null && request.validate()) {
+                ReportResponseDTO attachment = trainingManagementReportService.generateSkillLevelByPersonnelReport(request);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
             HttpHeaders headers = new HttpHeaders();
