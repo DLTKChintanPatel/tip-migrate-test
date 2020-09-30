@@ -1,4 +1,4 @@
-// LINT_TAG DFAE29242BB1DF2951D6D0C21397FCD1F4B9082CB290865D72E9FC520782AB24
+// LINT_TAG 89693EC9C7E707502844EAD5AD985BEC39D559C23E33E0CF71A1772A524521C3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -428,11 +428,6 @@ class ApqSubscriptionController extends ComponentController {
     }
 
     saveApqSubscription() {
-        if (!this.apqSubscriptionModifiedRow) {
-            return new Promise((resolve, reject) => {
-                resolve(true);
-            });
-        }
         let params = {
             "apqSubscriptionRelation": this.apqSubscriptionModifiedRow,
             "isNew":                   this.apqSubscriptionModifiedRow.apqSubscriptionRelationPk === 0,
@@ -505,11 +500,15 @@ class ApqSubscriptionController extends ComponentController {
     }
 
     apqSubscriptionClickOk() {
-        this.saveApqSubscription().then(data => {
-            if (data) {
-                angular.element('#apqSubscriptionModal').modal('hide');
-            }
-        });
+        if (this.apqSubscriptionModified) {
+            this.saveApqSubscription().then(data => {
+                if (data) {
+                    angular.element('#apqSubscriptionModal').modal('hide');
+                }
+            });
+        } else {
+            angular.element('#apqSubscriptionModal').modal('hide');
+        }
     }
 }
 
