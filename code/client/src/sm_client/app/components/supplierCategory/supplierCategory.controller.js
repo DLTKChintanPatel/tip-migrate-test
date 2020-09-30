@@ -1,4 +1,4 @@
-// LINT_TAG 2DE70B1756AE702EBFB97F46B5BFC8E6D9D2A303D313513FCDA7E02EBA4045E5
+// LINT_TAG B74D4B16F2CB7D4891F51E2752199982106605A32BBC38BB56F3E1CEAFC2A103
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -496,6 +496,7 @@ class SupplierCategoryController extends ComponentController {
         this.ncWeightPieces = this.srCategorySpecificData.supplierCategory.ncWeightPieces;
         this.ncWeightLots = this.srCategorySpecificData.supplierCategory.ncWeightLots;
         this.useNcScales = this.srCategorySpecificData.supplierCategory.useNcScales;
+        this.includeDpmoCalc = this.srCategorySpecificData.supplierCategory.includeDpmoCalc;
         this.ncDispositionCodes = this.srCategorySpecificData.dispositionCodes;
 
         //Comments
@@ -620,6 +621,7 @@ class SupplierCategoryController extends ComponentController {
         this.ncWeightPieces = "";
         this.ncWeightLots = "";
         this.useNcScales = "F";
+        this.includeDpmoCalc = "F";
 
         //Comments
         this.comment = "";
@@ -1083,6 +1085,7 @@ class SupplierCategoryController extends ComponentController {
             "riDelivLots":                      this.riDelivLots,
             "ncScale":                          this.ncScaleData,
             "useNcScales":                      this.useNcScales,
+            "includeDpmoCalc":                  this.includeDpmoCalc,
             "ncWeightPieces":                   this.ncWeightPieces,
             "ncWeightLots":                     this.ncWeightLots,
             "receivingDeliveryWeight":          this.receivingDeliveryWeight,

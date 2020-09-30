@@ -1,4 +1,4 @@
-// LINT_TAG 229BF45B18E8C092A3E63669E66424F4A7911A4DAF6B49F47851845DB93ACFB6
+// LINT_TAG 87670AA0CE0B3918C7E7D3CA9140D34B6B89378924A65B54C3F32C024B24C7D5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10598,7 +10598,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if (!this.enableCustomDataCapture && (!this.domain.fromSfeInstruction || !this.domain.sfeInstEnableCustomDataCapture)) {
             this.completionQty = serialNumberList.length;
-            this.completionSerialNumbersValidation(serialNumberList, false, completionSerialNumbersValidation);
+            this.completionSerialNumbersValidation(serialNumberList, false, groupManagementInfo);
         }
     }
 
