@@ -1,4 +1,4 @@
-// LINT_TAG 36DDC55846DEB83ACF962BEB88865F4A8BE4748DEBF304EF9BE6D8E913F7FE07
+// LINT_TAG D778545B7D5DED0BA5BC3E8A29728936023C9A6572A6FAD28835A89DEBE60F57
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3534,7 +3534,7 @@ public class NotificationTemplateService {
                 subscriberLogins.remove(userLogin);
                 result &= sendApqEmail(session, subscriberNotificationTemplate, templateDescription, escalation, apqRecord,
                         emailOptions, rtype, comments, subscriberLogins, new HashSet<>(), subscriberEmailByLogin,
-                        null,null);
+                        taskCode, taskDescription);
             }
         }
         session.flush();
