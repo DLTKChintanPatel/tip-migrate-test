@@ -1,4 +1,4 @@
-// LINT_TAG 5C31AF40ACCED32548F1810D2448055EFBD662892ABBD1C245280BEECF2EFBD
+// LINT_TAG 6CCA444784447EE1F3222B0C6C8FD78C611B74C59619A5D83EB124D314EDF57F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,15 +13,15 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class GTaskPlanTemplatesDTO extends BaseDTO{
-    List<GTaskPlanTemplateResponseDTO> taskPlanTemplates;
+public class GTaskPlanTemplatesResponseDTO extends BaseDTO{
+    List<GTaskPlanTemplateDTO> taskPlanTemplates;
 
-    public List<GTaskPlanTemplateResponseDTO> getTaskPlanTemplates() {
+    public List<GTaskPlanTemplateDTO> getTaskPlanTemplates() {
         return taskPlanTemplates;
     }
 
-    public void setTaskPlanTemplates(List<GTaskPlanTemplateResponseDTO> taskPlanTemplates) {
+    public void setTaskPlanTemplates(List<GTaskPlanTemplateDTO> taskPlanTemplates) {
         this.taskPlanTemplates = taskPlanTemplates;
     }
-    
+
 }

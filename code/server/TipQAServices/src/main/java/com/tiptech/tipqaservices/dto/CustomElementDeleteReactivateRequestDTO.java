@@ -10,7 +10,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 
-public class CustomElementDeleteRequestDTO {
+public class CustomElementDeleteReactivateRequestDTO {
     
     private long GUiElementsPk;
     private String loginId;

@@ -1,4 +1,4 @@
-// LINT_TAG 1132A57157501B89A8296899BFBD8E73BE62F5BAA4E7DFBD42DB72C9184F6D23
+// LINT_TAG 180B6F72CD5F5C5FC8FB402F620F48F5647D097ACA51B91BE90B6A3176C91D38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,10 +9,12 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
 import com.tiptech.tipqadatamodel.dto.GTaskPlanTemplateUpperRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.GTaskPLanTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateListResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateLowerListResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateUpperResponseDTO;
+import com.tiptech.tipqaservices.dto.GTaskPlanTemplatesResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.GTaskPlanTemplateService;
 import org.apache.logging.log4j.LogManager;
@@ -38,16 +40,16 @@ public class GTaskPlanTemplateController {
     @Autowired
     private GTaskPlanTemplateDAO gTaskPlanTemplateDAO;
 
-    @RequestMapping(value = "g/getGTaskPlanTemplate", method = RequestMethod.PUT)
-    public GTaskPlanTemplateListResponseDTO getGTaskPlanTemplate(@RequestBody GTaskPlanTemplateUpperRequestDTO req) {
-        GTaskPlanTemplateListResponseDTO response = null;
+    @RequestMapping(value = "g/getGTaskPlanTemplates", method = RequestMethod.PUT)
+    public GTaskPlanTemplatesResponseDTO getGTaskPlanTemplates(@RequestBody GTaskPLanTemplateListRequestDTO req) {
+        GTaskPlanTemplatesResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = gTaskPlanTemplateService.getGTaskPlanTemplate(req);
+                response = gTaskPlanTemplateService.getTaskPlanTemplate(req);
             }
-        } catch (Throwable e) {
+        } catch (Exception e) {
+            response = new GTaskPlanTemplatesResponseDTO();
             logger.error(e.getMessage(), e);
-            response = new GTaskPlanTemplateListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

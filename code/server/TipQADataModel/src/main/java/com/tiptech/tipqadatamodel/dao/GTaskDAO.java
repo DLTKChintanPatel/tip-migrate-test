@@ -1,11 +1,9 @@
-// LINT_TAG C7A29BA7816C0E037A6021AF6305DA62A9DC387FA5D779BBED4C782AA3EF2E89
+// LINT_TAG 4E45697AD9AECF96BC1F3DF4EBD328FC2B6D6FDA18022FEE943A6990BFDA0DD6
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlan;
-import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
-import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
@@ -22,10 +20,6 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-
-import static java.util.Objects.isNull;
-
-//import com.tiptech.tipqadatamodel.domain.GTaskPlanHist;
 
 
 @Repository(value = "GTaskDAO")
@@ -316,58 +310,7 @@ public class GTaskDAO extends BaseDAO{
         List<GTaskCode> gTaskCodeList = cr.list();   
         return gTaskCodeList;
     }
-    
-    public List<GTaskPlanTemplateUpper> getTaskPlanTemplate(String moduleType, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GTaskPlanTemplateUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if(!isNull(moduleType) && "DM".equals(moduleType)) {
-            cr.add(Restrictions.eq("appliesToDM", "T"));
-        }
-        List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = cr.list();   
-        return gTaskPlanTemplateUpperList;
-    }
 
-    public List<GTaskPlanTemplateUpper> getTaskPlanTemplateUpper(String templateName, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GTaskPlanTemplateUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if(!isNull(templateName)){
-            cr.add(Restrictions.eq("templateName", templateName));
-        }
-        List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = cr.list();   
-        return gTaskPlanTemplateUpperList;
-    }
-    
-    public List<GTaskPlanTemplateLower> getTaskPlanTemplateLower(long templateUlsn, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GTaskPlanTemplateLower.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("templateULSN", templateUlsn));
-        cr.addOrder(Order.asc("taskSequence"));
-        List<GTaskPlanTemplateLower> gTaskPlanTemplateLowerList = cr.list();   
-        return gTaskPlanTemplateLowerList;
-    }
-    
-//    public HashSet getLetterByTaskPlan(String businessUnit, Long casn){
-//        String sql = 
-//                "select distinct G_LETTER \n" +
-//                "from CA_TASK_PLAN \n" +
-//                "where \n" +
-//                "CASN = :casn and \n" +
-//                "BUSINESS_UNIT = :businessUnit"; 
-//        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sql.toString());
-//        query.setParameter("casn", casn);
-//        query.setParameter("businessUnit", businessUnit);
-//        List<Object[]> queryResponse = query.list();
-//        HashSet letters = new HashSet();
-//        for(Object letter : queryResponse){
-//            letters.add((String)letter);
-//        }
-//        return letters;
-//  }
-    
     public List<GTaskCode> getTaskCodeList(List<String> buList, String RStatus, String taskCode, String taskDesc) throws Exception{
         if (buList == null){
             return null;//Malformed input.

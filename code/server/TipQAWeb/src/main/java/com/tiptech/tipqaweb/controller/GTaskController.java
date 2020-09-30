@@ -1,17 +1,13 @@
-// LINT_TAG 8E081DAEFE87BA65B701D3D95AA07E545B9A90D93D58351347606FAFC56A3352
+// LINT_TAG AEFDC43C94DEE6158BDDC98A2C83CF9B4182295754E68DDFBC8B7116AD1F1F70
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.GTaskBaseDTO;
 import com.tiptech.tipqaservices.dto.GTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.GTaskLoadResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanListDTO;
-import com.tiptech.tipqaservices.dto.GTaskPlanTemplateResponseDTO;
-import com.tiptech.tipqaservices.dto.GTaskPlanTemplatesDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.service.GTaskService;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -127,25 +123,6 @@ public class GTaskController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GTaskPlanListDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/g/getGTaskPlanTemplates", method = RequestMethod.PUT)
-    public GTaskPlanTemplatesDTO getGTaskPlanTemplates(@RequestBody GTaskBaseDTO req) {
-        GTaskPlanTemplatesDTO response = null;
-        List<GTaskPlanTemplateResponseDTO> taskPlanTemplates = null;
-        try {
-            if (req != null && req.validate()) {
-                response = new GTaskPlanTemplatesDTO();
-                taskPlanTemplates = gTaskService.getTaskPlanTemplate(req);
-                response.setTaskPlanTemplates(taskPlanTemplates);
-            }
-        } catch (Exception e) {
-            response = new GTaskPlanTemplatesDTO();
-            logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
