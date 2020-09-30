@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.AmCustomData;
+import com.tiptech.tipqadatamodel.domain.ApqCustomData;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
@@ -70,12 +71,16 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
+import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AmCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataSaveRequestDTO;
@@ -2620,5 +2625,86 @@ public class CustomDataCaptureService {
         }
         return respone;
     }
-    
+
+    public ApqCustomDataGetResponseDTO getApqCustomElementsData(ApqCustomDataGetRequestDTO request) throws SQLException{
+        ApqCustomDataGetResponseDTO response = new ApqCustomDataGetResponseDTO();
+        if(request.getElementIdList() != null && !request.getElementIdList().isEmpty() && !StringHelper.isNullorEmpty(request.getScreenName())) {
+            List<Long> elementIdList = request.getElementIdList();
+            List<ApqCustomData> savedData = customElementDao.getApqCustomElementsData(request.getApqsn(),
+                    request.getScreenName(), elementIdList, request.getBusinessUnit());
+            response.setCustomElementsData(savedData);
+        }
+        return response;
+    }
+
+    public CustomElementSaveResponseDTO saveApqCustomData(ApqCustomDataSaveRequestDTO req) throws SQLException, Exception{
+        CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
+        boolean success = true;
+        if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty() && !StringHelper.isNullorEmpty(req.getScreenName())) {
+            success = this.saveApqCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getApqsn(),
+                    req.getScreenName(), req.getBusinessUnit());
+        }
+        response.setSuccess(success);
+        return response;
+    }
+
+    public boolean saveApqCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long apqsn,
+                                           String screenName, String businessUnit) throws Exception {
+        boolean success = true;
+        for(CustomElementDataDTO elementData : elementDataList) {
+            ApqCustomData customDataOld = customElementDao.getAlreadyApqSavedDataForElement(elementData.getElementId(), apqsn,
+                    screenName, businessUnit);
+            ApqCustomData customData = new ApqCustomData();
+            if(customDataOld != null) {
+                if(!isCustomDataModified(customDataOld, elementData)) {
+                    //skip the iteration without saving data if data is not being modified
+                    continue;
+                }
+                BeanUtils.copyProperties(customDataOld, customData);
+                customData.setApqCustomDataPk(0);
+                customData.setRevision(customData.getRevision() + 1);
+            } else {
+                customData.setRevision(1);
+                customData.setElementId(elementData.getElementId());
+                customData.setGUiElementsFk(elementData.getGUiElementsFk());
+                customData.setScreenName(screenName);
+                customData.setBusinessUnit(businessUnit);
+                customData.setApqsn(apqsn);
+            }
+            //Starts--------actual data attributes
+            if(elementData.isIsMemoTextChanged()) {
+                long mtsn = memoService.saveMemo("APQ", businessUnit, elementData.getMemoText(), 0L);
+                customData.setTextMtsn(mtsn);
+            }
+            customData.setTextValue(elementData.getTextValue());
+            customData.setNumberValue(elementData.getNumberValue());
+            customData.setDateValue(elementData.getDateValue());
+            customData.setAttachmentGrp(elementData.getAttachmentGrp());
+            customData.setStartTime(elementData.getStartTime());
+            customData.setEndTime(elementData.getEndTime());
+            customData.setElapsedTime(elementData.getElapsedTime());
+            //End-----------actual data attributes
+
+            customData.setWhoModified(whoModified);
+            customData.setDateModified(dateUtils.getCurrentDBDate());
+            success = customElementDao.saveOrUpdateCustomData(customData);
+        }
+        return success;
+    }
+
+    private boolean isCustomDataModified(CustomData customDataOld, CustomElementDataDTO elementData) {
+        boolean respone = true;
+        if(StringHelper.areEqual(customDataOld.getTextValue(), elementData.getTextValue())
+                && TipUtils.bigDecimalEqual(customDataOld.getNumberValue(), elementData.getNumberValue())
+                && TipUtils.longEqual(customDataOld.getTextMtsn(), elementData.getTextMtsn())
+                && TipUtils.longEqual(customDataOld.getAttachmentGrp(), elementData.getAttachmentGrp())
+                && TipUtils.dateEqual(customDataOld.getStartTime(), elementData.getStartTime())
+                && TipUtils.dateEqual(customDataOld.getEndTime(), elementData.getEndTime())
+                && TipUtils.longEqual(customDataOld.getElapsedTime(), elementData.getElapsedTime())
+                && (!elementData.isIsMemoTextChanged())
+                && TipUtils.dateEqual(customDataOld.getDateValue(), elementData.getDateValue())) {
+            respone = false;
+        }
+        return respone;
+    }
 }

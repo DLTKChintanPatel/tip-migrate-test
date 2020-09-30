@@ -1,4 +1,4 @@
-// LINT_TAG 36EA7F2BA0221C889209C5E6486BDD7D966223D545A54AFD4AAADA12A5608F2E
+// LINT_TAG B349FCFF559C7530A24023D37DB7F38D9C8EBAE2250C1AFB577F57D6946FC454
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -736,6 +736,7 @@ public class NotificationTemplateService {
             //Format assigned to ends
 
             populateTemplateFieldsForNC(notificationTemplate, ncRecord, comments, emailOptions, formattedWhoResp);
+            //notificationTemplate.setSubject(populateFieldsForNC(notificationTemplate.getSubject(), ncRecord, true, comments, emailOptions, ncRecord.getNcWhoResp()));
 
             String sep = System.lineSeparator();
             String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
@@ -809,12 +810,12 @@ public class NotificationTemplateService {
                 text = text.replace(generateKeyForFields("Record Link"), "");
             }
         }
-        text = text.replace(generateKeyForFields("NC Number"), ncRecord.getNcnumber());
-        text = text.replace(generateKeyForFields("NC Type"), ncRecord.getNcType());
-        text = text.replace(generateKeyForFields("NC Status"), ncRecord.getNcStatus());
-        text = text.replace(generateKeyForFields("Date Created"),
+        text = text.replace(generateKeyForFields(forSubject, "NC Number"), ncRecord.getNcnumber());
+        text = text.replace(generateKeyForFields(forSubject, "NC Type"), ncRecord.getNcType());
+        text = text.replace(generateKeyForFields(forSubject, "NC Status"), ncRecord.getNcStatus());
+        text = text.replace(generateKeyForFields(forSubject, "Date Created"),
                 sanitizeString(getDateString(ncRecord.getNcDateCreat())));
-        text = text.replace(generateKeyForFields("Supplier Number"), sanitizeString(ncRecord.getNcSupplier()));
+        text = text.replace(generateKeyForFields(forSubject, "Supplier Number"), sanitizeString(ncRecord.getNcSupplier()));
         String supplierName = "";
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(ncRecord.getBusinessUnit());
         GVendor vendor = supplierDAO.getSupplier(ncRecord.getNcSupplier(), ncRecord.getBusinessUnit(),
@@ -822,12 +823,12 @@ public class NotificationTemplateService {
         if (vendor != null) {
             supplierName = vendor.getVName();
         }
-        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(supplierName));
-        text = text.replace(generateKeyForFields("Part Number"), sanitizeString(ncRecord.getNcPn()));
-        text = text.replace(generateKeyForFields("Work Order"), sanitizeString(ncRecord.getWorkOrder()));
-        text = text.replace(generateKeyForFields("Receiver Number"), sanitizeString(ncRecord.getNcRecNum()));
-        text = text.replace(generateKeyForFields("PO Number"), sanitizeString(ncRecord.getNcPo()));
-        text = text.replace(generateKeyForFields("Project"), sanitizeString(ncRecord.getNcProject()));
+        text = text.replace(generateKeyForFields(forSubject, "Supplier Name"), sanitizeString(supplierName));
+        text = text.replace(generateKeyForFields(forSubject, "Part Number"), sanitizeString(ncRecord.getNcPn()));
+        text = text.replace(generateKeyForFields(forSubject, "Work Order"), sanitizeString(ncRecord.getWorkOrder()));
+        text = text.replace(generateKeyForFields(forSubject, "Receiver Number"), sanitizeString(ncRecord.getNcRecNum()));
+        text = text.replace(generateKeyForFields(forSubject, "PO Number"), sanitizeString(ncRecord.getNcPo()));
+        text = text.replace(generateKeyForFields(forSubject, "Project"), sanitizeString(ncRecord.getNcProject()));
         if (!forSubject) {
             // Extra fields to support default Notifications
             text = text.replace(generateKeyForFields("NC_QTY_NC"), "" + ncRecord.getNcQtyNc());

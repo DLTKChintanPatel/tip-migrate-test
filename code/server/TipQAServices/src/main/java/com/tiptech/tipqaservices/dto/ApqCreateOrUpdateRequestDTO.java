@@ -1,4 +1,4 @@
-// LINT_TAG EE7BEC4B6A4B59A03C0738D6B2708F0F668854E1933C53B8979B018B2163E289
+// LINT_TAG 67E158E130C68891E9835C403463AB503865658E89787D58E5B4776199E77A1
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
@@ -10,6 +10,11 @@ public class ApqCreateOrUpdateRequestDTO extends BaseRequestDTO {
     private boolean isUpdating;
     private boolean isDeleting;
     private boolean userAcceptedAllWarnings;
+    private String conditions;
+    // memo text fields
+    private String processingCommentText;
+    private String riskAssessmentCommentText;
+    private String closureCommentText;
 
     public ApqRecord getApqRecord() {
         return apqRecord;
@@ -49,5 +54,37 @@ public class ApqCreateOrUpdateRequestDTO extends BaseRequestDTO {
 
     public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
         this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
+    public String getConditions() {
+        return conditions;
+    }
+
+    public void setConditions(String conditions) {
+        this.conditions = conditions;
+    }
+
+    public String getProcessingCommentText() {
+        return processingCommentText;
+    }
+
+    public void setProcessingCommentText(String processingCommentText) {
+        this.processingCommentText = processingCommentText;
+    }
+
+    public String getRiskAssessmentCommentText() {
+        return riskAssessmentCommentText;
+    }
+
+    public void setRiskAssessmentCommentText(String riskAssessmentCommentText) {
+        this.riskAssessmentCommentText = riskAssessmentCommentText;
+    }
+
+    public String getClosureCommentText() {
+        return closureCommentText;
+    }
+
+    public void setClosureCommentText(String closureCommentText) {
+        this.closureCommentText = closureCommentText;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F16FCF6F025C01A4712B1699998B48C996A9A35384985079FB370584A7909C91
+// LINT_TAG F9EBA67230BC07A4024970E510427B2DD968BE64874588573B2EA47041EF8B87
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
@@ -15,6 +15,9 @@ public class ApqListResultDTO extends ApqRecord {
     private String customerName;
     private String supplierName;
     private Boolean isApqViewOnly;
+
+    public ApqListResultDTO() {
+    }
 
     public ApqListResultDTO(Object [] item) {
         int index = 0;
