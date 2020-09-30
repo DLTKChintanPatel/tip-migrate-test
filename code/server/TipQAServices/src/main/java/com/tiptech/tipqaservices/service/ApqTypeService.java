@@ -1,4 +1,4 @@
-// LINT_TAG 2A764612F50677F40DCFEA92954999BABBA81D011AD6C03ABEE06E2C6CAFE91
+// LINT_TAG A9C40381564CA65E37905A7AC45E8C6D63BA9533EE3004B064E91802E57B5996
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -229,7 +229,7 @@ public class ApqTypeService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getApqTypeTaskPlanTempRelRecord().getBusinessUnit());
         ApqTaskPlanTmplt newRecord = new ApqTaskPlanTmplt();
         BeanUtils.copyProperties(request.getApqTypeTaskPlanTempRelRecord(), newRecord);
-        if (request.getApqTypeTaskPlanTempRelRecord().getApqTypeTaskPlanTemplatePk() == 0) {
+        if (request.getApqTypeTaskPlanTempRelRecord().getApqTypeTaskPlanTmpltPk() == 0) {
             ApqTaskPlanTmplt existingRecord = apqTypeDAO.getApqTypeTaskPlanTempRel(request.getApqTypeTaskPlanTempRelRecord().getApqType(), request.getApqTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
             if (existingRecord != null) {
                 response.setMessage("DUPLICATE_APQ_TYPE_TO_TASK_PLAN_TEMP_REL");
@@ -247,7 +247,7 @@ public class ApqTypeService {
 
     public BaseDTO deleteApqTypeTaskPlanTempRelRecord(ApqTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
         BaseDTO response = new BaseDTO();
-        ApqTaskPlanTmplt apqTaskPlanTmplt = apqTypeDAO.getTaskPlanTmpltByPk(request.getApqTypeTaskPlanTempRelRecord().getApqTypeTaskPlanTemplatePk());
+        ApqTaskPlanTmplt apqTaskPlanTmplt = apqTypeDAO.getTaskPlanTmpltByPk(request.getApqTypeTaskPlanTempRelRecord().getApqTypeTaskPlanTmpltPk());
         if (isNull(apqTaskPlanTmplt)) {
             response.setMessage("INVALID_PROCESS_REPORT_TYPE");
         } else {
