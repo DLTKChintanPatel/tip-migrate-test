@@ -1,4 +1,4 @@
-// LINT_TAG 8543483A9F47256A9B3B4998C68A988C812FD291CEE9BD2E5A0A86DABBF9DA64
+// LINT_TAG 418FB06EDDB3295592B44F3B0EC37775361FF2186CBB9EE5DBAAB06C9F606FD9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5641,6 +5641,7 @@ class NcIdentificationController extends NonconformanceController {
                         angular.element("#addRecQtyModal").modal("show");
                     } else {
                         associatedGridRow.addedReceiverQty = associatedGridRow.lotQty;
+                        this.saveReceiversData();
                     }
                 } else {
                     if (this.ncType.autoAllocateRiSnTrace == "F") {
