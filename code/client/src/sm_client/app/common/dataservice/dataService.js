@@ -1,5 +1,5 @@
 
-// LINT_TAG BEEEEF03C2CC8B7F3A974CE79961ECB361AED13110AC6F8F0DEFD2610DCE659C
+// LINT_TAG 6A55589B3E47210E514139231D211D3B2B302A3752812AE56DBD691BC2417AC7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9234,6 +9234,10 @@ class DataService {
 
     getApqTypeHist(params) {
         return this.doPut('apq/getApqTypeHist', params);
+    }
+
+    saveChartOrdersForDashboard(params) {
+        return this.doPut('dashboard/saveChartOrdersInGDashboardUserWeb', params);
     }
 
     static factory($q, $http, restService) {

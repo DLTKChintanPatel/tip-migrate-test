@@ -1,4 +1,4 @@
-// LINT_TAG AA03236C8A975E4607483D9811810799DEA4D21788F28826A486CADEF6F0E532
+// LINT_TAG A2CC2680AC79AF5BF8077F8DDDEA99DA6EDEF420E593EB8881A32CED06319E4E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -81,8 +81,6 @@ class ChartWizardController extends ComponentController {
         // this.loadDataSources();
         this.loadQueries();
         this.loadChartTypes();
-        this.loadXAxisDropdownValues();
-        this.loadYAxisDropdownValues();
     }
 
     setLanguage() {
@@ -171,8 +169,8 @@ class ChartWizardController extends ComponentController {
                     self.addChart.chartType = chartDetails.chartType;
                     self.addChart.queryId = chartDetails.itemId;
                     // self.addChart.dataSource = chartDetails.queryType;
-                    self.addChart.xAxis = "time";
-                    self.addChart.yAxis = 'value';
+                    self.addChart.xAxis = chartDetails.xAxisLabel;
+                    self.addChart.yAxis = chartDetails.yAxisLabel;
                     //self.addChart.yAxis = chartDetails.yAxisField;
                     self.addChart.chartPointsToPlot = chartDetails.chartPointsToPlot;
                     self.chartModified();
@@ -297,24 +295,6 @@ class ChartWizardController extends ComponentController {
         ];
     }
 
-    loadXAxisDropdownValues() {
-        this.xAxisData = [
-            {
-                "value":        'time',
-                "displayLabel": 'Time'
-            }
-        ];
-    }
-
-    loadYAxisDropdownValues() {
-        this.yAxisData = [
-            {
-                "value":        'value',
-                "displayLabel": 'Value'
-            }
-        ];
-    }
-
     fetchFieldsForQueryType(queryType) {
         return this
             .dataService
@@ -335,6 +315,8 @@ class ChartWizardController extends ComponentController {
             "queryId":           this.addChart.queryId,
             "yAxisColumn":       this.yAxisColumn,
             "chartPointsToPlot": this.addChart.chartPointsToPlot,
+            "xAxisLabel":        this.addChart.xAxis,
+            "yAxisLabel":        this.addChart.yAxis
             // yAxisColumn: this.addChart.yAxis,
         };
 
@@ -361,8 +343,8 @@ class ChartWizardController extends ComponentController {
         this.addChart.chartName = '';
         this.addChart.chartType = 'line';
         this.addChart.dataSource = '';
-        this.addChart.xAxis = 'time';
-        this.addChart.yAxis = 'value';
+        this.addChart.xAxis = 'Time';
+        this.addChart.yAxis = 'Value';
         this.addChart.queryId = 0;
         this.addChart.chartPointsToPlot = 1;
     }
@@ -372,7 +354,7 @@ class ChartWizardController extends ComponentController {
         // this.canSaveChart = (this.addChart.chartName != "" && this.addChart.queryId > 0 && this.addChart.yAxis != "");
     }
 
-    goBackToDashboard(){
+    goBackToDashboard() {
         this.$state.go('app.dashboard');
     }
 }
