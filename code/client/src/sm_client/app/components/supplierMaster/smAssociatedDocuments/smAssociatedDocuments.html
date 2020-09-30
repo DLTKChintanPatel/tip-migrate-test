@@ -49,7 +49,7 @@
                 <div class="row">
                     <div class="pull-right">
                         <button class="btn btn-md btn-primary" ng-click="vm.selectFiles()" ng-disabled="vm.initViewOnlyDocSubmittal" ng-attr-title="{{vm.vari[0].SELECT_FILES}}">{{vm.vari[0].SELECT_FILES}}</button>
-                        <button class="btn btn-md btn-primary" ng-click="vm.cancelDocumentSubmit()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-primary" ng-mousedown="vm.cancelDocumentSubmit()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
                         <button class="btn btn-md btn-primary" ng-click="vm.submitAttachedDocs()" ng-disabled="vm.disableSubmitBtn" ng-attr-title="{{vm.vari[0].SUBMIT}}">{{vm.vari[0].SUBMIT}}</button>
                         <span  style"padding-right: 15px;">&nbsp;&nbsp;&nbsp;</span>
                     </div>

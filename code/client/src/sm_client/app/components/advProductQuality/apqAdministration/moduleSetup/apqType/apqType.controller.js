@@ -1,4 +1,4 @@
-// LINT_TAG 7A231FA13E9E0D2D98563AB92B6915090D5C4547CB98E3283B838F11D2882686
+// LINT_TAG B8E6547764F9F1B3248E59508E99FD77B92C7EA9940D18D1BB61C905473323DB
 'use strict';
 
 import $log from 'hlog';
@@ -363,7 +363,7 @@ class ApqTypeController extends ComponentController {
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (apqTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.apqtype.apqtypeactivation', 'app.apqtype.apqtypenotifications.apqescalation', 'app.apqtype.apqtypevoidrevisionreassignment', 'app.apqtype.apqtypecomments' ];
+            let allowedState = [ 'app.apqtype.apqtypeactivation', 'app.apqtype.apqtypenotifications.apqtypeescalation', 'app.apqtype.apqtypevoidrevisionreassignment', 'app.apqtype.apqtypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;

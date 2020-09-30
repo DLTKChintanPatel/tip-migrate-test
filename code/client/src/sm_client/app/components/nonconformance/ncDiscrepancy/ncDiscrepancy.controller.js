@@ -735,6 +735,16 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
             },
+            {
+                "id":             "splitToNcnumber",
+                "elementType":    "input",
+                "displayLabelID": "SPLIT_TO_NCNUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "dataSourceName": "ncLineItem",
+                "bindValue":      "splitToNcnumber"
+            },
         ];
     }
 

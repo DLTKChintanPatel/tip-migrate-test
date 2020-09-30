@@ -1,4 +1,4 @@
-// LINT_TAG CC44930ED05C184BAC0DCB341361B1733A6F4F841726458461638B84CA2F9CA8
+// LINT_TAG 495B47E7F593FC9EF4A2E3EFE0BA5878FB4478894F055DEC0EECDE7A6FCE745A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -470,54 +470,6 @@ class OperationCodeDetailsController extends OperationCodeController {
             this.assetRecordType = 'F';
         }
     }
-
-    openAuditTrailModal () {
-        angular.element( "#operationCodeAuditTrailWarningModal" ).modal( "show" );
-        let params = {
-            "businessUnit":  this.operationRecord.businessUnit,
-            "operationCode": this.operationRecord.operationCode
-        };
-        this.operationCodeDetailsService.getOperationCodeAuditTrail( params ).then( data =>{
-            if ( data.message ) {
-                this.warningMessage = data.message;
-                angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-            } else {
-                this.operationCodeAuditTrailListGridConfig = this.listAuditTrailGetGridConfig( this );
-                if ( data.gOperationHistList ) {
-                    this.operationCodeAuditTrailListGridData = data.gOperationHistList;
-                } else {
-                    this.operationCodeAuditTrailListGridData = [];
-                }
-
-                let dataGrid = getGridInstance(this.operationCodeAuditTrailListGridContainer);
-                dataGrid.refresh();
-                dataGrid.repaint();
-            }
-        } );
-    }
-
-    listAuditTrailGetGridConfig ( self ) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.operationCodeDetailsService.getAuditTrailListGridColumns( this.vari[0] );
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-        };
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
-        gridConfig.height = 500;
-        gridConfig.stateStoring = initGridStateStoring( self, self.operationCodeAuditTrailListGridContainer, self.operationCodeAuditTrailListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.operationCodeAuditTrailListGridContainer, self.operationCodeAuditTrailListGenericName, self.operationCodeAuditTrailListGridConfig, self.vari[0], self.qyeryButton );
-        };
-        return gridConfig;
-    }
-
     initializeDmTemplate() {
         this.dmTemplateAttachmentSettings.businessUnit = this.operationRecord.businessUnit;
         this.dmTemplateAttachmentSettings.attachmentGrp = this.operationRecord.attachmentGrpTemplate;

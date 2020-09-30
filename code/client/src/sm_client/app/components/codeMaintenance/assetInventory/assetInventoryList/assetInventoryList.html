@@ -57,7 +57,7 @@
                     <div class="col-md-6 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <button class="btn btn-primary" ng-disabled="vm.domain.viewOnly || vm.domain.newRecord" ng-click="vm.toggleApply()" title="Apply"> {{ vm.vari[0].APPLY }}</button>
-                            <button class="btn btn-primary" ng-disabled="vm.domain.viewOnly" ng-click="vm.cancelChanges()" title="Cancel"> {{ vm.vari[0].CANCEL }}</button>
+                            <button class="btn btn-primary" ng-disabled="vm.domain.viewOnly" ng-mousedown="vm.cancelChanges()" title="Cancel"> {{ vm.vari[0].CANCEL }}</button>
                         </div>
                     </div>
                 </div>

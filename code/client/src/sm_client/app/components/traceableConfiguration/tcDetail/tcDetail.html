@@ -66,7 +66,7 @@
                 <button id="saveSFETcDetailFrom" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
-                <button id="cancelSFETcDetailFrom" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange"  ng-click="vm.cancel()">
+                <button id="cancelSFETcDetailFrom" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange"  ng-mousedown="vm.cancel()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button> 
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
@@ -346,7 +346,7 @@
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.saveGridChanges()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].SAVE}}</button>
                     </div>
                     <div>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancel()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].CANCEL}}</button>
                     </div> -->
 
                     <!-- 8/14/2018: ANP: As talked with Badri,  Put this navigation as disable till the BO demo finish. After Demo we need to fix the navigation bar -->
@@ -376,7 +376,7 @@
                         <button class="btn btn-default btn-md" ng-click="vm.cancelGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">
                             <span class="glyphicon glyphicon-remove"></span>
                         </button>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancel()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].CANCEL}}</button>
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].APPLY}}</button>
                     
                         <!-- <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
@@ -1047,7 +1047,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelBomPartRevModal()"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-mousedown="vm.cancelBomPartRevModal()"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.okBomPartRevModal()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>

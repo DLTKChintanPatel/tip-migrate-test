@@ -1,4 +1,4 @@
-// LINT_TAG 5958F9E830FA17DFDEC6DC2F5E7793F911D40572C7CE99BCAEC0A1F8BB2E7FA7
+// LINT_TAG 451C99368FC9033DEBB9076C4DF0C87937CF4DF31EEB988F5C1259EF497C3E7
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,11 +8,11 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import dmAssociatedSuppliersComponent from './dmAssociatedSuppliers.component';
 import dmAssociatedSuppliersService from './dmAssociatedSuppliers.svc';
-// import caCategoryFindFormModule from '../../../../common/caCategoryFindForm/caCategoryFindForm';
+// import categoryCodeFindFormModule from '../../../../common/categoryCodeFindForm/categoryCodeFindForm';
 import supplierFindFormModule from '../../../../common/supplierFindForm/supplierFindForm';
 let dmAssociatedSuppliers = angular.module('dmAssociatedSuppliers', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-    // caCategoryFindFormModule.name,
+    // categoryCodeFindFormModule.name,
     supplierFindFormModule.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {

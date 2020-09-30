@@ -1,4 +1,4 @@
-// LINT_TAG 559D62DBFAEACD9FE58A38295324E2E5ECD0A98CFABC15AA76F2F7294FED1F57
+// LINT_TAG 3465629BE6AC6F1367D1EC8A13E3B2CFEC0FD94C010B55C08B1E9F05E501F125
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -174,7 +174,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 params.dbConnUrl = "N/A";
                 params.interfaceDbType = "N/A";
                 params.mrpVersion = "N/A";
-            } else if(params.mrpType === 'SAP') {
+            } else if (params.mrpType === 'SAP') {
                 params.interfaceDbType = "N/A";
             }
             this.dataService.saveInterFaceProfile(params).then(data => {
@@ -554,10 +554,10 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     testSAPConnection() {
         const params = {
-            "webServiceUrl":      this.queryData.dbConnUrl,
-            "username":     this.queryData.schemaName,
-            "password": this.queryData.schemaPassword,
-            "testUrl": "TIP/TIPQADATA_SRV_01/etmaraSet?$filter=materialNo eq '78'&$expand=etmarc&"
+            "webServiceUrl": this.queryData.dbConnUrl,
+            "username":      this.queryData.schemaName,
+            "password":      this.queryData.schemaPassword,
+            "testUrl":       "TIP/TIPQADATA_SRV_01/etitemmasterSet?$filter= Matnr eq '1' and Werks eq '0001'&"
         };
 
         this.dataService.testRestConnection(params).then(data => {

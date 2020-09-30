@@ -25,7 +25,7 @@
                 <button class="btn" title="Delete" ng-disabled="vm.disableDelete()" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 
                 <button class="btn" title="Save" ng-disabled="vm.disableSaveOrCancel()" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.disableSaveOrCancel()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn" title="Cancel" ng-disabled="vm.disableSaveOrCancel()" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
             </div>
         </div>
     </div>

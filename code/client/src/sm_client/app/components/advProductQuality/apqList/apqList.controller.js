@@ -1,4 +1,4 @@
-// LINT_TAG DC959135C7CB23AB4B93C3162AF773D6EF9F2DD7C129F2089EAEAF9D2CA889EB
+// LINT_TAG A20B2AE0C95DFA8C0D8CD6B030E7CCB41C9194F3E055787799341DA4E598806B
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -131,7 +131,7 @@ class ApqListController extends AdvProductQualityController {
                         self.setCurrentRecord(self.domain.currentGridResults[0]);
                     }
                 } else if (lastSelectedRow) {
-                    self.changeSelectedRow(false);
+                    self.setCurrentRecord(lastSelectedRow);
                 }
             }
 

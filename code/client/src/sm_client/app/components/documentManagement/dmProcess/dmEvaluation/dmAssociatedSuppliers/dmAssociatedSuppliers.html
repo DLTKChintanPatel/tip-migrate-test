@@ -18,7 +18,7 @@
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.relationDataEdited == false || vm.relationIsScreenReadOnly"
-                    ng-click="vm.cancelRelationChanges()">
+                    ng-mousedown="vm.cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -41,5 +41,5 @@
     </div>
 </div>
 
-<!-- <tipcacategoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipcacategoryfindform"></tipcacategoryfindform> -->
+<!-- <tipcategorycodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipcategorycodefindform"></tipcategorycodefindform> -->
 <tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipsupplierfindform"></tipsupplierfindform>

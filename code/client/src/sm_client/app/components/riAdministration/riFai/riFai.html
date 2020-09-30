@@ -27,7 +27,7 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveFai()" ng-click="vm.saveFaiChanges()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canCancelFai()" ng-click="vm.cancelFaiChanges()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canCancelFai()" ng-mousedown="vm.cancelFaiChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
             <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="!vm.canViewAudits()" ng-click="vm.showAuditTrail('RI_FAI', vm.domain.selectedRow.riFirstArticleId, vm.domain.selectedRow.businessUnit)">

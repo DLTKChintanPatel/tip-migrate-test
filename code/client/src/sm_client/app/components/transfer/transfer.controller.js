@@ -107,8 +107,43 @@ class TransferController extends ComponentController {
 
     doTransfer() {
         $log.info("doTransfer");
-
         angular.element('#successForce').modal('hide');
+       
+        if (window.localStorage.getItem('responsibleForAppr')) {            
+            let deferred = this.$q.defer();
+            let params = {
+                "loginid":            localStorage.getItem('loginId'),
+                "samlUser":           localStorage.getItem('ssoapproverlogin'),
+                "businessUnit":       localStorage.getItem('businessUnit'),
+                "userChanged":        localStorage.getItem('userChanged'),
+                "responsibleForAppr": localStorage.getItem("responsibleForAppr"),
+                "moduleName":         localStorage.getItem("moduleName"),
+                "moduleSn":           localStorage.getItem('moduleSn')            
+            };
+            console.log("before validate approved group");            
+            this.dataService.validateApprovedGrp(params)             
+                .then(data => {
+                    if ( data.data.isValid === false) {
+                        this.warningMessage = "You are not authorized to approve this line item";
+                        angular.element( '#warningMessAppr' ).modal( 'show' );
+                        deferred.reject();                   
+                    } else {
+                        if ( data.data.isValid === true ) {
+                            console.log("inside callback before state.go of validate approved group");
+                            $log.info('validategroup return values',data);
+                            console.log("inside callback after state.go of validate approved group");
+                            //alert('Admin as approver');
+                            this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + data.data.loginId + " ?";
+                            angular.element( '#markAsApproval' ).modal( 'show' );                              
+                            deferred.resolve();
+                        }
+                    }
+                    
+                });
+            console.log("after validate approved group");
+            return deferred.promise();
+        }
+        //}
 
         //This is for redirecting to nonconformance identification from other app
         let url = new URL(window.location.href);
@@ -325,6 +360,60 @@ class TransferController extends ComponentController {
         this.confirmpassword = "";
         angular.element('#forceChangeFailed').modal('hide');
         angular.element('#forcePassword').modal('show');
+    }
+
+    warningClickOk() {
+        angular.element('#warningMessAppr').modal('hide');
+    }
+
+    markAsApprove() {
+        let params = {
+            "ncsn":           localStorage.getItem('moduleSn'),
+            "ncType":         localStorage.getItem('ncType'),            
+            "businessUnit":   localStorage.getItem('businessUnit'),
+            "groupId":        localStorage.getItem('groupId'),
+            "ncWhoResp":      localStorage.getItem('responsibleForAppr'),
+            "approvalStatus": "ACC",
+            "ncApprPk":       localStorage.getItem("ncApprPk"),
+            "asmntOrder":     localStorage.getItem('asmntOrder'),            
+            "revision":       localStorage.getItem('revision'),
+            "markNoNaAppr":   localStorage.getItem('markNoNaAppr'),
+            "apprGroup":      localStorage.getItem('apprGroup')            
+            
+        };
+        this.dataService.createOrUpdateNcApproval( params )
+            .then( data => {
+                let message = data.data.message;
+                if (message ) {
+                    if ( message.indexOf( "exception" ) >= 0 ) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element( '#warningMessAppr' ).modal( 'show' );                   
+                } else {
+                    this.successMessage = "You have successfully approved the requested line item";
+                    angular.element( '#successMessAppr' ).modal( 'show' );
+                    this.ncData.ncRecord = data.ncRecord;
+                    this.updateWithNcRecord( this.ncData.ncRecord );
+                    super.unlockNc(this.ncRecord.ncsn);      
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('ncType');
+                    window.localStorage.removeItem('businessUnit');                                        
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('responsibleForAppr');
+                    window.localStorage.removeItem('ncApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('apprGroup');   
+                    this.$timeout(() => {
+                        window.close();
+                    }, 2000);
+                // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                }
+            });  
+        
     }
 
     donePassword() {
