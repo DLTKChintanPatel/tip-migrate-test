@@ -1,4 +1,4 @@
-// LINT_TAG 173F4AFAA336D34F62ECF33FB0733372B1E690EBA2C29BB2CABE950B3BDDF33E
+// LINT_TAG B3E8435105EF6ACACAC8681A2216AA19AE31C382CF15612E2485EFF99D294681
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,7 +50,6 @@ import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -99,6 +98,9 @@ public class ReceivingDAO extends BaseDAO {
 
     @Autowired
     private GVendorDAO gVendorDAO;
+
+    @Autowired
+    private UtilDAO utilDAO;
 
     @Transactional
     public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
@@ -497,19 +499,15 @@ public class ReceivingDAO extends BaseDAO {
             riRecord.setRevision(riRecord.getRevision() + 1);
         }
 
-        riRecord.setDateModified(dateUtils.getCurrentDBDate());
+        riRecord.setDateModified(utilDAO.getDBCurrentDate(session));
 
         if (!isNullorEmpty(riRecord.getSupplier()) && riRecord.getDateRec() != null) {
-            GVendor supplier = gVendorDAO.getGVendor(riRecord.getSupplier(), riRecord.getBusinessUnit());
+            GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), riRecord.getBusinessUnit());
             if (supplier != null) {
                 if (supplier.getVLastRec() == null) {
                     supplier.setVLastRec(riRecord.getDateRec());
-                    gVendorDAO.updateSmRecord(supplier);
-                } else {
-                    if (supplier.getVLastRec().compareTo(riRecord.getDateRec()) < 0) {
+                } else if (supplier.getVLastRec().compareTo(riRecord.getDateRec()) < 0) {
                         supplier.setVLastRec(riRecord.getDateRec());
-                        gVendorDAO.updateSmRecord(supplier);
-                    }
                 }
             }
         }
@@ -3460,6 +3458,26 @@ public class ReceivingDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "riRecordPk", riRecordPk));
         return querySingle(RiRecord.class, conditions);
+    }
+
+    public RiRecord getRiRecordByPk(Session session, long riRecordPk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiRecord> criteria = builder.createQuery(RiRecord.class);
+        Root<RiRecord> root = criteria.from(RiRecord.class);
+
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("riRecordPk"), riRecordPk));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        RiRecord result = null;
+        List<RiRecord> rlist = session.createQuery(criteria).getResultList();
+        if (!rlist.isEmpty()) {
+            result = rlist.get(0);
+        }
+
+        return result;
     }
     
     @Transactional

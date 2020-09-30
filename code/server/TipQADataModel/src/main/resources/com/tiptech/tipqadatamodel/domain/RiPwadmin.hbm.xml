@@ -133,6 +133,9 @@
     <property name="allowRiResultsImport" type="string">
       <column length="1" name="ALLOW_RI_RESULTS_IMPORT" default="'F'"/>
     </property>
+    <property name="allowMassUpdateRi" type="string">
+      <column length="1" name="ALLOW_MASS_UPDATE_RI" default="'F'"/>
+    </property>
   </class>
 
   <database-object>
