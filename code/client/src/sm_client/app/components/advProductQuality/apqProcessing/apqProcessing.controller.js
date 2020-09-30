@@ -1,4 +1,4 @@
-// LINT_TAG ED5F7D73F5C2279A17334BECEBC081478C34FDCB9E2F559360E39C07E83B60A1
+// LINT_TAG 2701AE29AF6F18C6788D3838F57C80229055532D7F6AEBBA3DEA6FD26D65C84E
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -514,6 +514,10 @@ class ApqProcessingController extends AdvProductQualityController {
         //     this.disableValidationIcons(this.riskAssessmentView);
         //     this.disableValidationIcons(this.standardView);
         // }
+    }
+
+    openTaskPlanning() {
+        this.$state.go('app.advproductquality.apqtaskplan');
     }
 }
 
