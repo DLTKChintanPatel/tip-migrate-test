@@ -1,4 +1,4 @@
-// LINT_TAG C354A1FB4D1255A832F12F517185422372416EA98CC6F5C7D720323A08E8BFB5
+// LINT_TAG B3BD2DDDB74EF70A8AFD76C474DB98CEC414529BD16191D0E86203057C9026B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,37 +40,43 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(GTaskPlanTemplateDAO.class);
     @Autowired
     private SessionFactory sessionFactory;
-    
 
-    public List<GTaskPlanTemplateUpper> getTemplateNameList(String templateName, String rstatus, List<String> businessUnit, long templateULSN,String appliesToDM) {
-
+    public List<GTaskPlanTemplateUpper> getTaskPlanTemplate(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ,
+                                                            List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
+        //Used depricated createCriteria because this table hbm has composit key with Business Unit
         Criteria cr = session.createCriteria(GTaskPlanTemplateUpper.class);
-        List<GTaskPlanTemplateUpper> gTaskPlantemplateNameList = new ArrayList<GTaskPlanTemplateUpper>();
-        if (!StringHelper.isNullorEmpty(templateName)) {
-            cr.add(Restrictions.eq("templateName", templateName));
+
+        if(!StringHelper.isNullorEmpty(templateName)) {
+            cr.add(Restrictions.like("templateName", templateName));
         }
-        if (!StringHelper.isNullorEmpty(rstatus)) {
-            cr.add(Restrictions.eq("RStatus", rstatus));
+
+        if(!StringHelper.isNullorEmpty(templateDesc)) {
+            cr.add(Restrictions.like("templateDesc", templateDesc));
         }
-        if (!StringHelper.isNullorEmpty(appliesToDM)) {
+
+        if(!StringHelper.isNullorEmpty(appliesToDM)) {
             cr.add(Restrictions.eq("appliesToDM", appliesToDM));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.addOrder(Order.asc("templateName"));
-        List<GTaskPlanTemplateUpper> gTaskPlantemplateNameData = cr.list();
-        for (GTaskPlanTemplateUpper template : gTaskPlantemplateNameData) {
-            List<GTaskPlanTemplateLower> gtaskPlanTemplateLower = null;
-            Criteria cr1 = session.createCriteria(GTaskPlanTemplateLower.class);
-            cr1.add(Restrictions.in("businessUnit", businessUnit));
-            cr1.add(Restrictions.eq("templateULSN", template.getTemplateULSN()));
-            gtaskPlanTemplateLower = cr1.list();
-            template.setGtaskPlanTemplateLower(gtaskPlanTemplateLower);
-            gTaskPlantemplateNameList.add(template);
 
+        if(!StringHelper.isNullorEmpty(appliesToAPQ)) {
+            cr.add(Restrictions.eq("appliesToAPQ", appliesToAPQ));
         }
 
-        return gTaskPlantemplateNameList;
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = cr.list();
+        return gTaskPlanTemplateUpperList;
+    }
+
+    public List<GTaskPlanTemplateLower> getTaskPlanTemplateLower(long templateUlsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        //Used depricated createCriteria because this table hbm has composit key with Business Unit
+        Criteria cr = session.createCriteria(GTaskPlanTemplateLower.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("templateULSN", templateUlsn));
+        cr.addOrder(Order.asc("taskSequence"));
+        List<GTaskPlanTemplateLower> gTaskPlanTemplateLowerList = cr.list();
+        return gTaskPlanTemplateLowerList;
     }
 
     public GTaskPlanTemplateLower getGTaskPlanTemplateLowerData(long templateLLSN, String businessUnits) {

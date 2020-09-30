@@ -1,4 +1,4 @@
-// LINT_TAG 5B21417450599C4A98118DFC055DA729C540215BA4FC55415257A33AB558FC06
+// LINT_TAG 90D7E87986BAE523708CFC0330B52D91C1DBE539B5A5D76BA6305BB7AF78D73
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -13,9 +13,13 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import com.tiptech.tipqaservices.dto.GTaskPLanTemplateListRequestDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateListResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateLowerListResponseDTO;
+import com.tiptech.tipqaservices.dto.GTaskPlanTemplateDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateUpperResponseDTO;
+import com.tiptech.tipqaservices.dto.GTaskPlanTemplatesResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -62,6 +66,27 @@ public class GTaskPlanTemplateService {
     
     @Autowired
     private NonconformanceService nonconformanceService;
+
+    public GTaskPlanTemplatesResponseDTO getTaskPlanTemplate(GTaskPLanTemplateListRequestDTO request) {
+        GTaskPlanTemplatesResponseDTO response = new GTaskPlanTemplatesResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = gTaskPlanTemplateDAO.getTaskPlanTemplate(request.getTemplateName(),
+                request.getTemplateDesc(), request.getAppliesToDM(), request.getAppliesToAPQ(), businessUnitList);
+
+        List<GTaskPlanTemplateDTO> taskPlanTemplateDtoList = new ArrayList();
+        if (!gTaskPlanTemplateUpperList.isEmpty()) {
+            for (GTaskPlanTemplateUpper gTaskPlanTemplateUpper : gTaskPlanTemplateUpperList) {
+                GTaskPlanTemplateDTO temp = new GTaskPlanTemplateDTO();
+                List<GTaskPlanTemplateLower> taskPlanLowerList = gTaskPlanTemplateDAO.getTaskPlanTemplateLower(gTaskPlanTemplateUpper.getTemplateULSN(), gTaskPlanTemplateUpper.getBusinessUnit());
+                temp.setGTaskPlanTemplateUpper(gTaskPlanTemplateUpper);
+                temp.setGTaskPlanTemplateLower(taskPlanLowerList);
+                taskPlanTemplateDtoList.add(temp);
+            }
+        }
+
+        response.setTaskPlanTemplates(taskPlanTemplateDtoList);
+        return response;
+    }
 
     public ResultDTO saveOrUpdateGTaskPlanTempalte(GTaskPlanTemplateUpperRequestDTO req) throws Throwable {
         ResultDTO response = new ResultDTO();
@@ -124,34 +149,6 @@ public class GTaskPlanTemplateService {
         return response;
     }
 
-    public GTaskPlanTemplateListResponseDTO getGTaskPlanTemplate(GTaskPlanTemplateUpperRequestDTO req) {
-        GTaskPlanTemplateListResponseDTO response = new GTaskPlanTemplateListResponseDTO();
-
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GTaskPlanTemplateUpper> finalResult = new ArrayList<GTaskPlanTemplateUpper>();
-        List<GTaskPlanTemplateLower> finalLowerResult = new ArrayList<GTaskPlanTemplateLower>();
-        String rstat = req.getRstatus();
-        if (StringUtils.isEmpty(rstat)) {
-            rstat = "A";
-        }
-        List<GTaskPlanTemplateUpper> result = gTaskPlanTemplateDAO.getTemplateNameList(req.getTemplateName(), rstat, buList, req.getTemplateULSN(), req.getAppliesToDM());
-        if (result.size() > 0) {
-            for (GTaskPlanTemplateUpper gTaskPlanTemplateUpper : result) {
-
-                for (GTaskPlanTemplateLower gTaskPlanTemplateLower : gTaskPlanTemplateUpper.getGtaskPlanTemplateLower()) {
-
-                    gTaskPlanTemplateLower.setStringTaskPlanMtsn(getConvertedTextOfMemo("G", gTaskPlanTemplateLower.getBusinessUnit(), gTaskPlanTemplateLower.getTaskPlanMtsn(), null));
-                    finalLowerResult.add(gTaskPlanTemplateLower);
-                }
-
-                finalResult.add(gTaskPlanTemplateUpper);
-            }
-        }
-        response.setGtaskPlanTemplateUpper(finalResult);
-
-        return response;
-    }
-    
     public GTaskPlanTemplateListResponseDTO getGTaskPlanTemplateUpperList(GTaskPlanTemplateUpperRequestDTO req) {
         GTaskPlanTemplateListResponseDTO response = new GTaskPlanTemplateListResponseDTO();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());

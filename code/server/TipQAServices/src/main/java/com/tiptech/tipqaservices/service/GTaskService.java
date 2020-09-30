@@ -1,20 +1,16 @@
-// LINT_TAG 75C93151B987EF18A42ED30EDC2FE48E74F839ECCD3290A10794A65EDC3036C5
+// LINT_TAG BB8F369DA5F5A54163F4B4E9DD66EF5FEA7A9D5A6FA77C19E020B93141EA7258
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskPlan;
-import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
-import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import com.tiptech.tipqaservices.dto.GTaskBaseDTO;
 import com.tiptech.tipqaservices.dto.GTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.GTaskLoadResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanListDTO;
-import com.tiptech.tipqaservices.dto.GTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanUpdateDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -390,19 +386,4 @@ public class GTaskService {
 //                                        0, aNonconformance.getGQtyG(), null, null, gTaskPlanDTO.getDateActionDue(), false, false, "TASK_PLAN", gTaskPlanDTO.getTaskCode(), gTaskPlanDTO.getTaskDesc());
 //                
 //    }
-    
-    public List<GTaskPlanTemplateResponseDTO> getTaskPlanTemplate(GTaskBaseDTO request)throws Exception{       
-        List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = gTaskDAO.getTaskPlanTemplate(request.getModuleType(), request.getBusinessUnit());
-        List<GTaskPlanTemplateResponseDTO> response = new ArrayList();
-        if (!gTaskPlanTemplateUpperList.isEmpty()) {
-            for (GTaskPlanTemplateUpper gTaskPlanTemplateUpper : gTaskPlanTemplateUpperList) {
-                GTaskPlanTemplateResponseDTO temp = new GTaskPlanTemplateResponseDTO();
-                List<GTaskPlanTemplateLower> taskPlanLowerList = gTaskDAO.getTaskPlanTemplateLower(gTaskPlanTemplateUpper.getTemplateULSN(), gTaskPlanTemplateUpper.getBusinessUnit());
-                temp.setGTaskPlanTemplateUpper(gTaskPlanTemplateUpper);
-                temp.setGTaskPlanTemplateLower(taskPlanLowerList);
-                response.add(temp);
-            }
-        }
-        return response;
-    }
 }
