@@ -1,5 +1,5 @@
 
-// LINT_TAG CE0408E5B560E09C2BED32CB866ABA8C1A249324E68A8A2D9C726F7A46F310AD
+// LINT_TAG 2057067B5A64BCA2950F4997997D9ED2EFABD58B1B30E982A5CC50570528F7ED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9146,10 +9146,6 @@ class DataService {
 
     updateSecGrpToApqTypeRel(params) {
         return this.doPut("securityGroup/apqTypeRel/update", params);
-    }
-
-    getApqProcessReportList(params) {
-        return this.doPut('apq/getApqProcessReportList', params);
     }
 
     getApqTypeReportTypeRelList(params) {
