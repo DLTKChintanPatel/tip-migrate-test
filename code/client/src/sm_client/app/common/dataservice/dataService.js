@@ -1,5 +1,5 @@
 
-// LINT_TAG 2057067B5A64BCA2950F4997997D9ED2EFABD58B1B30E982A5CC50570528F7ED
+// LINT_TAG F84CBF32DD44731F27ABFBB543C8F12D206DF04ACDAC76932B761A564AD62FCA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6419,10 +6419,6 @@ class DataService {
 
     deleteGDeptToApprovalRecord(params) {
         return this.doPut("gd/deleteGDeptToApprovalRecord", params);
-    }
-
-    getGTaskPlanTemplate(params) {
-        return this.doPut("g/getGTaskPlanTemplate", params);
     }
 
     SaveOrUpdateGTaskPlanTemplate(params) {

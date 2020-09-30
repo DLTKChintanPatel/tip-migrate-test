@@ -1,4 +1,4 @@
-// LINT_TAG B0F3E77109A5D3524E0199CE8514A24693DDDFF6EE95AB343D90DF49E99FB208
+// LINT_TAG 86855C06274C834EACFDA76415A467769A4664C27977E57BB74B0C01C6D0066
 'use strict';
 
 import $log from 'hlog';
@@ -8,10 +8,9 @@ import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
-    gridDoubleClick
 } from './../../../../../../grid/grid.controller';
 
-// import { openCaTaskPlanTemplateFindForm } from '../../../../../../common/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.controller';
+import { openTaskPlanTemplateFindForm } from '../../../../../../common/taskPlanTemplateFindForm/taskPlanTemplateFindForm.controller';
 
 class ApqTypeRelTaskPlanTemplateController extends ApqTypeController {
     constructor(apqTypeRelTaskPlanTemplateService, dataService, $state, apqTypeDomain, $q, $scope, $timeout, $compile, apqTypeService, messageDialogBoxService) {
@@ -149,7 +148,7 @@ class ApqTypeRelTaskPlanTemplateController extends ApqTypeController {
                             container.append(`${""} `);
                         }
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridTaskPlanTemplateFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openTaskPlanTemplateFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
@@ -168,7 +167,7 @@ class ApqTypeRelTaskPlanTemplateController extends ApqTypeController {
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridTaskPlanTemplateFindForm(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openTaskPlanTemplateFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
@@ -195,20 +194,20 @@ class ApqTypeRelTaskPlanTemplateController extends ApqTypeController {
         return gridConfig;
     }
 
-    // openGridTaskPlanTemplateFindForm(index) {
-    //     this.selectMultipleRelation = false;
-    //     if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-    //         // openCaTaskPlanTemplateFindForm(this, this.selectMultipleRelation);
-    //     }
-    // }
+    openTaskPlanTemplateFindForm(index) {
+        this.selectMultipleRelation = false;
+        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+            openTaskPlanTemplateFindForm(this, this.selectMultipleRelation);
+        }
+    }
 
-    // caTaskPlanTemplateFindFormGridClickOK(selectedRow) {
-    //     if (selectedRow && selectedRow.templateName) {
-    //         this.selectedRelation.templateName = selectedRow.templateName;
-    //         this.selectedRelation.templateDesc = selectedRow.templateDesc;
-    //         this.domain.relationDataEdited = true;
-    //     }
-    // }
+    taskPlanTemplateFindFormGridClickOK(selectedRow) {
+        if (selectedRow && selectedRow.length > 0) {
+            this.selectedRelation.templateName = selectedRow[0].templateName;
+            this.selectedRelation.templateDesc = selectedRow[0].templateDesc;
+            this.domain.relationDataEdited = true;
+        }
+    }
 
     addRelation() {
         this.isCreatingNewRelation = true;
@@ -224,7 +223,7 @@ class ApqTypeRelTaskPlanTemplateController extends ApqTypeController {
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-        this.openGridTaskPlanTemplateFindForm(this.selectedRelationIndex);
+        this.openTaskPlanTemplateFindForm(this.selectedRelationIndex);
     }
 
     cancelRelationChanges() {
