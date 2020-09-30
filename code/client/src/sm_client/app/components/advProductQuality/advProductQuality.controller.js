@@ -1,4 +1,4 @@
-// LINT_TAG 104A2D7259006010A4BFB0CED1020B891AD5C790C4ECB3C6568621FD65F62139
+// LINT_TAG 2BAA2A6642518C02130FFE73BF6290645C1F9AD3D5B61FFB16F405DB0F932191
 
 import ComponentController from '../components.controller';
 import { openApqSubscriptionPrompt } from './apqSubscription/apqSubscription.controller';
@@ -151,24 +151,20 @@ class AdvProductQualityController extends ComponentController {
     }
 
     getApqAuxiliaryData () {
-        if ( this.objectIsEmpty(this.domain.apqPwadmin) ) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.advProductQualityService.getApqAuxiliaryData(params)
-                .then(data => {
-                    if (data.message) {
-                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (data.apqPwadmin) {
-                            this.domain.apqPwadmin = data.apqPwadmin;
-                            this.scope.$broadcast( 'APQPWADMIN_LOADED' );
-                        }
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.advProductQualityService.getApqAuxiliaryData(params)
+            .then(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.apqPwadmin) {
+                        this.domain.apqPwadmin = data.apqPwadmin;
+                        this.scope.$broadcast( 'APQPWADMIN_LOADED' );
                     }
-                });
-        } else {
-            this.scope.$broadcast( 'APQPWADMIN_LOADED' );
-        }
+                }
+            });
     }
 
     subscriptionEnabled () {

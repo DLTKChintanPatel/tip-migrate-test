@@ -1,4 +1,4 @@
-// LINT_TAG B4DC580DE1CA4180200DF7857BED1E4D4E1DB39D31B6A525300B63DC54AD3BB9
+// LINT_TAG 27E4B4D480736782AA460C01D59AA29373518C33301DDEBE5D1273A15E0E9C47
 'use strict';
 
 class ApqSubscriptionService {
@@ -10,7 +10,7 @@ class ApqSubscriptionService {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'loginId',
+                "dataField": 'loginid',
                 "caption":   lang.LOGIN_ID
             },
             {
@@ -99,6 +99,14 @@ class ApqSubscriptionService {
 
     getApqSubscriptionList ( params ) {
         return this.dataService.getApqSubscriptionList( params ).then( result => result.data );
+    }
+
+    updateSaveApqSubscriptionRelation ( params ) {
+        return this.dataService.updateSaveApqSubscriptionRelation( params ).then( result => result.data );
+    }
+
+    deleteApqSubscriptionRelation ( params ) {
+        return this.dataService.deleteApqSubscriptionRelation( params ).then( result => result.data );
     }
 
     static factory ( dataService ) {

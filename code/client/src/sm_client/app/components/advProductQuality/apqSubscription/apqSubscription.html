@@ -11,7 +11,7 @@
                         <label ng-attr-title="{{vm.vari[0].APQSN}}">{{vm.vari[0].APQSN}}</label>
                     </div>
                     <div class="col-md-2">
-                        <input type="text" class="form-control input-sm" ng-model="vm.params.apqsn" readonly autocomplete="off"/>
+                        <input type="text" class="form-control input-sm" ng-model="vm.parentInfo.apqsn" readonly autocomplete="off"/>
                     </div>
                     <div class="col-md-9">
                         <div class="pull-right">
@@ -43,11 +43,11 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.apqSubscriptionClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-default" ng-click="vm.apqSubscriptionClickOk()">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tipapqsubscription lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.loginId"></tipapqsubscription>
+<tiploginidfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.loginId"></tiploginidfindform>

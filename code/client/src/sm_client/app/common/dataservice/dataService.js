@@ -1,5 +1,5 @@
 
-// LINT_TAG CE0408E5B560E09C2BED32CB866ABA8C1A249324E68A8A2D9C726F7A46F310AD
+// LINT_TAG 6074A1C18AC9A72E050F3361A830530C5D94C540EBCCCA95368D3C1B04D2C73D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9140,10 +9140,6 @@ class DataService {
         return this.doPut("securityGroup/apqTypeRel/update", params);
     }
 
-    getApqProcessReportList(params) {
-        return this.doPut('apq/getApqProcessReportList', params);
-    }
-
     getApqTypeReportTypeRelList(params) {
         return this.doPut('apq/getApqTypeReportTypeRelList', params);
     }
@@ -9222,6 +9218,14 @@ class DataService {
 
     getApqSubscriptionList(params) {
         return this.doPut('subscription/getApqSubscriptionList', params);
+    }
+
+    updateSaveApqSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveApqSubscriptionRelation', params);
+    }
+
+    deleteApqSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteApqSubscriptionRelation', params);
     }
 
     static factory($q, $http, restService) {
