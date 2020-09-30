@@ -42,6 +42,21 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.inspectionViewOnly = false;
         }
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "testInspectCreate tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
+
         this.loadSnSetup();
     }
 
