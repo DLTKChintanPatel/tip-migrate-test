@@ -149,6 +149,12 @@
                                 {{vm.vari[0].ALLOW_USERS_TO_IMPORT_CRITERIA_RESULTS}}
                             </label>
                         </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowMassUpdateRi"></div>
+                                {{vm.vari[0].ALLOW_MASS_UPDATE_RI}}
+                            </label>
+                        </div>
                     </div>
                 </fieldset>
 

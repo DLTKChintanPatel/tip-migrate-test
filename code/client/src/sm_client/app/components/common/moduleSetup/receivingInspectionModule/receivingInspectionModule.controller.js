@@ -1,4 +1,4 @@
-// LINT_TAG B9922296676F6BC14F04B345A18896FB496A033796DB47EFE44616341EA935B9
+// LINT_TAG 1CA7438345001E60C986F637BB23A60C3D75D8DB4FA20142F86A213A85252F50
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -53,6 +53,7 @@ class ReceivingInspectionModuleController {
         data.riPwadmin.useTemplates = data.riPwadmin.useTemplates == 'T' ? true : false;
         data.riPwadmin.allowRiCriteriaImport = data.riPwadmin.allowRiCriteriaImport == 'T' ? true : false;
         data.riPwadmin.allowRiResultsImport = data.riPwadmin.allowRiResultsImport == 'T' ? true : false;
+        data.riPwadmin.allowMassUpdateRi = data.riPwadmin.allowMassUpdateRi == 'T' ? true : false;
 
         return data;
     }
@@ -82,6 +83,7 @@ class ReceivingInspectionModuleController {
         receivingInspection.allowConfigCreate = receivingInspection.allowConfigCreate == true ? 'T' : 'F';
         receivingInspection.allowRiCriteriaImport = receivingInspection.allowRiCriteriaImport == true ? 'T' : 'F';
         receivingInspection.allowRiResultsImport = receivingInspection.allowRiResultsImport == true ? 'T' : 'F';
+        receivingInspection.allowMassUpdateRi = receivingInspection.allowMassUpdateRi == true ? 'T' : 'F';
         if (!receivingInspection.securityGroup) receivingInspection.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!receivingInspection.businessUnit) receivingInspection.businessUnit = this.userData.businessUnit;
         return receivingInspection;
