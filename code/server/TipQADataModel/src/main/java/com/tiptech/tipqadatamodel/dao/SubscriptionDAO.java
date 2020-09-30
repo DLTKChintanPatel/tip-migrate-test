@@ -1,4 +1,4 @@
-// LINT_TAG E67FF0E9688397C5D97D45B4517188082D63991E97706B4B5BE31AB8A02C250E
+// LINT_TAG EBC15BE256D4D2470A6D94E7CF331508C4051D81CA338A1436FC186E2675469B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ApqSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.CaSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.ChSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
@@ -593,7 +594,7 @@ public class SubscriptionDAO extends BaseDAO {
         return response;
     }
 
-    public List<ApqSubscriptionInfoDTO> getApqSubscriptionListByApqsn(long apqsn, String loginId, String businessUnit,
+    public List<ApqSubscriptionInfoDTO> getApqSubscriptionListByApqsn(long apqsn, String businessUnit,
                                                                       boolean canSendEmailOnly){
         Session session = sessionFactory.getCurrentSession();
         List<ApqSubscriptionInfoDTO> response = new ArrayList<>();
@@ -624,13 +625,6 @@ public class SubscriptionDAO extends BaseDAO {
                 "       AND AC_IDS.R_STATUS = 'A' \n"+
                 "       AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T' \n");
 
-        if(!StringHelper.isNullorEmpty(loginId)){
-            if(loginId.contains("%") || loginId.contains("_")){
-                sql.append(" AND APQ_SUBSCRIPTION_RELATION.LOGINID LIKE :loginId");
-            }else{
-                sql.append(" AND APQ_SUBSCRIPTION_RELATION.LOGINID = :loginId");
-            }
-        }
         if(apqsn > 0L){
             sql.append(" AND APQ_SUBSCRIPTION_RELATION.APQSN = :apqsn");
         }
@@ -643,9 +637,6 @@ public class SubscriptionDAO extends BaseDAO {
 
         query.setParameter("businessUnit", businessUnit);
 
-        if(!StringHelper.isNullorEmpty(loginId)){
-            query.setParameter("loginId", loginId);
-        }
         if(apqsn > 0L){
             query.setParameter("apqsn", apqsn);
         }
@@ -656,6 +647,14 @@ public class SubscriptionDAO extends BaseDAO {
         }
 
         return response;
+    }
+
+    public ApqSubscriptionRelation getApqSubscriptionRelationByApqSnLoginId (String loginId, long apqsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        return querySingle(ApqSubscriptionRelation.class, conditions);
     }
 }
 

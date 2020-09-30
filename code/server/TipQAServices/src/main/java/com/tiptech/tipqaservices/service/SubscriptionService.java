@@ -1,8 +1,10 @@
-// LINT_TAG 564FB565C60AC4A9B1D6F65FDC31FC4FDB4B09745CD6E5A7F824398689827898
+// LINT_TAG C5C6E8E80293A04A8DB8E0E9DB1AFD939D0C3567ACB4D64BD35B2B0630E261F4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.ApqSubscriptionRelation;
+import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
@@ -12,8 +14,11 @@ import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionListRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqSubscriptionSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqSubscriptionSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
@@ -22,11 +27,15 @@ import com.tiptech.tipqaservices.dto.CaSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSubscriptionSaveRequestDTO;
+import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import java.util.Objects;
+
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 
@@ -149,8 +158,51 @@ public class SubscriptionService {
 
     public ApqSubscriptionListResponseDTO getApqSubscriptionList(ApqSubscriptionListRequestDTO request){
         ApqSubscriptionListResponseDTO response = new ApqSubscriptionListResponseDTO();
-        response.setSubscriptions(subscriptionDAO.getApqSubscriptionListByApqsn(request.getApqsn(), request.getLoginId(),
+        response.setSubscriptions(subscriptionDAO.getApqSubscriptionListByApqsn(request.getApqsn(),
                 request.getBusinessUnit(), false));
         return response;
+    }
+
+    public ApqSubscriptionSaveUpdateResponseDTO updateSaveApqSubscriptionRelation(ApqSubscriptionSaveUpdateRequestDTO request) throws Exception {
+        ApqSubscriptionSaveUpdateResponseDTO response = new ApqSubscriptionSaveUpdateResponseDTO();
+        ApqSubscriptionInfoDTO apqSubscriptionRelation = request.getApqSubscriptionRelation();
+        ApqSubscriptionRelation newApqSubscriptionRelation = subscriptionDAO.getApqSubscriptionRelationByApqSnLoginId(apqSubscriptionRelation.getLoginid(),
+                apqSubscriptionRelation.getApqsn(), apqSubscriptionRelation.getBusinessUnit());
+        if (request.isIsNew() && !Objects.isNull(newApqSubscriptionRelation)) {
+            response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
+            return response;
+        } else {
+            newApqSubscriptionRelation = new ApqSubscriptionRelation();
+        }
+
+        validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(apqSubscriptionRelation.getLoginid());
+
+        if(isNullorEmpty(validationResp.getMessage())){
+            apqSubscriptionRelation.setWhoModified(userInfo.getLoginId());
+            apqSubscriptionRelation.setDateModified(utilDAO.getDBCurrentDate());
+            BeanUtils.copyProperties(apqSubscriptionRelation, newApqSubscriptionRelation);
+            subscriptionDAO.saveOrUpdate(newApqSubscriptionRelation);
+            newApqSubscriptionRelation = subscriptionDAO.getApqSubscriptionRelationByApqSnLoginId(apqSubscriptionRelation.getLoginid(),
+                    apqSubscriptionRelation.getApqsn(), apqSubscriptionRelation.getBusinessUnit());
+            apqSubscriptionRelation.setApqSubscriptionRelationPk(newApqSubscriptionRelation.getApqSubscriptionRelationPk());
+            response.setApqSubscriptionRelation(apqSubscriptionRelation);
+        } else {
+            response.setMessage(validationResp.getMessage());
+        }
+
+        return response ;
+    }
+
+    public BaseDTO deleteApqSubscriptionRelation(ApqSubscriptionDeleteRequestDTO request) {
+        BaseDTO response = new ApqSubscriptionSaveUpdateResponseDTO();
+        ApqSubscriptionRelation apqSubscriptionRelationToDelete = subscriptionDAO.getApqSubscriptionRelationByApqSnLoginId(request.getLoginId(),
+                request.getApqsn(), request.getBusinessUnit());
+
+        if (Objects.isNull(apqSubscriptionRelationToDelete)) {
+            response.setMessage("APQ_SUBSCRIPTION_RELATION_NOT_FOUND");
+        } else {
+            subscriptionDAO.deleteObject(apqSubscriptionRelationToDelete);
+        }
+        return response ;
     }
 }

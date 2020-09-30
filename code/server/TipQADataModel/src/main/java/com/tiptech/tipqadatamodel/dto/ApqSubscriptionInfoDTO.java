@@ -1,18 +1,12 @@
-// LINT_TAG E6055DEC44E79D1887C8796444F9127B971A7242B9D5979B851FDCE2D1D49FC2
+// LINT_TAG 5048EA408FEEEFE843DB25B7DF468295D2A005EF4F85E5EA175DF173E8441422
 package com.tiptech.tipqadatamodel.dto;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.domain.ApqSubscriptionRelation;
 
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class ApqSubscriptionInfoDTO {
-    private long apqsn;
-    private String subscriptionIdent;
-    private String loginId;
+public class ApqSubscriptionInfoDTO extends ApqSubscriptionRelation {
     private String firstName;
     private String lastName;
     private String deptNum;
@@ -21,18 +15,15 @@ public class ApqSubscriptionInfoDTO {
     private String phone;
     private String phoneExtension;
     private String email;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date dateModified;
-    private String whoModified;
-    private String businessUnit;
-    private long apqSubscriptionRelationPk;
+
+    public ApqSubscriptionInfoDTO() {
+    }
 
     public ApqSubscriptionInfoDTO(Object []item) {
         int index = 0;
-        this.apqsn = ((BigDecimal) item[index++]).longValue();
-        this.subscriptionIdent = (String) item[index++];
-        this.loginId = (String) item[index++];
+        this.setApqsn(((BigDecimal) item[index++]).longValue());
+        this.setSubscriptionIdent((String) item[index++]);
+        this.setLoginid((String) item[index++]);
         this.firstName = (String) item[index++];
         this.lastName = (String) item[index++];
         this.deptNum = (String) item[index++];
@@ -41,34 +32,10 @@ public class ApqSubscriptionInfoDTO {
         this.phone = (String) item[index++];
         this.phoneExtension = (String) item[index++];
         this.email = (String) item[index++];
-        this.dateModified = (Date) item[index++];
-        this.whoModified = (String) item[index++];
-        this.businessUnit = (String) item[index++];
-        this.apqSubscriptionRelationPk = ((BigDecimal) item[index++]).longValue();
-    }
-
-    public long getApqsn() {
-        return apqsn;
-    }
-
-    public void setApqsn(long apqsn) {
-        this.apqsn = apqsn;
-    }
-
-    public String getSubscriptionIdent() {
-        return subscriptionIdent;
-    }
-
-    public void setSubscriptionIdent(String subscriptionIdent) {
-        this.subscriptionIdent = subscriptionIdent;
-    }
-
-    public String getLoginId() {
-        return loginId;
-    }
-
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
+        this.setDateModified((Date) item[index++]);
+        this.setWhoModified((String) item[index++]);
+        this.setBusinessUnit((String) item[index++]);
+        this.setApqSubscriptionRelationPk(((BigDecimal) item[index++]).longValue());
     }
 
     public String getFirstName() {
@@ -133,37 +100,5 @@ public class ApqSubscriptionInfoDTO {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public Date getDateModified() {
-        return dateModified;
-    }
-
-    public void setDateModified(Date dateModified) {
-        this.dateModified = dateModified;
-    }
-
-    public String getWhoModified() {
-        return whoModified;
-    }
-
-    public void setWhoModified(String whoModified) {
-        this.whoModified = whoModified;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-
-    public long getApqSubscriptionRelationPk() {
-        return apqSubscriptionRelationPk;
-    }
-
-    public void setApqSubscriptionRelationPk(long apqSubscriptionRelationPk) {
-        this.apqSubscriptionRelationPk = apqSubscriptionRelationPk;
     }
 }

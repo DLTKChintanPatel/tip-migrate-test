@@ -1,4 +1,4 @@
-// LINT_TAG 389BA19EB6B60BAE025468637EF5AAF33C8E086A20C7D13C7AA6BBB4E9223176
+// LINT_TAG 6E9F9D32A740A9D43D3AFBBD0107236E562A1240DF288824CE00C6C773F0EB14
 
 package com.tiptech.tipqaservices.dto;
 
@@ -6,7 +6,6 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 public class ApqSubscriptionListRequestDTO extends BaseRequestDTO{
     private Long apqsn;
-    private String loginId;
 
     public Long getApqsn() {
         return apqsn;
@@ -14,13 +13,5 @@ public class ApqSubscriptionListRequestDTO extends BaseRequestDTO{
 
     public void setApqsn(Long apqsn) {
         this.apqsn = apqsn;
-    }
-
-    public String getLoginId() {
-        return loginId;
-    }
-
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
     }
 }
