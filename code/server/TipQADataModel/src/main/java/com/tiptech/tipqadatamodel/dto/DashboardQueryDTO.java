@@ -1,4 +1,4 @@
-// LINT_TAG D771C619777A5382D8802AEF6D4774B7BC577397007DA06F3BCEB09039CCA967
+// LINT_TAG DA33C5DF13EC7DA89EE45A7C69FC49FCA017D73EE0287234BA3115D9BF37201B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,8 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     String chartType;
     Long yAxisColumn;
     Long chartPointsToPlot;
+    String xAxisLabel;
+    String yAxisLabel;
 
     private long gDashboardConfigWebPk;
     private String userType;
@@ -418,6 +420,22 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
 
     public void setLowAlertNotiTemplatePk(Long lowAlertNotiTemplatePk) {
         this.lowAlertNotiTemplatePk = lowAlertNotiTemplatePk;
+    }
+
+    public String getxAxisLabel() {
+        return xAxisLabel;
+    }
+
+    public void setxAxisLabel(String xAxisLabel) {
+        this.xAxisLabel = xAxisLabel;
+    }
+
+    public String getyAxisLabel() {
+        return yAxisLabel;
+    }
+
+    public void setyAxisLabel(String yAxisLabel) {
+        this.yAxisLabel = yAxisLabel;
     }
 
     @Override

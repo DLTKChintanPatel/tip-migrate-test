@@ -1,4 +1,4 @@
-// LINT_TAG 7090A4579B259266503E51AEB7D81424C49E7E637FA38F8BA2F612FD26175AD9
+// LINT_TAG C277F6BB02CD61CCB9D86AE68388797CB193889C7924760023D54CF164B8B9E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,8 @@ public class GDashboardChart extends DomainBase{
     private String internalDashboard;
     private String supplierDashboard;
     private Long pointsToPlot;
+    private String xLabel;
+    private String yLabel;
 
     public Long getChartId() {
         return chartId;
@@ -116,6 +118,22 @@ public class GDashboardChart extends DomainBase{
 
     public void setPointsToPlot(Long pointsToPlot) {
         this.pointsToPlot = pointsToPlot;
+    }
+
+    public String getxLabel() {
+        return xLabel;
+    }
+
+    public void setxLabel(String xLabel) {
+        this.xLabel = xLabel;
+    }
+
+    public String getyLabel() {
+        return yLabel;
+    }
+
+    public void setyLabel(String yLabel) {
+        this.yLabel = yLabel;
     }
 
     @Override
