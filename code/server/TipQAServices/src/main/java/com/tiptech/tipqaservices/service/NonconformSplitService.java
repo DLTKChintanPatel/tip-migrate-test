@@ -22,10 +22,8 @@ import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
-import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
-import com.tiptech.tipqaservices.dto.TraceableElementDTO;
+import com.tiptech.tipqaservices.dto.*;
+
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.sql.Clob;
@@ -80,6 +78,12 @@ public class NonconformSplitService {
     
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private NonconformanceService nonconformanceService;
+
+    @Autowired
+    private MemoService memoService;
 
     private class HoldStructure {
 
@@ -275,8 +279,9 @@ public class NonconformSplitService {
     }
     
     @Transactional
-    public NonconformanceGetRequestDTO splitTraceable(NonconformSplitTraceRequestDTO req) throws Exception {
-        NonconformanceGetRequestDTO response = null;
+    public NonconformSplitTraceResponseDTO splitTraceable(NonconformSplitTraceRequestDTO req) throws Exception {
+        NonconformSplitTraceResponseDTO response = new NonconformSplitTraceResponseDTO();
+        NonconformanceGetRequestDTO ncReq = null;
         List<TraceableElementDTO> splitList = req.getSplitList();
         String busUnit = req.getBusinessUnit();
 
@@ -771,17 +776,65 @@ public class NonconformSplitService {
 //            }
 //        }
         session.flush();
-        
-        response = new NonconformanceGetRequestDTO();
-        response.setNcsn(req.getNcsn());
-        response.setncnumber(ncOrig.getNcnumber());
-        response.setBusinessUnit(req.getBusinessUnit());
-        response.setLoginId(userInfo.getLoginId());
-        response.setIsNcViewOnly(false);
-        response.setSecurityGroups(userInfo.getSecurityGroups());
-        response.setSiteCode(userInfo.getRestrictSupplierSite());
-        response.setSupplierNumber(userInfo.getRestrictSupplier());
-               
+
+        //update splitToNcnumber and description message
+        if (req.isSplitFromDisposition()) {
+            NclineD nclineD = nonconformanceDAO.getNclineD(req.getNcsn(), req.getBusinessUnit(), "A", 1);
+            String message = memoService.getMemoText(new MemoRequestDTO("NC", "A", nclineD.getDispMtsn()), req.getBusinessUnit()).getText();
+            message = getDiscripancyText(message, ncNew, ncOrig);
+            long dispMtsn = memoService.saveMemo("NC", req.getBusinessUnit(), message, 0L);
+
+            if (ncNew.size() > 1) {
+                nclineD.setSplitToNcnumber("MULTIPLE");
+            } else {
+                if (nclineD.getSplitToNcnumber() == null) {
+                    nclineD.setSplitToNcnumber(ncNew.get(0).ncRec.getNcnumber());
+                } else {
+                    nclineD.setSplitToNcnumber("MULTIPLE");
+                }
+            }
+            nclineD.setDispMtsn(dispMtsn);
+            nclineD.setRevision(nclineD.getRevision() + 1);
+            nonconformanceDAO.updateNclineD(session, nclineD);
+        } else {
+            Ncline ncline = nonconformanceDAO.getNcline(req.getNcsn(), "A", req.getBusinessUnit());
+            String comment = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncline.getNclineMtsn()), req.getBusinessUnit()).getText();
+            comment = getDiscripancyText(comment, ncNew, ncOrig);
+            long mtsn = memoService.saveMemo("NC", req.getBusinessUnit(), comment, 0L);
+
+            if (ncNew.size() > 1) {
+                ncline.setSplitToNcnumber("MULTIPLE");
+            } else {
+                if (ncline.getSplitToNcnumber() == null) {
+                    ncline.setSplitToNcnumber(ncNew.get(0).ncRec.getNcnumber());
+                } else {
+                    ncline.setSplitToNcnumber("MULTIPLE");
+                }
+            }
+            ncline.setRevision(ncline.getRevision() + 1);
+            ncline.setNclineMtsn(mtsn);
+            nonconformanceDAO.writeNcLine(session, ncline, false);
+        }
+
+        ncReq = new NonconformanceGetRequestDTO();
+        ncReq.setNcsn(req.getNcsn());
+        ncReq.setncnumber(ncOrig.getNcnumber());
+        ncReq.setBusinessUnit(req.getBusinessUnit());
+        ncReq.setLoginId(userInfo.getLoginId());
+        ncReq.setIsNcViewOnly(false);
+        ncReq.setSecurityGroups(userInfo.getSecurityGroups());
+        ncReq.setSiteCode(userInfo.getRestrictSupplierSite());
+        ncReq.setSupplierNumber(userInfo.getRestrictSupplier());
+
+        response.setNonconformanceDTO(nonconformanceService.getNcRecord(ncReq));
+
+        List<Nonconform> ncNewList = new ArrayList<>();
+        for (int i = 0; i < ncNew.size(); i++) {
+            Nonconform nc = new Nonconform();
+            PropertyHelper.copyProperties(ncNew.get(i).ncRec, nc);
+            ncNewList.add(nc);
+        }
+        response.setCreatedNC(ncNewList);
         return response;
     }
     
@@ -796,8 +849,9 @@ public class NonconformSplitService {
     }
 
     @Transactional
-    public NonconformanceGetRequestDTO splitLetter(NonconformSplitLetterRequestDTO req) throws Exception {
-        NonconformanceGetRequestDTO response = null;
+    public NonconformSplitLetterResponseDTO splitLetter(NonconformSplitLetterRequestDTO req) throws Exception {
+        NonconformSplitLetterResponseDTO response = new NonconformSplitLetterResponseDTO();
+        NonconformanceGetRequestDTO ncReq = null;
         List<Ncline> splitList = req.getSplitList();
         String busUnit = req.getBusinessUnit();
 
@@ -1006,17 +1060,83 @@ public class NonconformSplitService {
         // all done.
 
         session.flush();
-        
-        response = new NonconformanceGetRequestDTO();
-        response.setNcsn(req.getNcsn());
-        response.setncnumber(ncOrig.getNcnumber());
-        response.setBusinessUnit(req.getBusinessUnit());
-        response.setLoginId(userInfo.getLoginId());
-        response.setIsNcViewOnly(false);
-        response.setSecurityGroups(userInfo.getSecurityGroups());
-        response.setSiteCode(userInfo.getRestrictSupplierSite());
-        response.setSupplierNumber(userInfo.getRestrictSupplier());
-        
+
+        //update splitToNcnumber and description message
+        if (req.isSplitFromDisposition()) {
+            NclineD nclineD = nonconformanceDAO.getNclineD(req.getNcsn(), req.getBusinessUnit(), "A", 1);
+            String message = memoService.getMemoText(new MemoRequestDTO("NC", "A", nclineD.getDispMtsn()), req.getBusinessUnit()).getText();
+            if (!message.equals("")) {
+                message += "<br>";
+            }
+            message += "This Nonconformance was split by letter at Status " + ncOrig.getNcStatus() + " into following Nonconformance:" + "<br>" + nc.getNcnumber();
+            long dispMtsn = memoService.saveMemo("NC", req.getBusinessUnit(), message, 0L);
+
+            if (nclineD.getSplitToNcnumber() == null) {
+                nclineD.setSplitToNcnumber(nc.getNcnumber());
+            } else {
+                nclineD.setSplitToNcnumber("MULTIPLE");
+            }
+
+            nclineD.setDispMtsn(dispMtsn);
+            nclineD.setRevision(nclineD.getRevision() + 1);
+            nonconformanceDAO.updateNclineD(session, nclineD);
+        } else {
+            Ncline ncline = nonconformanceDAO.getNcline(req.getNcsn(), "A", req.getBusinessUnit());
+            String comment = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncline.getNclineMtsn()), req.getBusinessUnit()).getText();
+            if (!comment.equals("")) {
+                comment += "<br>";
+            }
+            comment += "This Nonconformance was split by letter at Status " + ncOrig.getNcStatus() + " into following Nonconformance:" + "<br>" + nc.getNcnumber();
+            long mtsn = memoService.saveMemo("NC", req.getBusinessUnit(), comment, 0L);
+
+            if (ncline.getSplitToNcnumber() == null) {
+                ncline.setSplitToNcnumber(nc.getNcnumber());
+            } else {
+                ncline.setSplitToNcnumber("MULTIPLE");
+            }
+            ncline.setNclineMtsn(mtsn);
+            ncline.setRevision(ncline.getRevision() + 1);
+            nonconformanceDAO.writeNcLine(session, ncline, false);
+        }
+
+        ncReq = new NonconformanceGetRequestDTO();
+        ncReq.setNcsn(req.getNcsn());
+        ncReq.setncnumber(ncOrig.getNcnumber());
+        ncReq.setBusinessUnit(req.getBusinessUnit());
+        ncReq.setLoginId(userInfo.getLoginId());
+        ncReq.setIsNcViewOnly(false);
+        ncReq.setSecurityGroups(userInfo.getSecurityGroups());
+        ncReq.setSiteCode(userInfo.getRestrictSupplierSite());
+        ncReq.setSupplierNumber(userInfo.getRestrictSupplier());
+
+
+        response.setNonconformanceDTO(nonconformanceService.getNcRecord(ncReq));
+        response.setCreatedNC(nc);
         return response;
+    }
+
+    public String getDiscripancyText(String comment, List<HoldStructure> ncNew, Nonconform ncOrig) {
+        if (!comment.equals("")) {
+            comment += "<br>";
+        }
+
+        if (ncOrig.getNcSerials().equals("T")) {
+            comment += "This Nonconformance was split by Serial Numbers at Status " + ncOrig.getNcStatus() + " into following Nonconformance:" + "<br>";
+            for (int i = 0; i < ncNew.size(); i++) {
+                comment += ncNew.get(i).ncRec.getNcnumber();
+                if (i != ncNew.size() - 1) {
+                    comment += "/";
+                }
+            }
+        } else {
+            comment += "<br>" + "This Nonconformance was split by Lot/Date/Heat/Trace Code at Status " + ncOrig.getNcStatus() + " into following Nonconformance:" + "<br>";
+            for (int i = 0; i < ncNew.size(); i++) {
+                comment += ncNew.get(i).ncRec.getNcnumber();
+                if (i != ncNew.size() - 1) {
+                    comment += "/";
+                }
+            }
+        }
+        return comment;
     }
 }

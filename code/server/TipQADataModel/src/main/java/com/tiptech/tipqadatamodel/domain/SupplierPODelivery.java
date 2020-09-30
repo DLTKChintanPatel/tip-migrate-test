@@ -20,7 +20,7 @@ import org.apache.logging.log4j.Logger;
  *
  * @author mob
  */
-public class SupplierPODelivery {
+public class SupplierPODelivery implements Cloneable {
     
     final static Logger logger = LogManager.getLogger(SupplierPODelivery.class);
     
@@ -234,6 +234,13 @@ public class SupplierPODelivery {
 
     public void calculatePartialCredit() {
         this.partialCredit = SupplierPODelivery.calculatePartialCredit(this.qtyOrdered, this.qtyReceived, this.qtyEarly, this.qtyLate);
+    }
+
+    @Override
+    public SupplierPODelivery clone() throws CloneNotSupportedException {
+        SupplierPODelivery clonedObj = (SupplierPODelivery) super.clone();
+        clonedObj.setSiteCode(String.valueOf(this.getSiteCode()));
+        return clonedObj;
     }
 
     @Override

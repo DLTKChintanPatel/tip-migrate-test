@@ -1,4 +1,4 @@
-// LINT_TAG 1D6AC381AEA746CB4780282049B4559AF40EC142E5208E6C216F309800BC2B96
+// LINT_TAG 3FCDC5216D96CF15C1E4947F5AAED0DDA0C3D06A9A6339284A38BFFEAEAEE2B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.TmPersonnelJobListDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.TmSkillsReportRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
@@ -39,6 +40,7 @@ import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.PersonnelIdWithExpiredSkillRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelToSkillRelationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelToSkillRelationSaveUpdateDelRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SkillLevelHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.SkillRelationListByPersonnelCommonRequestDTO;
 import com.tiptech.tipqaservices.dto.TmCourseTemplateResponseDTO;
@@ -54,10 +56,16 @@ import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsResponseDTO;
+import com.tiptech.tipqaservices.service.TrainingManagementReportService;
 import com.tiptech.tipqaservices.service.TrainingManagementService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -75,6 +83,9 @@ public class TrainingManagementController {
     
     @Autowired
     private TrainingManagementService trainingManagementService;
+
+    @Autowired
+    private TrainingManagementReportService trainingManagementReportService;
     
     @RequestMapping(value = "/tm/getTmSkillLevelQueryResult", method = RequestMethod.PUT)
     public @ResponseBody
@@ -605,6 +616,62 @@ public class TrainingManagementController {
             logger.error(e.getMessage(), e);
             response = new SkillLevelListByLoginIdResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tm/skillsExpiration", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getSkillsExpirationReport(@RequestBody TmSkillsReportRequestDTO request) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if(request != null && request.validate()) {
+                ReportResponseDTO attachment = trainingManagementReportService.generateSkillsExpirationReport(request);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tm/skillLevelByPersonnel", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getSkillsLevelByPersonnelReport(@RequestBody TmSkillsReportRequestDTO request) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if(request != null && request.validate()) {
+                ReportResponseDTO attachment = trainingManagementReportService.generateSkillLevelByPersonnelReport(request);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }

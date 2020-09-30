@@ -16,6 +16,7 @@ public class NonconformSplitLetterRequestDTO extends RequestDTO {
     private long ncsn;
     private String businessUnit;
     private List<Ncline> splitList;
+    private boolean splitFromDisposition;
     
     public NonconformSplitLetterRequestDTO() {}
 
@@ -42,7 +43,15 @@ public class NonconformSplitLetterRequestDTO extends RequestDTO {
     public void setSplitList(List<Ncline> splitList) {
         this.splitList = splitList;
     }
-    
+
+    public boolean isSplitFromDisposition() {
+        return splitFromDisposition;
+    }
+
+    public void setSplitFromDisposition(boolean splitFromDisposition) {
+        this.splitFromDisposition = splitFromDisposition;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;

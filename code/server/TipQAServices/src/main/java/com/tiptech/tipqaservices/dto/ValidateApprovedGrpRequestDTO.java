@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
  */
 public class ValidateApprovedGrpRequestDTO {
     private String loginid;
+    private boolean samlUser;
     private String responsibleForAppr;
     private String businessUnit;
     private String passwd;
@@ -22,6 +23,14 @@ public class ValidateApprovedGrpRequestDTO {
 
     public void setLoginid(String loginid) {
         this.loginid = loginid;
+    }
+
+    public boolean isSamlUser() {
+        return samlUser;
+    }
+
+    public void setSamlUser(boolean samlUser) {
+        this.samlUser = samlUser;
     }
 
     public String getBusinessUnit() {
@@ -85,7 +94,7 @@ public class ValidateApprovedGrpRequestDTO {
 
     @Override
     public String toString() {
-        return "ValidateApprovedGrpRequestDTO{" + "loginid=" + loginid + ", responsibleForAppr=" + responsibleForAppr + ", businessUnit=" + businessUnit + ", passwd=" + passwd + ", userChanged=" + userChanged + ", moduleName=" + moduleName + '}';
+        return "ValidateApprovedGrpRequestDTO{" + "loginid=" + loginid + ", samlUser=" + samlUser +", responsibleForAppr=" + responsibleForAppr + ", businessUnit=" + businessUnit + ", passwd=" + passwd + ", userChanged=" + userChanged + ", moduleName=" + moduleName + '}';
     }
     
     

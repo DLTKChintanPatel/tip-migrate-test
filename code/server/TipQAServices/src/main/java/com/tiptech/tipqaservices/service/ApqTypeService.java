@@ -1,4 +1,4 @@
-// LINT_TAG FA6E047FDC52CF316E3D3AF1903E6B58043ED1B3D89B9048334A4E357F0E3FFA
+// LINT_TAG 2A764612F50677F40DCFEA92954999BABBA81D011AD6C03ABEE06E2C6CAFE91
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -8,7 +8,6 @@ import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
-import com.tiptech.tipqadatamodel.dto.ApqProcessReportListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqProcessReportTypeRelSaveUpdateRequestDTO;
@@ -183,12 +182,6 @@ public class ApqTypeService {
         } else {
             apqTypeDAO.deleteObject(apqApprovals);
         }
-        return response;
-    }
-
-    public ApqProcessReportListResponseDTO getApqProcessReportList(BaseRequestDTO request) {
-        ApqProcessReportListResponseDTO response = new ApqProcessReportListResponseDTO();
-        response.setApqReportTypeList(apqTypeDAO.getApqProcessReportList(request.getBusinessUnit()));
         return response;
     }
 

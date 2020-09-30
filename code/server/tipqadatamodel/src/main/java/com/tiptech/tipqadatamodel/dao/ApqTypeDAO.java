@@ -1,8 +1,7 @@
-// LINT_TAG 7C988126DBF83D25B013761FB9635017A14177A7AA3CBDC37B225550F04A88E8
+// LINT_TAG 52A9EDC6448414016A2B92A77A8F977A17FAA7E7502CB268976668E8535AD1B4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
-import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
@@ -161,12 +160,6 @@ public class ApqTypeDAO extends BaseDAO {
             queryResponse = queryList.get(0);
         }
         return queryResponse == null ? null : new ApqTypeApprGroupRelDTO(queryResponse);
-    }
-
-    public List<ApqProcessReport> getApqProcessReportList(String businessUnit) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        return queryList(ApqProcessReport.class, conditions);
     }
 
     public List<ApqTypeRptTypeRel> getApqTypeReportTypeRelList(String apqType, List<String> businessUnitList) {
