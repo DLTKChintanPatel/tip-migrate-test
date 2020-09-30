@@ -1,4 +1,4 @@
-// LINT_TAG 59EBC137E443C66462EC6BC8759F6A5C8A51FD688785C9F7C97EB29C3B8D683A
+// LINT_TAG B349FCFF559C7530A24023D37DB7F38D9C8EBAE2250C1AFB577F57D6946FC454
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
+import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductStd;
@@ -3066,7 +3067,7 @@ public class NotificationTemplateService {
         EmailResponseDTO emailResponse = new EmailResponseDTO();
         String templateDescription = snSetup.getNotifyTemplate() == null ? "Default" : snSetup.getNotifyTemplate();
 
-        TEmailOptions emailOptions = getEmailOptions(session, oldSnUpperLevel);
+        TEmailOptions emailOptions = getEmailOptions(session, oldSnUpperLevel.getBusinessUnit());
 
         GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
                 templateDescription, "SN", businessUnits);
@@ -3219,16 +3220,6 @@ public class NotificationTemplateService {
         return lowerConfigurationStringified;
     }
 
-    public TEmailOptions getEmailOptions(org.hibernate.Session session, SnUpperLevel oldSnUpperLevel) throws Exception {
-        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, oldSnUpperLevel.getBusinessUnit(), "CRONS", "EMAIL",
-                "CRONS");
-        TEmailOptions emailOptions = new TEmailOptions();
-        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
-            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
-        }
-        return emailOptions;
-    }
-
     public AcIds getEmailReeceiver(SnUpperLevel oldSnUpperLevel, List<String> businessUnits,
                                    Map<String, String> emailByLogin, Map<String, String> nameByLogin,
                                    Set<String> primaryLogins, AcIdsBum currentUser) {
@@ -3352,6 +3343,354 @@ public class NotificationTemplateService {
         text = text.replace("<Trend Name>", trendName);
         text = text.replace("<Limit>", trendLimit.toString());
         text = text.replace("<Value>", value.toString());
+        return text;
+    }
+
+    @Transactional
+    public EmailResponseDTO writeEmailRecordForApqEscalation(ApqRecord apqRecord, String templateDescription, String comments,
+                                                             boolean isTaskAssignee, String taskAssignedTo, String taskCode,
+                                                             String taskDescription) throws Exception {
+
+        boolean isEmailSent = false;
+        EmailResponseDTO emailResponse = new EmailResponseDTO();
+        emailResponse.setSentSuccess(false);
+        AcIds acIds = null;
+        String toId = "";
+
+        if (!StringHelper.isNullorEmpty(apqRecord.getLastEscLoginid())) {
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(apqRecord.getLastEscLoginid(), apqRecord.getBusinessUnit());
+            if (acIdsBums != null) {
+                toId = acIdsBums.getSupervisor();
+            }
+        } else {
+            toId = apqRecord.getApqWhoResp();
+        }
+
+        org.hibernate.Session session = sessionFactory.getCurrentSession();
+        if (!StringHelper.isNullorEmpty(toId)) {
+            isEmailSent = writeEmailRecordForApq(session, apqRecord, templateDescription, comments,
+                    toId, null, true, false,
+                    isTaskAssignee, taskAssignedTo, taskCode, taskDescription);
+        } else {
+            emailResponse.setSupervisorNotFound(true);
+        }
+        if(!StringHelper.isNullorEmpty(toId) && !TipUtils.isApprovalGroup(toId)) {
+            acIds = businessUnitDAO.getAcIds(session, toId);
+        }
+        if (isEmailSent) {
+            emailResponse.setLastSuccessfulSentId(acIds);
+            emailResponse.setSentSuccess(true);
+        }
+
+        return emailResponse;
+    }
+
+    @Transactional
+    public boolean writeEmailRecordForApq(ApqRecord apqRecord, String templateDescription, String comments,
+                                          String toId, String ccLoginId, boolean escalation, boolean isProcessing,
+                                          boolean isTaskAssignee, String taskAssignedTo, String taskCode, String taskDescription) {
+        boolean res = false;
+        Transaction tx = null;
+        try (org.hibernate.Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            res = writeEmailRecordForApq(session, apqRecord, templateDescription, comments,
+                    toId, ccLoginId, escalation, isProcessing,
+                    isTaskAssignee, taskAssignedTo, taskCode, taskDescription);
+
+            tx.commit();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return res;
+    }
+
+    private TEmailOptions getEmailOptions(org.hibernate.Session session, String businessUnit) throws Exception {
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, businessUnit, "CRONS", "EMAIL",
+                "CRONS");
+        TEmailOptions emailOptions = new TEmailOptions();
+        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+        }
+        return emailOptions;
+    }
+
+    private boolean shouldAcIdReceiveEmail(AcIds acIds, String receiveEmailForModule) {
+        return acIds != null && StringUtils.isNotEmpty(acIds.getEmail()) && "T".equals(receiveEmailForModule);
+    }
+
+    private String processRecipientIdForEmail(org.hibernate.Session session, String recipientId, String businessUnit, Map<String, String> emailByLogin,
+                                              Map<String, String> nameByLogin,
+                                              Set<String> primaryLogins,
+                                              Set<String> ccLogins,
+                                              MODULE_NAME moduleName,
+                                              boolean forCC) {
+        String rtype = "U";
+        if (TipUtils.isApprovalGroup(recipientId)) {
+            approvalGroupLogins(session, recipientId, businessUnit, primaryLogins, ccLogins, emailByLogin,
+                    nameByLogin, 0, forCC, moduleName);
+            rtype = "G";
+        } else {
+            AcIds acIds = businessUnitDAO.getAcIds(session, recipientId);
+            if (shouldAcIdReceiveEmail(acIds, "T")) {
+                if (forCC) {
+                    ccLogins.add(recipientId);
+                } else {
+                    primaryLogins.add(recipientId);
+                }
+                emailByLogin.put(recipientId, acIds.getEmail());
+                String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+                nameByLogin.put(recipientId, fullName);
+            }
+        }
+        return rtype;
+    }
+
+    public boolean writeEmailRecordForApq(org.hibernate.Session session, ApqRecord apqRecord, String templateDescription, String comments,
+                                          String toId, String ccLoginId, boolean escalation, boolean isProcessing,
+                                          boolean isTaskAssignee, String taskAssignedTo, String taskCode, String taskDescription) throws Exception {
+        boolean result = false;
+        if (apqRecord != null) {
+            if (templateDescription == null || templateDescription.isEmpty()) {
+                templateDescription = escalation ? "Default APQ Escalation Template" : "Default APQ Notification Template";
+            }
+            TEmailOptions emailOptions = this.getEmailOptions(session, apqRecord.getBusinessUnit());
+
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(apqRecord.getBusinessUnit());
+
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                    templateDescription, "APQ", businessUnitList);
+            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+            if (notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+            } else {
+                notificationTemplate = null;
+            }
+
+            Map<String, String> emailByLogin = new HashMap<>();
+            Map<String, String> nameByLogin = new HashMap<>();
+            Set<String> primaryLogins = new HashSet<>();
+            Set<String> ccLogins = new HashSet<>();
+
+            if (StringUtils.isEmpty(toId)) {
+                toId = apqRecord.getApqWhoResp();
+            }
+            String rtype = processRecipientIdForEmail(session, toId, apqRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.APQ, false);
+            if ("U".equals(rtype) && escalation && !updateCCForEscalation(session, ccLogins, !isTaskAssignee ? apqRecord.getApqWhoResp() : taskAssignedTo,
+                    toId, apqRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.APQ)) {
+                return true;
+            }
+
+            if (!toId.equals(apqRecord.getApqWhoResp()) && !escalation && !isTaskAssignee) {
+                toId = apqRecord.getApqWhoResp();
+                rtype = processRecipientIdForEmail(session, toId, apqRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.APQ, false);
+            }
+
+            if (StringUtils.isNotEmpty(ccLoginId)) {
+                processRecipientIdForEmail(session, ccLoginId, apqRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.APQ, true);
+            }
+
+            ccLogins.removeAll(primaryLogins);
+
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
+
+            String sep = System.lineSeparator();
+
+            if (isTaskAssignee) {
+                notificationTemplate.setContentText(
+                        notificationTemplate.getContentText() + sep + sep + "<b style='color: red;'>Note: You are receiving this " +
+                                "email because one or more tasks have been assigned to you. Please review the document for further details.<b>");
+            }
+
+            result = sendApqEmail(session, notificationTemplate, templateDescription,
+                    escalation, apqRecord, emailOptions, rtype,
+                    comments, primaryLogins, ccLogins, emailByLogin,
+                    taskCode, taskDescription);
+//           TODO: Subscription part will be covered under TWJ-1840
+
+//            if (!escalation && isProcessing) {
+//                GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
+//                if (notificationTemplateDb != null) {
+//                    BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
+//                } else {
+//                    subscriberNotificationTemplate = null;
+//                }
+//
+//                subscriberNotificationTemplate.setContentText(
+//                        subscriberNotificationTemplate.getContentText() + sep + sep + "Note: You are receiving this " +
+//                                "message as part of the subscription.");
+//                Set<String> subscriberLogins = new HashSet<>();
+//                Map<String, String> subscriberEmailByLogin = new HashMap<>();
+//                Map<String, String> subscriberNameByLogin = new HashMap<>();
+//                getCaSubscriptions(caRecord.getCasn(), caRecord.getBusinessUnit(), subscriberLogins,
+//                        subscriberEmailByLogin, subscriberNameByLogin);
+//                subscriberLogins.removeAll(primaryLogins);
+//                subscriberLogins.remove(userLogin);
+//                result &= sendApqEmail(subscriberNotificationTemplate, templateDescription, escalation, caRecord,
+//                        emailOptions, rtype, comments, subscriberLogins, new HashSet<>(), subscriberEmailByLogin,
+//                        subscriberNameByLogin);
+//            }
+        }
+        session.flush();
+        return result;
+    }
+
+    private boolean sendApqEmail(org.hibernate.Session session, GNotificationTemplate notificationTemplate, String templateDescription,
+                                 boolean escalation, ApqRecord apqRecord, TEmailOptions emailOptions, String rtype,
+                                 String comments, Set<String> primaryLogins, Set<String> ccLogins,
+                                 Map<String, String> emailByLogin, String taskCode, String taskDescription){
+        if (!primaryLogins.isEmpty()) {
+            //Format assigned to
+            String formattedWhoResp = "";
+            Set<String> assignedToLogin = new HashSet<>();
+            Map<String, String> assignedToEmailByLogin = new HashMap<>();
+            Map<String, String> assignedNameByLogin = new HashMap<>();
+            processRecipientIdForEmail(session, apqRecord.getApqWhoResp(), apqRecord.getBusinessUnit(),
+                    assignedToEmailByLogin, assignedToEmailByLogin,
+                    new HashSet<>(), new HashSet<>(),
+                    MODULE_NAME.APQ, false);
+            formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
+            //Format assigned to ends
+
+            populateTemplateFieldsForApq(notificationTemplate, apqRecord, comments, emailOptions, formattedWhoResp, taskCode, taskDescription);
+
+            return sendCommonRecordEmail(notificationTemplate, templateDescription,
+                    primaryLogins, ccLogins, emailByLogin,
+                    "Adv. Product Quality", apqRecord.getApqWhoResp(), rtype, apqRecord.getApqnumber(),
+                    emailOptions, escalation);
+        } else {
+            return true;
+        }
+    }
+
+    private boolean sendCommonRecordEmail(GNotificationTemplate notificationTemplate, String templateDescription,
+                                          Set<String> primaryLogins, Set<String> ccLogins,
+                                          Map<String, String> emailByLogin,
+                                          String recordType, String whoResp, String recipientType, String moduleNumber,
+                                          TEmailOptions emailOptions, boolean escalation) {
+
+        String sep = System.lineSeparator();
+        String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
+        if (primlog.length() > 200) {
+            primlog = primlog.substring(0, 197) + "...";
+        }
+        String cclog = StringHelper.getConcatenatedString(new ArrayList<String>(ccLogins), sep);
+        if (cclog.length() > 1000) {
+            cclog = cclog.substring(0, 997) + "...";
+        }
+
+        List<String> toEmails = primaryLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
+        List<String> ccEmails = ccLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
+        final int limit = 255;
+        StringBuilder sb1 = new StringBuilder(limit);
+        StringBuilder sb2 = new StringBuilder(limit);
+        boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+
+        String toEmails1 = sb1.toString();
+        String toEmails2 = sb2.toString();
+
+        sb1.setLength(0);
+        sb2.setLength(0);
+        boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+
+        String ccEmails1 = sb1.toString();
+        String ccEmails2 = sb2.toString();
+
+        Date today = dateUtils.getCurrentDBDate();
+
+        GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, whoResp, recipientType, primlog,
+                cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
+
+        sendEmailAndInsertLogEmail(emailMsg,
+                today,
+                getEmailErrorTextHeader(templateDescription, recordType, moduleNumber, whoResp),
+                getEmailSuccessfulMessage(templateDescription, recordType, moduleNumber, whoResp),
+                emailOptions);
+
+        return allFit && allFitCc;
+    }
+
+    public void populateTemplateFieldsForApq(GNotificationTemplate template, ApqRecord apqRecord, String comments,
+                                             TEmailOptions emailOptions, String formattedWhoResp, String taskCode, String taskDescription) {
+
+        template.setContentText(populateFieldsForApq(template.getContentText(), apqRecord, false, comments, emailOptions,
+                formattedWhoResp, taskCode, taskDescription));
+        template.setSubject(populateFieldsForApq(template.getSubject(), apqRecord, true, comments, emailOptions,
+                formattedWhoResp, taskCode, taskDescription));
+        // to handle default notifications
+        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(emailOptions.smtpUserName);
+        }
+    }
+
+    public String populateFieldsForApq(String text, ApqRecord apqRecord, boolean forSubject, String comments,
+                                       TEmailOptions emailOptions, String formattedWhoResp, String taskCode, String taskDescription) {
+
+//        if (text.contains(generateKeyForFields("Record Link"))) {
+//            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
+//                String recordLink = " <baseUrl>?state=app.correctiveaction" +
+//                        ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
+//                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+//                recordLink = recordLink.replace("<apqsn>", String.valueOf(apqRecord.getApqsn()));
+//                recordLink = recordLink.replace("<businessUnit>", apqRecord.getBusinessUnit());
+//                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+//            } else {
+//                text = text.replace(generateKeyForFields("Record Link"), "");
+//            }
+//        }
+        text = text.replace(generateKeyForFields("APQ Number"), apqRecord.getApqnumber());
+        text = text.replace(generateKeyForFields("APQ Type"), apqRecord.getApqType());
+        text = text.replace(generateKeyForFields("APQ Status"), apqRecord.getApqStatus());
+        text = text.replace(generateKeyForFields("Date Created"),
+                sanitizeString(getDateString(apqRecord.getApqDateCreat())));
+        text = text.replace(generateKeyForFields("Supplier Number"), sanitizeString(apqRecord.getApqSupplier()));
+        String supplierName = "";
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(apqRecord.getBusinessUnit());
+        GVendor vendor = supplierDAO.getSupplier(apqRecord.getApqSupplier(), apqRecord.getBusinessUnit(),
+                businessUnit.getParentBu());
+        if (vendor != null) {
+            supplierName = vendor.getVName();
+        }
+        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(supplierName));
+        text = text.replace(generateKeyForFields("Part Number"), sanitizeString(apqRecord.getApqPn()));
+        text = text.replace(generateKeyForFields("PO Number"), sanitizeString(apqRecord.getApqPo()));
+        text = text.replace(generateKeyForFields("Project"), sanitizeString(apqRecord.getApqProject()));
+        text = text.replace(generateKeyForFields("Owner"), sanitizeString(apqRecord.getOwner()));
+        text = text.replace(generateKeyForFields("Date Due"), getDateString(apqRecord.getDueDate()));
+        text = text.replace(generateKeyForFields("Date Extended"), getDateString(apqRecord.getApqExtension()));
+        text = text.replace(generateKeyForFields("Date Modified"), getDateString(apqRecord.getDateModified()));
+        text = text.replace(generateKeyForFields("Who Modified"), sanitizeString(apqRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields("Who Modified Details"), getLoginIdDetailsString(apqRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields("APQ Who Resp"), sanitizeString(apqRecord.getApqWhoResp()));
+        text = text.replace(generateKeyForFields("APQ Who Resp Details"), getLoginIdDetailsString(apqRecord.getApqWhoResp()));
+        text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskCode));
+        text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskDescription));
+//        text = text.replace(generateKeyForFields("Task Due Date"), getDateString()); //TODO:
+
+        text = text.replace(generateKeyForFields("Business Unit"), sanitizeString(apqRecord.getBusinessUnit()));
+        text = text.replace(generateKeyForFields("APQ Summary"), sanitizeString(apqRecord.getApqSummary()));
+        text = text.replace(generateKeyForFields("DATE_MODIFIED"), getDateString(apqRecord.getDateModified()));
+
+
+        if (!forSubject) {
+            // Extra fields to support default Notifications
+            text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
+            if (StringHelper.isNullorEmpty(comments)) {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
+            } else {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
+            }
+        }
         return text;
     }
 }

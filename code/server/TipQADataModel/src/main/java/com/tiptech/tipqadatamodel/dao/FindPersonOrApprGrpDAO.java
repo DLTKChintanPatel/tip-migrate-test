@@ -1,4 +1,4 @@
-// LINT_TAG A37C66F67B801E79B82949CC06BB955133AAA1CE42A547542FFD2A350D16B65C
+// LINT_TAG 5FDF7A302E2E7E9FA61CDC8AF46CF78D4DA373C7FA5CE652C8EC2FA99F54FE29
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -6,15 +6,17 @@ import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.FindApprGrpResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPersonResponseDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 @Repository(value = "FindPersonOrApprGrpDAO")
 @Transactional
@@ -178,7 +180,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = :APPLIES_TO_MODULE) ");
         sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT = :BUSINESS_UNIT) ");
 
-        if (receiveEmail && !isNullorEmpty(module)) {
+        if (receiveEmail && !isNullorEmpty(module) && !"APQ".equals(module)) {
             sql.append(" AND (AC_IDS.RECEIVE_").append(module).append("_EMAIL = 'T') ");
         }
 
