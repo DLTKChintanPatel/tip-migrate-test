@@ -487,7 +487,6 @@ public class LookupService {
         }
         gItemMasterList = exportLicenseSvc.filterExportUnrestricted(expitems);
         for (GItemMaster item : gItemMasterList) {
-            System.out.println("part number: " + item.getPartNumber());
             item.setItemBuyBoolean(simpleStringToBoolean(item.getItemBuy()));
             item.setItemMakeBoolean(simpleStringToBoolean(item.getItemMake()));
             item.setInspRequiredBoolean(simpleStringToBoolean(item.getInspRequired()));
