@@ -1,4 +1,4 @@
-// LINT_TAG 20FEF2EE4B718564E40EDCFBBDD2397D4BED0D332D8096472E0BD32C370A8A57
+// LINT_TAG FEAB95BFA03AE5DE1642999339587DE8A5A344F316474F1EAAA67DFE61539807
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -1520,7 +1520,9 @@ public class TrainingManagementDAO extends BaseDAO {
             reportResponseDto.setLoginId((String) queryRecord[index++]);
             reportResponseDto.setDateExpires((Date) queryRecord[index++]);
             reportResponseDto.setDateExtended((Date) queryRecord[index++]);
-            reportResponseDto.setName((String) queryRecord[index++]);
+            reportResponseDto.setName((String) queryRecord[index] + " "+ (String) queryRecord[index+1]);
+            index++;
+            index++;
             reportResponseDto.setPersonnelId((String) queryRecord[index++]);
             reportResponseDto.setInspectionStamp((String) queryRecord[index++]);
             reportResponseDto.setDepartment((String) queryRecord[index++]);
@@ -1533,43 +1535,43 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public String getSkillsExpirationReportSql(TmSkillsReportRequestDTO request) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append(" SELECT G_SKILLS_TO_EMP.SKILL_LEVEL, G_SKILLS_TO_EMP.LOGINID,G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES, \n");
-        sql.append(" G_SKILLS_TO_EMP.DATE_EXTENDED,  TM_PERSONNEL.FIRSTNAME+ ' ' +TM_PERSONNEL.LASTNAME As\n ");
-        sql.append(" FULLNAME, TM_PERSONNEL.PERSONNEL_ID, TM_PERSONNEL.INSP_STAMP_ID,\n ");
-        sql.append(" TM_PERSONNEL_BUM.DEPT_NUM, TM_PERSONNEL_BUM.SUPERVISOR, %groupByField% as \n");
-        sql.append(" Group_Field FROM G_SKILLS_TO_EMP LEFT JOIN TM_PERSONNEL ON \n");
-        sql.append(" (G_SKILLS_TO_EMP.PISN=TM_PERSONNEL.PISN) LEFT JOIN TM_PERSONNEL_BUM ON \n");
-        sql.append(" (TM_PERSONNEL.PISN=TM_PERSONNEL_BUM.PISN) LEFT JOIN G_INSP_SKILL_LEVEL ON \n");
-        sql.append(" (G_SKILLS_TO_EMP.SKILL_LEVEL=G_INSP_SKILL_LEVEL.SKILL_LEVEL) AND \n");
-        sql.append(" (G_SKILLS_TO_EMP.BUSINESS_UNIT=G_INSP_SKILL_LEVEL.BUSINESS_UNIT) WHERE \n");
-        sql.append(" (G_SKILLS_TO_EMP.R_STATUS = 'A') AND (TM_PERSONNEL.R_STATUS = 'A') AND \n");
-        sql.append(" (G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit) AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit) \n");
-        sql.append(" AND ((G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES >= :dateSkillExpiresFrom) AND \n");
-        sql.append(" (G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES < :dateSkillExpiresTo)) \n");
+        sql.append(" SELECT G_SKILLS_TO_EMP.SKILL_LEVEL, G_SKILLS_TO_EMP.LOGINID,G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES, ");
+        sql.append(" G_SKILLS_TO_EMP.DATE_EXTENDED,  TM_PERSONNEL.FIRSTNAME, TM_PERSONNEL.LASTNAME, ");
+        sql.append(" TM_PERSONNEL.PERSONNEL_ID, TM_PERSONNEL.INSP_STAMP_ID, ");
+        sql.append(" TM_PERSONNEL_BUM.DEPT_NUM, TM_PERSONNEL_BUM.SUPERVISOR, %groupByField% as ");
+        sql.append(" Group_Field FROM G_SKILLS_TO_EMP LEFT JOIN TM_PERSONNEL ON ");
+        sql.append(" (G_SKILLS_TO_EMP.PISN=TM_PERSONNEL.PISN) LEFT JOIN TM_PERSONNEL_BUM ON ");
+        sql.append(" (TM_PERSONNEL.PISN=TM_PERSONNEL_BUM.PISN) LEFT JOIN G_INSP_SKILL_LEVEL ON ");
+        sql.append(" (G_SKILLS_TO_EMP.SKILL_LEVEL=G_INSP_SKILL_LEVEL.SKILL_LEVEL) AND ");
+        sql.append(" (G_SKILLS_TO_EMP.BUSINESS_UNIT=G_INSP_SKILL_LEVEL.BUSINESS_UNIT) WHERE ");
+        sql.append(" (G_SKILLS_TO_EMP.R_STATUS = 'A') AND (TM_PERSONNEL.R_STATUS = 'A') AND ");
+        sql.append(" (G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit) AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit) ");
+        sql.append(" AND ((G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES >= :dateSkillExpiresFrom) AND ");
+        sql.append(" (G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES < :dateSkillExpiresTo)) ");
 
         if(!isNullorEmpty(request.getLoginId())) {
-            sql.append(" AND (G_SKILLS_TO_EMP.LOGINID = :loginId) \n");
+            sql.append(" AND (G_SKILLS_TO_EMP.LOGINID = :loginId) ");
         }
         if(!isNullorEmpty(request.getPersonnelId())) {
-            sql.append(" AND (TM_PERSONNEL.PERSONNEL_ID = :personnelId) \n");
+            sql.append(" AND (TM_PERSONNEL.PERSONNEL_ID = :personnelId) ");
         }
         if(!isNullorEmpty(request.getFirstName())) {
-            sql.append(" AND (TM_PERSONNEL.FIRSTNAME = :firstName) \n");
+            sql.append(" AND (TM_PERSONNEL.FIRSTNAME = :firstName) ");
         }
         if(!isNullorEmpty(request.getLastName())) {
-            sql.append("  AND (TM_PERSONNEL.LASTNAME = :lastName ) \n");
+            sql.append("  AND (TM_PERSONNEL.LASTNAME = :lastName ) ");
         }
         if(!isNullorEmpty(request.getDepartmentNumber())) {
-            sql.append(" AND (TM_PERSONNEL_BUM.DEPT_NUM = :deptNumber) \n");
+            sql.append(" AND (TM_PERSONNEL_BUM.DEPT_NUM = :deptNumber) ");
         }
         if(!isNullorEmpty(request.getSupervisor())) {
-            sql.append(" AND (TM_PERSONNEL_BUM.SUPERVISOR = :supervisor) \n");
+            sql.append(" AND (TM_PERSONNEL_BUM.SUPERVISOR = :supervisor) ");
         }
         if(!isNullorEmpty(request.getSkillLevel())) {
-            sql.append(" AND (G_SKILLS_TO_EMP.SKILL_LEVEL = :skillLevel) \n");
+            sql.append(" AND (G_SKILLS_TO_EMP.SKILL_LEVEL = :skillLevel) ");
         }
         if(request.getDateExtendedFrom() != null && request.getDateExtendedTo() != null) {
-            sql.append(" AND ((G_SKILLS_TO_EMP.DATE_EXTENDED >= :dateExtendedFrom) AND (G_SKILLS_TO_EMP.DATE_EXTENDED < :dateExtendedTo)) \n");
+            sql.append(" AND ((G_SKILLS_TO_EMP.DATE_EXTENDED >= :dateExtendedFrom) AND (G_SKILLS_TO_EMP.DATE_EXTENDED < :dateExtendedTo)) ");
         }
         sql.append(" Order by %groupByField% , G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES ");
         String groupByField = getGroupByMapForSkillExpirationReport(request.getGroupBy()).get("field");
@@ -1672,19 +1674,19 @@ public class TrainingManagementDAO extends BaseDAO {
             sql.append(" AND AC_IDS.PERSONNEL_ID = :personnelId ");
         }
         if(!isNullorEmpty(request.getFirstName())) {
-            sql.append(" AND (AC_IDS.FIRSTNAME = :firstName) \n");
+            sql.append(" AND (AC_IDS.FIRSTNAME = :firstName) ");
         }
         if(!isNullorEmpty(request.getLastName())) {
-            sql.append(" AND (AC_IDS.LASTNAME = :lastName ) \n");
+            sql.append(" AND (AC_IDS.LASTNAME = :lastName ) ");
         }
         if(!isNullorEmpty(request.getDepartmentNumber())) {
-            sql.append(" AND (AC_IDS_BUM.DEPT_NUM = :deptNumber) \n");
+            sql.append(" AND (AC_IDS_BUM.DEPT_NUM = :deptNumber) ");
         }
         if(!isNullorEmpty(request.getSupervisor())) {
-            sql.append(" AND (AC_IDS_BUM.SUPERVISOR = :supervisor) \n");
+            sql.append(" AND (AC_IDS_BUM.SUPERVISOR = :supervisor) ");
         }
         if(!isNullorEmpty(request.getSkillLevel())) {
-            sql.append(" AND (G_SKILLS_TO_EMP.SKILL_LEVEL = :skillLevel) \n");
+            sql.append(" AND (G_SKILLS_TO_EMP.SKILL_LEVEL = :skillLevel) ");
         }
         sql.append(" UNION ");
         sql.append(" SELECT G_SKILLS_TO_EMP.SKILL_LEVEL , G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED,  ");
