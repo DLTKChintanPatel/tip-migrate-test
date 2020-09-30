@@ -14,6 +14,7 @@ import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeApprGroupRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTypeHistResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeSaveOrUpdateRequestDTO;
@@ -240,6 +241,22 @@ public class ApqTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/getApqTypeHist", method = RequestMethod.PUT)
+    public ApqTypeHistResponseDTO getApqTypeHist(@RequestBody ApqTypeRequestDTO request) {
+        ApqTypeHistResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = apqTypeService.getApqTypeHist(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqTypeHistResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

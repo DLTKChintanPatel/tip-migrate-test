@@ -8,6 +8,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AmCustomData;
+import com.tiptech.tipqadatamodel.domain.ApqCustomData;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
@@ -1553,6 +1554,52 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         SrCustomData result = (SrCustomData) cr.uniqueResult();
+        return result;
+    }
+
+    public List<ApqCustomData> getApqCustomElementsData(long apqsn, String screenName, List<Long> elementIdList, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.*\n" +
+                "FROM APQ_CUSTOM_DATA A\n" +
+                "LEFT JOIN APQ_CUSTOM_DATA B\n" +
+                "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
+                "AND A.APQSN = B.APQSN\n" +
+                "AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
+                "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
+                "AND A.REVISION < B.REVISION\n" +
+                "WHERE B.REVISION IS NULL\n" +
+                "AND A.ELEMENT_ID IN (:elementIdList)\n" +
+                "AND A.APQSN = :apqsn \n" +
+                "AND A.BUSINESS_UNIT = :businessUnit \n" +
+                "AND (A.SCREEN_NAME = :screenName)\n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(ApqCustomData.class);
+        query.setParameter("apqsn", apqsn);
+        query.setParameter("screenName", screenName);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("elementIdList", elementIdList);
+        List<ApqCustomData> result = query.list();
+        return result;
+    }
+
+    public ApqCustomData getAlreadyApqSavedDataForElement(long elementId, long apqsn, String screenName, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(ApqCustomData.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
+        maxRevisionQuery.add(Restrictions.eq("apqsn", apqsn));
+        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(ApqCustomData.class);
+        cr.add(Restrictions.eq("elementId", elementId));
+        cr.add(Restrictions.eq("apqsn", apqsn));
+        cr.add(Restrictions.eq("screenName", screenName));
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        ApqCustomData result = (ApqCustomData) cr.uniqueResult();
         return result;
     }
 }

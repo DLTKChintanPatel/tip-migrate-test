@@ -1,20 +1,13 @@
-// LINT_TAG 80E906263440F2A2196C809561DE7CFECFA8DFB9146AB319F0E6879F277FDCC
+// LINT_TAG 896AB18820D946FD69ADF20A412A4B833033833D352839725F6CA131DFBAF0C4
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.ApqRecord;
+import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 public class ApqCreateOrUpdateResponseDTO extends BaseDTO {
-    private ApqRecord apqRecord;
+    private AdvProductQualityResponseDTO apqData;
     private boolean validationFailed;
-
-    public ApqRecord getApqRecord() {
-        return apqRecord;
-    }
-
-    public void setApqRecord(ApqRecord apqRecord) {
-        this.apqRecord = apqRecord;
-    }
+    private ApqListResultDTO apqListRow;
 
     public boolean isValidationFailed() {
         return validationFailed;
@@ -22,5 +15,21 @@ public class ApqCreateOrUpdateResponseDTO extends BaseDTO {
 
     public void setValidationFailed(boolean validationFailed) {
         this.validationFailed = validationFailed;
+    }
+
+    public ApqListResultDTO getApqListRow() {
+        return apqListRow;
+    }
+
+    public void setApqListRow(ApqListResultDTO apqListRow) {
+        this.apqListRow = apqListRow;
+    }
+
+    public AdvProductQualityResponseDTO getApqData() {
+        return apqData;
+    }
+
+    public void setApqData(AdvProductQualityResponseDTO apqData) {
+        this.apqData = apqData;
     }
 }

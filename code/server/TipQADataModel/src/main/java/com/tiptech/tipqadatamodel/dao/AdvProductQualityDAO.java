@@ -1,4 +1,4 @@
-// LINT_TAG A6BA9CB2C05D1072C182AB3A6F7A3500DAEE5D0AAB6A1FC6CC4857384836D029
+// LINT_TAG EF75E70BB0177EA4D30EC0FAF8224780118A0C37D74275CB7FE4538C8429876B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
@@ -36,10 +36,17 @@ public class AdvProductQualityDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-
     public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit) {
+        return getApqList(suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, 0);
+    }
+    public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit,
+                                             List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit,
+                                             long apqsn) {
 
         List<ApqListResultDTO> response = new ArrayList<>();
+        if(qOptions == null) {
+            qOptions = new QueryOptionsDTO();
+        }
         List<SelectDTO> selects = qOptions.getSelects();
 
         if (businessUnit != null) {
@@ -93,6 +100,9 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("    APQ_RECORD.BUSINESS_UNIT \n");
 
             // handle selection additions here
+            // TODO: we are not handling custom data in query builder properly
+            // Only selecting those records but no database changes for APQ_CUSTOM_DATA in Q_JOIN
+            // And also not populating those data in DTO
             for(SelectDTO s : selects) {
                 sql.append(", \n");
                 sql.append(s.getDbField());
@@ -113,26 +123,32 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (APQ_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (APQ_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = APQ_RECORD.APQ_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
-            sql.append("WHERE (APQ_RECORD.APQ_TYPE IN (:apqTypes)) \n");
-            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"APQ_RECORD.APQ_STATUS")  &&
-                    !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"APQ_RECORD.APQNUMBER =")
-            ) {
-                sql.append("AND (APQ_RECORD.APQ_STATUS <> 'VD') \n");
-            }
-            sql.append("AND (APQ_RECORD.BUSINESS_UNIT = :businessUnit) \n");
-            if (suppliers != null && !suppliers.isEmpty()){
-                sql.append("AND (APQ_RECORD.APQ_SUPPLIER IN (:apqSupplier)) \n");
-            }
-            if (!isNull(customer) && !customer.isEmpty()) {
-                sql.append("AND (APQ_RECORD.CUSTOMER_NUMBER = :customer) \n");
-            }
+            sql.append("WHERE 1=1 \n");
+            boolean getRecordWithOnlyApqsnCondition = apqsn != 0;
+            if(getRecordWithOnlyApqsnCondition) {
+                sql.append(" AND (APQ_RECORD.APQSN = :apqsn) \n");
+            } else {
+                sql.append(" AND (APQ_RECORD.APQ_TYPE IN (:apqTypes)) \n");
+                if (!StringHelper.stringListHasSubstring(qOptions.getCriteria(), "APQ_RECORD.APQ_STATUS") &&
+                        !StringHelper.stringListHasSubstring(qOptions.getCriteria(), "APQ_RECORD.APQNUMBER =")
+                ) {
+                    sql.append("AND (APQ_RECORD.APQ_STATUS <> 'VD') \n");
+                }
+                if (suppliers != null && !suppliers.isEmpty()) {
+                    sql.append("AND (APQ_RECORD.APQ_SUPPLIER IN (:apqSupplier)) \n");
+                }
+                if (!isNull(customer) && !customer.isEmpty()) {
+                    sql.append("AND (APQ_RECORD.CUSTOMER_NUMBER = :customer) \n");
+                }
 
-            for ( String crit : qOptions.getCriteria() ) {
-                sql.append(crit);
-                if (!crit.isEmpty()) {
-                    sql.append("\n");
+                for (String crit : qOptions.getCriteria()) {
+                    sql.append(crit);
+                    if (!crit.isEmpty()) {
+                        sql.append("\n");
+                    }
                 }
             }
+            sql.append("AND (APQ_RECORD.BUSINESS_UNIT = :businessUnit) \n");
             sql.append("ORDER BY APQ_RECORD.APQSN \n");
             logger.debug("getAPQList: " + sql.toString());
 
@@ -142,36 +158,41 @@ public class AdvProductQualityDAO extends BaseDAO {
                 query.setMaxResults(limit);
             }
 
-            if (suppliers != null && !suppliers.isEmpty() ) {
-                query.setParameterList("apqSupplier", suppliers);
-            }
+            if(getRecordWithOnlyApqsnCondition) {
+                query.setParameter("apqsn", apqsn);
+            } else {
+                if (suppliers != null && !suppliers.isEmpty()) {
+                    query.setParameterList("apqSupplier", suppliers);
+                }
 
-            if(!isNull(customer) && !customer.isEmpty()) {
-                query.setParameter("customer", customer);
-            }
+                if (!isNull(customer) && !customer.isEmpty()) {
+                    query.setParameter("customer", customer);
+                }
 
-            if(apqTypes.isEmpty()){
-                apqTypes.add("");
-            }
+                if (apqTypes.isEmpty()) {
+                    apqTypes.add("");
+                }
 
-            query.setParameterList("apqTypes", apqTypes);
+                query.setParameterList("apqTypes", apqTypes);
+
+                Map<String, List> vars = qOptions.getLists();
+                for ( String key : vars.keySet() ) {
+                    query.setParameterList(key, vars.get(key));
+                }
+
+                Map<String, Date> dates = qOptions.getDates();
+                for ( String key : dates.keySet() ) {
+                    query.setParameter(key, dates.get(key));
+                }
+            }
             query.setParameter("businessUnit", businessUnit);
             query.setParameterList("buList", buList);
-
-            Map<String, List> vars = qOptions.getLists();
-            for ( String key : vars.keySet() ) {
-                query.setParameterList(key, vars.get(key));
-            }
-
-            Map<String, Date> dates = qOptions.getDates();
-            for ( String key : dates.keySet() ) {
-                query.setParameter(key, dates.get(key));
-            }
 
             List<Object[]> queryResponse = query.list();
 
             for (Object item[] : queryResponse) {
                 response.add(new ApqListResultDTO(item));
+                // TODO: additional selects
             }
         }
         return response;
