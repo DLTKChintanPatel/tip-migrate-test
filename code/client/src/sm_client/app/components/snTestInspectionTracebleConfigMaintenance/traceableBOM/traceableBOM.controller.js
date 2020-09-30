@@ -175,6 +175,27 @@ class TraceableBOMController extends ComponentController {
         }
     }
 
+    lookupPartNumber () {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ulPartNumber) {
+            let params = {
+                "partNumber":   this.domain.currentSelectedRecord.ulPartNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.partInfoFromItemMaster(data.data.itemMaster);
+                }
+            });
+        } else {
+            this.partInfoFromItemMaster({});
+        }
+    }
+
+    partInfoFromItemMaster(rec) {
+        this.domain.currentSelectedRecord.partDesc = rec.partDesc;
+        this.domain.currentSelectedRecord.ulPartRev = rec.partRevision;
+    }
+
     commentAttachmentSaveEvent ( attachmentGrp ) {
         this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
         this.dataChanged();
