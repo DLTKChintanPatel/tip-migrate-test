@@ -1,4 +1,4 @@
-// LINT_TAG 1FAB853D6F953FC5507E39E9C25638AF9CE495D8429BC01D397A99692C8E4248
+// LINT_TAG 4BC8EEA16C2FC85C1F76B2C1A0D33E0C7E61B1BC81CA866B5B68E20E13176C70
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1169,33 +1169,32 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     fileData = null;
 
                     thisScope_.state.useFallback = true;
-                    thisScope_.imageCapture = () => {
-                        let fileElem = document.createElement("INPUT");
-                        fileElem.setAttribute('type', 'file');
-                        fileElem.setAttribute('accept', 'image/*');
-                        fileElem.addEventListener('change', (evt) => {
-                            fileElem.remove();
-                            fileData = evt.target.files[0];
-                            if (fileData) {
-                                thisScope_.modalInput = fileData.name;
-                                state.showVideo = false;
-                                state.showImage = false;
-                                state.captured = true;
-                                if (createImageBitmap) {
-                                    createImageBitmap(fileData).then(image => {
-                                        state.showImage = true;
-                                        if ( navigator.platform != "iPad" && navigator.platform != "iPhone" && navigator.platform != "iPod" ) {
-                                            context.drawImage(image, 0, 0, canvas.width, canvas.height);
-                                        } else {
-                                            context.drawImage(image, 0, 0, 320, 240);
-                                        }
-                                        thisScope_.$apply();
-                                    });
-                                }
-                            }
-                        }, false);
-                        fileElem.click();
-                    };
+                    // thisScope_.imageCapture = () => {
+                    //     let fileElem = document.createElement("INPUT");
+                    //     fileElem.setAttribute('type', 'file');
+                    //     fileElem.setAttribute('accept', 'image/*;capture=camera');
+                    //     fileElem.addEventListener('change', (evt) => {
+                    //         fileElem.remove();
+                    //         fileData = evt.target.files[0];
+                    //         if (fileData) {
+                    //             thisScope_.modalInput = fileData.name;
+                    //             state.showVideo = false;
+                    //             state.showImage = false;
+                    //             state.captured = true;
+                    //             createImageBitmap(fileData).then(image => {
+                    //                 state.showImage = true;
+                    //                 if ( navigator.platform != "iPad" && navigator.platform != "iPhone" && navigator.platform != "iPod" ) {
+                    //                     context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                    //                 } else {
+                    //                     context.drawImage(image, 0, 0, 320, 240);
+                    //                 }
+                    //                 thisScope_.$apply();
+                    //             });
+                    //             thisScope_.$apply();
+                    //         }
+                    //     }, false);
+                    //     fileElem.click();
+                    // };
                     thisScope_.startRecord = () => {
                         let fileElem = document.createElement("INPUT");
                         fileElem.setAttribute('type', 'file');
@@ -1205,15 +1204,39 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                             fileData = evt.target.files[0];
                             if (fileData) {
                                 thisScope_.modalInput = fileData.name;
-                                state.recordedUrl = URL.createObjectURL(fileData);
-                                state.showImage = false;
-                                state.showVideo = true;
-                                state.captured = true;
-                                recorder = null;
-                                recordVideo.src = state.recordedUrl;
-                                recordVideo.load();
-                                recordVideo.play();
-                                thisScope_.$apply();
+                                let suffixes = [ '.png', '.jpg', '.jpeg' ];
+                                let matches = suffixes.filter(suffix => {
+                                    let index = fileData.name.indexOf(suffix);
+                                    let uppercaseIndex = fileData.name.indexOf(suffix.toUpperCase());
+                                    return ((index != -1) && (index == fileData.name.length - suffix.length)) || ((uppercaseIndex != -1) && (uppercaseIndex == fileData.name.length - suffix.length));
+                                });
+                                if (matches.length > 0) {
+                                    state.showVideo = false;
+                                    state.showImage = false;
+                                    state.captured = true;
+                                    // if (createImageBitmap) {
+                                    //     createImageBitmap(fileData).then(image => {
+                                    //         state.showImage = true;
+                                    //         if ( navigator.platform != "iPad" && navigator.platform != "iPhone" && navigator.platform != "iPod" ) {
+                                    //             context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                                    //         } else {
+                                    //             context.drawImage(image, 0, 0, 320, 240);
+                                    //         }
+                                    //         thisScope_.$apply();
+                                    //     });
+                                    // }
+                                    thisScope_.$apply();
+                                } else {
+                                    state.recordedUrl = URL.createObjectURL(fileData);
+                                    state.showImage = false;
+                                    state.showVideo = true;
+                                    state.captured = true;
+                                    recorder = null;
+                                    recordVideo.src = state.recordedUrl;
+                                    recordVideo.load();
+                                    recordVideo.play();
+                                    thisScope_.$apply();
+                                }
                             }
                         }, false);
                         fileElem.click();

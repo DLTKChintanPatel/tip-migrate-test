@@ -161,7 +161,7 @@
         <div class="modal-footer">
           <button class="btn btn-primary" ng-attr-title="{{modalRecordVideoText}}" type="button" id="startRecord" ng-show="!state.recording" ng-click="startRecord()"><i class="glyphicon glyphicon-record"></i></button>
           <button class="btn btn-primary" ng-attr-title="{{modalStopRecordingVideoText}}" type="button" id="stopRecord" ng-show="state.recording" ng-click="stopRecord()"><i class="glyphicon glyphicon-stop"></i></button>
-          <button class="btn btn-primary" ng-attr-title="{{modalCaptureImageText}}" type="button" id="imageCapture" ng-click="imageCapture()"><i class="glyphicon glyphicon-camera"></i></button>
+          <button class="btn btn-primary" ng-attr-title="{{modalCaptureImageText}}" type="button" id="imageCapture" ng-show="!state.useFallback" ng-click="imageCapture()"><i class="glyphicon glyphicon-camera"></i></button>
           <button class="btn btn-primary" ng-attr-title="{{modalOkText}}" id="ok" type="button" ng-disabled="!state.captured || !modalInput" ng-click="ok()">{{modalOkText}}</button>
           <button class="btn btn-primary" ng-attr-title="{{modalCancelText}}" id="cancel" type="button" ng-show="canShowCancel" ng-click="cancel()">{{modalCancelText}}</button>
         </div>
