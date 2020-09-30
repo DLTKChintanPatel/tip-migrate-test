@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 09/25/2020
+       date: 09/30/2020
    versions: 10.0.0.15
       issue: TWJ-783
        desc: New Table APQ_CUSTOM_DATA
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o200925a';
+  filename := 'o200930a';
   res := update_begin_step(filename, '10.0.0.15');
   if res = 1 then
     Begin
@@ -78,5 +78,3 @@ BEGIN
   End If;
 END;
 /
-
-Exit;
