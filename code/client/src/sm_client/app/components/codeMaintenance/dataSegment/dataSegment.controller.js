@@ -1,4 +1,4 @@
-// LINT_TAG 3904805F4D42F2CA7DB5AD0E624CF2882E6F6A184DE6B178538541EF01782B11
+// LINT_TAG 87B61B8E69CF55768840747E084C9B783279F3B1A01C6AFB2482E74B41BCA8FE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -138,7 +138,7 @@ class DataSegmentController extends ComponentController {
 
     removeFromGrid() {
         this.domain.dataSegmentGridData.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedDataSegment));
         if (this.domain.dataSegmentGridData.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedDataSegment = null;
