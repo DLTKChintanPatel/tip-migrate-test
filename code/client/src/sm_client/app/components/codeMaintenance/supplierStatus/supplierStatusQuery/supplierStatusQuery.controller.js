@@ -25,6 +25,7 @@ class SupplierStatusQueryController extends SupplierStatusController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
