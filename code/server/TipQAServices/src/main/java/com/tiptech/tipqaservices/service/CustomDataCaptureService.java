@@ -1,4 +1,4 @@
-// LINT_TAG 89945A4979F0B5372B273431EB9EC79AE6B00E01817E69484629118349DFD7CA
+// LINT_TAG DC978DC2CCEFD6263E78E9BB92AF2127987981EA6AE33DD9047D9C8C5AB02D6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,8 +105,8 @@ import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCustomElementDataDTO;
-import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementDeleteReactivateRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementDeleteReactivateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetByPkDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -2263,25 +2263,43 @@ public class CustomDataCaptureService {
         return null;
     }
     
-    public CustomElementDeleteResponseDTO deleteCustomElement(CustomElementDeleteRequestDTO request) throws SQLException{
-        CustomElementDeleteResponseDTO response = new CustomElementDeleteResponseDTO();
+    public CustomElementDeleteReactivateResponseDTO deleteCustomElement(CustomElementDeleteReactivateRequestDTO request) throws SQLException{
+        CustomElementDeleteReactivateResponseDTO response = new CustomElementDeleteReactivateResponseDTO();
         GUiElements uiElement = customElementDao.getUiElementByPk(request.getGUiElementsPk());
         if(uiElement == null){
             response.setMessage("ELEMENT_NOT_FOUND");
         }else{
-            //Don't updateRelation existing record. Insert new row with incremented revision instead
-            GUiElements newUiElement = new GUiElements();
-            String[] propertiesToIgnore = { "GUiElementsPk" };
-            PropertyHelper.copyProperties(uiElement, newUiElement, propertiesToIgnore);
-            newUiElement.setRevision(newUiElement.getRevision() + 1);
-            newUiElement.setRStatus("I");
-            newUiElement.setWhoModified(request.getLoginId());
-            newUiElement.setDateModified(dateUtils.getCurrentDBDate());
-            boolean success = customElementDao.createCustomElement(newUiElement, null);            
+            boolean success = deleteOrReactivateCustomElement(uiElement, "I", request.getLoginId());
             response.setSuccess(success);
         }
         return response;
     }
+
+    public CustomElementDeleteReactivateResponseDTO reactivateCustomElement(CustomElementDeleteReactivateRequestDTO request) throws Exception{
+        CustomElementDeleteReactivateResponseDTO response = new CustomElementDeleteReactivateResponseDTO();
+        GUiElements uiElement = customElementDao.getUiElementByPk(request.getGUiElementsPk());
+        if(uiElement == null){
+            response.setMessage("ELEMENT_NOT_FOUND");
+        }else{
+            boolean success = deleteOrReactivateCustomElement(uiElement, "A", request.getLoginId());
+            response.setSuccess(success);
+        }
+        return response;
+    }
+
+    private boolean deleteOrReactivateCustomElement(GUiElements uiElement, String rStatus, String loginId) {
+        //Don't updateRelation existing record. Insert new row with incremented revision instead
+        GUiElements newUiElement = new GUiElements();
+        String[] propertiesToIgnore = { "GUiElementsPk" };
+        PropertyHelper.copyProperties(uiElement, newUiElement, propertiesToIgnore);
+        newUiElement.setRevision(newUiElement.getRevision() + 1);
+        newUiElement.setRStatus(rStatus);
+        newUiElement.setWhoModified(loginId);
+        newUiElement.setDateModified(dateUtils.getCurrentDBDate());
+        boolean success = customElementDao.createCustomElement(newUiElement, null);
+        return success;
+    }
+
     
     public DataSegmentAuditTrailDTO getSegmentAuditTrail(CustomElementAuditTrailRequestDTO request) throws SQLException {
         DataSegmentAuditTrailDTO response = new DataSegmentAuditTrailDTO();
