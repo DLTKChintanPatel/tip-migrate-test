@@ -1,0 +1,44 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-12 col-sm-12">
+            <div class="pull-right flex-box">
+                <div class="active-box">
+                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:0')" ></div>
+                    <label> {{vm.vari[0].ACTIVE}}</label>
+                </div>
+                <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
+                <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 col-sm-6">
+            <div class="equal-margin form-group">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
+                <input type="text" class="form-control" maxlength="5" ng-model="vm.domain.queryData.category" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:1')" >
+            </div>
+            <div class="equal-margin form-group">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.categoryDesc" maxlength="40" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:2')" >
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2 col-sm-3">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <div id="appliesToCaViewer" dx-check-box='{value: undefined}' ng-model="vm.domain.queryData.appliesToCa"
+                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_CA, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:3')" ></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CA}}">{{vm.vari[0].APPLIES_TO_CA}}</label>
+            </div>
+        </div>
+        <div class="col-md-2 col-sm-3">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <div id="appliesToApqViewer" dx-check-box='{value: undefined}' ng-model="vm.domain.queryData.appliesToApq" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:3')" ></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_APQ}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
+            </div>
+        </div>
+    </div>
+</div>

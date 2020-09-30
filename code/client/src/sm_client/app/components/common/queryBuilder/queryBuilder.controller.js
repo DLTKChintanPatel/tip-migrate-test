@@ -1,10 +1,10 @@
-// LINT_TAG 28B8F8F27084D783173BF81FBC5C2305BE1AB55370E151D98787BE011C8BB226
+// LINT_TAG A0ADCAA4973A1253A50C65BA44946B066D49FA92108016165CE6258AD90F71E4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 import { openBinLocationFindForm } from '../../common/binLocationFindForm/binLocationFindForm.controller';
-import { openCaCategoryFindForm } from '../../common/caCategoryFindForm/caCategoryFindForm.controller';
+import { openCategoryCodeFindForm } from '../../common/categoryCodeFindForm/categoryCodeFindForm.controller';
 import { openCaCodeFindForm } from '../../common/caCodeFindForm/caCodeFindForm.controller';
 import { openCauseCodeFindForm } from '../../common/causeCodeFindForm/causeCodeFindForm.controller';
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
@@ -15,6 +15,7 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openPersonnelIdFindForm } from '../../common/personnelIdFindForm/personnelIdFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openProcedureCodeFindForm } from '../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
@@ -1112,13 +1113,21 @@ class QueryBuilderController extends ComponentController {
                 return;
             }
         } else {
-            opmenu.dataSource[opmenu.bindValue] = 0;
+            if (ogName == "tfOnly") {
+                opmenu.dataSource[opmenu.bindValue] = opmenu.dataSource[opmenu.dropdownselection][0].id;
+            } else {
+                opmenu.dataSource[opmenu.bindValue] = 0;
+            }
         }
 
         let valField = this.lookUpUIElementById[id + 2];
         valField.elementType = "QBinput";
         valField.defaultValue = "";
         valField.dataSource[valField.bindValue] = "";
+
+        if (ogName == "tfOnly") {
+            this.onOperationChange(opmenu.bindValue, id + 1);
+        }
     }
 
     onOperationChange(bindValue, id) {
@@ -1152,6 +1161,7 @@ class QueryBuilderController extends ComponentController {
                     case "choice":
                         element.elementType = "QBchoice";
                         element.dropdownselection = "op" + oid;
+                        element.dataSource[element.bindValue] = element.dataSource[element.dropdownselection][1].id;
                         break;
                     case "choicemulti":
                         element.elementType = "QBchoicemulti";
@@ -1826,20 +1836,20 @@ class QueryBuilderController extends ComponentController {
         qbc.landCancel();
     }
 
-    caCategoryFindFormGridClickOK(row) {
-        let res = row.caCategory;
-        angular.element( '#caCategoryQuery' ).modal( 'hide' );
+    categoryCodeFindFormGridClickOK(row) {
+        let res = row.category;
+        angular.element( '#categoryCodeQuery' ).modal( 'hide' );
         qbc.setFindValue(res);
     }
-    caCategoryFindFormGridMutipleClickOK(rows) {
+    categoryCodeFindFormGridMutipleClickOK(rows) {
         let res = rows.map(item => {
-            return item.caCategory;
+            return item.category;
         }).join();
-        angular.element( '#caCategoryQuery' ).modal( 'hide' );
+        angular.element( '#categoryCodeQuery' ).modal( 'hide' );
         qbc.setFindValue(res);
     }
     caCategoryFindFormGridClickCancel() {
-        angular.element( '#caCategoryQuery' ).modal( 'hide' );
+        angular.element( '#categoryCodeQuery' ).modal( 'hide' );
         qbc.landCancel();
     }
 
@@ -1875,8 +1885,8 @@ class QueryBuilderController extends ComponentController {
         qbc.findElementMulti = multi;
         qbc.findFormLoad.caCategory = true;
         qbc.$timeout( () => {
-            angular.element( '#caCategoryQuery' ).modal( 'show' );
-            openCaCategoryFindForm(qbc, multi);
+            angular.element( '#categoryCodeQuery' ).modal( 'show' );
+            openCategoryCodeFindForm(qbc, multi, "CA");
         });
     }
 
@@ -2258,6 +2268,27 @@ class QueryBuilderController extends ComponentController {
     }
     partNumberFindFormClickCancel() {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
+        qbc.landCancel();
+    }
+
+    partGroupFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.partGroup = true;
+        qbc.$timeout( () => {
+            angular.element( '#partGroupQuery' ).modal( 'show' );
+            openPartGroupFindForm(qbc, multi);
+        });
+    }
+
+    partGroupFindFormGridClickOK(rows) {
+        angular.element( '#partGroupQuery' ).modal( 'hide' );
+        let res = rows.map(item => {
+            return item.partGroup;
+        }).join();
+        qbc.setFindValue(res);
+    }
+    partGroupFindFormClickCancel() {
         qbc.landCancel();
     }
 

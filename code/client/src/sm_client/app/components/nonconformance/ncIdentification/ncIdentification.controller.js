@@ -1,4 +1,4 @@
-// LINT_TAG AD39C7491C89C38B0A67BFF30822E9C07601C5C35FC3B1DE1B8C4361363ACC1F
+// LINT_TAG 8543483A9F47256A9B3B4998C68A988C812FD291CEE9BD2E5A0A86DABBF9DA64
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2418,7 +2418,7 @@ class NcIdentificationController extends NonconformanceController {
         // Part number related fields use the same Validate rule, only ncPn can be edited
         this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
         this.setElementState("ncPnDesc", "T", this.ncType.pnValidate, "F");
-        this.setElementState("ncPnRev", this.ncType.lockPnRevFldGen, this.ncType.pnValidate, this.ncType.forcePartRevision);
+        this.setElementState("ncPnRev", this.ncType.lockPnRevFldGen, "O", this.ncType.forcePartRevision);
         this.setElementState("ncModelNumber", "T", this.ncType.pnValidate, "F");
 
         this.setElementState("ncCommodity", this.ncType.lockCommodity, this.ncType.commodityValidate, "F");

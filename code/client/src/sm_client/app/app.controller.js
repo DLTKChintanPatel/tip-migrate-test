@@ -1,4 +1,4 @@
-// LINT_TAG B31EE78D52088EAC62989366E468CEC5248DBCC87243F5259E881DCF78D586B2
+// LINT_TAG B6C869F8826D118C8557F9A88702C4952C9B699738185AF4F4FB905C1E1DF0D3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3703,11 +3703,12 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('CAfrmCaDiscrepCatCodes168'),
-                                        "name":       lang.CATEGORY,
-                                        "url":        "app.cacategory.cacategoryquery",
-                                        "parentName": "app.cacategory",
-                                        "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168 ? this.userData.menuAccessMap.CAfrmCaDiscrepCatCodes168.accessType : "N"
+                                        "isVisible":  true,
+                                        "name":       lang.CATEGORY_CODE,
+                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
+                                        "parentName": "app.codemaintenance.mdcategorycode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
+                                        "module":     "CA"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('CAfrmCaHumanFactorCategory168'),
@@ -4783,6 +4784,14 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmBinLocation953 ? this.userData.menuAccessMap.MDfrmBinLocation953.accessType : "N"
                                     },
                                     {
+                                        "isVisible":  true,
+                                        "name":       lang.CATEGORY_CODE,
+                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
+                                        "parentName": "app.codemaintenance.mdcategorycode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
+                                        "module":     "MD"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmCause953'),
                                         "name":       lang.CAUSE_CODE,
                                         "url":        "app.codemaintenance.causecode.causecodequery",
@@ -5313,6 +5322,14 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
+                                        "isVisible":  true,
+                                        "name":       lang.CATEGORY_CODE,
+                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
+                                        "parentName": "app.codemaintenance.mdcategorycode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
+                                        "module":     "APQ"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),
                                         "name":       lang.TASK_CODE,
                                         "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
@@ -5346,6 +5363,14 @@ class AppController extends ComponentController {
                                         "parentName": "app.dmtaskplantemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079 ? this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079.accessType : "N",
                                         "module":     "APQ"
+                                    },
+
+                                    {
+                                        "isVisible":  this.userCanViewPage('APQfrmApqEscalation1079'),
+                                        "name":       lang.ESCALATION,
+                                        "url":        "app.apqescalation.apqescalationquery",
+                                        "parentName": "app.apqescalation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqEscalation1079 ? this.userData.menuAccessMap.APQfrmApqEscalation1079.accessType : "N"
                                     }
                                 ]
                             },

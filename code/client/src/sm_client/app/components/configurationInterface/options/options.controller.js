@@ -1,4 +1,4 @@
-// LINT_TAG 6DDD0506F4B01DC254297B774BE656C25B8413BFBF15D89B17DBA3FC856BC5A7
+// LINT_TAG 87A2EDAD62BE72534FD8622D479F2D69BFA22F06003FB366DA7083B68BBB3F18
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -19,7 +19,7 @@ class optionsController extends configurationInterface {
         this.outboundAgentOptionsData = {};
         this.messageDialogBoxService = messageDialogBoxService;
         this.gridAgentWipOperationContainer = this.enums.GRID_AGENT_WIP_OPERATION_CONTAINER;
-        this.sapVendorGridContainer = this.GRID_AGET_SAP_VENDOR_CONTAINER;
+        this.sapVendorGridContainer = this.enums.GRID_AGENT_SAP_VENDOR_CONTAINER;
         this.updateSendComplete = false;
         //this.getActiveRecords();
         if ($stateParams) {
@@ -167,27 +167,15 @@ class optionsController extends configurationInterface {
             'RSTATUS',
         ];
 
-        let allowedSAPVendorColums = [ "companyCode", "purchasingOrganization" ];
+        let allowedSAPVendorColumns = [ "companyCode", "purchasingOrganization" ];
         this.formatPropertiesForAPI();
         if (!this.objectIsEmpty(this.interfaceAgentOptionsData) && this.queryData.mrpType == 'ORACLE' && this.interfaceAgentOptionsData.SNAssignTransTypeList) { //// ............
-            this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList.map(row => {
-                let newObj = {};
-                allowedSnColumns.forEach(col => {
-                    newObj[col] = row[col];
-                });
-                return newObj;
-            });
+            this.interfaceAgentOptionsData.SNAssignTransTypeList = this.mapToAllowedColumns(this.interfaceAgentOptionsData.SNAssignTransTypeList, allowedSnColumns);
             agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }
 
         if (!this.objectIsEmpty(this.interfaceAgentOptionsData) && this.queryData.mrpType == 'SAP' && this.interfaceAgentOptionsData.vendorOrganizationList) { //// ............
-            this.interfaceAgentOptionsData.vendorOrganizationList = this.interfaceAgentOptionsData.vendorOrganizationList.map(row => {
-                let newObj = {};
-                allowedSAPVendorColums.forEach(col => {
-                    newObj[col] = row[col];
-                });
-                return newObj;
-            });
+            this.interfaceAgentOptionsData.vendorOrganizationList = this.mapToAllowedColumns(this.interfaceAgentOptionsData.vendorOrganizationList, allowedSAPVendorColumns);
             agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }
         if (!this.objectIsEmpty(this.interfaceAgentOptionsData)) {
@@ -221,6 +209,10 @@ class optionsController extends configurationInterface {
                         this.queryData.interfaceOptions[this.inboundOptionsDataKey].SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
                     }
 
+                    if (!this.objectIsEmpty(this.queryData.interfaceOptions[this.inboundOptionsDataKey]) && !this.objectIsEmpty(data.agentInfo.interfaceOptions[this.inboundOptionsDataKey])) {
+                        this.queryData.interfaceOptions[this.inboundOptionsDataKey].vendorOrganizationList = data.agentInfo.interfaceOptions[this.inboundOptionsDataKey].vendorOrganizationList;
+                    }
+
                     if (!this.objectIsEmpty(this.queryData.interfaceOptions.oracleToQAOptionsData) && !this.objectIsEmpty(data.agentInfo.interfaceOptions.oracleToQAOptionsData)) {
                         this.queryData.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
                     }
@@ -242,6 +234,17 @@ class optionsController extends configurationInterface {
                     this.formatPropertiesForUI();
                 }
             });
+    }
+
+    mapToAllowedColumns(list, allowedColumns) {
+        list = list.map(row => {
+            let newObj = {};
+            allowedColumns.forEach(col => {
+                newObj[col] = row[col];
+            });
+            return newObj;
+        });
+        return list;
     }
 
     saveVendor() {
@@ -331,6 +334,8 @@ class optionsController extends configurationInterface {
             "allowAdding":   !this.screenIsViewOnly,
             "allowDeleting": !this.screenIsViewOnly
         };
+
+        //@TODO add validation to save both po and company code
         gridConfig.onRowInserted = (e) => {
             self.domain.recordEdited = true;
         };

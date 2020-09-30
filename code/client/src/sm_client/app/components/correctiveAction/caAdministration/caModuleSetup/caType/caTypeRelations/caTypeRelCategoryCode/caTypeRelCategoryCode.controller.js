@@ -1,4 +1,4 @@
-// LINT_TAG 80FF6FF99F30EAACA59B0EFF59C7AA5EAA7F6CC08551000E122623FFE2237A1A
+// LINT_TAG 6CCB637E92782B5E903723A63570C8C391527B0605D4A9379CBA1932B421CF17
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -10,7 +10,7 @@ import {
     gridDoubleClick
 } from './../../../../../../grid/grid.controller';
 
-import { openCaCategoryFindForm } from '../../../../../../common/caCategoryFindForm/caCategoryFindForm.controller';
+import { openCategoryCodeFindForm } from '../../../../../../common/categoryCodeFindForm/categoryCodeFindForm.controller';
 
 class CaTypeRelCategoryCodeController extends CaTypeController {
     constructor(caTypeRelCategoryCodeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, caTypeService, messageDialogBoxService) {
@@ -211,29 +211,29 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
     openGridCategoryCodeFindForm(index) {
         this.selectMultipleRelation = false;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            openCaCategoryFindForm(this, this.selectMultipleRelation);
+            openCategoryCodeFindForm(this, this.selectMultipleRelation, "CA");
         }
     }
 
     insertMultipleRelation() {
         this.selectMultipleRelation = true;
-        openCaCategoryFindForm(this, this.selectMultipleRelation);
+        openCategoryCodeFindForm(this, this.selectMultipleRelation, "CA");
     }
 
-    caCategoryFindFormGridMutipleClickOK(selectedRows) {
+    categoryCodeFindFormGridMutipleClickOK(selectedRows) {
         if (selectedRows && selectedRows.length > 0) {
-            let exist = selectedRows.some(item => this.gridData.some(item2 => item2.caCategory == item.caCategory));
+            let exist = selectedRows.some(item => this.gridData.some(item2 => item2.caCategory == item.category));
             if (exist) {
                 let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_CATEGORY_CD_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let self = this;
                 selectedRows.forEach(function(element) {
-                    if (element.caCategory) {
+                    if (element.category) {
                         let params = {
                             "caTypeCategoryCdRelRecord": {
                                 "caType":           self.domain.currentSelectedRecord.type,
-                                "caCategory":       element.caCategory,
+                                "caCategory":       element.category,
                                 "origBusinessUnit": element.businessUnit,
                                 "businessUnit":     self.userData.businessUnit
                             },
@@ -254,11 +254,11 @@ class CaTypeRelCategoryCodeController extends CaTypeController {
         }
     }
 
-    caCategoryFindFormGridClickOK(selectedRow) {
-        if (selectedRow && selectedRow.caCategory) {
-            this.selectedRelation.caCategory = selectedRow.caCategory;
+    categoryCodeFindFormGridClickOK(selectedRow) {
+        if (selectedRow && selectedRow.category) {
+            this.selectedRelation.caCategory = selectedRow.category;
             this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
-            this.selectedRelation.categoryDesc = selectedRow.caCategoryDesc;
+            this.selectedRelation.categoryDesc = selectedRow.categoryDesc;
             this.domain.relationDataEdited = true;
         }
     }

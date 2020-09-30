@@ -121,7 +121,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.categoryCode" capitalize="true" name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:11')" >
-                <span ng-click="vm.openCaCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <span ng-click="vm.openCategoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
@@ -166,7 +166,7 @@
  <!-- Find loginform -->
  <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
  <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
- <tipcacategoryfindform lang="vm.vari[0]" pagescope="vm"></tipcacategoryfindform>
+ <tipcategorycodefindform lang="vm.vari[0]" pagescope="vm"></tipcategorycodefindform>
  <tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
  <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
  
