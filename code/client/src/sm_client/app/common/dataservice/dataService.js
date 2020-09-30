@@ -1,5 +1,5 @@
 
-// LINT_TAG 6A55589B3E47210E514139231D211D3B2B302A3752812AE56DBD691BC2417AC7
+// LINT_TAG EFFA9A34AF38089B377293A89CD24D4651BFA4EF37B3279311C437955BF4989E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1638,6 +1638,10 @@ class DataService {
 
     getRiSpecificCriteriaHistory(params) {
         return this.doPut('ri/getRiSpecificCriteriaHistory', params);
+    }
+
+    massReassignRi(params) {
+        return this.doPut('ri/massReassign', params);
     }
 
     getNCListForPartNumber(partNumber, isShowLimitedRecord, ncStatus) {
