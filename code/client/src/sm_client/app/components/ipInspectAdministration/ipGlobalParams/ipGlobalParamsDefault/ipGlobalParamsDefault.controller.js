@@ -1,4 +1,4 @@
-// LINT_TAG FE7C81CDFAE0109107E0B9772FEBB32217A6EA36F5984D4C40CC9780957E3634
+// LINT_TAG 72DAE4B10324F6E3B28661F78DFFF8BCECC0A98E6B3626312705E0E85C6BF9F7
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -14,7 +14,7 @@ class IpGlobalParamsDefaultController extends IpGlobalParamsController {
         this.ipGlobalParamsDefaultService = ipGlobalParamsDefaultService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
         this.parentScope = $scope.$parent.$parent.vm;
 
         var self = this;
@@ -33,15 +33,13 @@ class IpGlobalParamsDefaultController extends IpGlobalParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
-        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
-            self.getAqlSampleListByPlanCode();
-         });
 
+        // $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
+        //     self.getAqlSampleListByPlanCode();
+        // });
     }
 
     methodChanged () {
@@ -51,8 +49,7 @@ class IpGlobalParamsDefaultController extends IpGlobalParamsController {
 
     cleanup ( eventType, event ) {
         return this.cleanupHandlerEvent ( eventType, event ) ;
-     }
-  
+    }
 }
 
 export default IpGlobalParamsDefaultController;

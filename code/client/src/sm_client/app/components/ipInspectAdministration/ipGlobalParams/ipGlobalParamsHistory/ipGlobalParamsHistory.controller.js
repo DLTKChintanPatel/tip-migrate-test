@@ -1,4 +1,4 @@
-// LINT_TAG 81EEF1F90EF138E3116A68B279C4DE6C8C621A7AA5B0A907E9968E4B1611D4D3
+// LINT_TAG 7E7951A3C92AEE641C73F774542B612359C79B3EFE5789CD5A644921BA7D6004
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -148,9 +148,11 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
                     self.ipGlobalRowData = e.component.getSelectedRowsData( 0 )[0];
                     self.domain.setSelectedListRow( self.ipGlobalRowData );
                     this.domain.currentIpGlobalParamsRecordIndex = this.domain.globalParamsGridData.indexOf( self.ipGlobalRowData );
+                    this.setSelectedRow();
                     // self.updateHeaderInfo(self.ipGlobalRowData);
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
+                    this.setSelectedRow();
                 }
 
                 self.mapSource.filter( filter ? filter : null );
@@ -168,6 +170,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
+                                this.setSelectedRow();
                                 self_.domain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
@@ -197,6 +200,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
                     this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex];
                     this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
                     this.changeSelectedRow();
+                    this.setSelectedRow();
                 }
             } else {
                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -223,6 +227,12 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         let dataGrid = getGridInstance( this.ipGlobalParamsHistoryGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false );
         this.scrollToSelectedListRow( dataGrid, this.domain.currentIpGlobalParamsRecordIndex );
+    }
+
+    setSelectedRow() {
+        this.domain.selectedListRow.aqlDflt = parseFloat(this.domain.selectedListRow.aqlDflt);
+        this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+        this.getAqlSampleListByPlanCode();
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

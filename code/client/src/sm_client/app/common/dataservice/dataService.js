@@ -1,5 +1,5 @@
 
-// LINT_TAG EFFA9A34AF38089B377293A89CD24D4651BFA4EF37B3279311C437955BF4989E
+// LINT_TAG 65327BCCBBD7EB311CC96A8D8D52C7B7B8CA7A598FB2D8561D8C49878DD21C02
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -381,9 +381,11 @@ class DataService {
 
     updateSessionTimout() {
         clearTimeout(this.sessionTimeout);
-        this.sessionTimeout = setTimeout(function() {
-            $('#timeoutWarning').modal('show');
-        }, 1000 * 60 * 29.5);
+        if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
+            this.sessionTimeout = setTimeout(function() {
+                $('#timeoutWarning').modal('show');
+            }, 1000 * 60 * (this.getUser().getUserData().setupObj.inactiveUserTime - .5));
+        }
     }
 
     doGet(api, queryData, hideLoadPanel) {
