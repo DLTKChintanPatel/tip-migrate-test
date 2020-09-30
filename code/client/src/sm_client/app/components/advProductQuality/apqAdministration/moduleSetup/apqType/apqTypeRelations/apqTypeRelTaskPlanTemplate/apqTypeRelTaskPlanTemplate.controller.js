@@ -1,4 +1,4 @@
-// LINT_TAG 86855C06274C834EACFDA76415A467769A4664C27977E57BB74B0C01C6D0066
+// LINT_TAG 66B83A60F7BB8564A03EF3A7B08D99FFAE7A68CFE7E513DAC0BEFF53A1062849
 'use strict';
 
 import $log from 'hlog';
@@ -197,7 +197,7 @@ class ApqTypeRelTaskPlanTemplateController extends ApqTypeController {
     openTaskPlanTemplateFindForm(index) {
         this.selectMultipleRelation = false;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            openTaskPlanTemplateFindForm(this, this.selectMultipleRelation);
+            openTaskPlanTemplateFindForm(this, this.selectMultipleRelation, 'APQ');
         }
     }
 

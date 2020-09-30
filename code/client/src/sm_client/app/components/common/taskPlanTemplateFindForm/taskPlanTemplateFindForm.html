@@ -49,13 +49,13 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="equal-margin form-group-checkbox pl128 active-box">
-                                <div id="appliesToDnViewer" dx-check-box="{bindingOptions: {disabled: 'vm.disableAppliesToDm'}}" ng-model="vm.findForm.appliesToDm"></div>&nbsp;
+                                <div id="appliesToDmViewer" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.disableAppliesToDm'}}" ng-model="vm.findForm.appliesToDm"></div>&nbsp;
                                 <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="equal-margin form-group-checkbox pl128 active-box">
-                                <div id="appliesToApqViewer" dx-check-box="{bindingOptions: {disabled: 'vm.disableAppliesToApq'}}" ng-model="vm.findForm.appliesToApq"></div>&nbsp;
+                                <div id="appliesToApqViewer" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.disableAppliesToApq'}}" ng-model="vm.findForm.appliesToApq"></div>&nbsp;
                                 <label ng-attr-title="{{vm.vari[0].APPLIES_TO_APQ}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
                             </div>
                         </div>

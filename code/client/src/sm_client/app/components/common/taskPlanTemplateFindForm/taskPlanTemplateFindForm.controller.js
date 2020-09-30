@@ -1,4 +1,4 @@
-// LINT_TAG 6EBB9119FB8E4B012CA99FBD47FB442C5F9530EB63270D058836A46E8489FAEF
+// LINT_TAG 69118CE2A69F1D843C7305B22B20A0F7AB90092A4B9079A900149BF092A7103D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -9,7 +9,7 @@ var multiSelect = false;
 var self = null;
 
 class TaskPlanTemplateFindFormController {
-    constructor($state, $timeout, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.$state = $state;
         this.timeout = $timeout;
         this.name = 'taskPlanTemplateFindForm';
@@ -19,6 +19,36 @@ class TaskPlanTemplateFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         self = this;
+
+        $scope.checkBoxToggled = function (e) {
+            $log.info(e);
+            if (e.value == undefined) {
+                /**
+                 * Return - in this case, else we get into a loop
+                 *  and go out of stack.
+                 */
+                return;
+            }
+            if (e.previousValue) {
+                /** Handles the case when the previous value is true */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": false
+                });
+            } else {
+                if (e.previousValue === false) {
+                    /** Handles the case when the previous value is defined and is false */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": undefined
+                    });
+                } else {
+                    /** Handles the case when the previous value is undefined */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": true
+                    });
+                }
+            }
+        };
+
         this.initialize();
     }
 
@@ -30,11 +60,6 @@ class TaskPlanTemplateFindFormController {
                 'max-height': '100%'
             });
         });
-        this.taskPlanTemplateUpperListGridConfig = this.getTaskPlanTemplateUpperListGridConfig();
-        this.taskPlanTemplateUpperListGridData = [];
-        this.taskPlanTemplateLowerListGridConfig = this.getTaskPlanTemplateLowerListGridConfig();
-        this.taskPlanTemplateLowerListGridData = [];
-        this.findForm = {};
         this.taskPlanTemplateMRUValues = this.dataService.getMRUList("taskPlanTemplateMRU");
     }
 
@@ -51,7 +76,7 @@ class TaskPlanTemplateFindFormController {
             "businessUnit": this.userData.businessUnit,
             "RStatus":      'A',
             "appliesToDM":  this.findForm.appliesToDm != null ? (this.findForm.appliesToDm ? "T" : "F") : this.findForm.appliesToDm,
-            "appliesToApq": this.findForm.appliesToApq != null ? (this.findForm.appliesToApq ? "T" : "F") : this.findForm.appliesToApq
+            "appliesToAPQ": this.findForm.appliesToApq != null ? (this.findForm.appliesToApq ? "T" : "F") : this.findForm.appliesToApq
         };
 
         this.dataService.getGTaskPlanTemplates(params).then(data =>{
@@ -207,31 +232,37 @@ class TaskPlanTemplateFindFormController {
 
     clearFields() {
         this.findForm = {};
-        this.taskPlanTemplateListGridData = [];
-    }
-
-    setupAppliesToCheckBoxes() {
-        self.findForm.appliesToDm = null;
-        self.findForm.appliesToApq = null;
+        self.findForm.appliesToDm = undefined;
+        self.findForm.appliesToApq = undefined;
         switch (self.appliesTo) {
             case "DM":
                 self.findForm.appliesToDm = true;
-                self.disableAppliesToDM = true;
+                self.disableAppliesToDm = true;
                 break;
             case "APQ":
                 self.findForm.appliesToApq = true;
                 self.disableAppliesToApq = true;
                 break;
         }
+        this.taskPlanTemplateListGridData = [];
+    }
+
+    setup() {
+        this.taskPlanTemplateUpperListGridData = [];
+        this.taskPlanTemplateLowerListGridData = [];
+        this.taskPlanTemplateUpperListGridConfig = this.getTaskPlanTemplateUpperListGridConfig();
+        this.taskPlanTemplateLowerListGridConfig = this.getTaskPlanTemplateLowerListGridConfig();
+        this.clearFields();
     }
 }
 
-export function openTaskPlanTemplateFindForm(pageScope, selectMultiple) {
+export function openTaskPlanTemplateFindForm(pageScope, selectMultiple, appliesTo) {
     multiSelect = selectMultiple;
     angular.element('#taskPlanTemplateQuery').modal('show');
     angular.element('#taskPlanTemplateQueryTab').trigger('click');
     parentScope = pageScope;
-    self.setupAppliesToCheckBoxes();
+    self.appliesTo = appliesTo;
+    self.setup();
 }
 
 export default TaskPlanTemplateFindFormController;
