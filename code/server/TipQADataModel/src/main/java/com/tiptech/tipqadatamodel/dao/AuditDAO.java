@@ -1,4 +1,4 @@
-// LINT_TAG 48558EDF9EBD812C6FFD7EED18E513731C06A91759DB0526B4AAF3F12445CCC6
+// LINT_TAG FC4284E48A957FB8ED37547AA14A262110EEBCFF64E07B4C23FAA7BFA0B90A91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,9 +88,13 @@ import static java.util.Objects.isNull;
 @Transactional
 public class AuditDAO extends BaseDAO{
     
-    final static Logger logger = LogManager.getLogger(AuditDAO.class);    
-    
+    final static Logger logger = LogManager.getLogger(AuditDAO.class);
+
     public Object[] getAuditIdentification(long amSn, String businessUnit) {
+        return  getAuditIdentification(amSn, businessUnit, false, null, null, null, null);
+    }
+
+    public Object[] getAuditIdentification(long amSn, String businessUnit, boolean checkForValidation, List<String> suppliers, QueryOptionsDTO qOptions, String customer, List<String> auditTypes) {
 
         String addOp = "+";  //TODO refactor these to consts or enum. 
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
@@ -198,13 +202,50 @@ public class AuditDAO extends BaseDAO{
         sql.append("WHERE\n");
         sql.append("   (AM_RECORD.AMSN = :amSn)\n");
         sql.append("   AND (AM_RECORD.BUSINESS_UNIT = :businessUnit)");
+        if(checkForValidation) {
+            if ((suppliers != null) && !suppliers.isEmpty()) {
+                sql.append(" AND AM_RECORD.SUPPLIER IN (:supplier) \n");
+            }
+            if (!isNull(customer) && !customer.isEmpty()) {
+                sql.append(" AND AM_RECORD.CUSTOMER_NUMBER = :customer \n");
+            }
+            sql.append(" AND AUDIT_TYPE IN (:auditTypes)\n");
+
+            sql.append(" AND AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C') ");
+
+            for (String crit : qOptions.getCriteria()) {
+                sql.append(crit);
+                sql.append("\n");
+            }
+        }
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("amSn", amSn);
         query.setParameter("businessUnit", businessUnit);
-        Object[] response = (Object[]) query.uniqueResult();
-        return response;
+        if(checkForValidation) {
+            if ((suppliers != null) && !suppliers.isEmpty()){
+                query.setParameterList("supplier", suppliers);
+            }
+            if (!isNull(customer) && !customer.isEmpty()) {
+                query.setParameter("customer", customer);
+            }
+            if(auditTypes.isEmpty()){
+                auditTypes.add("");
+            }
+            query.setParameterList("auditTypes", auditTypes);
+
+            Map<String, List> vars = qOptions.getLists();
+            for ( String key : vars.keySet() ) {
+                query.setParameterList(key, vars.get(key));
+            }
+            Map<String, Date> dates = qOptions.getDates();
+            for ( String key : dates.keySet() ) {
+                query.setParameter(key, dates.get(key));
+            }
+        }
+        List<Object[]> tempList = query.list();
+        return (tempList == null || tempList.isEmpty()) ? null : (Object[]) (tempList.get(0));
     }
     
     public AmType getAmType(String amType, long typeRev, List<String> businessUnits){
@@ -238,6 +279,7 @@ public class AuditDAO extends BaseDAO{
         Criteria cr = session.createCriteria(AmRecord.class);
         cr.add(Restrictions.eq("auditStatus", auditStatus));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
         List<AmRecord> amRecordList = cr.list();
         return amRecordList; 
     }

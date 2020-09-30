@@ -1,4 +1,4 @@
-// LINT_TAG E4136E6CFCC5829B753ED0E41739B60144913570678D73C0B959DB4C5AA3393D
+// LINT_TAG F86F37CDA17D641193FE8B963DEA8DB571FE6820D9FA807B85B6050993611B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -185,7 +185,7 @@ public class AuditController {
         AuditIdentificationResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = auditService.getAuditIdentification(req);
+                response = auditService.getAuditIdentification(req, true);
             }
         } catch (Exception e) {
             System.out.println(req.toString());
