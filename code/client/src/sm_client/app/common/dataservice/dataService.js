@@ -1,5 +1,5 @@
 
-// LINT_TAG F84CBF32DD44731F27ABFBB543C8F12D206DF04ACDAC76932B761A564AD62FCA
+// LINT_TAG BEEEEF03C2CC8B7F3A974CE79961ECB361AED13110AC6F8F0DEFD2610DCE659C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4752,6 +4752,10 @@ class DataService {
 
     deleteCustomElement(params) {
         return this.doPut('dataCapture/deleteCustomElement', params);
+    }
+
+    reactivateCustomElement(params) {
+        return this.doPut('dataCapture/reactivateCustomElement', params);
     }
 
     customElementAuditTrail(params) {

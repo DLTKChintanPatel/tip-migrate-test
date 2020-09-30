@@ -1,4 +1,4 @@
-// LINT_TAG 899DCEC62680D3D246F0B1C57114B49A48159B5B517C25C975A29A4B9AE67D6A
+// LINT_TAG 3904805F4D42F2CA7DB5AD0E624CF2882E6F6A184DE6B178538541EF01782B11
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -67,6 +67,37 @@ class DataSegmentController extends ComponentController {
         this.segmentScope.$broadcast('DELETE_SEGMENT');
     }
 
+    reactivateSegment() {
+        this.segmentScope.$broadcast('REACTIVATE_SEGMENT');
+    }
+
+    reactivateCustomElement() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].DATA_SEGMENT);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "guiElementsPk": this.domain.currentSelectedDataSegment.guiElementsPk,
+                        "loginId":       this.userData.loginId,
+                        "businessUnit":  this.userData.businessUnit
+                    };
+                    this.dataSegmentService.reactivateCustomElement(params).then(data => {
+                        let message = data.message;
+                        if (message) {
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            angular.element('#warningModal').modal('show');
+                        } else {
+                            if (data.success) {
+                                this.removeFromGrid();
+                                this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+                            }
+                        }
+                    });
+                }
+            });
+    }
+
     prevRecord() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
@@ -103,6 +134,19 @@ class DataSegmentController extends ComponentController {
         //this.domain.elementType = record.elementType;
         this.domain.label = record.label;
         this.segmentScope.$broadcast('SEGMENT_RECORD_CHANGED');
+    }
+
+    removeFromGrid() {
+        this.domain.dataSegmentGridData.splice(this.domain.currentRecordIndex, 1);
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
+        if (this.domain.dataSegmentGridData.length == 0) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedDataSegment = null;
+            this.domain.elementType = "";
+            this.domain.label = "";
+        } else if (this.domain.currentRecordIndex == this.domain.dataSegmentGridData.length) {
+            this.domain.currentRecordIndex--;
+        }
     }
 
     allowPrev () {
