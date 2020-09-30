@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm200930c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
@@ -25,11 +26,25 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_DASHBOARD_USER_WEB ADD CHART_ORDER NUMERIC(10,0)
-	
-	ALTER TABLE G_DASHBOARD_CHART ADD X_LABEL NVARCHAR(80) DEFAULT 'Time' WITH VALUES
+    
+    set @ex = dbo.columnExists('G_DASHBOARD_USER_WEB ', 'CHART_ORDER');
+    if @ex < 1
+    Begin
+      ALTER TABLE G_DASHBOARD_USER_WEB ADD CHART_ORDER NUMERIC(10,0);
+    End;
 
-	ALTER TABLE G_DASHBOARD_CHART ADD Y_LABEL NVARCHAR(80) DEFAULT 'Value' WITH VALUES
+    set @ex = dbo.columnExists('G_DASHBOARD_CHART ', 'X_LABEL');
+    if @ex < 1
+    Begin
+      ALTER TABLE G_DASHBOARD_CHART ADD X_LABEL NVARCHAR(80) DEFAULT 'Time' WITH VALUES;
+    End;
+	
+    set @ex = dbo.columnExists('G_DASHBOARD_CHART ', 'Y_LABEL');
+    if @ex < 1
+    Begin
+      ALTER TABLE G_DASHBOARD_CHART ADD Y_LABEL NVARCHAR(80) DEFAULT 'Value' WITH VALUES;
+    End;
+	
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
