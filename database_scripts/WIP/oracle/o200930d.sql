@@ -34,6 +34,13 @@ BEGIN
 		    WHEN column_exists THEN
 			  NULL;
 		  END;
+      
+      BEGIN
+	  		Execute Immediate 'ALTER TABLE SR_SETUP_HIST ADD INCLUDE_DPMO_CALC VARCHAR2(1 CHAR) DEFAULT (''F'')';
+		  EXCEPTION
+		    WHEN column_exists THEN
+			  NULL;
+		  END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

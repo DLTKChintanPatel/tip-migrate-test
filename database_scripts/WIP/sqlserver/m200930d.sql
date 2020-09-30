@@ -32,6 +32,12 @@ Begin
 		ALTER TABLE SR_SETUP ADD INCLUDE_DPMO_CALC NVARCHAR(1) DEFAULT 'F' WITH VALUES;
 	end;
 
+	set @ex = dbo.columnExists('SR_SETUP_HIST', 'INCLUDE_DPMO_CALC');
+	if @ex < 1
+	begin
+		ALTER TABLE SR_SETUP_HIST ADD INCLUDE_DPMO_CALC NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	end;
+
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
