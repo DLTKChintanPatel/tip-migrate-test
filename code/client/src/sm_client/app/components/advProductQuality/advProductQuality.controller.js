@@ -1,4 +1,4 @@
-// LINT_TAG 104A2D7259006010A4BFB0CED1020B891AD5C790C4ECB3C6568621FD65F62139
+// LINT_TAG C0F143DCC2565E20ABF50385009533DA525D6DAB29C347FDF1BC08ADEA847828
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -19,13 +19,19 @@ class AdvProductQualityController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.timeout = $timeout;
         this.BROADCAST_MESSAGES = {
-            "CREATE_APQ":         'APQ_RECORD_CREATE',
-            "SAVE_APQ":           'APQ_RECORD_SAVE',
-            "APQ_RECORD_CHANGED": 'APQ_RECORD_CHANGED'
+            "CREATE_APQ":            'APQ_RECORD_CREATE',
+            "SAVE_APQ":              'APQ_RECORD_SAVE',
+            "APQ_RECORD_CHANGED":    'APQ_RECORD_CHANGED',
+            "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
         };
+        this.domain.userHasEditAccess = this.userData.menuAccessMap.APQfrmApqProcess1075.accessType == 'E';
         this.findFormLoaded = {};
         this.getApqAuxiliaryData();
         this.subscribeForRecordLockNotification();
+    }
+
+    doesUserHasEditMenuAccessOnScreen() {
+        return true && this.domain.userHasEditAccess; // TODO: tab wise access might be different
     }
 
     drilldownAssignedTo() {
@@ -55,11 +61,11 @@ class AdvProductQualityController extends ComponentController {
     }
 
     canCreateApqRecord() {
-        return !this.isEditingRecord();
+        return !this.isEditingRecord() && this.domain.userHasEditAccess && lodash.get(this, "domain.apqPwadmin.allowDocumentCreation", "F") == "T";
     }
 
     canDeleteApqRecord() {
-        return !this.isEditingRecord();
+        return !this.isEditingRecord() && !this.isScreenReadOnly();
     }
 
     saveOrCancelEnabled() {
@@ -138,40 +144,38 @@ class AdvProductQualityController extends ComponentController {
         return gridConfig;
     }
 
+    getEmptyApqData() {
+        return {
+            "apqRecord":      {},
+            "apqType":        {},
+            "additionalInfo": {
+                "partDescription": null
+            },
+            "isApqViewOnly": true
+        };
+    }
+
     apqTypeSelectOKClick () {
         if (this.isNullOrEmpty(this.apqTypeSelect)) {
             return;
         }
         let apqType = this.apqTypeSelect;
-        let newApqRecord = this.getNewApqRecord(apqType);
-        this.domain.setHeaderInfo( newApqRecord, this.dateToFrmtDateDetailedCorrectHours);
-        this.hideApqTypeModal();
-        this.domain.setApqData({});
-
-        let params = {
-            "type":         apqType.type,
-            "typeRev":      apqType.typeRev,
-            "businessUnit": apqType.businessUnit
-        };
-        this.advProductQualityService.getApqTypeHist( params ).then( data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                this.domain.setApqRecord( newApqRecord );
-                this.domain.setApqType( data.apqTypeHist );
-                this.setOriginalCurrentApqRecord(this.domain.selectedApqListRow);
-                this.domain.selectedApqListRow = null;
-                this.setDomainFlagsForApqCreation();
-                this.navigateToIdentification({}, this.BROADCAST_MESSAGES.CREATE_APQ);
-            }
-        } );
+        let apqData = this.getEmptyApqData();
+        apqData.apqRecord = this.getNewApqRecord(apqType);
+        apqData.apqType = apqType;
+        apqData.isApqViewOnly = false;
+        this.setOriginalCurrentApqRecord(this.domain.selectedApqListRow);
+        this.domain.selectedApqListRow = {};
+        this.setDomainFlagsForApqCreation();
+        this.setApqDataInScreen(apqData);
+        this.navigateToIdentification({}, this.BROADCAST_MESSAGES.CREATE_APQ);
     }
 
     getNewApqRecord(apqType) {
         let newApqRecord = {
             "revision":     1,
             "apqStatus":    'NEW',
-            "whoModified":  'NA',
+            "whoModified":  '',
             "apqWhoResp":   this.userData.loginId,
             "apqSupplier":  this.userData.restrictSupplier,
             "siteCode":     this.userData.restrictSupplierSite,
@@ -224,10 +228,10 @@ class AdvProductQualityController extends ComponentController {
     cancelChanges() {
         this.domain.setIsApqCreating(false);
         this.domain.setIsApqUpdating(false);
-        if (this.domain.originalCurrentSelectedRow) {
+        if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
             this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
         } else {
-            this.domain.setApqData({});
+            this.setApqDataInScreen(this.getEmptyApqData());
             this.$state.go('app.advproductquality.apqlist');
         }
     }
@@ -260,7 +264,15 @@ class AdvProductQualityController extends ComponentController {
         }
     }
 
+    cleanUpForPreviousRecord() {
+        if (this.isCurrentRecordLockedByCurrentSession()) {
+            this.unlockApq(this.getRecordLockedInCurrentSession(), true);
+        }
+        this.unsubscribeApqRecord();
+    }
+
     setCurrentRecord ( record ) {
+        this.cleanUpForPreviousRecord();
         this.domain.selectedApqListRow = record;
         this.setOriginalCurrentApqRecord(this.domain.selectedApqListRow);
         this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf(record);
@@ -270,9 +282,7 @@ class AdvProductQualityController extends ComponentController {
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
                 } else if ( data.apqRecord ) {
-                    this.domain.setApqData(data);
-                    this.formatStringToDate(this.domain.getApqRecord());
-                    this.domain.setHeaderInfo(this.domain.getApqRecord());
+                    this.setApqDataInScreen(data);
                     this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
                 }
             } );
@@ -350,9 +360,17 @@ class AdvProductQualityController extends ComponentController {
         }
     }
 
-    dataModified() {
+    resetApqRecordTextAttachmentEditFlags(apqRecord) {
+        let textAttachmentEditFlags = [ "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised",
+            "isApprovalAttachmentRevised", "isClosureAttachmentRevised", "isProcessingAttachRevised", "isRiskAttachmentRevised" ];
+        textAttachmentEditFlags.forEach(flagName => apqRecord[flagName] = 'F');
+    }
+
+    dataModified(lockRecord = true) {
         this.domain.setIsApqUpdating(true);
-        this.setOriginalCurrentApqRecord(this.domain.selectedApqListRow);
+        if (lockRecord && !this.domain.isApqCreating) {
+            this.lockApq(this.domain.getApqRecord().apqsn);
+        }
     }
 
     isWebAdminAndFromUiConfig() {
@@ -710,13 +728,104 @@ class AdvProductQualityController extends ComponentController {
         return this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
+    insertRecordIntoGrid(listRow) {
+        let originalGridList = this.getOriginalGridRecords();
+        let gridListResult = this.getCurrentGridRecords();
+
+        gridListResult.push(listRow);
+        originalGridList.push(listRow);
+        this.domain.currentApqRecordIndex = gridListResult.length - 1;
+        this.domain.setSelectedListRow(listRow);
+    }
+
+    updateSelectedListRow(apqListRow) {
+        let selectedListRow = this.domain.getSelectedListRow();
+        if (this.objectIsEmpty(selectedListRow)) {
+            selectedListRow = {};
+        }
+        lodash.merge(selectedListRow, apqListRow);
+        let matchFunction = (apqRec1, apqRec2) =>  apqRec1.apqsn == apqRec2.apqsn && apqRec1.businessUnit == apqRec2.businessUnit;
+        this.findAndMergeRecordOnList(this.getOriginalGridRecords(), apqListRow, matchFunction);
+        this.findAndMergeRecordOnList(this.getCurrentGridRecords(), apqListRow, matchFunction);
+        this.domain.setSelectedListRow(selectedListRow);
+        this.domain.setOriginalCurrentSelectedRow(selectedListRow);
+    }
+
+    findAndMergeRecordOnList(list, record, match = (a, b) => false ) {
+        let item = list.find(element =>  match(element, record));
+        if (item) {
+            lodash.merge(item, record);
+        }
+    }
+
+    setApqDataInScreen(apqData) {
+        if (apqData) {
+            this.domain.setApqData(apqData);
+            this.domain.setApqRecord({ ...this.domain.getApqRecord(), ...this.domain.getApqRecordAdditionalInfo() });
+            this.formatStringToDate(this.domain.getApqRecord());
+            this.resetApqRecordTextAttachmentEditFlags(this.domain.getApqRecord());
+            this.domain.setHeaderInfo(this.domain.getApqRecord());
+            if (apqData.isApqViewOnly) {
+                this.makeScreenViewOnly();
+            }
+        } else {
+            this.setApqDataInScreen(this.getEmptyApqData());
+        }
+    }
+
+    makeScreenViewOnly() {
+        this.resetEditFlags();
+        this.domain.setIsApqRecordViewOnly(true);
+        this.scope.$broadcast(this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY);
+    }
+
+    saveDataCompleted(apqData, apqListRow, insertNewRecord, unlock = true) {
+        this.resetEditFlags();
+        if (!this.objectIsEmpty(apqData)) {
+            this.setApqDataInScreen(apqData);
+        }
+        if (!this.objectIsEmpty(apqListRow)) {
+            if (insertNewRecord) {
+                this.insertRecordIntoGrid(apqListRow);
+            }
+            this.updateSelectedListRow(apqListRow);
+        }
+        if (unlock) {
+            this.unlockApq(this.domain.getApqRecord().apqsn, true);
+        }
+    }
+
     resetEditFlags() {
+        this.domain.setIsApqCreating(false);
+        this.domain.setIsApqUpdating(false);
+    }
+
+    getCurrentGridRecords() {
+        if (!this.domain.currentGridResults) {
+            this.domain.currentGridResults = [];
+        }
+        return this.domain.currentGridResults;
+    }
+
+    getOriginalGridRecords() {
+        if (!this.domain.originalApqGridData) {
+            this.domain.originalApqGridData = [];
+        }
+        return this.domain.originalApqGridData;
+    }
+
+    setCurrentGridRecords(recordList) {
+        this.domain.currentGridResults = recordList;
+    }
+
+    getListQueryConditions() {
+        return lodash.get(this, "domain.query.conditions", null);
     }
 
     // #Record Lock
 
     shouldCheckRecordLockInThisScreen() {
-        return this.name != 'advproductquality' && this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn > 0;
+        return this.name != 'advproductquality' && this.getCurrentRecordSn() > 0;
     }
 
     shouldSubscribeToRecordLockForCurrentRecord() {
@@ -726,12 +835,10 @@ class AdvProductQualityController extends ComponentController {
     subscribeForRecordLockNotification() {
         if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-            this.checkRecordLockStatus(this.domain.selectedApqListRow.apqsn, true)
+            this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
                 .then( () => {
                     if ( this.shouldSubscribeToRecordLockForCurrentRecord() ) {
-                        if (this.notificationService) {
-                            this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
-                        }
+                        this.subscribeApqRecord();
                     }
                 });
         }
@@ -882,7 +989,7 @@ class AdvProductQualityController extends ComponentController {
         if (!this.objectIsEmpty(recordLockStatus)) {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(recordLockStatus);
         }
-        this.setScreenViewOnly();
+        this.makeScreenViewOnly();
     }
 
     resetRecordLockInformation() {
@@ -897,64 +1004,78 @@ class AdvProductQualityController extends ComponentController {
         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(recordLockStatus);
     }
 
-    getSubscriptionTokenForCurrentApqRecord() {
-        return "APQ" + this.domain.selectedApqListRow.apqsn + this.userData.businessUnit;
+    getSubscriptionTokenForCurrentApqRecord(apqsn) {
+        if (!apqsn) {
+            apqsn = this.getCurrentRecordSn();
+        }
+        return "APQ" + apqsn + this.userData.businessUnit;
     }
 
     getCurrentRecordSn() {
         return lodash.get(this, "domain.selectedApqListRow.apqsn", 0);
     }
 
+    isScreenReadOnly() {
+        return !this.doesUserHasEditMenuAccessOnScreen() || this.objectIsEmpty(this.domain.apqData) || this.domain.isApqRecordViewOnly();
+    }
+
+    unsubscribeApqRecord() {
+        if (this.notificationService) {
+            this.domain.subscribedRecords.forEach(apqsn => {
+                this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentApqRecord(apqsn), this);
+            });
+        }
+    }
+
+    subscribeApqRecord() {
+        if (this.notificationService) {
+            this.unsubscribeApqRecord(); // to make sure only one subscription at a time
+            this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
+            this.subscribedRecords.push(this.getCurrentRecordSn());
+        }
+    }
+
     // TODO:
+
+    isGoingToIdentificationToCreate() {
+        return this.getGoingToState().includes( "app.advproductquality.apqidentification") && this.domain.isApqCreating;
+    }
+
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 if (event) {
-                    //Warn user if leaving without saving
-                    // if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
-                    //     this.goingToStateWithoutSaving = super.getGoingToState();
-                    //     event.preventDefault();
-                    //     doLogout = false;
-                    //     this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                    //     angular.element('#warnOnUnSavedData').modal('show');
-                    //     break;
-                    // }
+                    if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate()) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        if (this.name != "advproductquality") {
+                            this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
+                        }
+                        break;
+                    }
                 }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                // this.saveData();
-                if ( ( !super.getGoingToState().includes( "app.advproductquality" ) || super.getGoingToState().includes( "app.advproductquality.apqlist" ) )
+                if ( ( !this.getGoingToState().includes( "app.advproductquality" ) || this.getGoingToState().includes( "app.advproductquality.apqlist" ) )
                     && this.getCurrentRecordSn() ) {
-                    super.unlockCa( this.getCurrentRecordSn() );
+                    this.unlockApq( this.getCurrentRecordSn() );
                 }
-                // if ( !super.getGoingToState().includes( "app.correctiveaction" ) ) {
-                //     this.domain.setCaReturnState(null);
-                //     this.domain.clearPreviousStateData();
-                // }
-                if (this.domain.selectedApqListRow.apqsn) {
-                    this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
+                if (this.getCurrentRecordSn() && this.notificationService) {
+                    this.unsubscribeApqRecord();
                 }
                 doLogout = false;
                 break;
-            // case "tip:download":
-            //     if ( this.causeAttachSettings.viewingDoc || this.correctiveActionAttachSettings.viewingDoc || this.preventiveActionAttachSettings.viewingDoc ) {
-            //         this.causeAttachSettings.viewingDoc = false;
-            //         this.correctiveActionAttachSettings.viewingDoc = false;
-            //         this.preventiveActionAttachSettings.viewingDoc = false;
-            //         doLogout = false;
-            //     }
-            //     break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
                 if ( this.getCurrentRecordSn() ) {
-                //     this.saveData( true );
                     this.unlockApq( this.getCurrentRecordSn() );
                 }
-                if (this.getCurrentRecordSn()) {
-                    this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
+                if (this.getCurrentRecordSn() && this.notificationServic) {
+                    this.unsubscribeApqRecord();
                 }
                 doLogout = false;
                 break;

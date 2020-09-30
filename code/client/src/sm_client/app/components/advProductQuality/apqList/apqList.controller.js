@@ -1,4 +1,4 @@
-// LINT_TAG A20B2AE0C95DFA8C0D8CD6B030E7CCB41C9194F3E055787799341DA4E598806B
+// LINT_TAG CECF3635E78E2451D25ABA0F558264AA6BC410BEDF49C4AFF98F76CC8F052D49
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -82,8 +82,9 @@ class ApqListController extends AdvProductQualityController {
             $scope.$broadcast( "PREP_QUERYBUILDER", self.queryArg );
         } );
 
-        $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, function () {
+        $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
             self.changeSelectedRow(false);
+            this.subscribeForRecordLockNotification();
         } );
 
         $scope.$on( 'APQPWADMIN_LOADED', function () {
@@ -235,7 +236,7 @@ class ApqListController extends AdvProductQualityController {
     loadApqList (params) {
         this.domain.currentApqRecordIndex = 0;
         this.domain.query = params;
-        this.apqListGridData = this.dataService.queryApqList( params )
+        this.dataService.queryApqList( params )
             .then( data => {
                 $log.info( 'loadApqList Received: ', data );
                 if ( data.data.message ) {

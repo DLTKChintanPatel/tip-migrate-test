@@ -1,4 +1,4 @@
-// LINT_TAG 84A6DB8E4CC072A0DC38EC0A81747EFDEE420C21867A5D070ECACFCFE1875BD9
+// LINT_TAG D25BC1D963ACF7B94A553E721AEEC01717F489949E633B745BFEE22224798D6A
 'use strict';
 import $log from 'hlog';
 
@@ -30,6 +30,7 @@ class AdvProductQualityDomain {
         this.apqData = {};
         this.processEnabled = false;
         this.userHasEditAccess = false;
+        this.subscribedRecords = [];
     }
 
     getProcessEnabled () {
@@ -90,6 +91,10 @@ class AdvProductQualityDomain {
 
     setSelectedListRow(apqRecord) {
         this.selectedApqListRow = apqRecord;
+    }
+
+    getSelectedListRow() {
+        return this.selectedApqListRow;
     }
 
     setHeaderInfo(rowData) {

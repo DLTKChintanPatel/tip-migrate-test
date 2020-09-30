@@ -1,4 +1,4 @@
-// LINT_TAG C524BE216E8774B014A12239C5232FF5A304B6BE4CBE6B940A51E452A250A8E2
+// LINT_TAG 553D0B122C8AC613D00A7CE752F2D164975BC990E1B091992945197FC47172D4
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -22,6 +22,9 @@ class ApqClosureController extends AdvProductQualityController {
         }
 
         let self = this;
+        $scope.$on(this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
+            this.subscribeForRecordLockNotification();
+        });
         $scope.$on( 'tip:logout', () => {
             $log.info( "caClosure tip:logout" );
             self.removeOrAddListeners( false );

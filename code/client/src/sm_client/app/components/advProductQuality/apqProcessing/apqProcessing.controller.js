@@ -1,4 +1,4 @@
-// LINT_TAG 1344B943D7E7D9FC833359B851573876A965B35AC261634BB61F9316DBA33EAB
+// LINT_TAG ED5F7D73F5C2279A17334BECEBC081478C34FDCB9E2F559360E39C07E83B60A1
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
@@ -37,6 +37,9 @@ class ApqProcessingController extends AdvProductQualityController {
             } else {
                 this.initializeUILayout();
             }
+        });
+        $scope.$on(this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
+            this.subscribeForRecordLockNotification();
         });
 
         $scope.$on('CANCEL_APQ_TYPE_CHANGES', () => {
