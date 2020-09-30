@@ -1,4 +1,4 @@
-// LINT_TAG 5C85290C1F787E34D1F8D05497F773A33A53F8CEC466A4EC395CF4A9172366B3
+// LINT_TAG 1A224F06BE912267804B918248D930020C51962503A6A2985434D4B70CD4B543
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -147,7 +147,16 @@ public class SrSetup  extends DomainBase {
      private Long poDelivLots;
      private String defaultInternalContact1;
      private String defaultInternalContact2;
-    
+    private String includeDpmoCalc;
+
+    public String getIncludeDpmoCalc() {
+        return includeDpmoCalc;
+    }
+
+    public void setIncludeDpmoCalc(String includeDpmoCalc) {
+        this.includeDpmoCalc = includeDpmoCalc;
+    }
+
     public SrSetup() {
     }
 

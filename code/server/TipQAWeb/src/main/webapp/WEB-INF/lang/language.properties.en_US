@@ -9876,3 +9876,4 @@ DUPLICATE_APQ_PROCESS_REPORT=A duplicate APQ Process Report Type already exists.
 APQ_PROCESS_REPORT_NOT_FOUND=The APQ Process Report Type Record was not found.
 CUSTOM_POPUP_REVISION = Custom Popup Revision
 AM_DOC_CAN_NOT_BE_VIEWED = Document cannot be viewed. Please use application
+INCLUDE_DPMO_CALCULATION_WHEN_RATING_BY_PART_NUMBER = Include DPMO Calculation when Rating By Part Number
