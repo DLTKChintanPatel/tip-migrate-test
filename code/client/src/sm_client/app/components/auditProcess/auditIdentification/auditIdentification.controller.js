@@ -1,4 +1,4 @@
-// LINT_TAG 8703F4C896146F93875892BB141C716230E8F614DC2364E5EFF13C2E05119A2D
+// LINT_TAG 928D57541189134B576F2A8EE8A55AC4128C6065B747738EA1E652AA86CB7E3A
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1214,7 +1214,14 @@ class AuditIdentificationController extends AuditProcessController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message && data.messageType == 'ERROR') {
-                    self.$state.go('error', { "data": data.message });
+                    if (data.message == 'AM_DOC_CAN_NOT_BE_VIEWED') {
+                        self.warningMessage = self.getVariMessage(data.message);
+                        self.messageDialogBoxService.show(self.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( ()=> {
+                            self.$state.go('error', { "data": self.warningMessage });
+                        });
+                    } else {
+                        self.$state.go('error', { "data": data.message });
+                    }
                 } else {
                     self.domain.auditResults = [];
                     self.domain.currentGridResults = [];

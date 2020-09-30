@@ -1,4 +1,4 @@
-// LINT_TAG 84A6DB8E4CC072A0DC38EC0A81747EFDEE420C21867A5D070ECACFCFE1875BD9
+// LINT_TAG D25BC1D963ACF7B94A553E721AEEC01717F489949E633B745BFEE22224798D6A
 'use strict';
 import $log from 'hlog';
 
@@ -12,6 +12,15 @@ class AdvProductQualityDomain {
         this.allSelectedApqListRows = [];
         this.currentApqRecordIndex = 0;
         this.query = null;
+        this.isApqCreating = false;
+        this.isApqUpdating = false;
+        this.headerInfo = {};
+        this.originalCurrentSelectedRow = null;
+        this.apqPwadmin = null;
+        this.lockedSnInCurrentSession = 0;
+        this.currentRecordLockedByOther = false;
+        this.recordLockStatusMessage = "";
+        this.apqData = {};
         this.clear ();
     }
 
@@ -21,6 +30,7 @@ class AdvProductQualityDomain {
         this.apqData = {};
         this.processEnabled = false;
         this.userHasEditAccess = false;
+        this.subscribedRecords = [];
     }
 
     getProcessEnabled () {
@@ -69,6 +79,58 @@ class AdvProductQualityDomain {
 
     getApqRecordAdditionalInfo () {
         return this.apqData.additionalInfo;
+    }
+
+    setIsApqCreating(value) {
+        this.isApqCreating = value;
+    }
+
+    setIsApqUpdating(value) {
+        this.isApqUpdating = value;
+    }
+
+    setSelectedListRow(apqRecord) {
+        this.selectedApqListRow = apqRecord;
+    }
+
+    getSelectedListRow() {
+        return this.selectedApqListRow;
+    }
+
+    setHeaderInfo(rowData) {
+        if ( rowData ) {
+            this.headerInfo.apqnumber = rowData.apqnumber;
+            this.headerInfo.apqStatus = rowData.apqStatus;
+            this.headerInfo.apqWhoResp = rowData.apqWhoResp;
+            this.headerInfo.apqsn = rowData.apqsn;
+            this.headerInfo.apqRev = rowData.apqRev;
+            this.headerInfo.revision = rowData.revision;
+            this.headerInfo.whoModified = rowData.whoModified;
+            this.headerInfo.dateModified = rowData.dateModified;
+            this.headerInfo.apqSupplier = rowData.apqSupplier;
+            this.headerInfo.siteCode = rowData.siteCode;
+            this.headerInfo.businessUnit = rowData.businessUnit;
+        } else {
+            this.clearHeaderInfo();
+        }
+    }
+
+    clearHeaderInfo() {
+        this.headerInfo.apqnumber = null;
+        this.headerInfo.apqStatus = null;
+        this.headerInfo.apqWhoResp = null;
+        this.headerInfo.apqsn = null;
+        this.headerInfo.apqRev = null;
+        this.headerInfo.revision = null;
+        this.headerInfo.whoModified = null;
+        this.headerInfo.dateModified = null;
+        this.headerInfo.apqSupplier = null;
+        this.headerInfo.siteCode = null;
+        this.headerInfo.businessUnit = null;
+    }
+
+    setOriginalCurrentSelectedRow(record) {
+        this.originalCurrentSelectedRow = record;
     }
 
     static factory () {

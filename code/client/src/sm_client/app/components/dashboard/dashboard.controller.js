@@ -1,4 +1,4 @@
-// LINT_TAG D80B021000AECB1DFAE314325C06A0E4FDE4291123D433B4CB53C8DA6E11D932
+// LINT_TAG 3902363E28D7A6EE93DAD39F499B5CD4524658800659F8DB70B42F10EF6276D2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -143,6 +143,7 @@ class DashboardController extends ComponentController {
         this.loadActionCountGrid(params);
         this.loadTrendGrid(params);
         this.refreshTrendData();
+        this.initUiSortableOptions();
     }
 
     // stopTheOperation() {
@@ -354,7 +355,7 @@ class DashboardController extends ComponentController {
         var currentDashboardLayout = this.allAvailableDashboardLayouts.filter(item => {
             return item.userType === self.currentUserType;
         })[0];
-        this.dashboardLayout = currentDashboardLayout.prefDetails;
+        this.dashboardLayout = this.sortChartsAccordingToChartOrder(currentDashboardLayout.prefDetails);
     }
 
     openAddChartModal(event, query) {
@@ -525,7 +526,7 @@ class DashboardController extends ComponentController {
             })[0];
         }
 
-        this.dashboardLayout = currentDashboardLayout.prefDetails;
+        this.dashboardLayout = this.sortChartsAccordingToChartOrder(currentDashboardLayout.prefDetails);
     }
 
     getCurrentView() {
@@ -1641,6 +1642,52 @@ class DashboardController extends ComponentController {
         for (var i = 0; i < this.dashboardLayout.length; i++) {
             $("#dashboardChart-" + this.dashboardLayout[i].chartId + "").data("dxChart").refresh();
         }
+    }
+
+    initUiSortableOptions() {
+        this.dashboardLayOutSortableOptions = {
+            'ui-floating': true,
+            "stop":        () => {
+                let chartIdToChartOrderMap = {};
+                let currentOrder = 0;
+                this.dashboardLayout.forEach(chart => {
+                    currentOrder++;
+                    chart.chartOrder = currentOrder;
+                    chartIdToChartOrderMap[chart.chartId] = chart.chartOrder;
+                });
+
+                let params = {
+                    "loginId":          this.userData.loginId,
+                    "businessUnit":     this.userData.businessUnit,
+                    "chartIdsToOrders": chartIdToChartOrderMap
+                };
+
+                this.dashboardService.saveChartOrdersForDashboard(params).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
+            }
+        };
+
+        this.supplierChartSortableOptions = {
+            'ui-floating': true
+        };
+    }
+
+    sortChartsAccordingToChartOrder(layoutList) {
+        layoutList.sort((a, b) => {
+            if (a.chartOrder && b.chartOrder) {
+                if (a.chartOrder < b.chartOrder) {
+                    return -1;
+                } else if (a.chartOrder > b.chartOrder) {
+                    return 1;
+                }
+            }
+            return 0;
+        });
+
+        return layoutList;
     }
 }
 export default DashboardController;

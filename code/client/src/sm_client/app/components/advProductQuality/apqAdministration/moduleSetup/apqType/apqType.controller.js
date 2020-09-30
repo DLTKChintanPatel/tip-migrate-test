@@ -153,8 +153,7 @@ class ApqTypeController extends ComponentController {
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                     this.updateApqTypeGridData();
                     this.domain.clearFlags();
-                    this.scope.$broadcast("APQ_TYPE_RECORD_CHANGED");
-                    this.scope.$broadcast("SAVE_CONFIGURATION"); // TODO: Check if we need this broadcast
+                    this.scope.$broadcast("APQ_TYPE_RECORD_CHANGED", true);
                 }
             });
         } else {
@@ -202,6 +201,7 @@ class ApqTypeController extends ComponentController {
     cancelChanges() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
+        this.scope.$broadcast("CANCEL_APQ_TYPE_CHANGES");
     }
 
     toggleHistory() {

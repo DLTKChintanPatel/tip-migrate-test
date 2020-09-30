@@ -1,5 +1,5 @@
 
-// LINT_TAG CE0408E5B560E09C2BED32CB866ABA8C1A249324E68A8A2D9C726F7A46F310AD
+// LINT_TAG 6A55589B3E47210E514139231D211D3B2B302A3752812AE56DBD691BC2417AC7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4754,6 +4754,10 @@ class DataService {
         return this.doPut('dataCapture/deleteCustomElement', params);
     }
 
+    reactivateCustomElement(params) {
+        return this.doPut('dataCapture/reactivateCustomElement', params);
+    }
+
     customElementAuditTrail(params) {
         return this.doPut('dataCapture/dataSegment/auditTrail', params);
     }
@@ -6419,10 +6423,6 @@ class DataService {
 
     deleteGDeptToApprovalRecord(params) {
         return this.doPut("gd/deleteGDeptToApprovalRecord", params);
-    }
-
-    getGTaskPlanTemplate(params) {
-        return this.doPut("g/getGTaskPlanTemplate", params);
     }
 
     SaveOrUpdateGTaskPlanTemplate(params) {
@@ -9128,6 +9128,14 @@ class DataService {
         return this.doPut('apq/queryApqList', params);
     }
 
+    getSavedCustomElementDataForApq(params) {
+        return this.doPut('apq/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForApq(params) {
+        return this.doPut('apq/dataCapture/saveData', params);
+    }
+
     saveOrUpdateAdvProductQualityModule(params) {
         return this.doPut('saveOrUpdateAdvProductQualityModule', params);
     }
@@ -9138,10 +9146,6 @@ class DataService {
 
     updateSecGrpToApqTypeRel(params) {
         return this.doPut("securityGroup/apqTypeRel/update", params);
-    }
-
-    getApqProcessReportList(params) {
-        return this.doPut('apq/getApqProcessReportList', params);
     }
 
     getApqTypeReportTypeRelList(params) {
@@ -9218,6 +9222,22 @@ class DataService {
 
     saveUpdateGCategory(params) {
         return this.doPut("cm/saveUpdateGCategory", params);
+    }
+
+    saveOrUpdateApqRecord(params) {
+        return this.doPut('apq/createOrUpdate', params);
+    }
+
+    getApqTypesToCreate(params) {
+        return this.doPut('apq/getApqTypesToCreate', params);
+    }
+
+    getApqTypeHist(params) {
+        return this.doPut('apq/getApqTypeHist', params);
+    }
+
+    saveChartOrdersForDashboard(params) {
+        return this.doPut('dashboard/saveChartOrdersInGDashboardUserWeb', params);
     }
 
     static factory($q, $http, restService) {

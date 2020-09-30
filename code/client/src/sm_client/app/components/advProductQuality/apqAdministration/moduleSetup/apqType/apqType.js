@@ -23,6 +23,7 @@ import apqTypeRelTaskPlanTemplate from './apqTypeRelations/apqTypeRelTaskPlanTem
 import apqTypeNotifications from './apqTypeNotifications/apqTypeNotifications';
 import apqNotification from './apqTypeNotifications/apqNotification/apqNotification';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
+import apqTypeUiConfig from './uiConfig/uiConfig';
 
 let apqType = angular.module('app.apqType', [
     'ui.router',
@@ -38,6 +39,7 @@ let apqType = angular.module('app.apqType', [
     apqTypeNotifications.name,
     apqNotification.name,
     messageDialogBox.name,
+    apqTypeUiConfig.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
