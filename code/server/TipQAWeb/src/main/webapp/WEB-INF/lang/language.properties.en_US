@@ -9866,5 +9866,6 @@ SHOW_PROCESSING = Show Processing
 APQ_PROCESS_REPORT_TYPE=APQ Process Report Type
 DUPLICATE_APQ_PROCESS_REPORT=A duplicate APQ Process Report Type already exists. Please re-enter.
 APQ_PROCESS_REPORT_NOT_FOUND=The APQ Process Report Type Record was not found.
+CUSTOM_POPUP_REVISION = Custom Popup Revision
 APQ_SUBSCRIPTIONS=APQ Subscriptions
 APQSN=APQSN

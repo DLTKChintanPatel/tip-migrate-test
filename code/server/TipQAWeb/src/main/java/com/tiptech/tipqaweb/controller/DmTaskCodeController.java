@@ -1,4 +1,4 @@
-// LINT_TAG 7261A12AF8E54434EAAB409B732161F19BE73EDB2F8153ACF64CAA560F97DFE3
+// LINT_TAG 24300FF84E08E717EDEC4722E7F27DC71BAD2A51B058A6942F5874299E880ADD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DmTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTaskCodeResponseDTO;
@@ -67,10 +68,12 @@ public class DmTaskCodeController {
     }
     
     @RequestMapping(value = "dm/getDmTaskCodeList", method = RequestMethod.PUT)
-    public @ResponseBody DmTaskCodeResponseDTO getDmTaskCodeList(){
+    public @ResponseBody DmTaskCodeResponseDTO getDmTaskCodeList(@RequestBody BaseRequestDTO req) {
         DmTaskCodeResponseDTO response = null;
         try {
-            response = dmTaskCodeService.getDmTaskCodeList();
+            if (req != null && req.validate()) {
+                response = dmTaskCodeService.getDmTaskCodeList(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmTaskCodeResponseDTO();

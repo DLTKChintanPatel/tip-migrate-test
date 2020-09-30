@@ -281,7 +281,7 @@ public class SupplierPerformancePoService {
             
             delivery.calculatePartialCredit();
 
-            poDeliveries.add(delivery);
+            poDeliveries.add(delivery.clone());
             PoDelivery poDelivery = new PoDelivery();
 
             BeanUtils.copyProperties(delivery, poDelivery);

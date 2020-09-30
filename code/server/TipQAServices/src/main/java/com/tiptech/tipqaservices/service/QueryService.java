@@ -1,4 +1,4 @@
-// LINT_TAG 2BA216A775A0FDC4B1CA29F9FA3D1A80FFA25F04C7AC8C15A83DBF064C6C34F8
+// LINT_TAG 36CF458ADD93CA812977B4D3146DE6210765CED7309F82971448272DE822EC1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -309,6 +309,9 @@ public class QueryService {
                 String relate = (String)pair.getValue();
                 String rType = "AND".equals(relate) ? "INNER " : "LEFT ";
                 QJoin qj = (QJoin)pair.getKey();
+                if(qj.getJoinText().startsWith("LEFT")) {
+                    rType = "";
+                }
                 if(raw.contains(qj.getJoinText())) {
                     int i = -1;
                     for(String temp : result) {
@@ -610,6 +613,15 @@ public class QueryService {
         String template = op.getTemplate();
         String opGroup = op.getqOpGroupName();
         List value = crit.getCriteriaValue();
+
+        //For checkbox datasegment false check includes both false and null
+        if("tfOnly".equals(opGroup) && "E".equals(value.get(0))) {
+            String eitherCheck = template.replace("snip", "snip2");
+            String additionalCheckForDataSegment = template.replace("=", "is");
+            additionalCheckForDataSegment = additionalCheckForDataSegment.replace("'snip'", "NULL");
+            template +=  " OR " + additionalCheckForDataSegment;
+            template += " OR " + eitherCheck;
+        }
         
         if( "T".equals(field.getForceUpper()) && "T".equals(op.getValueAllowed()) && op.getValueType().contains("text") ) {
             for(int i = 0; i < value.size(); i++) {
@@ -638,27 +650,24 @@ public class QueryService {
         String[] parts = colName.split("[.]");
         List<QJoin> jlist = queryDAO.getJoin(queryType, parts[0]);
         if(!jlist.isEmpty()) {
-            if(fieldId >= 100000) {
-                QJoin join = jlist.get(0);
-                String jtext = join.getJoinText();
-                varCnt++;
-                String tName = "CTAB" + Integer.toString(varCnt);
-                jtext = jtext.replace("%1%", tName);
-                jtext = jtext.replace("%2%", parts[2]);
-                jtext = jtext.replace("%3%", parts[3]);
-                if(jtext.contains("%4%")) {
-                    String tName2 = "CTAB" + Integer.toString(varCnt) + "_2";
-                    String selectQuery = getSelectQueryForSrCustomData(parts, tName, tName2);
-                    jtext = jtext.replaceAll("%4%", selectQuery);
+            for(QJoin join : jlist) {
+                if(fieldId >= 100000) {
+                    String jtext = join.getJoinText();
+                    varCnt++;
+                    String tName = "CTAB" + Integer.toString(varCnt);
+                    jtext = jtext.replace("%1%", tName);
+                    jtext = jtext.replace("%2%", parts[2]);
+                    jtext = jtext.replace("%3%", parts[3]);
+                    if(jtext.contains("%4%")) {
+                        String tName2 = "CTAB" + Integer.toString(varCnt) + "_2";
+                        String selectQuery = getSelectQueryForCustomData(parts, tName, tName2);
+                        jtext = jtext.replaceAll("%4%", selectQuery);
+                    }
+                    join.setJoinText(jtext);
+                    newSelect.setDbField(tName + "." + parts[1]);
+                    newSelect.setSelectAs(tName + "_" + parts[1]);
                 }
-                join.setJoinText(jtext);
                 joins.addJoin(join);
-                newSelect.setDbField(tName + "." + parts[1]);
-                newSelect.setSelectAs(tName + "_" + parts[1]);
-            } else {
-                for(QJoin join : jlist) {
-                    joins.addJoin(join);
-                }
             }
         }
 
@@ -719,6 +728,14 @@ public class QueryService {
                                 break;
                         }
 
+                        break;
+                    case "tfOnly":
+                        if("E".equals((String)value.get(0))) {
+                            temp = "T".replace("'", "''");
+                            temp2 = "F".replace("'", "''");
+                        } else {
+                            temp = ((String)value.get(0)).replace("'", "''");
+                        }
                         break;
                     default:
                         temp = ((String)value.get(0)).replace("'", "''");
@@ -1380,9 +1397,11 @@ public class QueryService {
         }
     }
 
-    private String getSelectQueryForSrCustomData(String[] parts, String tName, String tName2) {
-        String selectQuery = "( SELECT MAX(%5%.REVISION) FROM SR_CUSTOM_DATA %5%" +
-                " WHERE %1%.V_NUMBER = %5%.V_NUMBER" +
+    private String getSelectQueryForCustomData(String[] parts, String tName, String tName2) {
+        String tableName = parts[0];
+        String colName = getModuleSpecificCustomDataColName(tableName);
+        String selectQuery = "( SELECT MAX(%5%.REVISION) FROM " + tableName + " %5% " +
+                " WHERE %1%." + colName + " = %5%." + colName +
                 " AND %1%.BUSINESS_UNIT = %5%.BUSINESS_UNIT" +
                 " AND %5%.ELEMENT_ID = %2% " +
                 " AND %5%.SCREEN_NAME = '%3%' )";
@@ -1392,5 +1411,44 @@ public class QueryService {
         selectQuery = selectQuery.replaceAll("%3%", parts[3]);
         selectQuery = selectQuery.replaceAll("%5%", tName2);
         return selectQuery;
+    }
+
+    private String getModuleSpecificCustomDataColName(String tableName) {
+        String columnName = "";
+        switch(tableName) {
+            case "CA_CUSTOM_DATA":
+                columnName = "CASN";
+                break;
+            case "CH_CUSTOM_DATA":
+                columnName = "CHSN";
+                break;
+            case "NC_CUSTOM_DATA":
+                columnName = "NCSN";
+                break;
+            case "RI_CUSTOM_DATA":
+                columnName = "RISN";
+                break;
+            case "IP_CUSTOM_DATA":
+                columnName = "IPSN";
+                break;
+            case "GT_CUSTOM_DATA":
+                columnName = "TOOL_NUM";
+                break;
+            case "AM_CUSTOM_DATA":
+                columnName = "AMSN";
+                break;
+            case "DM_CUSTOM_DATA":
+                columnName = "DMSN";
+                break;
+            case "SR_CUSTOM_DATA":
+                columnName = "V_NUMBER";
+                break;
+            case "SN_CUSTOM_DATA":
+                columnName = "SNSN";
+                break;
+            default:
+                break;
+        }
+        return columnName;
     }
 }

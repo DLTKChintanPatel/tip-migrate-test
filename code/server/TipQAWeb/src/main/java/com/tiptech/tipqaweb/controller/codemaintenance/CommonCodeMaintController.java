@@ -1,4 +1,4 @@
-// LINT_TAG D5E0D4827FD467C2A7342B7BC37D541A1BDCC5BFF7FC332D81EC0C053A3063E3
+// LINT_TAG 7AF3BD983D65B989E74FEC204F39952EEFCB00C455927015A8E725C9A5750F13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,10 @@ import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GCategoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GCategorySaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GCategorySaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListRequestDTO;
@@ -4022,6 +4026,38 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new MassUpdateEndUsePartModelLoginIdRelResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getGCategoryList", method = RequestMethod.PUT)
+    public GCategoryListResponseDTO getGCategoryList(@RequestBody GCategoryListRequestDTO request) {
+        GCategoryListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getGCategoryList(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GCategoryListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/saveUpdateGCategory", method = RequestMethod.PUT)
+    public GCategorySaveUpdateResponseDTO saveUpdateGCategory(@RequestBody GCategorySaveUpdateRequestDTO request) {
+        GCategorySaveUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.saveUpdateGCategory(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GCategorySaveUpdateResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

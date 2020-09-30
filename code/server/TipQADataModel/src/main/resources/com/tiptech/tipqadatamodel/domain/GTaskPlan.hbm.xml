@@ -104,6 +104,9 @@ and open the template in the editor.
     <property name="isTaskResultTextRevised" type="string">
       <column length="1" name="IS_TASK_RESULT_TEXT_REVISED"/>
     </property>
+    <property name="header" type="string">
+      <column length="1" name="HEADER" default="'F'"/>
+    </property>
   </class>
 
   <database-object>
