@@ -1,4 +1,4 @@
-// LINT_TAG AA6DB58B2DF376D7BCEB250B4641E2CBED25629F45D54C708DA3B3C2BE040F90
+// LINT_TAG 3D7BF5CD3B958CA50AC2CCADB8FF25AB84BFFAC58FEACB96A30C28541E7F52FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,11 @@ import com.tiptech.tipqadatamodel.dto.ChSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ApqSubscriptionDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqSubscriptionListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqSubscriptionListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqSubscriptionSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqSubscriptionSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
@@ -239,6 +244,54 @@ public class SubscriptionController {
         try {
             if (aRequest != null && aRequest.validate()) {
                 response = subscriptionService.deleteChSubscriptionRelation(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/subscription/getApqSubscriptionList", method = RequestMethod.PUT)
+    public ApqSubscriptionListResponseDTO getApqSubscriptionList(@RequestBody ApqSubscriptionListRequestDTO request) {
+        ApqSubscriptionListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = subscriptionService.getApqSubscriptionList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqSubscriptionListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/subscription/updateSaveApqSubscriptionRelation", method = RequestMethod.PUT)
+    public ApqSubscriptionSaveUpdateResponseDTO updateSaveApqSubscriptionRelation(@RequestBody ApqSubscriptionSaveUpdateRequestDTO request) {
+        ApqSubscriptionSaveUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = subscriptionService.updateSaveApqSubscriptionRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqSubscriptionSaveUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/subscription/deleteApqSubscriptionRelation", method = RequestMethod.PUT)
+    public BaseDTO deleteApqSubscriptionRelation(@RequestBody ApqSubscriptionDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = subscriptionService.deleteApqSubscriptionRelation(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

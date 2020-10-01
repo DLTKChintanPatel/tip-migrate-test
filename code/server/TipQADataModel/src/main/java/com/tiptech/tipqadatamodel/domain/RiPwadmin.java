@@ -1,4 +1,4 @@
-// LINT_TAG 57847DFEC4B18CBBB939FFCCFDEE0C745C1CBA9A9D3276AC178001CD869C340C
+// LINT_TAG 27BCEF6531BF7C664C1BDF637B277AE330E1E07436B1D5D28F708784FF00AE41
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -40,6 +40,7 @@ public class RiPwadmin  extends DomainBase implements Pwadmin {
      private String allowConfigCreate;
      private String allowRiCriteriaImport;
      private String allowRiResultsImport;
+     private String allowMassUpdateRi;
 
     public RiPwadmin() {
         super();
@@ -269,7 +270,15 @@ public class RiPwadmin  extends DomainBase implements Pwadmin {
 
     @Override
     public String toString() {
-        return "RiPwadmin{" + "riPwadminPk=" + riPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", editClosedInsp=" + editClosedInsp + ", recordSourceInsp=" + recordSourceInsp + ", editClosedQty=" + editClosedQty + ", editClosedSerial=" + editClosedSerial + ", businessUnit=" + businessUnit + ", alwInspReverse=" + alwInspReverse + ", allowRtv=" + allowRtv + ", allowScrap=" + allowScrap + ", editQtysOnMaint=" + editQtysOnMaint + ", allowEditKeyData=" + allowEditKeyData + ", insertCriteria=" + insertCriteria + ", allowMassUpdateMaster=" + allowMassUpdateMaster + ", allowAddRemoveClause=" + allowAddRemoveClause + ", useTemplates=" + useTemplates + ", allowDestroy=" + allowDestroy + ", allowReprocessAutomation=" + allowReprocessAutomation + ", allowNcr=" + allowNcr + ", allowViewEditInspections=" + allowViewEditInspections + ", allowConfigUpdate=" + allowConfigUpdate + ", allowCheckFaiRecComplete=" + allowCheckFaiRecComplete + ", allowConfigCreate=" + allowConfigCreate + ", allowRiCriteriaImport=" + allowRiCriteriaImport + ", allowRiResultsImport=" + allowRiResultsImport + '}';
+        return "RiPwadmin{" + "riPwadminPk=" + riPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", editClosedInsp=" + editClosedInsp + ", recordSourceInsp=" + recordSourceInsp + ", editClosedQty=" + editClosedQty + ", editClosedSerial=" + editClosedSerial + ", businessUnit=" + businessUnit + ", alwInspReverse=" + alwInspReverse + ", allowRtv=" + allowRtv + ", allowScrap=" + allowScrap + ", editQtysOnMaint=" + editQtysOnMaint + ", allowEditKeyData=" + allowEditKeyData + ", insertCriteria=" + insertCriteria + ", allowMassUpdateMaster=" + allowMassUpdateMaster + ", allowAddRemoveClause=" + allowAddRemoveClause + ", useTemplates=" + useTemplates + ", allowDestroy=" + allowDestroy + ", allowReprocessAutomation=" + allowReprocessAutomation + ", allowNcr=" + allowNcr + ", allowViewEditInspections=" + allowViewEditInspections + ", allowConfigUpdate=" + allowConfigUpdate + ", allowCheckFaiRecComplete=" + allowCheckFaiRecComplete + ", allowConfigCreate=" + allowConfigCreate + ", allowRiCriteriaImport=" + allowRiCriteriaImport + ", allowRiResultsImport=" + allowRiResultsImport + ", allowMassUpdateRi=" + allowMassUpdateRi + '}';
+    }
+
+    public String getAllowMassUpdateRi() {
+        return allowMassUpdateRi;
+    }
+
+    public void setAllowMassUpdateRi(String allowMassUpdateRi) {
+        this.allowMassUpdateRi = allowMassUpdateRi;
     }
 }
 

@@ -1,17 +1,17 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
-   mods by: Enosis
-   date: 09/30/2020
-   versions: WEB
-   issue: TWJ-1036
-   desc: Add new fields in G_DASHBOARD_CHART and G_DASHBOARD_USER_WEB
-   New Fields: CHART_ORDER, X_LABEL, Y_LABEL
+    mods by: tab
+       date: 09/30/2020
+   versions: 10.0.0.15
+      issue: TWJ-1714
+       desc: Add columns INCLUDE_DPMO_CALC into SR_SETUP table
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm200930c'
+DECLARE @ex int
+select @filename = 'm200930d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
 if @res = 1
@@ -25,12 +25,19 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_DASHBOARD_USER_WEB ADD CHART_ORDER NUMERIC(10,0)
-	
-	ALTER TABLE G_DASHBOARD_CHART ADD X_LABEL NVARCHAR(80) DEFAULT 'Time' WITH VALUES
 
-	ALTER TABLE G_DASHBOARD_CHART ADD Y_LABEL NVARCHAR(80) DEFAULT 'Value' WITH VALUES
-	
+	set @ex = dbo.columnExists('SR_SETUP', 'INCLUDE_DPMO_CALC');
+	if @ex < 1
+	begin
+		ALTER TABLE SR_SETUP ADD INCLUDE_DPMO_CALC NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	end;
+
+	set @ex = dbo.columnExists('SR_SETUP_HIST', 'INCLUDE_DPMO_CALC');
+	if @ex < 1
+	begin
+		ALTER TABLE SR_SETUP_HIST ADD INCLUDE_DPMO_CALC NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	end;
+
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

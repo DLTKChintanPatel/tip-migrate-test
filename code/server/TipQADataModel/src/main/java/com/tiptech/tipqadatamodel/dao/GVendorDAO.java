@@ -1,4 +1,4 @@
-// LINT_TAG CCF36F4EA10DA11EDBDCAC3E68CB274B99EA795E0372AB41494548C1BE27798
+// LINT_TAG 34ADFEA442082944B634EF04999DA192128E03D4A390A8E93DE14423004B70B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,18 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
-import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -28,6 +22,10 @@ import org.hibernate.type.IntegerType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
 /**
  *
@@ -245,7 +243,7 @@ public class GVendorDAO extends BaseDAO{
         }
         return isSuccess;
     }
-    
+
     @Transactional
     public List<Object[]> findSiteManagedSuppliers(FindSupplierRequestDTO req, List<String> businessUnitList) {
         StringBuilder query = new StringBuilder(200);
