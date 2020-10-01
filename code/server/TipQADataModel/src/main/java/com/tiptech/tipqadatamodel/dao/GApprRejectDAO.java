@@ -1,4 +1,4 @@
-// LINT_TAG 11A8FBE208A68C43C7F6F55662ABF72EBF19DF0470A577EEAC5E7C8CD6B8D01D
+// LINT_TAG D4C671F50175F7777B2C513272B80F5C695D169A4758B94DBD108A546E615359
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,25 @@ public class GApprRejectDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Transactional
+    public GApprReject getApprReject(String apprRejectReason, List<String> businessUnitList) {
+        return getApprReject(sessionFactory.getCurrentSession(), apprRejectReason, businessUnitList);
+    }
+
+    public GApprReject getApprReject(Session session, String apprRejectReason, List<String> businessUnitList) {
+        Criteria cr = session.createCriteria(GApprReject.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("gApprRejectPk"));
+        cr.setMaxResults(1);
+        List<GApprReject> apprRejectList = cr.list();
+        if(apprRejectList.size() > 0) {
+            return apprRejectList.get(0);
+        } else {
+            return null;
+        }
+    }
 
     @Transactional
     public List<GApprReject> getApprRejectList(List<String> businessUnitList, String apprRejectReason, String apprRejectDesc, String moduleType) {
@@ -122,12 +141,11 @@ public class GApprRejectDAO extends BaseDAO {
         return apprRejectsList;
      }
     
-    public void updateSaveCauseCode(GApprReject apprReject) throws Exception{
+    public void updateSaveApprReject(GApprReject apprReject, boolean isNew) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         ZNextId zNextIdGApprReject = null;
-        boolean isNewRecord = apprReject.getgApprRejectPk() == 0;
-        if(isNewRecord){
+        if(isNew){
             zNextIdGApprReject = getNext("G_APPR_REJECT", apprReject.getBusinessUnit(), "G_APPR_REJECT_PK");
             apprReject.setgApprRejectPk(zNextIdGApprReject.getNextId());
         }
@@ -135,7 +153,7 @@ public class GApprRejectDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            if(isNewRecord){
+            if(isNew){
                 apprReject.setrStatus("A");
                 session.save(apprReject);
             }
