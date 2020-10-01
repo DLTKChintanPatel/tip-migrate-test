@@ -1,5 +1,5 @@
 
-// LINT_TAG 892D43B1BB9A4AB2CBE7E571C2CF0482C13342A1591AC2CC014F0AE497E7644B
+// LINT_TAG 2A8D842902222DC83D5AF6CFAEA9750611BA22B6DDCA91A5938D71D5B721FBDC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1645,6 +1645,10 @@ class DataService {
 
     getRiSpecificCriteriaHistory(params) {
         return this.doPut('ri/getRiSpecificCriteriaHistory', params);
+    }
+
+    massReassignRi(params) {
+        return this.doPut('ri/massReassign', params);
     }
 
     getNCListForPartNumber(partNumber, isShowLimitedRecord, ncStatus) {
@@ -9245,6 +9249,18 @@ class DataService {
 
     saveChartOrdersForDashboard(params) {
         return this.doPut('dashboard/saveChartOrdersInGDashboardUserWeb', params);
+    }
+
+    getApqSubscriptionList(params) {
+        return this.doPut('subscription/getApqSubscriptionList', params);
+    }
+
+    updateSaveApqSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveApqSubscriptionRelation', params);
+    }
+
+    deleteApqSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteApqSubscriptionRelation', params);
     }
 
     static factory($q, $http, restService) {

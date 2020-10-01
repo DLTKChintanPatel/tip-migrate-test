@@ -1,4 +1,4 @@
-// LINT_TAG 87B61B8E69CF55768840747E084C9B783279F3B1A01C6AFB2482E74B41BCA8FE
+// LINT_TAG 875FB2E1C8065854EC46506E1653B83EB5A49AA330949DD10D5FF3671B5D3F40
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -6,12 +6,13 @@ import GridController from './../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from './../../grid/grid.controller';
 
 class DataSegmentController extends ComponentController {
-    constructor ( name, dataService, datasegmentdomain, datasegmentservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, datasegmentdomain, datasegmentservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = datasegmentdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         // this.$stateParams = $stateParams;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.dataSegmentService = datasegmentservice;
@@ -68,10 +69,6 @@ class DataSegmentController extends ComponentController {
     }
 
     reactivateSegment() {
-        this.segmentScope.$broadcast('REACTIVATE_SEGMENT');
-    }
-
-    reactivateCustomElement() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].DATA_SEGMENT);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)

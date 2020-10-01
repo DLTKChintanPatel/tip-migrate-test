@@ -52,7 +52,7 @@
                     <input type="text" class="form-control" maxlength="50" 
                         ng-model="vm.domain.currentSelectedRecord.ulPartNumber" 
                         ng-disabled="!vm.domain.newRecord" capitalize="true"
-                     name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:0')">
+                     name="none" autocomplete="off" ng-blur="vm.lookupPartNumber()" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:0')">
                     <span ng-click="vm.domain.newRecord && vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.newRecord">
                         <i class="fa fa-ellipsis-v"></i>
                         <datalist id="partNumberMRUList">

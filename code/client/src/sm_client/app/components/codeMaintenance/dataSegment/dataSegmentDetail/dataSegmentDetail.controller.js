@@ -1,4 +1,4 @@
-// LINT_TAG 6A56929125C5ECAA72D4199E7E58536AF6DD96954C3C504D4216418DB5590258
+// LINT_TAG 6259F98C09C6C7AE13C0AE87F6DC7890EDC3E887B7677B89EE0067143807A30E
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -10,7 +10,7 @@ import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/ass
 
 class DataSegmentDetailController extends DataSegmentController {
     constructor(dataSegmentDetailService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice, messageDialogBoxService, $compile) {
-        super('dataSegmentDetail', dataService, datasegmentdomain, dataSegmentDetailService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
+        super('dataSegmentDetail', dataService, datasegmentdomain, dataSegmentDetailService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $location);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -66,10 +66,6 @@ class DataSegmentDetailController extends DataSegmentController {
         });
         $scope.$on('DELETE_SEGMENT', function (event, arg) {
             self.deleteCustomElement();
-        });
-
-        $scope.$on('REACTIVATE_SEGMENT', function (event, arg) {
-            self.reactivateCustomElement();
         });
 
         if ($stateParams.initNew) {

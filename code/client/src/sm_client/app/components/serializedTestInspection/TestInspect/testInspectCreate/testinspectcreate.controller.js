@@ -1,4 +1,4 @@
-// LINT_TAG DA1DE3345E15B26FC9E14ED2520B78503273836D90E00F4A7D99B68DE24C75CC
+// LINT_TAG E15C680B78E5C6CC37C80F1FC393DB3A712E19B226F18AD7687C5CB865F0C65A
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -42,6 +42,21 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.inspectionViewOnly = false;
         }
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "testInspectCreate tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
+
         this.loadSnSetup();
     }
 
