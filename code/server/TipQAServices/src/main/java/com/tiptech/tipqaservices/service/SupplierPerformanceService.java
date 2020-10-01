@@ -1,4 +1,4 @@
-// LINT_TAG 9DB9F59B059CA39C052372318D661E98E4B96E6BD9431A2D11975F4398ACF4CB
+// LINT_TAG B31B0E73D6816DFA5051A400C040CCA9471D07277CA9399BABA5DDDD895CEE0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -350,7 +350,7 @@ public class SupplierPerformanceService {
                         supplierPerformanceQicService.calculateQicResult(rollupQicRecords, spSupplierRatingResult.getQualitativeRate());
                     }
                     logger.debug("carryOverPriorMonthRating");
-                    carryOverPriorMonthRating(spSupplierSearch, request, spSupplierRatingResult, null);
+                    carryOverPriorMonthRating(srSetup, spSupplierSearch, request, spSupplierRatingResult, null);
                     logger.debug("executeBlendRating");
                     blendRates = supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 
                             request, srSetup, spSupplierRatingResult, false, "");
@@ -405,7 +405,7 @@ public class SupplierPerformanceService {
                                 supplierPerformanceQicService.executeQicSiteRating(spSupplierSearch, 
                                             request, qualitativeRecords, supplierSite.getSiteCode(), spSiteRatingResult);
                                 logger.debug("carryOverPriorMonthRating");
-                                carryOverPriorMonthRating(spSupplierSearch, request, spSiteRatingResult, supplierSite.getSiteCode());
+                                carryOverPriorMonthRating(srSetup, spSupplierSearch, request, spSiteRatingResult, supplierSite.getSiteCode());
                                 logger.debug("executeBlendRating");
                                 supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 
                                         request, srSetup, spSiteRatingResult, true, supplierSite.getSiteCode());
@@ -491,7 +491,7 @@ public class SupplierPerformanceService {
         
         return supplierLevelQICRecords;
     }
-    private void carryOverPriorMonthRating(SpSupplierSearch spSupplierSearch,
+    private void carryOverPriorMonthRating(SrSetup srSetup, SpSupplierSearch spSupplierSearch,
             SupplierPerformanceRequestDTO request, SpRatingResult spRatingResult, String siteCode) {
         
         /* If there are No Activities in current month period, then carry over prior month's rating */
@@ -526,7 +526,7 @@ public class SupplierPerformanceService {
                     SrVendorRateQm priorSrVendorRateQm = supplierPerformanceDAO.getSupplierRatingQm(priorBaseVendorRate, spSupplierSearch);
 
                     /* Prior month's RI Quality Rating */
-                    if (spRatingResult.getRiQuality().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {
+                    if (spRatingResult.getRiQuality().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE) && "T".equals(srSetup.getIncludeDpmoCalc())) {
 //                        spRatingResult.setRiQuality(supplierPerformanceRIQualityService.getPriorMonthQualityRating(
 //                                priorBaseVendorRate, priorSrVendorRateQm));
                         spRatingResult.getRiQuality().setResult(supplierPerformanceRIQualityService.getPriorMonthQualityRating(
@@ -570,7 +570,7 @@ public class SupplierPerformanceService {
         
         populateBaseVendorRate(spSupplierSearch, request, spRatingResult, srSetup, siteCode);
         popualateVendorRateActivity(spSupplierSearch, spRatingResult, siteCode);
-        populateVendorRateQm(spSupplierSearch, spRatingResult, siteCode);
+        populateVendorRateQm(srSetup, spSupplierSearch, spRatingResult, siteCode);
         if(!doNotCalculateRating){
             supplierPerformanceDAO.saveVendorRating(spSupplierSearch, spRatingResult);
         }
@@ -708,7 +708,7 @@ public class SupplierPerformanceService {
         }
     }
     
-    private void populateVendorRateQm(SpSupplierSearch spSupplierSearch, 
+    private void populateVendorRateQm(SrSetup srSetup, SpSupplierSearch spSupplierSearch,
             SpRatingResult spRatingResult, String siteCode) throws Exception {
         
         SpRIQuality riQualityRating = spRatingResult.getRiQuality();
@@ -736,11 +736,13 @@ public class SupplierPerformanceService {
             srVendorRateQm.setBusinessUnit(baseVendorRate.getBusinessUnit());
             
             /* DPMO rating info */
-            srVendorRateQm.setYieldPercent(riQualityRating.getYieldPercent());
-            srVendorRateQm.setDpmo(riQualityRating.getDpmo());
-            srVendorRateQm.setTotalDefectQty(riQualityRating.getTotalDefects());
-            srVendorRateQm.setTotalOpportunityCount(riQualityRating.getTotalOpportunityCount());
-            srVendorRateQm.setTotalReceivingQty(riQualityRating.getTotalQty());
+            if ("T".equals(srSetup.getIncludeDpmoCalc())) {
+                srVendorRateQm.setYieldPercent(riQualityRating.getYieldPercent());
+                srVendorRateQm.setDpmo(riQualityRating.getDpmo());
+                srVendorRateQm.setTotalDefectQty(riQualityRating.getTotalDefects());
+                srVendorRateQm.setTotalOpportunityCount(riQualityRating.getTotalOpportunityCount());
+                srVendorRateQm.setTotalReceivingQty(riQualityRating.getTotalQty());
+            }
 
             /* PO Delivery info */
             if (!isNull(poDeliveryRating)) {
