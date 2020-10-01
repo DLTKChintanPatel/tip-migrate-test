@@ -1,4 +1,4 @@
-// LINT_TAG 1040F53D11E853B1E3216D68CEC2063A38AE16A1A6D528E1CA234ADEA179243B
+// LINT_TAG B53C29063AFDBA210E9DB8A1AE64A4D9A03F594DC4523E6189414EE63B6DCD5A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,6 +15,7 @@ import apqList from './apqList/apqList';
 import apqIdentification from './apqIdentification/apqIdentification';
 import apqClosure from './apqClosure/apqClosure';
 import apqProcessing from './apqProcessing/apqProcessing';
+import apqSubscription from './apqSubscription/apqSubscription';
 import apqTaskPlan from './apqTaskPlan/apqTaskPlan';
 
 let advProductQuality = angular.module('app.advproductquality', [
@@ -27,6 +28,7 @@ let advProductQuality = angular.module('app.advproductquality', [
     apqIdentification.name,
     apqClosure.name,
     apqProcessing.name,
+    'apqsubscription',
     apqTaskPlan.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

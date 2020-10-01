@@ -68,7 +68,7 @@
                 <form class="chartDetails">
                     <div class="form-group col-md-4">
                         <label for="xAxis" class="label-block"> {{ vm.vari[0].X_AXIS }} </label>
-                        <select class="form-control" ng-disabled="true" ng-model="vm.addChart.xAxis" ng-options="option.value as option.displayLabel for option in vm.xAxisData"></select>
+                        <input type="text" class="form-control" maxlength="80" ng-model="vm.addChart.xAxis">
                     </div>
                     <div class="form-group col-md-offset-4"></div>
                     <div class="form-group col-md-4">
@@ -80,7 +80,7 @@
                 <form class="chartDetails">
                     <div class="form-group col-md-4 ">
                         <label for="yAxis" class="label-block"> {{ vm.vari[0].Y_AXIS }} </label>
-                        <select class="form-control" ng-disabled="true" ng-model="vm.addChart.yAxis" ng-options="option.value as option.displayLabel for option in vm.yAxisData"></select>
+                        <input type="text" class="form-control" maxlength="80" ng-model="vm.addChart.yAxis">
 <!--                         <select class="form-control" ng-disabled="true" ng-model="vm.addChart.yAxis" ng-options="option.id as vm.vari[0][option.displayKey] for option in vm.fieldsForYAxisDropDown" ng-change="vm.chartModified()"></select>
  -->
                      </div>

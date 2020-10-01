@@ -1,5 +1,5 @@
 
-// LINT_TAG BEEEEF03C2CC8B7F3A974CE79961ECB361AED13110AC6F8F0DEFD2610DCE659C
+// LINT_TAG 2A8D842902222DC83D5AF6CFAEA9750611BA22B6DDCA91A5938D71D5B721FBDC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -381,9 +381,11 @@ class DataService {
 
     updateSessionTimout() {
         clearTimeout(this.sessionTimeout);
-        this.sessionTimeout = setTimeout(function() {
-            $('#timeoutWarning').modal('show');
-        }, 1000 * 60 * 29.5);
+        if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
+            this.sessionTimeout = setTimeout(function() {
+                $('#timeoutWarning').modal('show');
+            }, 1000 * 60 * (this.getUser().getUserData().setupObj.inactiveUserTime - .5));
+        }
     }
 
     doGet(api, queryData, hideLoadPanel) {
@@ -1638,6 +1640,10 @@ class DataService {
 
     getRiSpecificCriteriaHistory(params) {
         return this.doPut('ri/getRiSpecificCriteriaHistory', params);
+    }
+
+    massReassignRi(params) {
+        return this.doPut('ri/massReassign', params);
     }
 
     getNCListForPartNumber(partNumber, isShowLimitedRecord, ncStatus) {
@@ -9234,6 +9240,22 @@ class DataService {
 
     getApqTypeHist(params) {
         return this.doPut('apq/getApqTypeHist', params);
+    }
+
+    saveChartOrdersForDashboard(params) {
+        return this.doPut('dashboard/saveChartOrdersInGDashboardUserWeb', params);
+    }
+
+    getApqSubscriptionList(params) {
+        return this.doPut('subscription/getApqSubscriptionList', params);
+    }
+
+    updateSaveApqSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveApqSubscriptionRelation', params);
+    }
+
+    deleteApqSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteApqSubscriptionRelation', params);
     }
 
     static factory($q, $http, restService) {

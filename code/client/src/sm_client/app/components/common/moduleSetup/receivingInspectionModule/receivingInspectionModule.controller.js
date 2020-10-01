@@ -1,4 +1,4 @@
-// LINT_TAG B9922296676F6BC14F04B345A18896FB496A033796DB47EFE44616341EA935B9
+// LINT_TAG E3B884283A041F7484A303FA456AB5F01C272CDD6BD214AE19C02D1B1F20C67F
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -12,7 +12,7 @@ class ReceivingInspectionModuleController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         currentScope = this;
-        
+
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -53,6 +53,7 @@ class ReceivingInspectionModuleController {
         data.riPwadmin.useTemplates = data.riPwadmin.useTemplates == 'T' ? true : false;
         data.riPwadmin.allowRiCriteriaImport = data.riPwadmin.allowRiCriteriaImport == 'T' ? true : false;
         data.riPwadmin.allowRiResultsImport = data.riPwadmin.allowRiResultsImport == 'T' ? true : false;
+        data.riPwadmin.allowMassUpdateRi = data.riPwadmin.allowMassUpdateRi == 'T' ? true : false;
 
         return data;
     }
@@ -82,6 +83,7 @@ class ReceivingInspectionModuleController {
         receivingInspection.allowConfigCreate = receivingInspection.allowConfigCreate == true ? 'T' : 'F';
         receivingInspection.allowRiCriteriaImport = receivingInspection.allowRiCriteriaImport == true ? 'T' : 'F';
         receivingInspection.allowRiResultsImport = receivingInspection.allowRiResultsImport == true ? 'T' : 'F';
+        receivingInspection.allowMassUpdateRi = receivingInspection.allowMassUpdateRi == true ? 'T' : 'F';
         if (!receivingInspection.securityGroup) receivingInspection.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!receivingInspection.businessUnit) receivingInspection.businessUnit = this.userData.businessUnit;
         return receivingInspection;

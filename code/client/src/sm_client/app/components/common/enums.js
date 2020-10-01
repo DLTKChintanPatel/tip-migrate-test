@@ -1,5 +1,5 @@
 
-// LINT_TAG D7350485B014A78793C2A65FE954180C42D28E9E8458DB99D9ECDEEC93FEDBCB
+// LINT_TAG DF06591E6C654F6F2E1A217F2C0A89C78C6D0F65015BDFF3052715AD4EFCE361
 'use strict';
 
 class Enums {
@@ -714,6 +714,7 @@ class Enums {
         // Receiving Inspection
         this.RECEIVING_INSPECTION_LIST_GRID_CONTAINER = "receivingInspectionGridContainer";
         this.RECEIVING_INSPECTION_LIST_GENERIC_NAME = "receivingInspectionGridGenericName";
+        this.RECEIVING_INSPECTION_LIST_ASSIGN_CONTAINER = "receivingInspectionAssignContainer";
         this.RECEIVING_INSPECTION_CRITERIA_LIST_GRID_CONTAINER = "receivingInspectionCriteriaGridContainer";
         this.RECEIVING_INSPECTION_CRITERIA_LIST_GENERIC_NAME = "receivingInspectionCriteriaGridGenericName";
         this.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER = "RINonTraceableResultListGridContainer";
@@ -1416,14 +1417,18 @@ class Enums {
         //APQ Escalation Grid
         this.APQ_ESCALATION_LIST_GENERIC_NAME =  "apqEscalationListGenericName";
         this.APQ_ESCALATION_LIST_GRID_CONTAINER =  "apqEscalationListContainer";
-        
-	//MD Category Code
+
+        //MD Category Code
         this.MD_CATEGORY_CODE_LIST_GRID_CONTAINER = "mdCategoryCodeGridContainer";
         this.MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME = "mdCategoryCodeGridGenericName";
-        
-	// APQ Type List For APQ Create
+
+        // APQ Type List For APQ Create
         this.SELECT_APQ_TYPE_LIST_GRID_CONTAINER = "selectApqTypeListGridContainer";
         this.SELECT_APQ_TYPE_LIST_GRID_GENERIC_NAME = "selectApqTypeListGridGenericName";
+
+        //APQ Subscription Grid
+        this.APQ_SUBSCRIPTION_GRID_CONTAINER = "apqSubscriptionGridContainer";
+        this.APQ_SUBSCRIPTION_GRID_GENERIC_NAME = "apqSubscriptionGridGenericName";
     }
 }
 

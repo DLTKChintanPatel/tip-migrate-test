@@ -1,4 +1,4 @@
-// LINT_TAG AD761B70D74B7BBCA7DE3EE950A92E12363A617E5FBCC366E96C342B9A6EE037
+// LINT_TAG 4713C0682C01DD08D57B1EE133E253E7BF4A3BAFCCA5EBD19582A0AAA4E888C5
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -15,7 +15,7 @@ class IpGlobalParamsCriteriaController extends IpGlobalParamsController {
         this.ipGlobalParamsCriteriaService = ipGlobalParamsCriteriaService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
         this.parentScope = $scope.$parent.$parent.vm;
 
         var self = this;
@@ -34,16 +34,13 @@ class IpGlobalParamsCriteriaController extends IpGlobalParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
 
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
         //  });
-
     }
 
     openApprovalGroupFindForm() {
@@ -57,8 +54,7 @@ class IpGlobalParamsCriteriaController extends IpGlobalParamsController {
 
     cleanup ( eventType, event ) {
         return this.cleanupHandlerEvent ( eventType, event ) ;
-     }
-  
+    }
 }
 
 export default IpGlobalParamsCriteriaController;

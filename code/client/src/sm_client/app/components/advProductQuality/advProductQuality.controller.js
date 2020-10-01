@@ -1,4 +1,4 @@
-// LINT_TAG C0F143DCC2565E20ABF50385009533DA525D6DAB29C347FDF1BC08ADEA847828
+// LINT_TAG 456671FF04F209FA84CF6B405A21CE8879CA748A6B964FE3D01061B7683DC7BF
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7,6 +7,7 @@ import lodash from 'lodash';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
+import { openApqSubscriptionPrompt } from './apqSubscription/apqSubscription.controller';
 class AdvProductQualityController extends ComponentController {
     constructor ( name, dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
         super( name, dataService, $state, $q, $scope, advProductQualityDomain);
@@ -304,24 +305,36 @@ class AdvProductQualityController extends ComponentController {
     }
 
     getApqAuxiliaryData () {
-        if ( this.objectIsEmpty(this.domain.apqPwadmin) ) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.advProductQualityService.getApqAuxiliaryData(params)
-                .then(data => {
-                    if (data.message) {
-                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (data.apqPwadmin) {
-                            this.domain.apqPwadmin = data.apqPwadmin;
-                            this.scope.$broadcast( 'APQPWADMIN_LOADED' );
-                        }
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.advProductQualityService.getApqAuxiliaryData(params)
+            .then(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.apqPwadmin) {
+                        this.domain.apqPwadmin = data.apqPwadmin;
+                        this.scope.$broadcast( 'APQPWADMIN_LOADED' );
                     }
-                });
-        } else {
-            this.scope.$broadcast( 'APQPWADMIN_LOADED' );
-        }
+                }
+            });
+    }
+
+    subscriptionEnabled () {
+        return this.domain.getApqRecord() && this.domain.getApqRecord().apqsn && this.domain.apqPwadmin && (this.domain.apqPwadmin.allowSubscribeOwnLogin === 'T' || this.domain.apqPwadmin.allowSubscribeAllLogin === 'T');
+    }
+
+    openSubscriptionPromp() {
+        this.findFormLoaded.subscriptionPrompt = true;
+        let params = {
+            "apqsn":                  this.domain.getApqRecord().apqsn,
+            "allowSubscribeOwnLogin": this.domain.apqPwadmin.allowSubscribeOwnLogin,
+            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin
+        };
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openApqSubscriptionPrompt(params);
+        }, 0);
     }
 
     getApqRecordToRead() {

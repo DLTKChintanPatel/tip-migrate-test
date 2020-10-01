@@ -1,4 +1,4 @@
-// LINT_TAG 19811486015A6D87E6B14B4616DC226E8E711A21B909BBF2940DF6BB7DC92F69
+// LINT_TAG 1A5BE8A11209D9493C3229AEC477B7080E7D07B0A4BA512E3B1D6FAC1A81E99C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -525,6 +525,9 @@ class ReassigneeFindFormController {
                 case "MASS_CA_NC_COMM":
                     parentScope.setAssignToValue(this.newWhoResp);
                     break;
+                case "RI_ASSIGN":
+                    parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
+                    break;
                 default:
                     this.reassign();
                     break;
@@ -674,6 +677,13 @@ class ReassigneeFindFormController {
                 } else if (fromModuleScreen == 'RI') {
                     parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
                     angular.element('#findAssigneeModel').modal('hide');
+                } else if (fromModuleScreen == 'RI_ASSIGN') {
+                    if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                        this.getAppIds();
+                    } else {
+                        parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
+                        angular.element('#findAssigneeModel').modal('hide');
+                    }
                 } else if (fromModuleScreen == 'DM_VOID_DOCUMENT' || fromModuleScreen == "CA_TYPE") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == 'DM') {
@@ -891,6 +901,7 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     thisScope.timeout(() => {
         thisScope.showReassignCommentRequired = false;
     }, 0);
+    angular.element('#findAssigneeModel').modal('show');
     angular.element('#approvalGroupQueryTab').trigger('click');
     $("#reassignCmntTextArea").css("border-color", "");
     switch (fromModuleScreen) {
