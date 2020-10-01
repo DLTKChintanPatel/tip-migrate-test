@@ -1,5 +1,5 @@
 
-// LINT_TAG D012FAF7D91196A4B1084C3956CEC042974DF82C9163EA5D32B477923B8BAB56
+// LINT_TAG 892D43B1BB9A4AB2CBE7E571C2CF0482C13342A1591AC2CC014F0AE497E7644B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -916,7 +916,7 @@ class DataService {
             return this.doPut('j_spring_security_logout', {});
         }
     }
-    deleteLoggedInUsers(loginId, businessUnit) {
+    deleteLoggedInUsers(loginId, businessUnit, sync) {
         window.localStorage.removeItem('ssoapproverlogin');
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('ncType');
@@ -935,7 +935,12 @@ class DataService {
             "loginId":      loginId,
             "businessUnit": businessUnit
         };
-        return this.doPut('/deleteLoggedInUsers', params);
+        //return this.doSyncPut('/deleteLoggedInUsers', params);
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('/deleteLoggedInUsers', params);
+        } else {
+            return this.doPut('/deleteLoggedInUsers', params);
+        }
     }
     // Start NonconformanceClosureController
 
