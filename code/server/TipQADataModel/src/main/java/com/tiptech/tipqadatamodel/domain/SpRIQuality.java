@@ -1,4 +1,4 @@
-// LINT_TAG 6CE00BCD0C54F04BC96279B30038AD0B7ED13358074F8C08BD8116A4A1CD2F4
+// LINT_TAG DE6E1DBFF96771FB3AEEE8CDA72E3C38E4579388B2B1AAA3C40B53539C5B0437
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.math.BigDecimal;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import java.math.BigDecimal;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -26,8 +28,8 @@ public class SpRIQuality extends SpRIRate implements Cloneable{
     private BigDecimal totalDefects = BigDecimal.ZERO;
     private BigDecimal totalQty = BigDecimal.ZERO;
     private BigDecimal totalOpportunityCount = BigDecimal.ZERO;
-    private BigDecimal dpmo = BigDecimal.ZERO;
-
+//    private BigDecimal dpmo = BigDecimal.ZERO;
+    private BigDecimal dpmo = null;
 
     public SpRIQuality() {
         this.qualityPieces = new SpQuality();
@@ -93,7 +95,7 @@ public class SpRIQuality extends SpRIRate implements Cloneable{
 //    }
 
     public BigDecimal getDpmo() {
-        dpmo = calculateDPMO();
+        //dpmo = calculateDPMO();
         return dpmo;
     }
 
@@ -136,19 +138,19 @@ public class SpRIQuality extends SpRIRate implements Cloneable{
     
     /* formula: result = (totalDefects / (totalQty * totalOpportunityCount)) * 1 million 
                     or calculateDefectPercent * 10,000 */
-    private BigDecimal calculateDPMO() {
-        BigDecimal result = BigDecimal.ZERO;
-        
-        try {
-            result = (calculateDefectPercent().multiply(BigDecimal.valueOf(10_000L)));
-        }    
-        catch (ArithmeticException e) {
-            e.printStackTrace();
-            logger.error("Error on calculating Supplier Performance Quality DPMO");
-        }
-
-        return result;
-    }
+//    private BigDecimal calculateDPMO() {
+//        BigDecimal result = BigDecimal.ZERO;
+//
+//        try {
+//            result = (calculateDefectPercent().multiply(BigDecimal.valueOf(10_000L)));
+//        }
+//        catch (ArithmeticException e) {
+//            e.printStackTrace();
+//            logger.error("Error on calculating Supplier Performance Quality DPMO");
+//        }
+//
+//        return result;
+//    }
     
     @Override
     public SpRIQuality clone() throws CloneNotSupportedException {

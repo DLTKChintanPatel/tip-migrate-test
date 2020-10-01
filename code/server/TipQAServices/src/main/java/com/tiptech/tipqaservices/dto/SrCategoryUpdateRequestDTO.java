@@ -1,4 +1,4 @@
-// LINT_TAG 588302A064F215ECBA4A6318F67C6DB0B4100FC4F927635464BEFE47D575FD6C
+// LINT_TAG 66048AB55B4D3A6F7BCD7CC3B94C8903351E647601EC4EAEB76EA921FBDA73DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,6 +135,16 @@ public class SrCategoryUpdateRequestDTO {
     //Supplier Master Address Tab
     private String defaultInternalContact1;
     private String defaultInternalContact2;
+
+    private String includeDpmoCalc;
+
+    public String getIncludeDpmoCalc() {
+        return includeDpmoCalc;
+    }
+
+    public void setIncludeDpmoCalc(String includeDpmoCalc) {
+        this.includeDpmoCalc = includeDpmoCalc;
+    }
 
     public String getCarryoverForNoActiv() {
         return carryoverForNoActiv;

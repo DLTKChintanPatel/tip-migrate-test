@@ -1,4 +1,4 @@
-// LINT_TAG 5A335CB05E6658A090DE85DABDF7B0DE55AF0BE2C9DBAD5759CF4FBA1A58C761
+// LINT_TAG 975239D47EE678CE148F634FC6B53D1AFBEC4045D9E039A5544F7468B0EBCA2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,7 +248,7 @@ public class SupplierPerformanceRIQualityService {
         /**Carry forward only final rating not other things such as quantities**/
         priorRIQualityRating.setResult(priorBaseVendorRate.getRiQuality());
         if (!isNull(priorSrVendorRateQm)) {
-            priorRIQualityRating.setDpmo(priorSrVendorRateQm.getDpmo());
+//            priorRIQualityRating.setDpmo(priorSrVendorRateQm.getDpmo());
 //            priorRIQualityRating.setTotalDefects(priorSrVendorRateQm.getTotalDefectQty());
 //            priorRIQualityRating.setTotalOpportunityCount(priorSrVendorRateQm.getTotalOpportunityCount());
 //            priorRIQualityRating.setTotalQty(priorSrVendorRateQm.getTotalReceivingQty());
