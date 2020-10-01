@@ -1,4 +1,4 @@
-// LINT_TAG A0ADCAA4973A1253A50C65BA44946B066D49FA92108016165CE6258AD90F71E4
+// LINT_TAG C1BC59B01CD8FBD5600485AC15EC2CF0954DC21ECF69A2555C5CCAF264D9A920
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -738,21 +738,21 @@ class QueryBuilderController extends ComponentController {
 
     applyQuery() {
         $log.info("applyQuery");
-        if ( this.validateQueryBuilderRequiredFields() ) {
-            let params = { "queryType": this.qbContext.queryType };
+        if ( qbc.validateQueryBuilderRequiredFields() ) {
+            let params = { "queryType": qbc.qbContext.queryType };
             $log.info("applyQuery: " + params);
-            let crit = this.captureConditions();
+            let crit = qbc.captureConditions();
             //Add other modules with Active status here &&
             if (params.queryType == "AM") {
-                params.rStatus = this.isStatusActive;
+                params.rStatus = qbc.isStatusActive;
             } else if (params.queryType == "SM") {
-                params.rStatus = this.isStatusActive;
-            } else if ( this.qbContext.addCol && this.qbContext.addCol.active && this.qbContext.addCol.active.display ) {
-                params.rStatus = this.qbContext.addCol.active.val ? 'A' : 'I';
+                params.rStatus = qbc.isStatusActive;
+            } else if ( qbc.qbContext.addCol && qbc.qbContext.addCol.active && qbc.qbContext.addCol.active.display ) {
+                params.rStatus = qbc.qbContext.addCol.active.val ? 'A' : 'I';
             }
             params.conditions = JSON.stringify(crit);
-            this.loadData(params, 'QB');
-            this.selectQueryId = 0;
+            qbc.loadData(params, 'QB');
+            qbc.selectQueryId = 0;
         }
     }
 
@@ -1074,6 +1074,7 @@ class QueryBuilderController extends ComponentController {
             "width":          'col-xs-12 col-sm-6 col-md-3'
             // bindValue: "criteria" + this.rowCounter
         };
+        this.criteria.ngEnterEvent = this.applyQuery;
 
         this.queryView = [];
         this.counter = 1;
@@ -1371,6 +1372,7 @@ class QueryBuilderController extends ComponentController {
             "displayLabelID": "BLANK",
             "width":          'col-xs-12 col-sm-6 col-md-3'
         };
+        criteriaField.ngEnterEvent = this.applyQuery;
         this.queryView.push(criteriaField);
 
         let row = {};
@@ -1585,20 +1587,20 @@ class QueryBuilderController extends ComponentController {
 
         if (!isValid) {
             try {
-                this.drawRedBorders();
+                qbc.drawRedBorders();
             } catch (e) {
                 // do nothing. this catch block is added so that the app doesnt break.
             }
             // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
             // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS;
+            qbc.warningMessage = qbc.vari[0].ENTER_REQUIRED_FIELDS;
             angular.element('#warningMess').modal('show');
         }
 
         if ( critCount == 0 ) {
             isValid = false;
-            this.warningMessage = this.vari[0].QUERY_CRIT_REQUIRED;
+            qbc.warningMessage = qbc.vari[0].QUERY_CRIT_REQUIRED;
             angular.element('#warningMess').modal('show');
         }
 
