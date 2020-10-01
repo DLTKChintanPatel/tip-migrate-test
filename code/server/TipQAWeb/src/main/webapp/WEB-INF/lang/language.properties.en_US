@@ -9878,4 +9878,8 @@ AM_DOC_CAN_NOT_BE_VIEWED = Document cannot be viewed. Please use application
 WARNING_ABOUT_TO_DISCARD_CONTINUE = Warning you are about to discard your changes. Would you like to continue?
 SET_SELECTED_ROWS = Set Selected Rows
 INCLUDE_DPMO_CALCULATION_WHEN_RATING_BY_PART_NUMBER = Include DPMO Calculation when Rating By Part Number
+APQ_SUBSCRIPTIONS=APQ Subscriptions
+APQSN=APQSN
+APQ_SUBSCRIPTION_RELATION_NOT_FOUND=The APQ Subscription Relation Record was not found.
+YOU_HAVE_SUBSCRIBED_TO_APQ_DOC_AND_STATUS_HAS_CHANGED=You have Subscribed to APQ Document <APQ NUMBER> and the Status has Changed to <APQ Status>
 

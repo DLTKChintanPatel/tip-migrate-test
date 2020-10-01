@@ -861,5 +861,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApqTaskPlanTmplt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCategory.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApqCustomData.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ApqSubscriptionRelation.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
