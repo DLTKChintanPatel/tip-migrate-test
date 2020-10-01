@@ -8,6 +8,8 @@ import java.util.List;
 public class ElementSpecificDataDTO extends BaseDTO {
     private long elementId;
     private String isRequired;
+    private String isLocked;
+    private String canFlowOver;
     private List<GUiAssetSpecData> recordAssetGroupsGrid;
 
     public long getElementId() {
@@ -32,5 +34,21 @@ public class ElementSpecificDataDTO extends BaseDTO {
 
     public void setRecordAssetGroupsGrid(List<GUiAssetSpecData> recordAssetGroupsGrid) {
         this.recordAssetGroupsGrid = recordAssetGroupsGrid;
+    }
+
+    public String getIsLocked() {
+        return isLocked;
+    }
+
+    public void setIsLocked(String isLocked) {
+        this.isLocked = isLocked;
+    }
+
+    public String getCanFlowOver() {
+        return canFlowOver;
+    }
+
+    public void setCanFlowOver(String canFlowOver) {
+        this.canFlowOver = canFlowOver;
     }
 }

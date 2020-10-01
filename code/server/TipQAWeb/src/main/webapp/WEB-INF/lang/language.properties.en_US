@@ -9758,4 +9758,5 @@ SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY = Serial Numbers m
 INVOKE_TRACEABILITY_CONTROL_IP = Invoke Traceability Control in In-Process Inspection
 ALL_HISTORY = All History
 LIMIT_HISTORY = Limit History
+V_TYPE_FLOW_OVER=Flow Over - Flow Over to other module
 OPEN_CLOSED_HISTORY_RECORDS = The following is History of all Open and Closed Records within the past 365 days

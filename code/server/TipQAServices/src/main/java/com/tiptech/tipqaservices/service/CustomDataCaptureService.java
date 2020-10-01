@@ -641,7 +641,7 @@ public class CustomDataCaptureService {
                 for(ElementSpecificDataDTO specData : request.getElementSpecData()) {
                     long elmentId = specData.getElementId();
                     Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(elmentId).getRevision() : null;
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, specData.getIsRequired(), request.getScreenName(), maxRev);
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, specData.getIsRequired(), specData.getIsLocked(), specData.getCanFlowOver(), request.getScreenName(), maxRev);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
 
                     LOGGER.debug("The operation to custom record relation is : "+ operationToCustomRecordRelation);
@@ -664,7 +664,7 @@ public class CustomDataCaptureService {
                 //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision
                 for(CustomElementDTO element : elementInOtherScreen) {
                     Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(element.getElementId()).getRevision() : null;
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName(),maxRev);
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getIsLocked(), element.getCanFlowOver(), element.getScreenName(),maxRev);
                     LOGGER.debug("The operation to custom record relation copied is : "+ operationToCustomRecordRelation);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                 }
@@ -851,7 +851,7 @@ public class CustomDataCaptureService {
                     elementProp.setScreenName(elementDto.getScreenName());
                     long elmentPk = elementDto.getElementId();
                     long maxRev = customElementDao.getUiElementByElementId(elmentPk).getRevision();
-                    GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, elementDto.getIsRequired(), elementDto.getScreenName(), maxRev);
+                    GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, elementDto.getIsRequired(), elementDto.getIsLocked(), elementDto.getCanFlowOver(), elementDto.getScreenName(), maxRev);
                     customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
                 }
             }
