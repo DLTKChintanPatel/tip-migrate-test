@@ -1,4 +1,4 @@
-// LINT_TAG 29EF0F5739B2FB9189F36B5041A7F90707ADDA0E1669C2647D197400B0F78C3F
+// LINT_TAG CED827B01B23346E065E130539F200DFD3F542D9D68CF2E463DB35787A9E7217
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.GActionCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GApprRejectDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
@@ -128,6 +129,7 @@ import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRe
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
+import com.tiptech.tipqadatamodel.domain.GApprReject;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
@@ -243,6 +245,7 @@ import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.ActionCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApprRejectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -344,8 +347,8 @@ import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterHistRequestDTO;
@@ -478,6 +481,9 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprRejectListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprRejectUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ApprRejectUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
@@ -1004,6 +1010,9 @@ public class CommonCodeMaintService {
     @Autowired
     private GCategoryDAO gCategoryDAO;
 
+    @Autowired
+    private GApprRejectDAO gApprRejectDAO;
+
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -1055,6 +1064,29 @@ public class CommonCodeMaintService {
             request.getCauseRecord().setRevisedBy(userInfo.getLoginId());
             gCauseCodesDAO.updateSaveCauseCode(request.getCauseRecord(), request.getIsNew());
             response.setCauseRecord(gCauseCodesDAO.getCauseCode(request.getCauseRecord().getCauseCode(), businessUnits));
+        }
+
+        return response;
+    }
+
+    public ApprRejectListResponseDTO getApprRejectList(ApprRejectListRequestDTO request) throws Exception {
+        ApprRejectListResponseDTO response = new ApprRejectListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setApprRejectList(gApprRejectDAO.getApprRejectList(request.getApprRejectQuery(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public ApprRejectUpdateResponseDTO updateSaveApprReject(ApprRejectUpdateRequestDTO request) throws Exception {
+        ApprRejectUpdateResponseDTO response = new ApprRejectUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GApprReject apprReject = gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), businessUnits);
+        if(apprReject != null && request.getIsNew() == true) {
+            response.setMessage("A_DUPLICATE_APPROVAL_REJECTION_REASON_RECORD_EXISTS");
+        } else {
+            request.getApprReject().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getApprReject().setRevisedBy(userInfo.getLoginId());
+            gApprRejectDAO.updateSaveApprReject(request.getApprReject(), request.getIsNew());
+            response.setApprReject(gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), businessUnits));
         }
 
         return response;
