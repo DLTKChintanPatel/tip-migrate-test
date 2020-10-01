@@ -67,7 +67,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_APPR_REJECT001" ON "G_APPR_REJECT" ("CAUSE_CODE", "BUSINESS_UNIT")
+      CREATE UNIQUE INDEX "G_APPR_REJECT001" ON "G_APPR_REJECT" ("APPR_REJECT_REASON", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
