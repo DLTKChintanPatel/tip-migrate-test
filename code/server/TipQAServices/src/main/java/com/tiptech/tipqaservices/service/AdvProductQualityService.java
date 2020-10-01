@@ -1,4 +1,4 @@
-// LINT_TAG 45E57AC64A737A73B8A482DFF9761BD57C8316C44DD29BDE4C61878BC2B39199
+// LINT_TAG CE212E9ACF0FDD1888A3366B4644ACB57B49835F6FFC5CD0A1D1CA2E37B37BE4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.ApqEscalationDAO;
+import com.tiptech.tipqadatamodel.dao.ApqTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ApqVoidDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -47,6 +48,8 @@ import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -160,6 +163,9 @@ public class AdvProductQualityService extends BaseDAO {
 
     @Autowired
     private ApqEscalationDAO apqEscalationDAO;
+
+    @Autowired
+    private ApqTaskPlanDAO apqTaskPlanDAO;
 
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
@@ -690,6 +696,12 @@ public class AdvProductQualityService extends BaseDAO {
         req.setSelectedAPQType(request.getApqType());
         response = getApqListForEscApq(req);
 
+        return response;
+    }
+
+    public ApqTaskPlanListResponseDTO getApqTaskPlanList(ApqTaskPlanListRequestDTO request) {
+        ApqTaskPlanListResponseDTO response = new ApqTaskPlanListResponseDTO();
+        response.setApqTaskPlanList(apqTaskPlanDAO.getApqTaskPlanListByApqsn(request.getBusinessUnit(), request.getApqsn()));
         return response;
     }
 
