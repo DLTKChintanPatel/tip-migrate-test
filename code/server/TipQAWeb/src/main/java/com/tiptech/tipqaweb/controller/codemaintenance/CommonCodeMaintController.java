@@ -1,4 +1,4 @@
-// LINT_TAG 7AF3BD983D65B989E74FEC204F39952EEFCB00C455927015A8E725C9A5750F13
+// LINT_TAG 88A362618E701529081FA2073821F2A8F7247DBD56DB3FA2B312570EFE79814
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO
 import com.tiptech.tipqadatamodel.dto.ActionCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApprRejectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -236,6 +237,9 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprRejectListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprRejectUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ApprRejectUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetLimitationResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetStatusResponseDTO;
@@ -769,6 +773,38 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CauseCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getApprRejectList", method = RequestMethod.PUT)
+    public ApprRejectListResponseDTO getApprRejectList(@RequestBody ApprRejectListRequestDTO request) {
+        ApprRejectListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getApprRejectList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApprRejectListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveApprReject", method = RequestMethod.PUT)
+    public ApprRejectUpdateResponseDTO updateSaveApprReject(@RequestBody ApprRejectUpdateRequestDTO request) {
+        ApprRejectUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveApprReject(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApprRejectUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
