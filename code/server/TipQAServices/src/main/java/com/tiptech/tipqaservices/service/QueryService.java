@@ -1,4 +1,4 @@
-// LINT_TAG 36CF458ADD93CA812977B4D3146DE6210765CED7309F82971448272DE822EC1B
+// LINT_TAG B806E3EAA39E29E9F691F71C4B7E8F3F4E3CC8FF7692B257D58F946921CFDD15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -664,8 +664,10 @@ public class QueryService {
                         jtext = jtext.replaceAll("%4%", selectQuery);
                     }
                     join.setJoinText(jtext);
-                    newSelect.setDbField(tName + "." + parts[1]);
-                    newSelect.setSelectAs(tName + "_" + parts[1]);
+                    if(jtext.contains(tName)) {
+                        newSelect.setDbField(tName + "." + parts[1]);
+                        newSelect.setSelectAs(tName + "_" + parts[1]);
+                    }
                 }
                 joins.addJoin(join);
             }

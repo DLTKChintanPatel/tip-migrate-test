@@ -1,4 +1,4 @@
-// LINT_TAG 908A9FFBF04502E889E778E3D3726757B0B5CB940C00C6454AB5F34D529313F7
+// LINT_TAG BEC7EDE7086EE3BA293327D424250431B6A64DE38CD2DCF21ACE225F1F114175
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,9 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
+import com.tiptech.tipqadatamodel.dao.ApqTaskPlanDAO;
+import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTaskPlanDAO;
@@ -33,6 +36,9 @@ import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeExt;
+import com.tiptech.tipqadatamodel.domain.ApqRecord;
+import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
+import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChType;
@@ -171,6 +177,15 @@ public class InterfaceCronsService extends InterfaceERPService {
 
     @Autowired
     private TrainingManagementDAO trainingManagementDAO;
+
+    @Autowired
+    private AdvProductQualityDAO advProductQualityDAO;
+
+    @Autowired
+    private ApqTypeDAO apqTypeDAO;
+
+    @Autowired
+    private ApqTaskPlanDAO apqTaskPlanDAO;
     
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -221,6 +236,10 @@ public class InterfaceCronsService extends InterfaceERPService {
             processAgentEscalationForGt(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForTm");
             processAgentEscalationForTm(agentInfo, logId, logs);
+            logger.debug("processAgentEscalationForApq");
+            processAgentEscalationForApq(agentInfo, logId, logs);
+            logger.debug("processAgentEscalationForApqTaskPlanning");
+            processAgentEscalationForApqTaskPlanning(agentInfo, logId, logs);
             
             logger.debug("processAgentEscalation Complete");
         
@@ -2117,5 +2136,224 @@ public class InterfaceCronsService extends InterfaceERPService {
         }
 
         return response;
+    }
+
+    private Long getEscOverdueByApqStatus(ApqTypeHist apqTypeHist, String apqStatus){
+        Long response = null;
+        switch (apqStatus) {
+            case "NEW":
+                response = apqTypeHist.getEscOverdueNew();
+                break;
+            case "WA":
+                response = apqTypeHist.getEscOverdueWa();
+                break;
+            case "WCL":
+                response = apqTypeHist.getEscOverdueWcl();
+                break;
+            case "WP":
+                response = apqTypeHist.getEscOverdueWp();
+                break;
+            default:
+                break;
+        }
+        return response;
+    }
+
+    private void processAgentEscalationForApq(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Started Agent Escalation For Apq.",
+                logs);
+
+        List<ApqRecord> apqRecordList = advProductQualityDAO.getApqRecordListForEscalation(agentInfo.getBusinessUnit());
+        Date currentDate = dateUtils.getCurrentDBDate();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(agentInfo.getBusinessUnit());
+
+        if (apqRecordList != null && apqRecordList.size() > 0) {
+            for (ApqRecord record : apqRecordList) {
+                ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(record.getApqType() , record.getTypeRev() != null ?
+                        record.getTypeRev() : 0, businessUnitList);
+                processEscalationEmailForApqRecord(record, typeHist, currentDate, agentInfo, logId, logs);
+            }
+        }
+
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Completed Agent Escalation For Apq.",
+                logs);
+    }
+
+    private void processEscalationEmailForApqRecord(ApqRecord recordEsc, ApqTypeHist typeHist, Date currentDate,
+                                                   AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        try {
+            if (recordEsc != null && recordEsc.getNextEscDate().compareTo(currentDate) < 1) {
+                String templateDescription = StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid()) ?
+                        typeHist.getNotifiTempltWarnUser() : typeHist.getNotifiTempltEscalation();
+                boolean sendToSupervisor = !StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid());
+                agentLog.addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Started to send email for APQ Record with Apqsn: " + recordEsc.getApqsn() + ".",
+                        logs);
+
+                EmailResponseDTO emailResponse = notificationTemplateService.writeEmailRecordForApqEscalation(recordEsc,
+                        templateDescription,
+                        null,
+                        false,
+                        null);
+
+                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                    Long escOverdue = getEscOverdueByApqStatus(typeHist, recordEsc.getApqStatus());
+                    if (escOverdue == null
+                            || (sendToSupervisor && emailResponse.isSupervisorNotFound())
+                            || emailResponse.getLastSuccessfulSentId() == null) {
+                        clearEscFieldsForApq(recordEsc);
+                    } else {
+                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
+                                recordEsc.getBusinessUnit());
+                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            clearEscFieldsForApq(recordEsc);
+                        } else {
+                            recordEsc.setNextEscDate(nextDateInRange.calculateNextDate(currentDate, escOverdue.intValue(), recordEsc.getBusinessUnit()));
+                            recordEsc.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                        }
+                    }
+                    recordEsc.setRevision(recordEsc.getRevision() + 1);
+                    recordEsc.setDateModified(currentDate);
+                    recordEsc.setWhoModified("system");
+                    advProductQualityDAO.updateApqRecord(recordEsc);
+
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email sent successfully.",
+                            logs);
+                } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was not sent.",
+                            logs);
+                }
+            }
+
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsService.processEscalationEmailForApqRecord Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                    logs, stackTrace);
+            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    private void clearEscFieldsForApq(ApqRecord apqRecord) {
+        apqRecord.setNextEscDate(null);
+        apqRecord.setLastEscLoginid(null);
+    }
+
+    private void processAgentEscalationForApqTaskPlanning (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Started Agent Escalation For Apq Task Planning.",
+                logs);
+
+        List<ApqTaskPlan> taskPlanList = apqTaskPlanDAO.getApqTaskPlanListForEscalation(agentInfo.getBusinessUnit());
+        Date currentDate = dateUtils.getCurrentDBDate();
+        List<String> buList = new ArrayList<>();
+        buList.add(agentInfo.getBusinessUnit());
+
+        if (taskPlanList != null && taskPlanList.size() > 0) {
+            for (ApqTaskPlan record : taskPlanList) {
+                ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(record.getApqsn(), record.getBusinessUnit());
+                if ("VD".equals(apqRecord.getApqStatus()) || "CLS".equals(apqRecord.getApqStatus())) {
+                    continue;
+                }
+                ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), buList);
+                if (typeHist == null) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "APQ Type not found for Escalation For Apq Task Plan.",
+                            logs);
+                    continue;
+                }
+                processEscaltionEmailForApqTaskPlan(record, apqRecord, typeHist, currentDate, agentInfo, logId, logs);
+            }
+        }
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Completed Agent Escalation For Apq Task Planning.",
+                logs);
+    }
+
+    private void processEscaltionEmailForApqTaskPlan(ApqTaskPlan apqTaskPlan, ApqRecord apqRecord, ApqTypeHist typeHist,
+                                                     Date currentDate, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        try {
+            if (apqTaskPlan != null && apqTaskPlan.getNextEscDate() != null && apqTaskPlan.getNextEscDate().compareTo(currentDate) < 1) {
+                String templateDescription = typeHist.getNotifiTempltTaskCompleted();
+                boolean sendToSupervisor = !StringHelper.isNullorEmpty(apqTaskPlan.getLastEscLoginid());
+                agentLog.addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Started to send email for APQ Task Planning with APQSN: " + apqTaskPlan.getApqsn()
+                                + " and TPSN: " + apqTaskPlan.getTpsn() + ".",
+                        logs);
+
+                EmailResponseDTO emailResponse = notificationTemplateService.writeEmailRecordForApqEscalation(apqRecord,
+                        templateDescription,
+                        null,
+                        true,
+                        apqTaskPlan);
+
+                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                    Long escOverdue = typeHist.getEscOverdueWp();
+                    if (escOverdue == null
+                            || (sendToSupervisor && emailResponse.isSupervisorNotFound())
+                            || emailResponse.getLastSuccessfulSentId() == null) {
+                        clearEscFieldsForApqTaskPlan(apqTaskPlan);
+                    } else {
+                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
+                                apqTaskPlan.getBusinessUnit());
+                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            clearEscFieldsForApqTaskPlan(apqTaskPlan);
+                        } else {
+                            apqTaskPlan.setNextEscDate(nextDateInRange.calculateNextDate(currentDate,
+                                    escOverdue.intValue(),
+                                    apqTaskPlan.getBusinessUnit()));
+                            apqTaskPlan.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                        }
+                    }
+                    apqTaskPlan.setRevision(apqTaskPlan.getRevision() + 1);
+                    apqTaskPlan.setDateModified(currentDate);
+                    apqTaskPlan.setWhoModified("system");
+                    apqTaskPlanDAO.saveOrUpdateApqTaskPlan(apqTaskPlan);
+
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email sent successfully.",
+                            logs);
+                } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was not sent.",
+                            logs);
+
+                }
+            }
+
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsService.processAgentEscalationForApqTaskPlanning Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                    logs, stackTrace);
+            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+    }
+
+    private void clearEscFieldsForApqTaskPlan(ApqTaskPlan apqTaskPlan) {
+        apqTaskPlan.setNextEscDate(null);
+        apqTaskPlan.setLastEscLoginid(null);
     }
 }
