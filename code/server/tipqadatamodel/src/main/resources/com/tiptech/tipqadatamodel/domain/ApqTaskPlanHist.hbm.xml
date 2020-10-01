@@ -199,6 +199,11 @@
                 <comment>A numeric field refering to Controls Effectiveness Rating</comment>
             </column>
         </property>
+        <property name="daysRequired" type="long">
+            <column name="DAYS_REQUIRED" precision="4" scale="0">
+                <comment>A numeric field refering to Days Required .</comment>
+            </column>
+        </property>
         <property name="apqTaskPlanPk" type="long">
             <column name="APQ_TASK_PLAN_PK" precision="10" scale="0" not-null="true">
                 <comment>A numeric field refering the pk of the APQ_TASK_PLAN table record.</comment>
