@@ -449,7 +449,7 @@ public class SupplierPerformanceService {
                         logger.debug("site rating result calculated");
                     }
                 } catch (Exception e) {
-                    logger.error("Exception occured: " +e);
+                    logger.error("Exception occured: "+e, e);
                     e.printStackTrace();
                     if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
                         agentLog.addAgentLogDetails(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Error processing: " + e.getMessage(), logs); 
