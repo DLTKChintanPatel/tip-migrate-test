@@ -1,4 +1,4 @@
-// LINT_TAG 1CA7438345001E60C986F637BB23A60C3D75D8DB4FA20142F86A213A85252F50
+// LINT_TAG E3B884283A041F7484A303FA456AB5F01C272CDD6BD214AE19C02D1B1F20C67F
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -12,7 +12,7 @@ class ReceivingInspectionModuleController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         currentScope = this;
-        
+
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {

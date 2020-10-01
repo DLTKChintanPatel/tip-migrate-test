@@ -1,5 +1,5 @@
 
-// LINT_TAG 67365C585B9626EC0A116FA9655F53B86B0D576330D27E8BAE2C6A545879CF81
+// LINT_TAG DF06591E6C654F6F2E1A217F2C0A89C78C6D0F65015BDFF3052715AD4EFCE361
 'use strict';
 
 class Enums {
@@ -1425,6 +1425,10 @@ class Enums {
         // APQ Type List For APQ Create
         this.SELECT_APQ_TYPE_LIST_GRID_CONTAINER = "selectApqTypeListGridContainer";
         this.SELECT_APQ_TYPE_LIST_GRID_GENERIC_NAME = "selectApqTypeListGridGenericName";
+
+        //APQ Subscription Grid
+        this.APQ_SUBSCRIPTION_GRID_CONTAINER = "apqSubscriptionGridContainer";
+        this.APQ_SUBSCRIPTION_GRID_GENERIC_NAME = "apqSubscriptionGridGenericName";
     }
 }
 

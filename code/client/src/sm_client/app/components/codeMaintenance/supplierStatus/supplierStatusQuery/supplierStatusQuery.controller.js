@@ -1,3 +1,4 @@
+// LINT_TAG 82929717662CC71CE4AF47EF4A0DDBE33860E2F47E20918F5E8BCAB855E57512
 'use strict';
 import $log from 'hlog';
 import SupplierStatusController from '../supplierStatus.controller';

@@ -1,5 +1,5 @@
 
-// LINT_TAG 65327BCCBBD7EB311CC96A8D8D52C7B7B8CA7A598FB2D8561D8C49878DD21C02
+// LINT_TAG 2A8D842902222DC83D5AF6CFAEA9750611BA22B6DDCA91A5938D71D5B721FBDC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9244,6 +9244,18 @@ class DataService {
 
     saveChartOrdersForDashboard(params) {
         return this.doPut('dashboard/saveChartOrdersInGDashboardUserWeb', params);
+    }
+
+    getApqSubscriptionList(params) {
+        return this.doPut('subscription/getApqSubscriptionList', params);
+    }
+
+    updateSaveApqSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveApqSubscriptionRelation', params);
+    }
+
+    deleteApqSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteApqSubscriptionRelation', params);
     }
 
     static factory($q, $http, restService) {

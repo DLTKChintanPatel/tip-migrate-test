@@ -1,4 +1,4 @@
-// LINT_TAG C0F143DCC2565E20ABF50385009533DA525D6DAB29C347FDF1BC08ADEA847828
+// LINT_TAG F745280DC857266C64EDF5412CC01B5415CE2EE38ACA65915C05B4CCD434F1AC
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -304,24 +304,36 @@ class AdvProductQualityController extends ComponentController {
     }
 
     getApqAuxiliaryData () {
-        if ( this.objectIsEmpty(this.domain.apqPwadmin) ) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.advProductQualityService.getApqAuxiliaryData(params)
-                .then(data => {
-                    if (data.message) {
-                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (data.apqPwadmin) {
-                            this.domain.apqPwadmin = data.apqPwadmin;
-                            this.scope.$broadcast( 'APQPWADMIN_LOADED' );
-                        }
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.advProductQualityService.getApqAuxiliaryData(params)
+            .then(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.apqPwadmin) {
+                        this.domain.apqPwadmin = data.apqPwadmin;
+                        this.scope.$broadcast( 'APQPWADMIN_LOADED' );
                     }
-                });
-        } else {
-            this.scope.$broadcast( 'APQPWADMIN_LOADED' );
-        }
+                }
+            });
+    }
+
+    subscriptionEnabled () {
+        return this.domain.getApqRecord() && this.domain.getApqRecord().apqsn && this.domain.apqPwadmin && (this.domain.apqPwadmin.allowSubscribeOwnLogin === 'T' || this.domain.apqPwadmin.allowSubscribeAllLogin === 'T');
+    }
+
+    openSubscriptionPromp() {
+        this.findFormLoaded.subscriptionPrompt = true;
+        let params = {
+            "apqsn":                  this.domain.getApqRecord().apqsn,
+            "allowSubscribeOwnLogin": this.domain.apqPwadmin.allowSubscribeOwnLogin,
+            "allowSubscribeAllLogin": this.domain.apqPwadmin.allowSubscribeAllLogin
+        };
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openApqSubscriptionPrompt(params);
+        }, 0);
     }
 
     getApqRecordToRead() {
