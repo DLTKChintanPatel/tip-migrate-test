@@ -15,6 +15,7 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.apache.logging.log4j.LogManager;
@@ -46,8 +47,13 @@ public class GUserSettingsDAO extends BaseDAO{
         cr.add(Restrictions.eq("specificName", specificName));
         cr.add(Restrictions.eq("settingType", settingType));
         cr.add(Restrictions.eq("genericName", genericName));
-        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
-        return gUserSettings;
+        cr.addOrder(Order.desc("GUserSettingsPk"));
+        List<GUserSettings> list = cr.list();
+        if(list == null || list.isEmpty()) {
+            return null;
+        } else {
+            return list.get(0);
+        }
     }
     
     public GUserSettings getGlobalGUserSettings(String settingType, String genericName, String specificName){
