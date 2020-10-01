@@ -2629,12 +2629,16 @@ class NonconformanceController extends ComponentController {
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         if (this.isFromNcUIConfig) {
             elementToView.forceRequired = elementToView.isRequired;
+            elementToView.isLocked = elementToView.isLocked;
+            elementToView.canFlowOver = elementToView.canFlowOver;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateNcType(this);
             };
         }
         elementToView.isRequiredIconVisible = true;
+        elementToView.isFlowOverIconVisible = true;
+        elementToView.isLockIconVisible = true;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
         elementToView.isVisible = true;
@@ -3245,6 +3249,14 @@ class NonconformanceController extends ComponentController {
                 if (self.lookUpUIElementById[key].isCustomElement) {
                     if (self.lookUpUIElementById[key].isRequired != self.lookUpUIElementById[key].forceRequired) {
                         self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
+                        self.isCustomElementUpdated = true;
+                    }
+                    if (self.lookUpUIElementById[key].isLocked != self.lookUpUIElementById[key].isLocked) {
+                        self.lookUpUIElementById[key].isLocked = self.lookUpUIElementById[key].isLocked;
+                        self.isCustomElementUpdated = true;
+                    }
+                    if (self.lookUpUIElementById[key].canFlowOver != self.lookUpUIElementById[key].canFlowOver) {
+                        self.lookUpUIElementById[key].canFlowOver = self.lookUpUIElementById[key].canFlowOver;
                         self.isCustomElementUpdated = true;
                     }
                 }
