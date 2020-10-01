@@ -1,4 +1,4 @@
-// LINT_TAG EF75E70BB0177EA4D30EC0FAF8224780118A0C37D74275CB7FE4538C8429876B
+// LINT_TAG 42D2E080CC5894BD1646535BD2A028F86131A5D87AB41C7E0B13D6A5EF3ED80D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
@@ -15,6 +15,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -212,6 +213,23 @@ public class AdvProductQualityDAO extends BaseDAO {
             session.detach(response);
         }
         return response;
+    }
+
+    public void updateApqRecord(ApqRecord apqRecord) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            updateApqRecord(session, apqRecord);
+            tx.commit();
+        }catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
     }
 
     public void updateApqRecord(Session session, ApqRecord apqRecord) {
@@ -571,5 +589,18 @@ public class AdvProductQualityDAO extends BaseDAO {
         }
 
         return response;
+    }
+
+    public List<ApqRecord> getApqRecordListForEscalation(String businessUnit) {
+        List<String> apqStatusList = new ArrayList<>();
+        apqStatusList.add("NEW");
+        apqStatusList.add("WA");
+        apqStatusList.add("WCL");
+        apqStatusList.add("WP");
+        List<QueryCondition> queryConditionList = new ArrayList<>();
+        queryConditionList.add(new QueryCondition(ConditionType.IN, "apqStatus", apqStatusList));
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "nextEscDate", null));
+        return queryList(ApqRecord.class, queryConditionList);
     }
 }
