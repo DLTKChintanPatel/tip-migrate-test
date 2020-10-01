@@ -1,4 +1,4 @@
-// LINT_TAG 8F19BD470D26F47E5F1C5563AF2EA7325AE908110758E52CAC8A89336551A45D
+// LINT_TAG B9443D4A1CC6B5D619DB005DDF0216C4DEDE4579586CB1B0375A66A49AC6938B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.SaveChartOrdersInGDashboardUserWebRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqaservices.dto.DefaultDashboardNotificationTemplateDTO;
 import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
@@ -379,6 +380,7 @@ public class DashboardService {
     private DashboardResponseDTO generateResponseDTO(GDashboardChart chart) {
         DashboardResponseDTO response = new DashboardResponseDTO();
         GDashboardConfigWeb gDashboardConfigWeb = gDashboardConfigWebDAO.getDashboardQuery(chart.getQueryId());
+        List<GDashboardUserWeb> gDashboardUserWebs = gDashboardUserWebDAO.getGDashboardUserWebForUserByItemId(userInfo.getLoginId(), chart.getgDashboardChartPK());
         response.setChartId(chart.getgDashboardChartPK());
         response.setgDashboardChartPK(chart.getgDashboardChartPK());
         response.setrStatus(chart.getrStatus());
@@ -386,13 +388,16 @@ public class DashboardService {
         response.setItemId(chart.getQueryId());
         response.setQueryName(gDashboardConfigWeb.getDescription());
         response.setLastModified(chart.getDateModified().toString());
-        response.setxAxisLabel("Time");
+        response.setxAxisLabel(chart.getxLabel());
         response.setWhoModified(chart.getWhoModified());
         response.setChartPointsToPlot(chart.getPointsToPlot());
         response.setAlarmHigh(gDashboardConfigWeb.getAlarmHigh());
         response.setAlertHigh(gDashboardConfigWeb.getAlertHigh());
         response.setAlarmLow(gDashboardConfigWeb.getAlarmLow());
         response.setAlertLow(gDashboardConfigWeb.getAlertLow());
+        if(gDashboardUserWebs != null && gDashboardUserWebs.size() > 0) {
+            response.setChartOrder(gDashboardUserWebs.get(0).getChartOrder());
+        }
 
         try {
             String chartClob = chart.getChart().getSubString(1, (int)chart.getChart().length());
@@ -402,7 +407,10 @@ public class DashboardService {
             int yAxisField = ((chartData != null && chartData.containsKey("yAxisField") &&  chartData.get("yAxisField") !=null) ? (int)chartData.get("yAxisField"): -1);
             response.setyAxisField(yAxisField);
             if (response.getyAxisField() > 0) {
-                response.setyAxisLabel(queryDAO.getFieldById(Long.valueOf(response.getyAxisField())).getDisplayKey());
+                response.setyAxisLabel(queryDAO.getFieldById(Long.valueOf(response.getyAxisField())).getDisplayKey() != null ? queryDAO.getFieldById(Long.valueOf(response.getyAxisField())).getDisplayKey()
+                        : chart.getyLabel());
+            } else {
+                response.setyAxisLabel(chart.getyLabel());
             }
         } catch (Exception e) {
             LOGGER.error("Error parsing chart clob ", e);
@@ -1402,5 +1410,18 @@ public class DashboardService {
             source.getLists().put("buList", businessUnitService.getChildParentBusinessUnitList(request.getExecuteBusinessUnit()));
         }
         return source;
+    }
+
+
+    public void saveChartOrdersInGDashboardUserWeb(SaveChartOrdersInGDashboardUserWebRequestDTO req) {
+        if(req.getLoginId() != null && req.getChartIdsToOrders() != null && !req.getChartIdsToOrders().isEmpty()) {
+            List<GDashboardUserWeb> gDashboardUserWebs = gDashboardUserWebDAO.getGDashboardValueWebForUser(req.getLoginId());
+            if(gDashboardUserWebs != null && !gDashboardUserWebs.isEmpty()) {
+                for(GDashboardUserWeb userWeb : gDashboardUserWebs) {
+                    userWeb.setChartOrder(req.getChartIdsToOrders().get(userWeb.getItemId()));
+                }
+                gDashboardUserWebDAO.saveOrUpdateObjects(gDashboardUserWebs);
+            }
+        }
     }
 }

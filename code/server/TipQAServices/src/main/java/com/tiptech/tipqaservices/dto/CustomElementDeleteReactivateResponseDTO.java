@@ -9,7 +9,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-public class CustomElementDeleteResponseDTO extends BaseDTO{
+public class CustomElementDeleteReactivateResponseDTO extends BaseDTO{
     
     private boolean success;
 

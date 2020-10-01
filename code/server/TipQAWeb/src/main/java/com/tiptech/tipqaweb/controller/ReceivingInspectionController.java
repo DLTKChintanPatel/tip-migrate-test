@@ -1,4 +1,4 @@
-// LINT_TAG B431A83F46E93AA9AC0FE8C73ABF3DD9CBC35D8EC36EA7EBE3B0511305691612
+// LINT_TAG 8DDB45D563761A33A3AEA1F75382178C8D334BCFA21B3CA7CD955FA91A5413B8
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -63,6 +63,8 @@ import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMassReassignRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMassReassignResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
@@ -1272,6 +1274,23 @@ public class ReceivingInspectionController {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new SuccessDTO();
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/massReassign", method = RequestMethod.PUT)
+    public RiMassReassignResponseDTO massReassign (@RequestBody RiMassReassignRequestDTO req ) {
+        RiMassReassignResponseDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = receivingInspectionService.massReassign(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response = new RiMassReassignResponseDTO();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

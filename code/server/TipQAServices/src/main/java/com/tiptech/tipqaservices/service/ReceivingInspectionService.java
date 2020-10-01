@@ -1,4 +1,4 @@
-// LINT_TAG BCB0E26645EFC9C6FD8022B8BE345D45013C8CFC934887D5C00B699F11F01E28
+// LINT_TAG DE798210C22BDACBEF8079827D2F0988BE7F4E0102E810FC04C4F8007E15796F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -216,6 +216,8 @@ import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMaintainLocByInspListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMassReassignRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMassReassignResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
@@ -8861,6 +8863,32 @@ public class ReceivingInspectionService {
             }
         }
         return skippable;
+    }
+
+    @Transactional
+    public RiMassReassignResponseDTO massReassign (RiMassReassignRequestDTO req ) throws Exception {
+        RiMassReassignResponseDTO response = new RiMassReassignResponseDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+
+        List<RiRecord> recList = new ArrayList<>();
+        response.setRiRecordList(recList);
+
+        for (ReceivingInspectionRecordDTO item : req.getRiRecordDtoList()) {
+            RiRecord riRecord = receivingDAO.getRiRecordByPk(session, item.getRiRecordPk());
+            if (riRecord == null) {
+                continue;
+            }
+
+            riRecord.setWhoModified(req.getLoginid());
+            riRecord.setWhoResp(item.getWhoResp());
+
+            receivingDAO.saveRiRecord(session, riRecord);
+
+            recList.add(riRecord);
+        }
+
+        return response;
     }
 
 }

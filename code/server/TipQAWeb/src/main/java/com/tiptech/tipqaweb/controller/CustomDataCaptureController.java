@@ -1,4 +1,4 @@
-// LINT_TAG 35903BEADBD962C8F4D8BF2011967FE9B08C3E0FC056604FCEE6A01711F9C17C
+// LINT_TAG 521CA0D80E449C69D26BA2F6C5EF5E9EE55DA4E6CA1FB03631CF461ED1F7138B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,8 +19,8 @@ import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
-import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementDeleteReactivateRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementDeleteReactivateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetByPkDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -457,16 +457,33 @@ public class CustomDataCaptureController {
     }
     
     @RequestMapping(value = "/dataCapture/deleteCustomElement", method = RequestMethod.PUT)
-    public @ResponseBody CustomElementDeleteResponseDTO deleteCustomElement(@RequestBody CustomElementDeleteRequestDTO request){
-        CustomElementDeleteResponseDTO response = new CustomElementDeleteResponseDTO();
+    public @ResponseBody
+    CustomElementDeleteReactivateResponseDTO deleteCustomElement(@RequestBody CustomElementDeleteReactivateRequestDTO request){
+        CustomElementDeleteReactivateResponseDTO response = new CustomElementDeleteReactivateResponseDTO();
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.deleteCustomElement(request);
             }
         } catch (Exception e) {
-            response = new CustomElementDeleteResponseDTO();
+            response = new CustomElementDeleteReactivateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/dataCapture/reactivateCustomElement", method = RequestMethod.PUT)
+    public @ResponseBody
+    CustomElementDeleteReactivateResponseDTO reactivateCustomElement(@RequestBody CustomElementDeleteReactivateRequestDTO request){
+        CustomElementDeleteReactivateResponseDTO response = new CustomElementDeleteReactivateResponseDTO();
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.reactivateCustomElement(request);
+            }
+        } catch (Exception ex) {
+            response = new CustomElementDeleteReactivateResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }
@@ -493,10 +510,10 @@ public class CustomDataCaptureController {
             if(request != null && request.validate()){
                 response = customDataCaptureService.getCaCustomElementsData(request);
             }
-        } catch (Exception e) {
+        } catch (Exception ex) {
             response = new CaCustomDataGetResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

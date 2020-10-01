@@ -1,4 +1,4 @@
-// LINT_TAG 6733B38660006AB2574A7A0A9519F34FA980537ED08C391CA791FB386B120E76
+// LINT_TAG 4468A44DC143BAA458C714E3E72E89A14FCA8905EBFA7BBDA4666754B457323B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -159,6 +159,8 @@ public class GDashboardChartDAO extends BaseDAO {
         dashboardChart.setInternalDashboard("T");
         dashboardChart.setSupplierDashboard("F");
         dashboardChart.setPointsToPlot(request.getChartPointsToPlot());
+        dashboardChart.setxLabel(request.getxAxisLabel());
+        dashboardChart.setyLabel(request.getyAxisLabel());
 
         HashMap<String, Object> dataMap = new HashMap();
         dataMap.put("chartType", request.getChartType());

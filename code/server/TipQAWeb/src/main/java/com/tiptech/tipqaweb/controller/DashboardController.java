@@ -1,4 +1,4 @@
-// LINT_TAG 304ADF1E9295BF33F0968B071E9028221E6F7E3E16F991368030D245F1975BE9
+// LINT_TAG 9140BBE40530D320CA5C112A860D1894F987EA35137F5381E07C954A670399CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.beust.jcommander.internal.Lists;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
+import com.tiptech.tipqadatamodel.dto.SaveChartOrdersInGDashboardUserWebRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.DefaultDashboardNotificationTemplateDTO;
@@ -483,6 +485,19 @@ public class DashboardController {
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/saveChartOrdersInGDashboardUserWeb", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO saveChartOrdersInGDashboardUserWeb(@RequestBody SaveChartOrdersInGDashboardUserWebRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate()) {
+                dashboardService.saveChartOrdersInGDashboardUserWeb(request);
+            }
+        } catch (Exception e) {
+            response.setMessage(e.getMessage());
         }
         return response;
     }
