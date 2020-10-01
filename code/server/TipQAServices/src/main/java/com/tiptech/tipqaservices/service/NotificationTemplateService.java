@@ -1,4 +1,4 @@
-// LINT_TAG B349FCFF559C7530A24023D37DB7F38D9C8EBAE2250C1AFB577F57D6946FC454
+// LINT_TAG D778545B7D5DED0BA5BC3E8A29728936023C9A6572A6FAD28835A89DEBE60F57
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
+import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
@@ -51,6 +52,7 @@ import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.EmailNotificationSuccessOrErrorMessageDTO;
@@ -3516,30 +3518,24 @@ public class NotificationTemplateService {
                     escalation, apqRecord, emailOptions, rtype,
                     comments, primaryLogins, ccLogins, emailByLogin,
                     taskCode, taskDescription);
-//           TODO: Subscription part will be covered under TWJ-1840
 
-//            if (!escalation && isProcessing) {
-//                GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
-//                if (notificationTemplateDb != null) {
-//                    BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
-//                } else {
-//                    subscriberNotificationTemplate = null;
-//                }
-//
-//                subscriberNotificationTemplate.setContentText(
-//                        subscriberNotificationTemplate.getContentText() + sep + sep + "Note: You are receiving this " +
-//                                "message as part of the subscription.");
-//                Set<String> subscriberLogins = new HashSet<>();
-//                Map<String, String> subscriberEmailByLogin = new HashMap<>();
-//                Map<String, String> subscriberNameByLogin = new HashMap<>();
-//                getCaSubscriptions(caRecord.getCasn(), caRecord.getBusinessUnit(), subscriberLogins,
-//                        subscriberEmailByLogin, subscriberNameByLogin);
-//                subscriberLogins.removeAll(primaryLogins);
-//                subscriberLogins.remove(userLogin);
-//                result &= sendApqEmail(subscriberNotificationTemplate, templateDescription, escalation, caRecord,
-//                        emailOptions, rtype, comments, subscriberLogins, new HashSet<>(), subscriberEmailByLogin,
-//                        subscriberNameByLogin);
-//            }
+            if (!escalation && isProcessing) {
+                GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
+                if (notificationTemplateDb != null) {
+                    BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
+                }
+                
+                subscriberNotificationTemplate.setSubject(PropertyUtil.getString("YOU_HAVE_SUBSCRIBED_TO_APQ_DOC_AND_STATUS_HAS_CHANGED"));
+                Set<String> subscriberLogins = new HashSet<>();
+                Map<String, String> subscriberEmailByLogin = new HashMap<>();
+                getApqSubscriptions(apqRecord.getApqsn(), apqRecord.getBusinessUnit(), subscriberLogins,
+                        subscriberEmailByLogin);
+                subscriberLogins.removeAll(primaryLogins);
+                subscriberLogins.remove(userLogin);
+                result &= sendApqEmail(session, subscriberNotificationTemplate, templateDescription, escalation, apqRecord,
+                        emailOptions, rtype, comments, subscriberLogins, new HashSet<>(), subscriberEmailByLogin,
+                        taskCode, taskDescription);
+            }
         }
         session.flush();
         return result;
@@ -3621,7 +3617,8 @@ public class NotificationTemplateService {
     }
 
     public void populateTemplateFieldsForApq(GNotificationTemplate template, ApqRecord apqRecord, String comments,
-                                             TEmailOptions emailOptions, String formattedWhoResp, String taskCode, String taskDescription) {
+                                             TEmailOptions emailOptions, String formattedWhoResp, String taskCode,
+                                             String taskDescription) {
 
         template.setContentText(populateFieldsForApq(template.getContentText(), apqRecord, false, comments, emailOptions,
                 formattedWhoResp, taskCode, taskDescription));
@@ -3692,5 +3689,14 @@ public class NotificationTemplateService {
             }
         }
         return text;
+    }
+
+    private void getApqSubscriptions(long apqsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
+        List<ApqSubscriptionInfoDTO> subscriptions = subscriptionDAO.getApqSubscriptionListByApqsn(apqsn, bu, true);
+        for (ApqSubscriptionInfoDTO dto : subscriptions) {
+            String login = dto.getLoginid();
+            subLogins.add(login);
+            emailByLogin.put(login, dto.getEmail());
+        }
     }
 }

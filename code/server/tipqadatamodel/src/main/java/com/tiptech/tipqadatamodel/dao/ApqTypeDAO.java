@@ -221,10 +221,10 @@ public class ApqTypeDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT APQ_TYPE_TASK_PLAN_TMPLT.APQ_TYPE, ");
         sql.append(" APQ_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME, ");
-        sql.append(" APQ_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
+        sql.append(" G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
         sql.append(" APQ_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT, ");
         sql.append(" APQ_TYPE_TASK_PLAN_TMPLT.APQ_TYPE_TASK_PLAN_TMPLT_PK ");
-        sql.append(" FROM APQ_TYPE_TASK_PLAN_TMPLT APQ_TYPE_TASK_PLAN_TMPLT LEFT JOIN APQ_TASK_PLAN_TEMPLATE_UPPER APQ_TASK_PLAN_TEMPLATE_UPPER ON APQ_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = APQ_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
+        sql.append(" FROM APQ_TYPE_TASK_PLAN_TMPLT APQ_TYPE_TASK_PLAN_TMPLT LEFT JOIN G_TASK_PLAN_TEMPLATE_UPPER ON APQ_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
         sql.append(" WHERE APQ_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append(" AND G_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append(" AND APQ_TYPE_TASK_PLAN_TMPLT.APQ_TYPE = (:apqType) ");
@@ -232,7 +232,7 @@ public class ApqTypeDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnits", businessUnitList);
+        query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("apqType", apqType);
         query.setParameter("templateName", templateName);
 
@@ -248,9 +248,9 @@ public class ApqTypeDAO extends BaseDAO {
         return querySingle(ApqTaskPlanTmplt.class, conditions);
     }
 
-    public ApqTaskPlanTmplt getTaskPlanTmpltByPk(long apqTaskPlanTmpltPk) {
+    public ApqTaskPlanTmplt getTaskPlanTmpltByPk(long apqTypeTaskPlanTmpltPk) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "apqTaskPlanTmpltPk", apqTaskPlanTmpltPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqTypeTaskPlanTmpltPk", apqTypeTaskPlanTmpltPk));
         return querySingle(ApqTaskPlanTmplt.class, conditions);
     }
 

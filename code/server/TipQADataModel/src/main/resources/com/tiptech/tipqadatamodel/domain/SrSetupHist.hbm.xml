@@ -725,6 +725,9 @@
     <property name="defaultInternalContact2" type="string">
       <column length="8" name="DEFAULT_INTERNAL_CONTACT2"/>
     </property>
+    <property name="includeDpmoCalc" type="string">
+      <column length="1" name="INCLUDE_DPMO_CALC"/>
+    </property>
   </class>
 
   <database-object>

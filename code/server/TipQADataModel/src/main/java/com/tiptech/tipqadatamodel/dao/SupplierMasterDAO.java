@@ -1,4 +1,4 @@
-// LINT_TAG B6163154E222445AF5116C6475C6E5758B65A9DACC007CBC133FEDE016215B0B
+// LINT_TAG 3DD7D7F055C49DBEE585557386299F7947C162B4967FD21B1A40959B412D616F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -282,6 +282,8 @@ public class SupplierMasterDAO {
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
+        sql.append(" INNER JOIN G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR_SITES.V_NUMBER ");
+        sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT \n");
         sql.append("OUTER APPLY \n");
         sql.append("(SELECT \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
@@ -325,8 +327,6 @@ public class SupplierMasterDAO {
             sql.append("AND ROWNUM <= 1) \n ");
         }
         sql.append(") SR_STAT \n");
-        sql.append(" INNER JOIN G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR_SITES.V_NUMBER ");
-        sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT \n");
 
         if (qOptions.getJoins() != null) {
             for (String join : qOptions.getJoins()) {

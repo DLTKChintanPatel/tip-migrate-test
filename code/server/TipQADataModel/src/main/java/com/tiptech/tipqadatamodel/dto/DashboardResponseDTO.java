@@ -1,4 +1,4 @@
-// LINT_TAG 265BC54BF40065180ECAA31A6ACE2EE696AB3D1FC52FE6D1E0B4FF98E80D2E33
+// LINT_TAG 4C0ECD8DEFCC4FC5E73B5F8F6BD2A13BE66C707DE7F238739F6F53E48BC6B3F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,7 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private Long lowAlertNotiTemplatePk;
     private String highAlertNotiTemplate;
     private String lowAlertNotiTemplate;
+    private Long chartOrder;
 
     public DashboardResponseDTO() {
     }
@@ -500,4 +501,13 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     public void setLowAlertNotiTemplate(String lowAlertNotiTemplate) {
         this.lowAlertNotiTemplate = lowAlertNotiTemplate;
     }
+
+    public Long getChartOrder() {
+        return chartOrder;
+    }
+
+    public void setChartOrder(Long chartOrder) {
+        this.chartOrder = chartOrder;
+    }
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7EADD2669269D0F1F89EB8B7AA3A2A1EA320564C779DE3394A7B9A0580522460
+// LINT_TAG CD6F8B86CE1A68CD1E2FA424D4BC047297379BE732D35BAEEC612AB74E443C6E
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -14,6 +14,7 @@ public class GDashboardUserWeb extends DomainBase {
     private String emailOnAlertHigh;
     private String emailOnAlertLow;
     private String emailSent;
+    private Long chartOrder;
 
     public GDashboardUserWeb() {
         super();
@@ -81,5 +82,13 @@ public class GDashboardUserWeb extends DomainBase {
 
     public void setEmailSent(String emailSent) {
         this.emailSent = emailSent;
+    }
+
+    public Long getChartOrder() {
+        return chartOrder;
+    }
+
+    public void setChartOrder(Long chartOrder) {
+        this.chartOrder = chartOrder;
     }
 }

@@ -1,10 +1,10 @@
-// LINT_TAG 3C1D8174D39E6AE0C897C2A80A26EAB6916F689F51A0054E7638D03671A9E515
+// LINT_TAG D15EFD97334FA4DDF9102919BE5C016CD06DB54D9BF86DFADCE51BBEF6A851D6
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 
 public class ApqTypeTaskPlanTempRelDTO extends BaseDTO {
-    private long apqTypeTaskPlanTemplatePk;
+    private long apqTypeTaskPlanTmpltPk;
     private String apqType;
     private String templateName;
     private String templateDesc;
@@ -20,15 +20,15 @@ public class ApqTypeTaskPlanTempRelDTO extends BaseDTO {
         this.templateName = (String) element[i++];
         this.templateDesc = (String) element[i++];
         this.businessUnit = (String) element[i++];
-        this.apqTypeTaskPlanTemplatePk = (element[i] != null) ? ((BigDecimal) element[i]).longValue() : 0;
+        this.apqTypeTaskPlanTmpltPk = (element[i] != null) ? ((BigDecimal) element[i]).longValue() : 0;
     }
 
-    public long getApqTypeTaskPlanTemplatePk() {
-        return apqTypeTaskPlanTemplatePk;
+    public long getApqTypeTaskPlanTmpltPk() {
+        return apqTypeTaskPlanTmpltPk;
     }
 
-    public void setApqTypeTaskPlanTemplatePk(long apqTypeTaskPlanTemplatePk) {
-        this.apqTypeTaskPlanTemplatePk = apqTypeTaskPlanTemplatePk;
+    public void setApqTypeTaskPlanTmpltPk(long apqTypeTaskPlanTmpltPk) {
+        this.apqTypeTaskPlanTmpltPk = apqTypeTaskPlanTmpltPk;
     }
 
     public String getApqType() {

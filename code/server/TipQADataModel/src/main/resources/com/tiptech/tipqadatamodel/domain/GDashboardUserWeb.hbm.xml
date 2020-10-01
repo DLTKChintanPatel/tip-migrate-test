@@ -30,6 +30,12 @@
         <property name="emailSent" type="string">
             <column length="1" name="EMAIL_SENT"/>
         </property>
+        <property name="chartOrder" type ="java.lang.Long">
+            <column name="CHART_ORDER" precision="10" scale="0">
+                <comment>To save the order to display charts after drag and drop</comment>
+            </column>
+        </property>
+        
     </class>
 
   <database-object>

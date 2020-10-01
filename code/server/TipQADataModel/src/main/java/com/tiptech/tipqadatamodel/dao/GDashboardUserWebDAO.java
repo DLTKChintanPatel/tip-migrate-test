@@ -1,4 +1,4 @@
-// LINT_TAG 6F630235E8F2A780A329551841525504323CF335D87BCD4538458C446F2C8EF
+// LINT_TAG 7516A1A7B959D51EA92F15DF8DB1F0713144C956DF67545F2B4EE4747EBC068
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -158,6 +158,15 @@ public class GDashboardUserWebDAO extends BaseDAO {
 
     public String addOrderByDisplayOrderClause(){
         return " ORDER BY G_DASHBOARD_USER_WEB.DISPLAY_ORDER";
+    }
+
+    public List<GDashboardUserWeb> getGDashboardUserWebForUserByItemId(String loginId, Long itemId) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "itemId", itemId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        List<GDashboardUserWeb> gDashboardUserWebList = queryList(GDashboardUserWeb.class, conditions, session);
+        return gDashboardUserWebList;
     }
 
 }

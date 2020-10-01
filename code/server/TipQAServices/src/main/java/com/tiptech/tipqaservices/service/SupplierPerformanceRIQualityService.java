@@ -1,4 +1,4 @@
-// LINT_TAG 42A7483B8EB219BF817E4046F2AFDFD41EA9F77B2A9DDF748FAE1EFCE7F0BB84
+// LINT_TAG 5A335CB05E6658A090DE85DABDF7B0DE55AF0BE2C9DBAD5759CF4FBA1A58C761
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,35 +101,42 @@ public class SupplierPerformanceRIQualityService {
         
 
         /**********RI Quality DPMO Calculations********************************/
-        //Total Defect Qty = Sum of defectQty in riQualityList (List<SupplierRIQuality>)
-        BigDecimal totalDefectQty = riQualityList.stream()
-                                .filter(object -> !isNull(object.getTotalOpportunityCount()))
-                                .filter(object -> object.getTotalOpportunityCount().compareTo(BigDecimal.ZERO) > 0)
-                                .map(SupplierRIQuality::getDefectQty)
-                                .filter(Objects::nonNull)
-                                .reduce(BigDecimal.ZERO, BigDecimal::add);
-        riQualityRating.setTotalDefects(totalDefectQty);
+        if("T".equals(srSetup.getIncludeDpmoCalc())) {
+            //Total Defect Qty = Sum of defectQty in riQualityList (List<SupplierRIQuality>)
+            BigDecimal totalDefectQty = riQualityList.stream()
+                    .filter(object -> !isNull(object.getTotalOpportunityCount()))
+                    .filter(object -> object.getTotalOpportunityCount().compareTo(BigDecimal.ZERO) > 0)
+                    .map(SupplierRIQuality::getDefectQty)
+                    .filter(Objects::nonNull)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            riQualityRating.setTotalDefects(totalDefectQty);
 
-        //Total Opportunity Count = Sum of TotalOpportunityCount in riQualityList (List<SupplierRIQuality>)
-        BigDecimal totalOpportunityCount = riQualityList.stream()
-                                .filter(object -> !isNull(object.getTotalOpportunityCount()))
-                                .filter(object -> object.getTotalOpportunityCount().compareTo(BigDecimal.ZERO) > 0)
-                                .map(SupplierRIQuality::getTotalOpportunityCount)
-                                .filter(Objects::nonNull)
-                                .reduce(BigDecimal.ZERO, BigDecimal::add);
-        riQualityRating.setTotalOpportunityCount(totalOpportunityCount);
-        
-        //Total Qty = Sum of totalQty in riQualityList (List<SupplierRIQuality>)
-        BigDecimal totalQty = riQualityList.stream()
-                                .filter(object -> !isNull(object.getTotalOpportunityCount()))
-                                .filter(object -> object.getTotalOpportunityCount().compareTo(BigDecimal.ZERO) > 0)
-                                .map(SupplierRIQuality::getLotQty)
-                                .filter(Objects::nonNull)
-                                .reduce(BigDecimal.ZERO, BigDecimal::add);
-        riQualityRating.setTotalQty(totalQty);
-        if(BigDecimal.ZERO.compareTo(totalOpportunityCount) != 0) {
-            riQualityRating.setDpmo(totalDefectQty.divide(totalOpportunityCount, RoundingMode.HALF_EVEN).multiply(new BigDecimal("1000000")));
+            //Total Opportunity Count = Sum of TotalOpportunityCount in riQualityList (List<SupplierRIQuality>)
+            BigDecimal totalOpportunityCount = riQualityList.stream()
+                    .filter(object -> !isNull(object.getTotalOpportunityCount()))
+                    .filter(object -> object.getTotalOpportunityCount().compareTo(BigDecimal.ZERO) > 0)
+                    .map(SupplierRIQuality::getTotalOpportunityCount)
+                    .filter(Objects::nonNull)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            riQualityRating.setTotalOpportunityCount(totalOpportunityCount);
+
+            //Total Qty = Sum of totalQty in riQualityList (List<SupplierRIQuality>)
+            BigDecimal totalQty = riQualityList.stream()
+                    .filter(object -> !isNull(object.getTotalOpportunityCount()))
+                    .filter(object -> object.getTotalOpportunityCount().compareTo(BigDecimal.ZERO) > 0)
+                    .map(SupplierRIQuality::getLotQty)
+                    .filter(Objects::nonNull)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            riQualityRating.setTotalQty(totalQty);
+            if (BigDecimal.ZERO.compareTo(totalOpportunityCount) != 0) {
+                riQualityRating.setDpmo(totalDefectQty.divide(totalOpportunityCount, RoundingMode.HALF_EVEN).multiply(new BigDecimal("1000000")));
+            } else {
+                riQualityRating.setDpmo(null);
+            }
         } else {
+            riQualityRating.setTotalDefects(null);
+            riQualityRating.setTotalOpportunityCount(null);
+            riQualityRating.setTotalQty(null);
             riQualityRating.setDpmo(null);
         }
         /***********************************************************************/

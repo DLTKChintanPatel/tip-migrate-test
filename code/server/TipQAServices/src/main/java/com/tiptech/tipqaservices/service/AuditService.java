@@ -1,4 +1,4 @@
-// LINT_TAG FE65EE4C6B819AE11F6FC04ED31DD7F198D081EAEEBD47D945504CA3361AFBBA
+// LINT_TAG AAF7A8B7680E9B9DCF82A13C0B67ACAC3AA9B57A6A52A2113FF27C70EBB87CD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -352,33 +352,75 @@ public class AuditService {
 
     @Autowired
     private AttachmentsService attachmentsService;
-    
+
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
-        
+        return getAuditIdentification(req, false);
+    }
+
+    public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req, Boolean checkForValidation) throws Exception{
+
         AuditIdentificationResponseDTO  response = new AuditIdentificationResponseDTO();
-        
+
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
 
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(req.getBusinessUnit());
         businessUnits.add(gBusinessUnit.getParentBu());
-        
+
         AmRecordAndDescriptionDTO mainRecord = null;
-        Object[] temp =  auditDAO.getAuditIdentification(req.getAmSn(), req.getBusinessUnit());
+        Object[] temp =  null;
+        if(checkForValidation) {
+            QueryOptionsDTO qOptions = new QueryOptionsDTO();
+            String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+            qOptions.getCriteria().add(cond);
+
+            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
+            if (auditTypesToView == null || auditTypesToView.isEmpty()) {
+                response.setMessage("AM_DOC_CAN_NOT_BE_VIEWED");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            temp = auditDAO.getAuditIdentification(req.getAmSn(), req.getBusinessUnit(), true,
+                    userInfo.getSuppliers(), qOptions, userInfo.getRestrictCustomer(), auditTypesToView);
+        } else {
+            temp = auditDAO.getAuditIdentification(req.getAmSn(),req.getBusinessUnit());
+        }
         mainRecord = setDataIntoAuditIdentificationDTO(temp);
+
+        if(checkForValidation) {
+            boolean isAllowedToView = true;
+
+            List<String> partNumbers = auditDAO.getPartsByAudit(mainRecord.getAmsn(), mainRecord.getBusinessUnit());
+            if (partNumbers.size() > 0) {
+                for (String partNumber : partNumbers) {
+                    if (isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)) {
+                        isAllowedToView = false;
+                    }
+                }
+            }
+            boolean hasSite = utilService.hasSupplierSiteCodeAccess(mainRecord.getSupplier(), mainRecord.getSiteCode());
+
+            if (!isAllowedToView || !hasSite || temp == null) {
+                response.setMessage("AM_DOC_CAN_NOT_BE_VIEWED");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+
         if (!isNullorEmpty(mainRecord.getCustomerNumber())) {
             GCustomer customerRecord = customerDAO.getCustomerRecord(mainRecord.getCustomerNumber(), businessUnits);
             if (customerRecord != null) {
                 mainRecord.setCustomerName(customerRecord.getCustomerName());
             }
         }
-        
+
         response.setAmRecord(mainRecord);
         long objCommentMtsn = (long)mainRecord.getObjCommentMtsn();
         MemoRequestDTO memoRequestDTO =  new MemoRequestDTO();
         memoRequestDTO.setBusinessUnit(req.getBusinessUnit());
         memoRequestDTO.setMtsn(objCommentMtsn);
-        MemoResponseDTO memoResponse = getMemoText(memoRequestDTO); 
+        MemoResponseDTO memoResponse = getMemoText(memoRequestDTO);
         response.setObjCommentText(memoResponse.getText());
         AmType amTypeRecord = new AmType();
         if(req.getAuditTypeCode() != null){
