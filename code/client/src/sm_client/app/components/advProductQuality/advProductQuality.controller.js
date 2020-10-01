@@ -1,4 +1,4 @@
-// LINT_TAG F745280DC857266C64EDF5412CC01B5415CE2EE38ACA65915C05B4CCD434F1AC
+// LINT_TAG 456671FF04F209FA84CF6B405A21CE8879CA748A6B964FE3D01061B7683DC7BF
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7,6 +7,7 @@ import lodash from 'lodash';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
+import { openApqSubscriptionPrompt } from './apqSubscription/apqSubscription.controller';
 class AdvProductQualityController extends ComponentController {
     constructor ( name, dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
         super( name, dataService, $state, $q, $scope, advProductQualityDomain);
