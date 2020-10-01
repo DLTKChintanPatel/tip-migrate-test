@@ -1,4 +1,4 @@
-// LINT_TAG BD56FEB4D4A3E39F61DFA75198ABE88C1AF99676C0D0FED45903C64710930697
+// LINT_TAG BB8316B71AD017C57C6C8835218CCB690E745ED6F8F9FB33A5096AD548EFF34F
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
 
 class DataSegmentQueryController extends DataSegmentController {
-    constructor(dataSegmentQueryService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice) {
-        super('dataSegmentQuery', dataService, datasegmentdomain, dataSegmentQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(dataSegmentQueryService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice, messageDialogBoxService) {
+        super('dataSegmentQuery', dataService, datasegmentdomain, dataSegmentQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;

@@ -1,4 +1,4 @@
-// LINT_TAG AD55251522525E16DF66AB1F0CFDB66ABD5CFF2F940C32203B487D03BA3ECFFA
+// LINT_TAG 76F3FC178D1ACA24C74075D76B011249941AE7B284E6B27983BFC9A25B4C34F5
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -7,10 +7,9 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class DataSegmentListController extends DataSegmentController {
     constructor(dataSegmentListService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice, messageDialogBoxService) {
-        super('dataSegmentList', dataService, datasegmentdomain, dataSegmentListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
+        super('dataSegmentList', dataService, datasegmentdomain, dataSegmentListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $location);
         super.activate();
         this.parentScope = $scope.$parent.$parent.vm;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.dataSegmentListService = dataSegmentListService;
         this.dataSegmentService = datasegmentservice;
         this.domain = datasegmentdomain;
@@ -35,10 +34,6 @@ class DataSegmentListController extends DataSegmentController {
         });
         $scope.$on('CREATE_SEGMENT', function (event, arg) {
             self1.$state.go("app.datasegment.datasegmentdetail", { 'initNew': true });
-        });
-
-        $scope.$on('REACTIVATE_SEGMENT', function (event, arg) {
-            self1.reactivateCustomElement();
         });
 
         this.mapSource = new DevExpress.data.DataSource({
