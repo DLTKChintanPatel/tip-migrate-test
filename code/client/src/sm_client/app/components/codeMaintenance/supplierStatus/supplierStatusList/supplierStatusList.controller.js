@@ -1,4 +1,4 @@
-// LINT_TAG BF0D649042FFF1ADA1125A4E868149B27BAEF277DE2602BC05B696F9EEDAF89
+// LINT_TAG 13A49BEF59D5D5D496CFBA3924A2B09E1CB5C3ADF4585BBCB07B7C5D7A50ED0F
 'use strict';
 import $log from 'hlog';
 import SupplierStatusController from '../supplierStatus.controller';
@@ -48,8 +48,10 @@ class SupplierStatusListController extends SupplierStatusController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {

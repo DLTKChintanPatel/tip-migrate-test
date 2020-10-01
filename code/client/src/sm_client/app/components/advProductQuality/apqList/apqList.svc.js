@@ -1,4 +1,4 @@
-// LINT_TAG FFF701DAF9348F9E59F34E61B11AA3DDD3624A10A06E47D854FC30B8AEBB607
+// LINT_TAG ADF8802FE860EB18476E4116DC75E2A17BE259839D39289358F80D10AAA2D184
 
 'use strict';
 
@@ -30,7 +30,8 @@ class apqListService {
             {
                 "alignment": 'center',
                 "dataField": 'apqDateCreat',
-                "dataType":  "date",
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.DATE_CREATED
             },
             {
@@ -222,7 +223,8 @@ class apqListService {
             {
                 "alignment": 'center',
                 "dataField": 'nextEscDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.DATE_NEXT_ESCALATION_DUE
             },
             {
@@ -264,7 +266,8 @@ class apqListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  "date",
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.DATE_REVISED
             },
             {

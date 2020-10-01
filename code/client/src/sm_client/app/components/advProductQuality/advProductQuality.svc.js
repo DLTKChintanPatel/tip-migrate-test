@@ -1,4 +1,4 @@
-// LINT_TAG CCE357B168001339408B92905840E80A452481503521E033CA1330F11893092B
+// LINT_TAG 22BBD1CDE269C26001D0072585158CE271735B983257DF5950AB45F0ADB13AFD
 'use strict';
 
 class AdvProductQualityService {
@@ -12,6 +12,60 @@ class AdvProductQualityService {
 
     getApqAuxiliaryData ( params ) {
         return this.dataService.getApqAuxiliaryData( params ).then( result => result.data );
+    }
+
+    getAllCustomElements(params) {
+        return this.dataService.getAllCustomElements(params).then(result => result.data);
+    }
+
+    getSavedCustomElementDataForApq(params) {
+        return this.dataService.getSavedCustomElementDataForApq(params).then(result => result.data);
+    }
+
+    getMemoText(params) {
+        return this.dataService.getMemoText(params).then(result => result.data);
+    }
+
+    saveCustomElementDataForApq(params) {
+        return this.dataService.saveCustomElementDataForApq(params).then(result => result.data);
+    }
+
+    updateRecordsToElementsRelation(params) {
+        return this.dataService.updateRecordsToElementsRelation(params).then(result => result.data);
+    }
+
+    getApqTypesToCreate() {
+        let userData = this.dataService.getUser().getUserData();
+        let params = {
+            "businessUnit": userData.businessUnit
+        };
+
+        return this.dataService.getApqTypesToCreate(params).then(result => result.data);
+    }
+
+    getApqTypeListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'type',
+                "caption":   lang.APQ_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.TYPE_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+
+    getApqTypeHist(params) {
+        return this.dataService.getApqTypeHist(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

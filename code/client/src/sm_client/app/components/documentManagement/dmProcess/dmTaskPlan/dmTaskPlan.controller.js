@@ -1,4 +1,4 @@
-// LINT_TAG C207F1712D480C31FD453C34EE2E20456D67B452D2056EEFC76A08DC6A2DC26B
+// LINT_TAG F8D5F7277E1DE34D1DC5E55E449AEE9C86B56AFA6B6B4DC500EB645B1C620F31
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -1307,7 +1307,7 @@ class DmTaskPlanController extends dmProcessController {
         this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
         this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
         let request = {
-            "moduleType":   "DM",
+            "appliesToDM":  "T",
             "businessUnit": this.userData.businessUnit
         };
         this.taskPlanTemplates = this.dmTaskPlanService.getTaskPlanTemplate( request )

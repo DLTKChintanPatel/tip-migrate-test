@@ -1,5 +1,5 @@
 
-// LINT_TAG 6074A1C18AC9A72E050F3361A830530C5D94C540EBCCCA95368D3C1B04D2C73D
+// LINT_TAG 2A8D842902222DC83D5AF6CFAEA9750611BA22B6DDCA91A5938D71D5B721FBDC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -381,9 +381,11 @@ class DataService {
 
     updateSessionTimout() {
         clearTimeout(this.sessionTimeout);
-        this.sessionTimeout = setTimeout(function() {
-            $('#timeoutWarning').modal('show');
-        }, 1000 * 60 * 29.5);
+        if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
+            this.sessionTimeout = setTimeout(function() {
+                $('#timeoutWarning').modal('show');
+            }, 1000 * 60 * (this.getUser().getUserData().setupObj.inactiveUserTime - .5));
+        }
     }
 
     doGet(api, queryData, hideLoadPanel) {
@@ -1638,6 +1640,10 @@ class DataService {
 
     getRiSpecificCriteriaHistory(params) {
         return this.doPut('ri/getRiSpecificCriteriaHistory', params);
+    }
+
+    massReassignRi(params) {
+        return this.doPut('ri/massReassign', params);
     }
 
     getNCListForPartNumber(partNumber, isShowLimitedRecord, ncStatus) {
@@ -4754,6 +4760,10 @@ class DataService {
         return this.doPut('dataCapture/deleteCustomElement', params);
     }
 
+    reactivateCustomElement(params) {
+        return this.doPut('dataCapture/reactivateCustomElement', params);
+    }
+
     customElementAuditTrail(params) {
         return this.doPut('dataCapture/dataSegment/auditTrail', params);
     }
@@ -6419,10 +6429,6 @@ class DataService {
 
     deleteGDeptToApprovalRecord(params) {
         return this.doPut("gd/deleteGDeptToApprovalRecord", params);
-    }
-
-    getGTaskPlanTemplate(params) {
-        return this.doPut("g/getGTaskPlanTemplate", params);
     }
 
     SaveOrUpdateGTaskPlanTemplate(params) {
@@ -9128,6 +9134,14 @@ class DataService {
         return this.doPut('apq/queryApqList', params);
     }
 
+    getSavedCustomElementDataForApq(params) {
+        return this.doPut('apq/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForApq(params) {
+        return this.doPut('apq/dataCapture/saveData', params);
+    }
+
     saveOrUpdateAdvProductQualityModule(params) {
         return this.doPut('saveOrUpdateAdvProductQualityModule', params);
     }
@@ -9214,6 +9228,22 @@ class DataService {
 
     saveUpdateGCategory(params) {
         return this.doPut("cm/saveUpdateGCategory", params);
+    }
+
+    saveOrUpdateApqRecord(params) {
+        return this.doPut('apq/createOrUpdate', params);
+    }
+
+    getApqTypesToCreate(params) {
+        return this.doPut('apq/getApqTypesToCreate', params);
+    }
+
+    getApqTypeHist(params) {
+        return this.doPut('apq/getApqTypeHist', params);
+    }
+
+    saveChartOrdersForDashboard(params) {
+        return this.doPut('dashboard/saveChartOrdersInGDashboardUserWeb', params);
     }
 
     getApqSubscriptionList(params) {

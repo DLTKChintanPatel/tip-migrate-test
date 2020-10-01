@@ -1,4 +1,4 @@
-// LINT_TAG 87275C6443DDAECFCC26D2A61F9FDD893A55B18390B6B89A59C6D440EC43B0B7
+// LINT_TAG 23E44F2B9A94C165FE5FF767F259B65ACC56CA7171E1A31063CF243F14C63F0C
 'use strict';
 
 class DataSegmentService {
@@ -16,6 +16,10 @@ class DataSegmentService {
 
     deleteCustomElement(params) {
         return this.dataService.deleteCustomElement(params).then(result => result.data);
+    }
+
+    reactivateCustomElement(params) {
+        return this.dataService.reactivateCustomElement(params).then(result => result.data);
     }
 
     getSegmentTypeList(lang) {

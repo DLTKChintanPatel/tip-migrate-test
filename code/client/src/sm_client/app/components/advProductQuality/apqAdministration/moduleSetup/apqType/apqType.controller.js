@@ -1,4 +1,4 @@
-// LINT_TAG B8E6547764F9F1B3248E59508E99FD77B92C7EA9940D18D1BB61C905473323DB
+// LINT_TAG 474C4027929CC636051E237E2CBB298986575A66753D45DBED6685255DE6E78E
 'use strict';
 
 import $log from 'hlog';
@@ -153,8 +153,7 @@ class ApqTypeController extends ComponentController {
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                     this.updateApqTypeGridData();
                     this.domain.clearFlags();
-                    this.scope.$broadcast("APQ_TYPE_RECORD_CHANGED");
-                    this.scope.$broadcast("SAVE_CONFIGURATION"); // TODO: Check if we need this broadcast
+                    this.scope.$broadcast("APQ_TYPE_RECORD_CHANGED", true);
                 }
             });
         } else {
@@ -202,6 +201,7 @@ class ApqTypeController extends ComponentController {
     cancelChanges() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
+        this.scope.$broadcast("CANCEL_APQ_TYPE_CHANGES");
     }
 
     toggleHistory() {

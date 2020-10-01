@@ -1,4 +1,4 @@
-// LINT_TAG B79F0260BFEFD00506BDB34744E8C8CEB9DA907A178DCAAD8547AFFA4A09899A
+// LINT_TAG F219177AE54E05F55AA59DD73ABAD5DC1CDC3BFE598D9E98D1EC88DC047BF05A
 'use strict';
 
 import angular from 'angular';
@@ -23,6 +23,7 @@ import apqTypeRelTaskPlanTemplate from './apqTypeRelations/apqTypeRelTaskPlanTem
 import apqTypeNotifications from './apqTypeNotifications/apqTypeNotifications';
 import apqNotification from './apqTypeNotifications/apqNotification/apqNotification';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
+import apqTypeUiConfig from './uiConfig/uiConfig';
 
 let apqType = angular.module('app.apqType', [
     'ui.router',
@@ -38,6 +39,7 @@ let apqType = angular.module('app.apqType', [
     apqTypeNotifications.name,
     apqNotification.name,
     messageDialogBox.name,
+    apqTypeUiConfig.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

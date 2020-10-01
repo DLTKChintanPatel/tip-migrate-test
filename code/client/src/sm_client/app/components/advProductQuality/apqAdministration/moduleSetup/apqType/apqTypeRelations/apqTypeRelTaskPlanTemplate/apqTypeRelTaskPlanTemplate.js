@@ -1,4 +1,4 @@
-// LINT_TAG FDB94DDE740DAD8014D8B08D956E039E0A42F720213BDDE84C7D5F2A9186956F
+// LINT_TAG C2BAC6C27AA447E7377AF5D0A4375F29E80F1A76BCBD7DAD1261AA1F1E8C4F67
 'use strict';
 
 import angular from 'angular';
@@ -9,11 +9,11 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import apqTypeRelTaskPlanTemplateComponent from './apqTypeRelTaskPlanTemplate.component';
 import apqTypeRelTaskPlanTemplateService from './apqTypeRelTaskPlanTemplate.svc';
-// import caTaskPlanTemplateFindFormModule from '../../../../../../common/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm';
+import taskPlanTemplateFindFormModule from '../../../../../../common/taskPlanTemplateFindForm/taskPlanTemplateFindForm';
 
 let apqTypeRelTaskPlanTemplate = angular.module('apqTypeRelTaskPlanTemplate', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-    // caTaskPlanTemplateFindFormModule.name // TODO: apqTaskPlanTemplate Find Form ?
+    taskPlanTemplateFindFormModule.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

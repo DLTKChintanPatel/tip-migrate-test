@@ -1,4 +1,4 @@
-// LINT_TAG 57CB6382EDB9244CCEBD74FF718AC11761C5CE637BA73A36008519AFFA644971
+// LINT_TAG 29A68380A186E91E172D9F163730B9A287C8A059A0206A86223824B576EC9BC
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -67,6 +67,11 @@ class DataSegmentDetailController extends DataSegmentController {
         $scope.$on('DELETE_SEGMENT', function (event, arg) {
             self.deleteCustomElement();
         });
+
+        $scope.$on('REACTIVATE_SEGMENT', function (event, arg) {
+            self.reactivateCustomElement();
+        });
+
         if ($stateParams.initNew) {
             self.initNew();
         }

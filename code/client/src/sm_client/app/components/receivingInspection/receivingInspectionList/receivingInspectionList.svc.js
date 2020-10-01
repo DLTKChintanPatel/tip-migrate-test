@@ -1,4 +1,4 @@
-// LINT_TAG BD19FB85C2307448DC0E49B96F7342E62657FC147F0F4AB9BE4145583B99DFD2
+// LINT_TAG B4770A1C39A235ED3B0AEFC6B0020D5BDECFA7452DDFBFD261A8F14D33E7D5F
 'use strict';
 
 class ReceivingInspectionListService {
@@ -12,6 +12,32 @@ class ReceivingInspectionListService {
 
     reProcessForAutomation(params) {
         return this.dataService.reProcessForAutomation(params).then(result => result.data);
+    }
+
+    getAssignGridColumns(lang) {
+        let columns = [ {
+            "alignment":    'center',
+            "dataField":    'receiverNum',
+            "dataType":     'string',
+            "allowEditing": false,
+            "caption":      lang.RECEIVER_NUMBER
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'whoResp',
+            "dataType":     'string',
+            "allowEditing": true,
+            "caption":      lang.ASSIGNED_TO
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'inspStatus',
+            "dataType":     'string',
+            "allowEditing": false,
+            "caption":      lang.INSPECTION_STATUS
+        } ];
+
+        return columns;
     }
 
     getListGridColumns(lang) {
