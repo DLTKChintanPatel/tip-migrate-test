@@ -1,4 +1,4 @@
-// LINT_TAG 41030ADC8FD340B2CEEE0309F36825C42E157E2166B3B08735C858521DA75CD6
+// LINT_TAG 7D2A1F61F66300D892B33B8A2F90E38EAD9CB145710206F1374588168861258E
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -26,8 +26,26 @@ public class CaTypeExtHist {
     private String ownerValidate;
     private Long dfltEffectivenessDays;
     private String useDateEffectivenessDue;
+    private String reqApprRejectComment;
+    private String reqApprRejectReason;
     @JsonIgnore
     private CaTypeHist caTypeHist;
+
+    public String getReqApprRejectReason() {
+        return reqApprRejectReason;
+    }
+
+    public void setReqApprRejectReason(String reqApprRejectReason) {
+        this.reqApprRejectReason = reqApprRejectReason;
+    }
+
+    public String getReqApprRejectComment() {
+        return reqApprRejectComment;
+    }
+
+    public void setReqApprRejectComment(String reqApprRejectComment) {
+        this.reqApprRejectComment = reqApprRejectComment;
+    }
 
     public CaTypeExtHist() {
         this.notiTempltWarnUser = "Default CA Escalation Template";

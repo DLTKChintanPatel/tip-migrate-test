@@ -11,12 +11,12 @@
       </generator>
     </id>
     <property name="apprRejectReason" type="string">
-      <column length="3" name="APPR_REJECT_REASON" not-null="true">
+      <column length="30" name="APPR_REJECT_REASON" not-null="true">
         <comment>Approval Rejection Reason: A unique user-defined code used to describe the reason for approval rejection.</comment>
       </column>
     </property>
     <property name="apprRejectDesc" type="string">
-      <column length="80" name="APPR_REJECT_DESC">
+      <column length="255" name="APPR_REJECT_DESC">
         <comment>Approval Rejection Description: an explanation of the Approval Rejection Reason.</comment>
       </column>
     </property>
