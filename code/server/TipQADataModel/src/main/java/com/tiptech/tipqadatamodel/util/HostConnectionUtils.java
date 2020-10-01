@@ -118,6 +118,8 @@ public final class HostConnectionUtils {
         prop.setProperty("hibernate.c3p0.timeout", "4000");
         prop.setProperty("hibernate.c3p0.max_statements", "50");
         prop.setProperty("hibernate.c3p0.idle_test_period", "3000");
+        prop.setProperty("hibernate.c3p0.validate", "true");    //testConnectionOnCheckout
+        prop.setProperty("hibernate.c3p0.testConnectionOnCheckin", "false");
         //prop.setProperty("hibernate.connection.oracle.jdbc.ReadTimeout", "900000");
 
         SessionFactory sessionFactoryHost = new Configuration()
