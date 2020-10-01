@@ -265,8 +265,7 @@
                         </a>
                     </li>
 
-                    <!-- TODO: Need to add hasModuleAccess -->
-                    <li class="nav-item side_Menu" ng-if="true || (!vm.userData.restrictSupplier && vm.hasModuleAccess('AC') && vm.userData.licenseInfo.ac)">
+                    <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('APQ') && vm.userData.licenseInfo.apq && vm.isAPQEnabled">
                         <a ng-click="vm.megaMenu('APQ', 'images/icons/adv_product_quality.png')" id="apqMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/adv_product_quality.png" title="Adv. Product Quality">

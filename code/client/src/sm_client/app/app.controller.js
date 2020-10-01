@@ -1,4 +1,4 @@
-// LINT_TAG B6C869F8826D118C8557F9A88702C4952C9B699738185AF4F4FB905C1E1DF0D3
+// LINT_TAG 740BECB771504CDF423A8D2E91281937BA3CA7C59F4B4680DE81321871FF5C49
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -244,7 +244,6 @@ class AppController extends ComponentController {
                 let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && (self.userData.licenseInfo.sfe);
 
                 self.isAMEnabled = self.isModuleEnabled('AM');
-                //TODO: Need to add this variable in app.html
                 self.isAPQEnabled = self.isModuleEnabled('APQ');
                 self.isCAEnabled = self.isModuleEnabled('CA');
                 self.isCHEnabled = self.isModuleEnabled('CH');
