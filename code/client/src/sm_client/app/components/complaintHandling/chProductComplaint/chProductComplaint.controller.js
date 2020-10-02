@@ -1,4 +1,4 @@
-// LINT_TAG 24F120269BFDCA34CC35914B725E1170F2E74AC6E4DBCA8E61AA405EE9263231
+// LINT_TAG 112AB7444DF9E39CAFD1281CCABEB5D817D904446301CADA6FED653F7A996274
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1821,6 +1821,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 chProductComplaintList[i].complaint.dateOfIncident = this.dateToFrmtDate( chProductComplaintList[i].complaint.dateOfIncident );
                 chProductComplaintList[i].complaint.dateShipped = this.dateToFrmtDate( chProductComplaintList[i].complaint.dateShipped );
                 chProductComplaintList[i].complaint.dateWarrantyExp = this.dateToFrmtDate( chProductComplaintList[i].complaint.dateWarrantyExp );
+                chProductComplaintList[i].complaint.lineQty = chProductComplaintList[i].product.lineQty;
             }
 
             let params = {
