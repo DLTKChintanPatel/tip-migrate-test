@@ -389,7 +389,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " AND deny_view_edit = 'T') \n" );
 
         // Superseded
-        if ("F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
+        if (dmPwAdmin == null || "F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
             sql.append(" AND (r.doc_superseded = 'F') \n");
         } else if ("T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()) )  {
             sql.append(" AND (t.alw_view_superseded_doc <> 'P' OR r.doc_superseded = 'F') \n");
@@ -405,7 +405,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " AND d.dmsn IN \n" );
         sql.append( " (SELECT dmsn \n" );
         sql.append( " FROM dm_document \n" );
-        if ( "F".equals( dmPwAdmin.getAlwObsoleteDocPrint() ) ) {
+        if ( dmPwAdmin == null || "F".equals( dmPwAdmin.getAlwObsoleteDocPrint() ) ) {
             sql.append( " WHERE (dm_status NOT IN ('OBS', 'VD')) AND \n" );
         } else if ("T".equals(req.getIsObsoleteDocument())) {
             sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') OR (dm_status NOT IN ('OBS', 'VD'))) AND \n" );
