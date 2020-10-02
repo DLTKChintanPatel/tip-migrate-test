@@ -1,4 +1,4 @@
-// LINT_TAG F140AD4B172078983C9659807EB5DD97FA2237DAD8E2D35EA0936A6276681644
+// LINT_TAG 8A60136F9DC4ABF3BE4BE6FA2BD87F8D8384D0B838C5444013D7F1D140C4D88D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -27,6 +27,24 @@ public class CaAppr  extends DomainBase {
      private Long asmntOrder;
      private String businessUnit;
      private String linkedApprGroup;
+    private String apprRejectReason;
+    private Long apprRejectCommentMtsn;
+
+    public Long getApprRejectCommentMtsn() {
+        return apprRejectCommentMtsn;
+    }
+
+    public void setApprRejectCommentMtsn(Long apprRejectCommentMtsn) {
+        this.apprRejectCommentMtsn = apprRejectCommentMtsn;
+    }
+
+    public String getApprRejectReason() {
+        return apprRejectReason;
+    }
+
+    public void setApprRejectReason(String apprRejectReason) {
+        this.apprRejectReason = apprRejectReason;
+    }
 
     public CaAppr() {
         super();
