@@ -1,4 +1,4 @@
-// LINT_TAG DE3B9C7480D854B940770B3B82F1AC5773D0731BCBF0CA0B8A76B5336F8E22F0
+// LINT_TAG 12213AE187B03FF46D42659ABB3DFC75B87146FA934615DE4549A75FF0E2B757
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -134,6 +134,7 @@ class OutToSupplierController extends CheckOutTransactionController {
         if (selectedRow && selectedRow[0] && selectedRow[0].poNumber) {
             this.domain.outToSupplierInfo.poNumber = selectedRow[0].poNumber;
             this.domain.outToSupplierInfo.poLineNumber = selectedRow[0].poLine;
+            this.domain.outToSupplierInfo.supplier = selectedRow[0].supplier;
         }
     }
 
