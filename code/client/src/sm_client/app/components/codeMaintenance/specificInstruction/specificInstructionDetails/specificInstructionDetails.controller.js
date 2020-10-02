@@ -1,4 +1,4 @@
-// LINT_TAG 176FEB2D737EFA943ADFA3BCF3F1D08B1936EE5C90E17F74DA3698D05689EEBD
+// LINT_TAG 20043CB6105D6C82E9E2C169BCEB4A451E661B10910DC6F564F5E2204DADD555
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -794,25 +794,33 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         }
                     }
                 }
-                if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
-                    this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
-                        this.domain.saveDataDisable = true;
-                        if (data.operationUpdated) {
-                            this.updateOperationRevisionForTemplates(this.specificInstructionRecord);
-                            // let formParams = {
-                            //     "operationRecord": this.operationRecord
-                            // };
-                            // openOperationUpdateForm(this, formParams);
+                let params = {
+                    "operation":    selectedData[0].operationCode,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.dataService.getOperation(params).then(result1 => result1.data).then(data1 => {
+                    if (data1 && !data1.message) {
+                        if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
+                            this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
+                                this.domain.saveDataDisable = true;
+                                if (data.operationUpdated) {
+                                    this.updateOperationRevisionForTemplates(data1);
+                                // let formParams = {
+                                //     "operationRecord": this.operationRecord
+                                // };
+                                // openOperationUpdateForm(this, formParams);
+                                }
+                            //this.loadElements();
+                            });
+                        } else {
+                            if (data.operationUpdated) {
+                                this.updateOperationRevisionForTemplates(data1);
+                            }
                         }
-                        //this.loadElements();
-                    });
-                } else {
-                    if (data.operationUpdated) {
-                        this.updateOperationRevisionForTemplates(this.specificInstructionRecord);
-                    }
-                }
 
-                console.log("saved elements");
+                        console.log("saved elements");
+                    }
+                });
             }
         } );
     }
