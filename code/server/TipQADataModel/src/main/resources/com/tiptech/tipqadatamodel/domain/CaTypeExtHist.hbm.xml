@@ -76,10 +76,10 @@
             </column>
         </property>
         <property name="reqApprRejectComment" type="string">
-            <column length="1" name="REQ_APPR_REJECT_COMMENT"/>
+            <column length="1" name="REQ_APPR_REJECT_COMMENT" default="'N'"/>
         </property>
         <property name="reqApprRejectReason" type="string">
-            <column length="1" name="REQ_APPR_REJECT_REASON"/>
+            <column length="1" name="REQ_APPR_REJECT_REASON" default="'N'"/>
         </property>
     </class>
 
