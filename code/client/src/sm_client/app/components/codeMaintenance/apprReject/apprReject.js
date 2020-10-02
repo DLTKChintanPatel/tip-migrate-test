@@ -1,4 +1,4 @@
-// LINT_TAG 95C6B50BD43DE4F897BD7DD2BEA78D4DEBE7E712B7AC8B10AEE34902F9C93A57
+// LINT_TAG 369C6AFE94BA5D60F44E80AC588B39A2629ED7B482D4761D2C3C53271A2F6947
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,6 +13,7 @@ import apprRejectQuery from './apprRejectQuery/apprRejectQuery';
 import apprRejectList from './apprRejectList/apprRejectList';
 import apprRejectFormView from './apprRejectFormView/apprRejectFormView';
 import apprRejectDomain from './apprReject.domain';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 import 'angular-ui-sortable';
 
@@ -21,7 +22,8 @@ let apprReject = angular.module('apprreject', [
     'ui.bootstrap',
     apprRejectQuery.name,
     apprRejectList.name,
-    apprRejectFormView.name
+    apprRejectFormView.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

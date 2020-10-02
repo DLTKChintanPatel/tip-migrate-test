@@ -1,5 +1,5 @@
 
-// LINT_TAG 9514A95A0D00CA851861C9857CEC54EC59DBB2346C705A59C2B87BCAA563D846
+// LINT_TAG D558CF9A8F334C8571B9470EF78572EDDF06331B2902D4302EF27A485C3AE1B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5094,8 +5094,8 @@ class DataService {
         return this.doPut('cm/getApprRejectList', params);
     }
 
-    saveUpdateApprReject(params) {
-        return this.doPut('cm/saveUpdateApprReject', params);
+    updateSaveApprReject(params) {
+        return this.doPut('cm/updateSaveApprReject', params);
     }
 
     saveUpdateCorrectiveActionCode(params) {

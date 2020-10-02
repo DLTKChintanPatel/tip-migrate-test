@@ -108,6 +108,24 @@
                         </div>
                     </div>
                 </div>
+                <div class="row equal-margin">
+                    <div class="col-md-12">
+                        <div class="pull-right">
+                            <label>{{vm.vari[0].REQUIRE_APPROVAL_REJECTION_REASON}}</label>
+                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.reqApprRejectReason" ng-change="vm.dataModified()"
+                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-md-12">
+                        <div class="pull-right">
+                            <label>{{vm.vari[0].REQUIRE_APPROVAL_REJECTION_COMMENT}}</label>
+                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.reqApprRejectComment" ng-change="vm.dataModified()"
+                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                        </div>
+                    </div>
+                </div>
                 <!-- DDD: Commeting cause UI Config has these -->
                 <!-- <div class="row equal-margin">
                     <div class="col-sm-12 text-right">

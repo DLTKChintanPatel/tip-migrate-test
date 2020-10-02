@@ -1,16 +1,14 @@
-// LINT_TAG A09BF697F5A8FB802F0D1BB0BD8DFEDC5BE04CD7DF6EC74FF222BAF94FA98F90
+// LINT_TAG 817AC9945DE52FFD1C072DA0FAAE940CE37727362F1FBB15EA358654AFE3AE11
 'use strict';
 import $log from 'hlog';
 import ApprRejectController from '../apprReject.controller';
 
 class ApprRejectFormViewController extends ApprRejectController {
-    constructor(apprRejectFormViewService, dataService, $state, apprrejectdomain, $stateParams, $q, $scope, $location, $timeout, apprrejectservice, messageDialogBoxService) {
-        super(apprRejectFormViewService, dataService, $state, apprrejectdomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(apprrejectservice, dataService, $state, apprrejectdomain, $stateParams, $q, $scope, messageDialogBoxService) {
+        super(apprrejectservice, dataService, $state, apprrejectdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
-        this.apprRejectFormViewService = apprRejectFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.apprRejectService = apprrejectservice;
         this.domain = apprrejectdomain;
@@ -39,7 +37,7 @@ class ApprRejectFormViewController extends ApprRejectController {
             if (self.record.apprRejectReason && self.record.apprRejectReason != "") {
                 self.saveData(self.record);
             } else {
-                this.messageDialogBoxService.show(self.vari[0].PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+                self.messageDialogBoxService.show(self.vari[0].PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
