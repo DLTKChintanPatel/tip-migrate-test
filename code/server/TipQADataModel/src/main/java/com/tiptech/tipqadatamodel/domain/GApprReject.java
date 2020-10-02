@@ -1,8 +1,7 @@
-// LINT_TAG 76ECF1EE95A20AC7C8E6236782D38452B53877F7985312D1EDBDEB1BE8BB32E7
+// LINT_TAG 5365D338D7EC04830AF930AAC3AD8CFC521C593D08E00A2C4BCEBA6F2B9AB9AF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
@@ -19,7 +18,6 @@ public class GApprReject extends DomainBase {
     private long gApprRejectPk;
     private String apprRejectReason;
     private String apprRejectDesc;
-    @JsonProperty("RStatus")
     private String rStatus;
     private String businessUnit;
     private String appliesToCa;
