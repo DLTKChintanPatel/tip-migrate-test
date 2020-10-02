@@ -144,8 +144,10 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             self.domain.manufacturingPlanListGridDataResult = e.component.getVisibleRows().map(row => row.data);
             if (self.domain.manufacturingPlanListGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();

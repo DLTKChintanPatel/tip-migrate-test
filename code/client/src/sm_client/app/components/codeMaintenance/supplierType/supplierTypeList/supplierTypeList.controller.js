@@ -1,4 +1,4 @@
-// LINT_TAG EE257E6D9777289C1453F1060AA4952FA08671FA6B2800F1745851A6DAC7532B
+// LINT_TAG 7B7B0A1C78E00F4482B0D93218DA13D18331934E38130ECE1800DD49A8233B15
 'use strict';
 import $log from 'hlog';
 import SupplierTypeController from '../supplierType.controller';
@@ -18,6 +18,7 @@ class SupplierTypeListController extends SupplierTypeController {
         this.domain = suppliertypedomain;
 
         this.gridListContainer = 'gridListContainer';
+        this.gridListGenericName = 'gridListGenericName';
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -48,8 +49,15 @@ class SupplierTypeListController extends SupplierTypeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let dataGrid = e.component;
+            this.domain.originalGridData = dataGrid.getVisibleRows().map(row => row.data);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
@@ -63,8 +71,11 @@ class SupplierTypeListController extends SupplierTypeController {
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
@@ -76,6 +87,10 @@ class SupplierTypeListController extends SupplierTypeController {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 8AE9C0E9955DD9B89ABA6D935D66D4B955C3EBB895AE60C2BF0070FCABB35E44
+// LINT_TAG 3CB98943BE87762980DA92734DC8DA9F190D6BD207B237A3871A301F4038349A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -356,8 +356,10 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig['onContentReady'] = (e) => {
             $log.info('list onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);

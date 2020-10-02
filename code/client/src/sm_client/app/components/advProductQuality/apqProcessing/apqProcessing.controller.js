@@ -1,13 +1,12 @@
-// LINT_TAG 393E130F994ED9A2274EC68BC3B5AD58597192447CF455C2078C1BA3A18D3D8
+// LINT_TAG 658DDED109648C3219BD6C68A97E8F8C3B7B78851CC590D51264448AB850229A
 'use strict';
 import $log from 'hlog';
-import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData,
-    gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
 import AdvProductQualityController from '../advProductQuality.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class ApqProcessingController extends AdvProductQualityController {
     constructor(apqProcessingService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService, notificationService) {
-        super('apqProcessing', dataService, advProductQualityDomain, apqProcessingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super('apqProcessing', dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.state = $state;
         this.fromState = $stateParams.fromState;
         this.scope = $scope;

@@ -1,5 +1,5 @@
 
-// LINT_TAG 2A8D842902222DC83D5AF6CFAEA9750611BA22B6DDCA91A5938D71D5B721FBDC
+// LINT_TAG 9514A95A0D00CA851861C9857CEC54EC59DBB2346C705A59C2B87BCAA563D846
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5090,6 +5090,14 @@ class DataService {
         return this.doPut('cm/updateSaveCauseCode', params);
     }
 
+    getApprRejectList(params) {
+        return this.doPut('cm/getApprRejectList', params);
+    }
+
+    saveUpdateApprReject(params) {
+        return this.doPut('cm/saveUpdateApprReject', params);
+    }
+
     saveUpdateCorrectiveActionCode(params) {
         return this.doPut('cm/updateSaveCorrectiveActionCode', params);
     }
@@ -9092,7 +9100,7 @@ class DataService {
     }
 
     getSkillLevelByPersonnelReport(params) {
-        return this.doPut('tm/skillLevelByPersonnel', params, undefined, { "responseType": "arraybuffer" });
+        return this.doPut('tm/skillLevelByPersonnel', params);
     }
 
     getTmTrainingClassHist(params) {
