@@ -1,4 +1,4 @@
-// LINT_TAG 45E57AC64A737A73B8A482DFF9761BD57C8316C44DD29BDE4C61878BC2B39199
+// LINT_TAG C7A76FC01B9D9B08ACCA8E06AD3C09371DBF753CF567F7E82A28D72FB39794B3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.ApqAging;
+import com.tiptech.tipqadatamodel.domain.ApqAppr;
 import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqType;
@@ -47,6 +48,7 @@ import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -83,6 +85,8 @@ import java.util.List;
 import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.TipUtils.dateEqual;
+import static com.tiptech.tipqadatamodel.util.TipUtils.stringEqual;
 import static java.util.Objects.isNull;
 
 
@@ -161,6 +165,9 @@ public class AdvProductQualityService extends BaseDAO {
     @Autowired
     private ApqEscalationDAO apqEscalationDAO;
 
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
+
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
@@ -231,29 +238,16 @@ public class AdvProductQualityService extends BaseDAO {
         return (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
     }
 
-    private String validateApqRecord(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist, boolean userAcceptAllWarning, boolean isCreating) throws JsonProcessingException {
-        ResultAndMessage resultPair;
-        Map<String, String> fails = new HashMap();
-        String businessUnit = apqRecord.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+    private void validateApqRecordIdentification(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist, boolean userAcceptAllWarning,
+                                                 Map<String, String> fails, List<String> businessUnitList) {
 
-        // Reference comment from CA validation
-        //  We shouldn't be returning a static message as it won't be translated
-        //  correctly on client.  We want to return a key/value pair for each failure,
-        //  and let the client construct the warning message according to it's needs.
-        //
-        //  Validation warnings that the user has already accepted can be ignored, however
-        //  an error is always an error.
-        //
-        //  Some fields can be locked. In theory we should not do validation on those
-        //  as the user can't edit them. However this would be a case of a bad setup
-        //  for NC Type, and should be corrected there not worked around in code
+        String businessUnit = apqRecord.getBusinessUnit();
+        ResultAndMessage resultPair;
+        ValidationType validation;
 
         if("T".equals(apqTypeHist.getForceApqSummary()) && isNullorEmpty(apqRecord.getApqSummary())) {
             fails.put("apqSummary", "V");
         }
-
-        ValidationType validation;
 
         validation = ValidationType.fromString(apqTypeHist.getPoNumberValidate());
         resultPair = validationService.validatePO(session, apqRecord.getApqPo(), apqRecord.getApqLn(), apqRecord.getReleaseNum(), apqRecord.getBusinessUnit(), "T", validation);
@@ -314,11 +308,63 @@ public class AdvProductQualityService extends BaseDAO {
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("customerNumber", validation.getText());
         }
+    }
+
+    private void validateApqRecordAtNew(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist, boolean userAcceptAllWarning,
+                                             Map<String, String> fails) {
+        ResultAndMessage resultPair;
+        ValidationType validation;
+        validation = ValidationType.fromString(apqTypeHist.getOwnerValidate());
+        resultPair = validationService.validateLoginidBumOrApprGrp(session, apqRecord.getOwner(), apqRecord.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("owner", validation.getText());
+        }
+        if(apqRecord.getDueDate() == null) {
+            fails.put("dueDate", "V");
+        }
+        if(isNullorEmpty(apqRecord.getCategory())) {
+            fails.put("category", "V");
+        }
+    }
+
+    private void validateApqRecordAtWp(ApqRecord apqRecord, Map<String, String> fails) {
+        if(isNullorEmpty(apqRecord.getRiskAssessmentLevel())) {
+            fails.put("riskAssessmentLevel", "V");
+        }
+    }
+
+    private void validateApqRecordAtWcl(ApqRecord apqRecord, Map<String, String> fails) {
+        if("F".equals(apqRecord.getApqDocumentCompleted())) {
+            fails.put("apqDocumentCompleted", "V");
+        }
+    }
+
+    private String validateApqRecord(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist,
+                                     boolean userAcceptAllWarning, boolean isCreating) throws JsonProcessingException {
+        Map<String, String> fails = new HashMap();
+        String businessUnit = apqRecord.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        // Reference comment from CA validation
+        //  We shouldn't be returning a static message as it won't be translated
+        //  correctly on client.  We want to return a key/value pair for each failure,
+        //  and let the client construct the warning message according to it's needs.
+        //
+        //  Validation warnings that the user has already accepted can be ignored, however
+        //  an error is always an error.
+        //
+        //  Some fields can be locked. In theory we should not do validation on those
+        //  as the user can't edit them. However this would be a case of a bad setup
+        //  for NC Type, and should be corrected there not worked around in code
+
+        this.validateApqRecordIdentification(session, apqRecord, apqTypeHist, userAcceptAllWarning, fails, businessUnitList);
         if(!isCreating) { // While creating there will be no owner field in identification
-            validation = ValidationType.fromString(apqTypeHist.getOwnerValidate());
-            resultPair = validationService.validateLoginidBumOrApprGrp(session, apqRecord.getOwner(), apqRecord.getBusinessUnit(), validation);
-            if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
-                fails.put("owner", validation.getText());
+            this.validateApqRecordAtNew(session, apqRecord, apqTypeHist, userAcceptAllWarning, fails);
+            if("WP".equals(apqRecord.getApqStatus())) {
+                this.validateApqRecordAtWp(apqRecord, fails);
+            }
+            if("WCL".equals(apqRecord.getApqStatus())) {
+                this.validateApqRecordAtWcl(apqRecord, fails);
             }
         }
 
@@ -347,10 +393,39 @@ public class AdvProductQualityService extends BaseDAO {
 
     private void setEscalationFields(ApqTypeHist typeHist, ApqRecord apqRecord) {
         Long warnDays = getWarnUserDays(typeHist, apqRecord.getApqStatus());
-        if(!isNull(warnDays)) {
+        if(isNull(warnDays)) {
+            resetApqEscalationFields(apqRecord);
+        } else {
             apqRecord.setLastEscLoginid(null);
-            apqRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), warnDays.intValue(), apqRecord.getBusinessUnit()));
+            Date dateToConsider = getDateToConsiderForEscalationByStatus(apqRecord);
+            if(dateToConsider == null) {
+                apqRecord.setNextEscDate(null);
+            } else {
+                apqRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnDays.intValue(), apqRecord.getBusinessUnit()));
+            }
         }
+    }
+
+    private Date getDateToConsiderForEscalationByStatus(ApqRecord apqRecord) {
+        Date dateToConsider;
+        switch (apqRecord.getApqStatus()) {
+            case "WP":
+                dateToConsider = apqRecord.getDueDate();
+                break;
+            default:
+                dateToConsider = dateUtils.getCurrentDBDate();
+                break;
+        }
+        return dateToConsider;
+    }
+
+    private void resetApqEscalationFields(ApqRecord apqRecord) {
+        apqRecord.setLastEscLoginid(null);
+        apqRecord.setNextEscDate(null);
+    }
+
+    private boolean shouldUpdateEscalationFields(ApqRecord previousApqRecord, ApqRecord updatedApqRecord) {
+        return previousApqRecord == null || dateEqual(previousApqRecord.getDueDate(), updatedApqRecord.getDueDate());
     }
 
     private void updateActionHistory(Session session,ApqRecord apqRecord, String businessUnit, String loginId,
@@ -394,6 +469,7 @@ public class AdvProductQualityService extends BaseDAO {
                 ApqTypeHist apqTypeHist = apqTypeDAO.getApqTypeHist(session, requestApqRecord.getApqType(), requestApqRecord.getTypeRev(), businessUnitList);
                 BeanUtils.copyProperties(requestApqRecord, apqRecordToSave);
                 this.initializeOrUpdateApqRecord(apqRecordToSave, businessUnit, userInfo.getLoginId(), req.isIsCreating());
+                this.updateMemoTextsForApqRecord(session, req, apqRecordToSave);
                 canSave = req.isIsCreating() || (req.isIsUpdating() && this.isApqRecordModified(originalApqRecordInDB, apqRecordToSave));
 
                 String errorMsg = this.validateApqRecord(session, apqRecordToSave, apqTypeHist, req.isUserAcceptedAllWarnings(), req.isIsCreating());
@@ -402,7 +478,9 @@ public class AdvProductQualityService extends BaseDAO {
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     response.setValidationFailed(true);
                 } else if (canSave) {
-                    setEscalationFields(apqTypeHist, apqRecordToSave);
+                    if(req.isIsCreating() || shouldUpdateEscalationFields(originalApqRecordInDB, apqRecordToSave)) {
+                        setEscalationFields(apqTypeHist, apqRecordToSave);
+                    }
                     advProductQualityDAO.updateApqRecord(session, apqRecordToSave);
                     if (req.isIsUpdating() && updateAging) {
                         this.updateActionHistory(session, apqRecordToSave, businessUnit, userInfo.getLoginId(), apqRecordToSave.getApqStatus(),
@@ -412,19 +490,27 @@ public class AdvProductQualityService extends BaseDAO {
                                 "-", "", 0);
                         creatingCustomElementsForApqRecord(session, apqRecordToSave, apqTypeHist);
                     }
+                    session.flush();
+                    response.setApqData(getApqDataForApqRecord(session, apqRecordToSave, apqTypeHist, businessUnitList));
+                    response.setApqListRow(getApqListResultDTOForApqsn(session, apqRecordToSave, req.getConditions(), businessUnit, businessUnitList));
                 }
-                session.flush();
-                response.setApqData(getApqDataForApqRecord(session, apqRecordToSave, apqTypeHist, businessUnitList));
-                response.setApqListRow(getApqListResultDTOForApqsn(apqRecordToSave, req.getConditions(), businessUnit, businessUnitList));
             }
         }
 
         return response;
     }
 
-//    private void updateMemoTextsForApqRecord(ApqCreateOrUpdateRequestDTO req, ApqRecord apqRecordToSave) {
-//
-//    }
+    private void updateMemoTextsForApqRecord(Session session, ApqCreateOrUpdateRequestDTO req, ApqRecord apqRecordToSave) throws Exception {
+        if("T".equals(apqRecordToSave.getIsProcessingTextRevised())) {
+            memosDAO.updateMemo(session, "APQ", req.getProcessingCommentText(), apqRecordToSave.getBusinessUnit(), 0L);
+        }
+        if("T".equals(apqRecordToSave.getIsRiskTextRevised())) {
+            memosDAO.updateMemo(session, "APQ", req.getRiskAssessmentCommentText(), apqRecordToSave.getBusinessUnit(), 0L);
+        }
+        if("T".equals(apqRecordToSave.getIsClosureTextRevised())) {
+            memosDAO.updateMemo(session, "APQ", req.getClosureCommentText(), apqRecordToSave.getBusinessUnit(), 0L);
+        }
+    }
 
     private AdvProductQualityResponseDTO getApqDataForApqRecord(Session session, ApqRecord apqRecord, ApqTypeHist typeHist, List<String> businessUnitList) {
         AdvProductQualityResponseDTO response = new AdvProductQualityResponseDTO();
@@ -445,11 +531,11 @@ public class AdvProductQualityService extends BaseDAO {
         return response;
     }
 
-    private ApqListResultDTO getApqListResultDTOForApqsn(ApqRecord apqRecord, String conditions, String businessUnit, List<String> businessUnitList) throws Exception {
+    private ApqListResultDTO getApqListResultDTOForApqsn(Session session, ApqRecord apqRecord, String conditions, String businessUnit, List<String> businessUnitList) throws Exception {
         QueryOptionsDTO qOptions = isNullorEmpty(conditions)
                 ? new QueryOptionsDTO()
                 : queryService.processQuery("APQ", conditions);
-        List<ApqListResultDTO> apqResultList = advProductQualityDAO.getApqList(null, null,
+        List<ApqListResultDTO> apqResultList = advProductQualityDAO.getApqList(session, null, null,
                 businessUnit, businessUnitList, null, qOptions, 1, apqRecord.getApqsn());
         ApqListResultDTO apqListRow = new ApqListResultDTO();
         if(apqResultList != null && !apqResultList.isEmpty()) {
@@ -691,6 +777,167 @@ public class AdvProductQualityService extends BaseDAO {
         response = getApqListForEscApq(req);
 
         return response;
+    }
+
+    private boolean isAllowedToProcessApqRecord(String status, ApqPwadmin apqPwAdmin) {
+        boolean isAllowed;
+        switch (status) {
+            case "NEW":
+                isAllowed = "T".equals(apqPwAdmin.getAllowProcNew());
+                break;
+            case "WP":
+                isAllowed = "T".equals(apqPwAdmin.getAllowProcWp());
+                break;
+            case "WCL":
+                isAllowed = "T".equals(apqPwAdmin.getAllowProcWcl());
+                break;
+            default:
+                isAllowed = true;
+                break;
+        }
+        return isAllowed;
+    }
+
+    private String getNextStatusForApq(String currentStatus) {
+        String nextStatus = null;
+        String[] statusArray = {"NEW", "WP", "WA", "WCL", "CLS"};
+        int findIndex = 0;
+        while(findIndex < statusArray.length) {
+            if(statusArray[findIndex].equals(currentStatus)) {
+                break;
+            }
+            findIndex++;
+        }
+        if(findIndex < statusArray.length - 1) {
+            nextStatus = statusArray[findIndex + 1];
+        }
+        return nextStatus;
+    }
+
+    public String validateApqRecordProcessToNextStatus(Session session, String nextStatus, ApqRecord apqRecord) {
+        switch (nextStatus) {
+            case "WA":
+                if(!"T".equals(apqRecord.getRiskCompleted())) {
+                    return "THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_APPROVAL_AS_RISK_ASSESSMENT_LEVEL_IS_NOT_CHECKED";
+                }
+                break;
+            case "WCL":
+                List<ApqAppr> openApprovals = advProductQualityDAO.getOpenApprovalsForApqRecord(session, apqRecord.getApqsn(), apqRecord.getBusinessUnit());
+                if(!openApprovals.isEmpty()) {
+                    return "THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_CLOSURE_AS_ONE_OR_MORE_OPEN_APPROVALS_EXIST";
+                }
+                break;
+            case "CLS":
+                if(!"T".equals(apqRecord.getApqDocumentCompleted())) {
+                    return "THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_APQP_DOCUMENT_COMPLETE_IS_NOT_CHECKED";
+                }
+                break;
+            default:
+                break;
+        }
+        return null;
+    }
+
+    private boolean shouldReassignToAuthor(String toStatus, ApqTypeHist typeHist) {
+        boolean response = false;
+        switch(toStatus) {
+            case "WA":
+                response = "T".equals(typeHist.getAutoAssignAuthorWa());
+                break;
+            case "WCL":
+                response = "T".equals(typeHist.getAutoAssignAuthorWcl());
+                break;
+            default: break;
+        }
+        return response;
+    }
+
+    @Transactional
+    public ApqCreateOrUpdateResponseDTO processToNextStatus(ApqProcessStatusRequestDTO req) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return processToNextStatus(session, req, true);
+    }
+    public ApqCreateOrUpdateResponseDTO processToNextStatus(Session session, ApqProcessStatusRequestDTO req, boolean populateResponse) throws Exception {
+        ApqCreateOrUpdateResponseDTO response = new ApqCreateOrUpdateResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), req.getBusinessUnit(), ApqPwadmin.class);
+        ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(session, req.getApqsn(), req.getBusinessUnit());
+        ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(session, apqRecord.getApqType(), apqRecord.getTypeRev(), buList);
+        Date currentDate = dateUtils.getCurrentDBDate();
+        String currentStatus = apqRecord.getApqStatus();
+        String nextStatus = getNextStatusForApq(apqRecord.getApqStatus());
+        if(isAllowedToProcessApqRecord(currentStatus, apqPwAdmin) && !isNullorEmpty(nextStatus)) {
+            String errorMsg = this.validateApqRecord(session, apqRecord, typeHist, true, false);
+            if (!isNullorEmpty(errorMsg)) {
+                response.setValidationFailed(true);
+            } else {
+                errorMsg = this.validateApqRecordProcessToNextStatus(session, nextStatus, apqRecord);
+            }
+            if (!isNullorEmpty(errorMsg)) {
+                response.setMessage(errorMsg);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            } else {
+                apqRecord.setWhoModified(userInfo.getLoginId());
+                apqRecord.setDateModified(currentDate);
+                apqRecord.setRevision(apqRecord.getRevision() + 1);
+                apqRecord.setApqStatus(nextStatus);
+                populateProcessDateBasedOnStatus(apqRecord, nextStatus, currentDate);
+                if(shouldReassignToAuthor(nextStatus, typeHist) && !stringEqual(apqRecord.getApqInspector(), apqRecord.getApqWhoResp())) {
+                    req.setReassignApqRecord(true);
+                    req.setReassignTo(apqRecord.getApqInspector());
+                }
+                if(req.isReassignApqRecord()) {
+                    populateReassignFieldsAndSendEmail(session, apqRecord, typeHist, req.getReassignTo(), req.getReassignToCcLoginId(),
+                            req.getReassignCommentText(), true, true);
+                } else {
+                    setEscalationFields(typeHist, apqRecord);
+                }
+                advProductQualityDAO.updateApqRecord(session, apqRecord);
+                updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), nextStatus, currentStatus, "", 0L);
+                if(populateResponse) {
+                    response.setApqData(getApqDataForApqRecord(session, apqRecord, typeHist, buList));
+                    response.setApqListRow(getApqListResultDTOForApqsn(session, apqRecord, req.getConditions(), apqRecord.getBusinessUnit(), buList));
+                }
+            }
+        } else {
+            response.setMessage("THIS_DOCUMENT_CANNOT_BE_PROCESSED_FROM_THE_CURRENT_STATUS");
+        }
+        return response;
+    }
+
+    private void populateReassignFieldsAndSendEmail(Session session, ApqRecord apqRecord, ApqTypeHist typeHist,
+                                                    String assignedTo, String ccLoginId, String comments,
+                                                    boolean sendEmail, boolean isProcessing) throws Exception {
+        apqRecord.setApqWhoResp(assignedTo);
+        if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {
+            setEscalationFields(typeHist, apqRecord);
+        }
+
+        if(sendEmail && "T".equals(typeHist.getUseEmailForApq())) {
+            notificationTemplateService.writeEmailRecordForApq(session, apqRecord, typeHist.getNotifiTempltReassigned(), comments,
+                    assignedTo, ccLoginId, false, true, false, null);
+        }
+    }
+
+    private void populateProcessDateBasedOnStatus(ApqRecord apqRecord, String status, Date currentDate) {
+        if(currentDate == null) {
+            currentDate = dateUtils.getCurrentDBDate();
+        }
+        switch (status) {
+            case "WP":
+                apqRecord.setProcessDateWp(currentDate);
+                break;
+            case "WA":
+                apqRecord.setProcessDateAppr(currentDate);
+                break;
+            case "WCL":
+                apqRecord.setProcessDateWcl(currentDate);
+                break;
+            case "CLS":
+                apqRecord.setProcessDateCls(currentDate);
+                break;
+            default: break;
+        }
     }
 
 }

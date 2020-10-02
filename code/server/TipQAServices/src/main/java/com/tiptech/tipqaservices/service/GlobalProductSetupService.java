@@ -1,4 +1,4 @@
-// LINT_TAG E632E3096FE5B83B92C25E34B57AF2A436290396C260BAF05470348CAE371603
+// LINT_TAG 7B5D5D564FF5AF98E95E4C10C20AF9AC64CC4AA279F90DCE160C465F7035953C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,7 +138,18 @@ public class GlobalProductSetupService {
                 modList.remove(dto);
             }
         }
-        
+
+        //WR-TWJ-774JMW0001.03
+        if(!lic.isApq()) {
+            GSetupModule dto = null;
+            dto = modList.stream()
+                    .filter(item -> item.getName() == "APQ")
+                    .findFirst().orElse(null);
+            if(dto != null) {
+                modList.remove(dto);
+            }
+        }
+
         response.setClientModuleList(modList);
         
         return response;

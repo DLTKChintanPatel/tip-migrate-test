@@ -1,4 +1,4 @@
-// LINT_TAG 6C702A6171FA78B490F40482F2187D8AAA72D92BB17153E6032290C182E994BF
+// LINT_TAG 2FBFD00F47722F779399A6C87DB397AAA0002CC5E4F8B49DC2E429D35DA965C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -286,6 +286,11 @@ public class TipQALicenseInfo {
         return this.qaLicense.tm;
     }
     
+    @JsonIgnore
+    public boolean hasAPQLicense() {
+        return this.qaLicense.apq;
+    }
+
     @JsonIgnore
     public boolean hasIDeltekLicense() {
         return this.qaLicense.iDeltek;

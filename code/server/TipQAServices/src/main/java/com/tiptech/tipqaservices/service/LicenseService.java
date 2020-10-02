@@ -1,4 +1,4 @@
-// LINT_TAG BBD128AFB6F50FD5C75A75B598CC72A37135569B101CB090125705F2A3958BDC
+// LINT_TAG 9249F2312319FD01F66370BDAD599C6BFC3F5750EB4F851C07EABB93298261D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -297,7 +297,8 @@ public class LicenseService {
                         || licenseInfo.hasSNLicense()
                         || licenseInfo.hasSPCLicense()
                         || licenseInfo.hasTCMLicense()
-                        || licenseInfo.hasTMLicense())) {
+                        || licenseInfo.hasTMLicense()
+                        || licenseInfo.hasAPQLicense())) {
                     isAccessAllowed = true;
                 }
                 break;
@@ -308,6 +309,11 @@ public class LicenseService {
                     break;
                 case "TM" :
                     if(licenseInfo.hasTMLicense()){
+                        isAccessAllowed = true;
+                    }
+                    break;
+                case "APQ" :
+                    if(licenseInfo.hasAPQLicense()){
                         isAccessAllowed = true;
                     }
                     break;
@@ -426,6 +432,7 @@ public class LicenseService {
         licenseResponseDTO.setSr(licenseInfo.hasSRLicense());
         licenseResponseDTO.setTi(licenseInfo.hasTILicense());
         licenseResponseDTO.setTm(licenseInfo.hasTMLicense());
+        licenseResponseDTO.setApq(licenseInfo.hasAPQLicense());
         licenseResponseDTO.setSqm(licenseInfo.hasSqmLicense());
         licenseResponseDTO.setMes(licenseInfo.hasMESLicense());
         licenseResponseDTO.setiDeltek(licenseInfo.hasIDeltekLicense());

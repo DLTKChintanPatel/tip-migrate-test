@@ -1563,7 +1563,11 @@ public class WorkOrderService {
         if(!isNullorEmpty(nonconform.getWorkOrder())) {
             woList.add(nonconform.getWorkOrder());
         }
-        response.setSerialList(gSerialAssignDAO.getGSerialAssignRecordsForWos(woList, req.getBusinessUnit()));
+        if(woList.isEmpty()) {
+            response.setSerialList(new ArrayList<>());
+        } else {
+            response.setSerialList(gSerialAssignDAO.getGSerialAssignRecordsForWos(woList, req.getBusinessUnit()));
+        }
         return response;
     }
     

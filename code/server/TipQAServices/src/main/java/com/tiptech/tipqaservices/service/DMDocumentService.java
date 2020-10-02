@@ -1728,6 +1728,10 @@ public class DMDocumentService {
          
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
+        if (dmType.getDmTypeExt() == null) {
+            DmTypeExt dmTypeExt = new DmTypeExt();
+            dmType.setDmTypeExt(dmTypeExt);
+        }
             
         String generalValidate = genValidation(req, dmDocument);
         if(!isNullorEmpty(generalValidate)){
