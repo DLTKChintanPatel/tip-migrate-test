@@ -26,7 +26,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	CREATE UNIQUE INDEX "G_APPR_REJECT001" ON "G_APPR_REJECT" ("APPR_REJECT_REASON", "BUSINESS_UNIT");
+	CREATE UNIQUE INDEX G_APPR_REJECT001 ON G_APPR_REJECT (APPR_REJECT_REASON, BUSINESS_UNIT);
 
 
 	set @ex = dbo.columnExists('CA_TYPE_EXT', 'REQ_APPR_REJECT_COMMENT');
