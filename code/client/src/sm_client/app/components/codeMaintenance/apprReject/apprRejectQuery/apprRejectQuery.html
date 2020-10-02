@@ -1,0 +1,72 @@
+<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:0')" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_REJECTION_REASON}}">{{vm.vari[0].APPROVAL_REJECTION_REASON}}</label>
+                <input type="text" maxlength="30" class="form-control uppercase" ng-model="vm.domain.queryData.apprRejectReason" name="none" autocomplete="off" >
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.queryData.apprRejectDesc"  autocomplete="off" name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '52129dcbb679f3c9760e38bd58f1935ff7d9e7e5ba02e21885625bab438bd590:2')" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="tipitem margin-betn-divs">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].APPLIES_TO_CA}}</label>
+                                    <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"></div> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].APPLIES_TO_CH}}</label>
+                                    <div id="appliesToCh" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCh"></div> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].APPLIES_TO_DM}}</label>
+                                    <div id="appliesToDm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDm"></div> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].APPLIES_TO_NC}}</label>
+                                    <div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc"></div> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

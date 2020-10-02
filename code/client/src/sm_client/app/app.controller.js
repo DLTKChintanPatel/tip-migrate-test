@@ -1,4 +1,4 @@
-// LINT_TAG B6C869F8826D118C8557F9A88702C4952C9B699738185AF4F4FB905C1E1DF0D3
+// LINT_TAG 432287403463FC1631540BE1CAF190E7CEE87E5442AF2D81745214244C79DF61
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -244,7 +244,6 @@ class AppController extends ComponentController {
                 let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && (self.userData.licenseInfo.sfe);
 
                 self.isAMEnabled = self.isModuleEnabled('AM');
-                //TODO: Need to add this variable in app.html
                 self.isAPQEnabled = self.isModuleEnabled('APQ');
                 self.isCAEnabled = self.isModuleEnabled('CA');
                 self.isCHEnabled = self.isModuleEnabled('CH');
@@ -4775,6 +4774,13 @@ class AppController extends ComponentController {
                                         "isVisible":  this.userCanViewPage('MDfrmAction953'),
                                         "parentName": "app.codemaintenance.action",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmAction953 ? this.userData.menuAccessMap.MDfrmAction953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmApprReject953'),
+                                        "name":       lang.APPROVAL_REJECTION_REASON,
+                                        "url":        "app.codemaintenance.apprreject.apprrejectquery",
+                                        "parentName": "app.codemaintenance.apprreject",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmApprReject953 ? this.userData.menuAccessMap.MDfrmApprReject953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmBinLocation953'),

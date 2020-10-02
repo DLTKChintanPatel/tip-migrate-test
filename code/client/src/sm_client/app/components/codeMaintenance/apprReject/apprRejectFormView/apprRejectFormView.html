@@ -1,0 +1,70 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-2 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_REJECTION_REASON}}">{{vm.vari[0].APPROVAL_REJECTION_REASON}}</label>
+                <input type="text" maxlength="3" class="form-control uppercase" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.newRecord != true"
+                class="form-control uppercase" ng-model="vm.record.apprReject" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="80" class="form-control" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
+                ng-model="vm.record.apprRejectDesc" ng-change="vm.domain.recordIsEdited()"  autocomplete="off" name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:1')" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:2')" >
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:3')">
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:4')" >
+            </div>
+        </div>
+    </div>
+    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="tipitem margin-betn-divs">
+                            <div class="row">
+                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CA}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCa"/>{{vm.vari[0].APPLIES_TO_CA}}</label>
+                            </div>
+                            <div class="row">
+                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CH}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCh"/>{{vm.vari[0].APPLIES_TO_CH}}</label>
+                            </div>
+                            <div class="row">
+                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToDm"/>{{vm.vari[0].APPLIES_TO_DM}}</label>
+                            </div>
+                            <div class="row">
+                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NC}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToNc"/>{{vm.vari[0].APPLIES_TO_NC}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </fieldset>
+</div>

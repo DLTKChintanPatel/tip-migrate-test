@@ -1,5 +1,5 @@
 
-// LINT_TAG 2A8D842902222DC83D5AF6CFAEA9750611BA22B6DDCA91A5938D71D5B721FBDC
+// LINT_TAG 5914C163B0398D3D4BE7827F69F8B283FB243EA1390FD159E20666BBCFE3F0F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -916,7 +916,7 @@ class DataService {
             return this.doPut('j_spring_security_logout', {});
         }
     }
-    deleteLoggedInUsers(loginId, businessUnit) {
+    deleteLoggedInUsers(loginId, businessUnit, sync) {
         window.localStorage.removeItem('ssoapproverlogin');
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('ncType');
@@ -935,7 +935,12 @@ class DataService {
             "loginId":      loginId,
             "businessUnit": businessUnit
         };
-        return this.doPut('/deleteLoggedInUsers', params);
+        //return this.doSyncPut('/deleteLoggedInUsers', params);
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('/deleteLoggedInUsers', params);
+        } else {
+            return this.doPut('/deleteLoggedInUsers', params);
+        }
     }
     // Start NonconformanceClosureController
 
@@ -5083,6 +5088,14 @@ class DataService {
 
     saveUpdateCauseCode(params) {
         return this.doPut('cm/updateSaveCauseCode', params);
+    }
+
+    getApprRejectList(params) {
+        return this.doPut('cm/getApprRejectList', params);
+    }
+
+    saveUpdateApprReject(params) {
+        return this.doPut('cm/saveUpdateApprReject', params);
     }
 
     saveUpdateCorrectiveActionCode(params) {

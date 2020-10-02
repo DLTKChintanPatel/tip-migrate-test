@@ -1,4 +1,4 @@
-// LINT_TAG 8FFA689A58631ECD765B284052C10CFF2A249A49924EAB9D86796AB8C114F73F
+// LINT_TAG 46ED9B44BA30F00CDC21F4CBEB992A2CC20ADB5EFD0BA1A26CDE523E78AEC903
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -152,8 +152,8 @@ class CategoryCodeFindFormController {
     }
 
     setupAppliesToCheckBoxes() {
-        self.findForm.appliesToCa = null;
-        self.findForm.appliesToApq = null;
+        self.findForm.appliesToCa = undefined;
+        self.findForm.appliesToApq = undefined;
         switch (self.appliesTo) {
             case "CA":
                 self.findForm.appliesToCa = true;
