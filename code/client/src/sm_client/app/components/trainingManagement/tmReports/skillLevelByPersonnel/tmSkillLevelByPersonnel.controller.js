@@ -1,4 +1,4 @@
-// LINT_TAG 7A5A3E694F97C86C8BAE44128B87C3A4DC5A828EC40EF223CAF315047F7037B0
+// LINT_TAG F0A7FFCEDF5CD3FACE780B825EA9FBEB26BE4EC90F10EE40AB72B4B988C2D777
 'use strict';
 
 import TmReportsController from "../tmReports.controller";
@@ -73,6 +73,13 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
         this.record.skillLevel = row.skillLevel;
     }
 
+    /*
+        NOTE:
+        the following commit is temporary and it is for debugging purpose only
+        A exception is occurring in production sever but not in local sever
+        The commit will be reverted when we find and fix the issue
+    */
+
     triggerReport() {
         let params = {
             ...this.record,
@@ -80,11 +87,16 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
         };
         this.dataService.getSkillLevelByPersonnelReport(params)
             .then(result => {
-                if (result.data.byteLength === 0) {
-                    this.warningMessage = this.vari[0].NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED;
+                if ( result.data.message ) {
+                    this.warningMessage = result.data.message;
                     angular.element('#warningSkillLevelByPersonnel').modal('show');
                 } else {
-                    this.downloadReport(result);
+                    if (result.data.byteLength === 0) {
+                        this.warningMessage = this.vari[0].NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED;
+                        angular.element('#warningSkillLevelByPersonnel').modal('show');
+                    } else {
+                        this.downloadReport(result);
+                    }
                 }
             });
     }

@@ -1,5 +1,5 @@
 
-// LINT_TAG 5914C163B0398D3D4BE7827F69F8B283FB243EA1390FD159E20666BBCFE3F0F
+// LINT_TAG 9514A95A0D00CA851861C9857CEC54EC59DBB2346C705A59C2B87BCAA563D846
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9100,7 +9100,7 @@ class DataService {
     }
 
     getSkillLevelByPersonnelReport(params) {
-        return this.doPut('tm/skillLevelByPersonnel', params, undefined, { "responseType": "arraybuffer" });
+        return this.doPut('tm/skillLevelByPersonnel', params);
     }
 
     getTmTrainingClassHist(params) {
