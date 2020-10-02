@@ -1,4 +1,4 @@
-// LINT_TAG A37B50D0341B7B152213BF1EBBCB831E727A34FBF3458925DB4F98DA95AA3367
+// LINT_TAG CAA2A6D2C7963F698A342F63EF150528FE088DB005249AB034AD4F44F93FD914
 'use strict';
 
 class ApqTaskPlanService {
@@ -62,6 +62,11 @@ class ApqTaskPlanService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'isHeader',
+                "caption":   lang.HEADER
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'taskSequence',
                 "caption":   lang.TASK_SEQUENCE
             },
@@ -85,12 +90,202 @@ class ApqTaskPlanService {
         return columns;
     }
 
+    getApqTaskPlanGridColumns ( lang, self, $scope, $compile ) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'taskCode',
+                "caption":      lang.TASK_CODE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'taskDesc',
+                "caption":      lang.TASK_CODE_DESC,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'percentComplete',
+                "caption":      lang.PERCENT_COMPLETE,
+                "allowEditing": true,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'taskSequence',
+                "caption":      lang.TASK_SEQUENCE,
+                "allowEditing": true
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'riskAssessmentLevel',
+                "caption":      lang.RISK_ASSESSMENT_LEVEL,
+                "cellTemplate": (container, options) => {
+                    if (options.data.riskAssessmentLevel && options.data.isHeader !== "T") {
+                        container.append(`${options.data.riskAssessmentLevel} `);
+                    }
+                    if (!self.screenReadOnly && options.data.isHeader !== "T") {
+                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})"></i>`)($scope));
+                    }
+                },
+                "editCellTemplate": (cellElement, options) => {
+                    $('<div>')
+                        .appendTo(cellElement)
+                        .dxTextBox({
+                            "value":          options.data.loginid,
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value);
+                            }
+                        });
+                    if (!self.screenReadOnly) {
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append($compile(template)($scope));
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'assignTo',
+                "caption":      lang.ASSIGNED_TO,
+                "cellTemplate": (container, options) => {
+                    if (options.data.assignTo && options.data.isHeader !== "T") {
+                        container.append(`${options.data.assignTo} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                    }
+                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
+                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
+                    }
+                },
+                "editCellTemplate": (cellElement, options) => {
+                    $('<div>')
+                        .appendTo(cellElement)
+                        .dxTextBox({
+                            "value":          options.data.loginid,
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value);
+                            }
+                        });
+                    if (!self.screenReadOnly) {
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append($compile(template)($scope));
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'scheduledStartDate',
+                "caption":   lang.SCHEDULED_START_DATE,
+                "dataType":  "date"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'daysRequired',
+                "caption":   lang.DAYS_REQUIRED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateActionDue',
+                "caption":   lang.DATE_ACTION_DUE,
+                "dataType":  "date"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateExtended',
+                "caption":   lang.DATE_EXTENDED,
+                "dataType":  "date"
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateVerified',
+                "dataType":     "date",
+                "caption":      lang.DATE_COMPLETED,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'verifiedBy',
+                "caption":      lang.COMPLETED_BY,
+                "cssClass":     'readonly',
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'nextEscDate',
+                "caption":      lang.NEXT_ESC_DATE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "dataType":     'date'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lastEscLoginid',
+                "caption":      lang.LAST_ESC_LOGINID,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'extendedBy',
+                "caption":      lang.EXTENDED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'revision',
+                "caption":      lang.REVISION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateModified',
+                "caption":      lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'isTaskPlanTextRevised',
+                "caption":      lang.IS_TEXT_REVISED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+        ];
+        return columns;
+    }
+
+    validateAssignToData ( request ) {
+        return this.dataService.validateAssignToData( request ).then( result => result.data );
+    }
+
     getApqTaskCodeList(request) {
         return this.dataService.getDmTaskCodeList(request).then(result => result.data); // TODO: end point is for testing
     }
 
     getApqTaskPlanTemplateList(request) {
         return this.dataService.getGTaskPlanTemplates(request).then(result => result.data); // TODO: end point is for testing
+    }
+
+    getApqTaskPlanList ( request ) {
+        return this.dataService.getApqTaskPlanList( request ).then( result => result.data );
     }
 
     static factory(dataService) {

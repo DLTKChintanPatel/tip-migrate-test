@@ -1,5 +1,5 @@
 
-// LINT_TAG E208CB91633786FFA523C18E927901A355C70A86B69F84D6B787CA4589C4173E
+// LINT_TAG D58E4EBC3086CDA9ABB6F81462220469DFABA21FC1971358801BE780B4713DC0
 'use strict';
 
 class Enums {
@@ -1433,6 +1433,10 @@ class Enums {
         // Approval Rejection Reason Grid
         this.APPR_REJECT_GRID_CONTAINER = "apprRejectGridContainer";
         this.APPR_REJECT_GRID_GENERIC_NAME = "apprRejectGridGenericName";
+
+        //APQ Task Plan Grid
+        this.APQ_TASK_PLAN_GRID_CONTAINER = "apqTaskPlanGridContainer";
+        this.APQ_TASK_PLAN_GRID_GENERIC_NAME = "apqTaskPlanGridGenericName";
     }
 }
 
