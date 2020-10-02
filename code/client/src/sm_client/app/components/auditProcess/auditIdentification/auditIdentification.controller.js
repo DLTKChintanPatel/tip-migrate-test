@@ -1,4 +1,4 @@
-// LINT_TAG 4ABE1D9FC4B9AEB6C25022881CB96E28413D4B2B3D06478BB32594837158DB45
+// LINT_TAG 4AA15754E6D8DB2C1EA40062A35E9323F913E760DFEA3D9931776DC39F05DF8E
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1277,6 +1277,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
         this.auditIdentificationData.amRecord.isTextRevised = "F";
         this.auditIdentificationData.amRecord.isObjCommentModified = "F";
+        this.auditIdentificationData.amRecord.whoModified = this.userData.loginId;
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
