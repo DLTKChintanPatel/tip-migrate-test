@@ -43,6 +43,7 @@ Begin
 		G_APPR_REJECT_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
         CONSTRAINT G_APPR_REJECT_PK PRIMARY KEY (G_APPR_REJECT_PK)
       );
+    end;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
