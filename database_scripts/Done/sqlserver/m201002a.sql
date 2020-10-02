@@ -45,12 +45,6 @@ Begin
           );
 	end;
 	
-	set @ex = dbo.indexExists('APQ_APPR', 'APQ_APPR001');
-	if @ex < 1
-	begin
-		CREATE UNIQUE INDEX APQ_APPR001 ON APQ_APPR (APQSN,PRESP,REVISION,BUSINESS_UNIT);
-	end;
-	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
