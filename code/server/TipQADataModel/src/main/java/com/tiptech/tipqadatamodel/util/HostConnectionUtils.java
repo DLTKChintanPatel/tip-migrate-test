@@ -14,6 +14,7 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
+import java.util.Set;
 
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -112,15 +113,20 @@ public final class HostConnectionUtils {
         prop.setProperty("hibernate.connection.provider_class", "org.hibernate.service.jdbc.connections.internal.C3P0ConnectionProvider");
         prop.setProperty("hibernate.connection.driver_class", driverClass);
         prop.setProperty("hibernate.c3p0.jdbcUrl", connectionUrl);
-        prop.setProperty("hibernate.c3p0.min_size", "15");
-        prop.setProperty("hibernate.c3p0.max_size", "50");
-        //moving timeout to be greater then idle test period
-        prop.setProperty("hibernate.c3p0.timeout", "4000");
-        prop.setProperty("hibernate.c3p0.max_statements", "50");
-        prop.setProperty("hibernate.c3p0.idle_test_period", "3000");
-        prop.setProperty("hibernate.c3p0.validate", "true");    //testConnectionOnCheckout
-        prop.setProperty("hibernate.c3p0.testConnectionOnCheckin", "false");
-        //prop.setProperty("hibernate.connection.oracle.jdbc.ReadTimeout", "900000");
+
+        final Properties systemProperties = System.getProperties();
+        final Set<String> properties = systemProperties.stringPropertyNames();
+        for (final String property : properties) {
+            final String propertyValue = systemProperties.getProperty(property);
+            if(property.startsWith("hibernate.c3p0")) {
+                prop.setProperty(property, propertyValue);
+            }
+        }
+        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
+            prop.setProperty("hibernate.c3p0.preferredTestQuery", "SELECT 1 FROM DUAL");
+        } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+            prop.setProperty("hibernate.c3p0.preferredTestQuery", "SELECT 1");
+        }
 
         SessionFactory sessionFactoryHost = new Configuration()
                 .addPackage("com.tiptech.tipqadatamodel")

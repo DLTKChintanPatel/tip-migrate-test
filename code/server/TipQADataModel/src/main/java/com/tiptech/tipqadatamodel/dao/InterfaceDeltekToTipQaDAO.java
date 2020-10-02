@@ -15,15 +15,20 @@ import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
+import javax.servlet.ServletContext;
+import javax.servlet.ServletContextEvent;
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -42,8 +47,12 @@ import static java.util.Objects.isNull;
 @Repository(value = "InterfaceDeltekToTipQaDAO")
 public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
+    @Autowired
+    private ServletContext servletContext;
+
     @PostConstruct
     public void getEBSConnection() throws Exception {
+        initSystemProperties(servletContext);
         getEBSConnection(EnumTypes.MRP_TYPE.DELTEK);
     }
 
@@ -52,6 +61,15 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         HostConnectionUtils.destroyConnectionFactories();
     }
 
+    private void initSystemProperties(ServletContext context) {
+        logger.info("initSystemProperties after Context initialized");
+        String contextPath = context.getRealPath("");
+        try {
+            PropertyUtil.initSystemProperties(contextPath);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     private String[] getOrganizationIDFilters(DeltekToQAOptions agentOptions) {
         String organizationID = agentOptions.companyID;

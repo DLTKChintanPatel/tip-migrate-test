@@ -76,7 +76,7 @@ public final class PropertyUtil {
         }
     }
     
-    private static void initSystemProperties(String contextPath) throws FileNotFoundException, IOException {
+    public static void initSystemProperties(String contextPath) throws FileNotFoundException, IOException {
         if (systemProperties == null) {
             String propertyFilesDir1 = contextPath + File.separator + "WEB-INF" + File.separator;
             File systemPropFileToLoad1 = new File(propertyFilesDir1 + "system.properties");
