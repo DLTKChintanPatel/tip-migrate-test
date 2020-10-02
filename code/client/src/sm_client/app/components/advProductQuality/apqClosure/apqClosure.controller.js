@@ -1,4 +1,4 @@
-// LINT_TAG 76673D1CB643AF419FCEE1A689664D761195292D645E384A035DC3D22B4E9280
+// LINT_TAG 2ADAA1C8B20B2DFD3DBAA6F410F7A2653622823258A4584AB44750E19AB8A008
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -6,7 +6,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 
 class ApqClosureController extends AdvProductQualityController {
     constructor (apqClosureService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService, notificationService) {
-        super('apqClosure', dataService, advProductQualityDomain, apqClosureService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super('apqClosure', dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.stateName = $state.current.name;
         this.apqClosureService = apqClosureService;
         this.advProductQualityService = advProductQualityService;

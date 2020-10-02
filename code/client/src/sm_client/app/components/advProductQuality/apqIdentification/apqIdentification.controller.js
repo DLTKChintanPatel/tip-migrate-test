@@ -1,4 +1,4 @@
-// LINT_TAG 760DC049881B7FFA91A077D0A43CBA595BD14EF8C4D81FA0E3BC2B8570036006
+// LINT_TAG 4F972C9FF43FA042A68166E58D95FE978200B20A188CB560AD4FD2BAC1A8C6E9
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -19,7 +19,7 @@ import lodash from 'lodash';
 
 class ApqIdentificationController extends AdvProductQualityController {
     constructor(apqIdentificationService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService, notificationService) {
-        super('apqIdentification', dataService, advProductQualityDomain, apqIdentificationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super('apqIdentification', dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.state = $state;
         this.fromState = $stateParams.fromState;
         this.scope = $scope;
