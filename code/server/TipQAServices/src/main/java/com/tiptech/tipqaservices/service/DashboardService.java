@@ -1026,7 +1026,13 @@ public class DashboardService {
             logins.add(req.getLoginid());
         }
         
-        List<AcIds> users = accessControlDAO.getLoginIdRecords(session, logins);
+        List<AcIds> users;
+        
+        if(logins == null || logins.isEmpty()) {
+            users = new ArrayList<>();
+        } else {
+            users = accessControlDAO.getLoginIdRecords(session, logins);
+        }
         
         List<AcIdsBum> acIdsBums = accessControlDAO.getAcidsBum(logins);
         
