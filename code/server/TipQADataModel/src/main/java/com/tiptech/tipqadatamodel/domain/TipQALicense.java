@@ -1,4 +1,4 @@
-// LINT_TAG E37728398D0F5CD9AF000A55845E704EE4B23CC4198D5D153AC8260A2707F606
+// LINT_TAG AC3B4B5FD78B760E5796066902CDDDD295B08BAC9A88384A4A97A684ED24CF62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,6 +92,9 @@ public class TipQALicense {
 
     @JsonProperty("TM")
     public boolean tm;
+
+    @JsonProperty("APQ")
+    public boolean apq;
 
     @JsonProperty("IDeltek")
     public boolean iDeltek;

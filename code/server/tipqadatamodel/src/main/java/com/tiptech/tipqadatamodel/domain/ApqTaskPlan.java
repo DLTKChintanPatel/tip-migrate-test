@@ -1,4 +1,4 @@
-// LINT_TAG 6CED7920E648FB41FEBF1CFFAED16274C079D16AD9E72C50CC0D8A28E9E4B7E9
+// LINT_TAG DEF7F271D45061C7AF94BEFD729E7D8FAC9365E3EAD8AA4D96B82C2FEFE8CB14
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -45,6 +45,7 @@ public class ApqTaskPlan extends DomainBase {
     private BigDecimal occurrence;
     private BigDecimal organization;
     private BigDecimal effectiveness;
+    private long daysRequired;
     private long apqTaskPlanPk;
 
     public long getTpsn() {
@@ -349,6 +350,14 @@ public class ApqTaskPlan extends DomainBase {
 
     public void setEffectiveness(BigDecimal effectiveness) {
         this.effectiveness = effectiveness;
+    }
+
+    public long getDaysRequired() {
+        return daysRequired;
+    }
+
+    public void setDaysRequired(long daysRequired) {
+        this.daysRequired = daysRequired;
     }
 
     public long getApqTaskPlanPk() {

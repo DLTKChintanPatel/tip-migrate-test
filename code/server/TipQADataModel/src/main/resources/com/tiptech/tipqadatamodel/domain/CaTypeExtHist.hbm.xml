@@ -75,6 +75,12 @@
                 <comment>It defines whether it will use effectiveness due or not.</comment>
             </column>
         </property>
+        <property name="reqApprRejectComment" type="string">
+            <column length="1" name="REQ_APPR_REJECT_COMMENT"/>
+        </property>
+        <property name="reqApprRejectReason" type="string">
+            <column length="1" name="REQ_APPR_REJECT_REASON"/>
+        </property>
     </class>
 
   <database-object>

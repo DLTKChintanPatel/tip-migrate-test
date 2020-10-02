@@ -1,4 +1,4 @@
-// LINT_TAG 4E3A1DE9433A540E292A8033CA634411782D22B6340B5CDFB800BBD1DF61F03D
+// LINT_TAG 7161223B7440770669CB283C6AC3C82C829E98F451BFC78930CFEDBD60511D74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ public class LicenseResponseDTO extends BaseDTO {
     private boolean sr;
     private boolean ti;
     private boolean tm;
+    private boolean apq;
     public boolean sqm;
     private boolean iDeltek;
     private boolean iGeneric;
@@ -386,5 +387,11 @@ public class LicenseResponseDTO extends BaseDTO {
         this.sqmSeats = sqmSeats;
     }
 
-    
+    public boolean isApq() {
+        return apq;
+    }
+
+    public void setApq(boolean apq) {
+        this.apq = apq;
+    }
 }
