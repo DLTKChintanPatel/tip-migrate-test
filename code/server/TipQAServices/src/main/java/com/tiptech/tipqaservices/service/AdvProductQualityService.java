@@ -1,4 +1,4 @@
-// LINT_TAG 5D5C7073951213C59046A03150EE68774ACFAF91D79D85B87696236723CB1C35
+// LINT_TAG C7A76FC01B9D9B08ACCA8E06AD3C09371DBF753CF567F7E82A28D72FB39794B3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -85,6 +85,8 @@ import java.util.List;
 import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.TipUtils.dateEqual;
+import static com.tiptech.tipqadatamodel.util.TipUtils.stringEqual;
 import static java.util.Objects.isNull;
 
 
@@ -389,19 +391,41 @@ public class AdvProductQualityService extends BaseDAO {
         }
     }
 
-    private void setEscalationFields(ApqTypeHist typeHist, ApqRecord apqRecord, boolean isCreating) {
+    private void setEscalationFields(ApqTypeHist typeHist, ApqRecord apqRecord) {
         Long warnDays = getWarnUserDays(typeHist, apqRecord.getApqStatus());
         if(isNull(warnDays)) {
             resetApqEscalationFields(apqRecord);
-        } else if(isCreating) {
+        } else {
             apqRecord.setLastEscLoginid(null);
-            apqRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), warnDays.intValue(), apqRecord.getBusinessUnit()));
+            Date dateToConsider = getDateToConsiderForEscalationByStatus(apqRecord);
+            if(dateToConsider == null) {
+                apqRecord.setNextEscDate(null);
+            } else {
+                apqRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnDays.intValue(), apqRecord.getBusinessUnit()));
+            }
         }
+    }
+
+    private Date getDateToConsiderForEscalationByStatus(ApqRecord apqRecord) {
+        Date dateToConsider;
+        switch (apqRecord.getApqStatus()) {
+            case "WP":
+                dateToConsider = apqRecord.getDueDate();
+                break;
+            default:
+                dateToConsider = dateUtils.getCurrentDBDate();
+                break;
+        }
+        return dateToConsider;
     }
 
     private void resetApqEscalationFields(ApqRecord apqRecord) {
         apqRecord.setLastEscLoginid(null);
         apqRecord.setNextEscDate(null);
+    }
+
+    private boolean shouldUpdateEscalationFields(ApqRecord previousApqRecord, ApqRecord updatedApqRecord) {
+        return previousApqRecord == null || dateEqual(previousApqRecord.getDueDate(), updatedApqRecord.getDueDate());
     }
 
     private void updateActionHistory(Session session,ApqRecord apqRecord, String businessUnit, String loginId,
@@ -454,7 +478,9 @@ public class AdvProductQualityService extends BaseDAO {
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     response.setValidationFailed(true);
                 } else if (canSave) {
-                    setEscalationFields(apqTypeHist, apqRecordToSave, req.isIsCreating());
+                    if(req.isIsCreating() || shouldUpdateEscalationFields(originalApqRecordInDB, apqRecordToSave)) {
+                        setEscalationFields(apqTypeHist, apqRecordToSave);
+                    }
                     advProductQualityDAO.updateApqRecord(session, apqRecordToSave);
                     if (req.isIsUpdating() && updateAging) {
                         this.updateActionHistory(session, apqRecordToSave, businessUnit, userInfo.getLoginId(), apqRecordToSave.getApqStatus(),
@@ -812,6 +838,20 @@ public class AdvProductQualityService extends BaseDAO {
         return null;
     }
 
+    private boolean shouldReassignToAuthor(String toStatus, ApqTypeHist typeHist) {
+        boolean response = false;
+        switch(toStatus) {
+            case "WA":
+                response = "T".equals(typeHist.getAutoAssignAuthorWa());
+                break;
+            case "WCL":
+                response = "T".equals(typeHist.getAutoAssignAuthorWcl());
+                break;
+            default: break;
+        }
+        return response;
+    }
+
     @Transactional
     public ApqCreateOrUpdateResponseDTO processToNextStatus(ApqProcessStatusRequestDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
@@ -842,9 +882,15 @@ public class AdvProductQualityService extends BaseDAO {
                 apqRecord.setRevision(apqRecord.getRevision() + 1);
                 apqRecord.setApqStatus(nextStatus);
                 populateProcessDateBasedOnStatus(apqRecord, nextStatus, currentDate);
+                if(shouldReassignToAuthor(nextStatus, typeHist) && !stringEqual(apqRecord.getApqInspector(), apqRecord.getApqWhoResp())) {
+                    req.setReassignApqRecord(true);
+                    req.setReassignTo(apqRecord.getApqInspector());
+                }
                 if(req.isReassignApqRecord()) {
                     populateReassignFieldsAndSendEmail(session, apqRecord, typeHist, req.getReassignTo(), req.getReassignToCcLoginId(),
                             req.getReassignCommentText(), true, true);
+                } else {
+                    setEscalationFields(typeHist, apqRecord);
                 }
                 advProductQualityDAO.updateApqRecord(session, apqRecord);
                 updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), nextStatus, currentStatus, "", 0L);
@@ -863,15 +909,8 @@ public class AdvProductQualityService extends BaseDAO {
                                                     String assignedTo, String ccLoginId, String comments,
                                                     boolean sendEmail, boolean isProcessing) throws Exception {
         apqRecord.setApqWhoResp(assignedTo);
-        Date dateToday = dateUtils.getCurrentDBDate();
         if ("T".equals(typeHist.getResetEscIfReassign()) || isProcessing) {
-            apqRecord.setLastEscLoginid("");
-            //List all state in which escalation is required when processing or reassignment
-            Long warnUserDays = getWarnUserDays(typeHist, apqRecord.getApqStatus());
-            Date dateToConsider = dateToday; // TODO: need to set for other APQ status
-            if(warnUserDays != null) {
-                apqRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnUserDays.intValue(), apqRecord.getBusinessUnit()));
-            }
+            setEscalationFields(typeHist, apqRecord);
         }
 
         if(sendEmail && "T".equals(typeHist.getUseEmailForApq())) {
