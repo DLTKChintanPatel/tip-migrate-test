@@ -1,4 +1,4 @@
-// LINT_TAG EE257E6D9777289C1453F1060AA4952FA08671FA6B2800F1745851A6DAC7532B
+// LINT_TAG 80AE40C8FA069BEFFB3FC9E0311577167E7A726390D323FF32B856D951F2A2E4
 'use strict';
 import $log from 'hlog';
 import SurveyApprovalController from '../surveyApproval.controller';
@@ -18,6 +18,7 @@ class SurveyApprovalListController extends SurveyApprovalController {
         this.domain = surveyapprovaldomain;
 
         this.gridListContainer = 'gridListContainer';
+        this.gridListGenericName = 'gridListGenericName';
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -48,8 +49,15 @@ class SurveyApprovalListController extends SurveyApprovalController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let dataGrid = e.component;
+            self.domain.originalGridData = dataGrid.getVisibleRows().map(row => row.data);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
@@ -63,8 +71,11 @@ class SurveyApprovalListController extends SurveyApprovalController {
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
@@ -76,6 +87,10 @@ class SurveyApprovalListController extends SurveyApprovalController {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

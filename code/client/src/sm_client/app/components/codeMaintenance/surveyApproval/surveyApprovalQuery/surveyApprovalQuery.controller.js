@@ -1,4 +1,4 @@
-// LINT_TAG C35B473BB22592018CCE0444D67C4A7CF923FD52848FDE4C2C7D00777A2D188F
+// LINT_TAG 88B3DEF608B1BE41434DF05929DAB190F2232FC88B959DB5AF89F4ECDD275239
 'use strict';
 import $log from 'hlog';
 import SurveyApprovalController from '../surveyApproval.controller';
@@ -25,6 +25,7 @@ class SurveyApprovalQueryController extends SurveyApprovalController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
