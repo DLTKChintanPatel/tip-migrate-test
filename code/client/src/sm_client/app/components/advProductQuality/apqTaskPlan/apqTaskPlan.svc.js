@@ -1,4 +1,4 @@
-// LINT_TAG CA46711A1438799D4B8EC527AB778EC4EF6E125B81A59358748F402C9462E61A
+// LINT_TAG B2D04E52EE79BD4792884712F89DCB906E08BEDAA7636E6D950474DDB07E5E32
 'use strict';
 
 class ApqTaskPlanService {
@@ -102,16 +102,22 @@ class ApqTaskPlanService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'isHeader',
-                "caption":   lang.HEADER
+                "alignment":          'center',
+                "dataField":          'isHeader',
+                "caption":            lang.HEADER,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.isHeader == 'T') ? true : false;
+                    return cellvalue;
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'percentComplete',
                 "caption":      lang.PERCENT_COMPLETE,
-                "allowEditing": true,
-                "cssClass":     'readonly'
+                "allowEditing": true
             },
             {
                 "alignment":    'center',
@@ -262,9 +268,14 @@ class ApqTaskPlanService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'isTaskPlanTextRevised',
-                "caption":      lang.IS_TEXT_REVISED,
+                "alignment":          'center',
+                "dataField":          'isTaskPlanTextRevised',
+                "caption":            lang.IS_TEXT_REVISED,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.isTaskPlanTextRevised == 'T') ? true : false;
+                    return cellvalue;
+                },
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
