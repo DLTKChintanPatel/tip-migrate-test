@@ -1,4 +1,4 @@
-// LINT_TAG 44D431A83A76900E553F0288F6759E66A6AB2CB1D47641F0C2D6D8604ADBE73B
+// LINT_TAG 5BD6BA2A8518D32726B1262293B01FF320D29DBD7C005BE944A4B4381222A2FA
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -33,18 +33,19 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.loadIpSetupCommentsData();
-         });
+        });
+
+        $scope.$on('INITIATE_NEW_RECORD', function(event, arg) {
+            self.loadIpSetupCommentsData();
+        });
         this.initAttachmentBars();
         this.loadIpSetupCommentsData();
-
     }
 
     initAttachmentBars () {
