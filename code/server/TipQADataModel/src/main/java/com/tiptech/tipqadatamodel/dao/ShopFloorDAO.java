@@ -761,6 +761,11 @@ public class ShopFloorDAO extends BaseDAO {
                     .add(Restrictions.eq("partRevision", req.getPartRevision()))
                     .add(Restrictions.eq("partRevision", "N/A"))
             );
+        } else {
+            cr.add(Restrictions.disjunction()
+                    .add(Restrictions.isNull("partRevision"))
+                    .add(Restrictions.eq("partRevision", "N/A"))
+            );
         }
         if (!isNullorEmpty(req.getWorkOrder())) {
             cr.add(Restrictions.disjunction()
