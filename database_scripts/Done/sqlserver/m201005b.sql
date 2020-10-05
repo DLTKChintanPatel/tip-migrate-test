@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
        date: 05/10/2020
-   versions: WEB
+   versions: 10.0.0.15
       issue: TWJ-1842
        desc: Altering table APQ_APPR's unique index
 */
