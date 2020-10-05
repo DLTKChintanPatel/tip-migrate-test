@@ -1,5 +1,5 @@
 
-// LINT_TAG D558CF9A8F334C8571B9470EF78572EDDF06331B2902D4302EF27A485C3AE1B7
+// LINT_TAG AD1B4AE6D30473F91CE0BCE0E2D98038A8C6491A8478AB511C8ED2FE9C97B741
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9269,6 +9269,10 @@ class DataService {
 
     deleteApqSubscriptionRelation(params) {
         return this.doPut('subscription/deleteApqSubscriptionRelation', params);
+    }
+
+    getApqTaskPlanList(params) {
+        return this.doPut('apq/getApqTaskPlanList', params);
     }
 
     static factory($q, $http, restService) {
