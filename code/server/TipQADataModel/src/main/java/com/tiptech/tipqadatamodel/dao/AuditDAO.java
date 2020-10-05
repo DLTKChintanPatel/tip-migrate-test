@@ -1,4 +1,4 @@
-// LINT_TAG FC4284E48A957FB8ED37547AA14A262110EEBCFF64E07B4C23FAA7BFA0B90A91
+// LINT_TAG CED79D727AA8B8F0EFB165D72334D2594E8C7BA73ED1DD728AD57319CF4CF0E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3056,10 +3056,10 @@ public class AuditDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
            if(req.getPartNumber().contains("_") || req.getPartNumber().contains("%"))
            {
-               sql.append("and AM_AUDIT_TO_PN.CA_PN LIKE '" + req.getPartNumber() + "' \n");
+               sql.append("and AM_AUDIT_TO_PN.PART_NUMBER LIKE '" + req.getPartNumber() + "' \n");
            }
            else{
-               sql.append("and AM_AUDIT_TO_PN.CA_PN = '" + req.getPartNumber() + "' \n");
+               sql.append("and AM_AUDIT_TO_PN.PART_NUMBER = '" + req.getPartNumber() + "' \n");
            }
         }
         

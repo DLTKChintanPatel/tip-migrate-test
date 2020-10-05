@@ -1,9 +1,10 @@
-// LINT_TAG AF524DA2794032F722000D7A2140C031FA06F4BF3F989C7C4D849931F1CCA945
+// LINT_TAG EC7F47E518171D69D0ACD96B2540C29157DC7E32CE6BA21E8408C12518DB12D4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
+import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeaderAudit;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanHist;
@@ -51,6 +52,10 @@ import com.tiptech.tipqaservices.dto.AuditTrailColumnDTO;
 import com.tiptech.tipqaservices.dto.AuditTrailMemoAttachDTO;
 import com.tiptech.tipqaservices.dto.AuditTrailRecordDTO;
 import com.tiptech.tipqaservices.dto.AuditTrailResponseDTO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -58,9 +63,6 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
 
 @Service(value = "AuditTrailService")
 @Scope("singleton")
@@ -105,7 +107,7 @@ public class AuditTrailService {
         addMemoAttach(CalineCaCoHist.class.getSimpleName(), "ROOT_CAUSE_ANALYSIS", "causeMtsn", "attachGrpCause");
         addMemoAttach(CalineCaCoHist.class.getSimpleName(), "CORRECTIVE_ACTION_DESCRIPTION", "correctMtsn", "attachGrpCa");
         addMemoAttach(CalineCaCoHist.class.getSimpleName(), "PREVENTIVE_ACTION_DESCRIPTION", "preventMtsn", "attachGrpPa");
-//        caHistTables.put(CaAppr.class, "casn");
+        caHistTables.put(CaAppr.class, "casn");
 //        caHistTables.put(CaFollowupHist.class, "casn");
         caHistTables.put(CaTaskPlanHist.class, "casn");
         addMemoAttach(CaTaskPlanHist.class.getSimpleName(), "CA_PA_DESCRIPTION", "taskPlanMtsn", "attachGrpTaskPlan");
@@ -256,7 +258,7 @@ public class AuditTrailService {
             String fieldName = null;
             for (Field field : allFields) {
                 fieldName = field.getName();
-                if (fieldName != null && !fieldName.toUpperCase().endsWith("PK")) {
+                if (fieldName != null && !fieldName.toUpperCase().endsWith("PK") && (classType != CaAppr.class || "apprRejectReason".equals(fieldName))) {
                     AuditTrailColumnDTO dataField = new AuditTrailColumnDTO();
                     dataField.setDataField(field.getName());
                     columnNames.add(dataField);

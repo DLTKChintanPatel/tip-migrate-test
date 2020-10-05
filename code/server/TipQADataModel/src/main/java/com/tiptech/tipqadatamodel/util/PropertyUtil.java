@@ -1,4 +1,4 @@
-// LINT_TAG 8FA4A6DD2C72A646840544F7BCE507E98520A596C945D296CFAE910148F7F7D7
+// LINT_TAG C7C6918C9B74FE31FE845BFA5FDE7FAA22F06A7FB934C756BF0E03226EE2B889
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -76,7 +76,7 @@ public final class PropertyUtil {
         }
     }
     
-    private static void initSystemProperties(String contextPath) throws FileNotFoundException, IOException {
+    public static void initSystemProperties(String contextPath) throws FileNotFoundException, IOException {
         if (systemProperties == null) {
             String propertyFilesDir1 = contextPath + File.separator + "WEB-INF" + File.separator;
             File systemPropFileToLoad1 = new File(propertyFilesDir1 + "system.properties");

@@ -33,7 +33,7 @@ BEGIN
 	BEGIN
 	  Execute Immediate
 		'CREATE TABLE G_APPR_REJECT (
-      APPR_REJECT_REASON nvarchar(30 char) NOT NULL,
+      APPR_REJECT_REASON varchar2(30 char) NOT NULL,
       APPR_REJECT_DESC varchar2(255 char),
       R_STATUS varchar2(1 char) NOT NULL,
       BUSINESS_UNIT varchar2(3 char) NOT NULL,

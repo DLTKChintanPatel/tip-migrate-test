@@ -1,4 +1,4 @@
-// LINT_TAG CED827B01B23346E065E130539F200DFD3F542D9D68CF2E463DB35787A9E7217
+// LINT_TAG D6EDA5EACC355A3064B61289AD77BEE66C615EFFDF5F8D84F5A67B0141BB62AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1081,7 +1081,11 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GApprReject apprReject = gApprRejectDAO.getApprReject(request.getApprReject().getApprRejectReason(), businessUnits);
         if(apprReject != null && request.getIsNew() == true) {
-            response.setMessage("A_DUPLICATE_APPROVAL_REJECTION_REASON_RECORD_EXISTS");
+            if("A".equals(apprReject.getrStatus())) {
+                response.setMessage("A_DUPLICATE_APPROVAL_REJECTION_REASON_RECORD_EXISTS");
+            } else {
+                response.setMessage("AN_INACTIVE_APPROVAL_REJECTION_REASON_RECORD_EXISTS");
+            }
         } else {
             request.getApprReject().setDateRevised(dateUtils.getCurrentDBDate());
             request.getApprReject().setRevisedBy(userInfo.getLoginId());

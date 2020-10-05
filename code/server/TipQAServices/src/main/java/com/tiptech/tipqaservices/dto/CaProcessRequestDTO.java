@@ -1,4 +1,4 @@
-// LINT_TAG E64AEFAB5B9D9BAD155C6883AC2213501E4768AC23B6B4C178BAA0C546280AF
+// LINT_TAG 30F44A89CCD842C35CF3769D69074F6F4CB787886C5532AF3800BE57EFF68B35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,8 @@ public class CaProcessRequestDTO extends CaBaseDTO{
     private String revision;
     private boolean isInsert;
     private String reassignTo;
+    private String apprRejectReason;
+    private String apprRejectComment;
 
     public String getReassignTo() {
         return reassignTo;
@@ -145,6 +147,22 @@ public class CaProcessRequestDTO extends CaBaseDTO{
 
     public void setIsInsert(boolean isInsert) {
         this.isInsert = isInsert;
+    }
+
+    public String getApprRejectReason() {
+        return apprRejectReason;
+    }
+
+    public void setApprRejectReason(String apprRejectReason) {
+        this.apprRejectReason = apprRejectReason;
+    }
+
+    public String getApprRejectComment() {
+        return apprRejectComment;
+    }
+
+    public void setApprRejectComment(String apprRejectComment) {
+        this.apprRejectComment = apprRejectComment;
     }
 
     @Override

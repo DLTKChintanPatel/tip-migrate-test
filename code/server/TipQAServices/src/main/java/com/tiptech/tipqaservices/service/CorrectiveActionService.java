@@ -1,4 +1,4 @@
-// LINT_TAG E55E08E37763E12EFF73E955144532609756EFCEF14CDDA648169EB90150F2D0
+// LINT_TAG 13FC0C05B360A8208360DF59B1E4594A15D70425611AB06C405A43FA961D2E2A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2274,6 +2274,12 @@ public class CorrectiveActionService extends BaseDAO {
         caAppr.setCaApprPk(req.getCaApprPk());
         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
         caAppr.setAsmntOrder(req.getAsmntOrder());
+        caAppr.setApprRejectReason(req.getApprRejectReason());
+        if(!isNullorEmpty(req.getApprRejectComment())) {
+            caAppr.setApprRejectCommentMtsn(memoService.saveMemo("CA", correctObj.getBusinessUnit(), req.getApprRejectComment(), 0L));
+        } else {
+            caAppr.setApprRejectCommentMtsn(null);
+        }
         correctiveActionDAO.saveCaAppr(caAppr);
         if(req.getApprovalStatus() != null && ("REJ").equals(req.getApprovalStatus())){
             String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "caApprPk"};

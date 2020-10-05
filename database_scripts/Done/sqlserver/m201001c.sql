@@ -43,39 +43,7 @@ Begin
 		G_APPR_REJECT_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
         CONSTRAINT G_APPR_REJECT_PK PRIMARY KEY (G_APPR_REJECT_PK)
       );
-	  CREATE UNIQUE INDEX "G_APPR_REJECT001" ON "G_APPR_REJECT" ("APPR_REJECT_REASON", "BUSINESS_UNIT");
-	end;
-
-	set @ex = dbo.columnExists('CA_TYPE_EXT', 'REQ_APPR_REJECT_COMMENT');
-	if @ex < 1
-	begin
-	  ALTER TABLE CA_TYPE_EXT ADD REQ_APPR_REJECT_COMMENT nvarchar(1) DEFAULT 'N' WITH VALUES;
-	end;
-
-	set @ex = dbo.columnExists('CA_TYPE_EXT', 'REQ_APPR_REJECT_REASON');
-	if @ex < 1
-	begin
-	  ALTER TABLE CA_TYPE_EXT ADD REQ_APPR_REJECT_REASON nvarchar(1) DEFAULT 'N' WITH VALUES;
-	end;
-
-	set @ex = dbo.columnExists('CA_TYPE_EXT_HIST', 'REQ_APPR_REJECT_COMMENT');
-	if @ex < 1
-	begin
-	  ALTER TABLE CA_TYPE_EXT_HIST ADD REQ_APPR_REJECT_COMMENT nvarchar(1) DEFAULT 'N' WITH VALUES;
-	end;
-
-	set @ex = dbo.columnExists('CA_TYPE_EXT_HIST', 'REQ_APPR_REJECT_REASON');
-	if @ex < 1
-	begin
-	  ALTER TABLE CA_TYPE_EXT_HIST ADD REQ_APPR_REJECT_REASON nvarchar(1) DEFAULT 'N' WITH VALUES;
-	end;
-
-	select @ex = count(1) from AC_MENU_WEB where MENU_ID = 1091
-	if @ex < 1
-	begin
-	  INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-      VALUES (1091, 'MD', 70, 953, 'F', 'frmApprReject', 'APPROVAL_REJECTION_REASON');
-	end;
+    end;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

@@ -1,4 +1,4 @@
-// LINT_TAG 3DD7D7F055C49DBEE585557386299F7947C162B4967FD21B1A40959B412D616F
+// LINT_TAG C65E110248F8FC0DA294906B74AAF69F1002262501DF87BE03509789D15FD391
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -282,8 +282,10 @@ public class SupplierMasterDAO {
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
-        sql.append(" INNER JOIN G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR_SITES.V_NUMBER ");
-        sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT \n");
+        sql.append(" INNER JOIN G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT ");
+        if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+            sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+        }
         sql.append("OUTER APPLY \n");
         sql.append("(SELECT \n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){

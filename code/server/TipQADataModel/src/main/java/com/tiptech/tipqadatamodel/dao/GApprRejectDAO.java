@@ -1,4 +1,4 @@
-// LINT_TAG D4C671F50175F7777B2C513272B80F5C695D169A4758B94DBD108A546E615359
+// LINT_TAG 2C7AC30C313B4D8A25AD1364F07D8D83924DE540701CD5B52508F0591FAE55FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,7 @@ public class GApprRejectDAO extends BaseDAO {
     public GApprReject getApprReject(Session session, String apprRejectReason, List<String> businessUnitList) {
         Criteria cr = session.createCriteria(GApprReject.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("apprRejectReason", apprRejectReason));
         cr.addOrder(Order.asc("gApprRejectPk"));
         cr.setMaxResults(1);
         List<GApprReject> apprRejectList = cr.list();
@@ -59,7 +59,7 @@ public class GApprRejectDAO extends BaseDAO {
     public List<GApprReject> getApprRejectList(Session session, List<String> businessUnitList, String apprRejectReason, String apprRejectDesc, String moduleType){
         Criteria cr = session.createCriteria(GApprReject.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("rStatus", "A"));
         if(!StringHelper.isNullorEmpty(moduleType)){
            switch (moduleType){
                case "CA":
@@ -105,9 +105,9 @@ public class GApprRejectDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GApprReject.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(rStatus)){
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            cr.add(Restrictions.eq("rStatus", rStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            cr.add(Restrictions.eq("rStatus", "A"));
         }
  
         if(!StringHelper.isNullorEmpty(apprReject.getApprRejectReason())){
@@ -119,9 +119,9 @@ public class GApprRejectDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(apprReject.getApprRejectDesc())){
            if(apprReject.getApprRejectDesc().contains("%") || apprReject.getApprRejectDesc().contains("_")){
-               cr.add(Restrictions.like("causeLongDesc", apprReject.getApprRejectDesc()));
+               cr.add(Restrictions.like("apprRejectDesc", apprReject.getApprRejectDesc()));
            }else{
-               cr.add(Restrictions.eq("causeLongDesc", apprReject.getApprRejectDesc()));
+               cr.add(Restrictions.eq("apprRejectDesc", apprReject.getApprRejectDesc()));
            }
         }
         if(!StringHelper.isNullorEmpty(apprReject.getAppliesToCa())){

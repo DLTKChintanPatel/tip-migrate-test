@@ -1,4 +1,4 @@
-// LINT_TAG C6CE79333C495FC16689F94517515C27BA0E262DD8B50B0C4C61C006CB825F50
+// LINT_TAG 96884EEDC7411F2CABF1A3727FEF296DC49DBBC63288D75447CBAEB12AEA9B2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1563,7 +1563,11 @@ public class WorkOrderService {
         if(!isNullorEmpty(nonconform.getWorkOrder())) {
             woList.add(nonconform.getWorkOrder());
         }
-        response.setSerialList(gSerialAssignDAO.getGSerialAssignRecordsForWos(woList, req.getBusinessUnit()));
+        if(woList.isEmpty()) {
+            response.setSerialList(new ArrayList<>());
+        } else {
+            response.setSerialList(gSerialAssignDAO.getGSerialAssignRecordsForWos(woList, req.getBusinessUnit()));
+        }
         return response;
     }
     

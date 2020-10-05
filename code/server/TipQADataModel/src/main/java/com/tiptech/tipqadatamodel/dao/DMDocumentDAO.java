@@ -1,4 +1,4 @@
-// LINT_TAG 28C68958ACDF363690D22D0A34B57FCB1CBB35237F244C64D7B0054D96C06B70
+// LINT_TAG C6FDCA960ACADA993AFD4DB0ACAEFB1BCECF76C2AE7CD47E1DDAA24173877CEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -389,7 +389,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " AND deny_view_edit = 'T') \n" );
 
         // Superseded
-        if ("F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
+        if (dmPwAdmin == null || "F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
             sql.append(" AND (r.doc_superseded = 'F') \n");
         } else if ("T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()) )  {
             sql.append(" AND (t.alw_view_superseded_doc <> 'P' OR r.doc_superseded = 'F') \n");
@@ -405,7 +405,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " AND d.dmsn IN \n" );
         sql.append( " (SELECT dmsn \n" );
         sql.append( " FROM dm_document \n" );
-        if ( "F".equals( dmPwAdmin.getAlwObsoleteDocPrint() ) ) {
+        if ( dmPwAdmin == null || "F".equals( dmPwAdmin.getAlwObsoleteDocPrint() ) ) {
             sql.append( " WHERE (dm_status NOT IN ('OBS', 'VD')) AND \n" );
         } else if ("T".equals(req.getIsObsoleteDocument())) {
             sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') OR (dm_status NOT IN ('OBS', 'VD'))) AND \n" );

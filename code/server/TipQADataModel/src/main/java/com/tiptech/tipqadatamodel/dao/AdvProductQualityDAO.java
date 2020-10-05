@@ -1,6 +1,7 @@
-// LINT_TAG 42D2E080CC5894BD1646535BD2A028F86131A5D87AB41C7E0B13D6A5EF3ED80D
+// LINT_TAG 7B54C7B0AF5A130CF14291660A31A10E56430E7B3ABAF334657A8957B681945
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ApqAppr;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqRecordHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -38,9 +39,10 @@ public class AdvProductQualityDAO extends BaseDAO {
     private SessionFactory sessionFactory;
 
     public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit) {
-        return getApqList(suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, 0);
+        return getApqList(null, suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, 0);
     }
-    public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit,
+
+    public List<ApqListResultDTO> getApqList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit,
                                              long apqsn) {
 
@@ -153,7 +155,10 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("ORDER BY APQ_RECORD.APQSN \n");
             logger.debug("getAPQList: " + sql.toString());
 
-            Session session = sessionFactory.getCurrentSession();
+            if(session == null) {
+                session = sessionFactory.getCurrentSession();
+            }
+
             NativeQuery query = session.createNativeQuery(sql.toString());
             if(limit > 0L) {
                 query.setMaxResults(limit);
@@ -602,5 +607,17 @@ public class AdvProductQualityDAO extends BaseDAO {
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "nextEscDate", null));
         return queryList(ApqRecord.class, queryConditionList);
+    }
+
+    public List<ApqAppr> getOpenApprovalsForApqRecord(Session session, long apqsn, String businessUnit) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        List<QueryCondition> queryConditionList = new ArrayList<>();
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "approvalStatus", null));
+        queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "datetimeAppr", null));
+        return queryList(ApqAppr.class, queryConditionList, session);
     }
 }

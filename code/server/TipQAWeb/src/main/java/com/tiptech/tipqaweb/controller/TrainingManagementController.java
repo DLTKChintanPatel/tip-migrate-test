@@ -1,4 +1,4 @@
-// LINT_TAG 3FCDC5216D96CF15C1E4947F5AAED0DDA0C3D06A9A6339284A38BFFEAEAEE2B9
+// LINT_TAG F0E77A1A14FE55B996B599FDC7406289B3B8844C0BDC21474C94996B8C0F27B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -648,30 +648,44 @@ public class TrainingManagementController {
         return response;
     }
 
+
+    /*
+        NOTE:
+        the following commit is temporary and it is for debugging purpose only
+        A exception is occurring in production sever but not in local sever
+        The commit will be reverted when we find and fix the issue
+    */
     @RequestMapping(value = "/tm/skillLevelByPersonnel", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> getSkillsLevelByPersonnelReport(@RequestBody TmSkillsReportRequestDTO request) {
-        ResponseEntity<byte[]> response = null;
+    public BaseDTO getSkillsLevelByPersonnelReport(@RequestBody TmSkillsReportRequestDTO request) {
+        //ResponseEntity<byte[]> response = null;
+        BaseDTO response = new BaseDTO();
         try {
             if(request != null && request.validate()) {
                 ReportResponseDTO attachment = trainingManagementReportService.generateSkillLevelByPersonnelReport(request);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+//                byte[] contents = attachment.getAttachment();
+//                HttpHeaders headers = new HttpHeaders();
+//                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+//                String filename = attachment.getFilename();
+//                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+//                        .filename(filename)
+//                        .build();
+//                headers.setContentDisposition(contentDisposition);
+//                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+//                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+//                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                if (attachment.getAttachment() == null) {
+                   response.setMessage("No Record Exist");
+                } else {
+                    response.setMessage("Record Exist. Pdf Generated");
+                }
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentDispositionFormData("", "");
-            byte[] contents = new byte[0];
-            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+//            HttpHeaders headers = new HttpHeaders();
+//            headers.setContentDispositionFormData("", "");
+//            byte[] contents = new byte[0];
+//            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

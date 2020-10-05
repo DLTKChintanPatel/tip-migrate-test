@@ -1,4 +1,4 @@
-// LINT_TAG EAA3812FB778C5FFF4E33AC487079A08C887B6FF98EC86A1E39CB6F7E73420F7
+// LINT_TAG 3FF4029B98171BD8AD348A887AD989F9C23C0832252D4F55D4AD88F7A1A7E7DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1728,6 +1728,10 @@ public class DMDocumentService {
          
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
+        if (dmType.getDmTypeExt() == null) {
+            DmTypeExt dmTypeExt = new DmTypeExt();
+            dmType.setDmTypeExt(dmTypeExt);
+        }
             
         String generalValidate = genValidation(req, dmDocument);
         if(!isNullorEmpty(generalValidate)){
