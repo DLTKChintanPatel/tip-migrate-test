@@ -111,6 +111,16 @@
                 <comment>To validate owner with values.</comment>
             </column>
         </property>
+        <property name="discrepancyDesc" type="string">
+            <column length="30" name="DISCREPANCY_DESC">
+                <comment>Default Standard Disposition Description for Discrepancy Tab.</comment>
+            </column>
+        </property>
+        <property name="dispositionDesc" type="string">
+            <column length="30" name="DISPOSITION_DESC">
+                <comment>Default Standard Disposition Description for Dispositon Tab.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

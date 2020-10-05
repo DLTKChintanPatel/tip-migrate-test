@@ -9899,3 +9899,7 @@ THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_APQP_DOCUMENT_COMPLETE_IS_NOT_CHECKED = This D
 AN_INACTIVE_APPROVAL_REJECTION_REASON_RECORD_EXISTS = An inactive Approval Rejection Reason record exists. Please re-enter or reactivate the Approval Rejection Reason
 THIS_APPROVAL_HAS_ALREADY_BEEN_MARKED = This approval has already been marked
 THIS_USER_IS_NOT_VALID = This user is not valid
+DEFAULT_STANDARD_TEXT = Default Standard Text
+DISCREPANCY_DESCRIPTION = Descrepancy Description
+DISPOSITION_DESCRIPTION = Disposition Description
+INVALID_STANDARD_DISPOSITION_DESCRIPTION = Invalid Standard Disposition Description. Please enter a valid Standard Dispostion Description.
