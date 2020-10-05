@@ -1,4 +1,4 @@
-// LINT_TAG 7525487BB3C65DBFD7DF99604CC6395AA18E43FE2F2637AB7812B1BD4A04C77C
+// LINT_TAG C1972A82FCFEF11F518163AD1A4636D8AA973F024DC91A89B5C95CE3595C5F61
 'use strict';
 import $log from 'hlog';
 
@@ -81,6 +81,10 @@ class ncDispositionService {
 
     getNcClsLetter(request) {
         return this.dataService.getNcClsLetter(request).then(result => result.data);
+    }
+
+    getStandardDispositionList(params) {
+        return this.dataService.getStandardDispositionList( params ).then( result => result.data );
     }
 
     getSerialAssignGridColumns(lang) {
