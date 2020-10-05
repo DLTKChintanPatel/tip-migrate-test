@@ -514,7 +514,9 @@
         <div id="nonconformance" class="tabcontent white-bk" style="padding:20px" ng-hide="vm.uiConfigTabActive">
             <div class="row">   
                 <div class="col-md-5 col-sm-12">
-                    <label ng-attr-title="{{vm.vari[0].INCLUDE_DPMO_CALCULATION_WHEN_RATING_BY_PART_NUMBER}}"><input type="checkbox" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.includeDpmoCalc" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"/>{{vm.vari[0].INCLUDE_DPMO_CALCULATION_WHEN_RATING_BY_PART_NUMBER}}</label>
+                    <div class="row">
+                        <label ng-attr-title="{{vm.vari[0].INCLUDE_DPMO_CALCULATION_WHEN_RATING_BY_PART_NUMBER}}"><input type="checkbox" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.includeDpmoCalc" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"/>{{vm.vari[0].INCLUDE_DPMO_CALCULATION_WHEN_RATING_BY_PART_NUMBER}}</label>
+                    </div>
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:200px" ng-attr-title="{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}">{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}</label>
                     <hr class="sqm-hr">
                     <label ng-attr-title="{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}" ><input type="checkbox" class="sqm-checkbox" ng-model="vm.useNcScales"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS, 'Use_NC_Scales_for_Calculations', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:57')"/>{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}</label>

@@ -1,4 +1,4 @@
-// LINT_TAG 362B103BEEAA642116142647D1DEC53726B8F63B46299D7E48A034346BC5518D
+// LINT_TAG AEEEB11C267ACD73CED72BF43B9923125D23E1AF754299E165BF5F5390161A34
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -177,13 +177,13 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     requestApprReject () {
-        this.apprRejectReason = this.apprRejectReasons ? this.apprRejectReasons[0].apprRejectReason : null;
+        this.apprRejectReason = this.apprRejectReasons ? (this.apprRejectReasons.length > 0 ? this.apprRejectReasons[0].apprRejectReason : null) : null;
         this.apprRejectComment = "";
         this.apprRejectReasonConfirmed = false;
         this.apprRejectCommentConfirmed = false;
         this.apprRejectDefer = this.$q.defer();
         angular.element('#apprRejectReason').modal('show');
-        return apprRejectDefer.promise();
+        return this.apprRejectDefer.promise;
     }
 
     apprReject () {
