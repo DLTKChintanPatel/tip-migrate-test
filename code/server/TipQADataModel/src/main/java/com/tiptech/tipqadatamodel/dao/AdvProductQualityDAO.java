@@ -1,4 +1,4 @@
-// LINT_TAG 78FF2D0F0ED3C2DBCACB5FAA59369FBE44452FF4B360E44B96C49318DD91019A
+// LINT_TAG 79D7AF441B8D5176751C26A9A567024DBB0B4D0DA969762164DDED1F1201EF66
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
@@ -625,5 +625,22 @@ public class AdvProductQualityDAO extends BaseDAO {
 
     public void saveObject(Session session, Object object) {
         session.save(object);
+    }
+
+    public List<ApqAppr> getApqApprovalsList(Long apqsn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "revision"));
+        return queryList(ApqAppr.class, conditions, orderConditions);
+    }
+
+    public ApqAppr getApqApproval(long apqsn, String presp, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "presp", presp));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(ApqAppr.class, conditions);
     }
 }

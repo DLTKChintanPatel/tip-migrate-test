@@ -1,4 +1,4 @@
-// LINT_TAG A2688D68EB6FCC451A70B28167DD6A501B7DF00F04B3069FAECF672AB4E6BB0B
+// LINT_TAG E934EF53E64AE62A742C9FA20113DF84B7805072CC3443705AD1BC4B3444A0B3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -22,6 +22,8 @@ import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListForEscResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
@@ -33,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.ApqVoidDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -45,6 +48,11 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
 import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqAdditionalInfoDTO;
+import com.tiptech.tipqaservices.dto.ApqApprovalsCreateOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqApprovalsCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqApprovalsListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqApprovalsListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
@@ -1030,4 +1038,72 @@ public class AdvProductQualityService extends BaseDAO {
         }
     }
 
+    public ApqApprovalsListResponseDTO getApqApprovalsList(ApqApprovalsListRequestDTO request) {
+        ApqApprovalsListResponseDTO response = new ApqApprovalsListResponseDTO();
+        List<ApqAppr> approvalsList = advProductQualityDAO.getApqApprovalsList(request.getApqsn());
+        response.setApqApprList(approvalsList);
+        return response;
+    }
+
+    public BaseDTO saveApprovalList(ApqApprovalsListSaveRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        advProductQualityDAO.saveOrUpdateObjects(request.getApqApprList());
+        return response;
+    }
+
+    public ApqApprovalsCreateOrUpdateResponseDTO createOrUpdateApqApproval(ApqApprovalsCreateOrUpdateRequestDTO request) {
+        ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(request.getApqAppr().getApqsn(), request.getBusinessUnit());
+        ApqApprovalsCreateOrUpdateResponseDTO response = new ApqApprovalsCreateOrUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        ApqAppr apqAppr = request.getApqAppr();
+        if (request.getApqAppr().getApqApprPk() == 0) {
+            ApqAppr existingRecord = advProductQualityDAO.getApqApproval(apqAppr.getApqsn(), apqAppr.getPresp(), apqAppr.getBusinessUnit());
+            if (existingRecord != null) {
+                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                return response;
+            }
+            apqAppr.setRevision(apqRecord.getApqRev());
+            advProductQualityDAO.saveOrUpdate(apqAppr);
+        } else {
+            if ("REJ".equals(apqAppr.getApprovalStatus())) {
+                String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "apqApprPk"};
+                ApqAppr apqApprNew = new ApqAppr();
+                BeanUtils.copyProperties(apqAppr, apqApprNew, exclude);
+                apqApprNew.setRevision(apqRecord.getApqRev());
+                advProductQualityDAO.saveOrUpdate(apqApprNew);
+            }
+            Date now = dateUtils.getCurrentDBDate();
+            apqAppr.setDatetimeAppr(now);
+            apqAppr.setApprovedby(userInfo.getLoginId());
+            advProductQualityDAO.saveOrUpdate(apqAppr);
+            if (!apqAppr.getApprovalStatus().equals("REJ")) {
+                ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
+                populateReassignFieldsAndSendEmail(apqRecord, typeHist, request.getReassignTo(), null, null, true, false, advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn()));
+                apqRecord.setRevision(apqRecord.getRevision() + 1);
+                apqRecord.setWhoModified(userInfo.getLoginId());
+                apqRecord.setDateModified(now);
+                advProductQualityDAO.updateApqRecord(apqRecord);
+                response.setApqRecord(apqRecord);
+            }
+        }
+        response.setApqApprList(advProductQualityDAO.getApqApprovalsList(apqRecord.getApqsn()));
+        return response;
+    }
+
+    public ApqApprovalCommentsAttachResponseDTO updateApqApprovalCommentsAndAttach(ApqApprovalCommentsAttachRequestDTO request) {
+        ApqApprovalCommentsAttachResponseDTO response = new ApqApprovalCommentsAttachResponseDTO();
+        ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(request.getApqsn(), request.getBusinessUnit());
+        if (request.getCommentsText() != null) {
+            apqRecord.setApprovalMtsn(memoService.saveMemo("APQ", request.getBusinessUnit(), request.getCommentsText(), request.getCommentsMtsn()));
+            apqRecord.setIsApprovalTextRevised("T");
+        }
+        if (request.getAttachGrp() != null) {
+            apqRecord.setAttachGrpAppr(request.getAttachGrp());
+        }
+        apqRecord.setRevision(apqRecord.getRevision() + 1);
+        apqRecord.setWhoModified(userInfo.getLoginId());
+        advProductQualityDAO.updateApqRecord(apqRecord);
+        response.setApqRecord(apqRecord);
+        return response;
+    }
 }

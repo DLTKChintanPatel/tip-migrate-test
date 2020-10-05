@@ -9898,3 +9898,4 @@ THIS_DOCUMENT_CANNOT_BE_PROCESSED_FROM_THE_CURRENT_STATUS = This Document cannot
 THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_APQP_DOCUMENT_COMPLETE_IS_NOT_CHECKED = This Document cannot be closed as APQP Document Complete is not checked
 AN_INACTIVE_APPROVAL_REJECTION_REASON_RECORD_EXISTS = An inactive Approval Rejection Reason record exists. Please re-enter or reactivate the Approval Rejection Reason
 THIS_APPROVAL_HAS_ALREADY_BEEN_MARKED = This approval has already been marked
+THIS_USER_IS_NOT_VALID = This user is not valid
