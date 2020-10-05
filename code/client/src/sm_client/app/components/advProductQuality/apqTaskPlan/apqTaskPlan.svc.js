@@ -1,4 +1,4 @@
-// LINT_TAG B2D04E52EE79BD4792884712F89DCB906E08BEDAA7636E6D950474DDB07E5E32
+// LINT_TAG F77D6971F9739757621F2C5B7D7C91076BCBF84A975B6BDC0F570115172FDF8E
 'use strict';
 
 class ApqTaskPlanService {
@@ -211,7 +211,7 @@ class ApqTaskPlanService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateVerified',
+                "dataField":    'dateCompleted',
                 "dataType":     "date",
                 "caption":      lang.DATE_COMPLETED,
                 "cssClass":     'readonly',
@@ -219,7 +219,7 @@ class ApqTaskPlanService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'verifiedBy',
+                "dataField":    'completedBy',
                 "caption":      lang.COMPLETED_BY,
                 "cssClass":     'readonly',
                 "allowEditing": false
@@ -257,6 +257,7 @@ class ApqTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
+                "dataType":     'date',
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
