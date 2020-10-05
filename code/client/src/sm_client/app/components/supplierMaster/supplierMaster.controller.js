@@ -1,4 +1,4 @@
-// LINT_TAG D75560787C4BC8FC9C270CE103C1815FAEA5EFDA223D35647C46D895AE75B73C
+// LINT_TAG 4C59E482B6F4D012EAF50913E34449CDDEC79E11BE4DDEB12DE4B834A4A8AAF7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -226,7 +226,7 @@ class SupplierMasterController extends ComponentController {
                         $log.info('Received: ', data);
                         this.domain.setSiteCodeList(data.data.siteCodeList ? data.data.siteCodeList : []);
                         this.domain.setCurrentSiteCode(selectedRows.siteCode);
-                        this.domain.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() :  (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "") ;
+                        this.domain.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() :  (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "N/A") ;
                     });
             }
         }
