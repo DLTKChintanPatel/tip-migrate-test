@@ -1,4 +1,4 @@
-// LINT_TAG 40ED15BE3CCA4861EEB504212E51E85BBBBA44B511DC24EF48AD06F196CA4169
+// LINT_TAG FEF009A8FC4EFDA1783D8D8760F2CE24E35B4D15300F77272670C2C3D1B42B9B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2282,7 +2282,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
         correctiveActionDAO.saveCaAppr(caAppr);
         if(req.getApprovalStatus() != null && ("REJ").equals(req.getApprovalStatus())){
-            String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "caApprPk"};
+            String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "caApprPk", "apprRejectReason"};
             CaAppr caApprNew = new CaAppr();
             BeanUtils.copyProperties(caAppr, caApprNew, exclude);
             caApprNew.setRevision(isNullorEmpty(req.getRevision()) ? correctObj.getCaRev() : req.getRevision());
