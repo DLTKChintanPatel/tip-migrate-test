@@ -46,24 +46,20 @@
     <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
         <div class="row">
             <div class="col-md-6 col-sm-12">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="tipitem">
-                            <div class="row">
-                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CA}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCa"/>{{vm.vari[0].APPLIES_TO_CA}}</label>
-                            </div>
-                            <div class="row">
-                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CH}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCh"/>{{vm.vari[0].APPLIES_TO_CH}}</label>
-                            </div>
-                            <div class="row">
-                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToDm"/>{{vm.vari[0].APPLIES_TO_DM}}</label>
-                            </div>
-                            <div class="row">
-                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NC}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToNc"/>{{vm.vari[0].APPLIES_TO_NC}}</label>
-                            </div>
-                        </div>
+                <div class="equal-margin">
+                    <div class="row">
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CA}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCa"/>{{vm.vari[0].APPLIES_TO_CA}}</label>
                     </div>
-                </fieldset>
+                    <div class="row">
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CH}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCh"/>{{vm.vari[0].APPLIES_TO_CH}}</label>
+                    </div>
+                    <div class="row">
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToDm"/>{{vm.vari[0].APPLIES_TO_DM}}</label>
+                    </div>
+                    <div class="row">
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NC}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToNc"/>{{vm.vari[0].APPLIES_TO_NC}}</label>
+                    </div>
+                </div>
             </div>
         </div>
     </fieldset>

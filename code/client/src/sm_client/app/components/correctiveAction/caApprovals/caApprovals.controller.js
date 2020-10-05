@@ -1,4 +1,4 @@
-// LINT_TAG AEEEB11C267ACD73CED72BF43B9923125D23E1AF754299E165BF5F5390161A34
+// LINT_TAG B1A9F5D4BD7D39E1C95D59978C3FC64A60C1466B97586E65E33BE7B607F8E6CD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -181,9 +181,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.apprRejectComment = "";
         this.apprRejectReasonConfirmed = false;
         this.apprRejectCommentConfirmed = false;
-        this.apprRejectDefer = this.$q.defer();
         angular.element('#apprRejectReason').modal('show');
-        return this.apprRejectDefer.promise;
     }
 
     apprReject () {
@@ -192,7 +190,7 @@ class CaApprovalsController extends CorrectiveActionController {
             this.apprRejectReasonConfirmed = false;
             this.apprRejectCommentConfirmed = false;
             this.timeout(() => {
-                $('apprRejectReasonField').focus();
+                $('#apprRejectReasonField').focus();
             }, 100);
             this.unlockRecord();
             return;
@@ -202,7 +200,7 @@ class CaApprovalsController extends CorrectiveActionController {
             this.apprRejectReasonConfirmed = false;
             this.apprRejectCommentConfirmed = false;
             this.timeout(() => {
-                $('apprRejectCommentField').focus();
+                $('#apprRejectCommentField').focus();
             }, 100);
             this.unlockRecord();
             return;
@@ -213,11 +211,12 @@ class CaApprovalsController extends CorrectiveActionController {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.apprRejectReasonConfirmed = true;
                         this.apprReject();
+                        return;
                     } else {
                         this.apprRejectReasonConfirmed = false;
                         this.apprRejectCommentConfirmed = false;
                         this.timeout(() => {
-                            $('apprRejectReasonField').focus();
+                            $('#apprRejectReasonField').focus();
                         }, 100);
                         this.unlockRecord();
                     }
@@ -231,6 +230,7 @@ class CaApprovalsController extends CorrectiveActionController {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.apprRejectCommentConfirmed = true;
                         this.apprReject();
+                        return;
                     } else {
                         this.apprRejectReasonConfirmed = false;
                         this.apprRejectCommentConfirmed = false;
@@ -243,9 +243,11 @@ class CaApprovalsController extends CorrectiveActionController {
                 return;
             }
         }
+        angular.element('#apprRejectReason').modal('hide');
         let newComment = this.caData.descriptionText;
         if (this.apprRejectComment) {
-            this.caData.descriptionText = this.caData.descriptionText + '<br><br>' + this.apprRejectComment;
+            this.caData.descriptionText = this.caData.descriptionText + '<br>' + this.apprRejectComment;
+            this.caData.currentDescriptionText = this.caData.descriptionText;
         }
         let coRecordParams = angular.copy( this.caRecord );
         super.formatDatesDB ( coRecordParams );
@@ -259,17 +261,16 @@ class CaApprovalsController extends CorrectiveActionController {
         this.caApprovalsService.updateApprovalComment( descriptionMemoReqDto )
             .then( data => {
                 this.domain.setCaRecord( data.caRecord );
-                this.apprRejectDefer.resolve(true);
+                this.yesMarkAsReject();
             } );
     }
 
     getEditorConfigApprRejectComment() {
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
-        editorConfig.readOnly = 'false';
+        editorConfig.readOnly = false;
         editorConfig.bindingOptions = {
             "value":    'vm.apprRejectComment',
-            "readOnly": 'true',
             "disabled": 'false'
         };
         return editorConfig;
@@ -857,48 +858,46 @@ class CaApprovalsController extends CorrectiveActionController {
 
     yesMarkAsReject (reassignTo) {
     //yesMarkAsReject () {
-        this.requestApprReject().then(() => {
-            var dataGrid = getGridInstance( this.caApprovalsGridContainer );
-            let selectedRowData = dataGrid.getSelectedRowsData()[0];
-            let params = {
-                "casn":              this.caRecord.casn,
-                "caType":            this.caType.type,
-                "businessUnit":      this.userData.businessUnit,
-                "groupId":           selectedRowData.presp,
-                "caWhoResp":         this.ApprUserName ? this.ApprUserName : this.userData.loginId,
-                "approvalStatus":    "REJ",
-                "caApprPk":          selectedRowData.caApprPk,
-                "asmntOrder":        selectedRowData.asmntOrder,
-                "revision":          selectedRowData.revision,
-                "isInsert":          false,
-                //"reassignTo":     this.caRecord.caWhoResp,
-                "reassignTo":        reassignTo,
-                "apprRejectReason":  this.apprRejectReason,
-                "apprRejectComment": this.apprRejectComment
-            };
-            this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
-                .then( data => {
-                    $log.info( 'Received: ', data );
-                    if ( data.message ) {
-                        //should never go into this logic based on badri but im keeping it here incase we want to add it back in
-                        if (data.message === "ASSIGN_LOGIN") {
-                            this.forceLoginIdApprAction = () => {
-                                this.yesMarkAsReject(this.assignToNext);
-                            };
-                            this.forceLoginIdAppr(data.loginIdList);
-                        } else {
-                            this.warningMessage = data.message;
-                            angular.element( '#warningMessCaAppr' ).modal( 'show' );
-                        }
+        var dataGrid = getGridInstance( this.caApprovalsGridContainer );
+        let selectedRowData = dataGrid.getSelectedRowsData()[0];
+        let params = {
+            "casn":              this.caRecord.casn,
+            "caType":            this.caType.type,
+            "businessUnit":      this.userData.businessUnit,
+            "groupId":           selectedRowData.presp,
+            "caWhoResp":         this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+            "approvalStatus":    "REJ",
+            "caApprPk":          selectedRowData.caApprPk,
+            "asmntOrder":        selectedRowData.asmntOrder,
+            "revision":          selectedRowData.revision,
+            "isInsert":          false,
+            //"reassignTo":     this.caRecord.caWhoResp,
+            "reassignTo":        reassignTo,
+            "apprRejectReason":  this.apprRejectReason,
+            "apprRejectComment": this.apprRejectComment
+        };
+        this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    //should never go into this logic based on badri but im keeping it here incase we want to add it back in
+                    if (data.message === "ASSIGN_LOGIN") {
+                        this.forceLoginIdApprAction = () => {
+                            this.yesMarkAsReject(this.assignToNext);
+                        };
+                        this.forceLoginIdAppr(data.loginIdList);
                     } else {
-                        this.caData.caResults = data.caRecord;
-                        this.apprModelClear();
-                        super.setHeaderInfo( this.caData.caResults, this.parentScope );
-                        super.unlockCa( this.caRecord.casn );
-                        this.$state.go( 'app.correctiveaction.caapprovals', {}, { "reload": 'app.correctiveaction.caapprovals' } );
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessCaAppr' ).modal( 'show' );
                     }
-                } );
-        });
+                } else {
+                    this.caData.caResults = data.caRecord;
+                    this.apprModelClear();
+                    super.setHeaderInfo( this.caData.caResults, this.parentScope );
+                    super.unlockCa( this.caRecord.casn );
+                    this.$state.go( 'app.correctiveaction.caapprovals', {}, { "reload": 'app.correctiveaction.caapprovals' } );
+                }
+            } );
     }
 
     loadCommentMemoText () {

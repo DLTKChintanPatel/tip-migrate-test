@@ -29,24 +29,20 @@
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="tipitem">
-                        <div class="row">
-                            <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CA}}"><div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"></div>{{vm.vari[0].APPLIES_TO_CA}}</label>
-                        </div>
-                        <div class="row">
-                            <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CH}}"><div id="appliesToCh" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCh"></div>{{vm.vari[0].APPLIES_TO_CH}}</label>
-                        </div>
-                        <div class="row">
-                            <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}"><div id="appliesToDm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDm"></div>{{vm.vari[0].APPLIES_TO_DM}}</label>
-                        </div>
-                        <div class="row">
-                            <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NC}}"><div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc"></div>{{vm.vari[0].APPLIES_TO_NC}}</label>
-                        </div>
-                    </div>
+            <div class="equal-margin">
+                <div class="row">
+                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CA}}"><div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"></div>{{vm.vari[0].APPLIES_TO_CA}}</label>
                 </div>
-            </fieldset>
+                <div class="row">
+                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CH}}"><div id="appliesToCh" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCh"></div>{{vm.vari[0].APPLIES_TO_CH}}</label>
+                </div>
+                <div class="row">
+                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}"><div id="appliesToDm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDm"></div>{{vm.vari[0].APPLIES_TO_DM}}</label>
+                </div>
+                <div class="row">
+                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NC}}"><div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc"></div>{{vm.vari[0].APPLIES_TO_NC}}</label>
+                </div>
+            </div>
         </div>
     </div>
 </div>
