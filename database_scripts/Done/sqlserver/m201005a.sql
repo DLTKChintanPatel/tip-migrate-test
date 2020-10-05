@@ -25,7 +25,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-    UPDATE Q_FIELD SET FORCE_UPPER = 'T' WHERE ID = 909
+    UPDATE Q_FIELD SET FORCE_UPPER = 'T' WHERE ID = 909;
 	  
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
