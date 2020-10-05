@@ -1,4 +1,4 @@
-// LINT_TAG 5D829A8E2201557E92799008777A951B594FB84682FC11239CAE914628635B57
+// LINT_TAG 8FB612B07B0207050228C2B5856757060B83F81A9C77EE9A104A3783366E7BBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,7 +94,6 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -560,11 +559,24 @@ public class NonconformanceDAO extends BaseDAO {
 
         try {
             //Delete child ncSerialCreate records
-            Query query = session.createQuery("delete NcSerialCreate where ncsn = :ncsn and ncLetter = :ncLetter and businessUnit = :businessUnit");
+            NativeQuery query = session.createNativeQuery("delete from Nc_Serial_Create where ncsn = :ncsn and nc_Letter = :ncLetter and business_Unit = :businessUnit");
             query.setParameter("ncsn", ncl.getNcsn());
             query.setParameter("ncLetter", ncl.getNcLetter());
             query.setParameter("businessUnit", ncl.getBusinessUnit());
             query.executeUpdate();
+
+            //Delete custom data for the letter
+            NativeQuery nquery = session.createNativeQuery("DELETE FROM NC_CUSTOM_DATA WHERE NCSN = :ncsn AND NC_LETTER = :letter AND BUSINESS_UNIT = :bu");
+            nquery.setParameter("ncsn", ncl.getNcsn());
+            nquery.setParameter("letter", ncl.getNcLetter());
+            nquery.setParameter("bu", ncl.getBusinessUnit());
+            nquery.executeUpdate();
+
+            //delete any matching letters from ca step
+            NclineC lineC = getNclineCaCo(ncl.getNcsn(), ncl.getBusinessUnit(), ncl.getNcLetter());
+            if (lineC != null) {
+                deleteNclineC(session, lineC);
+            }
 
             session.delete(ncl);
             //JPC 4/8/16 ID#32239 mark letter as deleted in audit trail.
@@ -858,7 +870,7 @@ public class NonconformanceDAO extends BaseDAO {
 
         try {
             //Delete child ncSerialCreate records
-            Query query = session.createQuery("delete NcSerialDisp where ncsn = :ncsn and ncLetter = :ncLetter and businessUnit = :businessUnit and lineNumber =:lineNumber");
+            NativeQuery query = session.createNativeQuery("delete from Nc_Serial_Disp where ncsn = :ncsn and nc_Letter = :ncLetter and business_Unit = :businessUnit and line_Number =:lineNumber");
             query.setParameter("ncsn", ncl.getNcsn());
             query.setParameter("ncLetter", ncl.getNcLetter());
             query.setParameter("businessUnit", ncl.getBusinessUnit());
@@ -890,7 +902,7 @@ public class NonconformanceDAO extends BaseDAO {
 
         try {
             //Delete child ncSerialCreate records
-            Query query = session.createQuery("delete NcSerialCls where ncsn = :ncsn and ncLetter = :ncLetter and businessUnit = :businessUnit and lineNumber =:lineNumber");
+            NativeQuery query = session.createNativeQuery("delete from Nc_Serial_Cls where ncsn = :ncsn and nc_Letter = :ncLetter and business_Unit = :businessUnit and line_Number =:lineNumber");
             query.setParameter("ncsn", ncl.getNcsn());
             query.setParameter("ncLetter", ncl.getNcLetter());
             query.setParameter("businessUnit", ncl.getBusinessUnit());
@@ -1137,7 +1149,7 @@ public class NonconformanceDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            Query query = session.createQuery("delete NcSerialMaster where ncsn = :ncsn and businessUnit = :businessUnit");
+            NativeQuery query = session.createNativeQuery("delete from Nc_Serial_Master where ncsn = :ncsn and business_Unit = :businessUnit");
             query.setParameter("ncsn", ncsn);
             query.setParameter("businessUnit", businessUnit);
             query.executeUpdate();
