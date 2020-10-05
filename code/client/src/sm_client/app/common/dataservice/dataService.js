@@ -1,5 +1,5 @@
 
-// LINT_TAG D558CF9A8F334C8571B9470EF78572EDDF06331B2902D4302EF27A485C3AE1B7
+// LINT_TAG 67A10ECF0240C8C8448B571A9AA0510EDF4377915B3935E3646C17A0F4810788
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9269,6 +9269,22 @@ class DataService {
 
     deleteApqSubscriptionRelation(params) {
         return this.doPut('subscription/deleteApqSubscriptionRelation', params);
+    }
+
+    getApqApprovalsList(params) {
+        return this.doPut('apq/getApqApprovalsList', params);
+    }
+
+    createOrUpdateApqApproval(params) {
+        return this.doPut('apq/createOrUpdateApqApproval', params);
+    }
+
+    updateApqApprovalCommentsAndAttach(params) {
+        return this.doPut('apq/updateApqApprovalCommentsAndAttach', params);
+    }
+
+    saveApprovalList(params) {
+        return this.doPut('apq/saveApprovalList', params);
     }
 
     static factory($q, $http, restService) {

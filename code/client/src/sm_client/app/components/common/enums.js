@@ -1,5 +1,5 @@
 
-// LINT_TAG E208CB91633786FFA523C18E927901A355C70A86B69F84D6B787CA4589C4173E
+// LINT_TAG F98793A88F3FB7F6846FDF7AC5EE8BAA8C01E5CA0701A091AF8C0F462F1202D8
 'use strict';
 
 class Enums {
@@ -1433,6 +1433,10 @@ class Enums {
         // Approval Rejection Reason Grid
         this.APPR_REJECT_GRID_CONTAINER = "apprRejectGridContainer";
         this.APPR_REJECT_GRID_GENERIC_NAME = "apprRejectGridGenericName";
+
+        // APQ Approvals
+        this.APQ_APPROVALS_GRID_CONTAINER = "apqApprovalsGridContainer";
+        this.APQ_APPROVALS_GRID_GENERIC_NAME = "apqApprovalsGridGenericName";
     }
 }
 
