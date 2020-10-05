@@ -36,6 +36,11 @@ public class ApqTaskPlanDAO extends BaseDAO {
 
     public void saveOrUpdateApqTaskPlan(ApqTaskPlan apqTaskPlan) {
         Transaction tx = null;
+        ZNextId zNextId = null;
+        if(apqTaskPlan.getTpsn() == 0) {
+            zNextId = getNext("APQ_TASK_PLAN", apqTaskPlan.getBusinessUnit(), "TPSN");
+            apqTaskPlan.setTpsn(zNextId.getNextId());
+        }
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();

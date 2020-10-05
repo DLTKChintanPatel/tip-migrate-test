@@ -1,4 +1,4 @@
-// LINT_TAG 7C63EE26807D1EC80F0FE1E22264AEA40A09E7A5EBE71E214EA54D18DCE70C88
+// LINT_TAG 99BF9804D20EA861B620E98F6FA18ED6DD26959EA491BD52442D5C6776B54C7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -28,6 +28,7 @@ import com.tiptech.tipqaservices.dto.ApqProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityReportService;
 import com.tiptech.tipqaservices.service.AdvProductQualityService;
@@ -301,6 +302,21 @@ public class AdvProductQualityController {
         try {
             if (req != null && req.validate()) {
                 response = advProductQualityService.getApqTaskPlanList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/saveApqTaskPlans", method = RequestMethod.PUT)
+    public ApqTaskPlanListResponseDTO saveApqTaskPlans(@RequestBody ApqTaskPlanSaveRequestDTO req) {
+        ApqTaskPlanListResponseDTO response = new ApqTaskPlanListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.saveApqTaskPlans(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

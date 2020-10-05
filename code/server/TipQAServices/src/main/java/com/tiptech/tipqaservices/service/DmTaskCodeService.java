@@ -1,4 +1,4 @@
-// LINT_TAG 7334664E778D819BB064B78B32F7551C063211B1371EAED315E614C8ABD946AB
+// LINT_TAG 15427F523B2BAC1A56C0E68B10C21113FB6FE3C9544322D168D01C5E06E8A621
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,10 +13,9 @@ import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 //import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 //import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 //import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.dto.DmTaskCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.GTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTaskCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
@@ -24,7 +23,6 @@ import com.tiptech.tipqaservices.dto.SaveOrUpdateDmTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateDmTaskCodeResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -84,7 +82,7 @@ public class DmTaskCodeService {
 
     }
 
-    public DmTaskCodeResponseDTO getDmTaskCode(DmTaskCodeRequestDTO req) {
+    public DmTaskCodeResponseDTO getDmTaskCode(GTaskCodeRequestDTO req) {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         List<GTaskCode> finalTaskCodeList = new ArrayList<GTaskCode>();
         
@@ -107,23 +105,10 @@ public class DmTaskCodeService {
         return response;
     }
 
-    public DmTaskCodeResponseDTO deleteDMTaskCodeRecord(DmTaskCodeRequestDTO request) throws Exception {
-        DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
-
-        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.deleteDmTaskCode(request.getDmTaskCodePk());
-        if (!isNull(dmTaskCodeList) && !dmTaskCodeList.isEmpty()) {
-
-            response.setDmTaskCodeList(dmTaskCodeList);
-
-        }
-
-        return response;
-    }
-
-    public DmTaskCodeResponseDTO getDmTaskCodeList(BaseRequestDTO req) {
+    public DmTaskCodeResponseDTO getDmTaskCodeList(GTaskCodeRequestDTO req) {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(buList, null, null, null, "T", "A", null, null, null);
+        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(buList, null, null, null, req.getAppliesToDM(), "A", req.getAppliesToAPQ(), null, null);
         response.setDmTaskCodeList(dmTaskCodeList);
         return response;
     }

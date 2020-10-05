@@ -1,4 +1,4 @@
-// LINT_TAG 9B596E35381F483430C3C5245B202BEA8D71DE04633A241B8FF3CFFBB9B1EBF8
+// LINT_TAG D084A4133473D62B1678E1A6FD219CBC07A6B2434CC82512EB06BC2E35A1B278
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.dto.GTaskPlanTemplateLowerDetailsDTO;
+
 import java.util.List;
 
 /**
@@ -16,7 +18,7 @@ import java.util.List;
  */
 public class GTaskPlanTemplateDTO {
     GTaskPlanTemplateUpper gTaskPlanTemplateUpper;
-    List<GTaskPlanTemplateLower> GTaskPlanTemplateLower;
+    List<GTaskPlanTemplateLowerDetailsDTO> GTaskPlanTemplateLower;
 
     public GTaskPlanTemplateUpper getGTaskPlanTemplateUpper() {
         return gTaskPlanTemplateUpper;
@@ -26,11 +28,11 @@ public class GTaskPlanTemplateDTO {
         this.gTaskPlanTemplateUpper = gTaskPlanTemplateUpper;
     }
 
-    public List<GTaskPlanTemplateLower> getGTaskPlanTemplateLower() {
+    public List<GTaskPlanTemplateLowerDetailsDTO> getGTaskPlanTemplateLower() {
         return GTaskPlanTemplateLower;
     }
 
-    public void setGTaskPlanTemplateLower(List<GTaskPlanTemplateLower> GTaskPlanTemplateLower) {
+    public void setGTaskPlanTemplateLower(List<GTaskPlanTemplateLowerDetailsDTO> GTaskPlanTemplateLower) {
         this.GTaskPlanTemplateLower = GTaskPlanTemplateLower;
     }
 
