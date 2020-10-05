@@ -1,4 +1,4 @@
-// LINT_TAG CAA2A6D2C7963F698A342F63EF150528FE088DB005249AB034AD4F44F93FD914
+// LINT_TAG CA46711A1438799D4B8EC527AB778EC4EF6E125B81A59358748F402C9462E61A
 'use strict';
 
 class ApqTaskPlanService {
@@ -62,11 +62,6 @@ class ApqTaskPlanService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'isHeader',
-                "caption":   lang.HEADER
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'taskSequence',
                 "caption":   lang.TASK_SEQUENCE
             },
@@ -107,6 +102,11 @@ class ApqTaskPlanService {
                 "cssClass":     'readonly'
             },
             {
+                "alignment": 'center',
+                "dataField": 'isHeader',
+                "caption":   lang.HEADER
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'percentComplete',
                 "caption":      lang.PERCENT_COMPLETE,
@@ -124,10 +124,10 @@ class ApqTaskPlanService {
                 "dataField":    'riskAssessmentLevel',
                 "caption":      lang.RISK_ASSESSMENT_LEVEL,
                 "cellTemplate": (container, options) => {
-                    if (options.data.riskAssessmentLevel && options.data.isHeader !== "T") {
+                    if (options.data.riskAssessmentLevel) {
                         container.append(`${options.data.riskAssessmentLevel} `);
                     }
-                    if (!self.screenReadOnly && options.data.isHeader !== "T") {
+                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
                         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})"></i>`)($scope));
                     }
                 },
@@ -140,7 +140,7 @@ class ApqTaskPlanService {
                                 options.setValue(e.value);
                             }
                         });
-                    if (!self.screenReadOnly) {
+                    if (!self.isScreenReadOnly()) {
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})">`;
@@ -154,7 +154,7 @@ class ApqTaskPlanService {
                 "dataField":    'assignTo',
                 "caption":      lang.ASSIGNED_TO,
                 "cellTemplate": (container, options) => {
-                    if (options.data.assignTo && options.data.isHeader !== "T") {
+                    if (options.data.assignTo) {
                         container.append(`${options.data.assignTo} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
                     }
@@ -171,7 +171,7 @@ class ApqTaskPlanService {
                                 options.setValue(e.value);
                             }
                         });
-                    if (!self.screenReadOnly) {
+                    if (!self.isScreenReadOnly()) {
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;

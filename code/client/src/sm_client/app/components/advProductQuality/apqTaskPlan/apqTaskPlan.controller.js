@@ -1,4 +1,4 @@
-// LINT_TAG CFB534FBA6A7DCF1DF5B3043CC062BCA09EFE5914DCDFA6AA3B72757E2F4A49B
+// LINT_TAG F656E663CDFEFF1851A133C69F5B7461C39EAB0183AFE455FA61DAEB44B10F5B
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -7,16 +7,12 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridSelectRows, initGridStateStoring, getToolBarConfig, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { max, min } from 'lodash';
 
 class ApqTaskPlanController extends AdvProductQualityController {
     constructor(dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService, notificationService, apqTaskPlanService) {
-        super('apqTaskPlan', dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, notificationService);
+        super('apqTaskPlan', dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
 
         let self = this;
-        this.dataService = dataService;
-        this.domain = advProductQualityDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.apqTaskPlanService = apqTaskPlanService;
         this.$compile = $compile;
 
@@ -47,7 +43,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.apqTaskCodeList = [];
         this.taskPlanTemplateUpper = [];
         this.taskPlanTemplateLower = [];
-        this.gridCanEdit = !this.isScreenReadOnly && this.apqRecord.status === "WP";
+        this.gridCanEdit = !this.isScreenReadOnly() && this.apqRecord.apqStatus === "WP";
 
         this.taskDescriptionComment = {
             "id":            "taTask",
@@ -94,9 +90,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
-        // gridConfig.sorting =  {
-        //     "mode": 'none'
-        // },
+        gridConfig.sorting =  {
+            "mode": 'none'
+        },
         gridConfig.height = 400;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -191,7 +187,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     if ( data.message ) {
                         if ( data.message.includes( "INVALID" ) ) {
                             e.component.cancelEditData();
-                            self.showMessageBox(data.message ? data.message : this.vari[0].ENTER_VALID_LOGINID, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            self.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                         d.reject();
                     } else {
@@ -481,10 +477,8 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     targetSequence = targetRowKey.taskSequence;
                     var draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
                     var moveTo = angular.copy( self.apqTaskPlanGridData[targetIndex] );
-                    for ( var dataIndex = 0; dataIndex < self.apqTaskPlanGridData.length; dataIndex++ ) {
-                        if ( ( self.apqTaskPlanGridData[dataIndex].taskSequence > Math.min( targetSequence, draggingSequence ) ) && ( self.apqTaskPlanGridData[dataIndex].taskSequence < Math.max( targetSequence, draggingSequence ) ) ) {
-                            self.apqTaskPlanGridData[dataIndex].taskSequence += draggingDirection;
-                        }
+                    for ( var dataIndex = Math.min( targetSequence, draggingSequence ) + 1; dataIndex < Math.max( targetSequence, draggingSequence ); dataIndex++ ) {
+                        self.apqTaskPlanGridData[dataIndex].taskSequence += draggingDirection;
                     }
                     self.apqTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
                     self.apqTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
