@@ -1,4 +1,4 @@
-// LINT_TAG A33BD9DFE37EAC06A7A93DF46F029B899A89BBE6129D6E46C3EDC48BFAB10131
+// LINT_TAG 765213DB1B7403F052DA303F85DAC26A74925CB4D38B75D40559F6AEDB083584
 'use strict';
 import $log from 'hlog';
 import ApprRejectController from '../apprReject.controller';
@@ -6,13 +6,11 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class ApprRejectListController extends ApprRejectController {
-    constructor(apprRejectListService, dataService, $state, apprrejectdomain, $stateParams, $q, $scope, $location, $timeout, apprrejectservice, messageDialogBoxService) {
-        super(apprRejectListService, dataService, $state, apprrejectdomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(apprrejectservice, dataService, $state, apprrejectdomain, $stateParams, $q, $scope, messageDialogBoxService) {
+        super(apprrejectservice, dataService, $state, apprrejectdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
-        this.apprRejectListService = apprRejectListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.apprRejectService = apprrejectservice;
         this.domain = apprrejectdomain;

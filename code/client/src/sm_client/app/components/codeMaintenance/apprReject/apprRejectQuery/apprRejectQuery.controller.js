@@ -1,16 +1,14 @@
-// LINT_TAG 8E64C1C076D8F20381A66A338E7923A4948061A69D7C8B6E6C2C7EFF989542DB
+// LINT_TAG DEBD33F8D02C05F0215F3CA9925B91BA296D1BF6BC37D1DD5BA383C7555BD96B
 'use strict';
 import $log from 'hlog';
 import ApprRejectController from '../apprReject.controller';
 
 class ApprRejectQueryController extends ApprRejectController {
-    constructor(apprRejectQueryService, dataService, $state, apprrejectdomain, $stateParams, $q, $scope, $location, $timeout, apprrejectservice, messageDialogBoxService) {
-        super(apprRejectQueryService, dataService, $state, apprrejectdomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(apprrejectservice, dataService, $state, apprrejectdomain, $stateParams, $q, $scope, messageDialogBoxService) {
+        super(apprrejectservice, dataService, $state, apprrejectdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
-        this.apprRejectQueryService = apprRejectQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.apprRejectService = apprrejectservice;
         this.domain = apprrejectdomain;

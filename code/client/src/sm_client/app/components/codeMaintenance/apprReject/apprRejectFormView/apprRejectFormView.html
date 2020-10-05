@@ -3,8 +3,8 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_REJECTION_REASON}}">{{vm.vari[0].APPROVAL_REJECTION_REASON}}</label>
-                <input type="text" maxlength="3" class="form-control uppercase" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.newRecord != true"
-                class="form-control uppercase" ng-model="vm.record.apprReject" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off">
+                <input type="text" maxlength="30" class="form-control uppercase" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rStatus == 'I' || vm.domain.newRecord != true"
+                class="form-control uppercase" ng-model="vm.record.apprRejectReason" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -12,7 +12,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" class="form-control" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
+                <input type="text" maxlength="255" class="form-control" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                 ng-model="vm.record.apprRejectDesc" ng-change="vm.domain.recordIsEdited()"  autocomplete="off" name="none"
                 ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'ecf411efb1e79ff4dbecdcff3022e4d7627723892d645113f411dbe5d5564c2b:1')" />
             </div>
@@ -43,12 +43,12 @@
             </div>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
+    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="row">
                     <div class="col-md-12">
-                        <div class="tipitem margin-betn-divs">
+                        <div class="tipitem">
                             <div class="row">
                                 <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CA}}"><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCa"/>{{vm.vari[0].APPLIES_TO_CA}}</label>
                             </div>

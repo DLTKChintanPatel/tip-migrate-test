@@ -1,4 +1,4 @@
-// LINT_TAG 8EE10BCC96316F97518F8DE049EAF960AE352D73E925C3FF8733085F09CF43B7
+// LINT_TAG 9D40941395CBD8A86AAAB222B4F0F421078A1912F67CF62CF783BA898E67BD90
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -379,6 +379,7 @@ class AuditProcessController extends ComponentController {
                 "supplierName":         null,
                 "toBeAudited":          null,
                 "toBeAuditedName":      null,
+                "whoModified":          this.userData.loginId
             }
 
         };

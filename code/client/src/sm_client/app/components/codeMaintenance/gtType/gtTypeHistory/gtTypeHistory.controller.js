@@ -1,4 +1,4 @@
-// LINT_TAG 28F91040A26FB74079997414D57E607FAB8412FCFA8685B24DB9719691EA0535
+// LINT_TAG 6ADB4A25D9F8B22B5B6EF3650E012C27C34BA71EC36153A6AB9B8E8F0A831B8B
 'use strict';
 import $log from 'hlog';
 import gtTypeSetupController from '../gtType.controller';
@@ -66,7 +66,7 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
     initAttachmentBars () {
         this.commentAttachmentSetting = {
             "isViewOnly":          true,
-            "moduleType":          "NC",
+            "moduleType":          "GT",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -135,7 +135,7 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
     loadCommentData (gtTypeHist) {
         if (gtTypeHist && gtTypeHist.commentsMtsn > 0) {
             let memoRequestDto = {
-                "moduleType":   "NC",
+                "moduleType":   "GT",
                 "rStatus":      "A",
                 "mtsn":         gtTypeHist.commentsMtsn,
                 "businessUnit": gtTypeHist.businessUnit

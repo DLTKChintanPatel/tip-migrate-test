@@ -1,5 +1,5 @@
 
-// LINT_TAG B6923B71C7A3DEA081E75E08EBB5108B8ED6C614E6CD64210940FAF97C56E616
+// LINT_TAG D558CF9A8F334C8571B9470EF78572EDDF06331B2902D4302EF27A485C3AE1B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5094,8 +5094,8 @@ class DataService {
         return this.doPut('cm/getApprRejectList', params);
     }
 
-    saveUpdateApprReject(params) {
-        return this.doPut('cm/saveUpdateApprReject', params);
+    updateSaveApprReject(params) {
+        return this.doPut('cm/updateSaveApprReject', params);
     }
 
     saveUpdateCorrectiveActionCode(params) {
@@ -9100,7 +9100,7 @@ class DataService {
     }
 
     getSkillLevelByPersonnelReport(params) {
-        return this.doPut('tm/skillLevelByPersonnel', params, undefined, { "responseType": "arraybuffer" });
+        return this.doPut('tm/skillLevelByPersonnel', params);
     }
 
     getTmTrainingClassHist(params) {
@@ -9269,10 +9269,6 @@ class DataService {
 
     deleteApqSubscriptionRelation(params) {
         return this.doPut('subscription/deleteApqSubscriptionRelation', params);
-    }
-
-    getApqTaskPlanList(params) {
-        return this.doPut('apq/getApqTaskPlanList', params);
     }
 
     static factory($q, $http, restService) {

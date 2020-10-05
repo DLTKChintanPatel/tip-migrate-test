@@ -1,4 +1,4 @@
-// LINT_TAG 3AB624ACBCDE7BA002B40F79620A636CA7012F56748EB8D28E13E4E3F195B0B1
+// LINT_TAG BC85F40DD33A103363E00C0FE23E2A7FB72F3FF702E211A49D31434727A5077C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -56,25 +56,24 @@ class ApprRejectController extends CodeMaintenanceController {
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.saveUpdateApprReject( params )
+        this.dataService.updateSaveApprReject( params )
             .then( data => {
                 $log.info( 'apprReject: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "A_DUPLICATE_APPROVAL_REJECTION_REASON_RECORD_EXISTS" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].A_DUPLICATE_APPROVAL_REJECTION_REASON_RECORD_EXISTS);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    }
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.currentSelectedRecord = data.data.apprReject;
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push( data.data.apprReject );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.currentGridResults.push(data.data.apprReject);
+                        this.domain.currentRecordIndex = ( this.domain.currentGridResults.length - 1 );
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.data.apprReject;
+                        let index = this.domain.originalGridData.indexOf(this.currentSelectedRecord);
+                        if (index > -1) {
+                            this.domain.originalGridData[index] = data.data.apprReject;
+                        }
+                        this.domain.currentGridResults[this.domain.currentRecordIndex] = data.data.apprReject;
                     }
+                    this.domain.currentSelectedRecord = data.data.apprReject;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -103,8 +102,11 @@ class ApprRejectController extends CodeMaintenanceController {
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteSegment();
+            }
+        });
     }
 
     deleteSegment() {
@@ -113,22 +115,25 @@ class ApprRejectController extends CodeMaintenanceController {
             "apprReject":   this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit
         };
-        params.apprReject.RStatus = "I";
+        params.apprReject.rStatus = "I";
 
-        this.dataService.saveUpdateApprReject( params )
+        this.dataService.updateSaveApprReject( params )
             .then( data => {
                 $log.info( 'apprReject: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    let index = this.domain.originalGridData.indexOf(this.domain.currenSelectedRecord);
+                    if (index > -1) {
+                        this.domain.originalGridData.splice(index, 1);
+                    }
+                    this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                     if (this.domain.originalGridData.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         } else {
                             this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
@@ -152,22 +157,25 @@ class ApprRejectController extends CodeMaintenanceController {
                         "apprReject":   this.domain.currentSelectedRecord,
                         "businessUnit": this.userData.businessUnit
                     };
-                    params.apprReject.RStatus = "A";
+                    params.apprReject.rStatus = "A";
 
-                    this.dataService.saveUpdateApprReject( params )
+                    this.dataService.updateSaveApprReject( params )
                         .then( data => {
                             $log.info( 'apprReject: ', data );
                             if ( data.data.message ) {
-                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                                angular.element('#warningMess').modal('show');
+                                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
-                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                                let index = this.domain.originalGridData.indexOf(this.domain.currenSelectedRecord);
+                                if (index > -1) {
+                                    this.domain.originalGridData.splice(index, 1);
+                                }
+                                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                                 if (this.domain.originalGridData.length > 0) {
                                     if (this.domain.currentRecordIndex == 0) {
-                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                                     } else {
                                         this.domain.currentRecordIndex--;
-                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                                     }
                                     this.domain.saveCancel();
                                     this.segmentScope.$broadcast('DELETE_DATA');

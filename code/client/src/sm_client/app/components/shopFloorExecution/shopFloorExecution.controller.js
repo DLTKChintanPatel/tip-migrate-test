@@ -1,4 +1,4 @@
-// LINT_TAG F86FCD3D85AB97977292F50BD4745887B3064D8F8D1E39051CF82DCD56E17233
+// LINT_TAG B025BFDE723A0E16CE184C1666E52BDA0C8BE7FA291B36523DF2FA25F6ECF0FC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4410,7 +4410,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     navigateOperations(indexMove) {
-        if (this.domain.opGridResults) {
+        if (this.domain.opGridResults && this.domain.opGridResults.length > 0) {
             let index = 0;
             if (indexMove == 0) {
                 index = 0;
