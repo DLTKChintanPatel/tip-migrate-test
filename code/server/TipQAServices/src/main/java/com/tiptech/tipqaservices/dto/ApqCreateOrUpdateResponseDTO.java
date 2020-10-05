@@ -1,4 +1,4 @@
-// LINT_TAG 896AB18820D946FD69ADF20A412A4B833033833D352839725F6CA131DFBAF0C4
+// LINT_TAG FA0A3BE97F6D43940E18E1C824B47BDD164283A6A7669A1CAA9F89A33A6055CB
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
@@ -8,6 +8,7 @@ public class ApqCreateOrUpdateResponseDTO extends BaseDTO {
     private AdvProductQualityResponseDTO apqData;
     private boolean validationFailed;
     private ApqListResultDTO apqListRow;
+    private boolean approvalOrLoginIdRequired;
 
     public boolean isValidationFailed() {
         return validationFailed;
@@ -31,5 +32,13 @@ public class ApqCreateOrUpdateResponseDTO extends BaseDTO {
 
     public void setApqData(AdvProductQualityResponseDTO apqData) {
         this.apqData = apqData;
+    }
+
+    public boolean isApprovalOrLoginIdRequired() {
+        return approvalOrLoginIdRequired;
+    }
+
+    public void setApprovalOrLoginIdRequired(boolean approvalOrLoginIdRequired) {
+        this.approvalOrLoginIdRequired = approvalOrLoginIdRequired;
     }
 }

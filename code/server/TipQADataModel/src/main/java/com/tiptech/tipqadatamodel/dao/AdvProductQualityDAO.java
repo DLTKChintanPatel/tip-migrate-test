@@ -1,4 +1,4 @@
-// LINT_TAG AD9048DFAB171FD4F021E41BD5CB253EB2F65369B0FFDC4C2AE52D81F4D2C333
+// LINT_TAG 78FF2D0F0ED3C2DBCACB5FAA59369FBE44452FF4B360E44B96C49318DD91019A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
@@ -609,15 +609,21 @@ public class AdvProductQualityDAO extends BaseDAO {
         return queryList(ApqRecord.class, queryConditionList);
     }
 
-    public List<ApqAppr> getOpenApprovalsForApqRecord(Session session, long apqsn, String businessUnit) {
+    public List<ApqAppr> getApprovalsForApqRecord(Session session, long apqsn, String businessUnit, boolean onlyOpen) {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
         List<QueryCondition> queryConditionList = new ArrayList<>();
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "approvalStatus", null));
-        queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "datetimeAppr", null));
+        if(onlyOpen) {
+            queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "approvalStatus", null));
+            queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "datetimeAppr", null));
+        }
         return queryList(ApqAppr.class, queryConditionList, session);
+    }
+
+    public void saveObject(Session session, Object object) {
+        session.save(object);
     }
 }
