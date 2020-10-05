@@ -1,4 +1,4 @@
-// LINT_TAG 305E7E758521C5FE0F278AFDC3A67265A8C5734641847A767FAF0A0F5A8032AB
+// LINT_TAG 2E80F98A9C3DB3038B034B536741781F9E303B05CDA124FE31EC00BF9E9A00E9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -42,6 +42,7 @@ class ncDispositionController extends NonconformanceController {
         this.isFirstLoad = false;
         this.taskPlanEnable = false;
         this.isFromNcUIConfig = false;
+        this.isStandardTextUsed = false;
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
@@ -671,7 +672,9 @@ class ncDispositionController extends NonconformanceController {
         if ( !super.objectIsEmpty( this.ncLineItem ) && this.ncLineItem.detailTaskPlanReq == 'T' ) {
             this.taskPlanEnable = true;
             if ( this.ncLineItem.dispDescription != this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
-                this.ncLineItem.dispDescription = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+                if (!this.isStandardTextUsed) {
+                    this.ncLineItem.dispDescription = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+                }
                 this.ncLineItem.isTextRevised = 'T';
             }
 
@@ -2674,6 +2677,25 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
+    handleDefaultDispositionDesc(dispositionDesc) {
+        let params = {
+            "shortDesc":    dispositionDesc,
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.ncDispositionService.getStandardDispositionList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element('#warningMessNcDiscrep').modal('show');
+            } else {
+                let dispositionDataListGridData = data.dispositionRecordList;
+                return this.getStandardDispoMemoText(dispositionDataListGridData[0]).then(()=>{
+                    this.actuallyAppendStandardDispo('R');
+                });
+            }
+        });
+    }
+
     addLetter() {
         // this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
         let lineNum = this.getNextLineNumber(this.selectedLetter);
@@ -2743,36 +2765,49 @@ class ncDispositionController extends NonconformanceController {
                 "dispDescription":            '',
                 "ncInvestigation":            ''
             };
+
         this.getAllocatedBasedOnLetter().then(() => {
             this.setNcLineItemFieldsIncaseLost(causeCodeToFill, disposition, dispPn, dispPnSn, referenceDesignator, subtierSupplier);
-            if (this.ncData.nclinesD && this.ncData.nclinesD == 0) {
-                this.ncData.nclinesD.push(this.ncLineItem);
+            if (this.ncType && this.ncType.discrepancyDesc) {
+                this.handleDefaultDispositionDesc(this.ncType.dispositionDesc).then(()=>{
+                    this.isStandardTextUsed = true;
+                    this.handleNcLineLoad();
+                });
             } else {
-                this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
+                this.handleNcLineLoad();
             }
-            this.sortLines();
-            this.customElementData = {};
-            if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' ) {
-                this.getDispCodeDesc();
-            }
-            // this.ncData.nclinesD.push(this.ncLineItem);
-            // this.scope.letterHighest = this.ncLineItem.ncLetter;
-            this.scope.highestLine = this.getHighestLine();
-            let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
-            this.setActiveRecord(index);
-
-            if (this.ncLineItem.lineNumber > 0) {
-                this.isPrefillComment = true;
-            }
-
-            if (this.isFirstLoad) {
-                this.determineCanEditThisStatus();
-                this.enableDisableFields();
-                this.isFirstLoad = false;
-            }
-            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
-            this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
         });
+    }
+
+    handleNcLineLoad() {
+        if (this.ncData.nclinesD && this.ncData.nclinesD == 0) {
+            this.ncData.nclinesD.push(this.ncLineItem);
+        } else {
+            this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
+        }
+
+        this.sortLines();
+        this.customElementData = {};
+        if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' ) {
+            this.getDispCodeDesc();
+        }
+        // this.ncData.nclinesD.push(this.ncLineItem);
+        // this.scope.letterHighest = this.ncLineItem.ncLetter;
+        this.scope.highestLine = this.getHighestLine();
+        let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
+        this.setActiveRecord(index);
+
+        if (this.ncLineItem.lineNumber > 0) {
+            this.isPrefillComment = true;
+        }
+
+        if (this.isFirstLoad) {
+            this.determineCanEditThisStatus();
+            this.enableDisableFields();
+            this.isFirstLoad = false;
+        }
+        this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+        this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
     }
 
     setNcLineItemFieldsIncaseLost(causeCodeToFill, disposition, dispPn, dispPnSn, referenceDesignator, subtierSupplier) {
@@ -4489,11 +4524,13 @@ class ncDispositionController extends NonconformanceController {
         let standardDispoMemoReqDto = {
             "moduleType":   "NC",
             "rStatus":      "A",
-            "mtsn":         selectedRowData.standardDispMtsn,
+            "mtsn":         selectedRowData.standardDispMtsn || selectedRowData.standDispMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
+
+        let memoTextPromise = Promise.resolve();
         if ( standardDispoMemoReqDto.mtsn != null && standardDispoMemoReqDto.mtsn != 0 ) {
-            this.ncDispositionService.getMemoText( standardDispoMemoReqDto )
+            memoTextPromise = this.ncDispositionService.getMemoText( standardDispoMemoReqDto )
                 .then( data => {
                     self.standardDispoModalValue = data.text;
                 } );
@@ -4502,6 +4539,7 @@ class ncDispositionController extends NonconformanceController {
         }
         this.standardDispoAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardDispoAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+        return memoTextPromise;
     }
 
     appendStandardDispo() {
@@ -4517,6 +4555,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     actuallyAppendStandardDispo (appendOrReplace) {
+        let responsePromise = Promise.resolve();
         if ( this.standardDispoAttachSettings.attachmentGrp != 0 ) {
             let self = this;
             var copyAttachmentsDTO = {
@@ -4534,7 +4573,7 @@ class ncDispositionController extends NonconformanceController {
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.dispositionAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.dispositionAttachSettings.attachmentGrp;
 
-            this.dataService.copyAttachments( copyAttachmentsDTO )
+            responsePromise = this.dataService.copyAttachments( copyAttachmentsDTO )
                 .then( result => {
                     self.ncLineItem.attachmentGrp = self.dispositionAttachSettings.attachmentGrp = result.data;
                     self.ncLineItem.isAttachmentRevised = 'T';
@@ -4551,6 +4590,7 @@ class ncDispositionController extends NonconformanceController {
                 break;
         }
         this.updateDispositionText();
+        return responsePromise;
     }
 
     getLoginIdGridConfig () {

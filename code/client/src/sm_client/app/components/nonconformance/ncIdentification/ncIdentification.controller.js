@@ -1,4 +1,4 @@
-// LINT_TAG 64574277C5A9ADDD16E6649F3C03BAD6AFFB0ED69A42930252B435BAC1EDF6FB
+// LINT_TAG 82CE60953B6E6BAB2B287CB22CAF7B8FBCAEBAAD1C526F1C90F65226D8F0EB97
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6700,7 +6700,7 @@ class NcIdentificationController extends NonconformanceController {
                (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
                 ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
                     parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
-                    parentLines[j].ncDesc, parentLines[j].ncInvestigation)); //TODO
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
             }
         }
         if (ncLineList.length > 0) {
@@ -6748,7 +6748,7 @@ class NcIdentificationController extends NonconformanceController {
                (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
                 ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
                     parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
-                    parentLines[j].ncDesc, parentLines[j].ncInvestigation)); //TODO
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
             }
         }
         if (ncLineList.length > 0) {
@@ -6792,7 +6792,7 @@ class NcIdentificationController extends NonconformanceController {
                (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
                 ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
                     parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
-                    parentLines[j].ncDesc, parentLines[j].ncInvestigation)); //TODO
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
             }
         }
         if (ncLineList.length > 0) {
@@ -6825,9 +6825,9 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    getNcLineItem(ncsn, currentNumber, businessUnit, processCode, defectLocation, defectCode, ncDesc, ncInvestigation) {
+    getNcLineItem(ncsn, currentNumber, businessUnit, processCode, defectLocation, defectCode, ncDesc, ncInvestigation, attachmentGrp) {
         let ncLineItem = {
-            "attachmentGrp":              0,
+            "attachmentGrp":              attachmentGrp ? attachmentGrp : 0,
             "attachmentGrpInvestigation": 0,
             "businessUnit":               businessUnit,
             "canumber":                   "",

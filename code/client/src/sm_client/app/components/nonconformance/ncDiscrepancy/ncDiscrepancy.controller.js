@@ -1,4 +1,4 @@
-// LINT_TAG 714E30B643BBD7123B034970CBF7B1A9F2ABDAF132E4E79D23206C70E2136453
+// LINT_TAG 5B248A65F52D703261084315B1DEC06A00CDB0D40471032A14D375C7A252976B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -188,6 +188,11 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.ncData.nclines[i].isInvestTextRevised = 'F';
                 this.ncData.nclines[i].isAttachmentRevised = 'F';
                 this.ncData.nclines[i].isInvestAttachmentRevised = 'F';
+
+                if (this.shouldUpdateAttachmentFromDiffModules(this.ncData.nclines[i])) {
+                    this.standardDispoAttachSettings.businessUnit = this.ncData.nclines[i].businessUnit;
+                    this.standardDispoAttachSettings.attachmentGrp = this.ncData.nclines[i].attachmentGrp || 0;
+                }
             }
         }
 
@@ -200,6 +205,10 @@ class ncDiscrepancyController extends NonconformanceController {
         setTimeout( function () {
             self.dataLoading = false;
         }, 250 );
+    }
+
+    shouldUpdateAttachmentFromDiffModules(record) {
+        return !this.isNullOrEmpty(record.modLinkSn) && !this.isNullOrEmpty(record.ncDesc) && !this.isNullOrEmpty(record.attachmentGrp) && record.attachmentGrp > 0 && record.modLinkSn > 0;
     }
 
     activate () {
@@ -2227,6 +2236,25 @@ class ncDiscrepancyController extends NonconformanceController {
         return this.canEditThisStatus && this.scope.currentNumber > -1;
     }
 
+    handleDefaultDiscrepanyDesc(discrepancyDesc) {
+        let params = {
+            "shortDesc":    discrepancyDesc,
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.ncDiscrepancyService.getStandardDispositionList(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMessNcDiscrep').modal('show');
+                } else {
+                    let dispositionDataListGridData = data.dispositionRecordList;
+                    return this.getStandardDispoMemoText(dispositionDataListGridData[0])
+                        .then(() => this.actuallyAppendStandardDispo('R'));
+                }
+            });
+    }
+
     addLine () {
         this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter( this.scope.letterHighest ) + 1 : 0;
         let lineQty = this.getLineQtyBasedOnTraceability();
@@ -2281,6 +2309,11 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.defectCode != '' ) {
             this.getDefectCodeDesc();
         }
+
+        if (this.shouldLoadDefaultDiscrepancyText()) {
+            this.handleDefaultDiscrepanyDesc(this.ncType.discrepancyDesc);
+        }
+
         if ( this.ncType.forceCcPre ) {
             this.ncLineItem.causeCode = this.ncType.forceCcPre;
         }
@@ -2301,6 +2334,12 @@ class ncDiscrepancyController extends NonconformanceController {
         this.updateViews();
         this.creatingNC = false;
         this.domain.isNcUpdating = true;
+    }
+
+    shouldLoadDefaultDiscrepancyText () {
+        return this.ncType && this.ncType.discrepancyDesc
+            && ((!this.isNullOrEmpty(this.ncData.modLinkSn) && this.ncLineItem.ncDesc == "")
+            || this.isNullOrEmpty(this.ncData.modLinkSn));
     }
 
     getLineQtyBasedOnTraceability() {
@@ -3247,11 +3286,13 @@ class ncDiscrepancyController extends NonconformanceController {
         let standardDispoMemoReqDto = {
             "moduleType":   "NC",
             "rStatus":      "A",
-            "mtsn":         selectedRowData.standardDispMtsn,
+            "mtsn":         selectedRowData.standardDispMtsn || selectedRowData.standDispMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
+
+        let memoTextPromise = Promise.resolve();
         if ( standardDispoMemoReqDto.mtsn != null && standardDispoMemoReqDto.mtsn != 0 ) {
-            this.ncDiscrepancyService.getMemoText( standardDispoMemoReqDto )
+            memoTextPromise = this.ncDiscrepancyService.getMemoText( standardDispoMemoReqDto )
                 .then( data => {
                     this.standardDispoModalValue = data.text;
                 } );
@@ -3260,6 +3301,7 @@ class ncDiscrepancyController extends NonconformanceController {
         }
         this.standardDispoAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardDispoAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+        return memoTextPromise;
     }
 
     appendStandardDispo() {
@@ -3275,6 +3317,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     actuallyAppendStandardDispo (appendOrReplace) {
+        let responsePromise = Promise.resolve();
         if ( this.standardDispoAttachSettings.attachmentGrp != 0 ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
@@ -3291,7 +3334,7 @@ class ncDiscrepancyController extends NonconformanceController {
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
 
-            this.dataService.copyAttachments( copyAttachmentsDTO )
+            responsePromise = this.dataService.copyAttachments( copyAttachmentsDTO )
                 .then( result => {
                     this.ncLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
                     this.ncLineItem.isAttachmentRevised = 'T';
@@ -3309,6 +3352,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 break;
         }
         this.updateDiscrepancyText();
+        return responsePromise;
     }
 
     getLoginIdGridConfig () {

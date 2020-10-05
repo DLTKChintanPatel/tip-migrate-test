@@ -238,6 +238,29 @@
             </div>
         </div>
     </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="row container-fluid form-group form-group-sm">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DEFAULT_STANDARD_TEXT}}">{{vm.vari[0].DEFAULT_STANDARD_TEXT}}</legend>
+                        <div class="col-xs-12 col-md-4">
+                            <label>{{vm.vari[0].DISCREPANCY_DESCRIPTION}}</label>
+                            <input type="text" ng-disabled="vm.screenIsViewOnly" maxlength = "30" class="form-control" ng-model="vm.domain.ncType.discrepancyDesc" name="discrepancyDesc" ng-change="vm.dataModified();" autocomplete="off"
+                            ng-blur="vm.validateDiscrepancyDescOnBlur()";>
+                            <span ng-disabled="vm.screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px; left: calc(100% - 46px);"
+                                ng-click="vm.openDiscrepancyDescFindForm()"><i class="fa fa-ellipsis-v"/></span>
+                        </div>
+                        <div class="col-xs-12 col-md-4">
+                            <label>{{vm.vari[0].DISPOSITION_DESCRIPTION}}</label>
+                            <input type="text" ng-disabled="vm.screenIsViewOnly" maxlength = "30" class="form-control" ng-model="vm.domain.ncType.dispositionDesc" name="dispositionDesc" ng-change="vm.dataModified();" autocomplete="off"
+                            ng-blur="vm.validateDispositionDescOnBlur()">
+                            <span ng-disabled="vm.screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px;left: calc(100% - 46px);"
+                                ng-click="vm.openDispositionDescFindForm()"><i class="fa fa-ellipsis-v"/></span>
+                        </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- Warning Modal -->
@@ -253,3 +276,6 @@
         </div>
     </div>
 </div>
+
+<!-- Find Form -->
+<tipstddispositionfindform lang="vm.vari[0]" pagescope="vm"></tipstddispositionfindform>
