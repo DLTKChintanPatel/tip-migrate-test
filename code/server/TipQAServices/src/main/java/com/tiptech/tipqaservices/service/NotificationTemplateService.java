@@ -1,4 +1,4 @@
-// LINT_TAG C2A66941FE2D812E10A2B50CABFD2F2174A1ADEC3B8F0CB67110F0BAEA6A3AB1
+// LINT_TAG 2897EE2CF428CC52AF7690AAF82693BAA96851D4C9BD0074774824C60FD9834F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3400,7 +3400,8 @@ public class NotificationTemplateService {
                                           boolean isTaskAssignee, ApqTaskPlan taskPlanRecord) {
         Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        org.hibernate.Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -3414,6 +3415,8 @@ public class NotificationTemplateService {
                 tx.rollback();
             }
             e.printStackTrace();
+        } finally {
+            session.close();
         }
         return res;
     }
