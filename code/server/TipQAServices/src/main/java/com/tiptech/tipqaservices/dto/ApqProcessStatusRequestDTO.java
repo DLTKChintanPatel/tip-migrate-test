@@ -1,7 +1,10 @@
-// LINT_TAG 1A0F174150326F48389BCBE7637EE234B10AC65F43FC70F01F0318BA153ED122
+// LINT_TAG 302506ACD3C69B4B7FFD16E0B0445BBDF9BB7A761A6EDC90EA4CBD5E2DF3352D
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.ApqAppr;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+
+import java.util.List;
 
 public class ApqProcessStatusRequestDTO extends BaseRequestDTO {
     private long apqsn;
@@ -10,7 +13,9 @@ public class ApqProcessStatusRequestDTO extends BaseRequestDTO {
     private String reassignTo;
     private String reassignToCcLoginId;
     private String reassignCommentText;
-    private String reassignCommentAttachmentGrp;
+    private long reassignCommentAttachmentGrp;
+    private String approvalOrLoginId;
+    private List<ApqAppr> apqApprList; // not used in client side
 
     public long getApqsn() {
         return apqsn;
@@ -44,11 +49,11 @@ public class ApqProcessStatusRequestDTO extends BaseRequestDTO {
         this.reassignCommentText = reassignCommentText;
     }
 
-    public String getReassignCommentAttachmentGrp() {
+    public long getReassignCommentAttachmentGrp() {
         return reassignCommentAttachmentGrp;
     }
 
-    public void setReassignCommentAttachmentGrp(String reassignCommentAttachmentGrp) {
+    public void setReassignCommentAttachmentGrp(long reassignCommentAttachmentGrp) {
         this.reassignCommentAttachmentGrp = reassignCommentAttachmentGrp;
     }
 
@@ -66,5 +71,21 @@ public class ApqProcessStatusRequestDTO extends BaseRequestDTO {
 
     public void setReassignToCcLoginId(String reassignToCcLoginId) {
         this.reassignToCcLoginId = reassignToCcLoginId;
+    }
+
+    public String getApprovalOrLoginId() {
+        return approvalOrLoginId;
+    }
+
+    public void setApprovalOrLoginId(String approvalOrLoginId) {
+        this.approvalOrLoginId = approvalOrLoginId;
+    }
+
+    public List<ApqAppr> getApqApprList() {
+        return apqApprList;
+    }
+
+    public void setApqApprList(List<ApqAppr> apqApprList) {
+        this.apqApprList = apqApprList;
     }
 }

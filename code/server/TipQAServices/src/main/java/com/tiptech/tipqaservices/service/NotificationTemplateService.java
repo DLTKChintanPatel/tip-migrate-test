@@ -1,4 +1,4 @@
-// LINT_TAG 8C3DCF27B583605E6695360666D035EADFFF51C60F3BBC119A578B5527A38866
+// LINT_TAG 2897EE2CF428CC52AF7690AAF82693BAA96851D4C9BD0074774824C60FD9834F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -53,7 +53,7 @@ import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.EmailNotificationSuccessOrErrorMessageDTO;
@@ -3372,7 +3372,7 @@ public class NotificationTemplateService {
         org.hibernate.Session session = sessionFactory.getCurrentSession();
         if (!StringHelper.isNullorEmpty(toId)) {
             isEmailSent = writeEmailRecordForApq(session, apqRecord, templateDescription, comments,
-                    toId, null, true, false,
+                    toId, null, true,
                     isTaskAssignee, taskPlanRecord);
         } else {
             emailResponse.setSupervisorNotFound(true);
@@ -3390,21 +3390,33 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForApq(ApqRecord apqRecord, String templateDescription, String comments,
-                                          String toId, String ccLoginId, boolean escalation, boolean isProcessing,
+                                          String toId, String ccLoginId, boolean escalation,
                                           boolean isTaskAssignee, ApqTaskPlan taskPlanRecord) {
-        boolean res = false;
+        return writeEmailRecordForApqAndGetPrimaryLogins(apqRecord, templateDescription, comments, toId,
+                ccLoginId, escalation, isTaskAssignee, taskPlanRecord).getLeft();
+    }
+    public Pair<Boolean,Set<String>> writeEmailRecordForApqAndGetPrimaryLogins(ApqRecord apqRecord, String templateDescription, String comments,
+                                          String toId, String ccLoginId, boolean escalation,
+                                          boolean isTaskAssignee, ApqTaskPlan taskPlanRecord) {
+        Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
         Transaction tx = null;
-        try (org.hibernate.Session session = sessionFactory.openSession()) {
+        org.hibernate.Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = writeEmailRecordForApq(session, apqRecord, templateDescription, comments,
-                    toId, ccLoginId, escalation, isProcessing,
+            res = writeEmailRecordForApqAndGetPrimaryLogins(session, apqRecord, templateDescription, comments,
+                    toId, ccLoginId, escalation,
                     isTaskAssignee, taskPlanRecord);
 
             tx.commit();
         } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
             e.printStackTrace();
+        } finally {
+            session.close();
         }
         return res;
     }
@@ -3451,11 +3463,17 @@ public class NotificationTemplateService {
     }
 
     public boolean writeEmailRecordForApq(org.hibernate.Session session, ApqRecord apqRecord, String templateDescription, String comments,
-                                          String toId, String ccLoginId, boolean escalation, boolean isProcessing,
+                                          String toId, String ccLoginId, boolean escalation,
                                           boolean isTaskAssignee, ApqTaskPlan taskPlanRecord) throws Exception {
-        boolean result = false;
-        String taskAssignedTo = taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null;
+        return writeEmailRecordForApqAndGetPrimaryLogins(session, apqRecord, templateDescription, comments, toId,
+                ccLoginId, escalation, isTaskAssignee, taskPlanRecord).getLeft();
+    }
 
+    public Pair<Boolean,Set<String>> writeEmailRecordForApqAndGetPrimaryLogins(org.hibernate.Session session, ApqRecord apqRecord, String templateDescription, String comments,
+                                                                               String toId, String ccLoginId, boolean escalation, boolean isTaskAssignee, ApqTaskPlan taskPlanRecord) throws Exception {
+        boolean result;
+        String taskAssignedTo = taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null;
+        Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
         if (apqRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = escalation ? "Default APQ Escalation Template" : "Default APQ Notification Template";
@@ -3485,7 +3503,7 @@ public class NotificationTemplateService {
             String rtype = processRecipientIdForEmail(session, toId, apqRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.APQ, false);
             if ("U".equals(rtype) && escalation && !updateCCForEscalation(session, ccLogins, !isTaskAssignee ? apqRecord.getApqWhoResp() : taskAssignedTo,
                     toId, apqRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.APQ)) {
-                return true;
+                return response;
             }
 
             if (!toId.equals(apqRecord.getApqWhoResp()) && !escalation && !isTaskAssignee) {
@@ -3520,25 +3538,47 @@ public class NotificationTemplateService {
             result = sendApqEmail(session, notificationTemplate, templateDescription,
                     escalation, apqRecord, emailOptions, rtype,
                     comments, primaryLogins, ccLogins, emailByLogin, taskPlanRecord);
-
-            if (!escalation && isProcessing) {
-                GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
-                if (notificationTemplateDb != null) {
-                    BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
-                }
-                
-                subscriberNotificationTemplate.setSubject(PropertyUtil.getString("YOU_HAVE_SUBSCRIBED_TO_APQ_DOC_AND_STATUS_HAS_CHANGED"));
-                Set<String> subscriberLogins = new HashSet<>();
-                Map<String, String> subscriberEmailByLogin = new HashMap<>();
-                getApqSubscriptions(apqRecord.getApqsn(), apqRecord.getBusinessUnit(), subscriberLogins,
-                        subscriberEmailByLogin);
-                subscriberLogins.removeAll(primaryLogins);
-                subscriberLogins.remove(userLogin);
-                result &= sendApqEmail(session, subscriberNotificationTemplate, templateDescription, escalation, apqRecord,
-                        emailOptions, rtype, comments, subscriberLogins, new HashSet<>(), subscriberEmailByLogin, taskPlanRecord);
-            }
+            response = new Pair<>(result, primaryLogins);
         }
         session.flush();
+        return response;
+    }
+
+    public boolean sendApqSubscriptionEmailsWhileProcessing(ApqRecord apqRecord,
+                                                             String comments, String changedToStatus,
+                                                             Set<String> ignoreLoginIds) {
+        boolean result;
+        Transaction tx = null;
+        try(org.hibernate.Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(apqRecord.getBusinessUnit());
+            String templateDescription = "Default APQ Notification Template";
+            GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                    templateDescription, "APQ", businessUnitList);
+            if (notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
+            }
+
+            subscriberNotificationTemplate.setSubject("You have Subscribed to APQ Document " + apqRecord.getApqnumber() + " and the Status has Changed to " + changedToStatus);
+            Set<String> subscriberLogins = new HashSet<>();
+            Map<String, String> subscriberEmailByLogin = new HashMap<>();
+            getApqSubscriptions(apqRecord.getApqsn(), apqRecord.getBusinessUnit(), subscriberLogins,
+                    subscriberEmailByLogin);
+            if (ignoreLoginIds != null && !ignoreLoginIds.isEmpty()) {
+                subscriberLogins.removeAll(ignoreLoginIds);
+            }
+            result = sendApqEmail(session, subscriberNotificationTemplate, templateDescription, false, apqRecord,
+                    this.getEmailOptions(session, apqRecord.getBusinessUnit()), "U", comments, subscriberLogins,
+                    new HashSet<>(), subscriberEmailByLogin, null);
+            tx.commit();
+        } catch (Exception ex) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            result = false;
+        }
         return result;
     }
 
