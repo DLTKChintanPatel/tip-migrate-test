@@ -68,7 +68,7 @@
             </div>
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="false"
-                    ng-click="vm.resequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
+                    ng-click="vm.clickResequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
             </div>
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickComplete()"
@@ -95,6 +95,11 @@
                                     gridconfig="vm.apqTaskCodeGridConfig"
                                     results="vm.apqTaskCodeGridData">
                                 </tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <div id="apqTaskCodeText" dx-html-editor="vm.getEditorConfigTaskCodeText()"></div>
+                                <attachmentbar class="dropdown" settings="vm.apqTaskCodeAttachSettings">
+                                </attachmentbar>
                             </div>
                         </div>
                     </div>
@@ -133,6 +138,13 @@
                                     gridconfig="vm.taskPlanTemplateLowerGridConfig"
                                     results="vm.taskPlanTemplateLower">
                                 </tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <div contenteditable="false" class="form-control input-md"
+                                    style="overflow:auto;height:100px" readonly id="apqTaskTemplateText" readonly
+                                    ng-model="vm.apqTaskTemplateText" rows="4" cols="55"></div>
+                                <attachmentbar class="dropdown" settings="vm.apqTaskTemplateAttachSettings">
+                                </attachmentbar>
                             </div>
                         </div>
                     </div>

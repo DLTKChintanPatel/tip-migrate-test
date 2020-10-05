@@ -1,5 +1,5 @@
 
-// LINT_TAG AD1B4AE6D30473F91CE0BCE0E2D98038A8C6491A8478AB511C8ED2FE9C97B741
+// LINT_TAG CF670597C8B26F9264FAFD34C31C7435BBC71ED789AC0B83CB548F77C05404F0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9273,6 +9273,10 @@ class DataService {
 
     getApqTaskPlanList(params) {
         return this.doPut('apq/getApqTaskPlanList', params);
+    }
+
+    saveApqTaskPlans(params) {
+        return this.doPut('apq/saveApqTaskPlans', params);
     }
 
     static factory($q, $http, restService) {

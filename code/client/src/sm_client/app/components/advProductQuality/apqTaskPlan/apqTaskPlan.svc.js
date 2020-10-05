@@ -1,4 +1,4 @@
-// LINT_TAG F77D6971F9739757621F2C5B7D7C91076BCBF84A975B6BDC0F570115172FDF8E
+// LINT_TAG C95BF339A9498847919E6676C5697F5EF189D83E2943A7DCA450AB6E0CA3B3E3
 'use strict';
 
 class ApqTaskPlanService {
@@ -289,11 +289,19 @@ class ApqTaskPlanService {
     }
 
     getApqTaskCodeList(request) {
-        return this.dataService.getDmTaskCodeList(request).then(result => result.data); // TODO: end point is for testing
+        return this.dataService.getDmTaskCodeList(request).then(result => result.data);
     }
 
     getApqTaskPlanTemplateList(request) {
-        return this.dataService.getGTaskPlanTemplates(request).then(result => result.data); // TODO: end point is for testing
+        return this.dataService.getGTaskPlanTemplates(request).then(result => result.data);
+    }
+
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    saveApqTaskPlans(request) {
+        return this.dataService.saveApqTaskPlans(request).then(result => result.data);
     }
 
     getApqTaskPlanList ( request ) {
