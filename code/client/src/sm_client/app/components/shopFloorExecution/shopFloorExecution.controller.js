@@ -8220,7 +8220,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     initModals () {
-        $('#viewClockedTime').find('.modal-content').resizable({ "minWidth": 900, "handles": 'e' });
+        $('#viewClockedTime').find('.modal-content').resizable({ "minWidth": 900, "minHeight": 800, "handles": 'e' });
         $('#recordTraceabilityModal').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
     }
 
