@@ -1,4 +1,4 @@
-// LINT_TAG C9F2AF0C498739AF2538F59E3BAE2907ED4DB73AD6AB1680BE7402FDB9344862
+// LINT_TAG 5E1E0B08B282D86F48D40B78D77C29CE9BE5E00740CF40C0F0DD8DF179164962
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -333,15 +333,15 @@ public class AdvProductQualityController {
     }
 
     @RequestMapping(value = "apq/saveApprovalList", method = RequestMethod.PUT)
-    public BaseDTO saveApprovalList(@RequestBody ApqApprovalsListSaveRequestDTO request) {
-        BaseDTO response = null;
+    public ApqApprovalsListResponseDTO saveApprovalList(@RequestBody ApqApprovalsListSaveRequestDTO request) {
+        ApqApprovalsListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
                 response = advProductQualityService.saveApprovalList(request);
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
-            response = new BaseDTO();
+            response = new ApqApprovalsListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
