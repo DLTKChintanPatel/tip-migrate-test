@@ -800,7 +800,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     "planRevision":  this.specificInstructionRecord.planRevision,
                     "businessUnit":  this.userData.businessUnit
                 };
-                this.dataService.getOperationCodeByPlanAndOperation(params).then(result1 => result.data).then(data1 => {
+                this.dataService.getOperationCodeByPlanAndOperation(params).then(result1 => result1.data).then(data1 => {
                     if (data1.message) {
                         console.log(data1.message);
                     } else {
