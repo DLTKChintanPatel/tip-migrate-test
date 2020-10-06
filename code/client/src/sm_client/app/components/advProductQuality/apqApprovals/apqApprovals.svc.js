@@ -1,4 +1,4 @@
-// LINT_TAG 4F2CC4F51804C9CC2652FA5D80B8E58D179574E3C4862E22F790092BA68DD614
+// LINT_TAG 9AA7BFBFD3801258F0345209AD0FC01EE288736AABF98F6EB02DCDC88AC5FED0
 'use strict';
 
 class apqApprovalsService {
@@ -28,10 +28,6 @@ class apqApprovalsService {
 
     saveApprovalList(params) {
         return this.dataService.saveApprovalList(params).then(result => result.data);
-    }
-
-    processToNextStatus(params) {
-        return this.dataService.processToNextStatus(params).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {

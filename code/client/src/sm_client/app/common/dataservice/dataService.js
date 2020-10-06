@@ -1,5 +1,5 @@
 
-// LINT_TAG 21DA164B748C7B1928CBC62293B80301A2E0150987F7A6358445FA4ACC1066E6
+// LINT_TAG 73D7BCC795CB2A8F950C00421E02A166613D9C69480FF32BF7C7CEC6E1057F9B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9275,6 +9275,14 @@ class DataService {
         return this.doPut('subscription/deleteApqSubscriptionRelation', params);
     }
 
+    saveOrUpdateSrLetterDistribution(params) {
+        return this.doPut('SupplierPerformance/saveOrUpdateLetterDistribution', params);
+    }
+
+    getSrLetterDistributionList(params) {
+        return this.doPut('SupplierPerformance/getSrLetterDistributionList', params);
+    }
+
     getApqApprovalsList(params) {
         return this.doPut('apq/getApqApprovalsList', params);
     }
@@ -9289,6 +9297,10 @@ class DataService {
 
     saveApprovalList(params) {
         return this.doPut('apq/saveApprovalList', params);
+    }
+
+    processToNextAPQStatus(params) {
+        return this.doPut('apq/processToNextStatus', params);
     }
 
     static factory($q, $http, restService) {

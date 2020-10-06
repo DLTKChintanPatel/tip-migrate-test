@@ -1,5 +1,5 @@
 
-// LINT_TAG 42D74B28B0DE50FEB278AA1F6031C6E5EDBB407C4C9D68EF7E79217EF946E558
+// LINT_TAG 51AAD492C6C5774A9BBC5F1FE6F12E10CEFB022894D73BD5634D599B4924AD83
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -157,6 +157,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         this.dataObject.businessUnit = this.userData.businessUnit;
         this.dateModified = new Date();
         this.dataObject.dateModified = this.dateToFrmtDate(this.dateModified);
+        this.domain.taskPlanTemplateNameData = [];
     }
 
     updateTemplateDesc() {
@@ -189,6 +190,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                     this.disabledUpperDataField = true;
                     this.domain.disabledNavigationBar = false;
                     this.domain.templateNameDataEdited = false;
+                    this.domain.addNewTemplate = false;
                     let found = false;
                     for (let i = 0; i < this.domain.templateNameList.length; i++) {
                         let row = this.domain.templateNameList[i];
