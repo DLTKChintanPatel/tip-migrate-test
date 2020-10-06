@@ -195,8 +195,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
         attachmentUploadDTO.storeFile = "T";
         attachmentUploadDTO.storeDoc = "F";
+        attachmentUploadDTO.dmsn = 0;
+        attachmentUploadDTO.isDmTemplate = false;
         attachmentUploadDTO.businessUnit = thisScope.settings.businessUnit;
-        attachmentUploadDTO.dmsnBusinessUnit = thisScope.settings.businessUnit;
         attachmentUploadDTO.docViewed = "F";
         attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
 
