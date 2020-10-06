@@ -1,4 +1,4 @@
-// LINT_TAG 5E1E0B08B282D86F48D40B78D77C29CE9BE5E00740CF40C0F0DD8DF179164962
+// LINT_TAG 35DD31DE8947BC7D6AEE59826AA7B05FB4EC6091A5119CFE83A2B53CEEEF09F5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -32,6 +32,7 @@ import com.tiptech.tipqaservices.dto.ApqProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -306,6 +307,21 @@ public class AdvProductQualityController {
         try {
             if (req != null && req.validate()) {
                 response = advProductQualityService.reassignApqRecord(req);
+            }
+        } catch (Exception e) {
+            response = new ApqCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    @RequestMapping(value = "/apq/reverseApqRecord", method = RequestMethod.PUT)
+    public ApqCreateOrUpdateResponseDTO reverseApqRecord(@RequestBody ApqReverseRequestDTO req) {
+        ApqCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.reverseApqRecord(req);
             }
         } catch (Exception e) {
             response = new ApqCreateOrUpdateResponseDTO();
