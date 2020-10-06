@@ -1,4 +1,4 @@
-// LINT_TAG 9234DE0DE66DA8E769ED083A6B49F2A6DB3703C4AF70E1075B256F5645361695
+// LINT_TAG C53214362F845C4960B952DD1B49797E4104C0BC9FA80CDC7A38936F3B064BD9
 'use strict';
 
 class ReceivingInspectionService {
@@ -88,6 +88,10 @@ class ReceivingInspectionService {
 
     validateInspectionCompleteForInventoryList (params) {
         return this.dataService.validateInspectionCompleteForInventoryList(params).then(result => result.data);
+    }
+
+    getRiPwAdmin (params) {
+        return this.dataService.getRiPwAdmin(params).then(result => result.data);
     }
 
     getPurchasingDetailsColumns(lang) {

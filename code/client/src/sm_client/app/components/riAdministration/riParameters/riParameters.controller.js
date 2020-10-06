@@ -1,4 +1,4 @@
-// LINT_TAG 2FB1E6FB50B7AE822355F8484AC377FF5E5B01FA9D66DFAD6A7D6E1892FE9E8F
+// LINT_TAG A894DF3F7C8DE970BC592DB9A8230927DB765FBD449DFB1075881941A53A96A7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -18,6 +18,10 @@ class RiParametersController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+
+        if (!this.domain.riPwadmin) {
+            this.getRiPwadmin();
         }
 
         if (!this.$state.previousState.name.includes("app.riparameters")) {
@@ -359,7 +363,8 @@ class RiParametersController extends ComponentController {
             "toolNumbersEntered":        'N',
             "alwDtEntOnLot":             'F',
             "enableRiCriteriaImport":    'F',
-            "autoCritExpInstr":          'F'
+            "autoCritExpInstr":          'F',
+            "reqApprPriorComplete":      'F',
         };
         return defaultValue;
     }
@@ -421,6 +426,21 @@ class RiParametersController extends ComponentController {
                 }
             } else {
                 res('');
+            }
+        });
+    }
+
+    getRiPwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.riParametersService.getRiPwAdmin(params).then(data => {
+            if (data.message) {
+                let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.riPwadmin = data.riPwadmin;
             }
         });
     }

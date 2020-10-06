@@ -65,6 +65,45 @@
                     </div>
                 </div>
            </div>
+           <div class="row">
+                <div class="col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].REVIEW_APPROVAL}}</legend>
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="equal-margin has-feedback" ng-hide="vm.domain.modifiedRiIdentRec.riRecord.riApproved == 'T'">
+                                    <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.riPwadmin.alwApproveInsp != 'T'" ng-click="vm.markRiApproved()"> {{vm.vari[0].MARK_AS_APPROVED}} </button>
+                                </div>
+                                <div class="equal-margin has-feedback" ng-hide="vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T'">
+                                    <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.riPwadmin.alwApproveInsp != 'T'" ng-click="vm.markRiApproved()"> {{vm.vari[0].MARK_AS_UNAPPROVED}} </button>
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="equal-margin has-feedback">
+                                    <input type="checkbox" ng-disabled="true" ng-readonly="true"
+                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.riApproved"/>
+                                    {{vm.vari[0].INSPECTION_APPROVED}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="equal-margin has-feedback">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVED_BY}}">{{vm.vari[0].APPROVED_BY}}</label>
+                                    <input type="text" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.approvedBy" readonly name="none" autocomplete="off"/>
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.drilldownApprovedBy()"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="equal-margin has-feedback">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_APPROVED}}">{{vm.vari[0].DATE_APPROVED}}</label>
+                                    <input type="text" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dateApproved" readonly name="none" autocomplete="off"/>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
         </div>
     </div>
     <div class="row" style="margin-top:5px; margin-bottom:5px;">
@@ -74,8 +113,8 @@
             <button type="button" class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-click="vm.viewAuditTrail()"> {{vm.vari[0].AUDIT_TRAIL}} </button>
             <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="vm.getInspStatus() != 'C' && vm.domain.riSetup.allowLblPrintingStarted != 'T'" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || vm.domain.riSetup.labelSn == 0">{{vm.vari[0].PRINT_LABEL}}</button>
             <button type="button" class="btn btn-primary" ng-disabled="!vm.allowGenerateNc() || vm.fieldReadOnly" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly" ng-click="vm.applyAndComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly" ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || (vm.domain.riSetup.reqApprPriorComplete == 'T' && vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" ng-click="vm.applyAndComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || (vm.domain.riSetup.reqApprPriorComplete == 'T' && vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button>
             <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}" ng-click="vm.openRIAssociatedSubTierModal()" ng-disabled="vm.disableAddToSupplier() || vm.fieldReadOnly">{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}</button>
         </div>

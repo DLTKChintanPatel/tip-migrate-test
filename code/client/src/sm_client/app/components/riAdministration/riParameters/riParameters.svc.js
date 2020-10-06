@@ -1,4 +1,4 @@
-// LINT_TAG D781AB62973017A9639B893A7B76A044F6508606ACB95CC53ECACC37C82B9BB
+// LINT_TAG D5BEE4E18C2FEC3351D19D17D0DC7FD3215C09EB7D459DB09684DFC23F342FF2
 'use strict';
 
 class RiParametersService {
@@ -20,6 +20,10 @@ class RiParametersService {
 
     createRevision(params) {
         return this.dataService.saveRiSetup(params).then(result => result.data);
+    }
+
+    getRiPwAdmin(params) {
+        return this.dataService.getRiPwAdmin(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
