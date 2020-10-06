@@ -1,4 +1,4 @@
-// LINT_TAG 4A5BF1F4290B0DE610769075E32FD6A226541E44AB1F3E2248306925ECD375BB
+// LINT_TAG 3053B1C14269564F29A8D2AFB8A420C237482F5D68B57347E5C8ECB33C0541F0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -35,7 +35,6 @@ import com.tiptech.tipqadatamodel.dto.ApqVoidDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -1080,9 +1079,10 @@ public class AdvProductQualityService extends BaseDAO {
         return response;
     }
 
-    public BaseDTO saveApprovalList(ApqApprovalsListSaveRequestDTO request) {
-        BaseDTO response = new BaseDTO();
+    public ApqApprovalsListResponseDTO saveApprovalList(ApqApprovalsListSaveRequestDTO request) {
+        ApqApprovalsListResponseDTO response = new ApqApprovalsListResponseDTO();
         advProductQualityDAO.saveOrUpdateObjects(request.getApqApprList());
+        response.setApqApprList(advProductQualityDAO.getApqApprovalsList(request.getApqsn()));
         return response;
     }
 
@@ -1135,6 +1135,7 @@ public class AdvProductQualityService extends BaseDAO {
         if (request.getAttachGrp() != null) {
             apqRecord.setAttachGrpAppr(request.getAttachGrp());
         }
+        apqRecord.setDateModified(dateUtils.getCurrentDBDate());
         apqRecord.setRevision(apqRecord.getRevision() + 1);
         apqRecord.setWhoModified(userInfo.getLoginId());
         advProductQualityDAO.updateApqRecord(apqRecord);

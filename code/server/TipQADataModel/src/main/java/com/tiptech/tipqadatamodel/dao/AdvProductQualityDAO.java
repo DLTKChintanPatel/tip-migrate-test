@@ -1,4 +1,4 @@
-// LINT_TAG 79D7AF441B8D5176751C26A9A567024DBB0B4D0DA969762164DDED1F1201EF66
+// LINT_TAG C6EE341297F5DD44E590FED58A0AEAA1E46F2EB9147C51E6BDA17CA5DB6DA9EA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
@@ -617,8 +617,8 @@ public class AdvProductQualityDAO extends BaseDAO {
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if(onlyOpen) {
-            queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "approvalStatus", null));
-            queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "datetimeAppr", null));
+            queryConditionList.add(new QueryCondition(ConditionType.NULL, "approvalStatus", null));
+            queryConditionList.add(new QueryCondition(ConditionType.NULL, "datetimeAppr", null));
         }
         return queryList(ApqAppr.class, queryConditionList, session);
     }
