@@ -2643,7 +2643,9 @@ public class ManufacturingPlanService {
         if(oldExt != null) {
             BeanUtils.copyProperties(oldExt, operation, "GOperationPk");
         }
-        operation.setPlanningApprovalType(plan.getPlanningApprovalType());
+        if(plan != null) {
+            operation.setPlanningApprovalType(plan.getPlanningApprovalType());
+        }
         response.setgOperation(operation);
         return response;
     }
