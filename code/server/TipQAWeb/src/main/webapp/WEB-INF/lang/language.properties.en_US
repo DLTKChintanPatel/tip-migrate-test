@@ -9896,6 +9896,10 @@ THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_APPROVAL_AS_RISK_ASSESSMENT_LEVEL_I
 THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_CLOSURE_AS_ONE_OR_MORE_OPEN_APPROVALS_EXIST = This Document cannot be processed to Waiting Closure as one or more open approvals exist
 THIS_DOCUMENT_CANNOT_BE_PROCESSED_FROM_THE_CURRENT_STATUS = This Document cannot be processed from the current status
 THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_APQP_DOCUMENT_COMPLETE_IS_NOT_CHECKED = This Document cannot be closed as APQP Document Complete is not checked
+REQUIRE_APPROVAL_OF_AN_INSPECTION_PRIOR_TO_COMPLETION = Require Approval of an Inspection Prior to Completion
+INSPECTION_APPROVED = Inspection Approved
+ALLOW_USER_TO_APPROVE_AN_INSPECTION = Allow User to Approve an Inspection
+RECORD_REQUIRES_APPROVAL = The Linked Inspection cannot be completed as Approval is Required
 AN_INACTIVE_APPROVAL_REJECTION_REASON_RECORD_EXISTS = An inactive Approval Rejection Reason record exists. Please re-enter or reactivate the Approval Rejection Reason
 THIS_APPROVAL_HAS_ALREADY_BEEN_MARKED = This approval has already been marked
 THIS_USER_IS_NOT_VALID = This user is not valid

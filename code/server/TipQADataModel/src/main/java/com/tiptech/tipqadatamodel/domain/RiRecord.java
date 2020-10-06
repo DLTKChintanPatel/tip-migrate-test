@@ -1,4 +1,4 @@
-// LINT_TAG 53C25E4921ABDC755A946C94196F43BF0E6C6EE75F0A924B5C706EE634BA8DC7
+// LINT_TAG 271755231B8F1F35404F052995EFDA40D98FB6916ECA803A72036C70BE0A623D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -157,12 +157,40 @@ public class RiRecord  extends DomainBase implements Cloneable {
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateSourceInspDue;
+     private String approvedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateApproved;
+    private String riApproved;
 
     public RiRecord() {
         super();
         this.isSerialized = "F";
     }
 
+    public String getRiApproved() {
+        return riApproved;
+    }
+
+    public void setRiApproved(String riApproved) {
+        this.riApproved = riApproved;
+    }
+
+    public String getApprovedBy() {
+        return approvedBy;
+    }
+
+    public void setApprovedBy(String approvedBy) {
+        this.approvedBy = approvedBy;
+    }
+
+    public Date getDateApproved() {
+        return dateApproved;
+    }
+
+    public void setDateApproved(Date dateApproved) {
+        this.dateApproved = dateApproved;
+    }
 
     public long getRiRecordPk() {
         return this.riRecordPk;

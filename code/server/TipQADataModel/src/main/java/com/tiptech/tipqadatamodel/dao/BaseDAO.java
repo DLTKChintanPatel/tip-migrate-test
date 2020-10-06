@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import org.apache.commons.collections4.ListUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -226,6 +228,17 @@ public class BaseDAO {
             default:
                 return null;
         }
+    }
+
+    public String getInClause(String property, List<?> values) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" ( \n");
+        for (List<?> chunkList: ListUtils.partition(values, 999)) {
+            sql.append(" "+ property +" IN (" + StringUtils.join(chunkList, ",") + ") OR \n");
+        }
+        sql.append(" 1 = 2 \n");   //We need this to handle the OR for last statement in above for loop
+        sql.append(" ) \n");
+        return sql.toString();
     }
 
     public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions) {

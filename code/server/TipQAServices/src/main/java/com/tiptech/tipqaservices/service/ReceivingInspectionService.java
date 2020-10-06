@@ -1,4 +1,4 @@
-// LINT_TAG DE798210C22BDACBEF8079827D2F0988BE7F4E0102E810FC04C4F8007E15796F
+// LINT_TAG 86C21D9F5B94C072FD7F81B8E99628B9E847D3E14F9CE59E10400EDB02EB523
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -95,6 +95,7 @@ import com.tiptech.tipqadatamodel.domain.RiNumResult;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPriority;
 import com.tiptech.tipqadatamodel.domain.RiPriorityByInspDTO;
+import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiReceiverClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
@@ -146,6 +147,8 @@ import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
+import com.tiptech.tipqadatamodel.dto.RiPwadminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
@@ -5233,6 +5236,13 @@ public class ReceivingInspectionService {
 //            }
         }
 
+        if("T".equals(riSetup.getReqApprPriorComplete()) && (isNullorEmpty(riRecord.getRiApproved()) || "F".equals(riRecord.getRiApproved()))) {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(false);
+            resultPair.setMessage("RECORD_REQUIRES_APPROVAL");
+            addThisFailure(fails, resultPair, ValidationType.Validation, "reqApprPriorComplete", acceptedWarnings);
+        }
+
         return fails;
     }
 
@@ -5321,6 +5331,19 @@ public class ReceivingInspectionService {
 
         //Save riRecord
         Date now = dateUtils.getCurrentDBDate();
+
+        //mark approved
+        if(req.isApprovalToggle()) {
+            if(isNullorEmpty(riRecord.getRiApproved()) || "F".equals(riRecord.getRiApproved())) {
+                riRecord.setApprovedBy(userInfo.getLoginId());
+                riRecord.setDateApproved(now);
+                riRecord.setRiApproved("T");
+            } else {
+                riRecord.setApprovedBy(null);
+                riRecord.setDateApproved(null);
+                riRecord.setRiApproved("F");
+            }
+        }
 
         //dont close if validation error but continue save so qty gets updated
         if(req.isCompleteInspection() && isNullorEmpty(response.getMessage())) {
@@ -5924,6 +5947,9 @@ public class ReceivingInspectionService {
             riRecord.setPurchDetailViewed("F");
             riRecord.setHasInspectorAttach("F");
             riRecord.setWhoModified(userInfo.getLoginId());
+            riRecord.setApprovedBy(null);
+            riRecord.setDateApproved(null);
+            riRecord.setRiApproved("F");
             if(!isNullorEmpty(riRecord.getTraceFromHost())){
                 if(riRecord.getTraceFromHost().contains("SERIAL") && riRecord.getTraceFromHost().contains("LOT")){
                     riRecord.setIsSerialized("T");
@@ -8665,6 +8691,9 @@ public class ReceivingInspectionService {
         riRecord.setDateCompleted(now);
         riRecord.setDateInsp(now);
         riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        riRecord.setApprovedBy("system");
+        riRecord.setRiApproved("T");
+        riRecord.setDateApproved(now);
         receivingDAO.saveRiRecord(session, riRecord);
         this.peformOpearionsToSkipRI(riRecord, riRecord.getBusinessUnit(), oldRiRecord);
         return true;
@@ -8888,6 +8917,16 @@ public class ReceivingInspectionService {
             recList.add(riRecord);
         }
 
+        return response;
+    }
+
+    public RiPwadminResponseDTO getPwAdmin(RiPwadminRequestDTO req) throws Exception{
+
+        List<RiPwadmin> riPwadmins = receivingDAO.getRiPwadmin(req.getLoginId(), req.getBusinessUnit());
+        RiPwadmin riPwadmin = new RiPwadmin();
+        riPwadmin = PropertyHelper.consolidateSecurityProperties(riPwadmins, RiPwadmin.class);
+        RiPwadminResponseDTO response = new RiPwadminResponseDTO();
+        response.setRiPwadmin(riPwadmin);
         return response;
     }
 
