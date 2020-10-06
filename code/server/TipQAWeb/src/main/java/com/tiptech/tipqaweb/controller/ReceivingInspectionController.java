@@ -1,4 +1,4 @@
-// LINT_TAG 8DDB45D563761A33A3AEA1F75382178C8D334BCFA21B3CA7CD955FA91A5413B8
+// LINT_TAG D1886AD4FD804BEFDBE9856EE495D31C4CB09A4654B16060F39BBB6CCBC7B97A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPwadminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
@@ -1290,6 +1292,23 @@ public class ReceivingInspectionController {
             logger.error("Exception Occured : " + e.getMessage(), e);
             String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             response = new RiMassReassignResponseDTO();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/pwAdmin", method = RequestMethod.PUT)
+    public RiPwadminResponseDTO pwAdmin (@RequestBody RiPwadminRequestDTO req ) {
+        RiPwadminResponseDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = receivingInspectionService.getPwAdmin(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response = new RiPwadminResponseDTO();
             response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

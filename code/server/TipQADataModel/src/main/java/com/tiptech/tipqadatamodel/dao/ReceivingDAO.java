@@ -1,4 +1,4 @@
-// LINT_TAG B3E8435105EF6ACACAC8681A2216AA19AE31C382CF15612E2485EFF99D294681
+// LINT_TAG FFBE1CC4431FED17A1CDB90090EB6B9A470A6063C50455A8547D5D02A6DF1D95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.RiNumCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPriority;
 import com.tiptech.tipqadatamodel.domain.RiPriorityByInspDTO;
+import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
@@ -3648,5 +3649,25 @@ public class ReceivingDAO extends BaseDAO {
             response.add(riPriority);
         }
         return response;
+    }
+
+    @Transactional
+    public List<RiPwadmin> getRiPwadmin(String loginId, String businessUnit) {
+
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("select * from RI_PWADMIN where BUSINESS_UNIT = :BUSINESS_UNIT and SECURITY_GROUP in ");
+        sql.append(" (select SECURITY_GROUP from AC_ID_SECGRP_REL where LOGINID = :LOGINID and BUSINESS_UNIT = :BUSINESS_UNIT)");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(RiPwadmin.class);
+
+        query.setParameter("LOGINID", loginId);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+
+        List<RiPwadmin> pwadmins = query.list();
+
+        return pwadmins;
     }
 }
