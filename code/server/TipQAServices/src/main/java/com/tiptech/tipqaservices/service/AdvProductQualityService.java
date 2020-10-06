@@ -1,4 +1,4 @@
-// LINT_TAG 397C04385464519EC587B492B626C368CB190C74BAC0DB605FFEA22925AC6732
+// LINT_TAG FAA1D0C1C59F92F3D568C61463D9B56576BE27D012F8F86CC03684F70CB56C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -987,6 +987,8 @@ public class AdvProductQualityService extends BaseDAO {
 
         List<ApqTaskPlan> responseTaskPlanList = new ArrayList<>();
         boolean priorTaskCompleted = true;  // for 1st row all prior task are completed
+        ApqTaskPlan priorTaskPlan = new ApqTaskPlan();
+        priorTaskPlan.setTaskComplete("T"); // for 1st row all prior task are completed
         for (ApqTaskPlanDTO taskPlanFromReq : apqTaskPlans) {
             boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
             boolean canSave = false;
@@ -996,7 +998,7 @@ public class AdvProductQualityService extends BaseDAO {
             if (isNew) {
                 canSave = true;
 
-                updateTaskPlan(taskPlanFromReq, taskPlanToSave, apqType, req.getLoginId());
+                updateTaskPlan(taskPlanFromReq, taskPlanToSave, apqType, req.getLoginId(), priorTaskPlan);
                 updateTaskPlanMemoText(taskPlanFromReq);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
@@ -1004,7 +1006,7 @@ public class AdvProductQualityService extends BaseDAO {
                 ApqTaskPlan taskPlanOrig = apqTaskPlansFromDB.get(taskPlanFromReq.getIndex());
                 BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
 
-                updateTaskPlan(taskPlanFromReq, taskPlanOrig, apqType, req.getLoginId());
+                updateTaskPlan(taskPlanFromReq, taskPlanOrig, apqType, req.getLoginId(), priorTaskPlan);
                 updateTaskPlanMemoText(taskPlanFromReq);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
@@ -1035,6 +1037,7 @@ public class AdvProductQualityService extends BaseDAO {
             }
 
             priorTaskCompleted = taskComplete;
+            priorTaskPlan = priorTaskCompleted ? taskPlanToSave : new ApqTaskPlan();
             responseTaskPlanList.add(taskPlanToSave);
         }
 
@@ -1042,7 +1045,7 @@ public class AdvProductQualityService extends BaseDAO {
         return response;
     }
 
-    private void updateTaskPlan(ApqTaskPlanDTO taskPlanFromReq, ApqTaskPlan taskPlanOrig, ApqTypeHist apqType, String loginId) {
+    private void updateTaskPlan(ApqTaskPlanDTO taskPlanFromReq, ApqTaskPlan taskPlanOrig, ApqTypeHist apqType, String loginId, ApqTaskPlan priorTaskPlan) {
         Date dateToday = dateUtils.getCurrentDBDate();
 
         // Clear escalation fields on clear of assignedTo field
@@ -1084,6 +1087,14 @@ public class AdvProductQualityService extends BaseDAO {
                 Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
                 taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, apqType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
+        }
+
+        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskCompleting()) && taskPlanFromReq.getDaysRequired() == 10) {
+            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), 10, taskPlanFromReq.getBusinessUnit()));
+            if (apqType.getEscNotifyWp() != null) {
+                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), apqType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+            }
+            taskPlanFromReq.setScheduledStartDate(dateToday);
         }
     }
 

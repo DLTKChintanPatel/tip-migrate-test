@@ -9905,4 +9905,5 @@ PERCENT_COMPLETE=% Complete
 SCHEDULED_START_DATE=Scheduled Start Date
 YOU_ARE_ABOUT_TO_RESEQUENCE_TASK_PLAN_DO_YOU_WISH_TO_CONTINUE = Warning: You are about to Resequence the entire Task Plan. Do you wish to continue?
 A_RISK_ASSESSMENT_EVALUATION_REQUIRED_FOR_THIS_TASK_CODE = A Risk Assessment Evaluation is required for this Task Code
+DELETING_TASK_PLAN_WILL_ALSO_DELETE_ASSOCIATED_RISK_ASSESSMENT_DO_YOU_WISH_TO_CONTINUE = Deleting a Task Plan row will also delete the associated Risk Assessment. Do you wish to continue?
 
