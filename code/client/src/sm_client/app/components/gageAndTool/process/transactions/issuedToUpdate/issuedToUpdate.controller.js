@@ -475,7 +475,7 @@ class issuedToUpdateController extends ComponentController {
         editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.queryData.commentsOutText',
-            "readOnly": this.viewOnly,
+            "readOnly": 'vm.viewOnly',
             "disabled": 'false'
         };
         return editorConfig;
