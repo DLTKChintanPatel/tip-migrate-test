@@ -1,4 +1,4 @@
-// LINT_TAG E934EF53E64AE62A742C9FA20113DF84B7805072CC3443705AD1BC4B3444A0B3
+// LINT_TAG 4A5BF1F4290B0DE610769075E32FD6A226541E44AB1F3E2248306925ECD375BB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -60,6 +60,7 @@ import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -1038,6 +1039,40 @@ public class AdvProductQualityService extends BaseDAO {
         }
     }
 
+    @Transactional
+    public ApqCreateOrUpdateResponseDTO reassignApqRecord(ReassignApqRequestDTO req) throws Exception {
+        ApqCreateOrUpdateResponseDTO response = new ApqCreateOrUpdateResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), req.getBusinessUnit(), ApqPwadmin.class);
+        if("T".equals(apqPwAdmin.getAlwReassign())) {
+            ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(session, req.getApqsn(), req.getBusinessUnit());
+            ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(session, apqRecord.getApqType(), apqRecord.getTypeRev(), buList);
+            if("T".equals(typeHist.getReasCmntPrmpt()) && isNullorEmpty(req.getReassignCommentText())) {
+                response.setMessage("PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING");
+            } else {
+                Date currentDate = dateUtils.getCurrentDBDate();
+                apqRecord.setWhoModified(userInfo.getLoginId());
+                apqRecord.setDateModified(currentDate);
+                apqRecord.setRevision(apqRecord.getRevision() + 1);
+
+                List<ApqAppr> apqApprList = advProductQualityDAO.getApprovalsForApqRecord(session, apqRecord.getApqsn(), apqRecord.getBusinessUnit(), false);
+                populateReassignFieldsAndSendEmail(apqRecord, typeHist, req.getNewApqWhoResp(), req.getCcLoginId(),
+                        req.getReassignCommentText(), true, false, apqApprList);
+                advProductQualityDAO.updateApqRecord(session, apqRecord);
+                updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), apqRecord.getApqStatus(),
+                        apqRecord.getApqStatus(), req.getReassignCommentText(), 0L);
+                session.flush();
+
+                response.setApqData(getApqDataForApqRecord(session, apqRecord, typeHist, buList));
+                response.setApqListRow(getApqListResultDTOForApqsn(session, apqRecord, req.getConditions(), apqRecord.getBusinessUnit(), buList));
+            }
+        } else {
+            response.setMessage("NOT_AUTHORIZED");
+        }
+        return response;
+    }
+
     public ApqApprovalsListResponseDTO getApqApprovalsList(ApqApprovalsListRequestDTO request) {
         ApqApprovalsListResponseDTO response = new ApqApprovalsListResponseDTO();
         List<ApqAppr> approvalsList = advProductQualityDAO.getApqApprovalsList(request.getApqsn());
@@ -1106,4 +1141,5 @@ public class AdvProductQualityService extends BaseDAO {
         response.setApqRecord(apqRecord);
         return response;
     }
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9D7BD9B2E351DBD4BB3E6EEE5E62CF46275D15F906EB4DD6F7DC4A656F0A83C5
+// LINT_TAG C9F2AF0C498739AF2538F59E3BAE2907ED4DB73AD6AB1680BE7402FDB9344862
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -32,6 +32,7 @@ import com.tiptech.tipqaservices.dto.ApqProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityReportService;
@@ -290,6 +291,21 @@ public class AdvProductQualityController {
         try {
             if (req != null && req.validate()) {
                 response = advProductQualityService.processToNextStatus(req);
+            }
+        } catch (Exception e) {
+            response = new ApqCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    @RequestMapping(value = "/apq/reassignApqRecord", method = RequestMethod.PUT)
+    public ApqCreateOrUpdateResponseDTO reassignApqRecord(@RequestBody ReassignApqRequestDTO req) {
+        ApqCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.reassignApqRecord(req);
             }
         } catch (Exception e) {
             response = new ApqCreateOrUpdateResponseDTO();

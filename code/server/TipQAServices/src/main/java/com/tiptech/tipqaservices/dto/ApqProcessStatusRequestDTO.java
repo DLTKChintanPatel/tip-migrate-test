@@ -1,4 +1,4 @@
-// LINT_TAG 302506ACD3C69B4B7FFD16E0B0445BBDF9BB7A761A6EDC90EA4CBD5E2DF3352D
+// LINT_TAG 23AD6F222855F813FB1079FABEE27E4FFA51D59EF4D5E6AA80FA644EFE349E6D
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
@@ -87,5 +87,16 @@ public class ApqProcessStatusRequestDTO extends BaseRequestDTO {
 
     public void setApqApprList(List<ApqAppr> apqApprList) {
         this.apqApprList = apqApprList;
+    }
+
+    @Override
+    public boolean validate() throws Exception {
+        super.validate();
+        if (this.getApqsn() == 0L ) {
+            String message = "Request expects a value for the following : \nReceived the values :\nApqsn : " + getApqsn();
+            throw new IllegalArgumentException(message);
+        }
+
+        return true;
     }
 }
