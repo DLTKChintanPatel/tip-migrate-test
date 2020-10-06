@@ -1,4 +1,4 @@
-// LINT_TAG 61F5A82BFB7AF6BB1C60B785739E367A97461EE5A228BAD49FCBF4ACE958BEA2
+// LINT_TAG 68B6BD215B4B1AE4ED4C5F7C64CCEFAAB00D39E0C6E91593F13A639833427F00
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,7 +91,8 @@ public class PartGroupService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<IpPgrpToCrit> existingCriteria = criteriaDAO.getIpPgrpToCritList(request.getPartGroup(), request.getCriteriaCode(), request.getWarehouse(), businessUnitList);
-        if((request.isIsNew() && existingCriteria.size() > 0 )
+        if((request.isIsNew() && existingCriteria.size() > 0
+                && "A".equals(existingCriteria.get(0).getrStatus()))
                 || existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
                 || existingCriteria.size() > 1 ){
             response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
@@ -120,7 +121,9 @@ public class PartGroupService {
         BeanUtils.copyProperties(request, ipPgrpToCrit);
         ipPgrpToCrit.setCritCode(request.getCriteriaCode());
         long ipPgrpToCritPk = 0L;
-        if(!request.isIsNew()){
+
+        if(!request.isIsNew() || (request.isIsNew() && existingCriteria.size() > 0
+                && "I".equals(existingCriteria.get(0).getrStatus()))) {
             ipPgrpToCritPk = existingCriteria.get(0).getIpPgrpToCritPk();
             ipPgrpToCrit.setIpPgrpToCritPk(ipPgrpToCritPk);
         }

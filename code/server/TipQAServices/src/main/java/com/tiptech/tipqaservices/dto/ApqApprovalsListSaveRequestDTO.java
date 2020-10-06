@@ -1,4 +1,4 @@
-// LINT_TAG 1BAAD7427782FA57C3182AB22B4471436DD5B7A2990FEF6D88EAB156B8FC2800
+// LINT_TAG B14CFBE110C3CF237668953293E29390AFF9BB7EE5C266A0F559B36D8CC8D881
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
@@ -7,7 +7,16 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import java.util.List;
 
 public class ApqApprovalsListSaveRequestDTO extends BaseRequestDTO {
+    private long apqsn;
     private List<ApqAppr> apqApprList;
+
+    public long getApqsn() {
+        return apqsn;
+    }
+
+    public void setApqsn(long apqsn) {
+        this.apqsn = apqsn;
+    }
 
     public List<ApqAppr> getApqApprList() {
         return apqApprList;

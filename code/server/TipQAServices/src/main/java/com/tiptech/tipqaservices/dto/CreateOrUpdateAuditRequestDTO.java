@@ -1,4 +1,4 @@
-// LINT_TAG BEF2B040CE38053C35E0CE2243824C6FBFF0746F2CFD2C25EF74991E0BC1E28B
+// LINT_TAG A7650A6B886076CE0EB68D7F5EBAFC92926221680DDFD4CBA1B851E4F4432223
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class CreateOrUpdateAuditRequestDTO extends BaseDTO{
     private List<AmAuditToPn> amAuditToPnList;
     private List<AmAuditToPgrp> amAuditToPartGrp;
     private List<AmAuditToProc> amAuditToProcessCode;
+    private boolean userAcceptedAllWarnings;
     
     // For Preview response
     private List<CriteriaDetailsResponseDTO> criteriaDetailsResponseListDTO;
@@ -102,7 +103,15 @@ public class CreateOrUpdateAuditRequestDTO extends BaseDTO{
     public void setCriteriaDetailsResponseListDTO(List<CriteriaDetailsResponseDTO> criteriaDetailsResponseListDTO) {
         this.criteriaDetailsResponseListDTO = criteriaDetailsResponseListDTO;
     }
-    
+
+    public boolean isUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
