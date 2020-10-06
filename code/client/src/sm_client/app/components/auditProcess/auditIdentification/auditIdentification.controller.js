@@ -1573,23 +1573,19 @@ class AuditIdentificationController extends AuditProcessController {
             this.auditIdentificationData.amRecord.isAuditViewOnly = this.domain.auditIdentificationTabParams.isAuditViewOnly;
 
             let params = {
-                "amRecord":             this.auditIdentificationData.amRecord,
-                "isAuditUpdating":      !isAuditCreating,
-                "isAuditCreating":      isAuditCreating,
-                "amAuditToCommList":    amAuditToCommList,
-                "amAuditToPnList":      amAuditToPnList,
-                "amAuditToPartGrp":     amAuditToPartGrp,
-                "amAuditToProcessCode": amAuditToProcessCode
+                "amRecord":                this.auditIdentificationData.amRecord,
+                "isAuditUpdating":         !isAuditCreating,
+                "isAuditCreating":         isAuditCreating,
+                "amAuditToCommList":       amAuditToCommList,
+                "amAuditToPnList":         amAuditToPnList,
+                "amAuditToPartGrp":        amAuditToPartGrp,
+                "amAuditToProcessCode":    amAuditToProcessCode,
+                "userAcceptedAllWarnings": this.userAcceptedAllWarnings
             };
             //Only scheduledDate is editable in the screen so we will not worry about other dates
             this.auditIdentificationService.createOrUpdateAudit(params).then(data =>{
                 if (data.message) {
-                    if (data.message.indexOf("exception") >= 0) {
-                        this.warningMessage = data.message;
-                    } else {
-                        this.warningMessage = this.vari[0][data.message];
-                    }
-                    angular.element('#warningMess').modal('show');
+                    this.handleValidationErrors(data.message);
                 } else {
                     if (this.auditIdentificationData.amRecord.amsn) {
                         this.auditIdentificationData = data.auditIdentificationData;
@@ -2783,6 +2779,89 @@ class AuditIdentificationController extends AuditProcessController {
                 showInfoDrilldown(this, caption, params);
             }, 0);
         }
+    }
+
+    handleValidationErrors(message) {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.warningMessage = message;
+            angular.element('#warningMess').modal('show');
+        } else {
+            this.warningMessage = '';
+            this.focusId = "";
+            this.validData = true;
+            this.savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let str = "";
+            let errorMsg = "";
+
+            for (let i = 0; i < errors.length; i++) {
+                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
+                    this.validData = false;
+
+                    let element = Object.values(this.lookUpUIElementById).find(record => record.displayLabelID === errors[i].fieldName);
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById[element.id].displayLabelID]) + '\n';
+                    if (this.focusId == "") {
+                        this.focusId = errors[i].fieldName;
+                    }
+                } else {
+                    this.savedDataWarningMsgs.push(errors[i].fieldName);
+                }
+            }
+
+            if (!this.validData) {
+                // If there are Errors, user cannot continue.
+                this.savedDataWarningMsgs = [];
+                this.warningMessage = errorMsg;
+                angular.element('#warningMess').modal('show');
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.savedDataWarningMsgs != []) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    showNextWarningMessage() {
+        if (this.savedDataWarningMsgs.length) {
+            let key = this.savedDataWarningMsgs[0];
+            this.focusId = key;
+            this.warningMessage = this.vari[0].YES_NO_VARIABLE;
+            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][key]);
+            angular.element('#warningMessYesNoAmIdent').modal('show');
+            return false;
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.clickSaveIdentification();
+            return true;
+        }
+    }
+
+    IsJsonString(str) {
+        try {
+            JSON.parse(str);
+        } catch (e) {
+            return false;
+        }
+        return true;
+    }
+
+    clickWarningYes() {
+        let index = this.savedDataWarningMsgs.indexOf(this.focusId);
+        if (index > -1) {
+            this.savedDataWarningMsgs.splice(index, 1);
+        }
+
+        angular.element('#warningMessYesNoAmIdent').modal('hide');
+        this.showNextWarningMessage();
+    }
+
+    clickWarningNo() {
+        angular.element('#warningMessYesNoAmIdent').modal('hide');
+        this.doFocus();
     }
 }
 
