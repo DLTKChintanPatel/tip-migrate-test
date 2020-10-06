@@ -36,28 +36,28 @@ BEGIN
 		  END;
 
 		  BEGIN
-			Execute Immediate 'ALTER TABLE RI_SETUP ADD REQ_APPR_PRIOR_COMPLETE nvarchar(1)';
+			Execute Immediate 'ALTER TABLE RI_SETUP ADD REQ_APPR_PRIOR_COMPLETE VARCHAR2(1 CHAR)';
 		  EXCEPTION
 			WHEN column_exists THEN
 			  NULL;
 		  END;
 		  
 		  BEGIN
-            Execute Immediate 'ALTER TABLE RI_RECORD ADD APPROVED_BY nvarchar(8)';
+            Execute Immediate 'ALTER TABLE RI_RECORD ADD APPROVED_BY VARCHAR2(8 CHAR)';
           EXCEPTION
             WHEN column_exists THEN
               NULL;
           END;
 		  
 		  BEGIN
-            Execute Immediate 'ALTER TABLE RI_RECORD ADD RI_APPROVED nvarchar(1)';
+            Execute Immediate 'ALTER TABLE RI_RECORD ADD RI_APPROVED VARCHAR2(1 CHAR)';
           EXCEPTION
             WHEN column_exists THEN
               NULL;
           END;
 		  
 		  BEGIN
-            Execute Immediate 'ALTER TABLE RI_RECORD ADD DATE_APPROVED date';
+            Execute Immediate 'ALTER TABLE RI_RECORD ADD DATE_APPROVED DATE';
           EXCEPTION
             WHEN column_exists THEN
               NULL;
