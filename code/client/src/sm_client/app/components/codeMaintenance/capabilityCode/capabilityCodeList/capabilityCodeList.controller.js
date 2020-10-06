@@ -1,4 +1,4 @@
-// LINT_TAG 74549A440479DBD55D1354FE52E19066B8E590A1471C0AB4DF3F19DDDA5F806F
+// LINT_TAG 850AD9359371C361BB1605C9A37CC3B9092BDD89D67D10B91D3C3A94B24E90B9
 'use strict';
 import $log from 'hlog';
 import CapabilityCodeController from '../capabilityCode.controller';
@@ -18,6 +18,7 @@ class CapabilityCodeListController extends CapabilityCodeController {
         this.domain = capabilitycodedomain;
 
         this.gridListContainer = 'gridListContainer';
+        this.gridListGenericName = 'gridListGenericName';
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -48,8 +49,15 @@ class CapabilityCodeListController extends CapabilityCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let dataGrid = e.component;
+            self.domain.originalGridData = dataGrid.getVisibleRows().map(row => row.data);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
@@ -63,8 +71,11 @@ class CapabilityCodeListController extends CapabilityCodeController {
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
@@ -76,6 +87,10 @@ class CapabilityCodeListController extends CapabilityCodeController {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }
