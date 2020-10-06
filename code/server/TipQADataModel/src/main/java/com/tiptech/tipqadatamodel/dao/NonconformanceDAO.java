@@ -3252,7 +3252,7 @@ public class NonconformanceDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Nonconform.class);
         Disjunction disjunction = Restrictions.disjunction();
-        for (List<?> chunkList: ListUtils.partition(ncsn, 1000)) {
+        for (List<?> chunkList: ListUtils.partition(ncsn, 999)) {
             disjunction.add(Restrictions.in("ncsn", chunkList));
         }
         cr.add(disjunction);

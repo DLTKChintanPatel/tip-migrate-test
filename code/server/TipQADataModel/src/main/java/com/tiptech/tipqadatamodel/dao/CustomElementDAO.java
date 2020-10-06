@@ -30,6 +30,8 @@ import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.collections4.ListUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -51,8 +53,11 @@ import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -730,14 +735,13 @@ public class CustomElementDAO extends BaseDAO {
                     "      ON A.MODULE_FK = B.MODULE_FK "+
                     "      AND A.MODULE_NAME = B.MODULE_NAME\n" +
                     "      AND A.REVISION < B.REVISION\n" +
-                    "WHERE B.REVISION is NULL AND \n"+
-                    "       A.MODULE_FK IN (:moduleFk) \n"+
-                    "       AND A.MODULE_NAME = :moduleName ");
+                    "WHERE B.REVISION is NULL AND \n");
+        sql.append(getInClause("A.MODULE_FK", moduleFk));
+        sql.append(" AND A.MODULE_NAME = :moduleName ");
             
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GUiCustomRecords.class);
         query.setParameter("moduleName", moduleName);
-        query.setParameterList("moduleFk", moduleFk);
         List<GUiCustomRecords> customRecords = query.list();
         return customRecords;
     }
