@@ -1,4 +1,4 @@
-// LINT_TAG AAF7A8B7680E9B9DCF82A13C0B67ACAC3AA9B57A6A52A2113FF27C70EBB87CD6
+// LINT_TAG B8A3CFE388A7A71DB63D3FA505731863900A462E5B38833AC62F82980A0CA37C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -22,8 +24,6 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
-import com.tiptech.tipqadatamodel.dao.ProgramDAO;
-import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
@@ -60,8 +60,6 @@ import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
-import com.tiptech.tipqadatamodel.domain.GProgramCode;
-import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
@@ -190,9 +188,11 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UpdateBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidateFieldsResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidationResponse;
+import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -247,10 +247,7 @@ public class AuditService {
     
     @Autowired
     private CaTypeDAO caTypeDAO;
-        
-    @Autowired
-    private ProjectDAO projectDAO;
-    
+
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
     
@@ -310,10 +307,7 @@ public class AuditService {
     
     @Autowired
     private NextDateInRange nextDateInRange;
-    
-    @Autowired
-    private ProgramDAO programDAO;
-    
+
     @Autowired
     private QueryService queryService;
     
@@ -352,6 +346,9 @@ public class AuditService {
 
     @Autowired
     private AttachmentsService attachmentsService;
+
+    @Autowired
+    private ValidationService validationService;
 
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         return getAuditIdentification(req, false);
@@ -523,8 +520,9 @@ public class AuditService {
                 BeanUtils.copyProperties(request.getAmRecord(), amRecord, PropertyHelper.getNullPropertyNames(request.getAmRecord()));
                 List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
                 AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
-                ValidateFieldsResponseDTO validationResp = this.isValidated(amRecord, amType, businessUnits);
-                if(validationResp.isValid()){
+                String  validationResp = this.isValidated(amRecord, amType, businessUnits, req.isUserAcceptedAllWarnings());
+
+                if(validationResp.isEmpty()){
                     if(amRecordPk != 0){
                         amRecord.setAmRecordPk(amRecordPk);
                     }
@@ -571,7 +569,8 @@ public class AuditService {
                     request.setAuditIdentificationData(identificationData);
                     request.getAuditIdentificationData().getAmRecord().setIsAuditViewOnly(req.getAmRecord().isIsAuditViewOnly());
                 }else{
-                    req.setMessage(validationResp.getMessage());
+                    req.setMessage(validationResp);
+                    req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 }
             }
         }else{
@@ -582,35 +581,41 @@ public class AuditService {
         return req;
     }
     
-    private ValidateFieldsResponseDTO isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits){
-        boolean isValid = true;
-        //validate project  
-        ValidateFieldsResponseDTO response = new ValidateFieldsResponseDTO();
-        if(("V").equals(amType.getProjectValidate()) && isValid){
-            GProject project = projectDAO.getContractByProject(amRecord.getProject(), businessUnits);
-            if(project == null){
-                isValid = false;
-                response.setMessage("INVALID_PROJECT");
-            }
+    private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException {
+        ResultAndMessage resultPair;
+        List<ValidationResponse> fails = new ArrayList<>();
+        String businessUnit = amRecord.getBusinessUnit();
+        ValidationType validation = ValidationType.Off;
+
+        validation = ValidationType.fromString(amType.getProgramValidate());
+        resultPair = validationService.validateProgram(amRecord.getProgramCode(), businessUnit, validation, "F", "", "F", amRecord.getProject());
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("PROGRAM_CODE", validation.getText(), amRecord.getProgramCode()));
         }
-        //validate customer
-        if(("V").equals(amType.getCustomerValidate()) && isValid){
-            GCustomer customer = customerDAO.getCustomerRecord(amRecord.getCustomerNumber(), businessUnits);
-            if(customer == null){
-                isValid = false;
-                response.setMessage("INVALID_CUSTOMER");
-            }
+
+        validation = ValidationType.fromString(amType.getCustomerValidate());
+        resultPair = validationService.validateCustomer(amRecord.getCustomerNumber(), businessUnits, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("CUSTOMER_NAME", validation.getText(), amRecord.getProgramCode()));
         }
-        //validate program code
-        if(("V").equals(amType.getProgramValidate()) && isValid){
-            GProgramCode program = programDAO.getProgram(amRecord.getProgramCode(), businessUnits);
-            if(program == null){
-                isValid = false;
-                response.setMessage("INVALID_PROGRAM_CODE");
-            }
+
+        validation = ValidationType.fromString(amType.getProjectValidate());
+        resultPair = validationService.validateProject(amRecord.getProject(), businessUnit, validation, "F", amRecord.getProgramCode());
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("PROJECT", validation.getText(), amRecord.getProgramCode()));
         }
-        response.setValid(isValid);
-        return response;
+
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
+    }
+
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+        boolean fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+        return fail;
     }
     
     private void initializeAuditRecord(CreateOrUpdateAuditRequestDTO request, AmRecord amRecord){
