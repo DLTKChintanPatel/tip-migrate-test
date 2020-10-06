@@ -1,4 +1,4 @@
-// LINT_TAG 38B285598B2FB2DF7E98D6AC139850E5A655BB999D06E562BCDC6E41EE351764
+// LINT_TAG 37FA5B4C07A714380F0B25B674DC97B27C3D0F72736ECB051720D131EA35707D
 
 'use strict';
 import $log from 'hlog';
@@ -1316,7 +1316,7 @@ class ItemMasterController extends ComponentController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'recevingOpportunityCount',
+                "dataField": 'receivingOpportunityCount',
                 "caption":   lang.RECEIVING_OPPORUNITY_COUNT
             },
             {
