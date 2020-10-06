@@ -1,5 +1,5 @@
 
-// LINT_TAG 67A10ECF0240C8C8448B571A9AA0510EDF4377915B3935E3646C17A0F4810788
+// LINT_TAG CBE6654D5117EB7D8F7CAB71295723BDD9B5088A4944B9FFB5070A8C8631F62A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9285,6 +9285,10 @@ class DataService {
 
     saveApprovalList(params) {
         return this.doPut('apq/saveApprovalList', params);
+    }
+
+    processToNextAPQStatus(params) {
+        return this.doPut('apq/processToNextStatus', params);
     }
 
     static factory($q, $http, restService) {

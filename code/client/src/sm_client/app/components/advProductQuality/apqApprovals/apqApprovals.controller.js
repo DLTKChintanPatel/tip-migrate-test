@@ -1,4 +1,4 @@
-// LINT_TAG CF7B57BD05F84FA0E8457C5B66CC566F0899EED29A06B87A2E1A247AA5A127D6
+// LINT_TAG F59E05D8D1C3514EFCEBDCDC6F59BE5F40BD6E26CD62E3CEE80FD669791F765C
 'use strict';
 
 import $log from 'hlog';
@@ -26,11 +26,11 @@ class ApqApprovalsController extends AdvProductQualityController {
         this.apqData = this.domain.getApqData();
         this.apqRecord = this.domain.getApqRecord();
         this.apqPwadmin = this.domain.apqPwadmin;
-        this.currentRevision = this.apqRecord.apqRev;
+        this.currentRevision = this.apqRecord ? this.apqRecord.apqRev : "";
         this.apqData.descriptionText = "";
         this.addApprovalGrp = false;
         this.apqApprovalsGridData = [];
-        this.apqType = this.apqData.apqType;
+        this.apqType = this.apqData ? this.apqData.apqType : null;
         this.isStatusViewOnly = false;
         this.apqApprovalsGridConfig = this.getApprovalsGridConfig();
 
@@ -410,40 +410,6 @@ class ApqApprovalsController extends AdvProductQualityController {
         }
     }
 
-    processToNextStatus() {
-        // TODO:
-        // - Add warning message
-        // - add broadcast on function when process button is clicked or check if we need to
-        if (this.apqApprovalsGridData.some(item => item.datetimeAppr == null)) {
-            this.showMessageBox("", this.enus.MESSAGE_DIALOG_BOX.OK);
-            return;
-        }
-        this.locakApq(this.apqRecord.apqsn);
-        let params = {
-            "apqsn": this.apqRecord.apqsn,
-            // "conditions":
-            // "reassignApqRecord":
-            // "reassignTo":
-            // "reassignToCcLoginId":
-            // "reassignCommentText":
-            // "reassignCommentAttachmentGrp":
-        };
-        this.apqApprovalsService.processToNextStatus(params).then(data => {
-            if (data.message) {
-                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.unlockApq(this.apqRecord.apqsn);
-                });
-            } else {
-                this.unlockApq(this.apqRecord.apqsn);
-                this.apqData = data.apqData;
-                this.domain.setSelectedListRow(this.apqData.apqRecord);
-                this.domain.currentGridResults[this.domain.currentApqRecordIndex] = this.apqData.apqRecord;
-                // this.$state.go('app.advproductquality.apqfollowup');
-                this.domain.setHeaderInfo(this.apqData.apqRecord);
-            }
-        });
-    }
-
     getApprovalsGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.apqApprovalsService.getApprovalsGridColumns(this.vari[0], this.scope, this.$compile);
@@ -491,7 +457,7 @@ class ApqApprovalsController extends AdvProductQualityController {
         $gridElement.find('.myRow').draggable({
             "cursor": "move",
             "helper": 'clone',
-            "start":  (event, ui) => {
+            "start":  function (event, ui) {
                 let $originalRow = $(this),
                     $clonedRow = ui.helper;
                 let $originalRowCells = $originalRow.children(),
@@ -531,11 +497,15 @@ class ApqApprovalsController extends AdvProductQualityController {
 
     saveSortedApprovals() {
         let params = {
-            "apqApprList": this.apqApprovalsGridData
+            "apqsn":        this.apqRecord.apqsn,
+            "apqApprList":  this.apqApprovalsGridData,
+            "businessUnit": this.userData.businessUnit
         };
         this.apqApprovalsService.saveApprovalList(params).then(data => {
             if (data.messsage) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.apqApprovalsGridData = data.apqApprList;
             }
         });
     }

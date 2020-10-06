@@ -1,4 +1,4 @@
-// LINT_TAG 22BBD1CDE269C26001D0072585158CE271735B983257DF5950AB45F0ADB13AFD
+// LINT_TAG 65D0E1E1649D9ABD968D18685802A921F39C9EF26698215E6BBEBAEA10865031
 'use strict';
 
 class AdvProductQualityService {
@@ -41,6 +41,10 @@ class AdvProductQualityService {
         };
 
         return this.dataService.getApqTypesToCreate(params).then(result => result.data);
+    }
+
+    processToNextStatus(params) {
+        return this.dataService.processToNextAPQStatus(params).then(result => result.data);
     }
 
     getApqTypeListGridColumns(lang) {
