@@ -1,4 +1,4 @@
-// LINT_TAG 432287403463FC1631540BE1CAF190E7CEE87E5442AF2D81745214244C79DF61
+// LINT_TAG FF1F46AAAB054A795D9B9DCF7FCEEEB622ADBFAEFBA02FC90968D9B5F316665
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3271,7 +3271,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmSRMonthlyLetter35'),
                                         "name":       lang.LETTER_DISTRIBUTION,
-                                        "url":        "app.suppliermanagement.letterdistribution",
+                                        "url":        "app.suppliermanagement.letterdistribution.letterdistributionquery",
                                         "parentName": "app.suppliermanagement.letterdistribution",
                                         "accessType": this.userData && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ? this.userData.menuAccessMap.SRfrmSRMonthlyLetter35.accessType : "N"
                                     },

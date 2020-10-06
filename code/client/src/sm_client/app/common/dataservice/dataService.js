@@ -1,5 +1,5 @@
 
-// LINT_TAG CBE6654D5117EB7D8F7CAB71295723BDD9B5088A4944B9FFB5070A8C8631F62A
+// LINT_TAG 73D7BCC795CB2A8F950C00421E02A166613D9C69480FF32BF7C7CEC6E1057F9B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9269,6 +9269,14 @@ class DataService {
 
     deleteApqSubscriptionRelation(params) {
         return this.doPut('subscription/deleteApqSubscriptionRelation', params);
+    }
+
+    saveOrUpdateSrLetterDistribution(params) {
+        return this.doPut('SupplierPerformance/saveOrUpdateLetterDistribution', params);
+    }
+
+    getSrLetterDistributionList(params) {
+        return this.doPut('SupplierPerformance/getSrLetterDistributionList', params);
     }
 
     getApqApprovalsList(params) {

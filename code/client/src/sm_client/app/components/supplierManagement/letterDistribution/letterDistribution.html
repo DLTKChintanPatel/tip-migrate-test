@@ -1,277 +1,49 @@
-<div class="page-bar">
-    <ul class="page-breadcrumb">
-        <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
-            <i class="fa fa-circle"></i>
-        </li>
-        <li>
-            <a ui-sref="app.suppliermanagement.letterdistribution">{{vm.vari[0].LETTER_DISTRIBUTION}}</a>
-        </li>
-    </ul>
-</div>
-<h4 class="page-title">
-    <div class="col-sm-9">
-        <i class="glyphicon glyphicon-envelope"></i> {{vm.vari[0].LETTER_DISTRIBUTION}}
-    </div>
-    <div class="col-sm-3">
-        <button class="btn" title="Send" ng-click="vm.send()" ng-disabled="vm.isLetterDisViewOnly || !vm.useSupplier"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-        <!-- <button class="btn" title="Preview" ng-click="vm.preview()"  ng-disabled="vm.isLetterDisViewOnly"><i class="glyphicon glyphicon-file noMargin"></i></button> -->
-        <button class="btn" title="Download" ng-click="vm.downloadFile()" ng-disabled="vm.isLetterDisViewOnly"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-        <button class="btn" title="Clear" ng-click="vm.clear()" ng-disabled="vm.isLetterDisViewOnly"><i class="glyphicon glyphicon-erase noMargin"></i></button>
-    </div>
-</h4>
-<div>
-    <div class="col-sm-12" id='Rating_Month_Year_Selection'>
-        <div class="col-sm-6">
-            <div class="col-sm-4">
-                <label ng-focus="vm.helpModalListener(vm.vari[0].RATING_MONTH, 'Rating_Month_GB', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:0')" >{{vm.vari[0].RATING_MONTH}}</label>
-            </div>
-            <div class="col-sm-4">
-                <label for='year' >{{vm.vari[0].YEAR}}</label>
-                <input type="text" validate-number class="form-control input-sm" id="year" placeholder="" ng-model="vm.year"  ng-disabled="vm.isLetterDisViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].YEAR, 'Year', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:1')">
-            </div>
-            <div class="col-sm-4">
-                <label for='month' >{{vm.vari[0].MONTH}}</label>
-                <select type="text" class="form-control input-sm" id="month" ng-model="vm.month"  ng-disabled="vm.isLetterDisViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].MONTH, 'Month', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:2')">
-                    <option value='1' >01-Jan</option>
-                    <option value='2' >02-Feb</option>
-                    <option value='3' >03-Mar</option>
-                    <option value='4' >04-Apr</option>
-                    <option value='5' >05-May</option>
-                    <option value='6' >06-Jun</option>
-                    <option value='7' >07-Jul</option>
-                    <option value='8' >08-Aug</option>
-                    <option value='9' >09-Sep</option>
-                    <option value='10'>10-Oct</option>
-                    <option value='11'>11-Nov</option>
-                    <option value='12'>12-Dec</option>
-                </select>
-            </div>
-            <div class="col-sm-12">
-                <label>
-                    <input type="checkbox" id="limitRating" placeholder="" ng-model="vm.limitRating"  ng-disabled="vm.isLetterDisViewOnly"
-                    ng-focus="vm.helpModalListener(vm.vari[0].LIMIT_RATING_PERIOD_TO, 'LIMIT_RATING_PERIOD_TO', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:3')">
-                    {{vm.vari[0].LIMIT_RATING_PERIOD_TO}}
-                </label>
-            </div>
-            <div class="col-sm-12">
-                <label>
-                    <input type="checkbox" id="includeMonth"  ng-model="vm.includeMonth"  ng-disabled="vm.isLetterDisViewOnly"
-                    ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_MONTHS_NO_SUPPLIER, 'INCLUDE_MONTHS_NO_SUPPLIER', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:4')">
-                    {{vm.vari[0].INCLUDE_MONTHS_NO_SUPPLIER}}
-                </label>
-            </div>
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vm.vari[0].LETTER_DISTRIBUTION}}</h4>
         </div>
-        <div class="col-sm-6">
-            <div class="col-sm-12">
-                <label>
-                    <input type="checkbox" id="useSupplier"  ng-model="vm.useSupplier"  ng-disabled="vm.isLetterDisViewOnly"
-                    ng-focus="vm.helpModalListener(vm.vari[0].USE_SUPPLIER_REPORT_SETUP, 'USE_SUPPLIER_REPORT_SETUP', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:5')">
-                    {{vm.vari[0].USE_SUPPLIER_REPORT_SETUP}}
-                </label>
-            </div>
-            <div class="col-sm-12">
-                <div class="col-sm-4">
-                    <label for="setupType" >{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.setupType" ng-options="temp.configName for temp in vm.letterSetupTypeList"  ng-disabled="vm.isLetterDisViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:6')"></select>
-                </div>
-            </div>
-            <!-- Alway display graphic image if exist-->
-            <!-- <div class="col-sm-12">
-                <label>
-                    {{vm.vari[0].INCLUDE_GRAPHIC_IMAGE}}
-                    <input type="checkbox" id="includeGraphic" ng-model="vm.includeGraphic"  ng-disabled="vm.isLetterDisViewOnly">  
-                </label>
-            </div> -->
-            <div class="col-sm-12">
-                <div class="col-sm-4">
-                    <label>{{vm.vari[0].REPORT_OPTION}}</label>
-                </div>
-                <div class="col-sm-4">
-                    <label >
-                        <input type="radio" name='repOption' id="supplierLevel" value="supplier" checked="checked"  ng-model="vm.reportOption"  ng-disabled="vm.isLetterDisViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_LEVEL, 'Report_Option', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:7')">  
-                        {{vm.vari[0].SUPPLIER_LEVEL}}
-                    </label>
-                </div>
-                <div class="col-sm-4">
-                    <label >
-                        <input type="radio" name='repOption' id="siteCodeLevel" value='siteCode' ng-model="vm.reportOption"  ng-disabled="vm.isLetterDisViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE_LEVEL, 'Report_Option', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:8')">  
-                        {{vm.vari[0].SITE_CODE_LEVEL}}
-                    </label>
-                </div>
+        <div class="col-md-8 col-sm-8">
+            <div class="pull-right">
+                
+                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
 
-            </div>
-        </div>
-    </div>
-    <div class="col-sm-12" id='Midlde_Secion_with_MRP_STATUS'>
-        <div class="col-sm-12">
-            <div class="col-sm-2">
-                <label for="supplier" style="float:right" >{{vm.vari[0].SUPPLIER}}</label>
-            </div>
-            <div class="col-sm-4">
-                <input type="text" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier"  ng-disabled="vm.isLetterDisViewOnly" ng-blur="vm.updateSiteCode()" name="supplier" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:9')"><span ng-click="vm.openAmSupplierFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
-            </div>
-            <div class="col-sm-2" ng-if="vm.reportOption == 'siteCode'">
-                <label for="siteCode" style="float:right" >{{vm.vari[0].SITE_CODE}}</label>
-            </div>
-            <div class="col-sm-4" ng-if="vm.reportOption == 'siteCode'">
-                <select type="text" class="form-control input-sm" id="siteCode" ng-model="vm.siteCode" ng-options="item for item in vm.siteCodeList"  ng-disabled="vm.isLetterDisViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:10')"></select>
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="col-sm-2">
-                <label for="supplierType" style="float:right" >{{vm.vari[0].SUPPLIER_TYPE}}</label>
-            </div>
-            <div class="col-sm-4">
-                <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.supplierType" ng-options="item as item.vendorTypeDesc for item in vm.supplierTypeList"  ng-disabled="vm.isLetterDisViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:11')"></select>
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="col-sm-2">
-                <label for="printGroup" style="float:right">{{vm.vari[0].PRINT_GROUP}}</label>
-            </div>
-            <div class="col-sm-1">
-                <input type="text" class="form-control input-sm" id="printGroup" placeholder="" ng-model="vm.printGroup"  ng-disabled="vm.isLetterDisViewOnly" name="printGroup" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].PRINT_GROUP, 'PRINT_GROUP', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:12')">
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="col-sm-2">
-                <label for="mrpStatus" style="float:right" >{{vm.vari[0].SM_MRP_STATUS}}</label>
-            </div>
-            <div class="col-sm-1">
-                <select type="text" class="form-control input-sm" id='mrpStatus' ng-model="vm.mrpStatus" ng-options="temp for temp in vm.mrpStatusList"  ng-disabled="vm.isLetterDisViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].SM_MRP_STATUS, 'MRP_Status', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:13')"></select>
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="col-sm-2">
-                <label for="srCategory" style="float:right" >{{vm.vari[0].SM_SR_CATEGORY}}</label>
-            </div>
-            <div class="col-sm-4">
-                <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.srCategory" ng-options="item as item.srCategory for item in vm.srCategoryList"  ng-disabled="vm.isLetterDisViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:14')"></select>
-            </div>
-        </div>
-    </div>
-    <div class="col-sm-12" id='Quality_Delivery_Overall_FILTERS'>
-            <div class="col-sm-12">&nbsp;</div>
-        <div class="col-sm-12  text-center">
-            <div class="col-sm-12">
-                {{vm.vari[0].END_YEAR_MONTH_PER_THRESHOLD}}
-            </div>
-        </div>
-        <div class="col-sm-12 text-center">
-            <div class="col-sm-4">
-                {{vm.vari[0].QUALITY}}
-            </div>
-            <div class="col-sm-4">
-                {{vm.vari[0].DELIVERY}}
-            </div>
-            <div class="col-sm-4">
-                {{vm.vari[0].OVERALL}}
-            </div>
-        </div>
-        <div class="col-sm-12" style="white-space:nowrap">
-            <div class="col-sm-1">
-                <label for="qualOneMonth" >{{vm.vari[0].ONE_MONTH}}</label>
-            </div>
-            <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="qualOneMonth" placeholder="" ng-model="vm.qualOneMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualOneMonth)" name="qualOneMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ONE_MONTH, 'Month_Quality', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:15')">
-            </div>
-            <div class="col-sm-1">
-                <label for="delOneMonth">{{vm.vari[0].ONE_MONTH}}</label>
-            </div>
-            <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delOneMonth" placeholder="" ng-model="vm.delOneMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delOneMonth)" name="delOneMonth" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].ONE_MONTH, 'DELIVERY_1_MONTH', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:16')">
-            </div>
-            <div class="col-sm-1">
-                <label for="overallOneMonth" >{{vm.vari[0].ONE_MONTH}}</label>
-            </div>
-            <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="overallOneMonth" placeholder="" ng-model="vm.overallOneMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallOneMonth)" name="overallOneMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ONE_MONTH, 'Month_Overall', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:17')">
-            </div>
-        </div>
-        <div class="col-sm-12" style="white-space:nowrap">
-            <div class="col-sm-1">
-                <label for="qualThreeMonth" >{{vm.vari[0].THREE_MONTH}}</label>
-            </div>
-            <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="qualThreeMonth" placeholder="" ng-model="vm.qualThreeMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualThreeMonth)" name="qualThreeMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].THREE_MONTH, 'Month_Quality', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:18')">
-            </div>
-            <div class="col-sm-1">
-                <label for="delThreeMonth">{{vm.vari[0].THREE_MONTH}}</label>
-            </div>
-            <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delThreeMonth" placeholder="" ng-model="vm.delThreeMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delThreeMonth)" name="delThreeMonth" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].ONE_MONTH, 'DELIVERY_3_MONTH', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:19')">
-            </div>
-            <div class="col-sm-1">
-                <label for="overallThreeMonth" >{{vm.vari[0].THREE_MONTH}}</label>
-            </div>
-            <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="overallThreeMonth" placeholder="" ng-model="vm.overallThreeMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallThreeMonth)" name="overallThreeMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].THREE_MONTH, 'Month_Overall', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:20')">
-            </div>
-        </div>
-        <div class="col-sm-12" style="white-space:nowrap">
-            <div class="col-sm-1">
-                <label for="qualSixMonth" >{{vm.vari[0].SIX_MONTH}}</label>
-            </div>
-            <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="qualSixMonth" placeholder="" ng-model="vm.qualSixMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualSixMonth)" name="qualSixMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SIX_MONTH, 'Month_Quality', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:21')">
-            </div>
-            <div class="col-sm-1">
-                <label for="delSixMonth">{{vm.vari[0].SIX_MONTH}}</label>
-            </div>
-            <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delSixMonth" placeholder="" ng-model="vm.delSixMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delSixMonth)" name="delSixMonth" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].ONE_MONTH, 'DELIVERY_6_MONTH', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:22')">
-            </div>
-            <div class="col-sm-1">
-                <label for="overallSixMonth" >{{vm.vari[0].SIX_MONTH}}</label>
-            </div>
-            <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="overallSixMonth" placeholder="" ng-model="vm.overallSixMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallSixMonth)" name="overallSixMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SIX_MONTH, 'Month_Overall', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:23')">
-            </div>
-        </div>
-        <div class="col-sm-12" style="white-space:nowrap">
-            <div class="col-sm-1">
-                <label for="qualTwelveMonth" >{{vm.vari[0].TWELVE_MONTH}}</label>
-            </div>
-            <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="qualTwelveMonth" placeholder="" ng-model="vm.qualTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualTwelveMonth)" name="qualTwelveMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TWELVE_MONTH, 'Month_Quality', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:24')">
-            </div>
-            <div class="col-sm-1">
-                <label for="delTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
-            </div>
-            <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delTwelveMonth" placeholder="" ng-model="vm.delTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delTwelveMonth)" name="delTwelveMonth" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].ONE_MONTH, 'DELIVERY_12_MONTH', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:25')">
-            </div>
-            <div class="col-sm-1">
-                <label for="overallTwelveMonth" >{{vm.vari[0].TWELVE_MONTH}}</label>
-            </div>
-            <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="overallTwelveMonth" placeholder="" ng-model="vm.overallTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallTwelveMonth)" name="overallTwelveMonth" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TWELVE_MONTH, 'Month_Overall', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:26')">
+                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.readOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.createNewLetterDistribution()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.readOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                
+                <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.readOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.readOnly || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                
+                <button class="btn btn-primary" title="Reactivate" ng-disabled=" vm.domain.readOnly || vm.domain.currentSelectedRecord.rStatus != 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.queryData.active" ng-click="vm.reactivateSelectedRecord()"> {{ vm.vari[0].REACTIVATE }} </i></button>              
             </div>
         </div>
     </div>
 </div>
-
-<!-- Supplier Find Form -->
-<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
-
-<!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
-            </div>
-        </div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-label" ui-sref="app.suppliermanagement.letterdistribution.letterdistributionquery" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].QUERY}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-label" ui-sref="app.suppliermanagement.letterdistribution.letterdistributionlist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].LIST}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].LETTER_DISTRIBUTION}}" class="inner_tab wrap-label" ui-sref="app.suppliermanagement.letterdistribution.letterdistributionformview" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].LETTER_DISTRIBUTION}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
     </div>
 </div>
