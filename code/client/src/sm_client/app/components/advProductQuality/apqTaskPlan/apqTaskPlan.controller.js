@@ -1,4 +1,4 @@
-// LINT_TAG 6D2EFAAF7602AAC3DFD37F0A9A7173AB3190C15EAC2780E136F33E40A8DF9F25
+// LINT_TAG 676F62284222DDCFC49EEB1BEFADE3CE690F79475EA7B8481473A6784060A051
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -45,6 +45,12 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.taskPlanTemplateUpper = [];
         this.taskPlanTemplateLower = [];
         this.gridCanEdit = !this.isScreenReadOnly() && this.apqRecord.apqStatus === "WP";
+        this.isScreenViewOnly = !this.gridCanEdit;
+
+        if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+            this.lockApq(this.apqRecord.apqsn);
+            this.subscribeApqRecord();
+        }
 
         this.taskDescriptionComment = {
             "id":            "taTask",
@@ -169,10 +175,6 @@ class ApqTaskPlanController extends AdvProductQualityController {
 
         gridConfig.onRowUpdated = ( e ) =>{
             $log.info( 'onRowUpdated', e );
-            // check if locking done
-            // if (this.domain.lockedSn != this.apqRecord.apqsn) {
-            //     super.lockCa(this.apqRecord.apqsn);
-            // }
         };
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
@@ -210,6 +212,15 @@ class ApqTaskPlanController extends AdvProductQualityController {
     }
 
     // APQ Task Plan Grid Section
+
+    clickDelete() {
+        this.showMessageBox('DELETING_TASK_PLAN_WILL_ALSO_DELETE_ASSOCIATED_RISK_ASSESSMENT_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteTasks();
+            }
+        });
+    }
+
     deleteTasks() {
         let dataGrid = getGridInstance(this.apqTaskPlanGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
@@ -313,9 +324,6 @@ class ApqTaskPlanController extends AdvProductQualityController {
         if (!self) {
             self = this;
         }
-        if (this.getRecordLockedInCurrentSession() != this.domain.apqData.apqRecord) {
-            this.lockApq(this.domain.apqData.apqRecord);
-        }
         let row = self.getSelectedRow();
         if (row != null) {
             self.isDataModified = true;
@@ -350,9 +358,6 @@ class ApqTaskPlanController extends AdvProductQualityController {
     updateTaskResultsText(self) {
         if (!self) {
             self = this;
-        }
-        if (this.getRecordLockedInCurrentSession() != this.domain.apqData.apqRecord) {
-            this.lockApq(this.domain.apqData.apqRecord);
         }
         let row = self.getSelectedRow();
         if (row != null) {
@@ -532,9 +537,6 @@ class ApqTaskPlanController extends AdvProductQualityController {
     }
 
     insertTaskByApqTaskCode() {
-        if (this.getRecordLockedInCurrentSession() != this.domain.apqData.apqRecord) {
-            this.lockApq(this.domain.apqData.apqRecord);
-        }
         let dataGrid = getGridInstance(this.apqTaskCodeGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData(0);
         angular.element('#ApqTaskCodeModal').modal('hide');
@@ -800,10 +802,6 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     this.apqTaskPlanGridData[index].assignTo = rows[0].loginId;
                 }
             }
-            //todo check login done
-            // if (this.domain.lockedSn != this.apqRecord.apqsn) {
-            //     super.lockapq(this.apqRecord.apqsn);
-            // }
         }
     }
 }

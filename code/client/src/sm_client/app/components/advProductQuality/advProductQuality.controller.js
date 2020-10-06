@@ -1,4 +1,4 @@
-// LINT_TAG D1F2A1003330C6190B2AB81A02E654A19D4E6E73A079C2ABFFDB7D117F542EC5
+// LINT_TAG 51CD05B02AA0842275EE5FF6274DC10126F50744C7C0B8A9404AC6E3C17A6CC6
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1076,11 +1076,11 @@ class AdvProductQualityController extends ComponentController {
                 }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( ( !this.getGoingToState().includes( "app.advproductquality" ) || this.getGoingToState().includes( "app.advproductquality.apqlist" ) )
-                    && this.getCurrentRecordSn() ) {
-                    this.unlockApq( this.getCurrentRecordSn() );
+                if ( ( this.name == 'apqTaskPlan' || !this.getGoingToState().includes( "app.advproductquality" ) || this.getGoingToState().includes( "app.advproductquality.apqlist" ) )
+                    && this.getRecordLockedInCurrentSession() ) {
+                    this.unlockApq( this.getRecordLockedInCurrentSession() );
                 }
-                if (this.getCurrentRecordSn() && this.notificationService) {
+                if (this.getRecordLockedInCurrentSession() && this.notificationService) {
                     this.unsubscribeApqRecord();
                 }
                 doLogout = false;

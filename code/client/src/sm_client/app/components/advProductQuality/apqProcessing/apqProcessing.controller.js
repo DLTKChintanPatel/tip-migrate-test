@@ -1,4 +1,4 @@
-// LINT_TAG 658DDED109648C3219BD6C68A97E8F8C3B7B78851CC590D51264448AB850229A
+// LINT_TAG 634FD4944F3566E91F3C39D5667FEE166B634742CB8188F49B1F6F80BBFDDE40
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -26,6 +26,8 @@ class ApqProcessingController extends AdvProductQualityController {
             this.apqRecord = {};
             this.apqTypeDomain = apqTypeDomain;
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+        } else {
+            this.getApqRecordForProcessing();
         }
         this.initializeUILayout();
 
