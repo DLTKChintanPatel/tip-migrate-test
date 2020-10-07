@@ -1,4 +1,4 @@
-// LINT_TAG C95BF339A9498847919E6676C5697F5EF189D83E2943A7DCA450AB6E0CA3B3E3
+// LINT_TAG DDE4D584C139C98A48D6D9FDD7791FEFCF3BDB045A28AD63F1AE9A33CE89CAF1
 'use strict';
 
 class ApqTaskPlanService {
@@ -91,8 +91,32 @@ class ApqTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'taskCode',
                 "caption":      lang.TASK_CODE,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "allowEditing": true,
+                "cellTemplate": (container, options) => {
+                    if (options.data.taskCode) {
+                        container.append(`${options.data.taskCode} `);
+                    }
+                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
+                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})"></i>`)($scope));
+                    }
+                },
+                "editCellTemplate": (cellElement, options) => {
+                    $('<div>')
+                        .appendTo(cellElement)
+                        .dxTextBox({
+                            "value":          options.data.taskCode,
+                            "onValueChanged": (e) => {
+                                self.validateAndSetTaskCode(e.value, options.rowIndex, cellElement, self);
+                            }
+                        });
+                    if (!self.isScreenReadOnly()) {
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append($compile(template)($scope));
+                    }
+                }
             },
             {
                 "alignment":    'center',
@@ -120,15 +144,28 @@ class ApqTaskPlanService {
                 "allowEditing": true
             },
             {
-                "alignment":    'center',
-                "dataField":    'taskSequence',
-                "caption":      lang.TASK_SEQUENCE,
-                "allowEditing": true
+                "alignment":        'center',
+                "dataField":        'taskSequence',
+                "caption":          lang.TASK_SEQUENCE,
+                "allowEditing":     true,
+                "editCellTemplate": (cellElement, options) => {
+                    $('<div>')
+                        .appendTo(cellElement)
+                        .dxTextBox({
+                            "value":          options.data.taskSequence,
+                            "onValueChanged": (e) => {
+                                if (self.validateTaskSequence(e.value, options.rowIndex, cellElement, self)) {
+                                    options.setValue(e.value);
+                                }
+                            }
+                        });
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'riskAssessmentLevel',
                 "caption":      lang.RISK_ASSESSMENT_LEVEL,
+                "allowEditing": false,
                 "cellTemplate": (container, options) => {
                     if (options.data.riskAssessmentLevel) {
                         container.append(`${options.data.riskAssessmentLevel} `);
@@ -141,7 +178,7 @@ class ApqTaskPlanService {
                     $('<div>')
                         .appendTo(cellElement)
                         .dxTextBox({
-                            "value":          options.data.loginid,
+                            "value":          options.data.riskAssessmentLevel,
                             "onValueChanged": (e) => {
                                 options.setValue(e.value);
                             }
@@ -172,7 +209,7 @@ class ApqTaskPlanService {
                     $('<div>')
                         .appendTo(cellElement)
                         .dxTextBox({
-                            "value":          options.data.loginid,
+                            "value":          options.data.assignTo,
                             "onValueChanged": (e) => {
                                 options.setValue(e.value);
                             }
