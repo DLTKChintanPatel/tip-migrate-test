@@ -1,4 +1,4 @@
-// LINT_TAG CC22438E387F0C556AD0B1A8C9CEDA0F78899CC9A4C45D707F1C9ACA0FE3BD2
+// LINT_TAG E322B1822716B52B52D64F273A2AAD898B25CEE8AA87C877BB6B9DD09FAB4B11
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1022,7 +1022,7 @@ public class AdvProductQualityService extends BaseDAO {
         if (sendEmail && "T".equals(typeHist.getUseEmailForApq())) {
             emailSentToLogins.addAll(
                     // sending emails in separate session
-                    notificationTemplateService.writeEmailRecordForApqAndGetPrimaryLogins(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
+                    notificationTemplateService.writeEmailRecordForApq(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
                             assignedTo, ccLoginId, false, false, null)
                             .getRight()
             );
@@ -1031,7 +1031,7 @@ public class AdvProductQualityService extends BaseDAO {
                     if (!apqAppr.getPresp().equals(assignedTo)) {
                         // sending emails in separate session
                         emailSentToLogins.addAll(
-                                notificationTemplateService.writeEmailRecordForApqAndGetPrimaryLogins(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
+                                notificationTemplateService.writeEmailRecordForApq(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
                                         apqAppr.getPresp(), "", false, false, null)
                                         .getRight()
                         );
