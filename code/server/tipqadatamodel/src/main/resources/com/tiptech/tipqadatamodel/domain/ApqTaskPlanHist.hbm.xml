@@ -170,7 +170,7 @@
             </column>
         </property>
         <property name="percentComplete" type="big_decimal">
-            <column name="PERCENT_COMPLETE" precision="3" scale="0">
+            <column name="PERCENT_COMPLETE" precision="4" scale="1">
                 <comment>A numeric field indicating the percentage amount of the completion.</comment>
             </column>
         </property>
@@ -207,6 +207,16 @@
         <property name="apqTaskPlanPk" type="long">
             <column name="APQ_TASK_PLAN_PK" precision="10" scale="0" not-null="true">
                 <comment>A numeric field refering the pk of the APQ_TASK_PLAN table record.</comment>
+            </column>
+        </property>
+        <property name="riskDesc" type="string">
+            <column name="RISK_DESC" length="60">
+                <comment>An alphanumeric field describing Risk Assessment level</comment>
+            </column>
+        </property>
+        <property name="riskMitigations" type="string">
+            <column name="RISK_MITIGATIONS" length="60">
+                <comment>An alphanumeric field describing Risk Mitigations</comment>
             </column>
         </property>
 
