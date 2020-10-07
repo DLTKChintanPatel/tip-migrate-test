@@ -1252,7 +1252,6 @@ public class AdvProductQualityService extends BaseDAO {
         List<ApqTaskPlan> responseTaskPlanList = new ArrayList<>();
         boolean priorTaskCompleted = true;  // for 1st row all prior task are completed
         ApqTaskPlan priorTaskPlan = new ApqTaskPlan();
-        priorTaskPlan.setTaskComplete("T"); // for 1st row all prior task are completed
         for (ApqTaskPlanDTO taskPlanFromReq : apqTaskPlans) {
             boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
             boolean canSave = false;
@@ -1353,8 +1352,8 @@ public class AdvProductQualityService extends BaseDAO {
             }
         }
 
-        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskCompleting()) && taskPlanFromReq.getDaysRequired() == 10) {
-            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), 10, taskPlanFromReq.getBusinessUnit()));
+        if ("T".equals(priorTaskPlan.getTaskComplete()) && taskPlanFromReq.getDaysRequired() > 0) {
+            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int)taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
             if (apqType.getEscNotifyWp() != null) {
                 taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), apqType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
