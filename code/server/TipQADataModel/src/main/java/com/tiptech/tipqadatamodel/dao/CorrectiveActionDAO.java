@@ -1,4 +1,4 @@
-// LINT_TAG 6EF749B9AC6E10D0679D295166BC43AD326F6548AF1F1FBB4EE768B24B8C9EDF
+// LINT_TAG ED88D81A1542536D54E17FB992AFBADCE80C719EC8A1835220C07453A24462F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1586,7 +1586,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             dtoList.add(dto);
         }
         if(businessUnitList.size() > 1) {
-            ArrayList<CaLetterDTO> oldDtoList = dtoList;
+            List<CaLetterDTO> oldDtoList = dtoList;
             dtoList = new ArrayList<>();
             for(CaLetterDTO dto : oldDtoList) {
                 if(!"DEFAULT".equals(dto.getConfigName()) || !businessUnitList.get(1).equals(dto.getBusinessUnit())) {
@@ -1612,6 +1612,16 @@ public class CorrectiveActionDAO extends BaseDAO {
         /** Build Predicate List Ends */
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<CaLetter> recordList = session.createQuery(criteria).getResultList();
+
+        if(businessUnitList.size() > 1) {
+            List<CaLetter> oldRecordList = recordList;
+            recordList = new ArrayList<>();
+            for(CaLetter dto : oldRecordList) {
+                if(!"DEFAULT".equals(dto.getConfigName()) || !businessUnitList.get(1).equals(dto.getBusinessUnit())) {
+                    recordList.add(dto);
+                }
+            }
+        }
 
         if(isNull(recordList) || recordList.isEmpty()) {
             return null;
