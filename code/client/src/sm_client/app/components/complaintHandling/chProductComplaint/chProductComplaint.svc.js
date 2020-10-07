@@ -1,4 +1,4 @@
-// LINT_TAG C668EFE170AD444A8142BB043D288DA9E047414A9DF22178AA355A28766C5E79
+// LINT_TAG CD2909DDF03C152BC2CB20D44F6ECD5CED213E583CFCD191CE444DBD02C8F8CC
 'use strict';
 import $log from 'hlog';
 
@@ -76,7 +76,7 @@ class chProductComplaintService {
     }
 
     validateSerialAllotment(request) {
-        return this.dataService.validateSerialAllotment(request).then(result => result.data);
+        return this.dataService.validateSerialAllotmentForCh(request).then(result => result.data);
     }
 
     processToNextChStatus(request) {

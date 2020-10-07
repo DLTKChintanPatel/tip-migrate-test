@@ -1,5 +1,5 @@
 
-// LINT_TAG 5140504D7C16ADB197F3EC862732FA548A87A48D6BE5CBE461DCC992CD8AE483
+// LINT_TAG E085DF1325600258AC46FC50C54C4B6F330D9772457824465F482C5D6E25309D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3049,6 +3049,10 @@ class DataService {
 
     validateSerialAllotment(params) {
         return this.doPut('nc/validateSerialAllotment', params);
+    }
+
+    validateSerialAllotmentForCh(params) {
+        return this.doPut('ch/validateSerialAllotment', params);
     }
 
     processToNextNcStatus(params) {
