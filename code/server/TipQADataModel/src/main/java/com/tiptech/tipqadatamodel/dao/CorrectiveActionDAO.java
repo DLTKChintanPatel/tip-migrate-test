@@ -1,4 +1,4 @@
-// LINT_TAG 1AD9D83C55363572B33E452882AAB05C0DD6FEB18C4AF2ACC6AB7D88449A3003
+// LINT_TAG 6EF749B9AC6E10D0679D295166BC43AD326F6548AF1F1FBB4EE768B24B8C9EDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1584,6 +1584,15 @@ public class CorrectiveActionDAO extends BaseDAO {
             CaLetterDTO dto = new CaLetterDTO();
             copyProperties(record, dto);
             dtoList.add(dto);
+        }
+        if(businessUnitList.size() > 1) {
+            ArrayList<CaLetterDTO> oldDtoList = dtoList;
+            dtoList = new ArrayList<>();
+            for(CaLetterDTO dto : oldDtoList) {
+                if(!"DEFAULT".equals(dto.getConfigName()) || !businessUnitList.get(1).equals(dto.getBusinessUnit())) {
+                    dtoList.add(dto);
+                }
+            }
         }
         return dtoList;
     }
