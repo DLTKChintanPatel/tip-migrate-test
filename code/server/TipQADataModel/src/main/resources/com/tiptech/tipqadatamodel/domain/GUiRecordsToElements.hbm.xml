@@ -21,7 +21,7 @@
             </column>
           </key-property>
         </composite-id>
-        <property name="isRequired" type="string">c
+        <property name="isRequired" type="string">
           <column length="1" name="IS_REQUIRED" not-null="true">
             <comment>Value will be 'T' if segment is selected as required in UI configuration.</comment>
           </column>
