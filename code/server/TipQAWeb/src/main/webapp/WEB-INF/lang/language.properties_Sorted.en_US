@@ -1147,7 +1147,6 @@ ADD_SN_SIDE=Add SN From Side
 DISCONTINUE_SAMPLING_IF_ITEM_REMAINS_ON_Z1_4T_FOR_SPECIFIED_NUMBER_OF_CONSECUTIVE_INSPECTIONS=Discontinue Sampling If Item Remains on Z1.4T for Specified Number of Consecutive Inspections
 ROOM_LIFE_WARNING_MINUTES=Room life warning minutes
 SR_MONTHLY_RESULT=SR Monthly Result
-ALLOW_PROCESS_DATA_GRID_TO_BE_EXPORTED_PRINTED=Allow Process Data Grid to be Exported / Printed
 SERIAL_TRANSACTIONS=Serial Transactions
 YES_NO_INVALID_PN_SN_COMBINATION=This Serial Number/ Part Number is not on file. Do you wish to continue?
 SERIALIZED_ASSEMBLY_DUPLICATION=Serialized Assembly Duplication

@@ -1189,7 +1189,6 @@ ADD_SN_SIDE=Agregar SN desde el lado
 DISCONTINUE_SAMPLING_IF_ITEM_REMAINS_ON_Z1_4T_FOR_SPECIFIED_NUMBER_OF_CONSECUTIVE_INSPECTIONS=Suspenda el muestreo si el artículo permanece en Z1.4T para el número especificado de inspecciones consecutivas
 ROOM_LIFE_WARNING_MINUTES=Minutos de advertencia de vida útil de la habitación
 SR_MONTHLY_RESULT=Resultado mensual de SR
-ALLOW_PROCESS_DATA_GRID_TO_BE_EXPORTED_PRINTED=Permitir la exportación / impresión de la cuadrícula de datos de proceso
 SERIAL_TRANSACTIONS=Transacciones en serie
 YES_NO_INVALID_PN_SN_COMBINATION=Este número de serie / número de pieza no está archivado. ¿Desea continuar?
 SERIALIZED_ASSEMBLY_DUPLICATION=Duplicación de ensamblajes serializados
