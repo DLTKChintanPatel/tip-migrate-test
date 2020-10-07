@@ -1086,11 +1086,11 @@ class AdvProductQualityController extends ComponentController {
                 }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( ( !this.getGoingToState().includes( "app.advproductquality" ) || this.getGoingToState().includes( "app.advproductquality.apqlist" ) )
-                    && this.getCurrentRecordSn() ) {
-                    this.unlockApq( this.getCurrentRecordSn() );
+                if ( ( this.name == 'apqTaskPlan' || !this.getGoingToState().includes( "app.advproductquality" ) || this.getGoingToState().includes( "app.advproductquality.apqlist" ) )
+                    && this.getRecordLockedInCurrentSession() ) {
+                    this.unlockApq( this.getRecordLockedInCurrentSession() );
                 }
-                if (this.getCurrentRecordSn() && this.notificationService) {
+                if (this.getRecordLockedInCurrentSession() && this.notificationService) {
                     this.unsubscribeApqRecord();
                 }
                 doLogout = false;
