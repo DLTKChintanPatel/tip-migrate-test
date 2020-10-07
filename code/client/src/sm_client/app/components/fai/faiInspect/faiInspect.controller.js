@@ -1,4 +1,4 @@
-// LINT_TAG AE5C8704DDDEEDA9BEE4D9EF8391A2C74E0CEAA5F4AF9207FF0EFCAE23E62C4A
+// LINT_TAG B348A3CC44B272D93D28FBBD3359F8AC20CAD6C963226EC248DB11266F341B26
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -226,7 +226,8 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "operationCode",
                 "ngClickEventName":  "openOperationFind",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "maxlength":         "15"
             },
             {
                 "id":                "factoryCode",
