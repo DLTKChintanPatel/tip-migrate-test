@@ -1,4 +1,4 @@
-// LINT_TAG 5B721EDE1778AE56240CA89F7751617E2CE098DE753EB2EE92273A7EA29B0D12
+// LINT_TAG 24A079B617151C130BC4CFF344E38BF360150CBE5D876BA7804799CFC66312AA
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -230,7 +230,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.mslLevel = "";
         this.itemmasterdomain.queryObj.partCriticalityCode = "";
         this.itemmasterdomain.queryObj.commRefNum = "";
-        this.itemmasterdomain.queryObj.recevingOpportunityCount = "";
+        this.itemmasterdomain.queryObj.receivingOpportunityCount = "";
         this.itemmasterdomain.queryObj.timeControlledItem = undefined;
         this.itemmasterdomain.queryObj.lifeCycleDuration = null;
         this.itemmasterdomain.queryObj.traceBySerialNumber = undefined;
@@ -1351,14 +1351,14 @@ class ItemMasterQueryController extends ItemMasterController {
             "isValidationIconVisible": false
         },
         {
-            "id":                      "recevingOpportunityCount",
+            "id":                      "receivingOpportunityCount",
             "elementType":             "number",
             "displayLabelID":          "RECEIVING_OPPORUNITY_COUNT",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
-            "bindValue":               "recevingOpportunityCount",
+            "bindValue":               "receivingOpportunityCount",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Receiving_Opportunity_Count",
             "ngEnterEventName":        "handleEnterKey",

@@ -1,4 +1,4 @@
-// LINT_TAG 510F47949A726F081295984B9D76EC5D8AFCC02615D8653A09C2C95EEBF2757E
+// LINT_TAG 68D0F88263234E1BE6F616B3B9B32AE54289C175D759CA98FEEEF2B067EFC2DB
 'use strict';
 import template from './letterDistributionList.html!text';
 import controller from './letterDistributionList.controller';

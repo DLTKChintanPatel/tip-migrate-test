@@ -1,4 +1,4 @@
-// LINT_TAG 7974FB720A2C434360146B1E05672215B5CDA9A81FA074F73052E0194BFB3FD8
+// LINT_TAG 667A09E41097EA85378F0922B006F26541480E498462A08B0EAFE4E197203F84
 'use strict';
 import template from './letterDistributionQuery.html!text';
 import controller from './letterDistributionQuery.controller';

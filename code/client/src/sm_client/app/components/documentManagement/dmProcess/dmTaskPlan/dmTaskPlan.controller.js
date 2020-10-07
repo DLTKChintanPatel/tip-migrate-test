@@ -1,4 +1,4 @@
-// LINT_TAG F8D5F7277E1DE34D1DC5E55E449AEE9C86B56AFA6B6B4DC500EB645B1C620F31
+// LINT_TAG DFB2F629B95AAB075DB2E78C20AFB87533B6C29E63309B04F3BB745CB506A123
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -88,6 +88,8 @@ class DmTaskPlanController extends dmProcessController {
         this.dmType = this.domain.dmType;
         this.domain.dmData.dmRecord = this.dmData.dmRecord;
         this.dmTaskPlanService.getDmTaskCodeList({
+            "RStatus":      "A",
+            "appliesToDM":  "T",
             "businessUnit": this.userData.businessUnit
         }).then(data => {
             this.dmTaskCodeList = data.dmTaskCodeList;

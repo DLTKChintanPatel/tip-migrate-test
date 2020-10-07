@@ -1,4 +1,4 @@
-// LINT_TAG 9375F286C3C6A3A890F8016C174BB822C24383E6443AA5167A2A3F8F7EDA054F
+// LINT_TAG 425E2B06D985F85F572E5E79607E7ADB4C76E103311CE132CFF4D9EAD4031BDD
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -314,6 +314,16 @@ class AdvProductQualityController extends ComponentController {
                     if (data.message) {
                         this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        if(data.categoryList) {
+                            this.domain.categoryList = data.categoryList
+                                .map(item => item.category + '-' + item.categoryDesc)
+                                .sort();
+                        }
+                        if(data.riskAssessmentLevelList) {
+                            this.domain.riskAssessmentLevelList = data.riskAssessmentLevelList
+                                .map(item => item.riskAssessmentLevel)
+                                .sort();
+                        }
                         if (data.apqPwadmin) {
                             this.domain.apqPwadmin = data.apqPwadmin;
                             this.scope.$broadcast( 'APQPWADMIN_LOADED' );
@@ -1076,11 +1086,11 @@ class AdvProductQualityController extends ComponentController {
                 }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( ( !this.getGoingToState().includes( "app.advproductquality" ) || this.getGoingToState().includes( "app.advproductquality.apqlist" ) )
-                    && this.getCurrentRecordSn() ) {
-                    this.unlockApq( this.getCurrentRecordSn() );
+                if ( ( this.name == 'apqTaskPlan' || !this.getGoingToState().includes( "app.advproductquality" ) || this.getGoingToState().includes( "app.advproductquality.apqlist" ) )
+                    && this.getRecordLockedInCurrentSession() ) {
+                    this.unlockApq( this.getRecordLockedInCurrentSession() );
                 }
-                if (this.getCurrentRecordSn() && this.notificationService) {
+                if (this.getRecordLockedInCurrentSession() && this.notificationService) {
                     this.unsubscribeApqRecord();
                 }
                 doLogout = false;
@@ -1118,6 +1128,152 @@ class AdvProductQualityController extends ComponentController {
             }
             this.unlockApq(this.apqRecord.apqsn);
         });
+    }
+
+    isViewOnlyUIConfig() {
+        return lodash.get(this, 'userData.menuAccessMap.APQfrmApqType1080.accessType', null) != 'E';
+    }
+
+    validateRequiredCustomFields(viewList = []) {
+        let isValid = true;
+        let invalidCustomElements = [];
+        viewList.forEach(viewName => {
+            this.getInvalidCustomElements(viewName, invalidCustomElements);
+        });
+        if (invalidCustomElements && invalidCustomElements.length > 0) {
+            isValid = false;
+            let errorMessage = this.prepareErrorMessageForCustomElements(invalidCustomElements);
+            this.showErrorMessageForInvalidFields(errorMessage);
+        }
+        return isValid;
+    }
+
+    getInvalidCustomElements(viewName, invalidCustomElements) {
+        this[viewName].forEach(element => {
+            if (!this.isElementValid(element)) {
+                invalidCustomElements.push(element.label);
+            }
+        });
+    }
+
+    isElementValid(element) {
+        let isValid = true;
+        if (element.isCustomElement && element.isRequired  && this.isNullOrEmpty(this.customElementData[element.bindValue])) {
+            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.focusId = element.id;
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    prepareErrorMessageForCustomElements(invalidCustomElements) {
+        let errorMessage = '';
+        invalidCustomElements.forEach(key => {
+            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD");
+            errorMessage += str.replace("%1%", this.getVariMessage(key)) + '\n';
+        });
+        return errorMessage;
+    }
+
+    showErrorMessageForInvalidFields(errorMessage) {
+        this.showWarningMessage(errorMessage)
+            .then(() => this.doFocus());
+    }
+
+    handleValidationErrors(message) {
+        let notFoundFields = [];
+        let invalidFields = [];
+        let errors = JSON.parse(message);
+
+        Object.keys(errors).forEach(key => {
+            if (errors[key] == 'V' || errors[key] == 'N') {
+                if (this.lookUpUIElementById[key]) {
+                    this.lookUpUIElementById[key].drawRedBorder = true;
+                }
+                invalidFields.push(key);
+            } else {
+                notFoundFields.push(key);
+            }
+        });
+        return this.getPreventOrWarningMessages(invalidFields, notFoundFields);
+    }
+
+    getPreventOrWarningMessages(invalidFields, notFoundFields) {
+        let errorAndWarningMessageObj = {};
+        if (invalidFields && invalidFields.length > 0) {
+            errorAndWarningMessageObj["errorMessage"] = this.prepareErrorMessage(invalidFields);
+        } else if (notFoundFields && notFoundFields.length > 0) {
+            errorAndWarningMessageObj["warningMessage"] = this.prepareWarningMessage(notFoundFields);
+        }
+        return errorAndWarningMessageObj;
+    }
+
+    prepareErrorMessage(invalidFields) {
+        let errorMessage = '';
+        this.focusId = invalidFields[0];
+        invalidFields.forEach(key => {
+            let str = this.getVariMessage("ENTER_VALID_VARIABLE");
+            if (key == 'apqPo') {
+                errorMessage += this.getVariMessage("PLEASE_ENTER_VALID_PO_NUMBER_AND_LINE_AND_RELEASE_COMBINATION") + '\n';
+            } else {
+                errorMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
+            }
+        });
+        return errorMessage;
+    }
+
+    prepareWarningMessage(notFoundFields) {
+        let warningMessage = '';
+        this.focusId = notFoundFields[0];
+        notFoundFields.forEach(key => {
+            if (key == 'apqPo') {
+                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
+            } else {
+                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
+                warningMessage += str.replace("%1%", this.getVariMessage(this.getDisplayLabel(key))) + '\n';
+            }
+        });
+        return warningMessage;
+    }
+
+    isUserAcceptedWarning(errorMessage, warningMessage) {
+        if (!this.isNullOrEmpty(errorMessage)) {
+            this.showErrorMessageForInvalidFields(errorMessage);
+            return Promise.resolve(false);
+        } else if (!this.isNullOrEmpty(warningMessage)) {
+            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    return Promise.resolve(true);
+                } else {
+                    this.doFocus();
+                    return Promise.resolve(false);
+                }
+            });
+        }
+    }
+
+    getDisplayLabel(key) {
+        let displayLabelOfAllValidationRequiredField = this.getAllValidationRequiredFieldWithDisplayLabel();
+        return displayLabelOfAllValidationRequiredField[key];
+    }
+
+    getAllValidationRequiredFieldWithDisplayLabel() {
+        return {
+            'apqSummary':           'APQ_SUMMARY',
+            'apqPo':                'PO_NUMBER',
+            'apqSupplier':          'SUPPLIER',
+            'siteCode':             'SITE_CODE',
+            'apqPn':                'PART_NUMBER',
+            'apqProgramcode':       'PROGRAM_CODE',
+            'apqProject':           'PROJECT',
+            'apqContract':          'CONTRACT',
+            'customerNumber':       'CUSTOMER',
+            'owner':                'OWNER',
+            'dueDate':              'DATE_DUE',
+            'category':             'CATEGORY_CODE',
+            'riskAssessmentLevel':  'RISK_ASSESSMENT_LEVEL',
+            'apqDocumentCompleted': 'APQP_DOCUMENT_COMPLETE'
+        };
     }
 }
 

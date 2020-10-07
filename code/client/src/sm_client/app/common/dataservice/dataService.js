@@ -1,5 +1,5 @@
 
-// LINT_TAG 73D7BCC795CB2A8F950C00421E02A166613D9C69480FF32BF7C7CEC6E1057F9B
+// LINT_TAG E085DF1325600258AC46FC50C54C4B6F330D9772457824465F482C5D6E25309D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3049,6 +3049,10 @@ class DataService {
 
     validateSerialAllotment(params) {
         return this.doPut('nc/validateSerialAllotment', params);
+    }
+
+    validateSerialAllotmentForCh(params) {
+        return this.doPut('ch/validateSerialAllotment', params);
     }
 
     processToNextNcStatus(params) {
@@ -9273,6 +9277,14 @@ class DataService {
 
     deleteApqSubscriptionRelation(params) {
         return this.doPut('subscription/deleteApqSubscriptionRelation', params);
+    }
+
+    getApqTaskPlanList(params) {
+        return this.doPut('apq/getApqTaskPlanList', params);
+    }
+
+    saveApqTaskPlans(params) {
+        return this.doPut('apq/saveApqTaskPlans', params);
     }
 
     saveOrUpdateSrLetterDistribution(params) {

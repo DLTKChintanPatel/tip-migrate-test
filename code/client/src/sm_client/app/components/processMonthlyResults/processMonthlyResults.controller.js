@@ -1,4 +1,4 @@
-// LINT_TAG C6FC81EC82943CAA4CFD7ACAB225C349A002CE47511FF717E8C8BE1211A1077
+// LINT_TAG 5F0FCE8A075B7AAC66A9C52D9989AD66E2DFF84BFBCFEC8C9D87946CAB10A713
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -19,8 +19,10 @@ class ProcessMonthlyResultsController extends ComponentController {
         //menu item is selected.  I brought up the possibility to design of having
         //the radio group added to the header section of processMonthlyResults.
         //As of 8/24/2017, a decision has not been made.
-        this.domain.resultType = 'bySupplier';
-        this.domain.currentResultType = 'bySupplier';
+        if (!this.domain.resultType) {
+            this.domain.resultType = 'bySupplier';
+            this.domain.currentResultType = 'bySupplier';
+        }
         this.warningMessage = "";
 
         this.ratingBySupplier = true;

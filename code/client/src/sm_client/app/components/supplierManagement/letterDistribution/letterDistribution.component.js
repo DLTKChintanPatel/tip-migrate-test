@@ -1,4 +1,4 @@
-// LINT_TAG CE336480D4067EC8609C0464BE71D12A507B7DEF80E38161B47A74FF3803C4AD
+// LINT_TAG F2AB080BC65ED39C25015BC604D4719B6019F2AA417EC4F006B2480655F3379D
 'use strict';
 import template from './letterDistribution.html!text';
 import controller from './letterDistributionState.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG E7F322F5C824443AC1D2A4EFD5DBEA7465A65BB04E8EACF7E6D5D38BB28143AE
+// LINT_TAG CA7088052BBA5BCC9E7C6226A93E8B16ECA8B343B53B4196AADCB83182F3881E
 'use strict';
 import template from './letterDistributionFormView.html!text';
 import controller from './letterDistributionFormView.controller';

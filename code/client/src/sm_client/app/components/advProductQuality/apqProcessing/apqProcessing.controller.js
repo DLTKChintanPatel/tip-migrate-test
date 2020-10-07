@@ -1,8 +1,9 @@
-// LINT_TAG 658DDED109648C3219BD6C68A97E8F8C3B7B78851CC590D51264448AB850229A
+// LINT_TAG 2B1E123EEDD2DD78C75A46533FC57F62CA836AD93A8433F24B553EB442D703FD
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
-import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ApqProcessingController extends AdvProductQualityController {
     constructor(apqProcessingService, dataService, $state, advProductQualityDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, apqTypeDomain, advProductQualityService, notificationService) {
@@ -14,10 +15,8 @@ class ApqProcessingController extends AdvProductQualityController {
         this.compile = $compile;
         this.location = $location;
         this.apqProcessingService = apqProcessingService;
-        this.advProductQualityService = advProductQualityService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.findFormLoaded = {};
-        this.apqRecord = {};
         this.stateName = $state.current.name;
         this.isFromUIConfig = false;
         if (this.stateName.includes('apqtypeuiconfig')) {
@@ -27,7 +26,6 @@ class ApqProcessingController extends AdvProductQualityController {
             this.apqTypeDomain = apqTypeDomain;
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
         }
-        this.initializeUILayout();
 
         $scope.$on('APQ_TYPE_RECORD_CHANGED', (event, recordSaved) => {
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
@@ -37,8 +35,10 @@ class ApqProcessingController extends AdvProductQualityController {
                 this.initializeUILayout();
             }
         });
+
         $scope.$on(this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
             this.subscribeForRecordLockNotification();
+            this.initializeApqProcessingFields();
         });
 
         $scope.$on('CANCEL_APQ_TYPE_CHANGES', () => {
@@ -46,8 +46,18 @@ class ApqProcessingController extends AdvProductQualityController {
             this.initializeUILayout();
         });
 
+        $scope.$on(this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY, () => {
+            this.setScreenViewOnly();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.SAVE_APQ, () => {
+            this.saveData();
+        });
+
+        this.initializeApqProcessingFields();
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQProcessingParentId", displayAdminPane);
+        this.domain.currentTab = this.name;
     }
 
     initializeUILayout() {
@@ -59,17 +69,39 @@ class ApqProcessingController extends AdvProductQualityController {
             this.assignUILayoutDataSources(this.standardView);
             this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.enableDisableField();
-            // this.loadCustomElementsData();
+            this.setBackgroundColorForScheduleStatus();
             if (this.isFromUIConfig) {
                 this.apqRecord = {};
-                this.setScreenViewOnly();
                 this.uiConfigSetup();
+            } else {
+                this.loadCustomElementsData(this.apqRecord);
+                this.loadMemoTextOfProcessingTab();
+                this.getAllAttachments();
+            }
+            if (this.isProcessingViewOnly()) {
+                this.setScreenViewOnly();
             }
         });
     }
 
+    isProcessingViewOnly() {
+        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isApqStatusNewOrWp();
+    }
+
+    isApqStatusNewOrWp() {
+        return (this.domain.getApqRecord() && [ 'NEW', 'WP' ].includes(this.domain.getApqRecord().apqStatus));
+    }
+
+    isApqStatusWp() {
+        return (this.domain.getApqRecord() && this.domain.getApqRecord().apqStatus == 'WP');
+    }
+
+    isViewOnlyForNewStatus() {
+        return (this.isProcessingViewOnly() || !this.isApqStatusWp());
+    }
+
     getApqRecordForProcessing() {
-        this.apqRecord = angular.copy(this.domain.getApqRecord());
+        this.apqRecord = angular.copy(this.domain.getApqRecord() ? this.domain.getApqRecord() : {});
     }
 
     getCombinedArrayOfAllSection() {
@@ -77,32 +109,30 @@ class ApqProcessingController extends AdvProductQualityController {
     }
 
     initAttachmentBars () {
-        // let isViewOnly = this.isViewOnlyUIConfig(); //TODO:
-        let isViewOnly = false;
-        this.processingAttachSettings = {
-            "isViewOnly":          isViewOnly,
-            "moduleType":          "CA",
-            "canInsertAttachment": !isViewOnly,
+        this.processingCommentAttachSettings = {
+            "isViewOnly":          this.isProcessingViewOnly(),
+            "moduleType":          "APQ",
+            "canInsertAttachment": !this.isProcessingViewOnly(),
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
+            "businessUnit":        this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
         this.riskAssessmentAttachSettings = {
-            "isViewOnly":          isViewOnly,
-            "moduleType":          "CA",
-            "canInsertAttachment": !isViewOnly,
+            "isViewOnly":          this.isViewOnlyForNewStatus(),
+            "moduleType":          "APQ",
+            "canInsertAttachment": !this.isViewOnlyForNewStatus(),
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
+            "businessUnit":        this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
 
-        this.setupAttachBars( this.processingAttachSettings );
+        this.setupAttachBars( this.processingCommentAttachSettings );
         this.setupAttachBars( this.riskAssessmentAttachSettings );
     }
 
@@ -138,7 +168,7 @@ class ApqProcessingController extends AdvProductQualityController {
 
     updateApqType(scope) {
         let self = scope;
-        if (self.userData.isWebAdmin) {
+        if (self.isWebAdminAndFromUiConfig()) {
             self.updateCustomElementsValidations(self);
             self.apqTypeDomain.recordEdited = true;
             self.apqTypeDomain.saveDataDisable = false;
@@ -147,31 +177,33 @@ class ApqProcessingController extends AdvProductQualityController {
     }
 
     loadUILayout() {
-        let self = this;
         this.defaultUiFields();
-        return this.loadCustomElements().then(() => {
-            let params = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     this.domain.getApqType().type,
-                "typeRev":      this.domain.getApqType().typeRev,
-                "businessUnit": this.userData.businessUnit
-            };
-            return super.loadUILayout(params).then(result => {
-                if (result && angular.isString(result.layoutObject)) {
-                    let uiLayoutObj = angular.fromJson(result.layoutObject);
-                    this.domain.uiLayout = result;
-                    if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
-                        this.processUILayoutString(uiLayoutObj);
+        if (!this.objectIsEmpty(this.domain.getApqType()) && this.domain.getApqType().typeRev) {
+            return this.loadCustomElements().then(() => {
+                let params = {
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     this.domain.getApqType().type,
+                    "typeRev":      this.domain.getApqType().typeRev,
+                    "businessUnit": this.userData.businessUnit
+                };
+                return super.loadUILayout(params).then(result => {
+                    if (result && angular.isString(result.layoutObject)) {
+                        let uiLayoutObj = angular.fromJson(result.layoutObject);
+                        this.domain.uiLayout = result;
+                        if (uiLayoutObj) {
+                            $log.info("Loading custom layout from server");
+                            this.processUILayoutString(uiLayoutObj);
+                        }
+                    } else {
+                        if (result && result.message) {
+                            $log.warn("Error from server on uiLoad: ", result.message);
+                        }
                     }
-                } else {
-                    if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
-                    }
-                }
+                });
             });
-        });
+        }
+        return Promise.resolve();
     }
 
     processUILayoutString(uiLayoutObj) {
@@ -257,7 +289,6 @@ class ApqProcessingController extends AdvProductQualityController {
     }
 
     initUISortingOptions() {
-        let self = this;
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
         this.sortableOptionsRiskAssessmentView = this.getSortableOptionsProperties('riskAssessmentView');
@@ -271,6 +302,171 @@ class ApqProcessingController extends AdvProductQualityController {
         super.setScreenViewOnly(this.getCombinedArrayOfAllSection());
     }
 
+    initializeApqProcessingFields() {
+        this.getApqRecordForProcessing();
+        this.getScheduleStatusList();
+        this.getCategoryList();
+        this.getRiskAssessmentLevelList();
+        this.initializeUILayout();
+    }
+
+    getScheduleStatusList() {
+        this.apqRecord.scheduleStatusList = [ 'Green', 'Yellow', 'Red' ];
+    }
+
+    getCategoryList() {
+        this.apqRecord.categoryList = angular.copy(this.domain.getCategoryList());
+    }
+
+    getRiskAssessmentLevelList() {
+        this.apqRecord.riskAssessmentLevelList = angular.copy(this.domain.getRiskAssessmentLevelList());
+    }
+
+    loadMemoTextOfProcessingTab() {
+        this.apqRecord.processingComment = null;
+        this.apqRecord.riskAssessmentComment = null;
+        this.getMemoTextByMtsn(this.apqRecord.processingMtsn).then(data => {
+            this.apqRecord.processingComment = data.text;
+        });
+
+        this.getMemoTextByMtsn(this.apqRecord.riskMtsn).then(data => {
+            this.apqRecord.riskAssessmentComment = data.text;
+        });
+    }
+
+    getAllAttachments() {
+        this.processingCommentAttachSettings.attachmentGrp = this.apqRecord.processingAttachGrp;
+        this.riskAssessmentAttachSettings.attachmentGrp = this.apqRecord.riskAttachmentGrp;
+    }
+
+    getReadOnlyApqRecordOnThisScreen() {
+        return angular.copy(this.apqRecord);
+    }
+
+    saveData(userAcceptedAllWarnings) {
+        if (!this.validateRequiredCustomFields()) {
+            return;
+        }
+
+        let apqRecordParams = {
+            "apqRecord":                 this.getReadOnlyApqRecordOnThisScreen(),
+            "isCreating":                this.domain.isApqCreating,
+            "isUpdating":                this.domain.isApqUpdating,
+            "isDeleting":                false,
+            "userAcceptedAllWarnings":   userAcceptedAllWarnings,
+            "businessUnit":              this.userData.businessUnit,
+            "conditions":                this.getListQueryConditions(),
+            "processingCommentText":     this.apqRecord.processingComment,
+            "riskAssessmentCommentText": this.apqRecord.riskAssessmentComment
+        };
+        this.formatDatesToString(apqRecordParams.apqRecord);
+
+        this.advProductQualityService.saveOrUpdateApqRecord(apqRecordParams).then(data => {
+            $log.info('Received: ', data);
+            let message = data.message;
+            if (message) {
+                if (data.validationFailed) {
+                    this.handleValidationErrors(message);
+                } else {
+                    this.showWarningMessage(message);
+                }
+            } else {
+                this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
+                this.subscribeForRecordLockNotification();
+                this.apqRecord = angular.copy(this.domain.getApqRecord());
+                this.saveCustomElementsData(this.domain.getApqRecord())
+                    .then(this.initializeApqProcessingFields());
+            }
+        });
+    }
+
+    validateRequiredCustomFields() {
+        let viewList = [ 'standardView', 'riskAssessmentView' ];
+        return super.validateRequiredCustomFields(viewList);
+    }
+
+    handleValidationErrors(message) {
+        let errorAndWarningMessageObj = super.handleValidationErrors(message);
+        let errorMessage = errorAndWarningMessageObj['errorMessage'];
+        let warningMessage = errorAndWarningMessageObj['warningMessage'];
+
+        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+            if (accept) {
+                this.saveData(accept);
+            }
+        });
+    }
+
+    openPersonApprovalGroupModal() {
+        angular.element('#reassignModel').modal('show');
+        this.findFormLoaded.owner = true;
+        openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP');
+    }
+
+    approvalGroupFindFormGridClickOK(selectedRows) {
+        angular.element('#reassignModel').modal('hide');
+        if (selectedRows && selectedRows[0]) {
+            if (selectedRows[0].apprGrp) {
+                this.apqRecord.owner = selectedRows[0].apprGrp;
+            } else if (selectedRows[0].loginId) {
+                this.apqRecord.owner = selectedRows[0].loginId;
+            }
+            this.findFormLoaded.owner = false;
+            this.dataModified();
+        }
+    }
+
+    saveProcessingCommentAttachments (attachmentGrp) {
+        this.apqRecord.processingAttachGrp = attachmentGrp;
+        this.apqRecord.isProcessingAttachRevised = 'T';
+        this.dataModified();
+    }
+
+    updateProcessingCommentText () {
+        this.apqRecord.isProcessingTextRevised = 'T';
+        this.dataModified();
+    }
+
+    saveRiskAssessCommentAttachments (attachmentGrp) {
+        this.apqRecord.riskAttachmentGrp = attachmentGrp;
+        this.apqRecord.isRiskAttachmentRevised = 'T';
+        this.dataModified();
+    }
+
+    updateRiskAssessCommentText () {
+        this.apqRecord.isRiskTextRevised = 'T';
+        this.dataModified();
+    }
+
+    setBackgroundColorForScheduleStatus() {
+        let key = this.apqRecord ? this.apqRecord.scheduleStatus : null;
+        switch (key) {
+            case 'Green':
+                this.lookUpUIElementById['scheduleStatus'].backgroundColor = '#66ff66';
+                break;
+            case 'Yellow':
+                this.lookUpUIElementById['scheduleStatus'].backgroundColor = '#ffff00';
+                break;
+            case 'Red':
+                this.lookUpUIElementById['scheduleStatus'].backgroundColor = '#ff3333';
+                break;
+            default:
+                this.lookUpUIElementById['scheduleStatus'].backgroundColor = '';
+                break;
+        }
+    }
+
+    scheduleStatusChanged() {
+        this.setBackgroundColorForScheduleStatus();
+        this.dataModified();
+    }
+
+    openZoomMemoForm ( element ) {
+        this.zoomElement = element;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
+    }
+
     defaultUiFields() {
         this.adminDrawerView = [];
         this.standardView = [
@@ -279,9 +475,9 @@ class ApqProcessingController extends AdvProductQualityController {
                 "elementType":             "date",
                 "displayLabelID":          "DATE_DUE",
                 "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "isRequired":              true,
+                "drawRedBorder":           true,
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "dueDate",
                 "ngChangeEventName":       "dataModified",
@@ -318,7 +514,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "scheduleStatus",
                 "dropdownselection":       "scheduleStatusList",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEventName":       "scheduleStatusChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -330,7 +526,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "elementType":             "dropdown",
                 "displayLabelID":          "CATEGORY_CODE",
                 "isVisible":               true,
-                "isRequired":              false,
+                "isRequired":              true,
                 "isReadOnly":              false,
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "category",
@@ -353,7 +549,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownWhoModified",
+                "drilldownClickEventName": "drilldownRevisedBy",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -378,7 +574,7 @@ class ApqProcessingController extends AdvProductQualityController {
             },
             {
                 "id":                      "owner",
-                "elementType":             "input",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "OWNER",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -387,29 +583,28 @@ class ApqProcessingController extends AdvProductQualityController {
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "owner",
                 "ngChangeEventName":       "dataModified",
-                "maxlength":               10,
+                "ngClickEventName":        "openPersonApprovalGroupModal",
+                "maxlength":               8,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
             },
             {
                 "id":                      "processingComment",
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "COMMENTS",
                 "isVisible":               true,
-                // "isReadOnly":              this.isViewOnlyUIConfig(),
-                "isReadOnly":              false,
-                "attachmentSettingsName":  "processingAttachSettings",
-                "attachmentSaveEventName": "dataModified",
-                "dataSourceName":          "caLineItem",
+                "isReadOnly":              this.isProcessingViewOnly(),
+                "attachmentSettingsName":  "processingCommentAttachSettings",
+                "attachmentSaveEventName": "saveProcessingCommentAttachments",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "processingComment",
                 "width":                   "col-md-12",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEventName":       "updateProcessingCommentText",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                // "disableResize":           this.isViewOnlyUIConfig(),
-                "disableResize":           false,
+                "disableResize":           this.isProcessingViewOnly(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -423,17 +618,15 @@ class ApqProcessingController extends AdvProductQualityController {
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "RISK_ASSESSMENT_COMMENTS",
                 "isVisible":               true,
-                // "isReadOnly":              this.isViewOnlyUIConfig(),
-                "isReadOnly":              false,
+                "isReadOnly":              this.isViewOnlyForNewStatus(),
                 "attachmentSettingsName":  "riskAssessmentAttachSettings",
-                "attachmentSaveEventName": "dataModified",
-                "dataSourceName":          "caLineItem",
+                "attachmentSaveEventName": "saveRiskAssessCommentAttachments",
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "riskAssessmentComment",
                 "width":                   "col-md-12",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEventName":       "updateRiskAssessCommentText",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                // "disableResize":           this.isViewOnlyUIConfig(),
-                "disableResize":           false,
+                "disableResize":           this.isViewOnlyForNewStatus(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -445,7 +638,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "RISK_ASSESSMENT_COMPLETED_BY",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -462,8 +655,8 @@ class ApqProcessingController extends AdvProductQualityController {
                 "elementType":             "dropdown",
                 "displayLabelID":          "RISK_ASSESSMENT_LEVEL",
                 "isVisible":               true,
-                "isRequired":              true,
-                "isReadOnly":              false,
+                "isRequired":              this.isApqStatusWp(),
+                "isReadOnly":              !this.isApqStatusWp(),
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "riskAssessmentLevel",
                 "dropdownselection":       "riskAssessmentLevelList",
@@ -479,7 +672,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "elementType":             "date",
                 "displayLabelID":          "DATA_RISK_ASSESSMENT_COMPLETED",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -496,8 +689,9 @@ class ApqProcessingController extends AdvProductQualityController {
                 "elementType":             "checkbox",
                 "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
                 "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSourceName":          "caLineItem",
+                "isReadOnly":              !this.isApqStatusWp(),
+                "isRequired":              this.isApqStatusWp(),
+                "dataSourceName":          "apqRecord",
                 "bindValue":               "riskCompleted",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
@@ -508,11 +702,11 @@ class ApqProcessingController extends AdvProductQualityController {
             },
 
         ];
-        // if (this.isViewOnlyUIConfig()) {
-        //     this.disableValidationIcons(this.adminDrawerView);
-        //     this.disableValidationIcons(this.riskAssessmentView);
-        //     this.disableValidationIcons(this.standardView);
-        // }
+        if (this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.riskAssessmentView);
+            this.disableValidationIcons(this.standardView);
+        }
     }
 }
 
