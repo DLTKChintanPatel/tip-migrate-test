@@ -1,4 +1,4 @@
-// LINT_TAG 4F972C9FF43FA042A68166E58D95FE978200B20A188CB560AD4FD2BAC1A8C6E9
+// LINT_TAG EC6587AAA5505BE48C2E2B4F8B0D16152595099F93F431E1FACE256A4306FE10
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -27,7 +27,6 @@ class ApqIdentificationController extends AdvProductQualityController {
         this.compile = $compile;
         this.location = $location;
         this.apqIdentificationService = apqIdentificationService;
-        this.advProductQualityService = advProductQualityService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.findFormLoaded = {};
         this.stateName = $state.current.name;
@@ -75,6 +74,7 @@ class ApqIdentificationController extends AdvProductQualityController {
 
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQIdentificationParentId", displayAdminPane);
+        this.domain.currentTab = this.name;
     }
 
     initializeUILayout() {
@@ -360,135 +360,38 @@ class ApqIdentificationController extends AdvProductQualityController {
         };
         this.formatDatesToString(apqRecordParams.apqRecord);
 
-        this.apqIdentificationService.saveOrUpdateApqRecord(apqRecordParams).then(data => {
+        this.advProductQualityService.saveOrUpdateApqRecord(apqRecordParams).then(data => {
             $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
                     this.handleValidationErrors(message);
                 } else {
-                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(message);
                 }
             } else {
                 this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.apqRecord = angular.copy(this.domain.getApqRecord());
                 this.saveCustomElementsData(this.domain.getApqRecord())
-                    .then(() => {
-                        this.initializeUILayout();
-                    });
+                    .then(this.initializeUILayout());
             }
         });
     }
 
     validateRequiredCustomFields() {
-        let isValid = true;
-        let invalidCustomElements = [];
         let viewList = [ 'criticalView', 'partView', 'standardView' ];
-
-        viewList.forEach(viewName => {
-            this.getInvalidCustomElements(viewName, invalidCustomElements);
-        });
-
-        if (invalidCustomElements && invalidCustomElements.length > 0) {
-            isValid = false;
-            let errorMessage = this.prepareErrorMessageForCustomElements(invalidCustomElements);
-            this.showErrorMessageForInvalidFields(errorMessage);
-        }
-        return isValid;
-    }
-
-    getInvalidCustomElements(viewName, invalidCustomElements) {
-        this[viewName].forEach(element => {
-            if (!this.isElementValid(element)) {
-                invalidCustomElements.push(element.label);
-            }
-        });
-    }
-
-    isElementValid(element) {
-        let isValid = true;
-        if (element.isCustomElement && element.isRequired  && this.isNullOrEmpty(this.customElementData[element.bindValue])) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
-            this.focusId = element.id;
-            isValid = false;
-        }
-        return isValid;
-    }
-
-    prepareErrorMessageForCustomElements(invalidCustomElements) {
-        let errorMessage = '';
-        invalidCustomElements.forEach(key => {
-            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD");
-            errorMessage += str.replace("%1%", this.getVariMessage(key)) + '\n';
-        });
-        return errorMessage;
+        return super.validateRequiredCustomFields(viewList);
     }
 
     handleValidationErrors(message) {
-        let notFoundFields = [];
-        let invalidFields = [];
-        let errors = JSON.parse(message);
+        let errorAndWarningMessageObj = super.handleValidationErrors(message);
+        let errorMessage = errorAndWarningMessageObj['errorMessage'];
+        let warningMessage = errorAndWarningMessageObj['warningMessage'];
 
-        Object.keys(errors).forEach(key => {
-            if (errors[key] == 'V' || errors[key] == 'N') {
-                this.lookUpUIElementById[key].drawRedBorder = true;
-                invalidFields.push(key);
-            } else {
-                notFoundFields.push(key);
-            }
-        });
-        this.showPreventOrWarningModal(invalidFields, notFoundFields);
-    }
-
-    showPreventOrWarningModal(invalidFields, notFoundFields) {
-        if (invalidFields && invalidFields.length > 0) {
-            let errorMessage = this.prepareErrorMessage(invalidFields);
-            this.showErrorMessageForInvalidFields(errorMessage);
-        } else if (notFoundFields && notFoundFields.length > 0) {
-            let warningMessage = this.prepareWarningMessage(notFoundFields);
-            this.showWarningForNotFoundFields(warningMessage);
-        }
-    }
-
-    prepareErrorMessage(invalidFields) {
-        let errorMessage = '';
-        this.focusId = invalidFields[0];
-        invalidFields.forEach(key => {
-            let str = this.getVariMessage("ENTER_VALID_VARIABLE");
-            if (key == 'apqPo') {
-                errorMessage += this.getVariMessage("PLEASE_ENTER_VALID_PO_NUMBER_AND_LINE_AND_RELEASE_COMBINATION") + '\n';
-            } else {
-                errorMessage += str.replace("%1%", this.getVariMessage(this.lookUpUIElementById[key].displayLabelID)) + '\n';
-            }
-        });
-        return errorMessage;
-    }
-
-    showErrorMessageForInvalidFields(errorMessage) {
-        this.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.doFocus());
-    }
-
-    prepareWarningMessage(notFoundFields) {
-        let warningMessage = '';
-        this.focusId = notFoundFields[0];
-        notFoundFields.forEach(key => {
-            if (key == 'apqPo') {
-                warningMessage += this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_PO_NUMBER_AND_LINE_AND_RELEASE_NOT_ON_FILE") + '\n';
-            } else {
-                let str = this.getVariMessage("DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE");
-                warningMessage += str.replace("%1%", this.getVariMessage(this.lookUpUIElementById[key].displayLabelID)) + '\n';
-            }
-        });
-        return warningMessage;
-    }
-
-    showWarningForNotFoundFields(warningMessage) {
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.saveData(true);
-            } else {
-                this.doFocus();
+        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+            if (accept) {
+                this.saveData(accept);
             }
         });
     }

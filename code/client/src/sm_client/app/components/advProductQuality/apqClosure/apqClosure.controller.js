@@ -1,4 +1,4 @@
-// LINT_TAG 2ADAA1C8B20B2DFD3DBAA6F410F7A2653622823258A4584AB44750E19AB8A008
+// LINT_TAG 71EB95A487942D73E4F7D1ECB09CAA3217C10609AA1FEF805B271A3F2B71D901
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -9,8 +9,6 @@ class ApqClosureController extends AdvProductQualityController {
         super('apqClosure', dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.stateName = $state.current.name;
         this.apqClosureService = apqClosureService;
-        this.advProductQualityService = advProductQualityService;
-        this.apqRecord = {};
         this.isFromUIConfig = false;
         this.defaultContacts = [];
         if (this.stateName.includes('apqtypeuiconfig')) {
@@ -21,38 +19,69 @@ class ApqClosureController extends AdvProductQualityController {
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
         }
 
-        let self = this;
         $scope.$on(this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
             this.subscribeForRecordLockNotification();
+            this.initializeApqClosureFields();
         });
-        $scope.$on( 'tip:logout', () => {
-            $log.info( "caClosure tip:logout" );
-            self.removeOrAddListeners( false );
-            var doLogout = self.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
-                doLogout = true;
-            }
-            if ( doLogout ) {
-                self.logout( true );
-            } else {
-                self.springlogout();
-            }
-        } );
 
-        var displayAdminPane = false;
+        $scope.$on('APQ_TYPE_RECORD_CHANGED', (event, recordSaved) => {
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            if (recordSaved) {
+                this.saveConfiguration();
+            } else {
+                this.initializeUILayout();
+            }
+        });
+
+        $scope.$on('CANCEL_APQ_TYPE_CHANGES', () => {
+            this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
+            this.initializeUILayout();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.MAKE_SCREEN_VIEW_ONLY, () => {
+            this.setScreenViewOnly();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.SAVE_APQ, () => {
+            this.saveData();
+        });
+
+        this.initializeApqClosureFields();
+        let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQClosureParentId", displayAdminPane);
-        this.activate();
+        this.domain.currentTab = this.name;
     }
 
-    activate () {
-        super.activate();
-        this.initAttachmentBars();
-        this.initUISortingOptions();
-        this.loadUILayout();
+    initializeUILayout() {
+        this.loadUILayout().then(()=> {
+            this.initAttachmentBars();
+            this.initUISortingOptions();
+            this.assingViewDataSources( this.adminDrawerView, this.generalView );
+            this.lookUpUIElementById = this.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
+            if (this.isFromUIConfig) {
+                this.apqRecord = {};
+                this.uiConfigSetup();
+            } else {
+                this.loadCustomElementsData(this.apqRecord);
+                this.loadMemoTextOfClosureTab();
+                this.getAllAttachments();
+            }
+            if (this.isClosureViewOnly()) {
+                this.setScreenViewOnly();
+            }
+        });
+    }
+
+    isClosureViewOnly() {
+        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isApqStatusWCL();
+    }
+
+    isApqStatusWCL() {
+        return (this.domain.getApqRecord() && this.domain.getApqRecord().apqStatus == 'WCL');
     }
 
     getApqRecordForClosure() {
-        this.apqRecord = angular.copy(this.domain.getApqRecord());
+        this.apqRecord = angular.copy(this.domain.getApqRecord() ? this.domain.getApqRecord() : {});
     }
 
     getCombinedArrayOfAllSection() {
@@ -60,8 +89,8 @@ class ApqClosureController extends AdvProductQualityController {
     }
 
     processUILayoutString(uiLayoutObj) {
-        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.generalView ]);
-        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.generalView ]);
+        let allSavedElements = this.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.generalView ]);
+        let allDefaultElements = this.createAndLoadLookUpMap([ this.adminDrawerView, this.generalView ]);
         let viewList = [ 'adminDrawerView', 'generalView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
@@ -120,14 +149,8 @@ class ApqClosureController extends AdvProductQualityController {
         }
     }
 
-    drilldownRevisedBy () {
-        this.findFormLoaded.infoDrillDown = true;
-        this.viewInfoDrilldown( this.apqRecord.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-    }
-
     initAttachmentBars () {
-        // let isViewOnly = this.isViewOnlyUIConfig();
-        let isViewOnly = false;
+        let isViewOnly = this.isClosureViewOnly();
         this.closureAttachSettings = {
             "isViewOnly":          isViewOnly,
             "moduleType":          "APQ",
@@ -148,126 +171,44 @@ class ApqClosureController extends AdvProductQualityController {
         this.assignUILayoutDataSources( generalView );
     }
 
-    updateViews () {
-        $log.info( 'updateViews' );
-        // this.loadCustomElementsData(this.apqRecord.caLetter);
-        this.closureAttachSettings.attachmentGrp = this.apqRecord.attachmentGrp;
-        this.loadMemoTextForLetter();
-        this.assingViewDataSources( this.adminDrawerView, this.generalView );
-    }
-
-    updateMemosTextForLetter () {
-        if ( this.apqRecord.isTextRevised == 'T' ) {
-            this.domain.setMemoText( this.apqRecord.closureMtsn, this.apqRecord.closureComment );
-        }
-    }
-
-    loadMemoTextForLetter () {
-        let closureMemoReqDto = {
-            "moduleType":   "APQ",
-            "rStatus":      "A",
-            "mtsn":         this.apqRecord.closureMtsn,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        if ( closureMemoReqDto.mtsn != null && closureMemoReqDto.mtsn != 0 ) {
-            let closeMemoText = this.domain.getMemoText( closureMemoReqDto.mtsn );
-
-            if ( closeMemoText != null ) {
-                this.apqRecord.closureComment = closeMemoText;
-            } else {
-                this.apqClosureService.getMemoText( closureMemoReqDto )
-                    .then( data => {
-                        this.apqRecord.closureComment = data.text;
-                        // this.domain.setMemoText( closureMemoReqDto.mtsn, data.text );
-                    } );
-            }
-        } else {
-            this.apqRecord.closureComment = '';
-        }
-    }
-
-    saveClosureAttachments ( attachmentGrp ) {
-        this.apqRecord.attachmentGrp = attachmentGrp;
-        this.apqRecord.isAttachmentRevised = 'T';
-        this.dataModified();
-    }
-
-    updateClosureComment () {
-        this.apqRecord.isTextRevised = 'T';
-        this.dataModified();
-    }
-
     setScreenViewOnly () {
-        // this.setIsStatusViewOnly( true );
-        this.closureAttachSettings.isViewOnly = true;
-        setTimeout(() =>{
-            $('#closureComment').attr('contenteditable', false);
-            if (this.customDataDivArray) {
-                this.customDataDivArray.map(e =>{
-                    $("#" + e).attr('contenteditable', false);
-                });
-            }
-        });
         super.setScreenViewOnly( this.getCombinedArrayOfAllSection() );
-    }
-
-    // setIsStatusViewOnly ( disabled ) {
-    //     this.isCaViewOnly = disabled;
-    //     if (this.caRecord && this.caRecord.caStatus != "WCL" || this.domain.getCaPwadmin().allowProcWcl != "T") {
-    //         disabled = true;
-    //     }
-    //     this.domain.setProcessEnabled( !disabled );
-    // }
-
-    drawAsterisks () {
-        // this.lookUpUIElementById.teamRecognized.isRequired = ((this.domain.getApqType() && this.domain.getApqType().typeStyle === 'T') ? true : false);
     }
 
     loadUILayout() {
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([ loadCustomElementPromise ]).then(() => {
-            let params = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     this.domain.getApqType() ? this.domain.getApqType().type : null,
-                "typeRev":      this.domain.getApqType() ? this.domain.getApqType().typeRev : null,
-                "businessUnit": this.userData.businessUnit
-            };
-            super.loadUILayout(params).then(result => {
-                if (result && angular.isString(result.layoutObject)) {
-                    let uiLayoutObj = angular.fromJson(result.layoutObject);
-                    if (uiLayoutObj) {
-                        this.processUILayoutString(uiLayoutObj);
+        if (!this.objectIsEmpty(this.domain.getApqType()) && this.domain.getApqType().typeRev) {
+            return this.loadCustomElements().then(() => {
+                let params = {
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     this.domain.getApqType().type,
+                    "typeRev":      this.domain.getApqType().typeRev,
+                    "businessUnit": this.userData.businessUnit
+                };
+                return super.loadUILayout(params).then(result => {
+                    if (result && angular.isString(result.layoutObject)) {
+                        let uiLayoutObj = angular.fromJson(result.layoutObject);
+                        if (uiLayoutObj) {
+                            this.processUILayoutString(uiLayoutObj);
+                        }
+                    } else {
+                        if (result && result.message) {
+                            $log.warn("Error from server on uiLoad: ", result.message);
+                        }
                     }
-                } else {
-                    if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
-                    }
-                }
-                this.assingViewDataSources(this.adminDrawerView, this.generalView);
-                this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
-                setTimeout(() =>{
-                    $('#closureComment').attr('contenteditable', !this.lookUpUIElementById["closureComment"].isReadOnly);
                 });
-                if (this.isFromUIConfig) {
-                    this.setScreenViewOnly();
-                    this.uiConfigSetup();
-                }
-                this.drawAsterisks();
-                this.updateViews();
             });
-        });
+        }
+        return Promise.resolve();
     }
 
-    /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    /**Prepare for Apq Type setup. This function will be called only if user is coming from Apq Type setup */
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
     }
 
-    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateApqType(scope) {
         let self = scope;
         self.updateCustomElementsValidations(self);
@@ -288,7 +229,6 @@ class ApqClosureController extends AdvProductQualityController {
     }
 
     saveConfiguration () {
-        this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
         this.updateRecordsToElementsRelation();
 
         let generalView = this.getViewWithoutDataSources(this.generalView);
@@ -311,13 +251,88 @@ class ApqClosureController extends AdvProductQualityController {
         });
     }
 
-    dataModified () {
-        // this.userAcceptedClientWarnings = false;
-        // this.domain.setIsCaUpdating( true );
-        // //Lock the record
-        // if (this.domain.lockedSn != this.caRecord.casn) {
-        //     super.lockCa(this.caRecord.casn);
-        // }
+    initializeApqClosureFields() {
+        this.getApqRecordForClosure();
+        this.initializeUILayout();
+    }
+
+    loadMemoTextOfClosureTab() {
+        this.apqRecord.closureComment = null;
+        this.getMemoTextByMtsn(this.apqRecord.closureMtsn).then(data => {
+            this.apqRecord.closureComment = data.text;
+        });
+    }
+
+    getAllAttachments() {
+        this.closureAttachSettings.attachmentGrp = this.apqRecord.closureAttachmentGrp;
+    }
+
+    saveClosureAttachments ( attachmentGrp ) {
+        this.apqRecord.closureAttachmentGrp = attachmentGrp;
+        this.apqRecord.isClosureAttachmentRevised = 'T';
+        this.dataModified();
+    }
+
+    updateClosureComment () {
+        this.apqRecord.isClosureTextRevised = 'T';
+        this.dataModified();
+    }
+
+    saveData(userAcceptedAllWarnings) {
+        if (!this.validateRequiredCustomFields()) {
+            return;
+        }
+
+        let apqRecordParams = {
+            "apqRecord":               this.getReadOnlyApqRecordOnThisScreen(),
+            "isCreating":              this.domain.isApqCreating,
+            "isUpdating":              this.domain.isApqUpdating,
+            "isDeleting":              false,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings,
+            "businessUnit":            this.userData.businessUnit,
+            "conditions":              this.getListQueryConditions(),
+            "closureCommentText":      this.apqRecord.closureComment
+        };
+        this.formatDatesToString(apqRecordParams.apqRecord);
+
+        this.advProductQualityService.saveOrUpdateApqRecord(apqRecordParams).then(data => {
+            $log.info('Received: ', data);
+            let message = data.message;
+            if (message) {
+                if (data.validationFailed) {
+                    this.handleValidationErrors(message);
+                } else {
+                    this.showWarningMessage(message);
+                }
+            } else {
+                this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
+                this.subscribeForRecordLockNotification();
+                this.apqRecord = angular.copy(this.domain.getApqRecord());
+                this.saveCustomElementsData(this.domain.getApqRecord())
+                    .then( this.initializeApqClosureFields() );
+            }
+        });
+    }
+
+    getReadOnlyApqRecordOnThisScreen() {
+        return angular.copy(this.apqRecord);
+    }
+
+    validateRequiredCustomFields() {
+        let viewList = [ 'generalView' ];
+        return super.validateRequiredCustomFields(viewList);
+    }
+
+    handleValidationErrors(message) {
+        let errorAndWarningMessageObj = super.handleValidationErrors(message);
+        let errorMessage = errorAndWarningMessageObj['errorMessage'];
+        let warningMessage = errorAndWarningMessageObj['warningMessage'];
+
+        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+            if (accept) {
+                this.saveData(accept);
+            }
+        });
     }
 
     openZoomMemoForm ( element ) {
@@ -330,13 +345,13 @@ class ApqClosureController extends AdvProductQualityController {
         this.adminDrawerView = [];
         this.generalView = [
             {
-                "id":                      "revisedBy",
+                "id":                      "whoModified",
                 "elementType":             "mixedcaseinput",
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "dataSourceName":          "apqRecord",
-                "bindValue":               "revisedBy",
+                "bindValue":               "whoModified",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownRevisedBy",
@@ -347,13 +362,13 @@ class ApqClosureController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "revisedDate",
-                "elementType":             "input",
+                "id":                      "dateModified",
+                "elementType":             "date",
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "dataSourceName":          "apqRecord",
-                "bindValue":               "revisedDate",
+                "bindValue":               "dateModified",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -381,17 +396,15 @@ class ApqClosureController extends AdvProductQualityController {
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "CLOSURE_COMMENTS",
                 "isVisible":               true,
-                // "isReadOnly":              this.isViewOnlyUIConfig(),
-                "isReadOnly":              false,
+                "isReadOnly":              this.isClosureViewOnly(),
                 "attachmentSettingsName":  "closureAttachSettings",
                 "attachmentSaveEventName": "saveClosureAttachments",
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "closureComment",
-                "width":                   "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
+                "width":                   "col-md-12",
                 "ngChangeEventName":       "updateClosureComment",
                 "zoomMemoEventName":       "openZoomMemoForm",
-                // "disableResize":           this.isViewOnlyUIConfig(),
-                "disableResize":           false,
+                "disableResize":           this.isClosureViewOnly(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -399,10 +412,10 @@ class ApqClosureController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             }
         ];
-        // if (this.isViewOnlyUIConfig()) {
-        //     this.disableValidationIcons(this.adminDrawerView);
-        //     this.disableValidationIcons(this.generalView);
-        // }
+        if (this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.generalView);
+        }
     }
 }
 

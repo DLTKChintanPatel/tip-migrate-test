@@ -1,4 +1,4 @@
-// LINT_TAG 9E071D23BFB029D7C281497FE35444CF29A92623E8CF9E93AE677419E7AEA642
+// LINT_TAG B570F3B331887803A7D1F9FCD9E19A9C504BA74268A15CEE0449FDA53E53639D
 'use strict';
 
 import $log from 'hlog';
@@ -20,6 +20,7 @@ class ApqApprovalsController extends AdvProductQualityController {
         this.scope.$on(this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
             self.activate();
         });
+        this.domain.currentTab = this.name;
     }
 
     activate() {

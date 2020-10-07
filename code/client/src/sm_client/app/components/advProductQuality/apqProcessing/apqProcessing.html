@@ -32,3 +32,7 @@
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin"></div>
     </div>
 </div>
+
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.owner"></tipreassigneefindform>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
