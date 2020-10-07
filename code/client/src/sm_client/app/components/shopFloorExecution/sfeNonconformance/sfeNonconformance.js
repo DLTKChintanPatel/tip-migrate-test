@@ -1,4 +1,4 @@
-// LINT_TAG 893A3E8DE77605BF490FC88FE51807C8691090063581415EC1E42387D1FA133
+// LINT_TAG 82D10CC7C1661C611B4332959DC9746B3300C72D8CE27AC72CDE043153394998
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -48,7 +48,7 @@ let sfeNonconformance = angular.module('sfeNonconformance', [
     ncClosure.name,
     ncTypeList.name,
     ncActionHistory.name,
-    // 'linkedcacreationprompt',
+    'linkedcacreationprompt',
     'reassigneefindform',
     'sfeclock'
 ])
