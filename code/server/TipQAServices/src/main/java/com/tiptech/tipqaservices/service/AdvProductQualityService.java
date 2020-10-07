@@ -1,4 +1,4 @@
-// LINT_TAG FC0A52690E9CABFDA8045305A1E2DE3EE6B200C9B69523AD98F55520DCD21D43
+// LINT_TAG CC22438E387F0C556AD0B1A8C9CEDA0F78899CC9A4C45D707F1C9ACA0FE3BD2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.dao.ApqEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ApqVoidDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -19,7 +21,9 @@ import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachRequestDTO;
@@ -37,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveApqEscalationDataRequestDTO;
@@ -180,6 +185,11 @@ public class AdvProductQualityService extends BaseDAO {
     @Autowired
     private NotificationTemplateService notificationTemplateService;
 
+    @Autowired
+    private GCategoryDAO gCategoryDAO;
+
+    @Autowired
+    private GRiskAssessmentLevelDAO gRiskAssessmentLevelDAO;
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
@@ -514,13 +524,19 @@ public class AdvProductQualityService extends BaseDAO {
 
     private void updateMemoTextsForApqRecord(Session session, ApqCreateOrUpdateRequestDTO req, ApqRecord apqRecordToSave) throws Exception {
         if("T".equals(apqRecordToSave.getIsProcessingTextRevised())) {
-            memosDAO.updateMemo(session, "APQ", req.getProcessingCommentText(), apqRecordToSave.getBusinessUnit(), 0L);
+            apqRecordToSave.setProcessingMtsn(
+                memosDAO.updateMemo(session, "APQ", req.getProcessingCommentText(), apqRecordToSave.getBusinessUnit(), 0L)
+            );
         }
         if("T".equals(apqRecordToSave.getIsRiskTextRevised())) {
-            memosDAO.updateMemo(session, "APQ", req.getRiskAssessmentCommentText(), apqRecordToSave.getBusinessUnit(), 0L);
+            apqRecordToSave.setRiskMtsn(
+                memosDAO.updateMemo(session, "APQ", req.getRiskAssessmentCommentText(), apqRecordToSave.getBusinessUnit(), 0L)
+            );
         }
         if("T".equals(apqRecordToSave.getIsClosureTextRevised())) {
-            memosDAO.updateMemo(session, "APQ", req.getClosureCommentText(), apqRecordToSave.getBusinessUnit(), 0L);
+            apqRecordToSave.setClosureMtsn(
+                memosDAO.updateMemo(session, "APQ", req.getClosureCommentText(), apqRecordToSave.getBusinessUnit(), 0L)
+            );
         }
     }
 
@@ -652,8 +668,15 @@ public class AdvProductQualityService extends BaseDAO {
 
     public ApqAuxiliaryDataResponseDTO getApqAuxiliaryData(BaseRequestDTO request) throws Exception {
         ApqAuxiliaryDataResponseDTO response = new ApqAuxiliaryDataResponseDTO();
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
         ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), ApqPwadmin.class);
+        List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
+                "A", null, "T"), buList);
+        List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(buList);
         response.setApqPwadmin(apqPwAdmin);
+        response.setCategoryList(categoryList);
+        response.setRiskAssessmentLevelList(riskAssessmentLevelList);
         return response;
     }
 
