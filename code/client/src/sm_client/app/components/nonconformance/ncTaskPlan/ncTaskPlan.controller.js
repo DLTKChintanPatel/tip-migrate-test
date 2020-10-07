@@ -1,4 +1,4 @@
-// LINT_TAG F44E401D641BE025DC36D4AE3328BEBF3CB6E891B28FFE8C499FA97EECA14EEE
+// LINT_TAG 406CBB8C071D93EB65CE9AA24967EE3847C866731D706A5FB389174941DE0967
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -36,6 +36,8 @@ class NcTaskPlanController extends NonconformanceController {
         this.selectTask = false;
         this.addDeleteDisable = false;
         this.reSeqDisable = false;
+        this.instructionReadOnly = true;
+        this.resultReadOnly = true;
         // this.canAddFollowupComments = true;
         this.currentLetter = $stateParams.currentLetter;
         this.lineNumber = $stateParams.lineNumber;
@@ -300,6 +302,9 @@ class NcTaskPlanController extends NonconformanceController {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
 
+            this.instructionReadOnly = this.disableTextArea(true);
+            this.resultReadOnly = this.disableTextArea(false);
+
             if ( e.currentDeselectedRowKeys[0] ) {
                 let selectedRow = self.ncTaskPlanGridData.find(x => (x.tpsn == e.currentDeselectedRowKeys[0]));
                 if ( selectedRow && (selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T")) {
@@ -484,12 +489,12 @@ class NcTaskPlanController extends NonconformanceController {
                             }
                         }
                         $log.info( 'taskComplete', e.data.taskComplete );
-                    } else if ( e.column.dataField === 'ncLetter' && this.ncType.consolidateTaskPlan == 'T' && ( this.ncRecord.ncStatus != 'WCL' || ( this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL' ) ) ) {
-                        e.cancel = false;
-                    } else if ( e.column.dataField === 'dateActionDue' || e.column.dataField === 'dateExtended' && ( this.ncRecord.ncStatus != 'WCL' || ( this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL' ) ) ) {
-                        e.cancel = false;
-                    } else if ( e.column.dataField === 'assignTo' && ( this.ncRecord.ncStatus != 'WCL' || ( this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL' ) ) ) {
-                        e.cancel = false;
+                    } else if ( e.column.dataField === 'ncLetter' ) {
+                        e.cancel = (this.ncType.consolidateTaskPlan != 'T') || !( this.ncRecord.ncStatus != 'WCL' || this.ncPwadmin.allowEditKeyTaskData != 'T' );
+                    } else if ( e.column.dataField === 'dateActionDue' || e.column.dataField === 'dateExtended' ) {
+                        e.cancel = !( this.ncRecord.ncStatus != 'WCL' || this.ncPwadmin.allowEditKeyTaskData != 'T' );
+                    } else if ( e.column.dataField === 'assignTo' ) {
+                        e.cancel = !( this.ncRecord.ncStatus != 'WCL' || this.ncPwadmin.allowEditKeyTaskData != 'T' );
                     } else if (( this.ncRecord.ncStatus != 'WCL' || ( self.ncPwadmin.allowEditDescTaskPlanTemp == 'T' ))) {
                         e.cancel = false;
                     }
@@ -1448,7 +1453,7 @@ class NcTaskPlanController extends NonconformanceController {
 
     openZoomMemoForm ( element ) {
         this.zoomElement = element;
-        this.zoomElement.isReadOnly = this.disableTextArea(true);
+        this.zoomElement.isReadOnly = element == this.taskElemeent ? this.instructionReadOnly : this.resultReadOnly;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
     }
@@ -1471,7 +1476,7 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     disableTextArea(isInstruction) {
-        let canEditInstruction = !this.recordIsViewOnly && ( this.ncRecord.ncStatus != 'WCL' || ( this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL' ));
+        let canEditInstruction = !this.recordIsViewOnly && ( this.ncRecord.ncStatus != 'WCL' || ( this.ncPwadmin.allowEditKeyTaskData == 'F' && this.ncRecord.ncStatus == 'WCL' ));
         let isDisabled = ((isInstruction && !canEditInstruction) || this.recordIsViewOnly);
         this.dispoTaskInsAttachSettings.isViewOnly = !canEditInstruction;
         this.resultsAttachSettings.isViewOnly = this.recordIsViewOnly;
@@ -1488,8 +1493,11 @@ class NcTaskPlanController extends NonconformanceController {
                 this.resultsAttachSettings.isViewOnly = true;
             } else if (keys.length == 1) {
                 isDisabled = keys[0].taskComplete == "T" ? true : isDisabled;
-                this.dispoTaskInsAttachSettings.isViewOnly = isDisabled;
-                this.resultsAttachSettings.isViewOnly = isDisabled;
+                if (isInstruction) {
+                    this.dispoTaskInsAttachSettings.isViewOnly = isDisabled;
+                } else {
+                    this.resultsAttachSettings.isViewOnly = isDisabled;
+                }
             }
         } else {
             isDisabled = true;
@@ -1514,10 +1522,9 @@ class NcTaskPlanController extends NonconformanceController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.disableTextArea(true)';
         editorConfig.bindingOptions = {
             "value":    'vm.taskPlanText',
-            "readOnly": 'vm.disableTextArea(true)',
+            "readOnly": 'vm.instructionReadOnly',
             "disabled": 'false'
         };
         return editorConfig;
@@ -1537,10 +1544,9 @@ class NcTaskPlanController extends NonconformanceController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.disableTextArea(false)';
         editorConfig.bindingOptions = {
             "value":    'vm.resultsText',
-            "readOnly": 'vm.disableTextArea(false)',
+            "readOnly": 'vm.resultReadOnly',
             "disabled": 'false'
         };
         return editorConfig;
@@ -1573,13 +1579,15 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     openPersonApprovalGroupModal(rowIndex) {
-        this.findFormLoaded.loginId = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
-            let tpsn = datagrid.getKeyByRowIndex(rowIndex);
-            this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == tpsn));
-            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
-        }, 0);
+        if (this.ncRecord.ncStatus != 'WCL' || this.ncPwadmin.allowEditKeyTaskData != 'T') {
+            this.findFormLoaded.loginId = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
+                let tpsn = datagrid.getKeyByRowIndex(rowIndex);
+                this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == tpsn));
+                openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+            }, 0);
+        }
     }
 
     approvalGroupFindFormGridClickOK(selectedRow) {

@@ -1,4 +1,4 @@
-// LINT_TAG 4BC8EEA16C2FC85C1F76B2C1A0D33E0C7E61B1BC81CA866B5B68E20E13176C70
+// LINT_TAG 522B54839531F31803D2E3934949F3EB6150151F7C1A1C69B489B46ECF3620DE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -195,8 +195,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
         attachmentUploadDTO.storeFile = "T";
         attachmentUploadDTO.storeDoc = "F";
+        attachmentUploadDTO.dmsn = 0;
+        attachmentUploadDTO.isDmTemplate = false;
         attachmentUploadDTO.businessUnit = thisScope.settings.businessUnit;
-        attachmentUploadDTO.dmsnBusinessUnit = thisScope.settings.businessUnit;
         attachmentUploadDTO.docViewed = "F";
         attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
 

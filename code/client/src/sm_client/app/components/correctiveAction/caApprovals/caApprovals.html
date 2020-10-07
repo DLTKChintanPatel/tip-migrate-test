@@ -119,7 +119,7 @@
                <label></label>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}" ng-click="vm.yesMarkAsReject()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}" ng-click="vm.requestApprReject()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}" ng-click="vm.unlockRecord();"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
@@ -129,28 +129,26 @@
 <div class="modal" id="apprRejectReason" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
-            <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].APPROVAL_REJECTION}}">
-                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].APPROVAL_REJECTION}}}</div>
-                </h5>
+            <div class="modal-header">
+                <div class="modal-title text-center" ng-attr-title="{{vm.vari[0].APPROVAL_REJECTION}}">{{vm.vari[0].APPROVAL_REJECTION}}</div>
             </div>
-            <div class="modal-body" style="white-space:pre-line;">
-                <div class="row" ng-attr-title="{{vm.vari[0].APPROVAL_REJECTION_REASON}}">
-                    <label>{{vm.vari[0].APPROVAL_REJECTION_REASON}}</label><span ng-show="vm.caType.caTypeExt.reqApprRejectReason == 'P'" class="required">*</span>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label ng-attr-title="{{vm.vari[0].APPROVAL_REJECTION_REASON}}">{{vm.vari[0].APPROVAL_REJECTION_REASON}}</label><span ng-show="vm.caType.caTypeExt.reqApprRejectReason == 'P'" class="required">*</span>
+                        <select id="apprRejectReasonField" class="form-control" ng-options="item.apprRejectReason as item.apprRejectReason + ' - ' + item.apprRejectDesc for item in vm.apprRejectReasons" ng-model="vm.apprRejectReason" ng-class="{'required-field': vm.caType.caTypeExt.reqApprRejectReason == 'P'}"></select>
+                    </div>
                 </div>
                 <div class="row">
-                    <select id="apprRejectReasonField" ng-options="item.apprRejectReason as item.apprRejectReason + ' - ' + item.apprRejectDesc for item in vm.apprRejectReasons" ng-model="vm.apprRejectReason" ng-class="{'required-field': vm.caType.caTypeExt.reqApprRejectReason == 'P'}"></select>
-                </div>
-                <div class="row" ng-attr-title="{{vm.vari[0].COMMENTS}}"><span ng-show="vm.caType.caTypeExt.reqApprRejectComment == 'P'" class="required">*</span>
-                    <label>{{vm.vari[0].COMMENTS}}</label>
-                </div>
-                <div class="row">
-                    <div id="apprRejectCommentField" dx-html-editor="vm.getEditorConfigApprRejectComment()" ng-class="{'required-field': vm.caType.caTypeExt.reqApprRejectComment == 'P'}"></div>
+                    <div class="col-sm-12">
+                        <label ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label><span ng-show="vm.caType.caTypeExt.reqApprRejectComment == 'P'" class="required">*</span>
+                        <div id="apprRejectCommentField" dx-html-editor="vm.getEditorConfigApprRejectComment()" ng-class="{'required-field': vm.caType.caTypeExt.reqApprRejectComment == 'P'}"></div>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.apprReject()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.apprReject()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

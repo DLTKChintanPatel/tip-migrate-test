@@ -1,4 +1,4 @@
-// LINT_TAG 817AC9945DE52FFD1C072DA0FAAE940CE37727362F1FBB15EA358654AFE3AE11
+// LINT_TAG D1AE77F5C7607BF4386E6B93EEEB9828AD14922184E9F610119E9AAAAF798B15
 'use strict';
 import $log from 'hlog';
 import ApprRejectController from '../apprReject.controller';
@@ -60,7 +60,7 @@ class ApprRejectFormViewController extends ApprRejectController {
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                this.messageDialogBoxService.show(self.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
+                self.messageDialogBoxService.show(self.vari[0].SAVE_DATA_WARNING, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error

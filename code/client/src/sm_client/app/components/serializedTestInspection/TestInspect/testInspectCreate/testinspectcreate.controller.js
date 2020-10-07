@@ -1,4 +1,4 @@
-// LINT_TAG E15C680B78E5C6CC37C80F1FC393DB3A712E19B226F18AD7687C5CB865F0C65A
+// LINT_TAG 63F5CEDBA789A5DA8371076B69EA24D2CB0BCB0FE86AE14F0DF53033DB22F692
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -526,7 +526,11 @@ class TetsInspectionCreateController extends TestInspectController {
                     this.dataObject.isSingleOrMultipleDefect = "single";
                     //this.showSingleMultiple = false;
                     this.resultToggle("Pass");
-                    this.clearComponents();
+                    if (this.domain.snSetup.clearAllTiFields == 'T') {
+                        this.clearPartial();
+                    } else {
+                        this.clearComponents();
+                    }
                     this.clearPopups();
                     this.setRetestReinspect(this.dataObject.selectedSerials);
                     this.dataObject.toolUsageData = [];
@@ -555,12 +559,22 @@ class TetsInspectionCreateController extends TestInspectController {
                         this.dataObject.isSingleOrMultipleDefect = "single";
                         this.showSingleMultiple = false;
                         this.resultToggle("Pass");
-                        this.clearComponents();
+                        if (this.domain.snSetup.clearAllTiFields == 'T') {
+                            this.clearPartial();
+                        } else {
+                            this.clearComponents();
+                        }
                         this.clearPopups();
                         this.setRetestReinspect(this.dataObject.selectedSerials);
                         this.dataObject.toolUsageData = [];
                         this.hidePartRevision = true;
                         this.hideWorkOrderPartRev = true;
+                    } else {
+                        if (this.domain.snSetup.clearAllTiFields == 'T') {
+                            this.clearPartial();
+                        } else {
+                            this.clearComponents();
+                        }
                     }
                 }
             });
@@ -717,10 +731,10 @@ class TetsInspectionCreateController extends TestInspectController {
         //this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
         this.dataObject.serialNumberList = null; //this.serialNumberList[0] = null;
         //this.dataObject.password;
-        //this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+        //this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
         //this.serialNumberList[this.serialNumberList.length-1] = null; //don't need if serialNumberList is being reset
         this.dataObject.workCenter = null;
-        //this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
+        //this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub
         this.dataObject.partNumber = null;
         this.dataObject.resultRemarks = '';
         this.resultAttachSettings.attachmentGrp = 0;
@@ -728,11 +742,14 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.inspQty = 0;
         this.dataObject.defectQty = 0;
         this.dataObject.workOrder = null;
-        this.dataObject.operationCode = null;
+        // this.dataObject.operationCode = null;
         this.dataObject.stepOrderSub = null;
         this.dataObject.stepOrder = null;
-        this.operation = null;
+        // this.operation = null;
         this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
+        this.dataObject.startingSerial = null;
+        this.dataObject.endingSerial = null;
+        this.dataObject.inspPartRevision = null;
         this.componentDetails.partNumber = null;
         this.componentDetails.serialNumber = null;
         this.componentDetails.operatorResponsible = null;

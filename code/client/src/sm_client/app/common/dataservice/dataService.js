@@ -1,5 +1,5 @@
 
-// LINT_TAG CF670597C8B26F9264FAFD34C31C7435BBC71ED789AC0B83CB548F77C05404F0
+// LINT_TAG 5140504D7C16ADB197F3EC862732FA548A87A48D6BE5CBE461DCC992CD8AE483
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4053,6 +4053,10 @@ class DataService {
 
     getAcPwAdmin(params) {
         return this.doPut('ac/pwAdmin', params);
+    }
+
+    getRiPwAdmin(params) {
+        return this.doPut('ri/pwAdmin', params);
     }
 
     //////////// End of PwAdmins
@@ -9277,6 +9281,34 @@ class DataService {
 
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
+    }
+
+    saveOrUpdateSrLetterDistribution(params) {
+        return this.doPut('SupplierPerformance/saveOrUpdateLetterDistribution', params);
+    }
+
+    getSrLetterDistributionList(params) {
+        return this.doPut('SupplierPerformance/getSrLetterDistributionList', params);
+    }
+
+    getApqApprovalsList(params) {
+        return this.doPut('apq/getApqApprovalsList', params);
+    }
+
+    createOrUpdateApqApproval(params) {
+        return this.doPut('apq/createOrUpdateApqApproval', params);
+    }
+
+    updateApqApprovalCommentsAndAttach(params) {
+        return this.doPut('apq/updateApqApprovalCommentsAndAttach', params);
+    }
+
+    saveApprovalList(params) {
+        return this.doPut('apq/saveApprovalList', params);
+    }
+
+    processToNextAPQStatus(params) {
+        return this.doPut('apq/processToNextStatus', params);
     }
 
     static factory($q, $http, restService) {

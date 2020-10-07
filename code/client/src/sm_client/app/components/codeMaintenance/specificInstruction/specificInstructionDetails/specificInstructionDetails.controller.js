@@ -1,4 +1,4 @@
-// LINT_TAG 20043CB6105D6C82E9E2C169BCEB4A451E661B10910DC6F564F5E2204DADD555
+// LINT_TAG 40D65C0AD7E0E3565A003713B4F4CA056B6543BF7DCEB8A1B01931F616E5E726
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -795,16 +795,20 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     }
                 }
                 let params = {
-                    "operation":    selectedData[0].operationCode,
-                    "businessUnit": this.userData.businessUnit
+                    "operationCode": this.specificInstructionRecord.operationCode,
+                    "planNumber":    this.specificInstructionRecord.planNumber,
+                    "planRevision":  this.specificInstructionRecord.planRevision,
+                    "businessUnit":  this.userData.businessUnit
                 };
-                this.dataService.getOperation(params).then(result1 => result1.data).then(data1 => {
-                    if (data1 && !data1.message) {
+                this.dataService.getOperationCodeByPlanAndOperation(params).then(result1 => result1.data).then(data1 => {
+                    if (data1.message) {
+                        console.log(data1.message);
+                    } else {
                         if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
                             this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
                                 this.domain.saveDataDisable = true;
                                 if (data.operationUpdated) {
-                                    this.updateOperationRevisionForTemplates(data1);
+                                    this.updateOperationRevisionForTemplates(data1.gOperation);
                                 // let formParams = {
                                 //     "operationRecord": this.operationRecord
                                 // };
@@ -814,7 +818,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             });
                         } else {
                             if (data.operationUpdated) {
-                                this.updateOperationRevisionForTemplates(data1);
+                                this.updateOperationRevisionForTemplates(data1.gOperation);
                             }
                         }
 

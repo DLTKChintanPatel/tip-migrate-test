@@ -1,4 +1,4 @@
-// LINT_TAG BCA8D768284502B56ABAA38673945C408FA8B4D5FDFD4318A4113BEA214A1C24
+// LINT_TAG 8B6B7D29D4FFF270A2E0671D3D5F2893283028016666A07D6086C0E55EC33939
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -188,6 +188,11 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.ncData.nclines[i].isInvestTextRevised = 'F';
                 this.ncData.nclines[i].isAttachmentRevised = 'F';
                 this.ncData.nclines[i].isInvestAttachmentRevised = 'F';
+
+                if (this.shouldUpdateAttachmentFromDiffModules(this.ncData.nclines[i])) {
+                    this.standardDispoAttachSettings.businessUnit = this.ncData.nclines[i].businessUnit;
+                    this.standardDispoAttachSettings.attachmentGrp = this.ncData.nclines[i].attachmentGrp || 0;
+                }
             }
         }
 
@@ -202,24 +207,14 @@ class ncDiscrepancyController extends NonconformanceController {
         }, 250 );
     }
 
+    shouldUpdateAttachmentFromDiffModules(record) {
+        return !this.isNullOrEmpty(record.modLinkSn) && !this.isNullOrEmpty(record.ncDesc) && !this.isNullOrEmpty(record.attachmentGrp) && record.attachmentGrp > 0 && record.modLinkSn > 0;
+    }
+
     activate () {
         super.activate();
         this.initUISortingOptions();
         this.loadNCDiscrepancyData();
-    }
-
-    warningClickOk () {
-        this.doFocus();
-    }
-
-    clickOkWarnModal () {
-        angular.element( '#warningMessNcDiscrep' ).modal( 'hide' );
-        if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
-            // this.$state.go('app.nonconformance.ncidentification');
-            super.navigateToPage( 'ncidentification' );
-        } else {
-            this.doFocus();
-        }
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -836,8 +831,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.dataService.getDefectCodeBasedOnFactoryForNc( req )
                         .then( data =>{
                             if ( data.data.message ) {
-                                this.warningMessage = data.data.message;
-                                angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                    this.doFocus();
+                                });
                             } else if (data.data.defectCodeList && data.data.defectCodeList.length > 0) {
                                 this.ncData.ncDefectCodes = data.data.defectCodeList;
                                 this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
@@ -862,8 +858,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.ncDiscrepancyService.getDefectCodeBasedOnDefLocationForNc( req )
                     .then( data =>{
                         if ( data.message ) {
-                            this.warningMessage = data.message;
-                            angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                this.doFocus();
+                            });
                         } else {
                             this.ncData.ncDefectCodes = data.defectCodeList;
                             this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
@@ -890,8 +887,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.ncDiscrepancyService.getDefectCodesBasedOnProcCodeForNc( req )
                     .then( data =>{
                         if ( data.message ) {
-                            this.warningMessage = data.message;
-                            angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                this.doFocus();
+                            });
                         } else {
                             this.ncData.ncDefectCodes = data.defectCodeList;
                             this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
@@ -918,8 +916,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.dataService.getDefectCodeBasedOnType( req ).then(result => result.data)
                     .then( data =>{
                         if ( data.message ) {
-                            this.warningMessage = data.message;
-                            angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                this.doFocus();
+                            });
                         } else {
                             this.ncData.ncDefectCodes = data.defectCodeList;
                             this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
@@ -1244,8 +1243,9 @@ class ncDiscrepancyController extends NonconformanceController {
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{
                 if ( data.data.message ) {
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                    this.messageDialogBoxService.show("VIEW_PERSON_APPR_GRP", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        this.doFocus();
+                    });
                 } else {
                     if ( data.data.contactList.length > 0 ) {
                         this.defaultContacts[0] = data.data.contactList[0];
@@ -1349,9 +1349,11 @@ class ncDiscrepancyController extends NonconformanceController {
         $log.info( "isValidField" );
         if ( this.lookUpUIElementById[element].isRequired && (((typeof value != 'string') && this.isNullOrEmpty( value )) || ((typeof value == 'string') && this.isNullOrEmpty( this.stripTagsAndWhitespaceFromHTML(value) )) )) {
             this.lookUpUIElementById[element].drawRedBorder = true;
-            this.warningMessage = message + ": " + this.ncLineItem.ncLetter;
+            let warningMessage = message + ": " + this.ncLineItem.ncLetter;
             this.focusId = element;
-            angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                this.doFocus();
+            });
             this.checkViewUpdate();
             return true;
         } else {
@@ -1364,9 +1366,11 @@ class ncDiscrepancyController extends NonconformanceController {
         $log.info( "isRequiredQty" );
         if ( this.lookUpUIElementById[element].isRequired && ( this.isNullOrEmpty( value ) || value <= 0 ) ) {
             this.lookUpUIElementById[element].drawRedBorder = true;
-            this.warningMessage = message + ": " + this.ncLineItem.ncLetter;
+            let warningMessage = message + ": " + this.ncLineItem.ncLetter;
             this.focusId = element;
-            angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                this.doFocus();
+            });
             this.checkViewUpdate();
             return true;
         } else {
@@ -1481,9 +1485,11 @@ class ncDiscrepancyController extends NonconformanceController {
 
             if ( this.lookUpUIElementById.defectQty.isRequired && this.ncLineItem.defectQty < this.ncLineItem.lineQty ) {
                 this.lookUpUIElementById.defectQty.drawRedBorder = true;
-                this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": " + this.ncLineItem.ncLetter;
+                let warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": " + this.ncLineItem.ncLetter;
                 this.focusId = "defectQty";
-                angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    this.doFocus();
+                });
                 this.checkModifyNcline();
                 this.checkViewUpdate();
                 deferred.reject( "nclines validation failed" );
@@ -1543,7 +1549,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 self.isCustomElementValid(element);
             });
             if (!this.validData) {
-                angular.element('#warningMessNcDiscrep').modal('show');
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.ncLine);
                 this.checkModifyNcline();
                 this.checkViewUpdate();
@@ -1563,18 +1569,22 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.ncDiscrepancyService.verifyCorrectiveAction( params ).then( data => {
                     if ( !data.found ) {
                         this.lookUpUIElementById.canumber.drawRedBorder = true;
-                        this.warningMessage = this.vari[0].CA_NUMBER_NOT_FOUND + ": " + this.ncLineItem.ncLetter;
+                        let warningMessage = this.vari[0].CA_NUMBER_NOT_FOUND + ": " + this.ncLineItem.ncLetter;
                         this.focusId = "canumber";
-                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.doFocus();
+                        });
                         this.checkModifyNcline();
                         this.checkViewUpdate();
                         deferred.reject( "nclines validation failed" );
                         return;
                     } else if ( this.ncType.useTypeToCaTypeRel === 'T' && !data.inNcTypeToCaTypeRelation ) {
                         this.lookUpUIElementById.canumber.drawRedBorder = true;
-                        this.warningMessage = this.vari[0].CA_TYPE_FOR_CA_NUMBER_NOT_IN_REL + ": " + this.ncLineItem.ncLetter;
+                        let warningMessage = this.vari[0].CA_TYPE_FOR_CA_NUMBER_NOT_IN_REL + ": " + this.ncLineItem.ncLetter;
                         this.focusId = "canumber";
-                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.doFocus();
+                        });
                         this.checkModifyNcline();
                         this.checkViewUpdate();
                         deferred.reject( "nclines validation failed" );
@@ -1613,9 +1623,10 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.dataService.getTraceableBOMDrilldown(params).then(result => {
                     let data = result.data;
                     if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
                         this.focusId = null;
-                        angular.element('#warningMessNcDiscrep').modal('show');
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.doFocus();
+                        });
                         reject('component part number/reference designator validation failed');
                     } else if ((params.compPartNumber || params.referenceDesignator) && data.snBOMLowerList.length == 0) {
                         let message = this.vari[0].COMPONENT_PART_NUMBER_REFERENCE_DESIGNATOR_SELECTED_DOES_NOT_APPEAR_IN_THE_LOWER_BOM_HIERARCHY;
@@ -1626,9 +1637,8 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             message = message.replace('%1%', params.compPartNumber + ' / ' + params.referenceDesignator);
                         }
-                        this.warningMessage = message;
                         this.focusId = null;
-                        angular.element('#warningMessNcDiscrep').modal('show');
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         reject('component part number/reference designator validation failed');
                     } else {
                         if (data.snBOMLowerList.length > 1) {
@@ -1661,8 +1671,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 nclinesQtyTotal = nclinesQtyTotal + this.ncData.nclines[i].lineQty;
             }
             if ( nclinesQtyTotal < this.ncRecord.ncQtyNc ) {
-                this.warningMessage = this.vari[0].QTY_DO_NOT_MATCH;
-                angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                this.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
                 deferred.reject( "qty not valid" );
             } else {
                 deferred.resolve( [] );
@@ -1679,8 +1688,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         let message = this.vari[0].SERIAL_NUMBER_AVAILABLE_AND_NOT_ALLOCATED;
                         message = message.replace("%1%", data.avaliableSerialNums);
                         message = message.replace("%2%", data.unassignedSerialNums);
-                        this.warningMessage = message;
-                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         deferred.reject( "serial allotment not valid" );
                     } else {
                         deferred.resolve( [] );
@@ -1730,13 +1738,11 @@ class ncDiscrepancyController extends NonconformanceController {
                             let message = data.message;
                             if (message) {
                                 if (message.indexOf("exception") >= 0) {
-                                    this.warningMessage = message;
-                                    angular.element('#warningMessNcDiscrep').modal('show');
+                                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else if (message == "FORCE_TO_CREATE_CHILD_NC") {
                                     this.processChildNc();
                                 } else {
-                                    this.warningMessage = this.vari[0][message];
-                                    angular.element('#warningMessNcDiscrep').modal('show');
+                                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                                 deferred.resolve([]);
                             } else {
@@ -1995,8 +2001,7 @@ class ncDiscrepancyController extends NonconformanceController {
         };
         this.ncDiscrepancyService.getNextStatusAssignTo( params ).then( data => {
             if ( data.message ) {
-                self.warningMessage = data.message;
-                angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if ( data.approvalGroup && data.approvalGroup.length > 0 ) {
                     self.nextStatusAssignee = data.approvalGroup;
@@ -2011,12 +2016,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         self.ncDiscrepancyService.getApprovalData( params )
                             .then( result => {
                                 if ( result.message ) {
-                                    if (self.vari[0][result.message]) {
-                                        self.warningMessage = self.vari[0][result.message];
-                                    } else {
-                                        self.warningMessage = result.message;
-                                    }
-                                    angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                                    self.messageDialogBoxService.show(result.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     self.loginIdGridData = result.loginIdList;
                                     if ( self.loginIdGridData && self.loginIdGridData.length > 0 ) {
@@ -2071,14 +2071,13 @@ class ncDiscrepancyController extends NonconformanceController {
                             }
                         });
                     } else if (data.message && data.message.includes(self.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
-                        self.warningMessage = data.message;
-                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        self.warningMessage = self.vari[0][data.message];
-                        if ( !self.warningMessage ) {
-                            self.warningMessage = self.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                        let warningMessage = self.vari[0][data.message];
+                        if ( !warningMessage ) {
+                            warningMessage = self.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                         }
-                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
@@ -2104,8 +2103,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         self.ncDiscrepancyService.getNcRecord( reqParams )
                             .then( ncData => {
                                 if ( ncData.message ) {
-                                    self.warningMessage = ncData.message;
-                                    angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                                    self.messageDialogBoxService.show(ncData.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     self.domain.setNcData( ncData );
                                     self.ncRecord = ncData.ncRecord;
@@ -2221,8 +2219,7 @@ class ncDiscrepancyController extends NonconformanceController {
     clickAdd () {
         $log.info( 'clickAdd' );
         if ( this.scope.letterHighest === 'ZZ' ) {
-            this.warningMessage = this.vari[0].MAX_NC_LINES;
-            angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+            this.messageDialogBoxService.show("MAX_NC_LINES", this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
@@ -2237,6 +2234,25 @@ class ncDiscrepancyController extends NonconformanceController {
 
     canDeleteLetter () {
         return this.canEditThisStatus && this.scope.currentNumber > -1;
+    }
+
+    handleDefaultDiscrepanyDesc(discrepancyDesc) {
+        let params = {
+            "shortDesc":    discrepancyDesc,
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.ncDiscrepancyService.getStandardDispositionList(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMessNcDiscrep').modal('show');
+                } else {
+                    let dispositionDataListGridData = data.dispositionRecordList;
+                    return this.getStandardDispoMemoText(dispositionDataListGridData[0])
+                        .then(() => this.actuallyAppendStandardDispo('R'));
+                }
+            });
     }
 
     addLine () {
@@ -2293,6 +2309,11 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.defectCode != '' ) {
             this.getDefectCodeDesc();
         }
+
+        if (this.shouldLoadDefaultDiscrepancyText()) {
+            this.handleDefaultDiscrepanyDesc(this.ncType.discrepancyDesc);
+        }
+
         if ( this.ncType.forceCcPre ) {
             this.ncLineItem.causeCode = this.ncType.forceCcPre;
         }
@@ -2313,6 +2334,12 @@ class ncDiscrepancyController extends NonconformanceController {
         this.updateViews();
         this.creatingNC = false;
         this.domain.isNcUpdating = true;
+    }
+
+    shouldLoadDefaultDiscrepancyText () {
+        return this.ncType && this.ncType.discrepancyDesc
+            && ((!this.isNullOrEmpty(this.ncData.modLinkSn) && this.ncLineItem.ncDesc == "")
+            || this.isNullOrEmpty(this.ncData.modLinkSn));
     }
 
     getLineQtyBasedOnTraceability() {
@@ -2345,14 +2372,12 @@ class ncDiscrepancyController extends NonconformanceController {
     clickDelete () {
         $log.info( 'clickDelete' );
         if ( this.scope.currentNumber != this.getNumberFromLetter( this.scope.letterHighest ) ) {
-            this.warningMessage = this.vari[0].LETTER_DELETE_WARNING;
-            angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+            this.messageDialogBoxService.show("LETTER_DELETE_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         for ( let nclineD of this.ncData.nclinesD ) {
             if ( this.ncLineItem.ncLetter === nclineD.ncLetter ) {
-                this.warningMessage = this.vari[0].NC_MATCHING_DISCREPANCY_LETTER;
-                angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                this.messageDialogBoxService.show("NC_MATCHING_DISCREPANCY_LETTER", this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
         }
@@ -2786,13 +2811,12 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
                         if (!this.objectIsEmpty(data)) {
                             if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessNcDiscrep').modal('show');
+                                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else if (data.isLocked && this.domain.lockedByOther) {
                                 this.setScreenViewOnly(false);
                                 if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                    angular.element('#warningMessNcDiscrep').modal('show');
+                                    let warningMessage = this.generateRecordLockInfoMessage(data);
+                                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
                                 if (this.notificationService) {
@@ -2822,9 +2846,8 @@ class ncDiscrepancyController extends NonconformanceController {
             this.ncDiscrepancyService.validatePartNum( params )
                 .then( data =>{
                     if ( data.message ) {
-                        this.warningMessage = this.vari[0][data.message];
                         this.lookUpUIElementById.dispPn.drawRedBorder = true;
-                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } );
         }
@@ -2859,8 +2882,8 @@ class ncDiscrepancyController extends NonconformanceController {
         $log.info( "UI Layout save obj:", params );
         super.saveUILayout( params ).then( result =>{
             if ( result.message ) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } );
         //     }
@@ -3032,8 +3055,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.ncSerialDispList && this.ncSerialDispList.length > 0 && this.moveData && this.moveData.length > 0) {
             for (let k = 0; k < this.ncSerialDispList.length; k++) {
                 if ( this.moveDataTransSn.includes(this.ncSerialDispList[k].ncTransactSn)) {
-                    this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER;
-                    angular.element('#warningMessNcDiscrep').modal('show');
+                    this.messageDialogBoxService.show("TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER", this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
             }
@@ -3264,11 +3286,13 @@ class ncDiscrepancyController extends NonconformanceController {
         let standardDispoMemoReqDto = {
             "moduleType":   "NC",
             "rStatus":      "A",
-            "mtsn":         selectedRowData.standardDispMtsn,
+            "mtsn":         selectedRowData.standardDispMtsn || selectedRowData.standDispMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
+
+        let memoTextPromise = Promise.resolve();
         if ( standardDispoMemoReqDto.mtsn != null && standardDispoMemoReqDto.mtsn != 0 ) {
-            this.ncDiscrepancyService.getMemoText( standardDispoMemoReqDto )
+            memoTextPromise = this.ncDiscrepancyService.getMemoText( standardDispoMemoReqDto )
                 .then( data => {
                     this.standardDispoModalValue = data.text;
                 } );
@@ -3277,6 +3301,7 @@ class ncDiscrepancyController extends NonconformanceController {
         }
         this.standardDispoAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardDispoAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+        return memoTextPromise;
     }
 
     appendStandardDispo() {
@@ -3292,6 +3317,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     actuallyAppendStandardDispo (appendOrReplace) {
+        let responsePromise = Promise.resolve();
         if ( this.standardDispoAttachSettings.attachmentGrp != 0 ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
@@ -3308,7 +3334,7 @@ class ncDiscrepancyController extends NonconformanceController {
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
 
-            this.dataService.copyAttachments( copyAttachmentsDTO )
+            responsePromise = this.dataService.copyAttachments( copyAttachmentsDTO )
                 .then( result => {
                     this.ncLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
                     this.ncLineItem.isAttachmentRevised = 'T';
@@ -3326,6 +3352,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 break;
         }
         this.updateDiscrepancyText();
+        return responsePromise;
     }
 
     getLoginIdGridConfig () {
@@ -3497,12 +3524,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.createApproval( params ).then( data => {
                 let message = data.message;
                 if ( message ) {
-                    if ( message.indexOf( "exception" ) >= 0 ) {
-                        this.warningMessage = message;
-                    } else {
-                        this.warningMessage = this.vari[0][message];
-                    }
-                    angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     angular.element( '#findAssigneeModel' ).modal( 'hide' );
                     this.ncData.ncRecord = data.ncRecord;
@@ -3524,18 +3546,12 @@ class ncDiscrepancyController extends NonconformanceController {
         openZoomMemoForm( this );
     }
 
-    displayErrorMessage ( message ) {
-        this.warningMessage = message;
-        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
-    }
-
     navigateToCorrectiveAction() {
         if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
             let casn = this.getSnFromNumber(this.ncLineItem.canumber);
             this.$state.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.$state.current.name });
         } else {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-            angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+            this.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -3754,9 +3770,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
         this.dataService.getNcSerialMaster(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                // angular.element("#warningMessNcDiscrep").modal("show");
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // this.ncSerialCreateList = data.data.ncSerialCreateList;
                 this.popUp75SerialNumList =  data.data.ncSerialMasterList || [];
@@ -4170,9 +4184,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncDiscrepancyService.getAllocatedBasedOnLetter( params )
             .then( data => {
                 if ( data.message ) {
-                    this.warningMessage = data.message;
-                    //angular.element( '#warningMessNcDisp' ).modal( 'show' );
-                    this.displayErrorMessage(this.warningMessage);
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.ncSerialMasterList) {
                         this.openTraceableHistory(data.ncSerialMasterList);

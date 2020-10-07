@@ -1,4 +1,4 @@
-// LINT_TAG 4AA15754E6D8DB2C1EA40062A35E9323F913E760DFEA3D9931776DC39F05DF8E
+// LINT_TAG EAA03AEF99890FC5741BDEDEA72E40C95DA58B0454589B6D38757D17E04AF21D
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -561,7 +561,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               8
             },
             {
                 "id":                      26,
@@ -591,7 +592,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               1,
             },
             {
                 "id":                      28,
@@ -608,7 +610,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               8
             },
             {
                 "id":                      29,
@@ -655,7 +658,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               8
             },
             {
                 "id":                      32,
@@ -700,7 +704,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               1
             },
             {
                 "id":                      35,
@@ -805,7 +810,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "isDrilldown":             true,
-                "drilldownClickEventName": "supplierDrillDownOpen"
+                "drilldownClickEventName": "supplierDrillDownOpen",
+                "maxlength":               30
             },
             {
                 "id":                      5,
@@ -821,7 +827,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               15
             },
             {
                 "id":                      6,
@@ -852,7 +859,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               8
             },
             {
                 "id":                      8,
@@ -883,7 +891,9 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               8
+
             }
         ];
         this.standardView = [
@@ -902,7 +912,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               60
             },
             {
                 "id":                      11,
@@ -919,7 +930,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               10
             },
             {
                 "id":                      12,
@@ -935,7 +947,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               20
             },
             {
                 "id":                      13,
@@ -967,7 +980,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               8
             },
             {
                 "id":                      15,
@@ -983,7 +997,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               50
             },
             {
                 "id":                      16,
@@ -999,7 +1014,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               15
             },
             {
                 "id":                      17,
@@ -1014,7 +1030,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               9
             },
             {
                 "id":                      18,
@@ -1030,7 +1047,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               8
             },
             {
                 "id":                      19,
@@ -1061,7 +1079,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               30
             },
             {
                 "id":                      21,
@@ -1076,7 +1095,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               1
             },
             {
                 "id":                      22,
@@ -1091,7 +1111,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               10
             },
             {
                 "id":                      23,
@@ -1106,7 +1127,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               3
             },
             {
                 "id":                      24,
@@ -1551,23 +1573,19 @@ class AuditIdentificationController extends AuditProcessController {
             this.auditIdentificationData.amRecord.isAuditViewOnly = this.domain.auditIdentificationTabParams.isAuditViewOnly;
 
             let params = {
-                "amRecord":             this.auditIdentificationData.amRecord,
-                "isAuditUpdating":      !isAuditCreating,
-                "isAuditCreating":      isAuditCreating,
-                "amAuditToCommList":    amAuditToCommList,
-                "amAuditToPnList":      amAuditToPnList,
-                "amAuditToPartGrp":     amAuditToPartGrp,
-                "amAuditToProcessCode": amAuditToProcessCode
+                "amRecord":                this.auditIdentificationData.amRecord,
+                "isAuditUpdating":         !isAuditCreating,
+                "isAuditCreating":         isAuditCreating,
+                "amAuditToCommList":       amAuditToCommList,
+                "amAuditToPnList":         amAuditToPnList,
+                "amAuditToPartGrp":        amAuditToPartGrp,
+                "amAuditToProcessCode":    amAuditToProcessCode,
+                "userAcceptedAllWarnings": this.userAcceptedAllWarnings
             };
             //Only scheduledDate is editable in the screen so we will not worry about other dates
             this.auditIdentificationService.createOrUpdateAudit(params).then(data =>{
                 if (data.message) {
-                    if (data.message.indexOf("exception") >= 0) {
-                        this.warningMessage = data.message;
-                    } else {
-                        this.warningMessage = this.vari[0][data.message];
-                    }
-                    angular.element('#warningMess').modal('show');
+                    this.handleValidationErrors(data.message);
                 } else {
                     if (this.auditIdentificationData.amRecord.amsn) {
                         this.auditIdentificationData = data.auditIdentificationData;
@@ -2761,6 +2779,89 @@ class AuditIdentificationController extends AuditProcessController {
                 showInfoDrilldown(this, caption, params);
             }, 0);
         }
+    }
+
+    handleValidationErrors(message) {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.warningMessage = message;
+            angular.element('#warningMess').modal('show');
+        } else {
+            this.warningMessage = '';
+            this.focusId = "";
+            this.validData = true;
+            this.savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let str = "";
+            let errorMsg = "";
+
+            for (let i = 0; i < errors.length; i++) {
+                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
+                    this.validData = false;
+
+                    let element = Object.values(this.lookUpUIElementById).find(record => record.displayLabelID === errors[i].fieldName);
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById[element.id].displayLabelID]) + '\n';
+                    if (this.focusId == "") {
+                        this.focusId = errors[i].fieldName;
+                    }
+                } else {
+                    this.savedDataWarningMsgs.push(errors[i].fieldName);
+                }
+            }
+
+            if (!this.validData) {
+                // If there are Errors, user cannot continue.
+                this.savedDataWarningMsgs = [];
+                this.warningMessage = errorMsg;
+                angular.element('#warningMess').modal('show');
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.savedDataWarningMsgs != []) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    showNextWarningMessage() {
+        if (this.savedDataWarningMsgs.length) {
+            let key = this.savedDataWarningMsgs[0];
+            this.focusId = key;
+            this.warningMessage = this.vari[0].YES_NO_VARIABLE;
+            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][key]);
+            angular.element('#warningMessYesNoAmIdent').modal('show');
+            return false;
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.clickSaveIdentification();
+            return true;
+        }
+    }
+
+    IsJsonString(str) {
+        try {
+            JSON.parse(str);
+        } catch (e) {
+            return false;
+        }
+        return true;
+    }
+
+    clickWarningYes() {
+        let index = this.savedDataWarningMsgs.indexOf(this.focusId);
+        if (index > -1) {
+            this.savedDataWarningMsgs.splice(index, 1);
+        }
+
+        angular.element('#warningMessYesNoAmIdent').modal('hide');
+        this.showNextWarningMessage();
+    }
+
+    clickWarningNo() {
+        angular.element('#warningMessYesNoAmIdent').modal('hide');
+        this.doFocus();
     }
 }
 

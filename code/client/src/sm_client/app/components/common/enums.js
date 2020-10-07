@@ -1,5 +1,5 @@
 
-// LINT_TAG F3F14ED862F9E5FAD048D20AA9D8A69E1EB7926BF51FF8F199B6EE068D0654B9
+// LINT_TAG D87EC3313B9CD205E6930710B5B3A324F3B4298946573A8F00B7CC608D5E755F
 'use strict';
 
 class Enums {
@@ -53,6 +53,8 @@ class Enums {
         this.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME = 'smsubtiers';
 
         this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
+        this.SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer";
+        this.SUPPLIER_LETTER_DISTRIBUTION_GENERIC_NAME = "smLetterDistributionGenericName";
 
         //DM Grids
         this.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME = 'dmlist';
@@ -1433,6 +1435,10 @@ class Enums {
         // Approval Rejection Reason Grid
         this.APPR_REJECT_GRID_CONTAINER = "apprRejectGridContainer";
         this.APPR_REJECT_GRID_GENERIC_NAME = "apprRejectGridGenericName";
+
+        // APQ Approvals
+        this.APQ_APPROVALS_GRID_CONTAINER = "apqApprovalsGridContainer";
+        this.APQ_APPROVALS_GRID_GENERIC_NAME = "apqApprovalsGridGenericName";
 
         //APQ Task Plan Grid
         this.APQ_TASK_PLAN_GRID_CONTAINER = "apqTaskPlanGridContainer";

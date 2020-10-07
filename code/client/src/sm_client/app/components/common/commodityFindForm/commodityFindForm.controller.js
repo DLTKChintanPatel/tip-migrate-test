@@ -1,8 +1,9 @@
-// LINT_TAG E108A1012AE5936A193DD08D3F32DB643C96A9CCA9B81EB74CC8A51D01A66440
+// LINT_TAG BCEFF891CB39A4E54263F65BB2D1692E4ADE997300B23CAA6A1E73172C542A56
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick } from '../../grid/grid.controller';
+import FindFormSaveQueryController from '../findFormSaveQuery/findFormSaveQuery.controller';
 var parentScope = {};
 var findForm = {};
 
@@ -67,12 +68,11 @@ class CommodityFindFormController {
         gridConfig.columns = this.getCommodityListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        // gridConfig.selection = {
-        //     "mode": "multiple"
-        // };
+        gridConfig.selection = {
+            "mode": this.mode
+        };
         gridConfig.bindingOptions = {
-            "dataSource":     'vm.results',
-            "selection.mode": 'vm.mode'
+            "dataSource": 'vm.results'
         };
         gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;

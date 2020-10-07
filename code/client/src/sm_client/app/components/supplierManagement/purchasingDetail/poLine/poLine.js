@@ -1,3 +1,4 @@
+// LINT_TAG 446F4C75397FE2F18077736AD5E9225DAE655102E5BC1785ED136FE13408D3F4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,18 +16,18 @@ import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import 'angular-ui-sortable';
 
 let poLine = angular.module('poline', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
-    'ui.sortable','adminuidrawer','tipqauicomponent', 'zoommemoform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap',
+    'ui.sortable', 'adminuidrawer', 'tipqauicomponent', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.suppliermanagement.purchasingdetail.poline', {
-                url: '/poline',
-                template: '<poline></poline>'
+                "url":      '/poline',
+                "template": '<poline></poline>'
             });
     })
-.directive('poline', poLineComponent)
-.factory('poLineService', PoLineService.factory);
+    .directive('poline', poLineComponent)
+    .factory('poLineService', PoLineService.factory);
 export default poLine;

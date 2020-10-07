@@ -1,4 +1,4 @@
-// LINT_TAG 9E73D7477738928E83AF756E6A194AA1D0B1E0E70E069108358098C86CDC1A66
+// LINT_TAG 480EA64790E8253491E5AD061523BB5AA9863FE7996760DA6407986F21DE4DB8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3856,7 +3856,7 @@ class NonconformanceController extends ComponentController {
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    self.domain.recordIsEdited();
+                    self.domain.isNcUpdating = true;
                 }
             });
         };

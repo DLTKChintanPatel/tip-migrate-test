@@ -1,4 +1,4 @@
-// LINT_TAG 4E52952DD35B9E6E3F96864FAA4769C431B97540FFA0832D77DBA4A093E38440
+// LINT_TAG D0EFC9D4E113BA712310000B2FCD5AD35E1E7C96B128AFF4710673EAABCC7A0E
 'use strict';
 import $log from 'hlog';
 import CapabilityCodeController from '../capabilityCode.controller';
@@ -25,6 +25,7 @@ class CapabilityCodeQueryController extends CapabilityCodeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

@@ -1,4 +1,4 @@
-// LINT_TAG 9E8C069E9FC3CD556A8FBC95866CBE28D627DE7FBAC5C99F51408D814099B5DB
+// LINT_TAG 2F16DC6849D9F526ACD4E8592B0FAEED13458E952351B53C35D7CCC5DB3A0E6C
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -965,7 +965,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.setElementState("partCriticalityCode", this.uiConfig.lockPartCriticalityCode, "O", "F");
         this.setElementState("unitOfMeasure", this.uiConfig.lockUnitOfMeasure, "O", "F");
         this.setElementState("commRefNum", this.uiConfig.lockCommRefNum, "O", "F");
-        this.setElementState("recevingOpportunityCount", this.uiConfig.lockRecevingOpportunityCount, "O", "F");
+        this.setElementState("receivingOpportunityCount", this.uiConfig.lockRecevingOpportunityCount, "O", "F");
         this.setElementState("partStdCost", this.uiConfig.lockPartStdCost, "O", "F");
         this.setElementState("modelNumber", this.uiConfig.lockModelNumber, "O", "F");
         this.setElementState("classCode", this.uiConfig.lockClassCode, "O", "F");
@@ -1033,7 +1033,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         self.uiConfig.lockPartCriticalityCode = self.lookUpUIElementById.partCriticalityCode.isLocked ? "T" : "F";
         self.uiConfig.lockUnitOfMeasure = self.lookUpUIElementById.unitOfMeasure.isLocked ? "T" : "F";
         self.uiConfig.lockCommRefNum = self.lookUpUIElementById.commRefNum.isLocked ? "T" : "F";
-        self.uiConfig.lockRecevingOpportunityCount = self.lookUpUIElementById.recevingOpportunityCount.isLocked ? "T" : "F";
+        self.uiConfig.lockRecevingOpportunityCount = self.lookUpUIElementById.receivingOpportunityCount.isLocked ? "T" : "F";
         self.uiConfig.lockPartStdCost = self.lookUpUIElementById.partStdCost.isLocked ? "T" : "F";
         self.uiConfig.lockModelNumber = self.lookUpUIElementById.modelNumber.isLocked ? "T" : "F";
         self.uiConfig.lockClassCode = self.lookUpUIElementById.classCode.isLocked ? "T" : "F";
@@ -1355,14 +1355,14 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isValidationIconVisible": false
         },
         {
-            "id":                      "recevingOpportunityCount",
+            "id":                      "receivingOpportunityCount",
             "elementType":             "number",
             "displayLabelID":          "RECEIVING_OPPORUNITY_COUNT",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "recevingOpportunityCount",
+            "bindValue":               "receivingOpportunityCount",
             "ngChangeEventName":       "dataChanged",
             "helpName":                "Receiving_Opportunity_Count",
             "numMinValue":             0,

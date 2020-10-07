@@ -1,4 +1,4 @@
-// LINT_TAG B025BFDE723A0E16CE184C1666E52BDA0C8BE7FA291B36523DF2FA25F6ECF0FC
+// LINT_TAG 80FE7A4C22B8726F42CF3BDDDBEB2B2A9D6D8BF7EC39864EE030912050B306D7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8220,7 +8220,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     initModals () {
-        $('#viewClockedTime').find('.modal-content').resizable({ "minWidth": 900, "handles": 'e' });
+        $('#viewClockedTime').find('.modal-content').resizable({ "minWidth": 900, "minHeight": 800, "handles": 'e' });
         $('#recordTraceabilityModal').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
     }
 

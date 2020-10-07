@@ -1,4 +1,4 @@
-// LINT_TAG 2FC12DED3705EE41836C60AE7C0F8BCED6CF87C2B897B0900AD6239AE0687EFF
+// LINT_TAG 94747FFBFD5298BF33154F6C0119FE98F0F21B4B174A443DD610823841680BE0
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -382,8 +382,11 @@ class ChListController extends ComplaintHandlingController {
             e.component.endUpdate();
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
             if (e.currentDeselectedRowKeys.length > 0) {
                 super.unlockCh(e.currentDeselectedRowKeys[0].chsn);
             }

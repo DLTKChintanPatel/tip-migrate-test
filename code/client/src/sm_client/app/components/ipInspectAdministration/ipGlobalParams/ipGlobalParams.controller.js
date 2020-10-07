@@ -1,4 +1,4 @@
-// LINT_TAG 93F990E36E4D9CC0298D9F792AA62DE67E5C6D3485EF17E0FEFE1E5403D89DE0
+// LINT_TAG 7D85B3D5C96D732E678B372D766EA6234AF7C892996F85EFB367A4CA002C71E9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -202,6 +202,7 @@ class IpGlobalParamsController extends ComponentController {
         this.dataChanged();
         this.domain.screenEditable = true;
         this.ipGlobalParamsScope.$broadcast( 'NAV_TO_ACTIVATION' );
+        this.ipGlobalParamsScope.$broadcast( 'INITIATE_NEW_RECORD' );
     }
 
     saveRecord() {

@@ -1,4 +1,4 @@
-// LINT_TAG AE9FA4E6D74B01E217CD864C4B51E7943EDF4A12B7F8F7FA71B476DF9006B8F6
+// LINT_TAG 85EAC17E0E77B59BB3C34559F06BBF191526CA64FE7598B101B2A6F5F5DC909
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -24,6 +24,10 @@ class ReceivingInspectionController extends ComponentController {
         this.notificationService = notificationService;
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+
+        if (!this.domain.riPwadmin) {
+            this.getRiPwadmin();
         }
         this.messageDialogBoxService = messageDialogBoxService;
         let self = this;
@@ -1216,6 +1220,22 @@ class ReceivingInspectionController extends ComponentController {
         return riTransactList.map( (data) => {
             data.shelfLifeExpire = this.dateToFrmtDateDetailed(new Date( data.shelfLifeExpire));
             return data;
+        });
+    }
+
+    getRiPwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getRiPwAdmin(params).then(data => {
+            data = data.data;
+            if (data.message) {
+                let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.riPwadmin = data.riPwadmin;
+            }
         });
     }
 }

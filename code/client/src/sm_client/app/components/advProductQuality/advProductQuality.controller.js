@@ -1,4 +1,4 @@
-// LINT_TAG 51CD05B02AA0842275EE5FF6274DC10126F50744C7C0B8A9404AC6E3C17A6CC6
+// LINT_TAG 4B76E8C1D0271B134BF50334A869AE92F15ACC52902E4F35E104C9634DDB5B1B
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1098,6 +1098,26 @@ class AdvProductQualityController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    processToNextStatus() {
+        this.lockApq(this.domain.apqRecord.apqsn);
+        let params = {
+            "apqsn":        this.domain.apqRecord.apqsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.advProductQualityService.processToNextStatus(params).then(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.setApqData(data.apqData);
+                this.domain.setSelectedListRow(this.domain.apqData.apqRecord);
+                this.domain.currentGridResults[this.domain.currentApqRecordIndex] = this.domain.apqData.apqRecord;
+                this.domain.setHeaderInfo(this.apqData.apqRecord);
+                this.$state.go('app.advproductquality.apqclosure');
+            }
+            this.unlockApq(this.apqRecord.apqsn);
+        });
     }
 }
 

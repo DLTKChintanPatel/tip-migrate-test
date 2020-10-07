@@ -1,4 +1,4 @@
-// LINT_TAG 42EDCB2EB079A0E1DB9BB7295B712CAF28890325060B87493604FF4670069CF1
+// LINT_TAG 99D7F733652F79D34D017D069D8EC1CACBF07FF0C113E2B5300D9184D76B57C4
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -2225,6 +2225,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 });
             }
         }
+    }
+
+    shouldDisableRootCauseTextButton() {
+        //root cause text button should not be editable when caStatus is passed WCA state
+        return !(this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'WCA');
     }
 
     getEditorConfigContent() {
