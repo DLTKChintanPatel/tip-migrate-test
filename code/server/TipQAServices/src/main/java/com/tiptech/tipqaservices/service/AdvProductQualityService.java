@@ -1,4 +1,4 @@
-// LINT_TAG FC0A52690E9CABFDA8045305A1E2DE3EE6B200C9B69523AD98F55520DCD21D43
+// LINT_TAG 998B965EA194F7142CE8C680EE427EA1D0650A886E27709FD8F4038DCDBBE0D9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -6,9 +6,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.ApqEscalationDAO;
+import com.tiptech.tipqadatamodel.dao.ApqTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ApqVoidDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -17,9 +20,12 @@ import com.tiptech.tipqadatamodel.domain.ApqAging;
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
 import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
+import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachRequestDTO;
@@ -27,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListForEscResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTypeApprGroupRelDTO;
@@ -37,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveApqEscalationDataRequestDTO;
@@ -56,8 +64,11 @@ import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqReverseRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
@@ -86,6 +97,7 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.InputStream;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -180,6 +192,14 @@ public class AdvProductQualityService extends BaseDAO {
     @Autowired
     private NotificationTemplateService notificationTemplateService;
 
+    @Autowired
+    private GCategoryDAO gCategoryDAO;
+
+    @Autowired
+    private GRiskAssessmentLevelDAO gRiskAssessmentLevelDAO;
+
+    @Autowired
+    private ApqTaskPlanDAO apqTaskPlanDAO;
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
@@ -514,13 +534,19 @@ public class AdvProductQualityService extends BaseDAO {
 
     private void updateMemoTextsForApqRecord(Session session, ApqCreateOrUpdateRequestDTO req, ApqRecord apqRecordToSave) throws Exception {
         if("T".equals(apqRecordToSave.getIsProcessingTextRevised())) {
-            memosDAO.updateMemo(session, "APQ", req.getProcessingCommentText(), apqRecordToSave.getBusinessUnit(), 0L);
+            apqRecordToSave.setProcessingMtsn(
+                memosDAO.updateMemo(session, "APQ", req.getProcessingCommentText(), apqRecordToSave.getBusinessUnit(), 0L)
+            );
         }
         if("T".equals(apqRecordToSave.getIsRiskTextRevised())) {
-            memosDAO.updateMemo(session, "APQ", req.getRiskAssessmentCommentText(), apqRecordToSave.getBusinessUnit(), 0L);
+            apqRecordToSave.setRiskMtsn(
+                memosDAO.updateMemo(session, "APQ", req.getRiskAssessmentCommentText(), apqRecordToSave.getBusinessUnit(), 0L)
+            );
         }
         if("T".equals(apqRecordToSave.getIsClosureTextRevised())) {
-            memosDAO.updateMemo(session, "APQ", req.getClosureCommentText(), apqRecordToSave.getBusinessUnit(), 0L);
+            apqRecordToSave.setClosureMtsn(
+                memosDAO.updateMemo(session, "APQ", req.getClosureCommentText(), apqRecordToSave.getBusinessUnit(), 0L)
+            );
         }
     }
 
@@ -652,8 +678,15 @@ public class AdvProductQualityService extends BaseDAO {
 
     public ApqAuxiliaryDataResponseDTO getApqAuxiliaryData(BaseRequestDTO request) throws Exception {
         ApqAuxiliaryDataResponseDTO response = new ApqAuxiliaryDataResponseDTO();
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
         ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), ApqPwadmin.class);
+        List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
+                "A", null, "T"), buList);
+        List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(buList);
         response.setApqPwadmin(apqPwAdmin);
+        response.setCategoryList(categoryList);
+        response.setRiskAssessmentLevelList(riskAssessmentLevelList);
         return response;
     }
 
@@ -701,7 +734,7 @@ public class AdvProductQualityService extends BaseDAO {
             agingDAO.saveAgingInfo("APQ", req.getApqsn(), last.getAfterStat(), "VD", last.getAfterResp(),
                     last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
                     now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp(), session);
-            
+
             response.setSuccess(true);
         } catch (Throwable e) {
             logger.error(e.getMessage());
@@ -999,7 +1032,7 @@ public class AdvProductQualityService extends BaseDAO {
         if (sendEmail && "T".equals(typeHist.getUseEmailForApq())) {
             emailSentToLogins.addAll(
                     // sending emails in separate session
-                    notificationTemplateService.writeEmailRecordForApqAndGetPrimaryLogins(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
+                    notificationTemplateService.writeEmailRecordForApq(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
                             assignedTo, ccLoginId, false, false, null)
                             .getRight()
             );
@@ -1008,7 +1041,7 @@ public class AdvProductQualityService extends BaseDAO {
                     if (!apqAppr.getPresp().equals(assignedTo)) {
                         // sending emails in separate session
                         emailSentToLogins.addAll(
-                                notificationTemplateService.writeEmailRecordForApqAndGetPrimaryLogins(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
+                                notificationTemplateService.writeEmailRecordForApq(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
                                         apqAppr.getPresp(), "", false, false, null)
                                         .getRight()
                         );
@@ -1202,6 +1235,162 @@ public class AdvProductQualityService extends BaseDAO {
         advProductQualityDAO.updateApqRecord(apqRecord);
         response.setApqRecord(apqRecord);
         return response;
+    }
+
+    public ApqTaskPlanListResponseDTO getApqTaskPlanList(ApqTaskPlanListRequestDTO request) {
+        ApqTaskPlanListResponseDTO response = new ApqTaskPlanListResponseDTO();
+        response.setApqTaskPlanList(apqTaskPlanDAO.getApqTaskPlanListByApqsn(request.getBusinessUnit(), request.getApqsn()));
+        return response;
+    }
+
+    public ApqTaskPlanListResponseDTO saveApqTaskPlans(ApqTaskPlanSaveRequestDTO req) {
+        ApqTaskPlanListResponseDTO response = new ApqTaskPlanListResponseDTO();
+        ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(req.getApqsn(), req.getRecordBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+        ApqTypeHist apqType = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
+        List<ApqTaskPlanDTO> apqTaskPlans = req.getApqTaskPlans();
+        List<ApqTaskPlan> apqTaskPlansFromDB = apqTaskPlanDAO.getApqTaskPlanListByApqsn(apqRecord.getBusinessUnit(), apqRecord.getApqsn());
+
+        if (!isNull(apqTaskPlansFromDB)) {
+            List<ApqTaskPlan> taskPlansToDelete = new ArrayList<>();
+            for (int i = 0; i < apqTaskPlansFromDB.size(); ++i) {
+                boolean isFound = false;
+                for (int j = 0; j < apqTaskPlans.size() && !isFound && apqTaskPlans.get(j).getTpsn() != 0; ++j) {
+                    if (apqTaskPlansFromDB.get(i).getTpsn() == apqTaskPlans.get(j).getTpsn()) {
+                        isFound = true;
+                        apqTaskPlans.get(j).setIndex(i);
+                        apqTaskPlans.get(j).setExistInDb("T");
+                    }
+                }
+                if (isFound == false) {
+                    taskPlansToDelete.add(apqTaskPlansFromDB.get(i));
+                }
+            }
+            if (!taskPlansToDelete.isEmpty()) {
+                apqTaskPlanDAO.deleteObjects(taskPlansToDelete);
+            }
+        }
+
+        List<ApqTaskPlan> responseTaskPlanList = new ArrayList<>();
+        boolean priorTaskCompleted = true;  // for 1st row all prior task are completed
+        ApqTaskPlan priorTaskPlan = new ApqTaskPlan();
+        for (ApqTaskPlanDTO taskPlanFromReq : apqTaskPlans) {
+            boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
+            boolean canSave = false;
+            boolean taskComplete = false;
+            ApqTaskPlan taskPlanToSave = new ApqTaskPlan();
+
+            if (isNew) {
+                canSave = true;
+
+                updateTaskPlan(taskPlanFromReq, taskPlanToSave, apqType, req.getLoginId(), priorTaskPlan);
+                updateTaskPlanMemoText(taskPlanFromReq);
+
+                BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
+            } else {
+                ApqTaskPlan taskPlanOrig = apqTaskPlansFromDB.get(taskPlanFromReq.getIndex());
+                BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
+
+                updateTaskPlan(taskPlanFromReq, taskPlanOrig, apqType, req.getLoginId(), priorTaskPlan);
+                updateTaskPlanMemoText(taskPlanFromReq);
+
+                BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
+
+                String[] excludedProperties = {"apqTaskPlanPk", "nextEscDate", "dateModified", "isResultTextRevised", "isTaskPlanTextRevised", "revision"};
+                boolean recordModified = PropertyHelper.isModified(taskPlanOrig, taskPlanToSave, false, excludedProperties);
+
+                canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
+            }
+
+            taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
+
+            // Send email when previous task is completed
+            if (priorTaskCompleted && "T".equals(apqType.getSendTaskEmailPrior()) && "F".equals(taskPlanToSave.getIsHeader()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+                notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave);
+            }
+
+            if (canSave) {
+                taskPlanToSave.setRevision(taskPlanToSave.getRevision() + 1);
+                taskPlanToSave.setWhoModified(req.getLoginId());
+                taskPlanToSave.setDateModified(dateUtils.getCurrentDBDate());
+                apqTaskPlanDAO.saveOrUpdateApqTaskPlan(taskPlanToSave);
+
+                // Send email on assignedTo
+                if ("T".equals(apqType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+                    notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, taskPlanToSave);
+                }
+            }
+
+            priorTaskCompleted = taskComplete;
+            priorTaskPlan = priorTaskCompleted ? taskPlanToSave : new ApqTaskPlan();
+            responseTaskPlanList.add(taskPlanToSave);
+        }
+
+        response.setApqTaskPlanList(responseTaskPlanList);
+        return response;
+    }
+
+    private void updateTaskPlan(ApqTaskPlanDTO taskPlanFromReq, ApqTaskPlan taskPlanOrig, ApqTypeHist apqType, String loginId, ApqTaskPlan priorTaskPlan) {
+        Date dateToday = dateUtils.getCurrentDBDate();
+
+        // Clear escalation fields on clear of assignedTo field
+        if (isNullorEmpty(taskPlanFromReq.getAssignTo()) && !isNullorEmpty(taskPlanOrig.getAssignTo())) {
+            taskPlanFromReq.setNextEscDate(null);
+            taskPlanFromReq.setLastEscLoginid(null);
+        }
+
+        // Clear last escalation id on assignedTo field change
+        if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) {
+            taskPlanFromReq.setLastEscLoginid(null);
+        }
+
+        // set new escalation date on assignedTo value change
+        if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
+                (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && apqType.getEscNotifyWp() != null) {
+            Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+            taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, apqType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+        }
+
+        // Clear last escalation fields on task completion
+        if ("T".equals(taskPlanFromReq.getTaskCompleting())) {
+            taskPlanFromReq.setNextEscDate(null);
+            taskPlanFromReq.setLastEscLoginid(null);
+            taskPlanFromReq.setTaskComplete("T");
+            taskPlanFromReq.setPercentComplete(BigDecimal.valueOf(100));
+            taskPlanFromReq.setDateCompleted(dateToday);
+            taskPlanFromReq.setCompletedBy(loginId);
+        }
+
+        // Clear copleted date and completed by field on reopening
+        if ("T".equals(taskPlanFromReq.getTaskReopening())) {
+            taskPlanFromReq.setCompletedBy(null);
+            taskPlanFromReq.setDateCompleted(null);
+            taskPlanFromReq.setLastEscLoginid(null);
+            taskPlanFromReq.setTaskComplete("F");
+            taskPlanFromReq.setPercentComplete(BigDecimal.ZERO);
+            if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && apqType.getEscNotifyWp() != null) {
+                Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, apqType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+            }
+        }
+
+        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete()) && taskPlanFromReq.getDaysRequired() > 0) {
+            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int)taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
+            if (apqType.getEscNotifyWp() != null) {
+                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), apqType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+            }
+            taskPlanFromReq.setScheduledStartDate(dateToday);
+        }
+    }
+
+    private void updateTaskPlanMemoText(ApqTaskPlanDTO taskPlan) {
+        if ("T".equals(taskPlan.getIsTaskPlanTextRevised())) {
+            taskPlan.setTaskPlanMtsn(memoService.saveMemo("APQ", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), taskPlan.getTaskPlanMtsn()));
+        }
+        if ("T".equals(taskPlan.getIsResultTextRevised())) {
+            taskPlan.setResultMtsn(memoService.saveMemo("APQ", taskPlan.getBusinessUnit(), taskPlan.getTaskResultText(), taskPlan.getResultMtsn()));
+        }
     }
 
 }

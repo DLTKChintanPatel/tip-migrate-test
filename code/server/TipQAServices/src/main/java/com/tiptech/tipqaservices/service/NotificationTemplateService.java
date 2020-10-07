@@ -1,4 +1,4 @@
-// LINT_TAG 2897EE2CF428CC52AF7690AAF82693BAA96851D4C9BD0074774824C60FD9834F
+// LINT_TAG D88A4E615C48B5ECB16D0E01F201FE833B3F0033EE40B4D5DC6A2FFCB8255B08
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3373,7 +3373,7 @@ public class NotificationTemplateService {
         if (!StringHelper.isNullorEmpty(toId)) {
             isEmailSent = writeEmailRecordForApq(session, apqRecord, templateDescription, comments,
                     toId, null, true,
-                    isTaskAssignee, taskPlanRecord);
+                    isTaskAssignee, taskPlanRecord).getLeft();
         } else {
             emailResponse.setSupervisorNotFound(true);
         }
@@ -3388,16 +3388,9 @@ public class NotificationTemplateService {
         return emailResponse;
     }
 
-    @Transactional
-    public boolean writeEmailRecordForApq(ApqRecord apqRecord, String templateDescription, String comments,
-                                          String toId, String ccLoginId, boolean escalation,
-                                          boolean isTaskAssignee, ApqTaskPlan taskPlanRecord) {
-        return writeEmailRecordForApqAndGetPrimaryLogins(apqRecord, templateDescription, comments, toId,
-                ccLoginId, escalation, isTaskAssignee, taskPlanRecord).getLeft();
-    }
-    public Pair<Boolean,Set<String>> writeEmailRecordForApqAndGetPrimaryLogins(ApqRecord apqRecord, String templateDescription, String comments,
-                                          String toId, String ccLoginId, boolean escalation,
-                                          boolean isTaskAssignee, ApqTaskPlan taskPlanRecord) {
+    public Pair<Boolean,Set<String>> writeEmailRecordForApq(ApqRecord apqRecord, String templateDescription, String comments,
+                                                            String toId, String ccLoginId, boolean escalation,
+                                                            boolean isTaskAssignee, ApqTaskPlan taskPlanRecord) {
         Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
         Transaction tx = null;
         org.hibernate.Session session = sessionFactory.openSession();
@@ -3405,7 +3398,7 @@ public class NotificationTemplateService {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = writeEmailRecordForApqAndGetPrimaryLogins(session, apqRecord, templateDescription, comments,
+            res = writeEmailRecordForApq(session, apqRecord, templateDescription, comments,
                     toId, ccLoginId, escalation,
                     isTaskAssignee, taskPlanRecord);
 
@@ -3462,15 +3455,8 @@ public class NotificationTemplateService {
         return rtype;
     }
 
-    public boolean writeEmailRecordForApq(org.hibernate.Session session, ApqRecord apqRecord, String templateDescription, String comments,
-                                          String toId, String ccLoginId, boolean escalation,
-                                          boolean isTaskAssignee, ApqTaskPlan taskPlanRecord) throws Exception {
-        return writeEmailRecordForApqAndGetPrimaryLogins(session, apqRecord, templateDescription, comments, toId,
-                ccLoginId, escalation, isTaskAssignee, taskPlanRecord).getLeft();
-    }
-
-    public Pair<Boolean,Set<String>> writeEmailRecordForApqAndGetPrimaryLogins(org.hibernate.Session session, ApqRecord apqRecord, String templateDescription, String comments,
-                                                                               String toId, String ccLoginId, boolean escalation, boolean isTaskAssignee, ApqTaskPlan taskPlanRecord) throws Exception {
+    public Pair<Boolean,Set<String>> writeEmailRecordForApq(org.hibernate.Session session, ApqRecord apqRecord, String templateDescription, String comments,
+                                                            String toId, String ccLoginId, boolean escalation, boolean isTaskAssignee, ApqTaskPlan taskPlanRecord) throws Exception {
         boolean result;
         String taskAssignedTo = taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null;
         Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());

@@ -1,4 +1,4 @@
-// LINT_TAG 78E2E18145673B7FF1C2C74BDDE56CABDB434B1D5CF8DF57E874E1EB78B440D6
+// LINT_TAG 25C7DB937BFCA7D8EA0237D03D608A9D6BF07E13CD249AFCB7D8FF0D77403886
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -123,6 +123,7 @@ import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateSerialAllotmentResponseDTO;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingReportService;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
@@ -397,6 +398,22 @@ public class ComplaintHandlingController {
             response = new ChClosureListDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ch/validateSerialAllotment", method = RequestMethod.PUT)
+    public @ResponseBody
+    ValidateSerialAllotmentResponseDTO validateSerialAllotment(@RequestBody ChBaseDTO req) {
+        ValidateSerialAllotmentResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.validateSerialAllotment(req);
+            }
+        } catch (Exception ex) {
+            response = new ValidateSerialAllotmentResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

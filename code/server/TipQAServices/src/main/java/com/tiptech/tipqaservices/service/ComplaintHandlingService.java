@@ -1,4 +1,4 @@
-// LINT_TAG AFBBED2F21DCDD7D468AA21A6B8787F7E48FCAA77111CB7A520C9C3F89CC3D27
+// LINT_TAG 73226E9B8BBF0C3E977CBEB775D59A58F1B00EB20EA8E495A5AFE31D521E4C36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -218,6 +218,7 @@ import com.tiptech.tipqaservices.dto.ReassignChResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.ValidateSerialAllotmentResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidationResponse;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.enums.ComplaintHandlingStatus;
@@ -242,6 +243,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -4538,5 +4540,29 @@ public class ComplaintHandlingService {
                 reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, chRecord.getChAuthor(), "");
             }
         }
+    }
+
+    public ValidateSerialAllotmentResponseDTO validateSerialAllotment(ChBaseDTO req){
+        ValidateSerialAllotmentResponseDTO res = new ValidateSerialAllotmentResponseDTO();
+        List<ChSerialMaster> chSerialMasterList = complaintHandlingDAO.getChSerialMasters(req.getChsn(), req.getBusinessUnit());
+        List<String> totalSerialList = new ArrayList<>();
+        for(ChSerialMaster obj : chSerialMasterList){
+            totalSerialList.add(obj.getSn());
+        }
+
+        List<ChSerialProduct> chSerailAssignedList = complaintHandlingDAO.getChSerialProductListForValidation(req.getChsn(), req.getBusinessUnit());
+        Set<String> set = new HashSet<String>();
+        for(ChSerialProduct obj: chSerailAssignedList){
+            set.add(obj.getSn());
+        }
+        int unassignedNumbers = 0;
+        res.setUnassignedSerialNums(0);
+        if(totalSerialList.size() > set.size()){
+            unassignedNumbers = totalSerialList.size() - set.size();
+            res.setUnassignedSerialNums(unassignedNumbers);
+            res.setAvaliableSerialNums(totalSerialList.size());
+            res.setMessage("Unassigned serial numbers found");
+        }
+        return res;
     }
 }

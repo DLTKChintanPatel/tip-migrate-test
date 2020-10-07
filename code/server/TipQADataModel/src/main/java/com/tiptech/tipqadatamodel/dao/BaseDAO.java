@@ -1,4 +1,4 @@
-// LINT_TAG 4C71083F0CE22337FC526C1DD8A9CE4454CC1F6D1D79CEC3ADADD2332D4D0EC5
+// LINT_TAG 525E1372F4891F7FC25029181811D78D7E88D41D5C8C8AC29AB79961420AD15F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import org.apache.commons.collections4.ListUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -226,6 +228,17 @@ public class BaseDAO {
             default:
                 return null;
         }
+    }
+
+    public String getInClause(String property, List<?> values) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" ( \n");
+        for (List<?> chunkList: ListUtils.partition(values, 999)) {
+            sql.append(" "+ property +" IN (" + StringUtils.join(chunkList, ",") + ") OR \n");
+        }
+        sql.append(" 1 = 2 \n");   //We need this to handle the OR for last statement in above for loop
+        sql.append(" ) \n");
+        return sql.toString();
     }
 
     public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions) {

@@ -1,4 +1,4 @@
-// LINT_TAG 35DD31DE8947BC7D6AEE59826AA7B05FB4EC6091A5119CFE83A2B53CEEEF09F5
+// LINT_TAG 5C8944EC4BD69DFEA1B2E9884B17016C4091B65CAF26BC9E2AC5CF666625FAF5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -34,7 +34,10 @@ import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityReportService;
 import com.tiptech.tipqaservices.service.AdvProductQualityService;
@@ -391,6 +394,36 @@ public class AdvProductQualityController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new ApqApprovalCommentsAttachResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/getApqTaskPlanList", method = RequestMethod.PUT)
+    public ApqTaskPlanListResponseDTO getApqTaskPlanList(@RequestBody ApqTaskPlanListRequestDTO req) {
+        ApqTaskPlanListResponseDTO response = new ApqTaskPlanListResponseDTO();;
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.getApqTaskPlanList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/saveApqTaskPlans", method = RequestMethod.PUT)
+    public ApqTaskPlanListResponseDTO saveApqTaskPlans(@RequestBody ApqTaskPlanSaveRequestDTO req) {
+        ApqTaskPlanListResponseDTO response = new ApqTaskPlanListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.saveApqTaskPlans(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG BA709FC4B0D5ADC3299ABAA3DA3780182287E5DA7232E456C1B75850A182CA30
+// LINT_TAG 9C469DCDB20FD74F5D573663823C97E2AC9D0E8E612327B5D89E109A650F3435
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8851,6 +8851,9 @@ stgSpecificCriteria.getSiteCode() : null,
         names.add("businessUnit");
         String[] propertiesToIgnore = names.toArray(new String[0]);
         copyProperties(stgGageMaster, gtMaster, propertiesToIgnore);
+        if("D".equals(stgGageMaster.getTransType())) {
+            gtMaster.setRStatus("I");
+        }
         gtMaster.setWhoModified(loginid);
         gtMaster.setDateModified(now);
         gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);

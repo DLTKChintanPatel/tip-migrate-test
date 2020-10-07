@@ -1,4 +1,4 @@
-// LINT_TAG DEF7F271D45061C7AF94BEFD729E7D8FAC9365E3EAD8AA4D96B82C2FEFE8CB14
+// LINT_TAG 864EB15F693F3DF977290B1D6175136B3FE720A8E85EE512A8626D54266D5DA5
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -36,6 +36,11 @@ public class ApqTaskPlanDAO extends BaseDAO {
 
     public void saveOrUpdateApqTaskPlan(ApqTaskPlan apqTaskPlan) {
         Transaction tx = null;
+        ZNextId zNextId = null;
+        if(apqTaskPlan.getTpsn() == 0) {
+            zNextId = getNext("APQ_TASK_PLAN", apqTaskPlan.getBusinessUnit(), "TPSN");
+            apqTaskPlan.setTpsn(zNextId.getNextId());
+        }
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
@@ -61,5 +66,12 @@ public class ApqTaskPlanDAO extends BaseDAO {
         copyProperties(apqTaskPlan, apqTaskPlanHist);
         session.saveOrUpdate(apqTaskPlan);
         session.save(apqTaskPlanHist);
+    }
+
+    public List<ApqTaskPlan> getApqTaskPlanListByApqsn(String businessUnit, Long apqsn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        return queryList(ApqTaskPlan.class, conditions);
     }
 }
