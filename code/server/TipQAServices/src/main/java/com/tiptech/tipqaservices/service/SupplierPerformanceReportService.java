@@ -1,4 +1,4 @@
-// LINT_TAG C04795865130F9422446BD6DEED3553C2247DF52A9F71407EE809B81FBDA8C2D
+// LINT_TAG 963ADFE221147D46AFE6CBF9E84ABBA5B5E280B21C9FF317A1CE20377D3C8823
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,11 +18,16 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetterQm;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
+import com.tiptech.tipqadatamodel.domain.SrLetterDistribution;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.PoDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.RatingFilterDTO;
+import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAddressDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -104,6 +109,9 @@ public class SupplierPerformanceReportService {
 
     @Autowired
     ReportService reportService;
+
+    @Autowired
+    DateUtils dateUtils;
     
     public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto, boolean bySiteCode, List<String> businessUnits) throws IOException{
 
@@ -117,7 +125,7 @@ public class SupplierPerformanceReportService {
         int endYear = DateUtils.getYearFromDate(activityDateLimit);
         int endMonth = DateUtils.getMonthFromDate(activityDateLimit);
         endMonth = endMonth; //to fix lint error: avoid unused variables
-        if(req.isLimitRating()){
+        if("T".equals(req.getLimitRating())){
             int limitedRatingEndYear = startYear;
             if (limitedRatingEndYear != endYear) {
                 endMonth = 1;
@@ -131,7 +139,7 @@ public class SupplierPerformanceReportService {
         //endYear and endMonth are in the past
         int endYearPoDetails = DateUtils.getYearFromDate(activityDateLimitPoDetails);
         int endMonthPoDetails = DateUtils.getMonthFromDate(activityDateLimitPoDetails);
-        if(req.isLimitRating()){
+        if("T".equals(req.getLimitRating())){
             int limitedRatingEndYearPoDetails = startYear;
             if (limitedRatingEndYearPoDetails != endYearPoDetails) {
                 endMonthPoDetails = 1;
@@ -145,7 +153,7 @@ public class SupplierPerformanceReportService {
         //endYear and endMonth are in the past
         int endYearCaDetails = DateUtils.getYearFromDate(activityDateLimitCaDetails);
         int endMonthCaDetails = DateUtils.getMonthFromDate(activityDateLimitCaDetails);
-        if(req.isLimitRating()){
+        if("T".equals(req.getLimitRating())){
             int limitedRatingEndYearCaDetails = startYear;
             if (limitedRatingEndYearCaDetails != endYearCaDetails) {
                 endMonthCaDetails = 1;
@@ -159,7 +167,7 @@ public class SupplierPerformanceReportService {
         //endYear and endMonth are in the past
         int endYearNcDetails = DateUtils.getYearFromDate(activityDateLimitNcDetails);
         int endMonthNcDetails = DateUtils.getMonthFromDate(activityDateLimitNcDetails);
-        if(req.isLimitRating()){
+        if("T".equals(req.getLimitRating())){
             int limitedRatingEndYearNcDetails = startYear;
             if (limitedRatingEndYearNcDetails != endYearNcDetails) {
                 endMonthNcDetails = 1;
@@ -173,7 +181,7 @@ public class SupplierPerformanceReportService {
         //endYear and endMonth are in the past
         int endYearBlendedRating = DateUtils.getYearFromDate(activityDateBlendedRating);
         int endMonthBlendedRating = DateUtils.getMonthFromDate(activityDateBlendedRating);
-        if(req.isLimitRating()){
+        if("T".equals(req.getLimitRating())){
             int limitedRatingEndYearBlendedRating = startYear;
             if (limitedRatingEndYearBlendedRating != endYearBlendedRating) {
                 endMonthBlendedRating = 1;
@@ -187,7 +195,7 @@ public class SupplierPerformanceReportService {
         //endYear and endMonth are in the past
         int endYearMonthlyRating = DateUtils.getYearFromDate(activityDateMonthlyRating);
         int endMonthMonthlyRating = DateUtils.getMonthFromDate(activityDateMonthlyRating);
-        if(req.isLimitRating()){
+        if("T".equals(req.getLimitRating())){
             int limitedRatingEndYearMonthlyRating = startYear;
             if (limitedRatingEndYearMonthlyRating != endYearMonthlyRating) {
                 endMonthMonthlyRating = 1;
@@ -201,7 +209,7 @@ public class SupplierPerformanceReportService {
         //endYear and endMonth are in the past
         int endYearYearMonthRange = DateUtils.getYearFromDate(activityDateYearMonthRange);
         int endMonthYearMonthRange = DateUtils.getMonthFromDate(activityDateYearMonthRange);
-        if(req.isLimitRating()){
+        if("T".equals(req.getLimitRating())){
             int limitedRatingEndYearYearMonthRange = startYear;
             if (limitedRatingEndYearYearMonthRange != endYearYearMonthRange) {
                 endMonthYearMonthRange = 1;
@@ -215,7 +223,7 @@ public class SupplierPerformanceReportService {
         //endYear and endMonth are in the past
         int endYearDeliveryPerformance = DateUtils.getYearFromDate(activityDateDeliveryPerformance);
         int endMonthDeliveryPerformance = DateUtils.getMonthFromDate(activityDateDeliveryPerformance);
-        if(req.isLimitRating()){
+        if("T".equals(req.getLimitRating())){
             int limitedRatingEndYearDeliveryPerformance = startYear;
             if (limitedRatingEndYearDeliveryPerformance != endYearDeliveryPerformance) {
                 endMonthDeliveryPerformance = 1;
@@ -229,7 +237,7 @@ public class SupplierPerformanceReportService {
         //endYear and endMonth are in the past
         int endYearQualityPerformance = DateUtils.getYearFromDate(activityDateQualityPerformance);
         int endMonthQualityPerformance = DateUtils.getMonthFromDate(activityDateQualityPerformance);
-        if(req.isLimitRating()){
+        if("T".equals(req.getLimitRating())){
             int limitedRatingEndYearQualityPerformance = startYear;
             if (limitedRatingEndYearQualityPerformance != endYearQualityPerformance) {
                 endMonthQualityPerformance = 1;
@@ -449,7 +457,7 @@ public class SupplierPerformanceReportService {
             filterDto);
         List<SupplierRatingDTO> ratingList = new ArrayList<>();
         for(SupplierRating rating : blendRateList){
-            if(request.isIncludeMonth() || (!isNullorEmpty(rating.getRiActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiActivity()))){
+            if("T".equals(request.getIncludeMonth()) || (!isNullorEmpty(rating.getRiActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiActivity()))){
                 SupplierRatingDTO ratingDTO = new SupplierRatingDTO();
                 PropertyHelper.copyProperties(rating, ratingDTO);
                 supplierRatingService.updateRiPercentages(ratingDTO);
@@ -581,4 +589,34 @@ public class SupplierPerformanceReportService {
         return isValid;
     }
 
+    public SaveOrUpdateSrLetterDistributionResponseDTO saveOrUpdateSrLetterDistribution(SaveOrUpdateSrLetterDistributionRequestDTO request) {
+        SaveOrUpdateSrLetterDistributionResponseDTO response = new SaveOrUpdateSrLetterDistributionResponseDTO();
+        String businessUnit = request.getSrLetterDistributionRecord().getBusinessUnit();
+        String distribuitonName = request.getSrLetterDistributionRecord().getDistributionName();
+        SrLetterDistribution srLetterDistribution = supplierPerformanceReportDAO.getSrLetterDistributionByDistributionName(distribuitonName, businessUnit);
+        if(srLetterDistribution != null && request.isIsNew()) {
+            if("I".equals(request.getSrLetterDistributionRecord().getrStatus())) {
+                response.setMessage("DEACTIVE_DISTRIBUTION_LETTER_EXIST");
+            } else {
+                response.setMessage("DUPLICATE_DISTRIBUTION_LETTER_EXISTS");
+            }
+        } else {
+            request.getSrLetterDistributionRecord().setRevisedBy(userInfo.getLoginId());
+            request.getSrLetterDistributionRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            srLetterDistribution = supplierPerformanceReportDAO.saveOrUpdateSrLetterDistributionRecord(request.getSrLetterDistributionRecord(), request.isIsNew());
+            response.setSrLetterDistributionRecord(srLetterDistribution);
+        }
+        return response;
+    }
+
+    public SrLetterDistributionListResponseDTO getSrLetterDistributionList(SrLetterDistributionListRequestDTO request) {
+        SrLetterDistributionListResponseDTO response = new SrLetterDistributionListResponseDTO();
+        List<String> businessUnitList = null;
+        businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        List<SrLetterDistribution> srLetterDistributionList = supplierPerformanceReportDAO.getSrLetterDistributionList(businessUnitList, request);
+        response.setSrLetterDistributionList(srLetterDistributionList);
+
+        return response;
+    }
 }

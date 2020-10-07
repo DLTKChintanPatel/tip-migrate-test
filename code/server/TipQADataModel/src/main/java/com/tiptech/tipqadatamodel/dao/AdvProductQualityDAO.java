@@ -1,4 +1,4 @@
-// LINT_TAG 7B54C7B0AF5A130CF14291660A31A10E56430E7B3ABAF334657A8957B681945
+// LINT_TAG 152D1D5E45CC5762273A3A5A42820F65709F84C4EC912A02049E80F2ED660DD4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
@@ -609,15 +609,38 @@ public class AdvProductQualityDAO extends BaseDAO {
         return queryList(ApqRecord.class, queryConditionList);
     }
 
-    public List<ApqAppr> getOpenApprovalsForApqRecord(Session session, long apqsn, String businessUnit) {
+    public List<ApqAppr> getApprovalsForApqRecord(Session session, long apqsn, String businessUnit, boolean onlyOpen) {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
         List<QueryCondition> queryConditionList = new ArrayList<>();
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "approvalStatus", null));
-        queryConditionList.add(new QueryCondition(ConditionType.NOT_NULL, "datetimeAppr", null));
+        if(onlyOpen) {
+            queryConditionList.add(new QueryCondition(ConditionType.NULL, "approvalStatus", null));
+            queryConditionList.add(new QueryCondition(ConditionType.NULL, "datetimeAppr", null));
+        }
         return queryList(ApqAppr.class, queryConditionList, session);
+    }
+
+    public void saveObject(Session session, Object object) {
+        session.save(object);
+    }
+
+    public List<ApqAppr> getApqApprovalsList(Long apqsn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "revision"));
+        return queryList(ApqAppr.class, conditions, orderConditions);
+    }
+
+    public ApqAppr getApqApproval(long apqsn, String presp, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "presp", presp));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(ApqAppr.class, conditions);
     }
 }

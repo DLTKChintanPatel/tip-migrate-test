@@ -1,4 +1,4 @@
-// LINT_TAG C948DECEB0104134D517A3698B5F8EE2FE9C06840789817CA7637442FC5D5B7A
+// LINT_TAG 397A921A646B72BB812D46BB8B8F7213B0F374574BE049230A395CEA67D4A17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,15 +13,15 @@ package com.tiptech.tipqadatamodel.dto;
 public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
         private String month;
         private String year;
-        private boolean limitRating;
-        private boolean includeMonth;
-        private boolean useSupplier;
+        private String limitRating;
+        private String includeMonth;
+        private String useSupplier;
         private String setupType;
-        private boolean includeGraphic;
+        private String includeGraphic;
         private String reportOption;
         private String supplier;
         private String siteCode;
-        private boolean useAllSiteCodes;
+        private String useAllSiteCodes;
         private String supplierType;
         private String printGroup;
         private String mrpStatus;
@@ -55,44 +55,12 @@ public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
         this.year = year;
     }
 
-    public boolean isLimitRating() {
-        return limitRating;
-    }
-
-    public void setLimitRating(boolean limitRating) {
-        this.limitRating = limitRating;
-    }
-
-    public boolean isIncludeMonth() {
-        return includeMonth;
-    }
-
-    public void setIncludeMonth(boolean includeMonth) {
-        this.includeMonth = includeMonth;
-    }
-
-    public boolean isUseSupplier() {
-        return useSupplier;
-    }
-
-    public void setUseSupplier(boolean useSupplier) {
-        this.useSupplier = useSupplier;
-    }
-
     public String getSetupType() {
         return setupType;
     }
 
     public void setSetupType(String setupType) {
         this.setupType = setupType;
-    }
-
-    public boolean isIncludeGraphic() {
-        return includeGraphic;
-    }
-
-    public void setIncludeGraphic(boolean includeGraphic) {
-        this.includeGraphic = includeGraphic;
     }
 
     public String getReportOption() {
@@ -247,11 +215,43 @@ public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
         this.siteCode = siteCode;
     }
 
-    public boolean isUseAllSiteCodes() {
+    public String getLimitRating() {
+        return limitRating;
+    }
+
+    public void setLimitRating(String limitRating) {
+        this.limitRating = limitRating;
+    }
+
+    public String getIncludeMonth() {
+        return includeMonth;
+    }
+
+    public void setIncludeMonth(String includeMonth) {
+        this.includeMonth = includeMonth;
+    }
+
+    public String getUseSupplier() {
+        return useSupplier;
+    }
+
+    public void setUseSupplier(String useSupplier) {
+        this.useSupplier = useSupplier;
+    }
+
+    public String getIncludeGraphic() {
+        return includeGraphic;
+    }
+
+    public void setIncludeGraphic(String includeGraphic) {
+        this.includeGraphic = includeGraphic;
+    }
+
+    public String getUseAllSiteCodes() {
         return useAllSiteCodes;
     }
 
-    public void setUseAllSiteCodes(boolean useAllSiteCodes) {
+    public void setUseAllSiteCodes(String useAllSiteCodes) {
         this.useAllSiteCodes = useAllSiteCodes;
     }
     

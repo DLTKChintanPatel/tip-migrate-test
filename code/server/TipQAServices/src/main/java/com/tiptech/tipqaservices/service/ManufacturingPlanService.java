@@ -1,4 +1,4 @@
-// LINT_TAG 39C7762B7953B9C287D31EF5A2E7B7C5C96198F8FBF886749E6064DBC11E706F
+// LINT_TAG 1B952B3B026E81E4B0F1FF15BC43D49CECFD97861E6735634FB23A1F6DFFFFDD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2643,7 +2643,9 @@ public class ManufacturingPlanService {
         if(oldExt != null) {
             BeanUtils.copyProperties(oldExt, operation, "GOperationPk");
         }
-        operation.setPlanningApprovalType(plan.getPlanningApprovalType());
+        if(plan != null) {
+            operation.setPlanningApprovalType(plan.getPlanningApprovalType());
+        }
         response.setgOperation(operation);
         return response;
     }

@@ -1,7 +1,9 @@
-// LINT_TAG 99BF9804D20EA861B620E98F6FA18ED6DD26959EA491BD52442D5C6776B54C7
+// LINT_TAG 5C8944EC4BD69DFEA1B2E9884B17016C4091B65CAF26BC9E2AC5CF666625FAF5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListForEscResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
@@ -16,6 +18,11 @@ import com.tiptech.tipqadatamodel.dto.SaveApqEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
 import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqApprovalsCreateOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqApprovalsCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqApprovalsListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqApprovalsListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
@@ -25,6 +32,8 @@ import com.tiptech.tipqaservices.dto.ApqProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqReverseRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -292,6 +301,101 @@ public class AdvProductQualityController {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    @RequestMapping(value = "/apq/reassignApqRecord", method = RequestMethod.PUT)
+    public ApqCreateOrUpdateResponseDTO reassignApqRecord(@RequestBody ReassignApqRequestDTO req) {
+        ApqCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.reassignApqRecord(req);
+            }
+        } catch (Exception e) {
+            response = new ApqCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    @RequestMapping(value = "/apq/reverseApqRecord", method = RequestMethod.PUT)
+    public ApqCreateOrUpdateResponseDTO reverseApqRecord(@RequestBody ApqReverseRequestDTO req) {
+        ApqCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.reverseApqRecord(req);
+            }
+        } catch (Exception e) {
+            response = new ApqCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "apq/getApqApprovalsList", method = RequestMethod.PUT)
+    public ApqApprovalsListResponseDTO getApqApprovalsList(@RequestBody ApqApprovalsListRequestDTO request) {
+        ApqApprovalsListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = advProductQualityService.getApqApprovalsList(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqApprovalsListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/saveApprovalList", method = RequestMethod.PUT)
+    public ApqApprovalsListResponseDTO saveApprovalList(@RequestBody ApqApprovalsListSaveRequestDTO request) {
+        ApqApprovalsListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = advProductQualityService.saveApprovalList(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqApprovalsListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "apq/createOrUpdateApqApproval", method = RequestMethod.PUT)
+    public ApqApprovalsCreateOrUpdateResponseDTO createOrUpdateApqApproval(@RequestBody ApqApprovalsCreateOrUpdateRequestDTO request) {
+        ApqApprovalsCreateOrUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = advProductQualityService.createOrUpdateApqApproval(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqApprovalsCreateOrUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/updateApqApprovalCommentsAndAttach", method = RequestMethod.PUT)
+    public ApqApprovalCommentsAttachResponseDTO updateApqApprovalCommentsAndAttach(@RequestBody ApqApprovalCommentsAttachRequestDTO request) {
+        ApqApprovalCommentsAttachResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = advProductQualityService.updateApqApprovalCommentsAndAttach(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApqApprovalCommentsAttachResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

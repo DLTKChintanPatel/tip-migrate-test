@@ -1,4 +1,4 @@
-// LINT_TAG CA158CC221330D1923A5F32E744618C8EA12B1F676215CE167542EF6D5FD2089
+// LINT_TAG 7AB10083FB50C0C1DB5C41434060B1053A4C82A09330A9C26C7C4B70A3AA225A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -210,6 +210,15 @@ public class RiSetup  extends DomainBase {
      private String enableRiCriteriaImport;
      private String activateSubTierSupplier;
      private String autoExpCritInstr;
+     private String reqApprPriorComplete;
+
+    public String getReqApprPriorComplete() {
+        return reqApprPriorComplete;
+    }
+
+    public void setReqApprPriorComplete(String reqApprPriorComplete) {
+        this.reqApprPriorComplete = reqApprPriorComplete;
+    }
 
     public String getAutoExpCritInstr() {
         return autoExpCritInstr;

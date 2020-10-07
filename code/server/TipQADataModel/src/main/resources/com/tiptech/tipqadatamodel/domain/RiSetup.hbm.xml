@@ -1113,6 +1113,9 @@
     <property name="autoExpCritInstr" type="string">
         <column length="1" name="AUTO_EXP_CRIT_INSTR" not-null="true" default="'F'"/>
     </property>
+      <property name="reqApprPriorComplete" type="string">
+          <column length="1" name="REQ_APPR_PRIOR_COMPLETE" not-null="true" default="'F'"/>
+      </property>
   </class>
 
   <database-object>

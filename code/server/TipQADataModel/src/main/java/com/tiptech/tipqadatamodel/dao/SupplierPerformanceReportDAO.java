@@ -1,4 +1,4 @@
-// LINT_TAG CDBAE835F19A46761602F616C91A290832D6AF9C56E2341468B465B941BE055B
+// LINT_TAG AAA321527DDE80F681B1C9ABD2560C86170D2472B843F5257598B167AA0D1004
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SrLetterDistribution;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
+import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAddressDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
@@ -15,13 +17,21 @@ import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.NoResultException;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 
 /**
  *
@@ -83,7 +93,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         if ("supplier".equals(request.getReportOption())) {
             sql.append("    AND VS.SITE_CODE = 'N/A' ");
         }else{
-            if(!request.isUseAllSiteCodes()){
+            if(!"T".equals(request.getUseAllSiteCodes())){
                 sql.append("    AND VS.SITE_CODE = :SITE_CODE ");
             }
         }
@@ -131,7 +141,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(request.getSrCategory())) {
             query.setParameter("SR_CATEGORY", request.getSrCategory());
         }
-        if (!"supplier".equals(request.getReportOption()) && !request.isUseAllSiteCodes()){
+        if (!"supplier".equals(request.getReportOption()) && !"T".equals(request.getUseAllSiteCodes())){
             query.setParameter("SITE_CODE", request.getSiteCode());
         }
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
@@ -329,4 +339,111 @@ order by V.V_NUMBER;
         return response;
     }
 
+    public SrLetterDistribution getSrLetterDistributionByDistributionName(String distributionName, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SrLetterDistribution> criteria = builder.createQuery(SrLetterDistribution.class);
+        Root<SrLetterDistribution> root = criteria.from(SrLetterDistribution.class);
+
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("distributionName"), distributionName)
+        );
+
+        SrLetterDistribution response;
+        try{
+            response = session.createQuery(criteria).getSingleResult();
+        }
+        catch (NoResultException e){
+            response = null;
+        }
+        return response;
+    }
+
+    public SrLetterDistribution saveOrUpdateSrLetterDistributionRecord(SrLetterDistribution record, boolean isNew){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew){
+                session.save(record);
+            } else {
+                session.update(record);
+            }
+            tx.commit();
+        } catch (Exception e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return record;
+    }
+
+    public List<SrLetterDistribution> getSrLetterDistributionList(List<String> businessUnitList, SrLetterDistributionListRequestDTO req){
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(SrLetterDistribution.class);
+
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("rStatus", req.getrStatus()));
+
+        if(!StringHelper.isNullorEmpty(req.getDistributionName())){
+            if(req.getDistributionName().contains("%") || req.getDistributionName().contains("_")){
+                cr.add(Restrictions.like("distributionName", req.getDistributionName()));
+            } else {
+                cr.add(Restrictions.eq("distributionName", req.getDistributionName()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getDistributionDesc())){
+            if(req.getDistributionDesc().contains("%") || req.getDistributionDesc().contains("_")){
+                cr.add(Restrictions.like("distributionDesc", req.getDistributionDesc()));
+            }else{
+                cr.add(Restrictions.eq("distributionDesc", req.getDistributionDesc()));
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getSupplier())){
+            if(req.getSupplier().contains("%") || req.getSupplier().contains("_")){
+                cr.add(Restrictions.like("supplier", req.getSupplier()));
+            }else{
+                cr.add(Restrictions.eq("supplier", req.getSupplier()));
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getSupplierType())){
+            if(req.getSupplierType().contains("%") || req.getSupplierType().contains("_")){
+                cr.add(Restrictions.like("supplierType", req.getSupplierType()));
+            }else{
+                cr.add(Restrictions.eq("supplierType", req.getSupplierType()));
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getPrintGroup())){
+            if(req.getPrintGroup().contains("%") || req.getPrintGroup().contains("_")){
+                cr.add(Restrictions.like("printGroup", req.getPrintGroup()));
+            }else{
+                cr.add(Restrictions.eq("printGroup", req.getPrintGroup()));
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getMrpStatus())){
+            if(req.getMrpStatus().contains("%") || req.getMrpStatus().contains("_")){
+                cr.add(Restrictions.like("mrpStatus", req.getMrpStatus()));
+            }else{
+                cr.add(Restrictions.eq("mrpStatus", req.getMrpStatus()));
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getAutomateDistribution())){
+            cr.add(Restrictions.eq("automateDistribution", req.getAutomateDistribution()));
+        }
+
+        List<SrLetterDistribution> srLetterDistributionList = cr.list();
+
+        return srLetterDistributionList;
+    }
 }

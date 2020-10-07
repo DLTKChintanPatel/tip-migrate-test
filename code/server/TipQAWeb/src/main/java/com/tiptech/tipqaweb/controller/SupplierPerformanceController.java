@@ -1,4 +1,4 @@
-// LINT_TAG 5D6DE808E12EE91F91BD186EF5BE17194EF1A4B5A92EBB1E38E4DEDF78A28047
+// LINT_TAG F2EB3D2EB783B6781BB4017AC2B17271EE4FA91D8E195044B2D4EB3AC3F34060
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,10 @@ import com.tiptech.tipqadatamodel.dto.SupplierNameRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveOrUpdateSrLetterDistributionResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateCommodityRequestDTO;
@@ -313,4 +317,33 @@ public class SupplierPerformanceController {
         return response;
     }
 
+    @RequestMapping(value = "/SupplierPerformance/saveOrUpdateLetterDistribution", method = RequestMethod.PUT)
+    public @ResponseBody
+    SaveOrUpdateSrLetterDistributionResponseDTO saveOrUpdateLetterDistribution(@RequestBody SaveOrUpdateSrLetterDistributionRequestDTO req) {
+        SaveOrUpdateSrLetterDistributionResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierPerformanceReportService.saveOrUpdateSrLetterDistribution(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveOrUpdateSrLetterDistributionResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/SupplierPerformance/getSrLetterDistributionList", method = RequestMethod.PUT)
+    public SrLetterDistributionListResponseDTO getSrLetterDistributionList(@RequestBody SrLetterDistributionListRequestDTO request) {
+        SrLetterDistributionListResponseDTO response = null;
+        try {
+            response = supplierPerformanceReportService.getSrLetterDistributionList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SrLetterDistributionListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

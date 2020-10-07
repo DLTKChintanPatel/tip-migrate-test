@@ -1,4 +1,4 @@
-// LINT_TAG 27BCEF6531BF7C664C1BDF637B277AE330E1E07436B1D5D28F708784FF00AE41
+// LINT_TAG 5F2D0D962581F838954F1F910AE8CD67A1C83F6AFF496D6AB14C62F9ED37DF58
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -41,12 +41,13 @@ public class RiPwadmin  extends DomainBase implements Pwadmin {
      private String allowRiCriteriaImport;
      private String allowRiResultsImport;
      private String allowMassUpdateRi;
+     private String alwApproveInsp;
 
     public RiPwadmin() {
         super();
     }
 
-    public void update(long riPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String recordSourceInsp, String editClosedQty, String editClosedSerial, String businessUnit, String alwInspReverse, String allowRtv, String allowScrap, String editQtysOnMaint, String allowEditKeyData, String insertCriteria, String allowMassUpdateMaster, String allowAddRemoveClause, String useTemplates, String allowDestroy, String allowReprocessAutomation, String allowNcr, String allowViewEditInspections, String allowConfigUpdate, String allowCheckFaiRecComplete, String allowConfigCreate, String allowRiCriteriaImport, String allowRiResultsImport) {
+    public void update(long riPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String recordSourceInsp, String editClosedQty, String editClosedSerial, String businessUnit, String alwInspReverse, String allowRtv, String allowScrap, String editQtysOnMaint, String allowEditKeyData, String insertCriteria, String allowMassUpdateMaster, String allowAddRemoveClause, String useTemplates, String allowDestroy, String allowReprocessAutomation, String allowNcr, String allowViewEditInspections, String allowConfigUpdate, String allowCheckFaiRecComplete, String allowConfigCreate, String allowRiCriteriaImport, String allowRiResultsImport, String alwApproveInsp) {
         this.riPwadminPk = riPwadminPk;
         this.securityGroup = securityGroup;
         this.modSpecificHlp = modSpecificHlp;
@@ -74,6 +75,15 @@ public class RiPwadmin  extends DomainBase implements Pwadmin {
         this.allowConfigCreate = allowConfigCreate;
         this.allowRiCriteriaImport = allowRiCriteriaImport;
         this.allowRiResultsImport = allowRiResultsImport;
+        this.alwApproveInsp = alwApproveInsp;
+    }
+
+    public String getAlwApproveInsp() {
+        return alwApproveInsp;
+    }
+
+    public void setAlwApproveInsp(String alwApproveInsp) {
+        this.alwApproveInsp = alwApproveInsp;
     }
 
     public long getRiPwadminPk() {

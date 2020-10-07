@@ -1,4 +1,4 @@
-// LINT_TAG CA1CE9C6A86E02C414A02745DCB796FCA523FD7E83FA44F7C2FAFA085072EE7B
+// LINT_TAG F92784E303CC17B538B96E2C5708CE5D604131803BFB84E44FE16ECF5451663B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -2331,24 +2331,53 @@ public class CriteriaDAO extends BaseDAO{
 
     public List<IpPgrpToCrit> getIpPgrpToCritList(String partGroup, String critCode, String warehouse, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<IpPgrpToCrit> criteria = builder.createQuery(IpPgrpToCrit.class);
-        Root<IpPgrpToCrit> root = criteria.from(IpPgrpToCrit.class);
-        List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
-        predicates.add(builder.equal(root.get("partGroup"), partGroup));
-        predicates.add(builder.equal(root.get("critCode"), critCode));
-
-        if(!isNullorEmpty(warehouse)){
-            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
-            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
-            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
-
-            predicates.add(warehousePredicate);
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" Select iptc.PART_GROUP,\n");
+        sql.append(" iptc.CRIT_CODE,\n");
+        sql.append(" IPTC.CRIT_CODE_ORDER,\n");
+        sql.append(" iptc.OPERATION_CODE,\n");
+        sql.append(" iptc.BUSINESS_UNIT,\n");
+        sql.append(" iptc.IP_PGRP_TO_CRIT_PK,\n");
+        sql.append(" iptce.REVISED_BY,\n");
+        sql.append(" iptce.DATE_REVISED,\n");
+        sql.append(" iptce.R_STATUS\n");
+        sql.append(" FROM IP_PGRP_TO_CRIT iptc\n");
+        sql.append(" JOIN IP_PGRP_TO_CRIT_EXT iptce\n");
+        sql.append(" ON iptc.IP_PGRP_TO_CRIT_PK = iptce.IP_PGRP_TO_CRIT_PK\n");
+        sql.append(" WHERE iptc.PART_GROUP = :partGroup\n");
+        sql.append(" AND iptc.CRIT_CODE = :critCode\n");
+        sql.append(" AND iptc.BUSINESS_UNIT in (:businessUnitList)\n");
+        if(!isNullorEmpty(warehouse)) {
+            sql.append("AND ( iptc.WAREHOUSE is NULL ");
+            sql.append(" OR iptc.WAREHOUSE = :warehouse)\n");
         }
 
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<IpPgrpToCrit> response = session.createQuery(criteria).getResultList();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("partGroup", partGroup);
+        query.setParameter("critCode", critCode);
+        query.setParameterList("businessUnitList", businessUnits);
+
+        if(!isNullorEmpty(warehouse)) {
+            query.setParameter("warehouse", warehouse);
+        }
+        List<Object[]> queryResponse = query.list();
+        List<IpPgrpToCrit> response = new ArrayList<>();
+        if(queryResponse != null && !queryResponse.isEmpty()) {
+            for(Object[] element : queryResponse) {
+                IpPgrpToCrit pgrpToCrit = new IpPgrpToCrit();
+                pgrpToCrit.setPartGroup((String) element[0]);
+                pgrpToCrit.setCritCode((String) element[1]);
+                pgrpToCrit.setCritCodeOrder(element[2] != null ? ((Number) element[2]).longValue() : null);
+                pgrpToCrit.setOperationCode((String) element[3]);
+                pgrpToCrit.setBusinessUnit((String) element[4]);
+                pgrpToCrit.setIpPgrpToCritPk(element[5] != null ? ((Number) element[5]).longValue() : 0);
+                pgrpToCrit.setRevisedBy((String) element[6]);
+                pgrpToCrit.setDateRevised(element[7] != null ? (Date) element[7] : null);
+                pgrpToCrit.setrStatus((String) element[8]);
+                response.add(pgrpToCrit);
+            }
+        }
         return response;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 529FE88A1AED22C69838F3A47EA4DF35FCC9A4BFBF53CA40860584B16B424086
+// LINT_TAG CD31D3D96A2F599A50360F230809109E751D0264E6CC560D4BDDA205E4870F1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,8 @@ public class RiResultSaveRequestDTO extends RequestDTO {
     private List<String> userAcceptedWarnings;
     
     private boolean updatedQtyFromNc;
+
+    private boolean approvalToggle;
     
     // For NC to RI Closing only
     private Boolean userAcceptedAllWarnings;
@@ -162,8 +164,14 @@ public class RiResultSaveRequestDTO extends RequestDTO {
     public void setIsFromNC(Boolean isFromNC) {
         this.isFromNC = isFromNC;
     }
-    
-    
+
+    public boolean isApprovalToggle() {
+        return approvalToggle;
+    }
+
+    public void setApprovalToggle(boolean approvalToggle) {
+        this.approvalToggle = approvalToggle;
+    }
 
     @Override
     protected StringBuffer validateMsg() {

@@ -1,4 +1,4 @@
-// LINT_TAG 1107DE3DBB3D49C40464D8CC902103AE2EC87FD2FC88767E0075253598CB2377
+// LINT_TAG A9541B9445ED6675D919ECBD4BB76F3DF4BBAC633B45DAC9022271763FC7591D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -21,6 +21,7 @@ public class IpPgrpToCrit  extends DomainBase {
     //not included in constructors
     private String revisedBy;
     private Date dateRevised;
+    private String rStatus;
     
     //not included in table mapping, part of ip_comm_crit
     private String description; //crit code description
@@ -135,6 +136,15 @@ public class IpPgrpToCrit  extends DomainBase {
     public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
         this.originatingBusinessUnit = originatingBusinessUnit;
     }
-    
-    
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+
+
 }
