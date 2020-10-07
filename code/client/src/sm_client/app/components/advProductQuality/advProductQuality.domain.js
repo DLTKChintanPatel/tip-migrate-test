@@ -1,4 +1,4 @@
-// LINT_TAG 8CA8ACFEA4428B71DC5656ED3D6721CD0FBC229EDA016E8909BFDF44A42312CC
+// LINT_TAG 3F383F1372DB263E590372F35930AC08C5CFC49A3A90E4ECAF79D6DC89D29382
 'use strict';
 import $log from 'hlog';
 
@@ -23,6 +23,7 @@ class AdvProductQualityDomain {
         this.apqData = {};
         this.categoryList = [];
         this.riskAssessmentLevelList = [];
+        this.currentTab = "";
         this.clear ();
     }
 

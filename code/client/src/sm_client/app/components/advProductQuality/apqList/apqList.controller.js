@@ -1,4 +1,4 @@
-// LINT_TAG 8AC4FB7C416FA25B7D2E0DAF9CC534A6C07F0025D3C0BD087803709DD5367F69
+// LINT_TAG 753780B2A78E143B88D1704CCAED466F2FDF3DF9D451C018D017A2619B7BD66D
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -94,6 +94,7 @@ class ApqListController extends AdvProductQualityController {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.domain.selectedApqListRow ) {
             this.setCurrentRecord( this.domain.selectedApqListRow );
         }
+        this.domain.currentTab = this.name;
     }
 
     getListGridConfig ( vari ) {

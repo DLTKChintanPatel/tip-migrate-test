@@ -1,4 +1,4 @@
-// LINT_TAG 8AFC2BF54503B4AB4D4905F5DFAC78D698DFE041F28C38988CA152A2F9C4D5A8
+// LINT_TAG 64471E3E83B943C237DB60E50902C19F8EDF6F6331F96AEB8E79E2E0A087AA36
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -74,6 +74,7 @@ class ApqIdentificationController extends AdvProductQualityController {
 
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQIdentificationParentId", displayAdminPane);
+        this.domain.currentTab = this.name;
     }
 
     initializeUILayout() {

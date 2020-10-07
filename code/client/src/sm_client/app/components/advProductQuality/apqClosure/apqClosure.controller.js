@@ -1,4 +1,4 @@
-// LINT_TAG 8C1B6BB2146A337EEDA5339758415FF8B655947EA230A07A72A448B15152EF9D
+// LINT_TAG BE6AEA2DAF9CA4B214BADD7B7F73941C09A1C15C40D913DEA0E60DCAFCBD2B43
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -49,6 +49,7 @@ class ApqClosureController extends AdvProductQualityController {
         this.initializeApqClosureFields();
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("APQClosureParentId", displayAdminPane);
+        this.domain.currentTab = this.name;
     }
 
     initializeUILayout() {
