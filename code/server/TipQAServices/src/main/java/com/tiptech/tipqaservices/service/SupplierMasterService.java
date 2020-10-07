@@ -1418,11 +1418,11 @@ public class SupplierMasterService {
 
         //Update status in G_VENDOR
         GVendor vendor = gVendorDAO.getGVendor( req.getSupplierNumber(), req.getBusinessUnit() );
-        //if( !req.isManageSupplierBySiteCode()) {
-        vendor.setVStatus( supplierStatus.getNewStatus() );
-        vendor.setSupplierStatus(supplierStatus.getSupplierStatus());
-        gVendorDAO.updateSmRecord( vendor );
-        //}
+        if( !req.isManageSupplierBySiteCode()) {
+            vendor.setVStatus( supplierStatus.getNewStatus() );
+            vendor.setSupplierStatus(supplierStatus.getSupplierStatus());
+            gVendorDAO.updateSmRecord( vendor );
+        }
         
 
         //Create outbound record
