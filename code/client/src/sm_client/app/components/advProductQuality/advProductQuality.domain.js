@@ -1,4 +1,4 @@
-// LINT_TAG 7160D2B5799D34D00EB94BCBF53D6CE39FF746E0B6EF0A8D8D5AB9E3D737C771
+// LINT_TAG 8CA8ACFEA4428B71DC5656ED3D6721CD0FBC229EDA016E8909BFDF44A42312CC
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,8 @@ class AdvProductQualityDomain {
         this.currentRecordLockedByOther = false;
         this.recordLockStatusMessage = "";
         this.apqData = {};
+        this.categoryList = [];
+        this.riskAssessmentLevelList = [];
         this.clear ();
     }
 
@@ -131,6 +133,14 @@ class AdvProductQualityDomain {
 
     setOriginalCurrentSelectedRow(record) {
         this.originalCurrentSelectedRow = record;
+    }
+
+    getCategoryList() {
+        return this.categoryList;
+    }
+
+    getRiskAssessmentLevelList() {
+        return this.riskAssessmentLevelList;
     }
 
     static factory () {
