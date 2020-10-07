@@ -1,4 +1,4 @@
-// LINT_TAG F95900398AA4BB6F44B23D8574920756F729BAD838B1496EB79A61DC927FC23D
+// LINT_TAG BFEAE7020C2F290A2B562A64F76F461D3B846276B3D201D63ABCF0E085B8DB30
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1352,7 +1352,7 @@ public class AdvProductQualityService extends BaseDAO {
             }
         }
 
-        if ("T".equals(priorTaskPlan.getTaskComplete()) && taskPlanFromReq.getDaysRequired() > 0) {
+        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete()) && taskPlanFromReq.getDaysRequired() > 0) {
             taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int)taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
             if (apqType.getEscNotifyWp() != null) {
                 taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), apqType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
