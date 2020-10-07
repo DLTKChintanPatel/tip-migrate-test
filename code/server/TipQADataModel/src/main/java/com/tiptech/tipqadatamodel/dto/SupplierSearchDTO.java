@@ -1,3 +1,4 @@
+// LINT_TAG 1759BB111AD62DB5DDC658CF2DA62C5581C00C7B14CF2E73C2D284938FD0C878
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +20,7 @@ public class SupplierSearchDTO {
     private String businessUnit;
     private boolean useForPrinting;
     private String destinationEmail;
+    private String destByEmail;
 
     public String getSupplier() {
         return supplier;
@@ -99,5 +101,12 @@ public class SupplierSearchDTO {
     public void setDestinationEmail(String destinationEmail) {
         this.destinationEmail = destinationEmail;
     }
-    
+
+    public String getDestByEmail() {
+        return destByEmail;
+    }
+
+    public void setDestByEmail(String destByEmail) {
+        this.destByEmail = destByEmail;
+    }
 }

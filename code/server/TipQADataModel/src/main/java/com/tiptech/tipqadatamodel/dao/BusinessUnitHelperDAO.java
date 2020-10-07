@@ -1,4 +1,4 @@
-// LINT_TAG A48F0198191DCCB9E637F0C85547EA0DCEE45384B79F3154FD63BC2990DE441B
+// LINT_TAG 5C3929EF34B21C3684D724C1B9DFD259B1311902165C48CBD500AF558BA97A30
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1598,7 +1598,7 @@ public class BusinessUnitHelperDAO {
         StringBuilder sb = new StringBuilder(2000);
         
         String[] agentType= 
-        {"SNPROC", "EMAIL", "DPM", "AUTOSAMP", "GTCAL", "ESCALATION", "SRMNTHRSLT", "PODETAIL", "DASHBOARD", "RIROUTINGS", "APARCHIVE", "APPURGE"};
+        {"SNPROC", "EMAIL", "DPM", "AUTOSAMP", "GTCAL", "ESCALATION", "SRMNTHRSLT", "PODETAIL", "DASHBOARD", "RIROUTINGS", "APARCHIVE", "APPURGE", "SRLETTERDIST"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
@@ -2261,6 +2261,9 @@ public class BusinessUnitHelperDAO {
                 break;
             case "riwarning":
                 agentOptions = "{\"TRIWarningOptions.Data\":{\"EmailRecipient\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "srletterdist":
+                agentOptions = "{\"TSRLetterDistOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\",\"NoOfDaysToPurgeLog\":\"\",\"NoOfDaysToPurgeSuccRec\":\"\",\"EnableAutomateEmail\":\"\"}}";
                 break;
             case "srmnthrslt":
                 agentOptions = "{\"TSRMnthRsltOptions.Data\":{\"CalcTypeSet\":\"[]\",\"SupplierNum\":\"\",\"PartNum\":\"\",\"CommCode\":\"\",\"PrintGrp\":\"\",\"MM\":\"\",\"YYYY\":\"\",\"EndMM\":\"\",\"EndYYYY\":\"\",\"RatingType\":\"ALL\",\"DateGreater\":\"1899-12-30\",\"DateLess\":\"1899-12-30\",\"MonthBtns\":\"trbPrevious\",\"WhatIf\":false,\"SRCategory\":\"\",\"SRCategory_Partnbr\":\"\",\"SRCategory_CommRef\":\"\",\"SiteLevelRating\":false,\"SiteCode\":\"\",\"IncludeChildSuppliers\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";

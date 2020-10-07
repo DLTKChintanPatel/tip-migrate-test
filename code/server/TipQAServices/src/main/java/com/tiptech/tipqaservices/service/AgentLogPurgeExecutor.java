@@ -1,4 +1,4 @@
-// LINT_TAG 52B3C7B80BE80814D45FF53C158CD15F1259EF21ACAC8B319396A5FE9E337EBD
+// LINT_TAG D9FB92AB4D8B55D9D4AF61AF884AFAB53875C5BC3603722E551081BDA19AC5E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 import com.tiptech.tipqadatamodel.domain.TDpmResultsOptions;
 import com.tiptech.tipqadatamodel.domain.TPODetailOptions;
 import com.tiptech.tipqadatamodel.domain.TRIRoutingsOptions;
+import com.tiptech.tipqadatamodel.domain.TSRLetterDistributionOptions;
 import com.tiptech.tipqadatamodel.domain.TSRMonthlyResultOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -127,6 +128,10 @@ public class AgentLogPurgeExecutor implements Runnable {
                     case "SRMNTHRSLT":
                         TSRMonthlyResultOptions srMonthlyResultOptions = agent.getAgentOptions().srMonthlyResultOptions;
                         noOfDaysToPurgeLog = srMonthlyResultOptions != null ? srMonthlyResultOptions.noOfDaysToPurgeLog : null;
+                        break;
+                    case "SRLETTERDIST":
+                        TSRLetterDistributionOptions srLetterDistOptions = agent.getAgentOptions().srLetterDistOptions;
+                        noOfDaysToPurgeLog = srLetterDistOptions != null ? srLetterDistOptions.noOfDaysToPurgeLog : null;
                         break;
                     case "ESCALATION":
 //                        TEscalationOptions tEscalationOptions = agent.getAgentOptions().tEscalationOptions;
