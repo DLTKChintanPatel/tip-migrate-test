@@ -1,13 +1,9 @@
-// LINT_TAG D0795F3E09CD4B0163549255FBBD96979469608068D586276296D06744FCC333
+// LINT_TAG D6520870FB2C57B35924A88DAAE08A1C442D4B6C9A15F403CD2350BE267665CD
 'use strict';
 
 class ApqIdentificationService {
     constructor ( dataService ) {
         this.dataService = dataService;
-    }
-
-    saveOrUpdateApqRecord(params) {
-        return this.dataService.saveOrUpdateApqRecord(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
