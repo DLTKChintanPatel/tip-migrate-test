@@ -9930,3 +9930,7 @@ RISK_NUMBER=Risk Number
 OCCURRENCE_X_ORGANIZATION_X_EFFECTIVENESS=Occurrence X Organization X Effectiveness
 INVALID_TASK_SEQUENCE=Please enter a valid Task Sequence before continuing
 INVALID_ACTION_DUE_DATE=Please enter a valid Date Action Due before continuing
+AUTOMATE_SUPPLIER_DISTRIBUTIONS = Automate Supplier Distributions
+ENABLE_AUTOMATE_SUPPLIER_EMAIL = Enable Automatic Supplier Emailing for Distributions Flagged for Automation
+DELIVERY_DATE = Delivery Date
+OF_EVERY_MONTH = of Every Month

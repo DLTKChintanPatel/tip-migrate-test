@@ -1,4 +1,4 @@
-// LINT_TAG AAA321527DDE80F681B1C9ABD2560C86170D2472B843F5257598B167AA0D1004
+// LINT_TAG 7E990EAA523294E4A948BF357020269A811381F5EC382B7F9E0E78A33DD1DD71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,7 +86,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
             
     public List<SupplierSearchDTO> getSupplierSiteList(SupplierLetterDistributionRequestDTO request){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT V.V_NUMBER, V.V_STATUS, V.SR_CATEGORY, V.V_TYPE, VS.SITE_CODE, VRS.LETTER_GROUP, V.V_NAME, V.BUSINESS_UNIT ");
+        sql.append("SELECT V.V_NUMBER, V.V_STATUS, V.SR_CATEGORY, V.V_TYPE, VS.SITE_CODE, VRS.LETTER_GROUP, V.V_NAME, V.BUSINESS_UNIT, VRS.DEST_BY_EMAIL ");
         sql.append(" FROM G_VENDOR V ");
         sql.append(" LEFT JOIN G_VENDOR_SITES VS ");
         sql.append("    ON VS.V_NUMBER = V.V_NUMBER ");
@@ -158,6 +158,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
             dto.setDistributionGroup((String)qryResponse[5]);
             dto.setSupplierName((String)qryResponse[6]);
             dto.setBusinessUnit((String)qryResponse[7]);
+            dto.setDestByEmail((String)qryResponse[8]);
             response.add(dto); 
         }
         return response;

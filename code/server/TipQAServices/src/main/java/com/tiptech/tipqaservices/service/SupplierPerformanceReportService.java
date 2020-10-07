@@ -1,4 +1,4 @@
-// LINT_TAG 963ADFE221147D46AFE6CBF9E84ABBA5B5E280B21C9FF317A1CE20377D3C8823
+// LINT_TAG 770095338E1E66DE64208A0A8A1C8D011FC8875C542E9F8295D5D4BE0985811C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -112,6 +113,9 @@ public class SupplierPerformanceReportService {
 
     @Autowired
     DateUtils dateUtils;
+
+    @Autowired
+    private AgentLog agentLog;
     
     public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto, boolean bySiteCode, List<String> businessUnits) throws IOException{
 
@@ -384,15 +388,20 @@ public class SupplierPerformanceReportService {
         if (letterSetupQm == null) {
             letterSetupQm = new SrVendorLetterQm();
         }
-        String defaultSiteCode = userInfo.getDefaultSiteCode();
 
+        String defaultSiteCode = "";
+        if(request.isFromInterface()) {
+            defaultSiteCode = request.getDefaultSiteCode();
+        } else {
+            defaultSiteCode = userInfo.getDefaultSiteCode();
+        }
 
         boolean bySiteCode = "supplier".equals(request.getReportOption())? false : true;
         
         //Build list of vendor and sites from query data.
         List<SupplierSearchDTO> vendorList = supplierPerformanceReportDAO.getSupplierSiteList(request);
         List<SupplierPerformanceReportDTO> reportDtoList = new ArrayList<>();
-        this.fillCommonReportProperties(vendorList, reportDtoList, SrVendorLetter, letterSetupQm, request.getBusinessUnit());
+        this.fillCommonReportProperties(vendorList, reportDtoList, SrVendorLetter, letterSetupQm, request);
         this.fillUncommonReportProperties(vendorList, reportDtoList);
         Map<String, SupplierPerformanceReportDTO> reportDtoMap = new HashMap<>();
         for(SupplierPerformanceReportDTO reportDto : reportDtoList){
@@ -408,6 +417,12 @@ public class SupplierPerformanceReportService {
                 JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, SrVendorLetter, letterSetupQm, vendorOrSite, reportDto, bySiteCode, businessUnitList);
                 if(jasperPrint != null){
                     reportList.add(jasperPrint);
+                }
+                //When running from agent interface, vendors that have opted for receiving report by printer should not be sent email
+                if(request.isFromInterface() && "F".equals(vendorOrSite.getDestByEmail())) {
+                    agentLog.addAgentLogDetails(request.getAgentInfo(), request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Supplier " + vendorOrSite.getSupplier() + " (" + vendorOrSite.getSupplierName() + ") " +"is not setup for Email Destination" , request.getLogs());
+                    continue;
                 }
                 //Email report to vendorOrSite.destinationEmail
                 if(doSend && jasperPrint != null){
@@ -468,8 +483,9 @@ public class SupplierPerformanceReportService {
         return ratingList;
     }
     
-    private void fillCommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, String businessUnit){
-        byte[] companyLogo = userInfo.getReportHeaderImage();
+    private void fillCommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, SupplierLetterDistributionRequestDTO request){
+        String businessUnit = request.getBusinessUnit();
+        byte[] companyLogo = request.isFromInterface() ? request.getReportHeaderImage(): userInfo.getReportHeaderImage();
         String companyDetails = "";
         if (reportSetup.getAddressMtsn() != null) {
             companyDetails = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getAddressMtsn()), businessUnit).getText();

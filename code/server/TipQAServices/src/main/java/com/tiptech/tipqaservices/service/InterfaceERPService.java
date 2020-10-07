@@ -1,4 +1,4 @@
-// LINT_TAG 871BA28B4D27CEC4DCC51ACD07B75D0AA3EE6BB4F8B7E723F4EB484A03DE0F6E
+// LINT_TAG E10AF716FF48D98BE82C101F98772DC0B91F9A49C9A05B433AC1C73F5EBE73B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -491,6 +491,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case SR_MONTHLY_RESULT:
                     response = processAgentSrMonthlyResult(agentInfo, logId);
                     break;
+                case SR_LETTER_DISTRIBUTION:
+                    response = processAgentSrLetterDistribution(agentInfo, logId);
+                    break;
                 case DPM_RESULTS:
                     response = processAgentDpmResults(agentInfo, logId);
                     break;
@@ -635,6 +638,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentSrMonthlyResult(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentSrLetterDistribution(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
     
