@@ -2961,6 +2961,7 @@ public class ItemDAO extends BaseDAO {
         return itemMasterList;
     }
 
+    @Transactional
     public List<GItemMaster> getItemMasterListFromAllCBUByPn(List<String> businessUnitList, String partNumber) {
         Session session = sessionFactory.getCurrentSession();
         
