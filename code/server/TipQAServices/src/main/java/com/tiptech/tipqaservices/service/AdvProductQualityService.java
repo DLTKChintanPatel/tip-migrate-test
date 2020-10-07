@@ -711,7 +711,7 @@ public class AdvProductQualityService extends BaseDAO {
             agingDAO.saveAgingInfo("APQ", req.getApqsn(), last.getAfterStat(), "VD", last.getAfterResp(),
                     last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
                     now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp(), session);
-            
+
             response.setSuccess(true);
         } catch (Throwable e) {
             logger.error(e.getMessage());
@@ -1285,7 +1285,7 @@ public class AdvProductQualityService extends BaseDAO {
 
             // Send email when previous task is completed
             if (priorTaskCompleted && "T".equals(apqType.getSendTaskEmailPrior()) && "F".equals(taskPlanToSave.getIsHeader()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, false, true, taskPlanToSave);
+                notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave);
             }
 
             if (canSave) {
@@ -1296,7 +1296,7 @@ public class AdvProductQualityService extends BaseDAO {
 
                 // Send email on assignedTo
                 if ("T".equals(apqType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                    notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, false, true, taskPlanToSave);
+                    notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, taskPlanToSave);
                 }
             }
 
