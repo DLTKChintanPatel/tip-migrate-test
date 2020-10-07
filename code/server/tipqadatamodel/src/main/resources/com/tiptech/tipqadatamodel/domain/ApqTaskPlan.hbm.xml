@@ -170,7 +170,7 @@
             </column>
         </property>
         <property name="percentComplete" type="big_decimal">
-            <column name="PERCENT_COMPLETE" precision="3" scale="0">
+            <column name="PERCENT_COMPLETE" precision="4" scale="1">
                 <comment>A numeric field indicating the percentage amount of the completion.</comment>
             </column>
         </property>
@@ -202,6 +202,16 @@
         <property name="daysRequired" type="long">
             <column name="DAYS_REQUIRED" precision="4" scale="0">
                 <comment>A numeric field refering to Days Required .</comment>
+            </column>
+        </property>
+        <property name="riskDesc" type="string">
+            <column name="RISK_DESC" length="60">
+                <comment>An alphanumeric field describing Risk Assessment level</comment>
+            </column>
+        </property>
+        <property name="riskMitigations" type="string">
+            <column name="RISK_MITIGATIONS" length="60">
+                <comment>An alphanumeric field describing Risk Mitigations</comment>
             </column>
         </property>
 

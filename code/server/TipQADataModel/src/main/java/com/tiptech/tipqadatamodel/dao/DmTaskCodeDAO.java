@@ -1,4 +1,4 @@
-// LINT_TAG 9F8B4AAAEF03AA8B78CDF1BAE2E6ED1C903343D3A40B2BE87EE2BADD91B4AAA4
+// LINT_TAG 22A5476E1EED565EAA7A7C3CA1DB07B9F5DBA1A93AD80807A0592B38E0B1B690
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,8 +87,8 @@ public class DmTaskCodeDAO extends BaseDAO{
             String header,
             String riskAssesmentRequired) {
         
-        //Session session = sessionFactory.getCurrentSession();
-        Session session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
+        Session session = sessionFactory.getCurrentSession();
+//        Session session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
         Criteria cr = session.createCriteria(GTaskCode.class);
         try {
        // session = sessionFactory.getCurrentSession();

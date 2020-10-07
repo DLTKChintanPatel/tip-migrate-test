@@ -1,4 +1,4 @@
-// LINT_TAG A65D5E3CC9D1E143D433758B520000E80A9BBBA37BA40F7F8B78526D2263FEA6
+// LINT_TAG 8AE171461710BE3A58B5F961379432C743E820A2DEB1B460BBFD347F1B41EEE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,9 +13,8 @@ import org.apache.commons.lang3.StringUtils;
  *
  * @author Ryali
  */
-public class DmTaskCodeRequestDTO extends RequestDTO {
+public class GTaskCodeRequestDTO extends RequestDTO {
     
-     private long dmTaskCodePk;
      private String taskCode;
      private String taskDesc;
      private String taskPlanMtsn;
@@ -53,14 +52,6 @@ public class DmTaskCodeRequestDTO extends RequestDTO {
 
     public void setRiskAssesmentRequired(String riskAssesmentRequired) {
         this.riskAssesmentRequired = riskAssesmentRequired;
-    }
-
-    public long getDmTaskCodePk() {
-        return dmTaskCodePk;
-    }
-
-    public void setDmTaskCodePk(long dmTaskCodePk) {
-        this.dmTaskCodePk = dmTaskCodePk;
     }
 
     public String getTaskCode() {
