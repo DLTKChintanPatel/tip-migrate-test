@@ -1,4 +1,4 @@
-// LINT_TAG 483F5FC955E3A45DF1DD80CE59D938B0276412A1CF00B195410B900A48423348
+// LINT_TAG C7701390B36AA781A2EBD59629443B23A9D032F4299AE18F7FDB0103E9F8341A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -85,7 +85,7 @@ public class CriteriaService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<IpCommToCrit> existingCriteria = criteriaDAO.getIpCommtoCritList(request.getCommRefNum(), request.getCritCode(), request.getWarehouse(), businessUnitList);
-        if(request.isIsNew() && existingCriteria.size() > 0
+        if((request.isIsNew() && existingCriteria.size() > 0  && "A".equals(existingCriteria.get(0).getrStatus()))
                 || existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
                 || existingCriteria.size() > 1 ){
             response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
@@ -112,9 +112,12 @@ public class CriteriaService {
         IpCommToCrit ipCommToCrit = new IpCommToCrit();
         IpCommToCritExt ipCommToCritExt = new IpCommToCritExt();
         BeanUtils.copyProperties(request, ipCommToCrit);
+        if(request.isIsNew() && existingCriteria.size() > 0 && "I".equals(existingCriteria.get(0).getrStatus())) {
+            ipCommToCrit.setIpCommToCritPk(existingCriteria.get(0).getIpCommToCritPk());
+        }
         criteriaDAO.saveOrUpdate(ipCommToCrit);
 
-        BeanUtils.copyProperties(request, ipCommToCritExt);
+        BeanUtils.copyProperties(ipCommToCrit, ipCommToCritExt);
         ipCommToCritExt.setRevisedBy(request.getLoginId());
         ipCommToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
         ipCommToCritExt.setrStatus("A");

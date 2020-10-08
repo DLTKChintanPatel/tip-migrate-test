@@ -555,8 +555,16 @@
         name="showTabPartNumber"
 	    type="string"
     >
+
 <column name="SHOW_TAB_PART_NUMBER" length="1" not-null="true" />
   </property>
+
+    <property name="amTypeKey" type="java.lang.Long">
+        <column name="AM_TYPE_KEY" precision="10" scale="0">
+            <comment>Am Type Key (Global): This will be the same for all revs of a amType</comment>
+        </column>
+    </property>
+
 <one-to-one name="amTypeExt" cascade="all" />
 
 </class>
