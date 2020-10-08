@@ -1,4 +1,4 @@
-// LINT_TAG 2B1E123EEDD2DD78C75A46533FC57F62CA836AD93A8433F24B553EB442D703FD
+// LINT_TAG 18E8E4B3E80ECCF561352A28E987181002515683B35147711D45E2494022DC7C
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -375,7 +375,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 this.subscribeForRecordLockNotification();
                 this.apqRecord = angular.copy(this.domain.getApqRecord());
                 this.saveCustomElementsData(this.domain.getApqRecord())
-                    .then(this.initializeApqProcessingFields());
+                    .then(() => this.initializeApqProcessingFields());
             }
         });
     }
@@ -442,16 +442,16 @@ class ApqProcessingController extends AdvProductQualityController {
         let key = this.apqRecord ? this.apqRecord.scheduleStatus : null;
         switch (key) {
             case 'Green':
-                this.lookUpUIElementById['scheduleStatus'].backgroundColor = '#66ff66';
+                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-green-background apq-schedule-status';
                 break;
             case 'Yellow':
-                this.lookUpUIElementById['scheduleStatus'].backgroundColor = '#ffff00';
+                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-yellow-background apq-schedule-status';
                 break;
             case 'Red':
-                this.lookUpUIElementById['scheduleStatus'].backgroundColor = '#ff3333';
+                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-red-background apq-schedule-status';
                 break;
             default:
-                this.lookUpUIElementById['scheduleStatus'].backgroundColor = '';
+                this.lookUpUIElementById['scheduleStatus'].cssClass = 'apq-schedule-status';
                 break;
         }
     }
@@ -515,6 +515,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "bindValue":               "scheduleStatus",
                 "dropdownselection":       "scheduleStatusList",
                 "ngChangeEventName":       "scheduleStatusChanged",
+                "cssClass":                "apq-schedule-status",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,

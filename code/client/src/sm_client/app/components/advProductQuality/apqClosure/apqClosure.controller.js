@@ -1,4 +1,4 @@
-// LINT_TAG 71EB95A487942D73E4F7D1ECB09CAA3217C10609AA1FEF805B271A3F2B71D901
+// LINT_TAG 71B6400EE9A74FB19AEE746405934E590D5DB7987C970C2EC2385CA2AB9656CE
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -309,7 +309,7 @@ class ApqClosureController extends AdvProductQualityController {
                 this.subscribeForRecordLockNotification();
                 this.apqRecord = angular.copy(this.domain.getApqRecord());
                 this.saveCustomElementsData(this.domain.getApqRecord())
-                    .then( this.initializeApqClosureFields() );
+                    .then( () => this.initializeApqClosureFields() );
             }
         });
     }

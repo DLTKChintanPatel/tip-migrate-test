@@ -1,4 +1,4 @@
-// LINT_TAG EC6587AAA5505BE48C2E2B4F8B0D16152595099F93F431E1FACE256A4306FE10
+// LINT_TAG FD0800114F46CB8865BB022255A213E0A3CD88BC883B987A4EE7A32989B6BB9C
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -374,7 +374,13 @@ class ApqIdentificationController extends AdvProductQualityController {
                 this.subscribeForRecordLockNotification();
                 this.apqRecord = angular.copy(this.domain.getApqRecord());
                 this.saveCustomElementsData(this.domain.getApqRecord())
-                    .then(this.initializeUILayout());
+                    .then(() => {
+                        if (apqRecordParams.isCreating) {
+                            this.navigateToProcessing();
+                        } else {
+                            this.initializeUILayout();
+                        }
+                    });
             }
         });
     }
