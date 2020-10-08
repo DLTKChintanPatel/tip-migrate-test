@@ -1,4 +1,4 @@
-// LINT_TAG C06025D6CB406EF693BBD6AFF35E46026B08E0AE76898182CC92E0B3AB19C18C
+// LINT_TAG FB59704AE555A6109AF34FF4C67194E6498619D45A5FE669527D88C08906C588
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -251,6 +251,9 @@ public class NotificationTemplateService {
                                           String primaryLogins, String ccLogins, String email1, String email2,
                                           String cc1, String cc2, Date today, boolean escalation) {
         GEmailMsgWeb emailMsg = new GEmailMsgWeb();
+        if(recipient.length() > 30) {
+            recipient = recipient.substring(0, 27) + "...";
+        }
         emailMsg.setRecipientCode(recipient);
         emailMsg.setRecipientType(rtype);
         emailMsg.setRecipntEmailAddr(email1);
@@ -3631,13 +3634,16 @@ public class NotificationTemplateService {
 
         Date today = dateUtils.getCurrentDBDate();
 
-        GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, whoResp, recipientType, primlog,
+
+        String recipientCode = StringHelper.isNullorEmpty(whoResp) ? primlog : whoResp;
+
+        GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, recipientCode, recipientType, primlog,
                 cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
 
         sendEmailAndInsertLogEmail(emailMsg,
                 today,
-                getEmailErrorTextHeader(templateDescription, recordType, moduleNumber, whoResp),
-                getEmailSuccessfulMessage(templateDescription, recordType, moduleNumber, whoResp),
+                getEmailErrorTextHeader(templateDescription, recordType, moduleNumber, recipientCode),
+                getEmailSuccessfulMessage(templateDescription, recordType, moduleNumber, recipientCode),
                 emailOptions);
 
         return allFit && allFitCc;
