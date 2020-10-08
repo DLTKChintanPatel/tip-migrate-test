@@ -1978,7 +1978,7 @@ class IpInspectIdentController extends IpInspectController {
     /**Load custom element in screen */
     loadCustomElements ( ) {
         let params = {
-            "moduleFk":     this.myType.ipTypePk,
+            "moduleFk":     this.myType.ipTypeKey,
             "moduleRev":    this.myType.typeRev,
             "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : "",
             "businessUnit": this.myType ? this.myType.businessUnit : "",

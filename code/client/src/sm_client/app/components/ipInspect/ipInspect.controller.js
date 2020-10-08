@@ -454,7 +454,7 @@ class IpInspectController extends ComponentController {
 
     loadCustomElementsCreate ( ) {
         let params = {
-            "moduleFk":     this.myType.ipTypePk,
+            "moduleFk":     this.myType.ipTypeKey,
             "moduleRev":    this.myType.typeRev,
             "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : "",
             "businessUnit": this.myType ? this.myType.businessUnit : "",
@@ -4041,7 +4041,7 @@ class IpInspectController extends ComponentController {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params = {
                 "enableDataCapture": true,
-                "moduleFk":          this.iptypeparamsdomain.selectedListRow.ipTypePk,
+                "moduleFk":          this.iptypeparamsdomain.selectedListRow.ipTypeKey,
                 "moduleRev":         this.iptypeparamsdomain.selectedListRow.typeRev,
                 "moduleName":        "IP",
                 "loginId":           this.userData.loginId,
