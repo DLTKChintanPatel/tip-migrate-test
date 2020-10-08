@@ -1,4 +1,4 @@
-// LINT_TAG B172E2CD5F841B4A9FDBDF1AFB5BE6BC821F4268CBB133DFE0FFD656B10BE0EE
+// LINT_TAG BFD176688523B2CCC03F76950466E55FEA05E985EB079AFF66E4344704E2C2CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 import java.util.List;
@@ -19,8 +21,8 @@ import java.util.List;
  */
 public class GtAssetInventoryUpdateRequestDTO extends BaseRequestDTO {
     private List<assetInventoryDTO> inventoryList;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date invDate;
     private String invRefDoc;
     @JsonSerialize(using=JsonDateSerializer.class)

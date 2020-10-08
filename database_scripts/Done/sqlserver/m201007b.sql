@@ -63,7 +63,7 @@ Begin
 	AND EXISTS(
 		SELECT wssc.V_NUMBER FROM SR_STAT_CHANGE wssc 
 		WHERE wssc.V_NUMBER = G_VENDOR.V_NUMBER
-		AND wssc.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT)
+		AND wssc.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT);
 
 	
 	-- ----------------------------------------------------------------------

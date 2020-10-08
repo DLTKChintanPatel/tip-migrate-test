@@ -1,4 +1,4 @@
-// LINT_TAG F92784E303CC17B538B96E2C5708CE5D604131803BFB84E44FE16ECF5451663B
+// LINT_TAG 2A2A32503CC9C32EB97203126156C74B9C960E5036A94BD949CD9B9EBD35B2B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -2266,24 +2266,55 @@ public class CriteriaDAO extends BaseDAO{
 
     public List<IpCommToCrit> getIpCommtoCritList(String commRefNum, String critCode, String warehouse, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<IpCommToCrit> criteria = builder.createQuery(IpCommToCrit.class);
-        Root<IpCommToCrit> root = criteria.from(IpCommToCrit.class);
-        List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
-        predicates.add(builder.equal(root.get("commRefNum"), commRefNum));
-        predicates.add(builder.equal(root.get("critCode"), critCode));
-
-        if(!isNullorEmpty(warehouse)){
-            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
-            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
-            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
-
-            predicates.add(warehousePredicate);
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" Select iptc.COMM_REF_NUM,\n");
+        sql.append(" iptc.CRIT_CODE,\n");
+        sql.append(" iptc.CRIT_CODE_ORDER,\n");
+        sql.append(" iptc.OPERATION_CODE,\n");
+        sql.append(" iptc.BUSINESS_UNIT,\n");
+        sql.append(" iptc.IP_COMM_TO_CRIT_PK,\n");
+        sql.append(" iptc.WAREHOUSE,\n");
+        sql.append(" iptce.REVISED_BY,\n");
+        sql.append(" iptce.DATE_REVISED,\n");
+        sql.append(" iptce.R_STATUS\n");
+        sql.append(" FROM IP_COMM_TO_CRIT iptc\n");
+        sql.append(" JOIN IP_COMM_TO_CRIT_EXT iptce\n");
+        sql.append(" ON iptc.IP_COMM_TO_CRIT_PK = iptce.IP_COMM_TO_CRIT_PK\n");
+        sql.append(" WHERE iptc.COMM_REF_NUM = :commRefNum\n");
+        sql.append(" AND iptc.CRIT_CODE = :critCode\n");
+        sql.append(" AND iptc.BUSINESS_UNIT in (:businessUnitList)\n");
+        if(!isNullorEmpty(warehouse)) {
+            sql.append("AND ( iptc.WAREHOUSE is NULL ");
+            sql.append(" OR iptc.WAREHOUSE = :warehouse)\n");
         }
 
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<IpCommToCrit> response = session.createQuery(criteria).getResultList();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("commRefNum", commRefNum);
+        query.setParameter("critCode", critCode);
+        query.setParameterList("businessUnitList", businessUnits);
+
+        if(!isNullorEmpty(warehouse)) {
+            query.setParameter("warehouse", warehouse);
+        }
+        List<Object[]> queryResponse = query.list();
+        List<IpCommToCrit> response = new ArrayList<>();
+        if(queryResponse != null && !queryResponse.isEmpty()) {
+            for(Object[] element : queryResponse) {
+                IpCommToCrit commToCrit = new IpCommToCrit();
+                commToCrit.setCommRefNum((String) element[0]);
+                commToCrit.setCritCode((String) element[1]);
+                commToCrit.setCritCodeOrder(element[2] != null ? ((Number) element[2]).longValue() : null);
+                commToCrit.setOperationCode((String) element[3]);
+                commToCrit.setBusinessUnit((String) element[4]);
+                commToCrit.setIpCommToCritPk(element[5] != null ? ((Number) element[5]).longValue() : 0);
+                commToCrit.setWarehouse((String) element[6]);
+                commToCrit.setRevisedBy((String) element[7]);
+                commToCrit.setDateRevised(element[8] != null ? (Date) element[8] : null);
+                commToCrit.setrStatus((String) element[9]);
+                response.add(commToCrit);
+            }
+        }
         return response;
     }
 
@@ -2338,6 +2369,7 @@ public class CriteriaDAO extends BaseDAO{
         sql.append(" iptc.OPERATION_CODE,\n");
         sql.append(" iptc.BUSINESS_UNIT,\n");
         sql.append(" iptc.IP_PGRP_TO_CRIT_PK,\n");
+        sql.append(" iptc.WAREHOUSE,\n");
         sql.append(" iptce.REVISED_BY,\n");
         sql.append(" iptce.DATE_REVISED,\n");
         sql.append(" iptce.R_STATUS\n");
@@ -2372,9 +2404,10 @@ public class CriteriaDAO extends BaseDAO{
                 pgrpToCrit.setOperationCode((String) element[3]);
                 pgrpToCrit.setBusinessUnit((String) element[4]);
                 pgrpToCrit.setIpPgrpToCritPk(element[5] != null ? ((Number) element[5]).longValue() : 0);
-                pgrpToCrit.setRevisedBy((String) element[6]);
-                pgrpToCrit.setDateRevised(element[7] != null ? (Date) element[7] : null);
-                pgrpToCrit.setrStatus((String) element[8]);
+                pgrpToCrit.setWarehouse((String) element[6]);
+                pgrpToCrit.setRevisedBy((String) element[7]);
+                pgrpToCrit.setDateRevised(element[8] != null ? (Date) element[8] : null);
+                pgrpToCrit.setrStatus((String) element[9]);
                 response.add(pgrpToCrit);
             }
         }

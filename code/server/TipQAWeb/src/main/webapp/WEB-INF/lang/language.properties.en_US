@@ -9933,3 +9933,7 @@ ALLOW_PROCESS_REPORT_TO_BE_DOWNLOADED=Allow Process Report to be Downloaded
 ALLOW_OBSOLETE_VOID_DOCUMENTS_TO_BE_DOWNLOADED=Allow Obsolete / Void Documents to be Downloaded
 ALLOW_SUPERSEDED_DOCUMENTS_TO_BE_DOWNLOADED=Allow Superseded Documents to be Downloaded
 ALLOW_PROCESS_DATA_GRID_TO_BE_DOWNLOADED=Allow Process Data Grid to be Downloaded
+ADV_PRODUCT_QUALITY_RECORD=Adv Product Quality Record
+PROCESSING_COMMENTS = Processing Comments
+APPROVALS_COMMENTS = Approvals Comments
+TASK_PLAN_COMMENTS = Task Plan Comments

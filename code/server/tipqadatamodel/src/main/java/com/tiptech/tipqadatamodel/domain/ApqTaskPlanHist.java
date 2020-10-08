@@ -1,6 +1,11 @@
 // LINT_TAG 6613DA2279069B2C811678F38CB676A67D34A03B80D0D4C9FC6810BC52AA51AF
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.util.Date;
 
 
@@ -17,20 +22,32 @@ public class ApqTaskPlanHist extends DomainBase {
     private long attachGrpTaskPlan;
     private String isTaskPlanTextRevised;
     private String taskComplete;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateCompleted;
     private String completedBy;
     private String inspectComplete;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateInspected;
     private String inspectedBy;
     private long revision;
     private String whoModified;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private Long taskId;
     private Long predecessorId;
     private String assignTo;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateActionDue;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateExtended;
     private String extendedBy;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date nextEscDate;
     private String lastEscLoginid;
     private Long taskSequence;
@@ -40,6 +57,8 @@ public class ApqTaskPlanHist extends DomainBase {
     private Long escsn;
     private String isHeader;
     private BigDecimal percentComplete;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date scheduledStartDate;
     private String riskAssessmentLevel;
     private BigDecimal occurrence;
