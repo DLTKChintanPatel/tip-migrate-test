@@ -1,4 +1,4 @@
-// LINT_TAG 49A2DD534970445B0402CAA1F090C6DC8A3CACB55B4BE4CD82D7B0D651CD21D
+// LINT_TAG D53306A3D8C8B11846DE7506E733D46FFF25EE1770E7C06EB311C4DD251B6797
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -30,7 +30,7 @@ class AdvProductQualityController extends ComponentController {
         this.findFormLoaded = {};
         this.getApqAuxiliaryData();
         this.subscribeForRecordLockNotification();
-        this.nextTaskAfterCreateApqApprovalGroupInvoked = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
+        this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
     }
 
     doesUserHasEditMenuAccessOnScreen() {
@@ -1157,8 +1157,8 @@ class AdvProductQualityController extends ComponentController {
             if (data.validationFailed) {
                 this.handleProcessValidationErrors(data.message);
             } else if (data.approvalOrLoginIdRequired) {
-                this.nextTaskAfterCreateApqApprovalGroupInvoked = "PROCESS";
-                openPersonApprovalGroupModal(this, "APQ_APPROVAL", false, false);
+                this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
+                openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
             } else if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -1170,10 +1170,10 @@ class AdvProductQualityController extends ComponentController {
         });
     }
 
-    createApqApprovalGroup(approvalOrLoginId) {
-        if (this.nextTaskAfterCreateApqApprovalGroupInvoked == "PROCESS") {
+    approvalGroupFindFormGridClickOK(approvalOrLoginId) {
+        if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
             this.processToNextStatus(approvalOrLoginId);
-            this.nextTaskAfterCreateApqApprovalGroupInvoked = "";
+            this.nextTaskAfterApprovalGroupFindFormClickOk = "";
         }
     }
 
@@ -1249,7 +1249,7 @@ class AdvProductQualityController extends ComponentController {
 
         Object.keys(errors).forEach(key => {
             if (errors[key] == 'V' || errors[key] == 'N') {
-                if (this.lookUpUIElementById[key] && ignoreUiElements) {
+                if (!ignoreUiElements && this.lookUpUIElementById[key]) {
                     this.lookUpUIElementById[key].drawRedBorder = true;
                 }
                 invalidFields.push(key);

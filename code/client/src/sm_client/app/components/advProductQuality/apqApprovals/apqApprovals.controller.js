@@ -1,4 +1,4 @@
-// LINT_TAG C460BCDC89B5B04F85B5910356143BD7122A9854F35ADFB8D07145AC37EF85DB
+// LINT_TAG 46D80AE446CABB16B79F7E1F63EDD9F20AE47102694B216A846754661B64DAEC
 'use strict';
 
 import $log from 'hlog';
@@ -284,8 +284,9 @@ class ApqApprovalsController extends AdvProductQualityController {
 
     setApqRecordAndHeader(apqRecord) {
         this.domain.apqData.apqRecord = apqRecord;
+        this.updateSelectedListRow(apqRecord);
+        this.setApqDataInScreen(this.domain.apqData);
         this.apqRecord = apqRecord;
-        this.domain.setHeaderInfo(apqRecord);
     }
 
     markNotApplicable(yes) {

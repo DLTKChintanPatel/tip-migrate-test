@@ -1,4 +1,4 @@
-// LINT_TAG 71B6400EE9A74FB19AEE746405934E590D5DB7987C970C2EC2385CA2AB9656CE
+// LINT_TAG DF5B8D41E1BD9B8C77E0B1A93EA651F3BD0D590E6A46ED8F5072666795D2AAB
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -363,7 +363,7 @@ class ApqClosureController extends AdvProductQualityController {
             },
             {
                 "id":                      "dateModified",
-                "elementType":             "date",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,

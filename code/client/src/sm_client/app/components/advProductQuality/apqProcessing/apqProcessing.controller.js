@@ -1,4 +1,4 @@
-// LINT_TAG 27275071C9DB8EEB9B0A81B6420AB886601593FC7E11BCF9C9041C7A93E461E7
+// LINT_TAG 4563E089E085F57E0AAF858E8B10F0821B272A1376E64252BFB5B1669952A449
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -559,7 +559,7 @@ class ApqProcessingController extends AdvProductQualityController {
             },
             {
                 "id":                      "dateModified",
-                "elementType":             "date",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,

@@ -1,4 +1,4 @@
-// LINT_TAG 3C5D3C9D3B511172DDB199E790315905FC91D8F38BA7BF498A61E57998E5F57A
+// LINT_TAG 2F2CB55A29BA7FB9859513A8499B56EC23ABCA141A1A61ED0A199C6747AC3AB1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -710,6 +710,8 @@ class ReassigneeFindFormController {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") {
                     parentScope.reassignPersonGroup(this.newWhoResp);
+                } else if (fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
+                    parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
