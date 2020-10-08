@@ -297,7 +297,7 @@ class DataService {
         this.updateRequests(hideLoadPanel);
         $.ajax({
             "type":     'PUT',
-            "async":    false,
+            "async":    true,
             "url":      url,
             "dataType": 'json',
             "headers":  {
