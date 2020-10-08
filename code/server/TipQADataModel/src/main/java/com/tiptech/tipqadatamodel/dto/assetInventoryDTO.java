@@ -1,4 +1,4 @@
-// LINT_TAG 109AA4325A28CA1E67FD7086E41E216EFFFD3175FF01B3CC6985089F35B1EC95
+// LINT_TAG 61014B71E93B614950141A0AE3882E78D10B83E6724376676F088DA0802295A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -24,8 +26,8 @@ public class assetInventoryDTO {
     private String gtStatusCode;
     private String VNumber;
     private String location;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date invDate;
     private String invRefDoc;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -57,9 +59,9 @@ public class assetInventoryDTO {
         this.VNumber = (String)element[4];
         this.location = (String)element[5];
         this.invRefDoc = (String)element[6];
-        this.invDate = (Date)element[7];
+        this.invPostDate = (Date)element[7];
         this.invRefDocDate = (Date)element[8];
-        this.invPostDate = (Date)element[9];
+        this.invDate = (Date)element[9];
         this.testStationNum = (String)element[10];
         this.toolNumDesc = (String)element[11];
         this.locationCode = (String)element[12];
