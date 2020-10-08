@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
@@ -349,6 +350,9 @@ public class AuditService {
 
     @Autowired
     private ValidationService validationService;
+
+    @Autowired
+    private ZGlobalIdDAO zGlobalIdDAO;
 
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         return getAuditIdentification(req, false);
@@ -3411,6 +3415,11 @@ public class AuditService {
                 
                 amTypeExt.setAuditTypeCode(saveType.getAuditTypeCode());
                 amTypeExt.setTypeRev(saveType.getTypeRev());
+
+                if(saveType.getAmTypeKey() == null || saveType.getAmTypeKey() == 0) {
+                    long res = zGlobalIdDAO.getNextId("AM_TYPE_KEY");
+                    saveType.setAmTypeKey(res);
+                }
                 
                 saveType.setAmTypeExt(amTypeExt);
                 if (request.isMemoTextEdited()) {
