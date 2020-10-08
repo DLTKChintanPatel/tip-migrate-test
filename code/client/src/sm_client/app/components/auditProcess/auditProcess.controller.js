@@ -922,7 +922,7 @@ class AuditProcessController extends ComponentController {
     loadCustomElements() {
         let auditType = this.domain.getAmType();
         let params = {
-            "moduleFk":     auditType.amTypePk,
+            "moduleFk":     auditType.amTypeKey,
             "moduleRev":    auditType.typeRev,
             "moduleSn":     this.domain.amRecord ? this.domain.amRecord.amsn : "",
             "businessUnit": this.domain.amRecord ? this.domain.amRecord.businessUnit : "",
@@ -1197,7 +1197,7 @@ class AuditProcessController extends ComponentController {
             let auditType = this.domain.getAmType();
             let params = {
                 "enableDataCapture": true,
-                "moduleFk":          auditType.amTypePk,
+                "moduleFk":          auditType.amTypeKey,
                 "moduleRev":         auditType.typeRev,
                 "moduleName":        "AM",
                 "loginId":           this.userData.loginId,
