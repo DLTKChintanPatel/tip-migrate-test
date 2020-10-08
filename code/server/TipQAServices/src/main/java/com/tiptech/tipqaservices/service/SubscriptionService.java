@@ -1,4 +1,4 @@
-// LINT_TAG C5C6E8E80293A04A8DB8E0E9DB1AFD939D0C3567ACB4D64BD35B2B0630E261F4
+// LINT_TAG 2A9FFAB349F82F71C96A85960B79E0BBAE54BDA2756E260D20183EB81603F0DA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -158,7 +158,7 @@ public class SubscriptionService {
 
     public ApqSubscriptionListResponseDTO getApqSubscriptionList(ApqSubscriptionListRequestDTO request){
         ApqSubscriptionListResponseDTO response = new ApqSubscriptionListResponseDTO();
-        response.setSubscriptions(subscriptionDAO.getApqSubscriptionListByApqsn(request.getApqsn(),
+        response.setSubscriptions(subscriptionDAO.getApqSubscriptionListByApqsn(null, request.getApqsn(),
                 request.getBusinessUnit(), false));
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG EBC15BE256D4D2470A6D94E7CF331508C4051D81CA338A1436FC186E2675469B
+// LINT_TAG 9D6993319EE43D1BEB45D02A48240C701CBEFB52178AA20F2001451EEB0BA887
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,11 +27,6 @@ import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Date;
-import java.util.Objects;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -42,6 +37,12 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Objects;
 
 /**
  *
@@ -594,9 +595,11 @@ public class SubscriptionDAO extends BaseDAO {
         return response;
     }
 
-    public List<ApqSubscriptionInfoDTO> getApqSubscriptionListByApqsn(long apqsn, String businessUnit,
+    public List<ApqSubscriptionInfoDTO> getApqSubscriptionListByApqsn(Session session, long apqsn, String businessUnit,
                                                                       boolean canSendEmailOnly){
-        Session session = sessionFactory.getCurrentSession();
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
         List<ApqSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT " +
@@ -629,9 +632,9 @@ public class SubscriptionDAO extends BaseDAO {
             sql.append(" AND APQ_SUBSCRIPTION_RELATION.APQSN = :apqsn");
         }
 
-        if(canSendEmailOnly){
-            sql.append(" AND AC_IDS.RECEIVE_APQ_EMAIL = 'T' ");
-        }
+//        if(canSendEmailOnly){
+//            sql.append(" AND AC_IDS.RECEIVE_APQ_EMAIL = 'T' ");
+//        }
 
         SQLQuery query = session.createSQLQuery(sql.toString());
 

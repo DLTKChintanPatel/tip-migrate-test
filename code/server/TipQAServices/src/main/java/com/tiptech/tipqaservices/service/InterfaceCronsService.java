@@ -1,4 +1,4 @@
-// LINT_TAG BEC7EDE7086EE3BA293327D424250431B6A64DE38CD2DCF21ACE225F1F114175
+// LINT_TAG 85A4FD3FDF1A90CA46387FD090432727F86F49AC735BF4CF5C0DA1FF9F813957
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -56,11 +57,14 @@ import com.tiptech.tipqadatamodel.domain.GtTypeExt;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.SrLetterDistribution;
+import com.tiptech.tipqadatamodel.domain.TSRLetterDistributionOptions;
 import com.tiptech.tipqadatamodel.domain.TSRMonthlyResultOptions;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
@@ -68,6 +72,9 @@ import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationCaDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationNcDTO;
+import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrLetterDistributionListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceDateListDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -186,6 +193,9 @@ public class InterfaceCronsService extends InterfaceERPService {
 
     @Autowired
     private ApqTaskPlanDAO apqTaskPlanDAO;
+
+    @Autowired
+    private SupplierPerformanceReportService supplierPerformanceReportService;
     
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -2355,5 +2365,117 @@ public class InterfaceCronsService extends InterfaceERPService {
     private void clearEscFieldsForApqTaskPlan(ApqTaskPlan apqTaskPlan) {
         apqTaskPlan.setNextEscDate(null);
         apqTaskPlan.setLastEscLoginid(null);
+    }
+
+    public Boolean processAgentSrLetterDistribution(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        String agentName = "Sr Letter Distribution";
+        AgentOptions agentOptions = agentInfo.getAgentOptions();
+        TSRLetterDistributionOptions srLetterDistOptions = agentOptions.getSrLetterDistOptions();
+        List<AgentLogDTO> logs = new ArrayList<>();
+        String businessUnit = agentInfo.getBusinessUnit();
+
+        interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+        if(!"T".equals(srLetterDistOptions.enableAutomateEmail)) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Automate Supplier Distributions is not enabled");
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sr Letter Distribution");
+            response = true;
+            return response;
+        }
+        try {
+            List<SrLetterDistribution> srLetterDistributionList = getSrLetterDistributionList(businessUnit);
+
+            for(SrLetterDistribution srLetterDistribution : srLetterDistributionList) {
+                if(!("T".equals(srLetterDistribution.getUseSupplier()) && "T".equals(srLetterDistribution.getAutomateDistribution()))) {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Use of Supplier Report Setup Destionation and/or Letter Distribution Automation is not checked for the Distribution Letter record: Description Name: "
+                                    + srLetterDistribution.getDistributionName() , logs);
+                    continue;
+                }
+                SupplierLetterDistributionRequestDTO supplierLetterDistributionRequestDTO = setSupplierLetterDistributionRequestDTO(srLetterDistribution);
+                supplierLetterDistributionRequestDTO.setLogId(logId);
+                supplierLetterDistributionRequestDTO.setAgentInfo(agentInfo);
+                supplierLetterDistributionRequestDTO.setLogs(logs);
+
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Supplier letter Distribution prepare letter to send: Description Name: " + srLetterDistribution.getDistributionName() , logs);
+
+                BaseDTO letterSendResponse = supplierPerformanceReportService.prepareLetterToSend(supplierLetterDistributionRequestDTO);
+
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Supplier letter Distribution complete letter to send: Description Name: " + srLetterDistribution.getDistributionName()
+                                + " Letter Send Response: " + (letterSendResponse.getMessage() != null ? letterSendResponse.getMessage() : "Success"), logs);
+            }
+            response = true;
+        }
+        catch (Exception ex) {
+            interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, ex);
+        }
+        finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sr Letter Distribution");
+        }
+        return response;
+    }
+
+    private List<SrLetterDistribution> getSrLetterDistributionList(String businessUnit) {
+        SrLetterDistributionListRequestDTO srLetterDistributionListRequest = new SrLetterDistributionListRequestDTO();
+
+        srLetterDistributionListRequest.setBusinessUnit(businessUnit);
+        srLetterDistributionListRequest.setrStatus("A");
+
+        SrLetterDistributionListResponseDTO srLetterDistributionListResponse = new SrLetterDistributionListResponseDTO();
+        srLetterDistributionListResponse = supplierPerformanceReportService.getSrLetterDistributionList(srLetterDistributionListRequest);
+
+        return srLetterDistributionListResponse.getSrLetterDistributionList();
+    }
+
+    private SupplierLetterDistributionRequestDTO setSupplierLetterDistributionRequestDTO (SrLetterDistribution srLetterDistribution) throws Exception  {
+
+        SupplierLetterDistributionRequestDTO supplierLetterDistributionRequestDTO = new SupplierLetterDistributionRequestDTO();
+        try {
+            supplierLetterDistributionRequestDTO.setMonth(srLetterDistribution.getMonth());
+            supplierLetterDistributionRequestDTO.setYear(srLetterDistribution.getYear());
+            supplierLetterDistributionRequestDTO.setLimitRating(srLetterDistribution.getLimitRating());
+            supplierLetterDistributionRequestDTO.setIncludeMonth(srLetterDistribution.getIncludeMonth());
+            supplierLetterDistributionRequestDTO.setUseSupplier(srLetterDistribution.getUseSupplier());
+            supplierLetterDistributionRequestDTO.setSetupType(srLetterDistribution.getSetupType());
+            supplierLetterDistributionRequestDTO.setReportOption(srLetterDistribution.getReportOption());
+            supplierLetterDistributionRequestDTO.setSupplier(srLetterDistribution.getSupplier());
+            supplierLetterDistributionRequestDTO.setSiteCode(srLetterDistribution.getSiteCode());
+            if("<ALL>".equals(srLetterDistribution.getSiteCode())){
+                supplierLetterDistributionRequestDTO.setUseAllSiteCodes("T");
+            } else {
+                supplierLetterDistributionRequestDTO.setUseAllSiteCodes("F");
+            }
+            supplierLetterDistributionRequestDTO.setSupplierType(srLetterDistribution.getSupplierType());
+            supplierLetterDistributionRequestDTO.setPrintGroup(srLetterDistribution.getPrintGroup());
+            supplierLetterDistributionRequestDTO.setMrpStatus(srLetterDistribution.getMrpStatus());
+            supplierLetterDistributionRequestDTO.setSrCategory(srLetterDistribution.getSrCategory());
+            supplierLetterDistributionRequestDTO.setQualOneMonth(srLetterDistribution.getQualOneMonth());
+            supplierLetterDistributionRequestDTO.setDelOneMonth(srLetterDistribution.getDelOneMonth());
+            supplierLetterDistributionRequestDTO.setOverallOneMonth(srLetterDistribution.getOverallOneMonth());
+            supplierLetterDistributionRequestDTO.setQualThreeMonth(srLetterDistribution.getQualThreeMonth());
+            supplierLetterDistributionRequestDTO.setDelThreeMonth(srLetterDistribution.getDelThreeMonth());
+            supplierLetterDistributionRequestDTO.setOverallThreeMonth(srLetterDistribution.getOverallThreeMonth());
+            supplierLetterDistributionRequestDTO.setQualSixMonth(srLetterDistribution.getQualSixMonth());
+            supplierLetterDistributionRequestDTO.setDelSixMonth(srLetterDistribution.getDelSixMonth());
+            supplierLetterDistributionRequestDTO.setOverallSixMonth(srLetterDistribution.getOverallSixMonth());
+            supplierLetterDistributionRequestDTO.setQualTwelveMonth(srLetterDistribution.getQualTwelveMonth());
+            supplierLetterDistributionRequestDTO.setDelTwelveMonth(srLetterDistribution.getDelTwelveMonth());
+            supplierLetterDistributionRequestDTO.setOverallTwelveMonth(srLetterDistribution.getOverallTwelveMonth());
+
+            supplierLetterDistributionRequestDTO.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+            supplierLetterDistributionRequestDTO.setFromInterface(true);
+            supplierLetterDistributionRequestDTO.setBusinessUnit(srLetterDistribution.getBusinessUnit());
+
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(supplierLetterDistributionRequestDTO.getBusinessUnit());
+            supplierLetterDistributionRequestDTO.setDefaultSiteCode(gBusinessUnit.getDefaultSiteCode());
+            supplierLetterDistributionRequestDTO.setReportHeaderImageFromBlob(gBusinessUnit.getReportHeaderImage());
+        } catch (Exception ex) {
+            throw ex;
+        }
+        return supplierLetterDistributionRequestDTO;
     }
 }

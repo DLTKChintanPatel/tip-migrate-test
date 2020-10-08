@@ -1,10 +1,14 @@
-// LINT_TAG 397A921A646B72BB812D46BB8B8F7213B0F374574BE049230A395CEA67D4A17
+// LINT_TAG E01A011D256C45C4C46372A1A5557F077657664F5169CD69AD4E1AF7E4C7D286
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import java.sql.Blob;
+import java.sql.SQLException;
+import java.util.List;
 
 /**
  *
@@ -38,6 +42,13 @@ public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
         private String qualTwelveMonth;
         private String delTwelveMonth;
         private String overallTwelveMonth;
+        private String loginId;
+        private boolean fromInterface;
+        private String defaultSiteCode;
+        private byte[] reportHeaderImage;
+        private AgentInfoDTO agentInfo;
+        private long logId;
+        private List<AgentLogDTO> logs;
 
     public String getMonth() {
         return month;
@@ -254,7 +265,71 @@ public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
     public void setUseAllSiteCodes(String useAllSiteCodes) {
         this.useAllSiteCodes = useAllSiteCodes;
     }
-    
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public boolean isFromInterface() {
+        return fromInterface;
+    }
+
+    public void setFromInterface(boolean fromInterface) {
+        this.fromInterface = fromInterface;
+    }
+
+    public String getDefaultSiteCode() {
+        return defaultSiteCode;
+    }
+
+    public void setDefaultSiteCode(String defaultSiteCode) {
+        this.defaultSiteCode = defaultSiteCode;
+    }
+
+    public byte[] getReportHeaderImage() {
+        return reportHeaderImage;
+    }
+
+    public void setReportHeaderImageFromBlob(Blob reportHeaderImage) throws SQLException {
+        if (reportHeaderImage != null){
+            if (reportHeaderImage.length() == 0 ) {
+                this.reportHeaderImage = null;
+            } else  {
+                this.reportHeaderImage = reportHeaderImage.getBytes(1, (int)reportHeaderImage.length());
+            }
+        } else {
+            this.reportHeaderImage = null;
+        }
+    }
+
+    public AgentInfoDTO getAgentInfo() {
+        return agentInfo;
+    }
+
+    public void setAgentInfo(AgentInfoDTO agentInfo) {
+        this.agentInfo = agentInfo;
+    }
+
+    public long getLogId() {
+        return logId;
+    }
+
+    public void setLogId(long logId) {
+        this.logId = logId;
+    }
+
+    public List<AgentLogDTO> getLogs() {
+        return logs;
+    }
+
+    public void setLogs(List<AgentLogDTO> logs) {
+        this.logs = logs;
+    }
+
     @Override
 		public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

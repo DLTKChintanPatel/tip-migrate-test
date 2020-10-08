@@ -1,4 +1,4 @@
-// LINT_TAG 78DBB187F6D654321D2618D8F0B564E3C21E840EE670D5B6AC317EFE9CA5993C
+// LINT_TAG 5F7943BDD29657C59FAF31A9CCEEF223F2A6CA0BCB10F0CFD11EFC1177DE6009
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.TEscalationOptions;
 import com.tiptech.tipqadatamodel.domain.TPODetailOptions;
 import com.tiptech.tipqadatamodel.domain.TRIRoutingsOptions;
 import com.tiptech.tipqadatamodel.domain.TRIWarningOptions;
+import com.tiptech.tipqadatamodel.domain.TSRLetterDistributionOptions;
 import com.tiptech.tipqadatamodel.domain.TSRMonthlyResultOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentScheduleDTO;
@@ -213,6 +214,10 @@ public class AgentUtil {
                         TDpmResultsOptions dpmResultOptions = agent.getAgentOptions().dpmResultOptions;
                         scheduleType = dpmResultOptions.scheduleType;
                         break;
+                    case "SRLETTERDIST":
+                        TSRLetterDistributionOptions srLetterDistOptions = agent.getAgentOptions().srLetterDistOptions;
+                        scheduleType = srLetterDistOptions.scheduleType;
+                        break;
                     case "SRMNTHRSLT":
                         TSRMonthlyResultOptions srMonthlyResultOptions = agent.getAgentOptions().srMonthlyResultOptions;
                         scheduleType = srMonthlyResultOptions.scheduleType;
@@ -271,6 +276,10 @@ public class AgentUtil {
                     case "SRMNTHRSLT":
                         TSRMonthlyResultOptions srMonthlyResultOptions = agent.getAgentOptions().srMonthlyResultOptions;
                         scheduleInterval = srMonthlyResultOptions.scheduleInterval;
+                        break;
+                    case "SRLETTERDIST":
+                        TSRLetterDistributionOptions srLetterDistOptions = agent.getAgentOptions().srLetterDistOptions;
+                        scheduleInterval = srLetterDistOptions.scheduleInterval;
                         break;
                     case "ESCALATION":
                         TEscalationOptions tEscalationOptions = agent.getAgentOptions().tEscalationOptions;

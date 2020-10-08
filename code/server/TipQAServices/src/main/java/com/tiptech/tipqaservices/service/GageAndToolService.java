@@ -1843,8 +1843,8 @@ public class GageAndToolService {
                 gtMaster.setLastActivityDate(currentDbDate);
                 gtMaster.setGtStatusCode("IE");
                 gtMaster.setStatusCodeDate(currentDbDate);
-                gtMaster.setStatusCodeLogin(transaction.getInEmployee());
                 gtMaster.setDueDate(null);
+                gtMaster.setWhoModified("system");
                 gtMaster.setDateModified(currentDbDate);
                 gtMaster.setWhoModified(transaction.getWhoModified());
                 gtMaster.setLocationCode(null); 
@@ -3147,7 +3147,6 @@ public class GageAndToolService {
                         }
                     }
                     if(gtCalRecordFromReq.getNextCalDate() != null) {
-                        gtMaster.setLastCalDate(baseDate);
                         List<String> outTransactions = Arrays.asList(new String[]{"OE", "OC", "OS"});   //send Calibration notification for those tools which are in out state
                         if(!isNull(gtType.getEscNotifyCalib()) && outTransactions.contains(gtMaster.getGtStatusCode())){
                             gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscNotifyCalib(), gtCalRecordFromReq.getBusinessUnit()));
@@ -3170,6 +3169,7 @@ public class GageAndToolService {
                     }
 
                     gtMaster.setCalStatus("C");
+                    gtMaster.setLastCalDate(baseDate);
                     gtMaster.setLastCalBy(gtCalRecordFromReq.getEndLoginid());
                     gtMaster.setDateModified(today);
                     gtMaster.setWhoModified(userInfo.getLoginId());
