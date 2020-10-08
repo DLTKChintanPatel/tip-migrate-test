@@ -1,4 +1,4 @@
-// LINT_TAG 18E8E4B3E80ECCF561352A28E987181002515683B35147711D45E2494022DC7C
+// LINT_TAG 27275071C9DB8EEB9B0A81B6420AB886601593FC7E11BCF9C9041C7A93E461E7
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -708,6 +708,10 @@ class ApqProcessingController extends AdvProductQualityController {
             this.disableValidationIcons(this.riskAssessmentView);
             this.disableValidationIcons(this.standardView);
         }
+    }
+
+    openTaskPlanning() {
+        this.$state.go('app.advproductquality.apqtaskplan');
     }
 }
 
