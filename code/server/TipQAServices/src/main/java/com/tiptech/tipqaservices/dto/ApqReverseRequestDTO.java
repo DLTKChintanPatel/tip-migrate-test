@@ -1,4 +1,4 @@
-// LINT_TAG 65C2AA392EC4A078C57E622D28D87C495C65196FF6FC8C8EC3C1E84EE87910A7
+// LINT_TAG 1ECDE5E9685F344B304CE4C4A3D62EDB19B90C23E6E4BF85B59650C399698638
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -8,7 +8,6 @@ public class ApqReverseRequestDTO extends BaseRequestDTO {
     private long apqsn;
     private String comments;
     private String reverseToStatus;
-    private long attachmentGrp;
     private String conditions;
 
     public long getApqsn() {
@@ -25,14 +24,6 @@ public class ApqReverseRequestDTO extends BaseRequestDTO {
 
     public void setReverseToStatus(String reverseToStatus) {
         this.reverseToStatus = reverseToStatus;
-    }
-
-    public long getAttachmentGrp() {
-        return attachmentGrp;
-    }
-
-    public void setAttachmentGrp(long attachmentGrp) {
-        this.attachmentGrp = attachmentGrp;
     }
 
     public String getComments() {

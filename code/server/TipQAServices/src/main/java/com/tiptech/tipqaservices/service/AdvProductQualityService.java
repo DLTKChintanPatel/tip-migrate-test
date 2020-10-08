@@ -1,4 +1,4 @@
-// LINT_TAG 754CA02374D37F54180158A46F5CE5ED9EB762CC90B72757550534290D1EA89B
+// LINT_TAG 990B01E2969B3C7396C69D4DC3ED7102E4EEE6853C80AC2DA0F2F7714D78FF5C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -430,11 +430,7 @@ public class AdvProductQualityService extends BaseDAO {
         } else {
             apqRecord.setLastEscLoginid(null);
             Date dateToConsider = getDateToConsiderForEscalationByStatus(apqRecord);
-            if(dateToConsider == null) {
-                apqRecord.setNextEscDate(null);
-            } else {
-                apqRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnDays.intValue(), apqRecord.getBusinessUnit()));
-            }
+            apqRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnDays.intValue(), apqRecord.getBusinessUnit()));
         }
     }
 
@@ -1120,9 +1116,9 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     private boolean isReverseAllowed(ApqPwadmin apqPwadmin, ApqRecord apqRecord) {
-        return (!"VD".equals(apqRecord.getApqStatus()))
-                && ("T".equals(apqPwadmin.getAlwRvrsRvsOther()) && !"CLS".equals(apqRecord.getApqStatus()))
-                && ("T".equals(apqPwadmin.getAlwRvrsRvsCls()) && "CLS".equals(apqRecord.getApqStatus()));
+        return !("VD".equals(apqRecord.getApqStatus()) || "NEW".equals(apqRecord.getApqStatus()))
+                && (("T".equals(apqPwadmin.getAlwRvrsRvsOther()) && !"CLS".equals(apqRecord.getApqStatus()))
+                || ("T".equals(apqPwadmin.getAlwRvrsRvsCls()) && "CLS".equals(apqRecord.getApqStatus())));
     }
 
     @Transactional
@@ -1152,10 +1148,14 @@ public class AdvProductQualityService extends BaseDAO {
                 setEscalationFields(typeHist, apqRecord);
                 clearProcessDateUntilStatus(apqRecord, newStatus);
 
-                advProductQualityDAO.updateApqRecord(session, apqRecord);
-                updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), newStatus,
-                        currentStatus, req.getComments(), req.getAttachmentGrp());
-                session.flush();
+        advProductQualityDAO.updateApqRecord(session, apqRecord);
+        updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), newStatus,
+                currentStatus, req.getComments(), 0L);
+
+        session.flush();
+        if ("T".equals(typeHist.getUseEmailForApq())) {
+            notificationTemplateService.sendApqSubscriptionEmailsWhileProcessing(apqRecord, req.getComments(), newStatus, null);
+        }
 
                 response.setApqData(getApqDataForApqRecord(session, apqRecord, typeHist, buList));
                 response.setApqListRow(getApqListResultDTOForApqsn(session, apqRecord, req.getConditions(), apqRecord.getBusinessUnit(), buList));
