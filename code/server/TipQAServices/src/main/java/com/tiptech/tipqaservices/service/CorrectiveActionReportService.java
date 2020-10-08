@@ -1,4 +1,4 @@
-// LINT_TAG C56165C2FCE67EABDD62A739317EE342ED9DC86C8DE849AA33F28F90B9967299
+// LINT_TAG D0450A6380940CE8A996B39D198EA6F14A5C4B3C5FCB5C90EE9AEFDCDA0716F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1433,7 +1433,8 @@ public class CorrectiveActionReportService {
 
     public CaProcessReportListResponseDTO getCaProcessReportList(CaProcessReportRequestDTO request) {
         CaProcessReportListResponseDTO response = new CaProcessReportListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
         List<CaProcessReportFullDTO> caProcessReportList = correctiveActionDAO.getCaProcessReportList(
                 request.getCaRptType(), businessUnitList);
         response.setCaProcessReportList(caProcessReportList);
