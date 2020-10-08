@@ -13,9 +13,9 @@ DECLARE @res int
 DECLARE @cnt int
 DECLARE @cht CURSOR;
 DECLARE @lastBu NVARCHAR(3);
-DECLARE @lastType NVARCHAR(2);
+DECLARE @lastType NVARCHAR(10);
 DECLARE @bu NVARCHAR(3);
-DECLARE @amtype NVARCHAR(2);
+DECLARE @amtype NVARCHAR(10);
 DECLARE @pk NUMERIC(10,0)
 
 select @filename = 'm201008b'
