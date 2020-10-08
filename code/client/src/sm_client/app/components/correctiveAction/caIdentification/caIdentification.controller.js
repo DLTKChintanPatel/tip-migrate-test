@@ -1513,6 +1513,7 @@ class CaIdentificationController extends CorrectiveActionController {
         } else if (this.caRecord) {
             this.caRecord.releaseNum = null;
         }
+        this.dataModified();
     }
 
     onSupplierChange() {
