@@ -24,7 +24,7 @@ select
    PL.PO_LN_NO as LINE_NUMBER,
    RCT.PO_RLSE_NO as RELEASE_NUM, 
    (case	
-	 when RSHP.SCH_LN_KEY IS NULL then '1'
+	 when RSHP.SCH_LN_KEY IS NULL then 1
 	 else RSHP.SCH_LN_KEY 
     end) as SHIPMENT_NUM, 
    (case 
