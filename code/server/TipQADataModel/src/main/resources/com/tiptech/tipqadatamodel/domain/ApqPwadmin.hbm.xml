@@ -84,6 +84,11 @@
         <comment>Allow process from status WCA</comment>
       </column>
     </property>
+    <property name="allowReassignEmailCc" type="string">
+      <column length="1" name="ALLOW_REASSIGN_EMAIL_CC" not-null="true" default="'F'">
+        <comment>Reassignment CC Email: CC Email user the when reassigning a document to a different Login ID / Approval Group</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

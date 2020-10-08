@@ -1,4 +1,4 @@
-// LINT_TAG C3F9B016817A0873578813357808F281DD4FB846A89B12BB274B9C1C767C181E
+// LINT_TAG 6526ECB9EF7660A016C953F8D11DDB0410905ECE7DF728DBDBF6885E7DE1B71C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -26,6 +26,7 @@ public class ApqPwadmin extends DomainBase implements Pwadmin {
      private String allowProcWcl;
      private String allowSubscribeOwnLogin;
      private String allowSubscribeAllLogin;
+     private String allowReassignEmailCc;
 
     public void update(long apqPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin) {
         this.apqPwadminPk = apqPwadminPk;
@@ -43,6 +44,11 @@ public class ApqPwadmin extends DomainBase implements Pwadmin {
         this.allowProcWcl = allowProcWcl;
         this.allowSubscribeOwnLogin = allowSubscribeOwnLogin;
         this.allowSubscribeAllLogin = allowSubscribeAllLogin;
+    }
+
+    public void update(long apqPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowReassignEmailCc) {
+        update(apqPwadminPk, securityGroup, businessUnit, modSpecificMotd, allowDocumentCreation, alwApprGroupAdd, apprOverride, alwReassign, alwRvrsRvsOther, alwRvrsRvsCls, allowProcNew, allowProcWp, allowProcWcl, allowSubscribeOwnLogin, allowSubscribeAllLogin);
+        this.allowReassignEmailCc = allowReassignEmailCc;
     }
 
     public long getApqPwadminPk() {
@@ -167,6 +173,14 @@ public class ApqPwadmin extends DomainBase implements Pwadmin {
 
     public void setAllowSubscribeAllLogin(String allowSubscribeAllLogin) {
         this.allowSubscribeAllLogin = allowSubscribeAllLogin;
+    }
+
+    public String getAllowReassignEmailCc() {
+        return allowReassignEmailCc;
+    }
+
+    public void setAllowReassignEmailCc(String allowReassignEmailCc) {
+        this.allowReassignEmailCc = allowReassignEmailCc;
     }
 }
 
