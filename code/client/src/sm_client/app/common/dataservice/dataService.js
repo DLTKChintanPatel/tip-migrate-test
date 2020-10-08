@@ -1,5 +1,5 @@
 
-// LINT_TAG E085DF1325600258AC46FC50C54C4B6F330D9772457824465F482C5D6E25309D
+// LINT_TAG E485433938FBD64700552AF3599B839731FDDAF49207D5ADB574350144DE87EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9313,6 +9313,10 @@ class DataService {
 
     processToNextAPQStatus(params) {
         return this.doPut('apq/processToNextStatus', params);
+    }
+
+    reassignApqRecord(params) {
+        return this.doPut('apq/reassignApqRecord', params);
     }
 
     static factory($q, $http, restService) {

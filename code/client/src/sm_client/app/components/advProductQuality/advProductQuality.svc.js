@@ -1,4 +1,4 @@
-// LINT_TAG 283ED8B69D82573B57D3608F5AE178AF25C3C8B760F66AF7DA858E781953620
+// LINT_TAG 47A22BD3B14FBB793BC4CC7A2F294928D1C899F029096C527D487D21964E0972
 'use strict';
 
 class AdvProductQualityService {
@@ -74,6 +74,10 @@ class AdvProductQualityService {
 
     saveOrUpdateApqRecord(params) {
         return this.dataService.saveOrUpdateApqRecord(params).then(result => result.data);
+    }
+
+    reassignApqRecord(params) {
+        return this.dataService.reassignApqRecord(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

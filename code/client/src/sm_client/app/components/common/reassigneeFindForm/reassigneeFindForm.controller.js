@@ -1,4 +1,4 @@
-// LINT_TAG 3C5D3C9D3B511172DDB199E790315905FC91D8F38BA7BF498A61E57998E5F57A
+// LINT_TAG 94DDE5901A6E3527C9BA06BA85C08DBBBAB572A8EE48CC834A2E5E0BB5787479
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -373,6 +373,12 @@ class ReassigneeFindFormController {
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
+        } else if (fromModuleScreen == "APQ" && thisScope.parentType.forceReassignComment == 'T') {
+            if (!this.reassignComntText || this.reassignComntText.length == 0) {
+                this.showReassignCommentRequired = true;
+                $("#reassignCmntTextArea").css("border-color", "red");
+                return;
+            }
         }
         if (!this.userData.restrictSupplier && !this.newWhoResp) {
             $("#newAssigneeId").css("border-color", "red");
@@ -573,7 +579,7 @@ class ReassigneeFindFormController {
         this.isFromCC = false;
         $("#newAssigneeId").css("border-color", "");
         angular.element('#reassignModel').modal('hide');
-        if (this.fromModuleScreen == "MASS_CA_NC_COMM") {
+        if (this.fromModuleScreen == "MASS_CA_NC_COMM" || this.fromModuleScreen == "APQ") {
             parentScope.cancelReassignModal();
         } else if (parentScope.cancelReassignModal) {
             parentScope.cancelReassignModal();
@@ -752,6 +758,9 @@ class ReassigneeFindFormController {
             case "MASS_CA_NC_COMM":
                 parentScope.setAssignToValue(this.newWhoResp);
                 break;
+            case "APQ":
+                parentScope.reassignApq(this.newWhoResp, this.reassignComntText, this.ccLoginId);
+                break;
         }
     }
 
@@ -895,9 +904,10 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
         defaultContacts = pageScope.defaultContacts;
         selectContact = defaultContacts[0].id;
     }
+    thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
     thisScope.clearFields();
-    if (fromModuleScreen == "NC" || fromModuleScreen == "CA") {
+    if (fromModuleScreen == "NC" || fromModuleScreen == "CA" || fromModuleScreen == "APQ") {
         thisScope.showCCLoginFld = showCCLoginFld ? true : false;
     }
     thisScope.timeout(() => {
@@ -935,6 +945,13 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
         case "SI":
         case "RI":
         case "DM":
+        case "APQ":
+            if (thisScope.parentType.reasCmntPrmpt == 'T') {
+                $('#commentSection').show();
+            } else {
+                $('#commentSection').hide();
+            }
+            break;
         case "MASS_CA_NC_COMM":
         case "DM_CATEGORY_APPROVALS_NOTIFICATION":
             $('#commentSection').hide();
