@@ -1,4 +1,4 @@
-// LINT_TAG AD2F5A6F5BBF289B194E9C8B5C206107165C065EBC935A1175EA27BCD0B3D595
+// LINT_TAG 2F2CB55A29BA7FB9859513A8499B56EC23ABCA141A1A61ED0A199C6747AC3AB1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -667,7 +667,7 @@ class ReassigneeFindFormController {
                         parentScope.createCHApprovalGroup(this.newWhoResp);
                     } else if (fromModuleScreen == "DM_APPROVALS") {
                         parentScope.approvalGroupClickOk(this.newWhoResp);
-                    } else if (fromModuleScreen == "APQ") {
+                    } else if (fromModuleScreen == "APQ_APPROVAL") {
                         parentScope.createApqApprovalGroup(this.newWhoResp);
                     }
                 } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == 'ESC_LIMIT_EXC_CONTACT' || fromModuleScreen == "LOGIN_ID" || fromModuleScreen == "DM_TYPE_APPR" || fromModuleScreen == "PLANNING_APPROVAL_TYPE" || fromModuleScreen == "DM_RELEASE") {
@@ -710,6 +710,8 @@ class ReassigneeFindFormController {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") {
                     parentScope.reassignPersonGroup(this.newWhoResp);
+                } else if (fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
+                    parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;

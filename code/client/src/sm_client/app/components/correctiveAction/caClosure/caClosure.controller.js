@@ -1031,7 +1031,7 @@ class CaClosureController extends CorrectiveActionController {
                     this.setIsStatusViewOnly(true);
                     this.uiConfigSetup(); //Only for CaType maintenance
                 } else if (this.caRecord) {
-                    if (((this.caRecord.caStatus && this.caRecord.caStatus != 'WCL') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA)) || this.caData.recordAlreadyLocked) {
+                    if (((this.caRecord.caStatus && this.caRecord.caStatus != 'WCL') || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) || this.caData.recordAlreadyLocked) {
                         this.setScreenViewOnly();
                     }
 

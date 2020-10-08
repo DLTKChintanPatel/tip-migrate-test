@@ -1,11 +1,11 @@
-// LINT_TAG DB2A20AFF3A0A9514BD3B249FA5B0309226B9B3F7A08538841D6821A7C60BE60
+// LINT_TAG D3217A83FC46A349450C27E2145B07402B865375466B43C90D6166B66316421
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridGetSelectedRowsData, gridSelectRows, initGridStateStoring, getToolBarConfig, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { getGridInstance, gridGetSelectedRowsData, initGridStateStoring, getToolBarConfig, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridGetSelectedRowKeys } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openDmTaskCodeFindForm } from '../../common/dmTaskCodeFindForm/dmTaskCodeFindForm.controller';
 
@@ -277,27 +277,25 @@ class ApqTaskPlanController extends AdvProductQualityController {
         let deferred = this.$q.defer();
 
         let errorMsg = "";
-        let dateActionDueFailedRowIndex = null;
-        let index = 0;
+        let failedRowData = null;
         this.apqTaskPlanGridData.forEach(row => {
             if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' && !this.isNullOrEmpty(row.assignTo) && this.isNullOrEmpty(row.dateActionDue)) {
                 errorMsg += ", " + row.taskCode;
-            } else if (this.domain.getApqType() && this.domain.getApqType().reqTaskActionDueDate && this.isNullOrEmpty(row.dateActionDue)) {
-                dateActionDueFailedRowIndex = index;
+                if (!failedRowData) {
+                    failedRowData = row;
+                }
             }
-            index++;
         });
         if (errorMsg.length > 0) {
             errorMsg = errorMsg.slice(2);
             let warningMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", errorMsg);
             this.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                deferred.resolve(false);
-            });
-        } else if (dateActionDueFailedRowIndex) {
-            this.showMessageBox("INVALID_ACTION_DUE_DATE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.isModified = false;
                 let dataGrid = getGridInstance(this.apqTaskPlanGridContainer);
-                dataGrid.focus(dataGrid.getCellElement(dateActionDueFailedRowIndex, 'dateActionDue'));
-                dataGrid.editCell(dateActionDueFailedRowIndex, "dateActionDue");
+                let index = gridGetRowIndexByKey(this.apqTaskPlanGridContainer, failedRowData);
+                dataGrid.focus(dataGrid.getCellElement(index, 'dateActionDue'));
+                dataGrid.editCell(index, "dateActionDue");
+                deferred.resolve(false);
             });
         } else {
             let request = {
@@ -795,6 +793,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
+                    this.apqTaskPlanGridData = this.filter('orderBy')(this.apqTaskPlanGridData, 'taskSequence');
                 }
             } );
     }

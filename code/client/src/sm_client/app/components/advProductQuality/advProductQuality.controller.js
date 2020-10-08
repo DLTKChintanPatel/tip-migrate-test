@@ -1,10 +1,11 @@
-// LINT_TAG 425E2B06D985F85F572E5E79607E7ADB4C76E103311CE132CFF4D9EAD4031BDD
+// LINT_TAG D53306A3D8C8B11846DE7506E733D46FFF25EE1770E7C06EB311C4DD251B6797
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
 
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 import { openApqSubscriptionPrompt } from './apqSubscription/apqSubscription.controller';
@@ -29,6 +30,7 @@ class AdvProductQualityController extends ComponentController {
         this.findFormLoaded = {};
         this.getApqAuxiliaryData();
         this.subscribeForRecordLockNotification();
+        this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
     }
 
     doesUserHasEditMenuAccessOnScreen() {
@@ -67,6 +69,25 @@ class AdvProductQualityController extends ComponentController {
 
     canDeleteApqRecord() {
         return !this.isEditingRecord() && !this.isScreenReadOnly();
+    }
+
+    canProcessApqRecord() {
+        return !this.isEditingRecord() &&
+            !this.isScreenReadOnly() &&
+            (
+                (this.domain.currentTab == "apqProcessing" && this.canProcessApqRecordOnProcessingTab()) ||
+                (this.domain.currentTab == "apqApproval" && this.getApqRecordToRead().apqStatus == "WA") ||
+                (this.domain.currentTab == "apqClosure" && this.canProcessApqRecordOnClosureTab())
+            );
+    }
+
+    canProcessApqRecordOnProcessingTab() {
+        return (this.getApqRecordToRead().apqStatus == "NEW" && lodash.get(this, "domain.apqPwadmin.allowProcNew", "F") == "T")
+            || (this.getApqRecordToRead().apqStatus == "WP" && lodash.get(this, "domain.apqPwadmin.allowProcWp", "F") == "T");
+    }
+
+    canProcessApqRecordOnClosureTab() {
+        return (this.getApqRecordToRead().apqStatus == "WCL" && lodash.get(this, "domain.apqPwadmin.allowProcWcl", "F") == "T");
     }
 
     saveOrCancelEnabled() {
@@ -200,6 +221,18 @@ class AdvProductQualityController extends ComponentController {
         }
     }
 
+    navigateToProcessing() {
+        this.$state.go('app.advproductquality.apqprocessing');
+    }
+
+    navigateToApproval() {
+        this.$state.go('app.advproductquality.apqapprovals');
+    }
+
+    navigateToClosure() {
+        this.$state.go('app.advproductquality.apqclosure');
+    }
+
     showApqTypeModal() {
         angular.element( '#apqTypeSelectId' ).modal( 'show' );
     }
@@ -314,12 +347,12 @@ class AdvProductQualityController extends ComponentController {
                     if (data.message) {
                         this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        if(data.categoryList) {
+                        if (data.categoryList) {
                             this.domain.categoryList = data.categoryList
                                 .map(item => item.category + '-' + item.categoryDesc)
                                 .sort();
                         }
-                        if(data.riskAssessmentLevelList) {
+                        if (data.riskAssessmentLevelList) {
                             this.domain.riskAssessmentLevelList = data.riskAssessmentLevelList
                                 .map(item => item.riskAssessmentLevel)
                                 .sort();
@@ -352,7 +385,7 @@ class AdvProductQualityController extends ComponentController {
     }
 
     getApqRecordToRead() {
-        return lodash.cloneDeep(this.domain.getApqRecord);
+        return lodash.cloneDeep(this.domain.getApqRecord());
     }
 
     doFocus() {
@@ -1110,24 +1143,53 @@ class AdvProductQualityController extends ComponentController {
         return doLogout;
     }
 
-    processToNextStatus() {
-        this.lockApq(this.domain.apqRecord.apqsn);
+    processToNextStatus(approvalOrLoginId) {
+        this.requireGroupForProcess = false;
+        let apqsn = this.domain.getApqRecord().apqsn;
+        this.lockApq(apqsn);
         let params = {
-            "apqsn":        this.domain.apqRecord.apqsn,
-            "businessUnit": this.userData.businessUnit
+            "apqsn":             apqsn,
+            "businessUnit":      this.userData.businessUnit,
+            "conditions":        this.getListQueryConditions(),
+            "approvalOrLoginId": approvalOrLoginId
         };
         this.advProductQualityService.processToNextStatus(params).then(data => {
-            if (data.message) {
-                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (data.validationFailed) {
+                this.handleProcessValidationErrors(data.message);
+            } else if (data.approvalOrLoginIdRequired) {
+                this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
+                openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+            } else if (data.message) {
+                this.showWarningMessage(data.message);
             } else {
-                this.domain.setApqData(data.apqData);
-                this.domain.setSelectedListRow(this.domain.apqData.apqRecord);
-                this.domain.currentGridResults[this.domain.currentApqRecordIndex] = this.domain.apqData.apqRecord;
-                this.domain.setHeaderInfo(this.apqData.apqRecord);
-                this.$state.go('app.advproductquality.apqclosure');
+                this.saveDataCompleted(data.apqData, data.apqListRow, false);
+                this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
+                this.navigateToTabBasedOnStatus();
             }
-            this.unlockApq(this.apqRecord.apqsn);
+            this.unlockApq(apqsn);
         });
+    }
+
+    approvalGroupFindFormGridClickOK(approvalOrLoginId) {
+        if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
+            this.processToNextStatus(approvalOrLoginId);
+            this.nextTaskAfterApprovalGroupFindFormClickOk = "";
+        }
+    }
+
+    navigateToTabBasedOnStatus() {
+        if (this.getApqRecordToRead().apqStatus == "WA") {
+            this.navigateToApproval();
+        } else if (this.getApqRecordToRead().apqStatus == "WCL") {
+            this.navigateToClosure();
+        }
+    }
+
+    handleProcessValidationErrors(message) {
+        let errorAndWarningMessageObj = this.handleValidationErrors(message, true);
+        let errorMessage = errorAndWarningMessageObj['errorMessage'];
+
+        this.isUserAcceptedWarning(errorMessage, null); // only show prevent messages
     }
 
     isViewOnlyUIConfig() {
@@ -1180,14 +1242,14 @@ class AdvProductQualityController extends ComponentController {
             .then(() => this.doFocus());
     }
 
-    handleValidationErrors(message) {
+    handleValidationErrors(message, ignoreUiElements) {
         let notFoundFields = [];
         let invalidFields = [];
         let errors = JSON.parse(message);
 
         Object.keys(errors).forEach(key => {
             if (errors[key] == 'V' || errors[key] == 'N') {
-                if (this.lookUpUIElementById[key]) {
+                if (!ignoreUiElements && this.lookUpUIElementById[key]) {
                     this.lookUpUIElementById[key].drawRedBorder = true;
                 }
                 invalidFields.push(key);

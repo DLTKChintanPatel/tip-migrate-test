@@ -3399,7 +3399,7 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcProcess65'),
+                                        "isVisible":  this.userCanViewPage('NCfrmNcProcess65') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.NONCONFORMANCE,
                                         "url":        "app.nonconformance.nclist",
                                         "parentName": "app.nonconformance",

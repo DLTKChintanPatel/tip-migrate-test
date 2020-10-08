@@ -1,4 +1,4 @@
-// LINT_TAG 5B724E36ED3B399D8C2AF068EEDFAACD302430BCE445184A882D8372353BAA8
+// LINT_TAG B7C5F58877EEB4A54724A6E213BF96A92323D9631E67509D2B8DEEA394672CCA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -397,7 +397,7 @@ class IpInspectController extends ComponentController {
         this.setConditionalValues();
     }
 
-    loadCreateUILayout () {
+    loadCreateUILayout (from) {
         this.myType = this.getIPType( this.newRec.typeCode );
         let self = this;
         this.createUiFields();
@@ -440,7 +440,9 @@ class IpInspectController extends ComponentController {
                     self.assignCreateDataSources( self.createView );
                     self.setConditionalAttributes( self, self.newRec, self.lookUpUIElementById );
                     self.setConditionalValues();
-                    self.faiCheckAdjust( self );
+                    if (from != "faiCheckAdjust") {
+                        self.faiCheckAdjust( self );
+                    }
                     //this.loadCustomElementsData();
                     setTimeout(() => {
                         this.scope.$apply();
@@ -2172,7 +2174,7 @@ class IpInspectController extends ComponentController {
                 }
                 self.newRec.enumTypes.sort();
                 if (this.domain.locus == "SFE") {
-                    this.loadCreateUILayout ();
+                    this.loadCreateUILayout ("faiCheckAdjust");
                     this.headerText();
                     angular.element ( "#ipCreateModal" ).modal( "show" );
                 }
@@ -2190,7 +2192,7 @@ class IpInspectController extends ComponentController {
             self.iptypeSetFlag = false;
             self.domain.ipDto.faiIpsn = null;
             if (this.domain.locus == "SFE") {
-                this.loadCreateUILayout ();
+                this.loadCreateUILayout ("faiCheckAdjust");
                 this.headerText();
                 angular.element ( "#ipCreateModal" ).modal( "show" );
             }
@@ -2648,6 +2650,7 @@ class IpInspectController extends ComponentController {
 
     openSerial () {
         this.setTpTrans ( "ipCreate" );
+        this.getSerialNums();
         this.serialNum();
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG EC6587AAA5505BE48C2E2B4F8B0D16152595099F93F431E1FACE256A4306FE10
+// LINT_TAG 3976903A36D731BE352B01135E2EDBD371E05A9CD3E3CF49DF80E9D94A0740C0
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -122,8 +122,9 @@ class ApqIdentificationController extends AdvProductQualityController {
                 let validateFieldValue = this.domain.getApqType()[lockAndValidationField.validationField] ?
                     this.domain.getApqType()[lockAndValidationField.validationField] : "O";
                 let requiredFieldValue = this.domain.getApqType()[lockAndValidationField.requiredField];
+                let forceRequiredValue = this.domain.getApqType()[lockAndValidationField.forceRequiredField];
 
-                this.setElementState(elementId, lockFieldValue, validateFieldValue, requiredFieldValue);
+                this.setElementState(elementId, lockFieldValue, validateFieldValue, requiredFieldValue, forceRequiredValue);
             });
         }
     }
@@ -138,15 +139,16 @@ class ApqIdentificationController extends AdvProductQualityController {
         return value;
     }
 
-    setElementState(element, readOnlyValue, validateValue, isRequired) {
+    setElementState(element, readOnlyValue, validateValue, isRequired, forceRequired) {
         let uiElement = this.lookUpUIElementById[element];
         if (!uiElement) {
             return;
         }
         uiElement.isReadOnly = this.isTrueValue(readOnlyValue);
         uiElement.validationType = validateValue;
-        uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired));
+        uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(isRequired) || this.isTrueValue(forceRequired));
         uiElement.isLocked = this.isTrueValue(readOnlyValue);
+        uiElement.forceRequired = this.isTrueValue(forceRequired);
     }
 
     uiConfigSetup() {
@@ -177,6 +179,9 @@ class ApqIdentificationController extends AdvProductQualityController {
                 }
                 if (validationFields.validationField) {
                     self.domain.getApqType()[validationFields.validationField] = self.lookUpUIElementById[elementId].validationType;
+                }
+                if (validationFields.forceRequiredField) {
+                    self.domain.getApqType()[validationFields.forceRequiredField] = self.lookUpUIElementById[elementId].forceRequired;
                 }
             });
             self.setIsRequiredBasedOnPoNumber(self);
@@ -308,7 +313,7 @@ class ApqIdentificationController extends AdvProductQualityController {
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        if (!this.isWebAdminAndFromUiConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
             this.disableSortableOptions();
         }
     }
@@ -374,7 +379,13 @@ class ApqIdentificationController extends AdvProductQualityController {
                 this.subscribeForRecordLockNotification();
                 this.apqRecord = angular.copy(this.domain.getApqRecord());
                 this.saveCustomElementsData(this.domain.getApqRecord())
-                    .then(this.initializeUILayout());
+                    .then(() => {
+                        if (apqRecordParams.isCreating) {
+                            this.navigateToProcessing();
+                        } else {
+                            this.initializeUILayout();
+                        }
+                    });
             }
         });
     }
@@ -797,13 +808,13 @@ class ApqIdentificationController extends AdvProductQualityController {
         }
     }
 
-    makeApqTypeValidationFieldsObject(lockField, validationField, requiredField) {
-        return { lockField, validationField, requiredField };
+    makeApqTypeValidationFieldsObject(lockField, validationField, requiredField, forceRequiredField) {
+        return { lockField, validationField, requiredField, forceRequiredField };
     }
 
     getUiElementsToApqTypeValidationFields() {
         return {
-            "apqSummary":     this.makeApqTypeValidationFieldsObject(null, null, "forceApqSummary"),
+            "apqSummary":     this.makeApqTypeValidationFieldsObject(null, null, null, "forceApqSummary"),
             "apqPo":          this.makeApqTypeValidationFieldsObject("lockPoFld", "poNumberValidate", null),
             "apqLn":          this.makeApqTypeValidationFieldsObject("lockPoLineFld", "poNumberValidate", null),
             "apqSupplier":    this.makeApqTypeValidationFieldsObject("lockSupplierFld", "snValidate", null),
@@ -957,7 +968,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "datetime",
                 "displayLabelID":          "DATE_CREATED",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -995,7 +1006,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "searchableinput",
                 "displayLabelID":          "PART_NUMBER",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -1017,7 +1028,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "PART_DESCRIPTION",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              true, //WR-TWJ-783JMW0007.38
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -1050,7 +1061,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "COMMODITY_CODE",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              true, //WR-TWJ-783JMW0007.44
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -1067,7 +1078,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "END_USE_PART_MODEL_NUMBER",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              true, //WR-TWJ-783JMW0007.47
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -1084,7 +1095,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "PART_CRITICALITY",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              true, //WR-TWJ-783JMW0007.50
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -1100,7 +1111,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "MOISTURE_SENSITIVITY",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              true, //WR-TWJ-783JMW0007.53
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -1244,13 +1255,13 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "DRAWING_NUMBER",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              true, //WR-TWJ-783JMW0007.63
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "apqDrawNum",
                 "ngChangeEventName":       "dataModified",
-                "maxlength":               20,
+                "maxlength":               30,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1280,7 +1291,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "PLANNER",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -1300,7 +1311,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "BUYER",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -1308,7 +1319,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "ngChangeEventName":       "dataModified",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownBuyer",
-                "maxlength":               13,
+                "maxlength":               12,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1320,7 +1331,7 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "AUTHOR",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              true, //WR-TWJ-783JMW0006.07
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -1424,12 +1435,12 @@ class ApqIdentificationController extends AdvProductQualityController {
                 "isValidationIconVisible": false
             }
         ];
-        // if (this.isViewOnlyUIConfig()) {
-        //     this.disableValidationIcons(this.adminDrawerView);
-        //     this.disableValidationIcons(this.criticalView);
-        //     this.disableValidationIcons(this.partView);
-        //     this.disableValidationIcons(this.standardView);
-        // }
+        if (this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.criticalView);
+            this.disableValidationIcons(this.partView);
+            this.disableValidationIcons(this.standardView);
+        }
     }
 }
 

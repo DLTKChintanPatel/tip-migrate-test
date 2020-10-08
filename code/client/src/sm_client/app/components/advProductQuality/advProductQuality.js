@@ -1,4 +1,4 @@
-// LINT_TAG B8C2DE4E6B43E6A26DABB8B7D1B751AAC93D0FF184B2CEC5E59162371395AE19
+// LINT_TAG 3C009257CE11E619DB3004E89EB6BF071C9D27DA8AA99CAD691BC42051899F9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,6 +18,7 @@ import apqProcessing from './apqProcessing/apqProcessing';
 import apqSubscription from './apqSubscription/apqSubscription';
 import apqApprovals from './apqApprovals/apqApprovals';
 import apqTaskPlan from './apqTaskPlan/apqTaskPlan';
+import ReassigneeFindForm from  '../common/reassigneeFindForm/reassigneeFindForm';
 
 let advProductQuality = angular.module('app.advproductquality', [
     'ui.router',
@@ -30,6 +31,7 @@ let advProductQuality = angular.module('app.advproductquality', [
     apqClosure.name,
     apqProcessing.name,
     'apqsubscription',
+    ReassigneeFindForm.name,
     apqApprovals.name,
     apqTaskPlan.name
 ])

@@ -1,4 +1,4 @@
-// LINT_TAG B570F3B331887803A7D1F9FCD9E19A9C504BA74268A15CEE0449FDA53E53639D
+// LINT_TAG 46D80AE446CABB16B79F7E1F63EDD9F20AE47102694B216A846754661B64DAEC
 'use strict';
 
 import $log from 'hlog';
@@ -162,7 +162,7 @@ class ApqApprovalsController extends AdvProductQualityController {
         this.findFormLoaded.reassign = true;
         setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
             this.addApprovalGrp = true;
-            openPersonApprovalGroupModal(this, "APQ");
+            openPersonApprovalGroupModal(this, "APQ_APPROVAL");
         }, 0);
     }
 
@@ -284,8 +284,9 @@ class ApqApprovalsController extends AdvProductQualityController {
 
     setApqRecordAndHeader(apqRecord) {
         this.domain.apqData.apqRecord = apqRecord;
+        this.updateSelectedListRow(apqRecord);
+        this.setApqDataInScreen(this.domain.apqData);
         this.apqRecord = apqRecord;
-        this.domain.setHeaderInfo(apqRecord);
     }
 
     markNotApplicable(yes) {

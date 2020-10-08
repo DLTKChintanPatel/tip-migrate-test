@@ -1,4 +1,4 @@
-// LINT_TAG 2B1E123EEDD2DD78C75A46533FC57F62CA836AD93A8433F24B553EB442D703FD
+// LINT_TAG AD90632E51EBF4F841E403FC9CE4492DEBB393BC2E2439B8A85FAB099C754D6E
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -169,6 +169,7 @@ class ApqProcessingController extends AdvProductQualityController {
     updateApqType(scope) {
         let self = scope;
         if (self.isWebAdminAndFromUiConfig()) {
+            self.removeFieldsFromAdminDrawerView();
             self.updateCustomElementsValidations(self);
             self.apqTypeDomain.recordEdited = true;
             self.apqTypeDomain.saveDataDisable = false;
@@ -292,7 +293,7 @@ class ApqProcessingController extends AdvProductQualityController {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
         this.sortableOptionsRiskAssessmentView = this.getSortableOptionsProperties('riskAssessmentView');
-        if (!this.isWebAdminAndFromUiConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
             this.disableSortableOptions();
         }
     }
@@ -375,7 +376,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 this.subscribeForRecordLockNotification();
                 this.apqRecord = angular.copy(this.domain.getApqRecord());
                 this.saveCustomElementsData(this.domain.getApqRecord())
-                    .then(this.initializeApqProcessingFields());
+                    .then(() => this.initializeApqProcessingFields());
             }
         });
     }
@@ -442,16 +443,16 @@ class ApqProcessingController extends AdvProductQualityController {
         let key = this.apqRecord ? this.apqRecord.scheduleStatus : null;
         switch (key) {
             case 'Green':
-                this.lookUpUIElementById['scheduleStatus'].backgroundColor = '#66ff66';
+                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-green-background apq-schedule-status';
                 break;
             case 'Yellow':
-                this.lookUpUIElementById['scheduleStatus'].backgroundColor = '#ffff00';
+                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-yellow-background apq-schedule-status';
                 break;
             case 'Red':
-                this.lookUpUIElementById['scheduleStatus'].backgroundColor = '#ff3333';
+                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-red-background apq-schedule-status';
                 break;
             default:
-                this.lookUpUIElementById['scheduleStatus'].backgroundColor = '';
+                this.lookUpUIElementById['scheduleStatus'].cssClass = 'apq-schedule-status';
                 break;
         }
     }
@@ -467,12 +468,30 @@ class ApqProcessingController extends AdvProductQualityController {
         openZoomMemoForm( this );
     }
 
+    removeFieldsFromAdminDrawerView() {
+        let removeableFields = this.getRemoveableFieldsFromAdminDrawer();
+        let removeElement = this.adminDrawerView.find(item => Object.keys(removeableFields).includes(item.id));
+        let index = this.adminDrawerView.indexOf(removeElement);
+        if (!this.isNullOrEmpty(removeElement) && index > -1) {
+            this.adminDrawerView.splice(index, 1);
+            this[removeableFields[removeElement.id]].push(removeElement);
+        }
+    }
+
+    getRemoveableFieldsFromAdminDrawer() {
+        return {
+            'dueDate':             'standardView',
+            'category':            'standardView',
+            'riskAssessmentLevel': 'riskAssessmentView'
+        };
+    }
+
     defaultUiFields() {
         this.adminDrawerView = [];
         this.standardView = [
             {
                 "id":                      "dueDate",
-                "elementType":             "date",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_DUE",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -489,10 +508,10 @@ class ApqProcessingController extends AdvProductQualityController {
             },
             {
                 "id":                      "apqExtension",
-                "elementType":             "date",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_EXTENDED",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -515,6 +534,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "bindValue":               "scheduleStatus",
                 "dropdownselection":       "scheduleStatusList",
                 "ngChangeEventName":       "scheduleStatusChanged",
+                "cssClass":                "apq-schedule-status",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -558,7 +578,7 @@ class ApqProcessingController extends AdvProductQualityController {
             },
             {
                 "id":                      "dateModified",
-                "elementType":             "date",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,
@@ -638,7 +658,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "elementType":             "input",
                 "displayLabelID":          "RISK_ASSESSMENT_COMPLETED_BY",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              true, //WR-TWJ-783JMW0009.29
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -669,10 +689,10 @@ class ApqProcessingController extends AdvProductQualityController {
             },
             {
                 "id":                      "dateRiskCompleted",
-                "elementType":             "date",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATA_RISK_ASSESSMENT_COMPLETED",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              true, //WR-TWJ-783JMW0009.30
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "apqRecord",
@@ -707,6 +727,10 @@ class ApqProcessingController extends AdvProductQualityController {
             this.disableValidationIcons(this.riskAssessmentView);
             this.disableValidationIcons(this.standardView);
         }
+    }
+
+    openTaskPlanning() {
+        this.$state.go('app.advproductquality.apqtaskplan');
     }
 }
 

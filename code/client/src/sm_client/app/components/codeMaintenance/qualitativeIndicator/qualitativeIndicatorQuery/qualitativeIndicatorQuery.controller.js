@@ -1,4 +1,4 @@
-// LINT_TAG C35B473BB22592018CCE0444D67C4A7CF923FD52848FDE4C2C7D00777A2D188F
+// LINT_TAG A2D3E24BAE2CDEA7BD3403FFCF9AC3A37BA0A4D86017CCC1584E7D98D3127869
 'use strict';
 import $log from 'hlog';
 import QualitativeIndicatorController from '../qualitativeIndicator.controller';
@@ -25,6 +25,7 @@ class QualitativeIndicatorQueryController extends QualitativeIndicatorController
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {
