@@ -1,4 +1,4 @@
-// LINT_TAG D88A4E615C48B5ECB16D0E01F201FE833B3F0033EE40B4D5DC6A2FFCB8255B08
+// LINT_TAG C06025D6CB406EF693BBD6AFF35E46026B08E0AE76898182CC92E0B3AB19C18C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3550,7 +3550,7 @@ public class NotificationTemplateService {
             subscriberNotificationTemplate.setSubject("You have Subscribed to APQ Document " + apqRecord.getApqnumber() + " and the Status has Changed to " + changedToStatus);
             Set<String> subscriberLogins = new HashSet<>();
             Map<String, String> subscriberEmailByLogin = new HashMap<>();
-            getApqSubscriptions(apqRecord.getApqsn(), apqRecord.getBusinessUnit(), subscriberLogins,
+            getApqSubscriptions(session, apqRecord.getApqsn(), apqRecord.getBusinessUnit(), subscriberLogins,
                     subscriberEmailByLogin);
             if (ignoreLoginIds != null && !ignoreLoginIds.isEmpty()) {
                 subscriberLogins.removeAll(ignoreLoginIds);
@@ -3717,8 +3717,8 @@ public class NotificationTemplateService {
         return text;
     }
 
-    private void getApqSubscriptions(long apqsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
-        List<ApqSubscriptionInfoDTO> subscriptions = subscriptionDAO.getApqSubscriptionListByApqsn(apqsn, bu, true);
+    private void getApqSubscriptions(org.hibernate.Session session, long apqsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
+        List<ApqSubscriptionInfoDTO> subscriptions = subscriptionDAO.getApqSubscriptionListByApqsn(session, apqsn, bu, true);
         for (ApqSubscriptionInfoDTO dto : subscriptions) {
             String login = dto.getLoginid();
             subLogins.add(login);
