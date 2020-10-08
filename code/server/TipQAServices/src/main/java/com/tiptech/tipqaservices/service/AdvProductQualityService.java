@@ -1,4 +1,4 @@
-// LINT_TAG 998B965EA194F7142CE8C680EE427EA1D0650A886E27709FD8F4038DCDBBE0D9
+// LINT_TAG 754CA02374D37F54180158A46F5CE5ED9EB762CC90B72757550534290D1EA89B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -389,7 +389,7 @@ public class AdvProductQualityService extends BaseDAO {
         //  as the user can't edit them. However this would be a case of a bad setup
         //  for NC Type, and should be corrected there not worked around in code
 
-        this.validateApqRecordIdentification(session, apqRecord, apqTypeHist, userAcceptAllWarning, fails, businessUnitList);
+        this.validateApqRecordIdentification(session, apqRecord, apqTypeHist, userAcceptAllWarning || !isCreating, fails, businessUnitList);
         if(!isCreating) { // While creating there will be no owner field in identification
             this.validateApqRecordAtNew(session, apqRecord, apqTypeHist, userAcceptAllWarning, fails);
             if("WP".equals(apqRecord.getApqStatus())) {
@@ -981,7 +981,7 @@ public class AdvProductQualityService extends BaseDAO {
         if (approvalsList == null) {
             approvalsList = new ArrayList<>();
         }
-        if (approvalsList.isEmpty() && isNullorEmpty(req.getApprovalOrLoginId())) {
+        if (approvalsList.isEmpty() && !isNullorEmpty(req.getApprovalOrLoginId())) {
             ApqTypeApprGroupRelDTO relation = new ApqTypeApprGroupRelDTO();
             relation.setGroupId(req.getApprovalOrLoginId());
             approvalsList.add(relation);
