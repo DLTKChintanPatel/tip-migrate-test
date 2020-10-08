@@ -1,4 +1,4 @@
-// LINT_TAG 46D80AE446CABB16B79F7E1F63EDD9F20AE47102694B216A846754661B64DAEC
+// LINT_TAG B6673564ACF6EBD1741D692857E5E41CDCE7C3DCDF478F452F7C0CC9CCE22A23
 'use strict';
 
 import $log from 'hlog';
@@ -81,7 +81,6 @@ class ApqApprovalsController extends AdvProductQualityController {
 
     applyMenuItemAccess() {
         if (!this.apqRecord || this.apqRecord.apqStatus != "WA") {
-            this.domain.userHasEditAccess = false;
             this.isStatusViewOnly = true;
         }
     }

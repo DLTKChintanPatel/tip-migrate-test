@@ -1,4 +1,4 @@
-// LINT_TAG D53306A3D8C8B11846DE7506E733D46FFF25EE1770E7C06EB311C4DD251B6797
+// LINT_TAG 91482222C91E3817B074271117034D1DAD38910A260AD7B975A7F5BBDCCDA6A2
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1336,6 +1336,127 @@ class AdvProductQualityController extends ComponentController {
             'riskAssessmentLevel':  'RISK_ASSESSMENT_LEVEL',
             'apqDocumentCompleted': 'APQP_DOCUMENT_COMPLETE'
         };
+    }
+
+    allowReverse() {
+        let row = this.domain.getApqRecord();
+        if (!row) {
+            return false;
+        }
+        if (this.domain.currentRecordLockedByOther) {
+            return false;
+        }
+        if (row.apqStatus === 'NEW' || row.apqStatus === 'VD') {
+            return false;
+        }
+        if ((this.domain.apqPwadmin.alwRvrsRvsCls !== 'T' || (this.domain.getApqType() && this.domain.getApqType().alwRvrsFromCls !== 'T')) && row.apqStatus === 'CLS') {
+            return false;
+        }
+        let tabList = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
+
+        if (this.domain.apqPwadmin.alwRvrsRvsOther === 'T' && row.apqStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
+            return true;
+        }
+        if (this.domain.apqPwadmin.alwRvrsRvsOther === 'T' && row.apqStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
+            return true;
+        }
+        if (this.domain.apqPwadmin.alwRvrsRvsOther === 'T' && row.apqStatus === 'WP'  && !this.checkCurrentPage(tabList)) {
+            return true;
+        }
+        if ( this.domain.apqPwadmin.alwRvrsRvsCls === 'T' && row.apqStatus === 'CLS' &&
+                !this.checkCurrentPage(tabList.splice(0, 2)) &&
+                this.domain.getApqType() && this.domain.getApqType().alwRvrsFromCls === 'T' ) {
+            return true;
+        }
+        return false;
+    }
+
+    checkCurrentPage(list) {
+        let response = false;
+        list.forEach(pageName => {
+            if (this.$state.current.name.includes(pageName)) {
+                response = true;
+            }
+        });
+        return response;
+    }
+
+    reverseClicked () {
+        if (this.isEditingRecord()) {
+            this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        this.documentReversalApqStatus = this.targetApqStatusForPage();
+        if (this.documentReversalApqStatus) {
+            this.documentReversalComment = "";
+            this.documentReversalAskComments = this.domain.getApqType() && this.domain.getApqType().rvrsCmntPrmpt === 'T';
+            angular.element('#documentReversalMess').modal('show');
+        }
+    }
+
+    documentReversalClickRestore () {
+        this.documentReversalComment = "";
+    }
+
+    documentReversalClickOk () {
+        if (this.domain.getApqType() && this.domain.getApqType().rvrsCmntPrmpt === 'T'
+                && this.domain.getApqType().forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
+            this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => {
+                    this.reverseCommentEditorInstance.focus();
+                }, 0);
+            });
+            return;
+        }
+        angular.element('#documentReversalMess').modal('hide');
+        this.reverseApqRecord();
+    }
+
+    getEditorConfigDocRev() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 300;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReversalComment',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        editorConfig.onInitialized = (e) => {
+            this.reverseCommentEditorInstance = e.component;
+        };
+        return editorConfig;
+    }
+
+    targetApqStatusForPage () {
+        if ( this.checkCurrentPage([ 'identification' ]) ) {
+            return 'NEW';
+        } else if ( this.checkCurrentPage([ 'processing' ]) ) {
+            return 'WP';
+        } else if ( this.checkCurrentPage([ 'approvals' ]) ) {
+            return 'WA';
+        } else if ( this.checkCurrentPage([ 'closure' ]) ) {
+            return 'WCL';
+        } else {
+            return null;
+        }
+    }
+
+    reverseApqRecord() {
+        let params = {
+            "apqsn":           this.domain.selectedApqListRow.apqsn,
+            "businessUnit":    this.domain.selectedApqListRow.businessUnit ? this.domain.selectedApqListRow.businessUnit : this.userData.businessUnit,
+            "reverseToStatus": this.documentReversalApqStatus,
+            "comments":        this.documentReversalComment,
+            "conditions":      this.getListQueryConditions()
+        };
+        this.advProductQualityService.reverseApqRecord(params).then( data => {
+            if ( data.message ) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.saveDataCompleted(data.apqData, data.apqListRow, false);
+                this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
+            }
+        } );
     }
 }
 

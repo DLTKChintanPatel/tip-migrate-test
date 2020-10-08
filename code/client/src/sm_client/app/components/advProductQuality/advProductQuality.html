@@ -49,7 +49,7 @@
     <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
             <button class="btn btn-primary" type="button" name="button" ng-click="vm.reassignCaPrompt()" ng-disabled="" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
-            <button class="btn btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="" ng-click="" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
+            <button class="btn btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseClicked()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
             <button class="btn btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.subscriptionEnabled() || !vm.domain.selectedApqListRow || vm.domain.getApqRecord().apqStatus == 'VD'" ng-click="vm.openSubscriptionPromp()">{{vm.vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-primary" type="button" name="button" ng-click="vm.processToNextStatus()" ng-disabled="!vm.canProcessApqRecord()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
         </div>
@@ -143,6 +143,33 @@
         </div>
     </div>
 </div>
+
+<!-- Warning Model -->
+<div class="modal" id="documentReversalMess" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].DOCUMENT_REVERSALS}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vm.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vm.vari[0].ADV_PRODUCT_QUALITY_RECORD).replace('%2%', vm.documentReversalApqStatus)}}</div>
+                <div class="row" ng-show="vm.documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
+                    <hr>
+                    <div class="row">{{vm.vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
+                    <div class="row">
+                        <div id="documentReversalCommentsContainer" dx-html-editor="vm.getEditorConfigDocRev()"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.documentReversalClickRestore()" ng-show="vm.documentReversalAskComments">{{vm.vari[0].RESTORE}}</button>
+                <button type="button" class="btn btn-default" ng-click="vm.documentReversalClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 <tipapqsubscription lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.subscriptionPrompt"></tipapqsubscription>
 <tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ></tipreassigneefindform>
