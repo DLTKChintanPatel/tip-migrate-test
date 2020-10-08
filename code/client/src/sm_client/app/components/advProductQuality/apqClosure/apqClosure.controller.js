@@ -1,4 +1,4 @@
-// LINT_TAG DF5B8D41E1BD9B8C77E0B1A93EA651F3BD0D590E6A46ED8F5072666795D2AAB
+// LINT_TAG C815699D1034FAA0DC4EA6B3A5A036E0BED655D702ACB141A35BF8E6A9B80CDA
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -60,7 +60,6 @@ class ApqClosureController extends AdvProductQualityController {
             this.lookUpUIElementById = this.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             if (this.isFromUIConfig) {
                 this.apqRecord = {};
-                this.uiConfigSetup();
             } else {
                 this.loadCustomElementsData(this.apqRecord);
                 this.loadMemoTextOfClosureTab();
@@ -144,7 +143,7 @@ class ApqClosureController extends AdvProductQualityController {
     initUISortingOptions () {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsGeneralView = this.getSortableOptionsProperties('generalView');
-        if (!this.isWebAdminAndFromUiConfig()) {
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
             this.disableSortableOptions();
         }
     }
@@ -203,29 +202,12 @@ class ApqClosureController extends AdvProductQualityController {
         return Promise.resolve();
     }
 
-    /**Prepare for Apq Type setup. This function will be called only if user is coming from Apq Type setup */
-    uiConfigSetup() {
-        this.activateTypeCodeSetup();
-        this.assignTypeCodeChangeEvent();
-    }
-
     updateApqType(scope) {
         let self = scope;
         self.updateCustomElementsValidations(self);
+        self.removeFieldsFromAdminDrawerView();
         self.apqTypeDomain.recordEdited = true;
         self.apqTypeDomain.saveDataDisable = false;
-    }
-
-    /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
-    activateTypeCodeSetup() {
-        // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
-        // super.activateTypeCodeSetup(combinedArrayOfAllSection);
-    }
-
-    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
-    assignTypeCodeChangeEvent() {
-        // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
-        // super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateApqType);
     }
 
     saveConfiguration () {
@@ -339,6 +321,22 @@ class ApqClosureController extends AdvProductQualityController {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    removeFieldsFromAdminDrawerView() {
+        let removeableFields = this.getRemoveableFieldsFromAdminDrawer();
+        let removeElement = this.adminDrawerView.find(item => Object.keys(removeableFields).includes(item.id));
+        let index = this.adminDrawerView.indexOf(removeElement);
+        if (!this.isNullOrEmpty(removeElement) && index > -1) {
+            this.adminDrawerView.splice(index, 1);
+            this[removeableFields[removeElement.id]].push(removeElement);
+        }
+    }
+
+    getRemoveableFieldsFromAdminDrawer() {
+        return {
+            'apqDocumentCompleted': 'generalView'
+        };
     }
 
     defaultUiFields () {
