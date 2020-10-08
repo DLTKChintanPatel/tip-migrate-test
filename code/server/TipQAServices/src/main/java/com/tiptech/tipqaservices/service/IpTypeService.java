@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.IpTypeDAO;
+import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.IpTypeExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -40,8 +41,10 @@ public class IpTypeService {
     
     @Autowired
     private MemoService memoService;
-    
-    
+
+    @Autowired
+    private ZGlobalIdDAO zGlobalIdDAO;
+
     public IpTypeSaveDeleteRequestDTO saveDeleteIpTypeRecord(IpTypeSaveDeleteRequestDTO request) throws Exception {
         IpType requestData = request.getIpTypeRecord();
         IpType ipType = null;
@@ -108,6 +111,11 @@ public class IpTypeService {
             IpTypeExt ipTypeExt = getIpExtensionProperty(request.getIpTypeRecord());
             ipType.setIpTypeExt(ipTypeExt);
             ipType.getIpTypeExt().setIpType(ipType);
+
+            if(ipType.getIpTypeKey() == null || ipType.getIpTypeKey() == 0) {
+                long res = zGlobalIdDAO.getNextId("IP_TYPE_KEY");
+                ipType.setIpTypeKey(res);
+            }
 
             if(request.isIsCreating() || request.isIsReactivating()){ //
                 if(request.isIsReactivating()){

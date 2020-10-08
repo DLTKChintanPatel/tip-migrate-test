@@ -803,6 +803,11 @@
     <property name="requireStepOrderSub" type="string">
       <column length="1" name="REQUIRE_STEP_ORDER_SUB" not-null="true"/>
     </property>
+      <property name="ipTypeKey" type="java.lang.Long">
+          <column name="IP_TYPE_KEY" precision="10" scale="0">
+              <comment>IP Type Key (Global): This will be the same for all revs of a ipType</comment>
+          </column>
+      </property>
     <one-to-one name="ipTypeExt" cascade="all" />
   </class>
 

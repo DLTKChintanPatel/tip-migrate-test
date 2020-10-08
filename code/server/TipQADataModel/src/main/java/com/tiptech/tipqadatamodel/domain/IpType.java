@@ -153,6 +153,7 @@ public class IpType  extends DomainBase {
      private String useProjectToProgram;
      private String requireStepOrder;
      private String requireStepOrderSub;
+     private Long ipTypeKey;
      //NonDb Fields
      
      private String commentsText;
@@ -1387,6 +1388,13 @@ public class IpType  extends DomainBase {
         this.ipTypeExt = ipTypeExt;
     }
 
+    public Long getIpTypeKey() {
+        return ipTypeKey;
+    }
+
+    public void setIpTypeKey(Long ipTypeKey) {
+        this.ipTypeKey = ipTypeKey;
+    }
 }
 
 
