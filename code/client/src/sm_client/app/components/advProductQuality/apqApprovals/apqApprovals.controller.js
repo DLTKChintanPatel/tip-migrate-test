@@ -1,4 +1,4 @@
-// LINT_TAG A8A4CFBD56F5F46B13C55524F148BCD9AC0A9A7B15946B25DB8A37318CB97F55
+// LINT_TAG 11D0419FD3E0ACD5D17A48993C7BB97D8E174FA6E7504DA8E90D44E1A6C2879D
 'use strict';
 
 import $log from 'hlog';
@@ -231,12 +231,12 @@ class ApqApprovalsController extends AdvProductQualityController {
     }
 
     getReassignTo() {
-        this.apqApprovalsGridData.forEach(item => {
+        let row = this.apqApprovalsGridData.find(item => {
             if (item.presp != this.selectedRowData.presp && !item.datetimeAppr) {
-                return item.presp;
+                return item;
             }
         });
-        return null;
+        return row ? row.presp : null;
     }
 
     changeApprovalOk() {

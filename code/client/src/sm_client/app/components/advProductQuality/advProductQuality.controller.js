@@ -1,4 +1,4 @@
-// LINT_TAG BC36E8BAEDFE93316E3C8E83E4B55B38DA96260C165284D146E0AFD11B539571
+// LINT_TAG 59E3C27116583572BDDCEC081ED3505D45406C6BB9495E20A92D08DBD0183A8
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -9,6 +9,8 @@ import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reass
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 import { openApqSubscriptionPrompt } from './apqSubscription/apqSubscription.controller';
+import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+
 class AdvProductQualityController extends ComponentController {
     constructor ( name, dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
         super( name, dataService, $state, $q, $scope, advProductQualityDomain);
@@ -1144,6 +1146,8 @@ class AdvProductQualityController extends ComponentController {
                 .then(data => {
                     this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
                 });
+        } else {
+            Promise.resolve(false);
         }
     }
 
@@ -1594,6 +1598,61 @@ class AdvProductQualityController extends ComponentController {
                 this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
             }
         } );
+    }
+
+    canReassign() {
+        return (
+            this.domain.apqPwadmin && this.domain.apqPwadmin.alwReassign == 'T' &&
+            this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn > 0
+        );
+    }
+
+    reassignApqPrompt() {
+        let apqRecord = this.domain.getApqRecord();
+        let apqType = angular.copy(this.domain.apqData.apqType);
+        if (!this.isNullOrEmpty(apqRecord.apqsn)) {
+            this.lockApq(apqRecord.apqsn).then(() => {
+                if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
+                    setTimeout(() => {
+                        angular.element('#reassignModel').modal('show');
+                        openReassignModal(apqType, this, "APQ", this.domain.apqPwadmin.allowReassignEmailCc == 'T');
+                    }, 0);
+                }
+            });
+        }
+    }
+
+    reassignApq(newWhoResp, reassignComntText, ccLoginId) {
+        let apqRecord = this.domain.getApqRecord();
+        if (!this.isNullOrEmpty(apqRecord.apqsn)) {
+            let params = {
+                "apqsn":               apqRecord.apqsn,
+                "businessUnit":        apqRecord.businessUnit,
+                "newApqWhoResp":       newWhoResp,
+                "ccLoginId":           ccLoginId ? ccLoginId : "",
+                "reassignCommentText": reassignComntText ? reassignComntText : null,
+                "conditions":          this.getListQueryConditions()
+            };
+            this.advProductQualityService.reassignApqRecord(params).then(data => {
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.apqData) {
+                    let message = this.vari[0].APQ_REASSIGNED_TO + " " + data.apqData.apqRecord.apqWhoResp;
+                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.setApqData(data.apqData);
+                    this.domain.setSelectedListRow(data.apqData.apqRecord);
+                    this.domain.currentGridResults[this.domain.currentApqRecordIndex] = data.apqData.apqRecord;
+                    this.domain.setHeaderInfo(data.apqData.apqRecord);
+                }
+                this.cancelReassignModal();
+            });
+        } else {
+            this.cancelReassignModal();
+        }
+    }
+
+    cancelReassignModal() {
+        this.unlockApq(this.domain.apqData.apqRecord.apqsn);
     }
 }
 

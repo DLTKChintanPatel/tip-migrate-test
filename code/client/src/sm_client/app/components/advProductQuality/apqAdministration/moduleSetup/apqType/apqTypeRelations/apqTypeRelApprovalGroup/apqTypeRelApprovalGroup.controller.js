@@ -1,4 +1,4 @@
-// LINT_TAG 118077E8716B73C38C94D7A2AF0E121341350CBEBB1896E634F2E6C4E134476D
+// LINT_TAG D54AF54D692C5ACBADAE3660625BB4122D73239AB093E9ECB9811E7E2A176D35
 'use strict';
 
 import $log from 'hlog';
@@ -383,9 +383,8 @@ class ApqTypeRelApprovalGroupController extends ApqTypeController {
 
     deleteRelation() {
         let params = {
-            "apqType":      this.selectedRelation.apqType,
-            "groupId":      this.selectedRelation.groupId,
-            "businessUnit": this.selectedRelation.businessUnit
+            "apqTypeApprGroupRelRecord": this.selectedRelation,
+            "businessUnit":              this.selectedRelation.businessUnit
         };
         this.apqTypeRelApprovalGroupService.deleteApqTypeApprGroupRelRecord(params).then(data => {
             if (data.message) {
