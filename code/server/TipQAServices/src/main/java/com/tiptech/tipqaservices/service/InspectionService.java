@@ -1,4 +1,4 @@
-// LINT_TAG 92ADEB45AFE7447C8233F7EF4CC70B5E3F64A8624F93B8A3A48F49DF68FB34C2
+// LINT_TAG C001974B2F7F4464779781930891DCC48219C461A2C835D0C3C20D0E196056B2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
@@ -34,6 +35,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -97,6 +99,7 @@ import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.ipDuplicateDTO;
@@ -387,6 +390,9 @@ public class InspectionService {
 
     @Autowired
     private AttachmentsService attachmentsService;
+
+    @Autowired
+    private OperationDAO operationDAO;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -4154,6 +4160,19 @@ public class InspectionService {
     @Transactional
     public FaiDTO saveFirstReceipt( FaiDTO req ) throws Exception {
         FaiDTO response = null;
+        if(req.getOperationCode() != null) {
+            OperationCodeQueryRequestDTO opReq = new OperationCodeQueryRequestDTO();
+            opReq.setOperationCode(req.getOperationCode());
+            List<String> businessUnits = new ArrayList() {{
+               add(req.getBusinessUnit());
+            }};
+            List<GOperation> validOperations = operationDAO.getOperationCodes(opReq, businessUnits);
+            if(validOperations == null || validOperations.isEmpty()) {
+                response = new FaiDTO();
+                response.setMessage("PLEASE_ENTER_VALID_OPERATION");
+                return response;
+            }
+        }
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
                 
