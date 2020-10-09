@@ -1,4 +1,4 @@
-// LINT_TAG 8B6B7D29D4FFF270A2E0671D3D5F2893283028016666A07D6086C0E55EC33939
+// LINT_TAG F08478AD94A504C46611F07D48BA60C4ACCA0FA0463D1A31BD8AFA1F3BF23AB6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2323,6 +2323,8 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( this.ncType.forceProcessPre ) {
             this.ncLineItem.processCode = this.ncType.forceProcessPre;
         }
+        this.causeCommentsModel = "";
+        this.caCommentsModel = "";
         this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
         this.domain.currentSelectedLine = "";
         this.ncData.nclines.push( this.ncLineItem );
