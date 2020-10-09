@@ -9104,7 +9104,7 @@ class DataService {
     }
 
     getSkillsExpirationReport(params) {
-        return this.doPut("tm/skillsExpiration", params, undefined, { "responseType": "arraybuffer" });
+        return this.doPut("tm/skillsExpiration", params);
     }
 
     getSkillLevelByPersonnelReport(params) {
