@@ -1,4 +1,4 @@
-// LINT_TAG ED31F347039AAD24FA02894AA655778881C9DED8520C7DD3C2F2400B450B0C64
+// LINT_TAG E96A968966A96823E626B777FC4DBCEFC03B840C08323EC4E47FB4847A0FD354
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1032,7 +1032,7 @@ public class AdvProductQualityService extends BaseDAO {
             emailSentToLogins.addAll(
                     // sending emails in separate session
                     notificationTemplateService.writeEmailRecordForApq(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
-                            assignedTo, ccLoginId, false, false, null)
+                            assignedTo, ccLoginId, false, false, null, false)
                             .getRight()
             );
             if ("T".equals(typeHist.getActivateParallelEmails())) {
@@ -1041,7 +1041,7 @@ public class AdvProductQualityService extends BaseDAO {
                         // sending emails in separate session
                         emailSentToLogins.addAll(
                                 notificationTemplateService.writeEmailRecordForApq(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
-                                        apqAppr.getPresp(), "", false, false, null)
+                                        apqAppr.getPresp(), "", false, false, null, true)
                                         .getRight()
                         );
                     }
@@ -1310,7 +1310,7 @@ public class AdvProductQualityService extends BaseDAO {
 
             // Send email when previous task is completed
             if (priorTaskCompleted && "T".equals(apqType.getSendTaskEmailPrior()) && "F".equals(taskPlanToSave.getIsHeader()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave);
+                notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false);
             }
 
             if (canSave) {
@@ -1321,7 +1321,7 @@ public class AdvProductQualityService extends BaseDAO {
 
                 // Send email on assignedTo
                 if ("T".equals(apqType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                    notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, taskPlanToSave);
+                    notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, taskPlanToSave, false);
                 }
             }
 

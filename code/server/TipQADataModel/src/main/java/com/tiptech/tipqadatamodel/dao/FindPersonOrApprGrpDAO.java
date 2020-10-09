@@ -1,4 +1,4 @@
-// LINT_TAG 5FDF7A302E2E7E9FA61CDC8AF46CF78D4DA373C7FA5CE652C8EC2FA99F54FE29
+// LINT_TAG A0987C44131F8503176B6C4A5BFFC764F47075EF4C8EF84A0531FE20AF8A7813
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -169,6 +169,10 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
     }
 
     public List<ApprovalGroupToLoginDTO> getApprovalGroupToLogins(Session session, String approvalGroup, String module, String businessUnit, Boolean receiveEmail, Boolean useAsPrimary) {
+        return getApprovalGroupToLogins(session, approvalGroup, module, businessUnit, receiveEmail, useAsPrimary, false);
+    }
+
+    public List<ApprovalGroupToLoginDTO> getApprovalGroupToLogins(Session session, String approvalGroup, String module, String businessUnit, Boolean receiveEmail, Boolean useAsPrimary, boolean appliesToApprovals) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("SELECT G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP, ");
@@ -186,6 +190,9 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
 
         if (useAsPrimary) {
             sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_PRIMARY = 'T')");
+        }
+        if (appliesToApprovals) {
+            sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_APPROVALS = 'T')");
         }
         if(session == null){
              session = sessionFactory.getCurrentSession();
