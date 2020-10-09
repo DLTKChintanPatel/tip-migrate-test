@@ -1,6 +1,11 @@
-// LINT_TAG 5517B6951437BDF231A4BDA7F575C8179D86C2E97025A8DBA84C0904930310D
+// LINT_TAG E2BF1CFC1CA3AD1913EB061159534FBFFB97DF775EF49DDD973CBE2646EA3D36
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
 import java.util.Date;
 
@@ -21,6 +26,8 @@ public class ApqRecordHist extends DomainBase {
     private String apqSupPn;
     private String apqSupplier;
     private String siteCode;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date apqDateCreat;
     private String mfgPartNumber;
     private String apqPn;
@@ -42,10 +49,14 @@ public class ApqRecordHist extends DomainBase {
     private String apqBuyer;
     private String apqInspector;
     private String whoModified;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private String customerNumber;
     private String salesOrderNumber;
     private String salesOrderLineNumber;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dueDate;
     private Date apqExtension;
     private String scheduleStatus;
@@ -62,6 +73,8 @@ public class ApqRecordHist extends DomainBase {
     private String riskCompletedBy;
     private String isRiskTextRevised;
     private String isRiskAttachmentRevised;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRiskCompleted;
     private String taskPlanComplete;
     private Long approvalMtsn;
@@ -73,10 +86,20 @@ public class ApqRecordHist extends DomainBase {
     private long closureAttachmentGrp;
     private String isClosureTextRevised;
     private String isClosureAttachmentRevised;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date processDateWp;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date processDateAppr;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date processDateWcl;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date processDateCls;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date nextEscDate;
     private String lastEscLoginid;
     private String businessUnit;

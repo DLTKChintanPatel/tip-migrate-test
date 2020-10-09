@@ -1,4 +1,4 @@
-// LINT_TAG F9EBA67230BC07A4024970E510427B2DD968BE64874588573B2EA47041EF8B87
+// LINT_TAG BC42AD08D7A08012C38A4968B5D065D0EDE297BB98415C314BB752D5497BA101
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
@@ -69,6 +69,8 @@ public class ApqListResultDTO extends ApqRecord {
         this.setWhoModified((String) item[index++]);
         this.setDateModified((Date) item[index++]);
         this.setBusinessUnit((String) item[index++]);
+        this.setDueDate((Date) item[index++]);
+        this.setOwner((String) item[index++]);
     }
 
     public String getAssignedToName() {

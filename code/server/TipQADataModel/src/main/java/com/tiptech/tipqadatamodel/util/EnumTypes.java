@@ -1,4 +1,4 @@
-// LINT_TAG CE87A8A774E21A6AB348A52915F92CC8E4701D1D8EEB534FCB2AE008DDF5ADD8
+// LINT_TAG CA1F5BA8BD3DB1749EFB191CBBC6EE31E48F21F9805264EC5CCBB720DE73D955
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -773,6 +773,22 @@ public final class EnumTypes {
         private final String value;
 
         DELTEK_SERIAL_LOT_ASSIGNMENT_AT_OPTIONS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum APQ_SCREEN_NAME {
+        APQ_IDENTIFICATION("apqIdentification"),
+        APQ_PROCESSING("apqProcessing"),
+        APQ_CLOSURE("apqClosure");
+
+        private final String value;
+
+        private APQ_SCREEN_NAME(String value) {
             this.value = value;
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 998B965EA194F7142CE8C680EE427EA1D0650A886E27709FD8F4038DCDBBE0D9
+// LINT_TAG E96A968966A96823E626B777FC4DBCEFC03B840C08323EC4E47FB4847A0FD354
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
@@ -54,6 +55,8 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
 import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqActionHistoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqAdditionalInfoDTO;
 import com.tiptech.tipqaservices.dto.ApqApprovalsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqApprovalsCreateOrUpdateResponseDTO;
@@ -64,10 +67,10 @@ import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
-import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
-import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqReverseRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -389,7 +392,7 @@ public class AdvProductQualityService extends BaseDAO {
         //  as the user can't edit them. However this would be a case of a bad setup
         //  for NC Type, and should be corrected there not worked around in code
 
-        this.validateApqRecordIdentification(session, apqRecord, apqTypeHist, userAcceptAllWarning, fails, businessUnitList);
+        this.validateApqRecordIdentification(session, apqRecord, apqTypeHist, userAcceptAllWarning || !isCreating, fails, businessUnitList);
         if(!isCreating) { // While creating there will be no owner field in identification
             this.validateApqRecordAtNew(session, apqRecord, apqTypeHist, userAcceptAllWarning, fails);
             if("WP".equals(apqRecord.getApqStatus())) {
@@ -430,11 +433,7 @@ public class AdvProductQualityService extends BaseDAO {
         } else {
             apqRecord.setLastEscLoginid(null);
             Date dateToConsider = getDateToConsiderForEscalationByStatus(apqRecord);
-            if(dateToConsider == null) {
-                apqRecord.setNextEscDate(null);
-            } else {
-                apqRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnDays.intValue(), apqRecord.getBusinessUnit()));
-            }
+            apqRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnDays.intValue(), apqRecord.getBusinessUnit()));
         }
     }
 
@@ -574,7 +573,7 @@ public class AdvProductQualityService extends BaseDAO {
                 ? new QueryOptionsDTO()
                 : queryService.processQuery("APQ", conditions);
         List<ApqListResultDTO> apqResultList = advProductQualityDAO.getApqList(session, null, null,
-                businessUnit, businessUnitList, null, qOptions, 1, apqRecord.getApqsn());
+                businessUnit, businessUnitList, null, qOptions, 1, apqRecord.getApqsn(), null);
         ApqListResultDTO apqListRow = new ApqListResultDTO();
         if(apqResultList != null && !apqResultList.isEmpty()) {
             apqListRow = apqResultList.get(0);
@@ -981,7 +980,7 @@ public class AdvProductQualityService extends BaseDAO {
         if (approvalsList == null) {
             approvalsList = new ArrayList<>();
         }
-        if (approvalsList.isEmpty() && isNullorEmpty(req.getApprovalOrLoginId())) {
+        if (approvalsList.isEmpty() && !isNullorEmpty(req.getApprovalOrLoginId())) {
             ApqTypeApprGroupRelDTO relation = new ApqTypeApprGroupRelDTO();
             relation.setGroupId(req.getApprovalOrLoginId());
             approvalsList.add(relation);
@@ -1033,7 +1032,7 @@ public class AdvProductQualityService extends BaseDAO {
             emailSentToLogins.addAll(
                     // sending emails in separate session
                     notificationTemplateService.writeEmailRecordForApq(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
-                            assignedTo, ccLoginId, false, false, null)
+                            assignedTo, ccLoginId, false, false, null, false)
                             .getRight()
             );
             if ("T".equals(typeHist.getActivateParallelEmails())) {
@@ -1042,7 +1041,7 @@ public class AdvProductQualityService extends BaseDAO {
                         // sending emails in separate session
                         emailSentToLogins.addAll(
                                 notificationTemplateService.writeEmailRecordForApq(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
-                                        apqAppr.getPresp(), "", false, false, null)
+                                        apqAppr.getPresp(), "", false, false, null, true)
                                         .getRight()
                         );
                     }
@@ -1120,9 +1119,9 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     private boolean isReverseAllowed(ApqPwadmin apqPwadmin, ApqRecord apqRecord) {
-        return (!"VD".equals(apqRecord.getApqStatus()))
-                && ("T".equals(apqPwadmin.getAlwRvrsRvsOther()) && !"CLS".equals(apqRecord.getApqStatus()))
-                && ("T".equals(apqPwadmin.getAlwRvrsRvsCls()) && "CLS".equals(apqRecord.getApqStatus()));
+        return !("VD".equals(apqRecord.getApqStatus()) || "NEW".equals(apqRecord.getApqStatus()))
+                && (("T".equals(apqPwadmin.getAlwRvrsRvsOther()) && !"CLS".equals(apqRecord.getApqStatus()))
+                || ("T".equals(apqPwadmin.getAlwRvrsRvsCls()) && "CLS".equals(apqRecord.getApqStatus())));
     }
 
     @Transactional
@@ -1152,10 +1151,14 @@ public class AdvProductQualityService extends BaseDAO {
                 setEscalationFields(typeHist, apqRecord);
                 clearProcessDateUntilStatus(apqRecord, newStatus);
 
-                advProductQualityDAO.updateApqRecord(session, apqRecord);
-                updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), newStatus,
-                        currentStatus, req.getComments(), req.getAttachmentGrp());
-                session.flush();
+        advProductQualityDAO.updateApqRecord(session, apqRecord);
+        updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), newStatus,
+                currentStatus, req.getComments(), 0L);
+
+        session.flush();
+        if ("T".equals(typeHist.getUseEmailForApq())) {
+            notificationTemplateService.sendApqSubscriptionEmailsWhileProcessing(apqRecord, req.getComments(), newStatus, null);
+        }
 
                 response.setApqData(getApqDataForApqRecord(session, apqRecord, typeHist, buList));
                 response.setApqListRow(getApqListResultDTOForApqsn(session, apqRecord, req.getConditions(), apqRecord.getBusinessUnit(), buList));
@@ -1307,7 +1310,7 @@ public class AdvProductQualityService extends BaseDAO {
 
             // Send email when previous task is completed
             if (priorTaskCompleted && "T".equals(apqType.getSendTaskEmailPrior()) && "F".equals(taskPlanToSave.getIsHeader()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave);
+                notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false);
             }
 
             if (canSave) {
@@ -1318,7 +1321,7 @@ public class AdvProductQualityService extends BaseDAO {
 
                 // Send email on assignedTo
                 if ("T".equals(apqType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                    notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, taskPlanToSave);
+                    notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, taskPlanToSave, false);
                 }
             }
 
@@ -1393,4 +1396,16 @@ public class AdvProductQualityService extends BaseDAO {
         }
     }
 
+    public ApqActionHistoryListResponseDTO getApqActionHistoryList(ApqActionHistoryListRequestDTO request) {
+        ApqActionHistoryListResponseDTO response = new ApqActionHistoryListResponseDTO();
+        response.setApqAgingList(advProductQualityDAO.getApqActionHistoryList(request.getApqsn(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public ApqTypeToRptTypeRelListResponseDTO getApqTypeToRptTypeRelList(BaseRequestDTO req){
+        ApqTypeToRptTypeRelListResponseDTO response = new ApqTypeToRptTypeRelListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        response.setApqTypeToApqProcessReportList(advProductQualityDAO.getApqTypeToRptTypeRelList(businessUnits));
+        return response;
+    }
 }

@@ -87,6 +87,7 @@ public class AmType  extends DomainBase {
      private String showTabCommCode;
      private String showTabPartGroup;
      private String showTabPartNumber;
+     private Long amTypeKey;
      
      // one-to-one
      private AmTypeExt amTypeExt;
@@ -701,6 +702,14 @@ public class AmType  extends DomainBase {
     
     public void setShowTabPartNumber(String showTabPartNumber) {
         this.showTabPartNumber = showTabPartNumber;
+    }
+
+    public Long getAmTypeKey() {
+        return amTypeKey;
+    }
+
+    public void setAmTypeKey(Long amTypeKey) {
+        this.amTypeKey = amTypeKey;
     }
 
     @Override
