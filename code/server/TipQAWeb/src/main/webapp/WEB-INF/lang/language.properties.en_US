@@ -9943,3 +9943,4 @@ PRINT_ALL_APQ_RECORDS_IN_CURRENT_QUERY = Print All APQ Records in Current Query
 PRINT_SELECTED_APQ_RECORDS = Print Selected APQ Records
 INCLUDE_TASK_PLANNING = Include Task Planning
 BLANK_LINE_LIMIT_EXCEEDED = 0 through 7 are the only acceped values for any "Blank Lines" value. One or more entries are greater than 7. Please review and correct.
+APQ_REASSIGNED_TO = APQ record has been reassigned to
