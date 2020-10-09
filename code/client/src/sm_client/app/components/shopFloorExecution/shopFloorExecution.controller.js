@@ -1,4 +1,4 @@
-// LINT_TAG 3EF63A91F5FF72102FF0EBCEFDB158A0EC7E2DAC814CBBF723039030C16D8B59
+// LINT_TAG F7122413E7794D4B18D82153CB9D923D07EDC1565F2CCB277238DEF7814D4D33
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4223,10 +4223,18 @@ class ShopFloorExecutionController extends ComponentController {
             if (!this.objectIsEmpty(groupManagementInfo) && groupManagementInfo.allOpStepsForWo && groupManagementInfo.allOpStepsForWo.length > 0) {
                 let currentOpIdx = groupManagementInfo.allOpStepsForWo.findIndex(record => record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
                 nextIdx = 1 + currentOpIdx;
-                nextOp = groupManagementInfo.allOpStepsForWo;
+                nextOp = groupManagementInfo.allOpStepsForWo[nextIdx];
+                while (nextOp && nextOp.launchExternalType == 'P') {
+                    nextIdx++;
+                    nextOp = groupManagementInfo.allOpStepsForWo[nextIdx];
+                }
             } else {
                 nextIdx = 1 + this.domain.opGridResults.indexOf(currentOp.woOperationStepRecord);
                 nextOp = this.domain.opGridResults[nextIdx];
+                while (nextOp && nextOp.launchExternalType == 'P') {
+                    nextIdx++;
+                    nextOp = this.domain.opGridResults[nextIdx];
+                }
             }
             if (nextOp) {
                 params.nextOperation = nextOp.operationCode;
