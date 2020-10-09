@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 10/08/2020
+       date: 10/09/2020
    versions: 10.0.0.15
       issue: TWJ-783
        desc: Add new column ALLOW_REASSIGN_EMAIL_CC in Table APQ_PWADMIN
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o201008a';
+  filename := 'o201009a';
   res := update_begin_step(filename, '10.0.0.15');
   if res = 1 then
     Begin
