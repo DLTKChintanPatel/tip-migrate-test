@@ -1,5 +1,5 @@
 
-// LINT_TAG D87EC3313B9CD205E6930710B5B3A324F3B4298946573A8F00B7CC608D5E755F
+// LINT_TAG 9A73303743C14EAB6EC1FE4A1555AEF73F1DA407C65E6CA3B6AEF0EC9E903BBA
 'use strict';
 
 class Enums {
@@ -1446,6 +1446,10 @@ class Enums {
         this.APQ_TASK_CODE_GRID_CONTAINER = "apqTaskCodeGridContainer";
         this.APQ_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "apqTaskPlanTemplateUpperGridContainer";
         this.APQ_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "apqTaskPlanTemplateLowerGridContainer";
+
+        // APQ Action History
+        this.APQ_ACTION_HISTORY_GRID_CONTAINER = "apqActionHistoryGridContainer";
+        this.APQ_ACTION_HISTORY_GENERIC_NAME = "apqActionHistoryGenericName";
     }
 }
 

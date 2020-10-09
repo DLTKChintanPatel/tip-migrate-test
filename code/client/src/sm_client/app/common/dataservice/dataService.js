@@ -1,5 +1,5 @@
 
-// LINT_TAG 766C5F824824A4AE4DB85F7C07AAE2167C5CF63CA63EECBD2E8FDF542470FBA0
+// LINT_TAG 241CE808689E2B8CB3A0654B2223F144E7F20D140EAB59E8AB5007B871BAF90F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9317,6 +9317,10 @@ class DataService {
 
     reverseApqRecord(params) {
         return this.doPut('apq/reverseApqRecord', params);
+    }
+
+    getApqActionHistoryList(params) {
+        return this.doPut('apq/getApqActionHistoryList', params);
     }
 
     static factory($q, $http, restService) {
