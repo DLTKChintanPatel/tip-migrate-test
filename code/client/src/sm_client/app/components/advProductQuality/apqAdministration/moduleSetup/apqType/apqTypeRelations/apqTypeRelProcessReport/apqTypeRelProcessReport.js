@@ -1,4 +1,4 @@
-// LINT_TAG D52FAE11AB3A38F5AD73A80338ED653C7255172E569DF95970B3E25EC5CD4A75
+// LINT_TAG 30CAA5020EFAB3D9F17B52010484CB0CC6431A91D6F587338F49FF68FC4AEA47
 'use strict';
 
 import angular from 'angular';
@@ -21,7 +21,7 @@ let apqTypeRelProcessReport = angular.module('apqTypeRelProcessReport', [
         $urlRouterProvider.otherwise('/');
         $stateProvider
             .state('app.apqtype.apqtyperelations.apqtyperelprocessreport', {
-                "url":      '/apqtyperelProcessreport',
+                "url":      '/apqtyperelprocessreport',
                 "template": '<apqtyperelprocessreport></apqtyperelprocessreport>'
             });
     })
