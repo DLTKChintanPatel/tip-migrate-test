@@ -621,29 +621,36 @@ public class TrainingManagementController {
     }
 
     @RequestMapping(value = "/tm/skillsExpiration", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> getSkillsExpirationReport(@RequestBody TmSkillsReportRequestDTO request) {
-        ResponseEntity<byte[]> response = null;
+    public BaseDTO getSkillsExpirationReport(@RequestBody TmSkillsReportRequestDTO request) {
+        BaseDTO response = new BaseDTO();
         try {
             if(request != null && request.validate()) {
                 ReportResponseDTO attachment = trainingManagementReportService.generateSkillsExpirationReport(request);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+//                byte[] contents = attachment.getAttachment();
+//                HttpHeaders headers = new HttpHeaders();
+//                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+//                String filename = attachment.getFilename();
+//                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+//                        .filename(filename)
+//                        .build();
+//                headers.setContentDisposition(contentDisposition);
+//                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+//                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+//                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                if (attachment.getAttachment() == null) {
+                    response.setMessage("No Record Exist");
+                } else {
+                    response.setMessage("Record Exist. Pdf Generated");
+                }
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentDispositionFormData("", "");
-            byte[] contents = new byte[0];
-            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+//            HttpHeaders headers = new HttpHeaders();
+//            headers.setContentDispositionFormData("", "");
+//            byte[] contents = new byte[0];
+//            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            response.setMessage(ex.getMessage());
+
         }
         return response;
     }
