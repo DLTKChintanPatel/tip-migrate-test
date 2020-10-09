@@ -1,4 +1,4 @@
-// LINT_TAG D64E7E572A85143B52CF2F729262057C4D36FCD56EE98E2B691157F9A491286D
+// LINT_TAG F6E3031BFA233305EE662FBCEF6BEEBB63EF7229AE44ECC90AF65EB8D5E01A48
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1394,9 +1394,7 @@ class AdvProductQualityController extends ComponentController {
     }
 
     cancelReassignModal() {
-        if (this.getRecordLockedInCurrentSession() == this.domain.apqData.apqRecord.apqsn) {
-            this.unlockApq(this.domain.apqData.apqRecord.apqsn);
-        }
+        this.unlockApq(this.domain.apqData.apqRecord.apqsn);
     }
 }
 

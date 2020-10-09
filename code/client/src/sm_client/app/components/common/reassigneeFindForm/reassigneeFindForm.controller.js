@@ -1,4 +1,4 @@
-// LINT_TAG 94DDE5901A6E3527C9BA06BA85C08DBBBAB572A8EE48CC834A2E5E0BB5787479
+// LINT_TAG FACC3D2CD8C75243627F28E2870ED8FF2CE1DC62B999E06E4F11F16D889A907A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -941,10 +941,6 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
                 $('#commentSection').show();
             }
             break;
-        case "AM":
-        case "SI":
-        case "RI":
-        case "DM":
         case "APQ":
             if (thisScope.parentType.reasCmntPrmpt == 'T') {
                 $('#commentSection').show();
@@ -952,6 +948,10 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
                 $('#commentSection').hide();
             }
             break;
+        case "AM":
+        case "SI":
+        case "RI":
+        case "DM":
         case "MASS_CA_NC_COMM":
         case "DM_CATEGORY_APPROVALS_NOTIFICATION":
             $('#commentSection').hide();
