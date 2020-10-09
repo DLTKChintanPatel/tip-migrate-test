@@ -1,4 +1,4 @@
-// LINT_TAG 990B01E2969B3C7396C69D4DC3ED7102E4EEE6853C80AC2DA0F2F7714D78FF5C
+// LINT_TAG 89650D0938338ACED0FEEED17C5FE09702918342688CA0ED4E91EBAE28123F68
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -54,6 +54,8 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
 import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqActionHistoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqAdditionalInfoDTO;
 import com.tiptech.tipqaservices.dto.ApqApprovalsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqApprovalsCreateOrUpdateResponseDTO;
@@ -1393,4 +1395,9 @@ public class AdvProductQualityService extends BaseDAO {
         }
     }
 
+    public ApqActionHistoryListResponseDTO getApqActionHistoryList(ApqActionHistoryListRequestDTO request) {
+        ApqActionHistoryListResponseDTO response = new ApqActionHistoryListResponseDTO();
+        response.setApqAgingList(advProductQualityDAO.getApqActionHistoryList(request.getApqsn(), request.getBusinessUnit()));
+        return response;
+    }
 }

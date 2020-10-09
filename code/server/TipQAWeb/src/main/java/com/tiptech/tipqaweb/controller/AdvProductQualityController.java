@@ -1,4 +1,4 @@
-// LINT_TAG 5C8944EC4BD69DFEA1B2E9884B17016C4091B65CAF26BC9E2AC5CF666625FAF5
+// LINT_TAG AC63E2905C70DAE016D6C958E210F883F3E061D2E85809C282F40A543C11BFDB
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -18,6 +18,8 @@ import com.tiptech.tipqadatamodel.dto.SaveApqEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
 import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqActionHistoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqApprovalsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqApprovalsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqApprovalsListRequestDTO;
@@ -421,6 +423,21 @@ public class AdvProductQualityController {
         try {
             if (req != null && req.validate()) {
                 response = advProductQualityService.saveApqTaskPlans(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/getApqActionHistoryList", method = RequestMethod.PUT)
+    public ApqActionHistoryListResponseDTO getApqActionHistoryList(@RequestBody ApqActionHistoryListRequestDTO request) {
+        ApqActionHistoryListResponseDTO response = new ApqActionHistoryListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = advProductQualityService.getApqActionHistoryList(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

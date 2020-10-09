@@ -1,6 +1,7 @@
-// LINT_TAG 152D1D5E45CC5762273A3A5A42820F65709F84C4EC912A02049E80F2ED660DD4
+// LINT_TAG 2F8D78CA52AA68096E23F07A16D03C25DF7D500B92ED7998DA8D5FC55F3E43C5
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ApqAging;
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqRecordHist;
@@ -642,5 +643,14 @@ public class AdvProductQualityDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "presp", presp));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(ApqAppr.class, conditions);
+    }
+
+    public List<ApqAging> getApqActionHistoryList(long apqsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "actionDate"));
+        return queryList(ApqAging.class, conditions, orders);
     }
 }
