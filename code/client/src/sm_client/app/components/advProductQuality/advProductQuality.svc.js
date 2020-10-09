@@ -1,4 +1,4 @@
-// LINT_TAG A7E48D386ECE676E6A212993D9D9EA02B75913D7BF7030689339908F2A1DBD1E
+// LINT_TAG DE72EDCECF5E40DFBC8BA8492B7718DC03B5D65B04B02912E213FDA343EEF05A
 'use strict';
 
 class AdvProductQualityService {
@@ -78,6 +78,18 @@ class AdvProductQualityService {
 
     reverseApqRecord(params) {
         return this.dataService.reverseApqRecord(params).then(result => result.data);
+    }
+
+    getApqProcessReportTypeList( params ) {
+        return this.dataService.getApqProcessReportList(params).then(result => result.data);
+    }
+
+    getApqTypeToRptTypeRelList( params ) {
+        return this.dataService.getApqTypeToRptTypeRelList(params).then(result => result.data);
+    }
+
+    downloadProcessReport( params ) {
+        return this.dataService.downloadApqProcessReport(params);
     }
 
     static factory ( dataService ) {

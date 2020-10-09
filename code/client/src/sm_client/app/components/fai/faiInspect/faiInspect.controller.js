@@ -1,4 +1,4 @@
-// LINT_TAG 5035B8990D79D8F6C778D6BFF650555EFAE60F4C69E65880A940E0F343318707
+// LINT_TAG E101CA5843F5EDB84E75A1BA6BFBAD88749B806F20C2A48E3139561B3C6278B0
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -368,7 +368,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "mixedcasesearchableinput",
                 "displayLabelID":    "COMPLETED_BY",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -382,7 +382,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "date",
                 "displayLabelID":    "DATE_COMPLETED",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",

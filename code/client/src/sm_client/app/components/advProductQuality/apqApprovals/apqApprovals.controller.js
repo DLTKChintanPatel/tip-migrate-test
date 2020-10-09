@@ -1,4 +1,4 @@
-// LINT_TAG B6673564ACF6EBD1741D692857E5E41CDCE7C3DCDF478F452F7C0CC9CCE22A23
+// LINT_TAG A8A4CFBD56F5F46B13C55524F148BCD9AC0A9A7B15946B25DB8A37318CB97F55
 'use strict';
 
 import $log from 'hlog';
@@ -445,7 +445,6 @@ class ApqApprovalsController extends AdvProductQualityController {
             if (e.rowType != 'data') {
                 return;
             }
-            // TODO: Why we added myRow class
             e.rowElement.addClass('myRow').data('keyValue', e.key);
         };
         gridConfig.hoverStateEnabled = true;
