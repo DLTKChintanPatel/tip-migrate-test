@@ -1,5 +1,5 @@
 
-// LINT_TAG E04A4CBEBEB67E9BB8923C1E9A18F769516CF0C9D0AD969073AC650EDA2FA799
+// LINT_TAG 54CC0E8532B7B6C3962381668139E295B5A007BDD4E75893062DA150B68AD927
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9333,6 +9333,10 @@ class DataService {
 
     downloadApqProcessReport(params) {
         return this.doPut("apq/apqProcessReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    reassignApqRecord(params) {
+        return this.doPut('apq/reassignApqRecord', params);
     }
 
     static factory($q, $http, restService) {

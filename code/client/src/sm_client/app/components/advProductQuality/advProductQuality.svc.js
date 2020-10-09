@@ -1,4 +1,4 @@
-// LINT_TAG DE72EDCECF5E40DFBC8BA8492B7718DC03B5D65B04B02912E213FDA343EEF05A
+// LINT_TAG 70D7199F2A8F693977405487FB82247CFF2A5BAA61A4EB522E7CFA58B17A74DE
 'use strict';
 
 class AdvProductQualityService {
@@ -90,6 +90,10 @@ class AdvProductQualityService {
 
     downloadProcessReport( params ) {
         return this.dataService.downloadApqProcessReport(params);
+    }
+
+    reassignApqRecord(params) {
+        return this.dataService.reassignApqRecord(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

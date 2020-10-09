@@ -1,4 +1,4 @@
-// LINT_TAG E0F8B2896EC008F8535609262A921D76E5F1A0BC1C51E4EB5B9306B3C13A09E3
+// LINT_TAG F44086A38EBB438E732A92559619DA31C41D9A0DD9CEC8D7BBEDEF03F2504CEA
 'use strict';
 
 var parentScope = {};
@@ -33,7 +33,8 @@ class AdvProductQualityModuleController {
             "allowProcWp",
             "allowProcWcl",
             "allowSubscribeOwnLogin",
-            "allowSubscribeAllLogin"
+            "allowSubscribeAllLogin",
+            "allowReassignEmailCc"
         ];
     }
 
