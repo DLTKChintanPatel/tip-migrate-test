@@ -1,4 +1,4 @@
-// LINT_TAG A3D674CF7CD7CAF9462E251B3EF310BCD8C3095BB57B01A445AAB38E268B3242
+// LINT_TAG C2263AECA870974FF1402053E6E0F2DBFA296512B6EAA075E86D255B666FB70E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -968,7 +968,7 @@ class IpInspectResultController extends IpInspectController {
                 isValid = false;
             }
         }
-        
+
         if (toolNumberRequiredValid) {
             this.reqToolSatisfied(ipToolUsageData, critRequiredTools, specificCriteriaList);
             let unSatisfiedRequiredTools = critRequiredTools.filter(item => item.req_satisfied == false);
@@ -1146,6 +1146,8 @@ class IpInspectResultController extends IpInspectController {
                                 } else {
                                     this.inspectionCompletion();
                                 }
+                            } else {
+                                this.inspectionCompletion();
                             }
                         }
                     } else {
