@@ -1,4 +1,4 @@
-// LINT_TAG EE4FDF2CB9642042EB5D575E99981A319FF346C97584B000E1EC748567DE1A18
+// LINT_TAG 3F8706394D2A4CCFBD6719E8EF433FC96E3EA669952DF1B8D57FA34CB2DFAFE0
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -314,7 +314,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
                     } else {
-                        this.warningMessage = this.vari[0][message];
+                        this.warningMessage = this.getVariMessage(message);
                     }
                     angular.element('#warningMess').modal('show');
                 } else {
