@@ -1,4 +1,4 @@
-// LINT_TAG 3EF63A91F5FF72102FF0EBCEFDB158A0EC7E2DAC814CBBF723039030C16D8B59
+// LINT_TAG DEE11BE07C4BE8F6AE2543B8977FA1C2E55E233CDC57D14BABD9ED0DE15527A0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -392,10 +392,14 @@ class ShopFloorExecutionController extends ComponentController {
                 super.cleanup();
                 break;
             }
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             default:
-                super.cleanup();
                 break;
         }
+        return true;
     }
 
     hasViewOnlyAccess() {

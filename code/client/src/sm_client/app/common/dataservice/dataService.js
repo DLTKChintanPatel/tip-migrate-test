@@ -1,5 +1,5 @@
 
-// LINT_TAG E04A4CBEBEB67E9BB8923C1E9A18F769516CF0C9D0AD969073AC650EDA2FA799
+// LINT_TAG DA0E5CFA80D75C6ADBC05DC37C04CD98A84CE7BBA9C28CE0BF3FF0F5AF2D0E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -320,9 +320,9 @@ class DataService {
         });
     }
 
-    updateLoggedInUsers(api) {
+    updateLoggedInUsers(api, bypassTime) {
         // this.updateRequests(hideLoadPanel);
-        if (new Date().getTime() - this.lastUserActivityUpdated < this.userActivityCheckInterval) {
+        if ((new Date().getTime() - this.lastUserActivityUpdated < this.userActivityCheckInterval) && !bypassTime) {
             return;
         }
         if (this.getUser() == undefined) {

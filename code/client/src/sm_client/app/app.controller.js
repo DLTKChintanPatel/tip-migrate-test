@@ -1,4 +1,4 @@
-// LINT_TAG 5674E8C4076EFC5891CDF57A298BB3F2AC83FE6ADE2F1404B084AAC2F9333F79
+// LINT_TAG EF3D2B77B87831C273DF01569C4303718B7107216253216527C3145439EDE47B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -565,6 +565,7 @@ class AppController extends ComponentController {
             this.newBU = toBusinessUnit ? toBusinessUnit : this.newBU;
             if (this.newBU !== this.userData.businessUnit) {
                 let buObj = { "businessUnit": this.newBU };
+                this.dataService.deleteLoggedInUsers(this.userData.loginId, this.userData.businessUnit);
                 this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
                     console.log("NEW User Data", result.data);
                     if (result.data.message) {
@@ -587,6 +588,7 @@ class AppController extends ComponentController {
                         let isSamlUser =  this.userData.samlUser;
                         $log.info("isSAMLAuthentication :", isSamlUser);
                         $log.info("UserData Values1", this.userData);
+                        this.dataService.updateLoggedInUsers("ServiceCall", true);
 
                         if (isSamlUser) {
                             window.localStorage.setItem('ssoapproverlogin', true);
