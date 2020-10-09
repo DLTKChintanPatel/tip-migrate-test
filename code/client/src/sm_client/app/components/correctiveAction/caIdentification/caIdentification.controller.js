@@ -1,4 +1,4 @@
-// LINT_TAG 34AB89267FFB7F475A5163BC36F4628C4D6A90FB8677468CBEE1EF4545061778
+// LINT_TAG D390B1811FEE66BCAB2342D9BDCE4FA91CFF084037422CD55E9FACD9A8A7C54A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1513,6 +1513,7 @@ class CaIdentificationController extends CorrectiveActionController {
         } else if (this.caRecord) {
             this.caRecord.releaseNum = null;
         }
+        this.dataModified();
     }
 
     onSupplierChange() {

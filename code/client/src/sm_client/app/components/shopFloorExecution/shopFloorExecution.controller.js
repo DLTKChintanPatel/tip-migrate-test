@@ -1,4 +1,4 @@
-// LINT_TAG 80FE7A4C22B8726F42CF3BDDDBEB2B2A9D6D8BF7EC39864EE030912050B306D7
+// LINT_TAG 509FAD3E035C3600F080A5D1CB1FCBF856A66341E6B8425AD76E696C6CFA8266
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -530,7 +530,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         } else {
-            this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
+            return this.dataService.getSfeClockState().then(data => {
                 $log.info('getClockState: ', data);
                 if (data.data.message) {
                     self.warningMessage = data.data.message;
@@ -4030,13 +4030,15 @@ class ShopFloorExecutionController extends ComponentController {
                     woCloseVerificationMsgPromise = this.domain.messageDialogBoxService.show(data.data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 woCloseVerificationMsgPromise.then(modalCloseAction => {
-                    if (this.clockOnActive && data.data.isStepComplete == true) {
-                        if (this.userData.businessUnitObj.allowMultiTime != "T") {
-                            this.clockOff();
-                        } else {
-                            this.performMultiClock();
+                    this.getClockState().then(() => {
+                        if (this.clockOnActive && data.data.isStepComplete == true) {
+                            if (this.userData.businessUnitObj.allowMultiTime != "T") {
+                                this.clockOff();
+                            } else {
+                                this.performMultiClock();
+                            }
                         }
-                    }
+                    });
                 });
             }
         });

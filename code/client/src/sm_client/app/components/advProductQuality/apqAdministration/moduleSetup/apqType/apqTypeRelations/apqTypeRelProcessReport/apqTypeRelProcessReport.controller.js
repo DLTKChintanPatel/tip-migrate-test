@@ -1,4 +1,4 @@
-// LINT_TAG B499AF1016C3A4915827D49EEF5DAC42EA74C71F9FCF405C8F98698F930B9965
+// LINT_TAG DE8BB6C6F0EA54A08AD0809864E81BFFAB146F4E95AC8FEA755A0E4C4DE044B3
 'use strict';
 
 import $log from 'hlog';
@@ -56,15 +56,15 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
         this.gridConfig = this.getGridConfig();
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                "type":         this.domain.currentSelectedRecord.type,
+                "apqRptType":   this.domain.currentSelectedRecord.type,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.apqTypeRelProcessReportService.getApqTypeReportTypeRelList(params).then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.apqTypeProcessReportRelList != null) {
-                        this.gridData = data.apqTypeProcessReportRelList;
+                    if (data.apqTypeReportTypeRelList != null) {
+                        this.gridData = data.apqTypeReportTypeRelList;
                     } else {
                         this.gridData = [];
                     }
@@ -149,14 +149,13 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
             }
         };
 
-        let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             $.each( columns, function ( index, col ) {
                 if (col.dataField === 'apqRptType') {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.ProcessReportList
+                                "store": self.processReportList
                             };
                             return dataSourceConfiguration;
                         },
@@ -220,10 +219,10 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
 
     saveRelationChanges() {
         let params = {
-            "apqTypeProcessReportRelRecord": this.selectedRelation,
-            "businessUnit":                  this.userData.businessUnit
+            "apqTypeReportTypeRelRecord": this.selectedRelation,
+            "businessUnit":               this.userData.businessUnit
         };
-        if (params.apqTypeProcessReportRelRecord.apqRptType) {
+        if (params.apqTypeReportTypeRelRecord.apqRptType) {
             this.apqTypeRelProcessReportService.updateSaveApqReportTypeRelRecord(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -231,7 +230,9 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
-                        this.gridData[index] = data.apqTypeProcessReportRelRecord;
+                        this.gridData[index] = data.apqTypeReportTypeRelRecord;
+                    } else {
+                        this.gridData.push(data.apqTypeReportTypeRelRecord);
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
@@ -252,11 +253,10 @@ class ApqTypeRelProcessReportController extends ApqTypeController {
 
     deleteRelation() {
         let params = {
-            "type":         this.selectedRelation.apqType,
-            "apqRptType":   this.selectedRelation.apqRptType,
-            "businessUnit": this.selectedRelation.businessUnit
+            "apqTypeReportTypeRelRecord": this.selectedRelation,
+            "businessUnit":               this.selectedRelation.businessUnit
         };
-        this.apqTypeRelProcessReportService.deleteApqTypeProcessReportRelRecord(params).then(data => {
+        this.apqTypeRelProcessReportService.deleteApqTypeReportTypeRelRecord(params).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

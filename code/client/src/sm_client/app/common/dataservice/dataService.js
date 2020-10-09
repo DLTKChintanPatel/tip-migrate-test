@@ -1,5 +1,5 @@
 
-// LINT_TAG E485433938FBD64700552AF3599B839731FDDAF49207D5ADB574350144DE87EE
+// LINT_TAG 54CC0E8532B7B6C3962381668139E295B5A007BDD4E75893062DA150B68AD927
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -297,7 +297,7 @@ class DataService {
         this.updateRequests(hideLoadPanel);
         $.ajax({
             "type":     'PUT',
-            "async":    false,
+            "async":    true,
             "url":      url,
             "dataType": 'json',
             "headers":  {
@@ -9313,6 +9313,26 @@ class DataService {
 
     processToNextAPQStatus(params) {
         return this.doPut('apq/processToNextStatus', params);
+    }
+
+    reverseApqRecord(params) {
+        return this.doPut('apq/reverseApqRecord', params);
+    }
+
+    getApqActionHistoryList(params) {
+        return this.doPut('apq/getApqActionHistoryList', params);
+    }
+
+    getApqProcessReportTypeList(params) {
+        return this.doPut('apq/getApqProcessReportTypeList', params);
+    }
+
+    getApqTypeToRptTypeRelList(params) {
+        return this.doPut('apq/getApqTypeToRptTypeRelList', params);
+    }
+
+    downloadApqProcessReport(params) {
+        return this.doPut("apq/apqProcessReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
     reassignApqRecord(params) {

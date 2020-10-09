@@ -1,4 +1,4 @@
-// LINT_TAG A47734C51B2F733BA1ED021F4692A7F8B19EADBA582B63615379F126553A1894
+// LINT_TAG 94D72BA6B35640138B06EA642A1CC8753761D74E0EE7321DD1D95EAEA1A88704
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -228,7 +228,7 @@ class ApqListController extends AdvProductQualityController {
             } else if ( data ) {
                 this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf( source );
                 this.domain.selectedApqListRow = this.domain.currentGridResults[this.domain.currentApqRecordIndex];
-                this.domain.setApqData(data);
+                this.setApqDataInScreen(data);
                 this.navigateToIdentification();
             }
         } );

@@ -1,4 +1,4 @@
-// LINT_TAG 74549A440479DBD55D1354FE52E19066B8E590A1471C0AB4DF3F19DDDA5F806F
+// LINT_TAG A03C6798F7C06C47E1913522CA7CF530D947CA67A1A0505AD19C746CA40DAFF0
 'use strict';
 import $log from 'hlog';
 import QualitativeIndicatorController from '../qualitativeIndicator.controller';
@@ -18,6 +18,7 @@ class QualitativeIndicatorListController extends QualitativeIndicatorController 
         this.domain = qualitativeindicatordomain;
 
         this.gridListContainer = 'gridListContainer';
+        this.gridListGenericName = 'gridListGenericName';
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -36,6 +37,7 @@ class QualitativeIndicatorListController extends QualitativeIndicatorController 
     }
 
     updateGridRow() {
+        this.routingListGridData = this.domain.originalGridData;
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -48,8 +50,15 @@ class QualitativeIndicatorListController extends QualitativeIndicatorController 
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let dataGrid = e.component;
+            self.domain.originalGridData = dataGrid.getVisibleRows().map(row => row.data);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
@@ -63,8 +72,10 @@ class QualitativeIndicatorListController extends QualitativeIndicatorController 
                 }
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
@@ -76,6 +87,10 @@ class QualitativeIndicatorListController extends QualitativeIndicatorController 
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

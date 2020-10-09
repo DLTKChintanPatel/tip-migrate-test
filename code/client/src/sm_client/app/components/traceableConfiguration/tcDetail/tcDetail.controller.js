@@ -1,4 +1,4 @@
-// LINT_TAG F247F9DAF8A95345F837A8FD25BCAA16A75706DADA93CD253CE63EF87E14573E
+// LINT_TAG 3CCB7F4EC50BCDAFBA77A6EDA18E1733DD7152A8BF162C5D53C62FA3EC24DB6B
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4162,7 +4162,7 @@ class TcDetailController extends TraceableConfigurationController {
         editorConfig.readOnly = 'vm.isScreenViewOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.modifyTcRecord.upperLevelComments',
-            "readOnly": 'vm.isScreenViewOnly',
+            "readOnly": 'vm.isScreenViewOnly  || vm.domain.snPwadmin.allowModifyKeyDataConfig != "T"',
             "disabled": 'false'
         };
         return editorConfig;

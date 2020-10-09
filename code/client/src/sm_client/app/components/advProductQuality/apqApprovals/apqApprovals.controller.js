@@ -1,4 +1,4 @@
-// LINT_TAG C460BCDC89B5B04F85B5910356143BD7122A9854F35ADFB8D07145AC37EF85DB
+// LINT_TAG DE61B2065BEFBB85DF219AF4699FCA423C52B2AD48F14E91E3B864844CC9FDE3
 'use strict';
 
 import $log from 'hlog';
@@ -81,7 +81,6 @@ class ApqApprovalsController extends AdvProductQualityController {
 
     applyMenuItemAccess() {
         if (!this.apqRecord || this.apqRecord.apqStatus != "WA") {
-            this.domain.userHasEditAccess = false;
             this.isStatusViewOnly = true;
         }
     }
@@ -232,12 +231,12 @@ class ApqApprovalsController extends AdvProductQualityController {
     }
 
     getReassignTo() {
-        this.apqApprovalsGridData.forEach(item => {
+        let row = this.apqApprovalsGridData.find(item => {
             if (item.presp != this.selectedRowData.presp && !item.datetimeAppr) {
-                return item.presp;
+                return item;
             }
         });
-        return null;
+        return row ? row.presp : null;
     }
 
     changeApprovalOk() {
@@ -284,8 +283,9 @@ class ApqApprovalsController extends AdvProductQualityController {
 
     setApqRecordAndHeader(apqRecord) {
         this.domain.apqData.apqRecord = apqRecord;
+        this.updateSelectedListRow(apqRecord);
+        this.setApqDataInScreen(this.domain.apqData);
         this.apqRecord = apqRecord;
-        this.domain.setHeaderInfo(apqRecord);
     }
 
     markNotApplicable(yes) {
@@ -445,7 +445,6 @@ class ApqApprovalsController extends AdvProductQualityController {
             if (e.rowType != 'data') {
                 return;
             }
-            // TODO: Why we added myRow class
             e.rowElement.addClass('myRow').data('keyValue', e.key);
         };
         gridConfig.hoverStateEnabled = true;

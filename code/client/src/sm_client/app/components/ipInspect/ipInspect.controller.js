@@ -1,4 +1,4 @@
-// LINT_TAG B7C5F58877EEB4A54724A6E213BF96A92323D9631E67509D2B8DEEA394672CCA
+// LINT_TAG DE09FD3036DF75F52D51262704C6ABE7F7797974A0FAEA090FC255357B2D3CAD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -454,7 +454,7 @@ class IpInspectController extends ComponentController {
 
     loadCustomElementsCreate ( ) {
         let params = {
-            "moduleFk":     this.myType.ipTypePk,
+            "moduleFk":     this.myType.ipTypeKey,
             "moduleRev":    this.myType.typeRev,
             "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : "",
             "businessUnit": this.myType ? this.myType.businessUnit : "",
@@ -4041,7 +4041,7 @@ class IpInspectController extends ComponentController {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params = {
                 "enableDataCapture": true,
-                "moduleFk":          this.iptypeparamsdomain.selectedListRow.ipTypePk,
+                "moduleFk":          this.iptypeparamsdomain.selectedListRow.ipTypeKey,
                 "moduleRev":         this.iptypeparamsdomain.selectedListRow.typeRev,
                 "moduleName":        "IP",
                 "loginId":           this.userData.loginId,

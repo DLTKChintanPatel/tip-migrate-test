@@ -1,4 +1,4 @@
-// LINT_TAG 9B0AFBDF6511324FBE6284C4EC46C575E253E807E37FA419C490DDE2C8A204D5
+// LINT_TAG D685179C2C212A40AF368BF07BA7CCB6F8729CA1388E98B171090673869CEFC5
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -25,7 +25,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         // } else {
         //     this.domain.viewOnly = true;
         // }
-        this.domain.viewOnly = this.userData.menuAccessMap.SRfrmQualitativeIndicator467 != "E";
+        this.domain.viewOnly = this.userData.menuAccessMap.SRfrmQualitativeIndicator467.accessType != "E";
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
@@ -169,7 +169,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.originalGridData.splice(index, 1);
+                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
                 if (this.domain.originalGridData.length > 0) {
                     if (this.domain.currentRecordIndex == 0) {
                         this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
@@ -205,7 +205,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.originalGridData.splice(index, 1);
+                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
                 if (this.domain.originalGridData.length > 0) {
                     if (this.domain.currentRecordIndex == 0) {
                         this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];

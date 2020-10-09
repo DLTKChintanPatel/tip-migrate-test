@@ -1,4 +1,4 @@
-// LINT_TAG 47A22BD3B14FBB793BC4CC7A2F294928D1C899F029096C527D487D21964E0972
+// LINT_TAG 70D7199F2A8F693977405487FB82247CFF2A5BAA61A4EB522E7CFA58B17A74DE
 'use strict';
 
 class AdvProductQualityService {
@@ -74,6 +74,22 @@ class AdvProductQualityService {
 
     saveOrUpdateApqRecord(params) {
         return this.dataService.saveOrUpdateApqRecord(params).then(result => result.data);
+    }
+
+    reverseApqRecord(params) {
+        return this.dataService.reverseApqRecord(params).then(result => result.data);
+    }
+
+    getApqProcessReportTypeList( params ) {
+        return this.dataService.getApqProcessReportList(params).then(result => result.data);
+    }
+
+    getApqTypeToRptTypeRelList( params ) {
+        return this.dataService.getApqTypeToRptTypeRelList(params).then(result => result.data);
+    }
+
+    downloadProcessReport( params ) {
+        return this.dataService.downloadApqProcessReport(params);
     }
 
     reassignApqRecord(params) {

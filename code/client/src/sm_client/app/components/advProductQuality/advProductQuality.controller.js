@@ -1,4 +1,4 @@
-// LINT_TAG F6E3031BFA233305EE662FBCEF6BEEBB63EF7229AE44ECC90AF65EB8D5E01A48
+// LINT_TAG 1CE5EEB16032922F1C70A3000676EDCFD1F9FC744D293EE44A7D58BE2FD21D80
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -32,7 +32,7 @@ class AdvProductQualityController extends ComponentController {
         this.findFormLoaded = {};
         this.getApqAuxiliaryData();
         this.subscribeForRecordLockNotification();
-        this.nextTaskAfterCreateApqApprovalGroupInvoked = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
+        this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
     }
 
     doesUserHasEditMenuAccessOnScreen() {
@@ -272,8 +272,145 @@ class AdvProductQualityController extends ComponentController {
         }
     }
 
-    downloadReport() {
-        //ToDO
+    allowPrintReport() {
+        //ToDo
+        return true;
+    }
+
+    openReportModal() {
+        this.processReport = {
+            'reportOption':            'selectedCurApq',
+            'printRelatedAttachments': false,
+            'headerImage':             true,
+            'includeTaskPlanning':     true,
+        };
+        this.apqReportOptionChanged();
+        angular.element('#processReport').modal('show');
+    }
+
+    apqReportOptionChanged() {
+        console.log("ncReportOptionChanged");
+        this.reportTypeList = [];
+        if (this.processReport.reportOption == "listOfAllApq") {
+            this.reportTypeDisable = true;
+            this.printRelAttachDisable = true;
+            this.taskPlanningDisable = true;
+            this.processReport.includeTaskPlanning = false;
+            this.processReport.reportType = null;
+        } else {
+            this.reportTypeDisable = false;
+            this.printRelAttachDisable = false;
+            this.taskPlanningDisable = false;
+            this.processReport.includeTaskPlanning = true;
+            this.setApqTypeToApqProcessReportType();
+        }
+    }
+
+    setApqTypeToApqProcessReportType() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        if (this.domain.apqProcessReportTypeList == null || this.domain.apqProcessReportTypeList.length < 1) {
+            this.advProductQualityService.getApqProcessReportTypeList(params).then(data => {
+                console.log(data);
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let tempApqProcessTypeList = [];
+                    if (data.apqProcessReportList) {
+                        tempApqProcessTypeList = data.apqProcessReportList.sort((a, b) => a.apqRptTypeOrder - b.apqRptTypeOrder);
+                    }
+                    this.domain.apqProcessReportTypeList = tempApqProcessTypeList;
+                    if (this.domain.apqTypeToApqProcessReportList == null || this.domain.apqTypeToApqProcessReportList.length < 1) {
+                        this.advProductQualityService.getApqTypeToRptTypeRelList(params).then(data => {
+                            console.log(data);
+                            if (data.message) {
+                                let warningMessage = data.message;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.domain.apqTypeToApqProcessReportList = data.apqTypeToApqProcessReportList;
+                                this.filterReportSetup();
+                            }
+                        });
+                    }
+                }
+            });
+        } else {
+            this.filterReportSetup();
+        }
+    }
+
+    filterReportSetup() {
+        let selectedApqType = [];
+        if (this.processReport.reportOption == "selectedCurApq") {
+            selectedApqType.push(this.domain.apqData.apqType);
+        } else if (this.processReport.reportOption == "selectedApq") {
+            selectedApqType = this.domain.allSelectedApqListRows.map(item => item.apqType);
+        } else {
+            selectedApqType = this.domain.originalApqGridData.map(item => item.apqType);
+        }
+
+        let reportTypeRelList = this.domain.apqTypeToApqProcessReportList
+            .filter(item => selectedApqType.includes(item.apqType))
+            .map(item => item.apqRptType);
+
+        this.reportTypeList = this.domain.apqProcessReportTypeList.map(item => item.apqRptType);
+        if (reportTypeRelList != null && reportTypeRelList.length > 0) {
+            this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
+        }
+
+        if (this.reportTypeList != null && this.reportTypeList.length > 0
+            && (!this.processReport.reportType
+                 || (this.processReport.reportType
+                    && this.reportTypeList.indexOf(this.processReport.reportType) < 0)
+            )) {
+            this.processReport.reportType = this.reportTypeList[0];
+        }
+        this.apqProcessReportTypeChanged();
+    }
+
+    apqProcessReportTypeChanged() {
+        let processReportSetup = this.domain.apqProcessReportTypeList.find(item => item.apqRptType == this.processReport.reportType);
+        this.apqProcessReport = processReportSetup ? processReportSetup : {};
+    }
+
+    downloadReport (reportType) {
+        var params = this.prepParamsForReport();
+        this.advProductQualityService.downloadProcessReport(params).then(result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            angular.element('#processReport').modal('hide');
+        });
+    }
+
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "selectedCurApq") {
+            params.apqsnList = [];
+            if (this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn) {
+                params.apqsnList.push(this.domain.selectedApqListRow.apqsn);
+            }
+        } else if (this.processReport.reportOption == "selectedApq") {
+            let selectedRows = this.domain.allSelectedApqListRows;
+            params.apqsnList = selectedRows.map(item => item.apqsn);
+        } else if (!this.processReport || !this.processReport.reportOption) {
+            params.apqsn = this.apqsn;
+        } else {
+            params.apqsnList = this.domain.originalApqGridData.map(item => item.apqsn);
+        }
+        params.apqsn = this.apqsn;
+        return params;
     }
 
     navigateApqRecord ( indexMove ) {
@@ -1161,8 +1298,8 @@ class AdvProductQualityController extends ComponentController {
             if (data.validationFailed) {
                 this.handleProcessValidationErrors(data.message);
             } else if (data.approvalOrLoginIdRequired) {
-                this.nextTaskAfterCreateApqApprovalGroupInvoked = "PROCESS";
-                openPersonApprovalGroupModal(this, "APQ_APPROVAL", false, false);
+                this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
+                openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
             } else if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -1174,10 +1311,10 @@ class AdvProductQualityController extends ComponentController {
         });
     }
 
-    createApqApprovalGroup(approvalOrLoginId) {
-        if (this.nextTaskAfterCreateApqApprovalGroupInvoked == "PROCESS") {
+    approvalGroupFindFormGridClickOK(approvalOrLoginId) {
+        if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
             this.processToNextStatus(approvalOrLoginId);
-            this.nextTaskAfterCreateApqApprovalGroupInvoked = "";
+            this.nextTaskAfterApprovalGroupFindFormClickOk = "";
         }
     }
 
@@ -1253,7 +1390,7 @@ class AdvProductQualityController extends ComponentController {
 
         Object.keys(errors).forEach(key => {
             if (errors[key] == 'V' || errors[key] == 'N') {
-                if (this.lookUpUIElementById[key] && ignoreUiElements) {
+                if (!ignoreUiElements && this.lookUpUIElementById[key]) {
                     this.lookUpUIElementById[key].drawRedBorder = true;
                 }
                 invalidFields.push(key);
@@ -1340,6 +1477,127 @@ class AdvProductQualityController extends ComponentController {
             'riskAssessmentLevel':  'RISK_ASSESSMENT_LEVEL',
             'apqDocumentCompleted': 'APQP_DOCUMENT_COMPLETE'
         };
+    }
+
+    allowReverse() {
+        let row = this.domain.getApqRecord();
+        if (!row) {
+            return false;
+        }
+        if (this.domain.currentRecordLockedByOther) {
+            return false;
+        }
+        if (row.apqStatus === 'NEW' || row.apqStatus === 'VD') {
+            return false;
+        }
+        if ((this.domain.apqPwadmin.alwRvrsRvsCls !== 'T' || (this.domain.getApqType() && this.domain.getApqType().alwRvrsFromCls !== 'T')) && row.apqStatus === 'CLS') {
+            return false;
+        }
+        let tabList = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
+
+        if (this.domain.apqPwadmin.alwRvrsRvsOther === 'T' && row.apqStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
+            return true;
+        }
+        if (this.domain.apqPwadmin.alwRvrsRvsOther === 'T' && row.apqStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
+            return true;
+        }
+        if (this.domain.apqPwadmin.alwRvrsRvsOther === 'T' && row.apqStatus === 'WP'  && !this.checkCurrentPage(tabList)) {
+            return true;
+        }
+        if ( this.domain.apqPwadmin.alwRvrsRvsCls === 'T' && row.apqStatus === 'CLS' &&
+                !this.checkCurrentPage(tabList.splice(0, 2)) &&
+                this.domain.getApqType() && this.domain.getApqType().alwRvrsFromCls === 'T' ) {
+            return true;
+        }
+        return false;
+    }
+
+    checkCurrentPage(list) {
+        let response = false;
+        list.forEach(pageName => {
+            if (this.$state.current.name.includes(pageName)) {
+                response = true;
+            }
+        });
+        return response;
+    }
+
+    reverseClicked () {
+        if (this.isEditingRecord()) {
+            this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        this.documentReversalApqStatus = this.targetApqStatusForPage();
+        if (this.documentReversalApqStatus) {
+            this.documentReversalComment = "";
+            this.documentReversalAskComments = this.domain.getApqType() && this.domain.getApqType().rvrsCmntPrmpt === 'T';
+            angular.element('#documentReversalMess').modal('show');
+        }
+    }
+
+    documentReversalClickRestore () {
+        this.documentReversalComment = "";
+    }
+
+    documentReversalClickOk () {
+        if (this.domain.getApqType() && this.domain.getApqType().rvrsCmntPrmpt === 'T'
+                && this.domain.getApqType().forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
+            this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => {
+                    this.reverseCommentEditorInstance.focus();
+                }, 0);
+            });
+            return;
+        }
+        angular.element('#documentReversalMess').modal('hide');
+        this.reverseApqRecord();
+    }
+
+    getEditorConfigDocRev() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 300;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReversalComment',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        editorConfig.onInitialized = (e) => {
+            this.reverseCommentEditorInstance = e.component;
+        };
+        return editorConfig;
+    }
+
+    targetApqStatusForPage () {
+        if ( this.checkCurrentPage([ 'identification' ]) ) {
+            return 'NEW';
+        } else if ( this.checkCurrentPage([ 'processing' ]) ) {
+            return 'WP';
+        } else if ( this.checkCurrentPage([ 'approvals' ]) ) {
+            return 'WA';
+        } else if ( this.checkCurrentPage([ 'closure' ]) ) {
+            return 'WCL';
+        } else {
+            return null;
+        }
+    }
+
+    reverseApqRecord() {
+        let params = {
+            "apqsn":           this.domain.selectedApqListRow.apqsn,
+            "businessUnit":    this.domain.selectedApqListRow.businessUnit ? this.domain.selectedApqListRow.businessUnit : this.userData.businessUnit,
+            "reverseToStatus": this.documentReversalApqStatus,
+            "comments":        this.documentReversalComment,
+            "conditions":      this.getListQueryConditions()
+        };
+        this.advProductQualityService.reverseApqRecord(params).then( data => {
+            if ( data.message ) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.saveDataCompleted(data.apqData, data.apqListRow, false);
+                this.scope.$broadcast( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED );
+            }
+        } );
     }
 
     canReassign() {

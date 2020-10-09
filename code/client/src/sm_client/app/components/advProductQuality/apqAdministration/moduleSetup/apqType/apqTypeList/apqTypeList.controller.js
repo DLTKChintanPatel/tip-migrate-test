@@ -1,4 +1,4 @@
-// LINT_TAG A954FE58760AC0EA3FC39FE506A63A2E8EB1FA88AB42DD8614ACF7951FE001A1
+// LINT_TAG 5FE6FA2D31F4090D544837EF3D0C9E121E1D60C3E87C8A36C7032BEB87607C98
 'use strict';
 
 import ApqTypeController from '../apqType.controller';
@@ -13,6 +13,11 @@ class ApqTypeListController extends ApqTypeController {
         this.apqTypeListGridContainer = this.enums.APQ_TYPE_LIST_GRID_CONTAINER;
         this.apqTypeListGenericName = this.enums.APQ_TYPE_LIST_GRID_GENERIC_NAME;
         this.apqTypeListCurrentGridConfig = this.getApqTypeListCurrentGridConfig(this);
+
+        if (!this.$state.previousState.name.includes("app.codemaintenance.countrycode")) {
+            this.domain.clear();
+        }
+
         this.loadData();
         let self = this;
 

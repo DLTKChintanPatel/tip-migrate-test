@@ -1,4 +1,4 @@
-// LINT_TAG 474C4027929CC636051E237E2CBB298986575A66753D45DBED6685255DE6E78E
+// LINT_TAG 3170828EE9A979414F26A6658BC50447DE4A077357ECF3D7AA2F5EAD0D7BA1EF
 'use strict';
 
 import $log from 'hlog';
@@ -195,7 +195,7 @@ class ApqTypeController extends ComponentController {
     }
 
     convertDataForServer(item) {
-        this.domain.dataToConvert.forEach(x => item[x] = item[x] ? "T" : "F");
+        this.domain.dataToConvert.forEach(x => item[x] = (item[x] == 'T' || item[x] == true) ? "T" : "F");
     }
 
     cancelChanges() {

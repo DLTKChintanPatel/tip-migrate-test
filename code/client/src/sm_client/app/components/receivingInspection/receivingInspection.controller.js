@@ -1,4 +1,4 @@
-// LINT_TAG 85EAC17E0E77B59BB3C34559F06BBF191526CA64FE7598B101B2A6F5F5DC909
+// LINT_TAG DCB23ACB49376AB5A4F0655E06E606576C0E0C9250A2C8F87F3B343FEE3B297E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -242,7 +242,7 @@ class ReceivingInspectionController extends ComponentController {
     /**Load custom element in screen */
     loadCustomElements ( ) {
         let params = {
-            "moduleFk":     this.domain.riSetup.riSetupPk,
+            "moduleFk":     1,
             "moduleRev":    this.domain.riSetup.risetupSn,
             "moduleSn":     this.domain.riSetup.risetupSn,
             "businessUnit": this.userData.businessUnit,
@@ -251,7 +251,7 @@ class ReceivingInspectionController extends ComponentController {
         };
         // this.customDataCaptureView = [];
         this.domain.customElementData = {};
-        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+        if (params.moduleFk && params.moduleRev && params.moduleRev != 0) {
             return this.receivingInspectionService.getAllCustomElements(params).then(data => {
                 let message = data.message;
                 if (message) {
@@ -509,7 +509,7 @@ class ReceivingInspectionController extends ComponentController {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params = {
                 "enableDataCapture": true,
-                "moduleFk":          this.domain.riSetup.riSetupPk,
+                "moduleFk":          1,
                 "moduleRev":         this.domain.riSetup.risetupSn,
                 "moduleName":        "RI",
                 "loginId":           this.userData.loginId,

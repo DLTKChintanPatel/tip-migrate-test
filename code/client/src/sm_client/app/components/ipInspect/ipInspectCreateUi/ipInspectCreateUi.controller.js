@@ -1,4 +1,4 @@
-// LINT_TAG F198432A2CF7BB67C172B195CEDD4F8247D9E50A65EB7A32D8C6E5199F994A7A
+// LINT_TAG 678899C3455DF597FDBB9DC9652FEBBE47A7DD25E60CF82390233B2DF1672C58
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -741,7 +741,7 @@ class IpInspectCreateUiController extends IpInspectController {
     /**Load custom element in screen */
     loadCustomElements ( ) {
         let params = {
-            "moduleFk":     this.myType.ipTypePk,
+            "moduleFk":     this.myType.ipTypeKey,
             "moduleRev":    this.myType.typeRev,
             "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : "",
             "businessUnit": this.myType ? this.myType.businessUnit : "",

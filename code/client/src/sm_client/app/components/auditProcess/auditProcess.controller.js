@@ -1,4 +1,4 @@
-// LINT_TAG 9D40941395CBD8A86AAAB222B4F0F421078A1912F67CF62CF783BA898E67BD90
+// LINT_TAG 506133BD517C04A00E3A444DFFE062BFBDCF483B5641DF256EC8839F20A2C3F6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -922,7 +922,7 @@ class AuditProcessController extends ComponentController {
     loadCustomElements() {
         let auditType = this.domain.getAmType();
         let params = {
-            "moduleFk":     auditType.amTypePk,
+            "moduleFk":     auditType.amTypeKey,
             "moduleRev":    auditType.typeRev,
             "moduleSn":     this.domain.amRecord ? this.domain.amRecord.amsn : "",
             "businessUnit": this.domain.amRecord ? this.domain.amRecord.businessUnit : "",
@@ -1197,7 +1197,7 @@ class AuditProcessController extends ComponentController {
             let auditType = this.domain.getAmType();
             let params = {
                 "enableDataCapture": true,
-                "moduleFk":          auditType.amTypePk,
+                "moduleFk":          auditType.amTypeKey,
                 "moduleRev":         auditType.typeRev,
                 "moduleName":        "AM",
                 "loginId":           this.userData.loginId,
