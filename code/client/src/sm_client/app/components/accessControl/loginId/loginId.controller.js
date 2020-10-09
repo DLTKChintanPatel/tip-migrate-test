@@ -1,4 +1,4 @@
-// LINT_TAG C2274F8B92F254FD501E1CAD28B9FE33BF3F5723222D382F3EC275E1FE8A86D4
+// LINT_TAG 90408E80BB937992829049F39F1B222380BA5FA94F5AFA03416A4D9A66967741
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -730,6 +730,12 @@ class LoginIdController extends ComponentController {
             "chgPwNextLogin":          false,
             "loginIdToChangePassword": this.domain.currentSelectedLoginIdDetail.loginid
         };
+        if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+            this.modifyPassword.password = "**SSO Enabled**";
+            this.modifyPassword.ssoUser = true;
+        } else {
+            this.modifyPassword.ssoUser = false;
+        }
         angular.element("#modifyPassword").modal("show");
     }
 
