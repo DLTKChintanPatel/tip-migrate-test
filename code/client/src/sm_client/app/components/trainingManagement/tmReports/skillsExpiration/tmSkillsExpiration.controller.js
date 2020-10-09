@@ -1,4 +1,4 @@
-// LINT_TAG 512E10188A1E94CC506D4B197E41E0C95CADFEB955B22DDE366EDE18750CB26B
+// LINT_TAG DA7C6E81D26076A4464499AE543E96BE9C55450790E435C84EDC11042503F173
 'use strict';
 
 import TmReportsController from "../tmReports.controller";
@@ -91,11 +91,17 @@ class TmSkillsExpirationController extends TmReportsController {
         };
         this.dataService.getSkillsExpirationReport(params)
             .then(result => {
-                if (result.data.byteLength === 0) {
-                    this.warningMessage = this.vari[0].NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED;
+                if ( result.data.message ) {
+                    this.warningMessage = result.data.message;
                     angular.element('#warningSkillsExpirationReport').modal('show');
+                } else {
+                    if (result.data.byteLength === 0) {
+                        this.warningMessage = this.vari[0].NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED;
+                        angular.element('#warningSkillsExpirationReport').modal('show');
+                    } else {
+                        this.downloadReport(result);
+                    }
                 }
-                this.downloadReport(result);
             });
     }
 }

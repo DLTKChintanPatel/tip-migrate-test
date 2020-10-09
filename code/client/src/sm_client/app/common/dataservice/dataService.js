@@ -1,5 +1,5 @@
 
-// LINT_TAG DA0E5CFA80D75C6ADBC05DC37C04CD98A84CE7BBA9C28CE0BF3FF0F5AF2D0E8
+// LINT_TAG 16C86BDC40CF03EC4D06B509AE8B1E8DC01E183EC03F1802538EE71E533699B6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9104,7 +9104,7 @@ class DataService {
     }
 
     getSkillsExpirationReport(params) {
-        return this.doPut("tm/skillsExpiration", params, undefined, { "responseType": "arraybuffer" });
+        return this.doPut("tm/skillsExpiration", params);
     }
 
     getSkillLevelByPersonnelReport(params) {
@@ -9333,6 +9333,10 @@ class DataService {
 
     downloadApqProcessReport(params) {
         return this.doPut("apq/apqProcessReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    reassignApqRecord(params) {
+        return this.doPut('apq/reassignApqRecord', params);
     }
 
     static factory($q, $http, restService) {

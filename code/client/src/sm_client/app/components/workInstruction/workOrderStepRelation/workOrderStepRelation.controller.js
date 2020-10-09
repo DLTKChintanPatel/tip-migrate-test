@@ -1,4 +1,4 @@
-// LINT_TAG D268FD7334B8BE4CAF246D0B0D685E5D3798D9387074F9D188F58FA778BB0170
+// LINT_TAG 3E44EE59222F4D5294C07825C5C8FEFCD75478A34961BD4D0743754D6B5AB255
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -479,7 +479,7 @@ class WOOpStepRelController extends WorkInstructionController {
             angular.element('#generalRoutingOpWarningModal').modal('show');
         }
 
-        if (data.opControlInspection != "T" && data.launchExternalType != "N") {
+        if (data.opControlInspection != "T" && data.launchExternalType != "N" && data.launchExternalType != "P") {
             response = false;
             this.warningMessage = this.vari[0].OPERATION_CODE_NOT_INSPECTION;
             angular.element('#generalRoutingOpWarningModal').modal('show');
