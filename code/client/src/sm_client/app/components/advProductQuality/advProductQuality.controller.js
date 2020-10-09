@@ -1,4 +1,4 @@
-// LINT_TAG 91482222C91E3817B074271117034D1DAD38910A260AD7B975A7F5BBDCCDA6A2
+// LINT_TAG BC36E8BAEDFE93316E3C8E83E4B55B38DA96260C165284D146E0AFD11B539571
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -270,8 +270,145 @@ class AdvProductQualityController extends ComponentController {
         }
     }
 
-    downloadReport() {
-        //ToDO
+    allowPrintReport() {
+        //ToDo
+        return true;
+    }
+
+    openReportModal() {
+        this.processReport = {
+            'reportOption':            'selectedCurApq',
+            'printRelatedAttachments': false,
+            'headerImage':             true,
+            'includeTaskPlanning':     true,
+        };
+        this.apqReportOptionChanged();
+        angular.element('#processReport').modal('show');
+    }
+
+    apqReportOptionChanged() {
+        console.log("ncReportOptionChanged");
+        this.reportTypeList = [];
+        if (this.processReport.reportOption == "listOfAllApq") {
+            this.reportTypeDisable = true;
+            this.printRelAttachDisable = true;
+            this.taskPlanningDisable = true;
+            this.processReport.includeTaskPlanning = false;
+            this.processReport.reportType = null;
+        } else {
+            this.reportTypeDisable = false;
+            this.printRelAttachDisable = false;
+            this.taskPlanningDisable = false;
+            this.processReport.includeTaskPlanning = true;
+            this.setApqTypeToApqProcessReportType();
+        }
+    }
+
+    setApqTypeToApqProcessReportType() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        if (this.domain.apqProcessReportTypeList == null || this.domain.apqProcessReportTypeList.length < 1) {
+            this.advProductQualityService.getApqProcessReportTypeList(params).then(data => {
+                console.log(data);
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let tempApqProcessTypeList = [];
+                    if (data.apqProcessReportList) {
+                        tempApqProcessTypeList = data.apqProcessReportList.sort((a, b) => a.apqRptTypeOrder - b.apqRptTypeOrder);
+                    }
+                    this.domain.apqProcessReportTypeList = tempApqProcessTypeList;
+                    if (this.domain.apqTypeToApqProcessReportList == null || this.domain.apqTypeToApqProcessReportList.length < 1) {
+                        this.advProductQualityService.getApqTypeToRptTypeRelList(params).then(data => {
+                            console.log(data);
+                            if (data.message) {
+                                let warningMessage = data.message;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.domain.apqTypeToApqProcessReportList = data.apqTypeToApqProcessReportList;
+                                this.filterReportSetup();
+                            }
+                        });
+                    }
+                }
+            });
+        } else {
+            this.filterReportSetup();
+        }
+    }
+
+    filterReportSetup() {
+        let selectedApqType = [];
+        if (this.processReport.reportOption == "selectedCurApq") {
+            selectedApqType.push(this.domain.apqData.apqType);
+        } else if (this.processReport.reportOption == "selectedApq") {
+            selectedApqType = this.domain.allSelectedApqListRows.map(item => item.apqType);
+        } else {
+            selectedApqType = this.domain.originalApqGridData.map(item => item.apqType);
+        }
+
+        let reportTypeRelList = this.domain.apqTypeToApqProcessReportList
+            .filter(item => selectedApqType.includes(item.apqType))
+            .map(item => item.apqRptType);
+
+        this.reportTypeList = this.domain.apqProcessReportTypeList.map(item => item.apqRptType);
+        if (reportTypeRelList != null && reportTypeRelList.length > 0) {
+            this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
+        }
+
+        if (this.reportTypeList != null && this.reportTypeList.length > 0
+            && (!this.processReport.reportType
+                 || (this.processReport.reportType
+                    && this.reportTypeList.indexOf(this.processReport.reportType) < 0)
+            )) {
+            this.processReport.reportType = this.reportTypeList[0];
+        }
+        this.apqProcessReportTypeChanged();
+    }
+
+    apqProcessReportTypeChanged() {
+        let processReportSetup = this.domain.apqProcessReportTypeList.find(item => item.apqRptType == this.processReport.reportType);
+        this.apqProcessReport = processReportSetup ? processReportSetup : {};
+    }
+
+    downloadReport (reportType) {
+        var params = this.prepParamsForReport();
+        this.advProductQualityService.downloadProcessReport(params).then(result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            angular.element('#processReport').modal('hide');
+        });
+    }
+
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "selectedCurApq") {
+            params.apqsnList = [];
+            if (this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn) {
+                params.apqsnList.push(this.domain.selectedApqListRow.apqsn);
+            }
+        } else if (this.processReport.reportOption == "selectedApq") {
+            let selectedRows = this.domain.allSelectedApqListRows;
+            params.apqsnList = selectedRows.map(item => item.apqsn);
+        } else if (!this.processReport || !this.processReport.reportOption) {
+            params.apqsn = this.apqsn;
+        } else {
+            params.apqsnList = this.domain.originalApqGridData.map(item => item.apqsn);
+        }
+        params.apqsn = this.apqsn;
+        return params;
     }
 
     navigateApqRecord ( indexMove ) {

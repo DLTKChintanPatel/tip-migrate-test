@@ -1,5 +1,5 @@
 
-// LINT_TAG 241CE808689E2B8CB3A0654B2223F144E7F20D140EAB59E8AB5007B871BAF90F
+// LINT_TAG E04A4CBEBEB67E9BB8923C1E9A18F769516CF0C9D0AD969073AC650EDA2FA799
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9321,6 +9321,18 @@ class DataService {
 
     getApqActionHistoryList(params) {
         return this.doPut('apq/getApqActionHistoryList', params);
+    }
+
+    getApqProcessReportTypeList(params) {
+        return this.doPut('apq/getApqProcessReportTypeList', params);
+    }
+
+    getApqTypeToRptTypeRelList(params) {
+        return this.doPut('apq/getApqTypeToRptTypeRelList', params);
+    }
+
+    downloadApqProcessReport(params) {
+        return this.doPut("apq/apqProcessReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
