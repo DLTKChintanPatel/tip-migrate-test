@@ -143,7 +143,11 @@ public class IpTypeService {
         ipTypeExt.setTypeRev(ipType.getTypeRev());
         ipTypeExt.setTypeCode(ipType.getTypeCode());
         ipTypeExt.setBusinessUnit(ipType.getBusinessUnit());
-        ipTypeExt.setInvokeTraceabilityControlIp(ipType.getIpTypeExt().getInvokeTraceabilityControlIp());
+        if (ipType.getIpTypeExt() != null && ipType.getIpTypeExt().getInvokeTraceabilityControlIp() != null) {
+            ipTypeExt.setInvokeTraceabilityControlIp(ipType.getIpTypeExt().getInvokeTraceabilityControlIp());
+        } else {
+            ipTypeExt.setInvokeTraceabilityControlIp("P");
+        }
         return ipTypeExt;
     }
     
