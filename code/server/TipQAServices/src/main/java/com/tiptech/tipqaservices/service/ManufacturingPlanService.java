@@ -1,4 +1,4 @@
-// LINT_TAG 1B952B3B026E81E4B0F1FF15BC43D49CECFD97861E6735634FB23A1F6DFFFFDD
+// LINT_TAG 3EF85CEC7669D255D7924683C83F226FA5C92DE936480B407B6BA4B6AB1A1F45
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2228,7 +2228,7 @@ public class ManufacturingPlanService {
                                 gWorkOrderResponse.getRouteRev());
                          if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                             gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
-                                    .filter(element -> element.getPlanApprovalStatus().equals("NEW"))
+                                    .filter(element -> "NEW".equals(element.getPlanApprovalStatus()))
                                     .collect(Collectors.toList());
 
                             if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){

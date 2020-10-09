@@ -1,9 +1,13 @@
-// LINT_TAG 152D1D5E45CC5762273A3A5A42820F65709F84C4EC912A02049E80F2ED660DD4
+// LINT_TAG CF5D241969758B089A855D9CE75ED4BFD82D8587E8EE612DDE09A056B9C90E67
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ApqAging;
 import com.tiptech.tipqadatamodel.domain.ApqAppr;
+import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqRecordHist;
+import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
+import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
@@ -39,12 +43,12 @@ public class AdvProductQualityDAO extends BaseDAO {
     private SessionFactory sessionFactory;
 
     public List<ApqListResultDTO> getApqList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit) {
-        return getApqList(null, suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, 0);
+        return getApqList(null, suppliers, customer, businessUnit, buList, apqTypes, qOptions, limit, 0, null);
     }
 
     public List<ApqListResultDTO> getApqList(Session session, List<String> suppliers, String customer, String businessUnit,
                                              List<String> buList, List<String> apqTypes, QueryOptionsDTO qOptions, int limit,
-                                             long apqsn) {
+                                             long apqsn, List<Long> apqsnList) {
 
         List<ApqListResultDTO> response = new ArrayList<>();
         if(qOptions == null) {
@@ -100,7 +104,9 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("    APQ_RECORD.REVISION, \n");
             sql.append("    APQ_RECORD.WHO_MODIFIED, \n");
             sql.append("    APQ_RECORD.DATE_MODIFIED, \n");
-            sql.append("    APQ_RECORD.BUSINESS_UNIT \n");
+            sql.append("    APQ_RECORD.BUSINESS_UNIT, \n");
+            sql.append("    APQ_RECORD.DUE_DATE, \n");
+            sql.append("    APQ_RECORD.OWNER \n");
 
             // handle selection additions here
             // TODO: we are not handling custom data in query builder properly
@@ -131,7 +137,11 @@ public class AdvProductQualityDAO extends BaseDAO {
             if(getRecordWithOnlyApqsnCondition) {
                 sql.append(" AND (APQ_RECORD.APQSN = :apqsn) \n");
             } else {
-                sql.append(" AND (APQ_RECORD.APQ_TYPE IN (:apqTypes)) \n");
+                if(apqsnList == null){
+                    sql.append(" AND (APQ_RECORD.APQ_TYPE IN (:apqTypes)) \n");
+                }else{
+                    sql.append(" AND (APQ_RECORD.APQSN IN (:apqsnList)) \n");
+                }
                 if (!StringHelper.stringListHasSubstring(qOptions.getCriteria(), "APQ_RECORD.APQ_STATUS") &&
                         !StringHelper.stringListHasSubstring(qOptions.getCriteria(), "APQ_RECORD.APQNUMBER =")
                 ) {
@@ -175,11 +185,14 @@ public class AdvProductQualityDAO extends BaseDAO {
                     query.setParameter("customer", customer);
                 }
 
-                if (apqTypes.isEmpty()) {
-                    apqTypes.add("");
+                if(apqsnList == null){
+                    if(apqTypes.isEmpty()){
+                        apqTypes.add("");
+                    }
+                    query.setParameterList("apqTypes", apqTypes);
+                }else{
+                    query.setParameterList("apqsnList", apqsnList);
                 }
-
-                query.setParameterList("apqTypes", apqTypes);
 
                 Map<String, List> vars = qOptions.getLists();
                 for ( String key : vars.keySet() ) {
@@ -642,5 +655,64 @@ public class AdvProductQualityDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "presp", presp));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(ApqAppr.class, conditions);
+    }
+
+    public List<ApqAging> getApqActionHistoryList(long apqsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "actionDate"));
+        return queryList(ApqAging.class, conditions, orders);
+    }
+
+    public List<ApqTypeRptTypeRel> getApqTypeToRptTypeRelList(List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(ApqTypeRptTypeRel.class, conditions);
+    }
+
+    public ApqProcessReport getApqProcessReportRecordData(String apqRptType, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqRptType", apqRptType));
+        return querySingle(ApqProcessReport.class, conditions);
+    }
+
+    public List<ApqAppr> getApqApprovals(long apqsn, String busUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
+
+        List<ApqAppr> response = queryList(ApqAppr.class, conditions, orderConditions);
+
+        return response;
+    }
+
+    public List<ApqAging> getApqActionHistory(long apqsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "actionDate"));
+
+        List<ApqAging> actionHistory = queryList(ApqAging.class, conditions, orderConditions);
+
+        return actionHistory;
+    }
+
+    public List<ApqTaskPlan> getApqTaskPlansFromDb(String businessUnit, long apqsn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
+
+        List<ApqTaskPlan> taskPlanList = queryList(ApqTaskPlan.class, conditions);
+
+        return taskPlanList;
     }
 }

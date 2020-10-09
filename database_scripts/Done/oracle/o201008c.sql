@@ -29,7 +29,7 @@ BEGIN
 		-- ----------------------------------------------------------------------
 			   
 		BEGIN
-		  Execute Immediate 'ALTER TABLE IP_TYPE ADD AM_TYPE_KEY NUMBER(10,0) DEFAULT 0';
+		  Execute Immediate 'ALTER TABLE IP_TYPE ADD IP_TYPE_KEY NUMBER(10,0) DEFAULT 0';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;
