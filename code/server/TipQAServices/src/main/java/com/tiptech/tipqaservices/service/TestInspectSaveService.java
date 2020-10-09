@@ -1,4 +1,4 @@
-// LINT_TAG E5FE81D99F5FF355AC6DC74B297F6D190CB254AA44B74A5137A3BB3A830A3AC4
+// LINT_TAG C9352FC9A2BEFCFF9FA16F4418C7D3ABE83CF9AD5D243DC1EC0E36685111FF8C
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -27,13 +27,15 @@ import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
-import java.math.BigDecimal;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "TestInspectSaveService")
 @Scope("singleton")
@@ -260,9 +262,7 @@ public class TestInspectSaveService {
         snProcDTO.setDateCodeQuantity(requestDTO.getInspectionQty() != null ? requestDTO.getInspectionQty() : BigDecimal.ONE);  
 
         if (!isNull(requestDTO.getSelectedSerials())) {
-            requestDTO.getSelectedSerials().stream().forEach((serialNum) -> {
-                snProcDTO.getSerialnum().add(serialNum);
-            });
+            snProcDTO.getSerialnum().addAll(requestDTO.getSelectedSerials());
         }
         
         snProcDTO.setAccepted(false);

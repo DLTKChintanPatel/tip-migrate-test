@@ -1,4 +1,4 @@
-// LINT_TAG 33D3436FBBE403DD4BAE195C90087A0E6B7614846A7993A3D3C684AE68B0973E
+// LINT_TAG B0527648DDEF26EA15D7D2666B2A51ABBE95BE3C16F8E797E96BB84E92E3FA54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -64,6 +64,10 @@ public class SnProcRequestDTO extends BaseDTO {
     private Long transHistMtsn;
     private Date opdatetime;
 
+    public SnProcRequestDTO () {
+        this.serialnum = new ArrayList<>();
+    }
+
     public Date getOpdatetime() {
         return opdatetime;
     }
@@ -80,10 +84,6 @@ public class SnProcRequestDTO extends BaseDTO {
         this.labelPrinted = labelPrinted;
     }
     private String labelPrinted;
-    
-    public SnProcRequestDTO () {
-        this.serialnum = new ArrayList(); 
-    }
     
     public String getOperator() {
         return operator;
