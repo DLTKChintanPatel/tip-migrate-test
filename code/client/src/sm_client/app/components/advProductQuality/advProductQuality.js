@@ -1,4 +1,4 @@
-// LINT_TAG 3C009257CE11E619DB3004E89EB6BF071C9D27DA8AA99CAD691BC42051899F9
+// LINT_TAG E1E55D5DFFF2FBBB535E247A9259CA441B5C33FC7C08EE584BF3C245E945EFE4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,6 +18,7 @@ import apqProcessing from './apqProcessing/apqProcessing';
 import apqSubscription from './apqSubscription/apqSubscription';
 import apqApprovals from './apqApprovals/apqApprovals';
 import apqTaskPlan from './apqTaskPlan/apqTaskPlan';
+import apqActionHistory from './apqActionHistory/apqActionHistory';
 import ReassigneeFindForm from  '../common/reassigneeFindForm/reassigneeFindForm';
 
 let advProductQuality = angular.module('app.advproductquality', [
@@ -33,7 +34,8 @@ let advProductQuality = angular.module('app.advproductquality', [
     'apqsubscription',
     ReassigneeFindForm.name,
     apqApprovals.name,
-    apqTaskPlan.name
+    apqTaskPlan.name,
+    apqActionHistory.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

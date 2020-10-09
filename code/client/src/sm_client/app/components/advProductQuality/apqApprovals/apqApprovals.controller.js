@@ -1,4 +1,4 @@
-// LINT_TAG B6673564ACF6EBD1741D692857E5E41CDCE7C3DCDF478F452F7C0CC9CCE22A23
+// LINT_TAG 11D0419FD3E0ACD5D17A48993C7BB97D8E174FA6E7504DA8E90D44E1A6C2879D
 'use strict';
 
 import $log from 'hlog';
@@ -231,12 +231,12 @@ class ApqApprovalsController extends AdvProductQualityController {
     }
 
     getReassignTo() {
-        this.apqApprovalsGridData.forEach(item => {
+        let row = this.apqApprovalsGridData.find(item => {
             if (item.presp != this.selectedRowData.presp && !item.datetimeAppr) {
-                return item.presp;
+                return item;
             }
         });
-        return null;
+        return row ? row.presp : null;
     }
 
     changeApprovalOk() {
@@ -445,7 +445,6 @@ class ApqApprovalsController extends AdvProductQualityController {
             if (e.rowType != 'data') {
                 return;
             }
-            // TODO: Why we added myRow class
             e.rowElement.addClass('myRow').data('keyValue', e.key);
         };
         gridConfig.hoverStateEnabled = true;

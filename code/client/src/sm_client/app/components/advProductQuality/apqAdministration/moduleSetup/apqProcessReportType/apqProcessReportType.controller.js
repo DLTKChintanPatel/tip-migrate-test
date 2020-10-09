@@ -1,4 +1,4 @@
-// LINT_TAG CABA759D743F78C62F3D33ABB47225A878D83F370511D2F3CD53630E05B666B5
+// LINT_TAG 3E33FE8961C105C0638C0C89CF1E4CBE8D03DB42E83F5E0AB3796D88BA032293
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -184,29 +184,34 @@ class ApqProcessReportTypeController extends ComponentController {
     }
 
     saveChanges() {
-        this.convertDataForServer(this.domain.currentSelectedRecord);
-        let params = {
-            "apqProcessReportRecord": this.domain.currentSelectedRecord,
-            "businessUnit":           this.domain.currentSelectedRecord.businessUnit,
-            "isNew":                  this.domain.newRecord
-        };
-        if (!params.apqProcessReportRecord.apqRptType) {
-            this.showMessageBox("PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else if (params.apqProcessReportRecord.apqRptTypeOrder == null) {
-            this.showMessageBox("PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
+        let message = this.validateRecord();
+        if (message) {
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.apqProcessReportTypeService.updateSaveApqProcessReportRecord(params).then(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.currentSelectedRecordOriginalData = data.apqProcessReportRecord;
-                    this.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
-                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-                    this.updateApqProcessReportTypeGridData();
-                    this.clearFlags();
-                    this.scope.$broadcast("APQ_PROCESS_REPORT_TYPE_RECORD_CHANGED");
-                }
-            });
+            this.convertDataForServer(this.domain.currentSelectedRecord);
+            let params = {
+                "apqProcessReportRecord": this.domain.currentSelectedRecord,
+                "businessUnit":           this.domain.currentSelectedRecord.businessUnit,
+                "isNew":                  this.domain.newRecord
+            };
+            if (!params.apqProcessReportRecord.apqRptType) {
+                this.showMessageBox("PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (params.apqProcessReportRecord.apqRptTypeOrder == null) {
+                this.showMessageBox("PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.apqProcessReportTypeService.updateSaveApqProcessReportRecord(params).then(data => {
+                    if (data.message) {
+                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.currentSelectedRecordOriginalData = data.apqProcessReportRecord;
+                        this.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                        this.updateApqProcessReportTypeGridData();
+                        this.clearFlags();
+                        this.scope.$broadcast("APQ_PROCESS_REPORT_TYPE_RECORD_CHANGED");
+                    }
+                });
+            }
         }
     }
 
@@ -366,6 +371,15 @@ class ApqProcessReportTypeController extends ComponentController {
             }
         }
         return doLogout;
+    }
+
+    validateRecord() {
+        if (this.domain.currentSelectedRecord.dfltLinesHeader > 7
+            || this.domain.currentSelectedRecord.dfltLinesBody > 7
+            || this.domain.currentSelectedRecord.dfltLinesFooter > 7) {
+            return "BLANK_LINE_LIMIT_EXCEEDED";
+        }
+        return null;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CB0426DD625F4736AEEA80916AB7AB290D95D5C4F04F67F55C4BDEBF95CEBFC5
+// LINT_TAG C9C6388EEB3CEB672217FE50017AC4AF38DFBDC6E421B4DA76667DB3B13FDCAF
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -68,11 +68,8 @@ class GridViewController extends PurchasingDetailController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.scrolling = {
-            "mode":            "virtual",
-            "showScrollbar":   "always",
-            "useNative":       false,
-            "scrollByContent": true,
-            "scrollByThumb":   true
+            "mode":          "virtual",
+            "showScrollbar": "always"
         };
         gridConfig.focusedRowEnabled = true;
         gridConfig.selection.mode = this.selectMode;
@@ -80,14 +77,24 @@ class GridViewController extends PurchasingDetailController {
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
             $log.info('onContentReady');
-            superOnContentReady(e);
             let dataGrid = e.component;
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            if (sortOptions.length > 0) {
+                let opt = sortOptions[0];
+                if (opt) {
+                    if ((typeof opt.selector) == 'function') {
+                        dataGrid.getDataSource().sort(null);
+                    }
+                }
+            }
+            superOnContentReady(e);
 
             if (this.gridViewService.poLineList.length > 0) {
                 self.gridViewService.anyPurchaseOrders = true;
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                $log.info("sortOptions", sortOptions);
 
                 let keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 ) {
