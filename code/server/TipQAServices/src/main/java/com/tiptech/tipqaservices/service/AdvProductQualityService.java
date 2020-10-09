@@ -1,4 +1,4 @@
-// LINT_TAG 89650D0938338ACED0FEEED17C5FE09702918342688CA0ED4E91EBAE28123F68
+// LINT_TAG ED31F347039AAD24FA02894AA655778881C9DED8520C7DD3C2F2400B450B0C64
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
@@ -66,10 +67,10 @@ import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
-import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
-import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqReverseRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -572,7 +573,7 @@ public class AdvProductQualityService extends BaseDAO {
                 ? new QueryOptionsDTO()
                 : queryService.processQuery("APQ", conditions);
         List<ApqListResultDTO> apqResultList = advProductQualityDAO.getApqList(session, null, null,
-                businessUnit, businessUnitList, null, qOptions, 1, apqRecord.getApqsn());
+                businessUnit, businessUnitList, null, qOptions, 1, apqRecord.getApqsn(), null);
         ApqListResultDTO apqListRow = new ApqListResultDTO();
         if(apqResultList != null && !apqResultList.isEmpty()) {
             apqListRow = apqResultList.get(0);
@@ -1398,6 +1399,13 @@ public class AdvProductQualityService extends BaseDAO {
     public ApqActionHistoryListResponseDTO getApqActionHistoryList(ApqActionHistoryListRequestDTO request) {
         ApqActionHistoryListResponseDTO response = new ApqActionHistoryListResponseDTO();
         response.setApqAgingList(advProductQualityDAO.getApqActionHistoryList(request.getApqsn(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public ApqTypeToRptTypeRelListResponseDTO getApqTypeToRptTypeRelList(BaseRequestDTO req){
+        ApqTypeToRptTypeRelListResponseDTO response = new ApqTypeToRptTypeRelListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        response.setApqTypeToApqProcessReportList(advProductQualityDAO.getApqTypeToRptTypeRelList(businessUnits));
         return response;
     }
 }

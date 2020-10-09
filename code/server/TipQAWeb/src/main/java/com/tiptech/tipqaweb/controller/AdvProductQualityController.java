@@ -1,4 +1,4 @@
-// LINT_TAG AC63E2905C70DAE016D6C958E210F883F3E061D2E85809C282F40A543C11BFDB
+// LINT_TAG 1F26B2C8678645D85594449874454E0AE179752F9667CD59F38E1FA5518BE70
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -6,8 +6,10 @@ import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListForEscResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ApqTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqVoidRequestDTO;
@@ -35,11 +37,11 @@ import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqReverseRequestDTO;
-import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityReportService;
 import com.tiptech.tipqaservices.service.AdvProductQualityService;
@@ -68,10 +70,10 @@ public class AdvProductQualityController {
     private AdvProductQualityService advProductQualityService;
 
     @Autowired
-    ServletContext context;
+    private AdvProductQualityReportService advProductQualityReportService;
 
     @Autowired
-    private AdvProductQualityReportService advProductQualityReportService;
+    ServletContext context;
 
 
     @LoggableList
@@ -443,6 +445,50 @@ public class AdvProductQualityController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/getApqTypeToRptTypeRelList", method = RequestMethod.PUT)
+    public ApqTypeToRptTypeRelListResponseDTO getApqTypeToRptTypeRelList(@RequestBody BaseRequestDTO req) {
+        ApqTypeToRptTypeRelListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = advProductQualityService.getApqTypeToRptTypeRelList(req);
+            }
+        } catch (Exception e) {
+            response = new ApqTypeToRptTypeRelListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "apq/apqProcessReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadApqProcessReport(@RequestBody ApqReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null) {
+                ReportResponseDTO attachment = advProductQualityReportService.generateApqReportFromUI(req);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }
