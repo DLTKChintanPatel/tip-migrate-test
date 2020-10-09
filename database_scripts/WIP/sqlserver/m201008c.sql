@@ -28,7 +28,7 @@ Begin
 	set @ex = dbo.columnExists('SN_CUSTOM_DATA', 'ELEMENT_SPEC_INPUT_TYPE');
 	if @ex < 1
 	begin
-		ALTER TABLE IP_TYPE ADD IP_TYPE_KEY NUMERIC(10,0) NULL CONSTRAINT IP_TYPE_KEY_DEFAULT DEFAULT 0;
+		ALTER TABLE IP_TYPE ADD IP_TYPE_KEY NUMERIC(10,0) NULL DEFAULT 0 WITH VALUES;
 	end;
 	
 	-- ----------------------------------------------------------------------
@@ -37,4 +37,3 @@ Begin
   execute update_end_step @p_update_filename = @filename;
 end
 go
-
