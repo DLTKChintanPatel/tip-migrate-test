@@ -1,4 +1,4 @@
-// LINT_TAG E108878DA96B84ECC0DA39B1D404C624A6CE9CF25671041A4CACB977C478FD89
+// LINT_TAG 70A3BEAA92696FEDCC15DDFA28F62949D22B73F845B1C2DFE795252C4B821DBE
 
 package com.tiptech.tipqaservices.dto;
 
@@ -23,6 +23,13 @@ public class ReportRequestToWriteDTO {
     }
 
     public void setAttachmentList(List<AttachmentRequestDTO> attachmentList) {
+        this.attachmentList = attachmentList;
+    }
+
+    public ReportRequestToWriteDTO(){}
+
+    public ReportRequestToWriteDTO(ReportResponseDTO reportResponse, List <AttachmentRequestDTO> attachmentList){
+        this.reportResponse = reportResponse;
         this.attachmentList = attachmentList;
     }
 }

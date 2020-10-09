@@ -1,4 +1,4 @@
-// LINT_TAG 2CD40DC1A5C474FAA1C9A3E9DEBAA41E4062DFFC7865DFC136A2DDA3D2BDA8A3
+// LINT_TAG 1DD80B91FBE46D9FC53D368466E3A548D6BA8A4EF41D913110322DC08A079AAB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1016,7 +1016,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     workOrder.getRouteRev());
             if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                 gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
-                        .filter(element -> !element.getPlanApprovalStatus().equals("APPROVED"))
+                        .filter(element -> !"APPROVED".equals(element.getPlanApprovalStatus()))
                         .collect(Collectors.toList());
 
                 if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){

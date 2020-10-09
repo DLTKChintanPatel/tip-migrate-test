@@ -1,4 +1,4 @@
-// LINT_TAG E4BF9FC934AEA540BF3C2D5ED1A22EFA35EA16168056BB9FC2DF846D4CB1E099
+// LINT_TAG 7602CEE20D6C0FD33B41080077638CE7C634AD42BF752CAD057B55BBFDC8D129
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -887,7 +887,7 @@ public class UserService {
         AcIds acIds = businessUnitDAO.getAcIds(request.getLoginId());
         if(request.getPassword() == null || request.getNewpassword() == null || request.getConfirmpassword() == null) {
             strPwErrorMessage = "ALL_FIELDS_ARE_REQUIRED";
-        } else if(!validate(request.getLoginId(), request.getPassword(), acIds)) {
+        } else if(!request.getSsoUser() && !validate(request.getLoginId(), request.getPassword(), acIds)) {
             strPwErrorMessage = "INVALID_LOGINID_PASSWORD";
         }
 

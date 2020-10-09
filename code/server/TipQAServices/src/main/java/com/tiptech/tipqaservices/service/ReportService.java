@@ -1,4 +1,4 @@
-// LINT_TAG D9D4373D4F8B5D04A06CACF03E6F4AEA560E151E2CDF91965F5A3E8C577106E3
+// LINT_TAG B68C5D0992D9DC67E778D4DF837C4FB613B6B1D3D5A128C701FBF0D6F58F8FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,19 +7,25 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonFactory;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonToken;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.CustomReportFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutItemDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
+import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
@@ -49,13 +55,17 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
@@ -96,6 +106,9 @@ public class ReportService {
 
     @Autowired
     private MemoService memoService;
+
+    @Autowired
+    private UserInfo userInfo;
     
     @Autowired
     private ServletContext context;
@@ -489,9 +502,9 @@ public class ReportService {
                             }
                         }
 
-                        } else {
-                            throw new IOException("No write permission");
-                        }
+                    } else {
+                        throw new IOException("No write permission");
+                    }
                 }
                 ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
                 convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
@@ -744,5 +757,149 @@ public class ReportService {
         response.addAll(set);
 
         return response;
+    }
+
+    public List<DataSegmentForReportDTO> fillDataSegmentData(List<CustomElementDTO> customElements, List<CustomData> customElementsData, List <Long> attachmentList, String moduleName) throws SQLException {
+        ArrayList<DataSegmentForReportDTO> dataSegmentFieldsList = new ArrayList<>();
+        for (CustomElementDTO customElement : customElements) {
+            CustomData customElementData = customElementsData.stream().filter(element -> element.getElementId() == customElement.getElementId()).findFirst().orElse(null);
+            if (!isNull(customElementData)) {
+                dataSegmentFieldsList.addAll(getFormattedCustomDataByType(customElement, customElementData, attachmentList, moduleName));
+            }
+        }
+        return dataSegmentFieldsList;
+    }
+
+    public List<DataSegmentForReportDTO> getFormattedCustomDataByType(CustomElementDTO customElement, CustomData customElementData, List <Long> attachmentList, String moduleName) throws SQLException {
+        ArrayList<DataSegmentForReportDTO> dataSegmentFieldsList = new ArrayList<>();
+        DataSegmentForReportDTO dataSegmentForReport = new DataSegmentForReportDTO();
+        dataSegmentForReport.setFieldLabel(customElement.getLabel());
+        dataSegmentForReport.setAttachmentType(false);
+
+        switch (customElement.getElementType()) {
+            case "input":
+            case "checkbox":
+            case "dropdown":
+            case "radiogroup":
+                dataSegmentForReport.setFieldValue(customElementData.getTextValue());
+                dataSegmentFieldsList.add(dataSegmentForReport);
+                break;
+            case "textarea":
+                dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO(moduleName, "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
+                dataSegmentFieldsList.add(dataSegmentForReport);
+                break;
+            case "attachmentbarWithTextarea":
+                dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO(moduleName, "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
+                if (!isNull(customElementData.getAttachmentGrp()) && (customElementData.getAttachmentGrp() > 0)) {
+                    dataSegmentForReport.setAttachmentNames(getAttachmentFileNameList(customElementData.getAttachmentGrp(), customElementData.getBusinessUnit(), "A", "NC"));
+                    dataSegmentForReport.setAttachmentType(true);
+                    attachmentList.add(customElementData.getAttachmentGrp());
+                }
+                dataSegmentFieldsList.add(dataSegmentForReport);
+                break;
+            case "number":
+                if (!isNull(customElementData.getNumberValue())) {
+                    dataSegmentForReport.setFieldValue(customElementData.getNumberValue().toString());
+                }
+                dataSegmentFieldsList.add(dataSegmentForReport);
+                break;
+            case "date":
+            case "datetime":
+                if (!isNull(customElementData.getDateValue())) {
+                    dataSegmentForReport.setFieldValue(formatDateToString(customElementData.getDateValue()));
+                }
+                dataSegmentFieldsList.add(dataSegmentForReport);
+                break;
+            case "timeControlled":
+                dataSegmentFieldsList.add(dataSegmentForReport);
+                dataSegmentForReport = new DataSegmentForReportDTO(getLabelsForTimeControlledDataSegment("startTime"), formatDateToString(customElementData.getStartTime()));
+                dataSegmentFieldsList.add(dataSegmentForReport);
+                dataSegmentForReport = new DataSegmentForReportDTO(getLabelsForTimeControlledDataSegment("endTime"), formatDateToString(customElementData.getEndTime()));
+                dataSegmentFieldsList.add(dataSegmentForReport);
+                dataSegmentForReport = new DataSegmentForReportDTO(getLabelsForTimeControlledDataSegment("elaspedTime"),
+                        isNull(customElementData.getElapsedTime()) ? null : customElementData.getElapsedTime().toString());
+                dataSegmentFieldsList.add(dataSegmentForReport);
+                JsonFactory factory = new JsonFactory();
+                JsonParser parser  = null;
+                try {
+                    parser = factory.createParser(customElement.getAttributes());
+                    while(!parser.isClosed()){
+                        JsonToken jsonToken = parser.nextToken();
+
+                        if(JsonToken.FIELD_NAME.equals(jsonToken)){
+                            String fieldName = parser.getCurrentName();
+                            System.out.println(fieldName);
+                            jsonToken = parser.nextToken();
+                            if ("duration".equals(fieldName) || "minDuration".equals(fieldName) || "maxDuration".equals(fieldName)) {
+                                dataSegmentForReport = new DataSegmentForReportDTO(getLabelsForTimeControlledDataSegment(fieldName), parser.getValueAsString());
+                                dataSegmentFieldsList.add(dataSegmentForReport);
+                            }
+                        }
+                    }
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                break;
+            default:
+                break;
+
+        }
+        return dataSegmentFieldsList;
+    }
+
+    private String formatDateToString(Date date) {
+        if(date == null) {
+            return "";
+        }
+        return new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(date);
+    }
+
+    private String getLabelsForTimeControlledDataSegment(String fieldName){
+        switch(fieldName) {
+            case "startTime":
+                return "Start Time";
+            case "endTime":
+                return "End Time";
+            case "elaspedTime":
+                return "Elapsed Time(in Minutes)";
+            case "minDuration":
+                return "Minimum Duration";
+            case "maxDuration":
+                return "Maximum Duration";
+            case "duration":
+                return "Duration";
+            default:
+                return fieldName;
+        }
+    }
+
+    public BufferedImage getCompanyLogo() throws IOException {
+        BufferedImage image = null;
+        byte imageArray[] = userInfo.getReportHeaderImage();
+        if(imageArray != null){
+            InputStream companyLogoStream = new ByteArrayInputStream(imageArray);
+            image = ImageIO.read(companyLogoStream);
+        }
+        return image;
+    }
+
+    public String getBlankLines(long limit){
+        String response = "";
+        if(!isNull(limit)){
+            for(int i=0; i< limit; i++){
+                response += "<br>";
+            }
+        }
+        return response;
+    }
+
+    public String getTextForReport(Long mtsn, String businessUnit, boolean shouldPrint, String module, String rStatus){
+        String response = "";
+        mtsn = !isNull(mtsn) ? mtsn : 0;
+        if(shouldPrint){
+            response = StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO(module, rStatus,
+                    !isNull(mtsn) ? mtsn : 0), businessUnit, false).getMemoHtml());
+        }
+        return !isNull(response) ? response : "";
     }
 }

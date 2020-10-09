@@ -1,12 +1,19 @@
-// LINT_TAG 28C4B31165020CA136A605EA94597B62F63883D608468C08B7D32054E9932588
+// LINT_TAG C8BC1ECD1599C86E154746D8E25F88D1E63129FDE6B4C5CFF90A928353A97716
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
 import java.util.Date;
 
 
 public class ApqAging extends DomainBase {
     private Long apqsn;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date actionDate;
     private String beforeStat;
     private String afterStat;
@@ -14,6 +21,8 @@ public class ApqAging extends DomainBase {
     private String afterDept;
     private String actionBy;
     private String revision;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date prevActionDate;
     private Long delayMin;
     private Long agingMtsn;

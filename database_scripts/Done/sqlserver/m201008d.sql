@@ -5,7 +5,7 @@
        date: 10/08/2020
    versions: 10.0.0.15
       issue: TWJ-1841
-       desc: Populating AM_TYPE_KEY to give us a stable value across all versions of the AM_TYPE.
+       desc: Populating IP_TYPE_KEY to give us a stable value across all versions of the IP_TYPE.
 */
 
 DECLARE @filename varchar(10)
@@ -13,12 +13,12 @@ DECLARE @res int
 DECLARE @cnt int
 DECLARE @cht CURSOR;
 DECLARE @lastBu NVARCHAR(3);
-DECLARE @lastType NVARCHAR(2);
+DECLARE @lastType NVARCHAR(10);
 DECLARE @bu NVARCHAR(3);
-DECLARE @amtype NVARCHAR(2);
+DECLARE @iptype NVARCHAR(10);
 DECLARE @pk NUMERIC(10,0)
 
-select @filename = 'm201008b'
+select @filename = 'm201008d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
 if @res = 1
@@ -39,31 +39,31 @@ Begin
         set @lastType = '';
         
 		SET @cht = CURSOR FOR
-			select BUSINESS_UNIT, AUDIT_TYPE_CODE, AM_TYPE_PK FROM AM_TYPE ORDER BY BUSINESS_UNIT, AUDIT_TYPE_CODE
+			select BUSINESS_UNIT, TYPE_CODE, IP_TYPE_PK FROM IP_TYPE ORDER BY BUSINESS_UNIT, TYPE_CODE
 
 		OPEN @cht 
 			FETCH NEXT FROM @cht 
-			INTO @bu, @amtype, @pk
+			INTO @bu, @iptype, @pk
 			
 			WHILE @@FETCH_STATUS = 0
 			BEGIN
-                if @bu <> @lastBu OR @amtype <> @lastType 
+                if @bu <> @lastBu OR @iptype <> @lastType 
                 begin
                     set @cnt += 1;
                     set @lastBu = @bu;
-                    set @lastType = @amtype;
+                    set @lastType = @iptype;
                 end
                 
-                UPDATE AM_TYPE SET AM_TYPE_KEY = @cnt WHERE AM_TYPE_PK = @pk;
+                UPDATE IP_TYPE SET IP_TYPE_KEY = @cnt WHERE IP_TYPE_PK = @pk;
                 
 				FETCH NEXT FROM @cht 
-                INTO @bu, @amtype, @pk
+                INTO @bu, @iptype, @pk
 			END
 		CLOSE @cht ;
 		DEALLOCATE @cht;
         
         set @cnt += 1;
-        INSERT INTO Z_GLOBAL_ID VALUES ('AM_TYPE_KEY', @cnt);
+        INSERT INTO Z_GLOBAL_ID VALUES ('IP_TYPE_KEY', @cnt);
 	END
 
 	-- ----------------------------------------------------------------------

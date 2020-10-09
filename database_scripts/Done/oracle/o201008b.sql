@@ -13,7 +13,7 @@ DECLARE
   res NUMBER;
 
   lastBu varchar2(3 CHAR);
-  lastType varchar2(2 CHAR);
+  lastType varchar2(10 CHAR);
   cnt number(10);
   
   CURSOR CHT IS SELECT * FROM AM_TYPE ORDER BY BUSINESS_UNIT, AUDIT_TYPE_CODE FOR UPDATE OF AM_TYPE_KEY;

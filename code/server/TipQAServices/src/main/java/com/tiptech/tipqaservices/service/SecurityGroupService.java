@@ -1,4 +1,4 @@
-// LINT_TAG 84B6980122DC84D6B5712E765253DAF5411489A1FCB9E149437899DB8CA9FF4D
+// LINT_TAG 35C605CE96A766B8D1D19F1C106E8F591166F67E6FA90B8815D5B129DAB58785
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -270,7 +270,7 @@ public class SecurityGroupService {
         dmPwadmin.update(0, securityGroup, "T", businessUnit, "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "T", "T", "T");
         caPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
         //        tcmPwadmin.update(securityGroup, businessUnit, 3, 0, "F", "T", "T", "T");
-        apqPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T");
+        apqPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F");
     }
     
     private void createPwadminRecords(String securityGroup, String businessUnit) throws Exception {

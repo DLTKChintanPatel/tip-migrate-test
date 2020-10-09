@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="tmSkillLevelByPersonnelReport" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="ireport.zoom" value="8.954302432552389"/>
 	<property name="ireport.x" value="232"/>
@@ -17,7 +18,7 @@
 				<subreport>
 					<reportElement positionType="Float" x="0" y="50" width="555" height="25" isRemoveLineWhenBlank="true" uuid="cd365570-0569-4217-92d6-458076b39ae5"/>
 					<dataSourceExpression><![CDATA[$P{skillLevelByPersonnelDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["tmSkillLevelByPersonnelSubreport.jasper"]]></subreportExpression>
+					<subreportExpression><![CDATA["skillLevelByPersonnelSubReport.jasper"]]></subreportExpression>
 				</subreport>
 				<textField>
 					<reportElement x="0" y="20" width="50" height="20" uuid="affc3457-f31c-4e30-942c-b8038e3cb6f5"/>

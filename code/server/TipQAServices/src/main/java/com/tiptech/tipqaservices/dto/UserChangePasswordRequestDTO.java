@@ -1,4 +1,4 @@
-// LINT_TAG A48C2EC37C44AAA6B4000DADC1B4AE11DE804C01EE04C41BC90765157832594F
+// LINT_TAG 27BE66E1869B4B89021F50867C6DD1CB07993D5B9B1604DE30D79DCD364B242E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -13,6 +13,15 @@ public class UserChangePasswordRequestDTO extends BaseDTO implements Serializabl
     private String password;
     private String newpassword;
     private String confirmpassword;
+    private Boolean  ssoUser;
+
+    public Boolean getSsoUser() {
+        return ssoUser;
+    }
+
+    public void setSsoUser(Boolean ssoUser) {
+        this.ssoUser = ssoUser;
+    }
 
     public String getConfirmpassword() {
         return confirmpassword;
