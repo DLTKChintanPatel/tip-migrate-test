@@ -29,7 +29,10 @@ Begin
   set @ex = dbo.columnExists('APQ_PWADMIN', 'ALLOW_REASSIGN_EMAIL_CC');
 	if @ex < 1
 	begin
-		ALTER TABLE APQ_PWADMIN ADD ALLOW_REASSIGN_EMAIL_CC NVARCHAR(1) NOT NULL DEFAULT ('F');
+		ALTER TABLE APQ_PWADMIN 
+        ADD ALLOW_REASSIGN_EMAIL_CC NVARCHAR(1) NOT NULL 
+        CONSTRAINT D_APQ_PWADMIN_ALLOW_REASSIGN_EMAIL_CC
+        DEFAULT ('F');
 	end;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

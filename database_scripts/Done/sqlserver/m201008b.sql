@@ -11,12 +11,14 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
+DECLARE @ex int
 DECLARE @cht CURSOR;
 DECLARE @lastBu NVARCHAR(3);
 DECLARE @lastType NVARCHAR(10);
 DECLARE @bu NVARCHAR(3);
 DECLARE @amtype NVARCHAR(10);
-DECLARE @pk NUMERIC(10,0)
+DECLARE @pk NUMERIC(10,0);
+DECLARE @tkey NUMERIC(10,0);
 
 select @filename = 'm201008b'
 
@@ -34,36 +36,46 @@ Begin
 	-- ----------------------------------------------------------------------
 		  
 	BEGIN
-        set @cnt = 0;
+        set @cnt = (SELECT MAX(AM_TYPE_KEY) FROM AM_TYPE);
         set @lastBu = '';
         set @lastType = '';
         
 		SET @cht = CURSOR FOR
-			select BUSINESS_UNIT, AUDIT_TYPE_CODE, AM_TYPE_PK FROM AM_TYPE ORDER BY BUSINESS_UNIT, AUDIT_TYPE_CODE
+			select BUSINESS_UNIT, AUDIT_TYPE_CODE, COALESCE(AM_TYPE_KEY, 0), AM_TYPE_PK FROM AM_TYPE ORDER BY BUSINESS_UNIT, AUDIT_TYPE_CODE
 
 		OPEN @cht 
 			FETCH NEXT FROM @cht 
-			INTO @bu, @amtype, @pk
+			INTO @bu, @amtype, @tkey, @pk
 			
 			WHILE @@FETCH_STATUS = 0
 			BEGIN
                 if @bu <> @lastBu OR @amtype <> @lastType 
                 begin
-                    set @cnt += 1;
-                    set @lastBu = @bu;
-                    set @lastType = @amtype;
+                    if @tkey = 0
+                    begin
+                        set @cnt += 1;
+                        set @lastBu = @bu;
+                        set @lastType = @amtype;
+                        set @tkey = @cnt;
+                    end
                 end
                 
-                UPDATE AM_TYPE SET AM_TYPE_KEY = @cnt WHERE AM_TYPE_PK = @pk;
+                UPDATE AM_TYPE SET AM_TYPE_KEY = @tkey WHERE AM_TYPE_PK = @pk;
                 
 				FETCH NEXT FROM @cht 
-                INTO @bu, @amtype, @pk
+                INTO @bu, @amtype, @tkey, @pk
 			END
 		CLOSE @cht ;
 		DEALLOCATE @cht;
         
         set @cnt += 1;
-        INSERT INTO Z_GLOBAL_ID VALUES ('AM_TYPE_KEY', @cnt);
+        
+        select @ex = count(1) from Z_GLOBAL_ID where name = 'AM_TYPE_KEY';
+        if @ex < 1
+          INSERT INTO Z_GLOBAL_ID VALUES ('AM_TYPE_KEY', @cnt);
+        else 
+          UPDATE Z_GLOBAL_ID SET NEXT_ID = @cnt WHERE name = 'AM_TYPE_KEY';
+
 	END
 
 	-- ----------------------------------------------------------------------
