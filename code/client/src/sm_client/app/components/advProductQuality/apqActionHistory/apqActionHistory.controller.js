@@ -1,4 +1,4 @@
-// LINT_TAG 66BE473288E249FE0AF26638F422325954DDA38AB3FCEA47849F8C12C97F84D9
+// LINT_TAG 5B4A5EC4B5159A5466A7812D8C25AD5657627243B88C8E15FA75960DD815FF08
 'use strict';
 
 import GridController from '../../grid/grid.controller';
@@ -31,8 +31,8 @@ class ApqActionHistoryController extends AdvProductQualityController {
                 dataGrid.clearSelection();
             }
             let params = {
-                "apqsn":         this.apqRecord.apqsn,
-                "businessUnit":  this.userData.businessUnit
+                "apqsn":        this.apqRecord.apqsn,
+                "businessUnit": this.userData.businessUnit
             };
             this.apqActionHistoryService.getApqActionHistoryList(params).then(data => {
                 if (data.message) {
@@ -103,7 +103,7 @@ class ApqActionHistoryController extends AdvProductQualityController {
         }
     }
 
-    setActionHistoryAttachmentSetting(record) {
+    setActionHistoryAttachmentSetting(attachmentGrp) {
         this.commentsAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          "APQ",
