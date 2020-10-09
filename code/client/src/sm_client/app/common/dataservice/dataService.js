@@ -320,9 +320,9 @@ class DataService {
         });
     }
 
-    updateLoggedInUsers(api) {
+    updateLoggedInUsers(api, bypassTime) {
         // this.updateRequests(hideLoadPanel);
-        if (new Date().getTime() - this.lastUserActivityUpdated < this.userActivityCheckInterval) {
+        if ((new Date().getTime() - this.lastUserActivityUpdated < this.userActivityCheckInterval) && !bypassTime) {
             return;
         }
         if (this.getUser() == undefined) {

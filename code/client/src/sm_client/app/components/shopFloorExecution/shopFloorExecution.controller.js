@@ -392,10 +392,14 @@ class ShopFloorExecutionController extends ComponentController {
                 super.cleanup();
                 break;
             }
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             default:
-                super.cleanup();
                 break;
         }
+        return true;
     }
 
     hasViewOnlyAccess() {
@@ -4265,7 +4269,7 @@ class ShopFloorExecutionController extends ComponentController {
                 while (nextOp && nextOp.launchExternalType == 'P') {
                     nextIdx++;
                     nextOp = this.domain.opGridResults[nextIdx];
-                }
+            }
             }
             if (nextOp) {
                 params.nextOperation = nextOp.operationCode;
