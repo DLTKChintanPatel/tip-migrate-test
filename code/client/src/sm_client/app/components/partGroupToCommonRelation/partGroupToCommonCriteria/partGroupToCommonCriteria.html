@@ -9,7 +9,7 @@
                     ng-click="vm.addPartGroupCommonCrit()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.domain.currentSelectedPartGroupRecord || vm.relationDataEdited  || vm.isScreenReadOnly || vm.screenIsViewOnly)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.disableComCritRelDelete()"
                     ng-click="vm.openDeleteConfirmationModal()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>

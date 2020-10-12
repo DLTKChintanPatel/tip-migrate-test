@@ -6,8 +6,8 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import riskAssessmentLevelFormViewComponent from './caRiskAssessmentLevelFormView.component';
-import caRiskAssessmentLevelFormViewService from './caRiskAssessmentLevelFormView.svc';
+import riskAssessmentLevelFormViewComponent from './mdRiskAssessmentLevelFormView.component';
+import mdRiskAssessmentLevelFormViewService from './mdRiskAssessmentLevelFormView.svc';
 
 let riskAssessmentLevelFormView = angular.module('riskAssessmentLevelFormView', [
 	'ui.router','dx','ngSanitize','app.common'
@@ -16,15 +16,15 @@ let riskAssessmentLevelFormView = angular.module('riskAssessmentLevelFormView', 
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.cariskassessmentlevel.cariskassessmentlevelformview', {
-                url: '/cariskassessmentlevelformview',
+            .state('app.mdriskassessmentlevel.mdriskassessmentlevelformview', {
+                url: '/mdriskassessmentlevelformview',
                 params: {
                     redirectToState: null
                 },
-                template: '<cariskassessmentlevelformview></cariskassessmentlevelformview>'
+                template: '<mdriskassessmentlevelformview></mdriskassessmentlevelformview>'
             });
     })
-.directive('cariskassessmentlevelformview', riskAssessmentLevelFormViewComponent)
-.factory('caRiskAssessmentLevelFormViewService', caRiskAssessmentLevelFormViewService.factory);
+.directive('mdriskassessmentlevelformview', riskAssessmentLevelFormViewComponent)
+.factory('mdRiskAssessmentLevelFormViewService', mdRiskAssessmentLevelFormViewService.factory);
 
 export default riskAssessmentLevelFormView;

@@ -6,9 +6,9 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import Grid from '../../../../../grid/grid';
-import riskAssessmentLevelListComponent from './caRiskAssessmentLevelList.component';
-import caRiskAssessmentLevelListService from './caRiskAssessmentLevelList.svc';
+import Grid from '../../../grid/grid';
+import riskAssessmentLevelListComponent from './mdRiskAssessmentLevelList.component';
+import mdRiskAssessmentLevelListService from './mdRiskAssessmentLevelList.svc';
 
 let riskAssessmentLevelList = angular.module('riskAssessmentLevelList', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
@@ -17,12 +17,12 @@ let riskAssessmentLevelList = angular.module('riskAssessmentLevelList', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.cariskassessmentlevel.cariskassessmentlevellist', {
-                url: '/cariskassessmentlevellist',
-                template: '<cariskassessmentlevellist></cariskassessmentlevellist>'
+            .state('app.mdriskassessmentlevel.mdriskassessmentlevellist', {
+                url: '/mdriskassessmentlevellist',
+                template: '<mdriskassessmentlevellist></mdriskassessmentlevellist>'
             });
     })
-.directive('cariskassessmentlevellist', riskAssessmentLevelListComponent)
-.factory('caRiskAssessmentLevelListService', caRiskAssessmentLevelListService.factory);
+.directive('mdriskassessmentlevellist', riskAssessmentLevelListComponent)
+.factory('mdRiskAssessmentLevelListService', mdRiskAssessmentLevelListService.factory);
 
 export default riskAssessmentLevelList;

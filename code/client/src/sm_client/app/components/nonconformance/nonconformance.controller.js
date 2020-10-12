@@ -1,4 +1,4 @@
-// LINT_TAG 480EA64790E8253491E5AD061523BB5AA9863FE7996760DA6407986F21DE4DB8
+// LINT_TAG 6F2CC6F95AB322F754C9A466F18BCCB21869E8B205B3C5C3CCBEE0896AA1889A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,6 +35,8 @@ class NonconformanceController extends ComponentController {
         if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/traceableresult" || this.$state.previousState.url == "/dmparentdocument" || this.$state.previousState.url == "/assetrepairformview" ||  this.$state.previousState.url == "/traceableelementtransactionsformview") {
             this.savePreviousState();
         }
+        $log.info("$state: ", $state);
+        $log.info("$stateParams: ", $stateParams);
 
         this.getPwadmin();
         this.messageDialogBoxService = messageDialogBoxService;
@@ -922,6 +924,7 @@ class NonconformanceController extends ComponentController {
                             this.domain.setNcData(data1.data);
                             let ncData = this.domain.getNcData();
                             this.updateWithNcRecord(ncData.ncRecord);
+                            this.domain.isNcUpdating = false;
                             this.$state.go(this.$state.current.name, { "reverse": true }, { "reload": this.$state.current.name });
                             this.domain.setProcessEnabled();
                         }

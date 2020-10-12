@@ -1,20 +1,20 @@
 // LINT_TAG 7166281F01B42ECE1D253303A698707B620B35EE053C4D80E797EF4ABF507D7D
 'use strict';
 import $log from 'hlog';
-import CARiskAssessmentLevelController from '../caRiskAssessmentLevel.controller';
+import MDRiskAssessmentLevelController from '../mdRiskAssessmentLevel.controller';
 
-class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelController {
-    constructor(caRiskAssessmentLevelFormViewService, dataService, $state, cariskassessmentleveldomain, $stateParams, $q, $scope, $location, $compile, $timeout, cariskassessmentlevelservice, messageDialogBoxService) {
-        super('riskAssessmentLevelFormView', dataService, cariskassessmentleveldomain, caRiskAssessmentLevelFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
+class MDRiskAssessmentLevelFormViewController extends MDRiskAssessmentLevelController {
+    constructor(mdRiskAssessmentLevelFormViewService, dataService, $state, mdriskassessmentleveldomain, $stateParams, $q, $scope, $location, $compile, $timeout, mdriskassessmentlevelservice, messageDialogBoxService) {
+        super('riskAssessmentLevelFormView', dataService, mdriskassessmentleveldomain, mdRiskAssessmentLevelFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
         this.redirectToState = $stateParams.redirectToState;
         $log.info("redirectToState: ", this.redirectToState);
-        this.caRiskAssessmentLevelFormViewService = caRiskAssessmentLevelFormViewService;
+        this.mdRiskAssessmentLevelFormViewService = mdRiskAssessmentLevelFormViewService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.caRiskAssessmentLevelService = cariskassessmentlevelservice;
-        this.domain = cariskassessmentleveldomain;
+        this.mdRiskAssessmentLevelService = mdriskassessmentlevelservice;
+        this.domain = mdriskassessmentleveldomain;
         super.activate();
         this.relationDataEdited = false;
         this.relationNewRecord = false;
@@ -102,7 +102,7 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
     }
 
     saveRecord(record) {
-        let idx = this.domain.caRiskAssessmentLevelGridData.findIndex( function(elem) {
+        let idx = this.domain.mdRiskAssessmentLevelGridData.findIndex( function(elem) {
             return (elem.riskAssessmentLevel == record.riskAssessmentLevel && elem.businessUnit == record.businessUnit);
         });
         let done = false;
@@ -119,12 +119,12 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
                 delete updatedRecord.messageType;
                 this.isNew = false;
                 if (idx < 0) {
-                    this.domain.caRiskAssessmentLevelGridData.push(updatedRecord);
+                    this.domain.mdRiskAssessmentLevelGridData.push(updatedRecord);
                     this.domain.currentSelectedRecord = updatedRecord;
-                    this.domain.currentRecordIndex = this.domain.caRiskAssessmentLevelGridData.length - 1;
+                    this.domain.currentRecordIndex = this.domain.mdRiskAssessmentLevelGridData.length - 1;
                 } else {
                     this.domain.currentSelectedRecord = updatedRecord;
-                    this.domain.caRiskAssessmentLevelGridData.splice(idx, 1, updatedRecord);
+                    this.domain.mdRiskAssessmentLevelGridData.splice(idx, 1, updatedRecord);
                     this.domain.currentRecordIndex = idx;
                 }
             }
@@ -212,4 +212,4 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
     }
 }
 
-export default CARiskAssessmentLevelFormViewController;
+export default MDRiskAssessmentLevelFormViewController;

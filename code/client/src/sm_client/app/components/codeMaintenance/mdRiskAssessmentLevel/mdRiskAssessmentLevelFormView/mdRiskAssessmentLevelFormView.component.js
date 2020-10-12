@@ -1,7 +1,7 @@
 // LINT_TAG 9904E8E0AF1F44A4875309C74327275BC2D3DF76227BA6A52212EF55ECCD9504
 'use strict';
-import template from './caRiskAssessmentLevelFormView.html!text';
-import controller from './caRiskAssessmentLevelFormView.controller';
+import template from './mdRiskAssessmentLevelFormView.html!text';
+import controller from './mdRiskAssessmentLevelFormView.controller';
 
 let riskAssessmentLevelFormViewComponent = function(){
 	return {

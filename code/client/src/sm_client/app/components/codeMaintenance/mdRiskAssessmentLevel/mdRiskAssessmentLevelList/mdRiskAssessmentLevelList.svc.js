@@ -1,7 +1,7 @@
 // LINT_TAG 780DFB6E9D3D0352B9635B1A31A9905C3A6BD9B9232FF75677BDF137A5A9CE73
 'use strict';
 
-class caRiskAssessmentLevelListService {
+class mdRiskAssessmentLevelListService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
@@ -45,9 +45,9 @@ class caRiskAssessmentLevelListService {
     }
 
     static factory ( dataService ) {
-        return new caRiskAssessmentLevelListService( dataService );
+        return new mdRiskAssessmentLevelListService( dataService );
     }
 }
 
-caRiskAssessmentLevelListService.factory.$inject = [ 'dataService' ];
-export default caRiskAssessmentLevelListService;
+mdRiskAssessmentLevelListService.factory.$inject = [ 'dataService' ];
+export default mdRiskAssessmentLevelListService;
