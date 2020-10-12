@@ -4650,7 +4650,7 @@ public class NonconformanceService {
 //                        }
                     }
                     boolean initialGroupWasAdded = false;
-                    if(!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getGroupId()) && (req.getGroupId()).equals(req.getNcWhoResp())){
+                    if(!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getGroupId())){
                         NcAppr ncAppr = new NcAppr();
                         ncAppr.setNcsn(aNonconformance.getNcsn());
                         ncAppr.setPresp(req.getGroupId());
