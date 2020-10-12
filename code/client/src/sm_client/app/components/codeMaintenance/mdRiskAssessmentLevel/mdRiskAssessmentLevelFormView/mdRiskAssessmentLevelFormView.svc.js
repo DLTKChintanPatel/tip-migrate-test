@@ -1,13 +1,13 @@
 // LINT_TAG 7749634B35D686CD07E494FB73F8835131F43BAB1A7C2E14D3D7C6A121BFCF56
 'use strict';
 
-class caRiskAssessmentLevelFormViewService {
+class mdRiskAssessmentLevelFormViewService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
 
     static factory ( dataService ) {
-        return new caRiskAssessmentLevelFormViewService( dataService );
+        return new mdRiskAssessmentLevelFormViewService( dataService );
     }
 
     getListGridColumns ( lang, userData) {
@@ -58,5 +58,5 @@ class caRiskAssessmentLevelFormViewService {
     }
 }
 
-caRiskAssessmentLevelFormViewService.factory.$inject = [ 'dataService' ];
-export default caRiskAssessmentLevelFormViewService;
+mdRiskAssessmentLevelFormViewService.factory.$inject = [ 'dataService' ];
+export default mdRiskAssessmentLevelFormViewService;

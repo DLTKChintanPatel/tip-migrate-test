@@ -1,14 +1,12 @@
 // LINT_TAG 2DF2E77F1F99C7CBED648DA43286F6618EC24D906A9E63E9F8E535AD2CEC35ED
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../../../components.controller';
-import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../../grid/grid.controller';
+import ComponentController from '../../components.controller';
 
-class CARiskAssessmentLevelController extends ComponentController {
-    constructor ( name, dataService, cariskassessmentleveldomain, cariskassessmentlevelservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
+class MDRiskAssessmentLevelController extends ComponentController {
+    constructor ( name, dataService, mdriskassessmentleveldomain, mdriskassessmentlevelservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope, messageDialogBoxService );
-        this.domain = cariskassessmentleveldomain;
+        this.domain = mdriskassessmentleveldomain;
         this.Scope = $scope.vm;
         this.scope = $scope;
         this.$state = $state;
@@ -16,15 +14,15 @@ class CARiskAssessmentLevelController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.caRiskAssessmentLevelService = cariskassessmentlevelservice;
+        this.mdRiskAssessmentLevelService = mdriskassessmentlevelservice;
         this.vari = this.dataService.returnLanguage();
 
         this.domain.viewOnly = true;
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
-        if (this.userData.menuAccessMap.CAfrmGRiskAssessmentLevel168) {
-            if (this.userData.menuAccessMap.CAfrmGRiskAssessmentLevel168.accessType == "E") {
+        if (this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953) {
+            if (this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType == "E") {
                 this.domain.viewOnly = false;
                 this.domain.createNewDisable = false;
             }
@@ -39,7 +37,7 @@ class CARiskAssessmentLevelController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
         $scope.$on('tip:logout', (event) => {
-            $log.info("CARiskAssessmentLevelController tip:logout");
+            $log.info("MDRiskAssessmentLevelController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -61,7 +59,7 @@ class CARiskAssessmentLevelController extends ComponentController {
     }
 
     updateRecord(record, newStatus) {
-        let idx = this.domain.caRiskAssessmentLevelGridData.findIndex( function(elem) {
+        let idx = this.domain.mdRiskAssessmentLevelGridData.findIndex( function(elem) {
             return (elem.riskAssessmentLevel == record.riskAssessmentLevel && elem.businessUnit == record.businessUnit);
         });
 
@@ -75,10 +73,10 @@ class CARiskAssessmentLevelController extends ComponentController {
                 angular.element("#agWarningModal").modal("show");
             } else {
                 if ( idx >= 0 ) {
-                    this.domain.caRiskAssessmentLevelGridData.splice(idx, 1);
-                    if (this.domain.caRiskAssessmentLevelGridData.length > 0) {
+                    this.domain.mdRiskAssessmentLevelGridData.splice(idx, 1);
+                    if (this.domain.mdRiskAssessmentLevelGridData.length > 0) {
                         this.domain.currentRecordIndex = 0;
-                        this.setRecord(this.domain.caRiskAssessmentLevelGridData[0]);
+                        this.setRecord(this.domain.mdRiskAssessmentLevelGridData[0]);
                     } else {
                         this.domain.currentRecordIndex = -1;
                         this.domain.currentSelectedRecord = {};
@@ -99,8 +97,8 @@ class CARiskAssessmentLevelController extends ComponentController {
 
     createRecord() {
         $log.info("createRecord");
-        if (this.$state.current.name != 'app.cariskassessmentlevel.cariskassessmentlevelformview') {
-            this.$state.go('app.cariskassessmentlevel.cariskassessmentlevelformview', { "redirectToState": 'new' });
+        if (this.$state.current.name != 'app.mdriskassessmentlevel.mdriskassessmentlevelformview') {
+            this.$state.go('app.mdriskassessmentlevel.mdriskassessmentlevelformview', { "redirectToState": 'new' });
         } else {
             this.scope.$broadcast('CREATE_RECORD');
         }
@@ -171,4 +169,4 @@ class CARiskAssessmentLevelController extends ComponentController {
     }
 }
 
-export default CARiskAssessmentLevelController;
+export default MDRiskAssessmentLevelController;

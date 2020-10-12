@@ -1,22 +1,22 @@
 // LINT_TAG D1B6A4D55936ABA175F9982C224ABFD074DD1A05C7CF8A800C98659538C67729
 'use strict';
 import $log from 'hlog';
-import CARiskAssessmentLevelController from '../caRiskAssessmentLevel.controller';
-import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../../../grid/grid.controller';
+import MDRiskAssessmentLevelController from '../mdRiskAssessmentLevel.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
-class CARiskAssessmentLevelListController extends CARiskAssessmentLevelController {
-    constructor(caRiskAssessmentLevelListService, dataService, $state, cariskassessmentleveldomain, $stateParams, $q, $scope, $location, $timeout, cariskassessmentlevelservice) {
-        super('riskAssessmentLevelList', dataService, cariskassessmentleveldomain, caRiskAssessmentLevelListService, $state, $stateParams, $q, $scope, $timeout, $location);
+class MDRiskAssessmentLevelListController extends MDRiskAssessmentLevelController {
+    constructor(mdRiskAssessmentLevelListService, dataService, $state, mdriskassessmentleveldomain, $stateParams, $q, $scope, $location, $timeout, mdriskassessmentlevelservice) {
+        super('riskAssessmentLevelList', dataService, mdriskassessmentleveldomain, mdRiskAssessmentLevelListService, $state, $stateParams, $q, $scope, $timeout, $location);
         super.activate();
         this.parentScope = $scope.$parent.$parent.vm;
-        this.caRiskAssessmentLevelListService = caRiskAssessmentLevelListService;
-        this.caRiskAssessmentLevelService = cariskassessmentlevelservice;
-        this.domain = cariskassessmentleveldomain;
-        this.caRiskAssessmentLevelListGridContainer = this.enums.APPROVAL_GROUP_LIST_GRID_CONTAINER;
-        this.caRiskAssessmentLevelListGenericName = this.enums.APPROVAL_GROUP_LIST_GENERIC_NAME;
-        this.caRiskAssessmentLevelListGridCanEdit = false;
-        this.caRiskAssessmentLevelGridData = [];
+        this.mdRiskAssessmentLevelListService = mdRiskAssessmentLevelListService;
+        this.mdRiskAssessmentLevelService = mdriskassessmentlevelservice;
+        this.domain = mdriskassessmentleveldomain;
+        this.mdRiskAssessmentLevelListGridContainer = this.enums.APPROVAL_GROUP_LIST_GRID_CONTAINER;
+        this.mdRiskAssessmentLevelListGenericName = this.enums.APPROVAL_GROUP_LIST_GENERIC_NAME;
+        this.mdRiskAssessmentLevelListGridCanEdit = false;
+        this.mdRiskAssessmentLevelGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
@@ -46,23 +46,23 @@ class CARiskAssessmentLevelListController extends CARiskAssessmentLevelControlle
         });
 
         this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.caRiskAssessmentLevelGridData,
+            "store":    this.domain.mdRiskAssessmentLevelGridData,
             "paginate": false
         });
     }
 
     loadData() {
-        if (this.domain.caRiskAssessmentLevelGridData) {
-            this.caRiskAssessmentLevelGridData = this.domain.caRiskAssessmentLevelGridData;
+        if (this.domain.mdRiskAssessmentLevelGridData) {
+            this.mdRiskAssessmentLevelGridData = this.domain.mdRiskAssessmentLevelGridData;
         } else {
-            this.caRiskAssessmentLevelGridData = [];
+            this.mdRiskAssessmentLevelGridData = [];
         }
-        this.caRiskAssessmentLevelListGridConfig = this.listGetGridConfig(this);
+        this.mdRiskAssessmentLevelListGridConfig = this.listGetGridConfig(this);
     }
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.caRiskAssessmentLevelListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.mdRiskAssessmentLevelListService.getListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
             "mode": 'standard'
         };
@@ -71,9 +71,9 @@ class CARiskAssessmentLevelListController extends CARiskAssessmentLevelControlle
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.caRiskAssessmentLevelListGridContainer);
+            let dataGrid = getGridInstance(self.mdRiskAssessmentLevelListGridContainer);
 
-            if (this.domain.caRiskAssessmentLevelGridData.length > 0) {
+            if (this.domain.mdRiskAssessmentLevelGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -123,24 +123,24 @@ class CARiskAssessmentLevelListController extends CARiskAssessmentLevelControlle
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.$state.go("app.cariskassessmentlevel.cariskassessmentlevelformview");
+                this.$state.go("app.mdriskassessmentlevel.mdriskassessmentlevelformview");
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.caRiskAssessmentLevelListGridContainer, self.caRiskAssessmentLevelListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.mdRiskAssessmentLevelListGridContainer, self.mdRiskAssessmentLevelListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.caRiskAssessmentLevelListGridContainer, self.caRiskAssessmentLevelListGenericName, self.gridConfigList, self.vari[0]);
+            getToolBarConfig(e, self, self.mdRiskAssessmentLevelListGridContainer, self.mdRiskAssessmentLevelListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }
 
     changeSelectedRow() {
-        let dataGrid = getGridInstance(this.caRiskAssessmentLevelListGridContainer);
+        let dataGrid = getGridInstance(this.mdRiskAssessmentLevelListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
     }
 }
 
-export default CARiskAssessmentLevelListController;
+export default MDRiskAssessmentLevelListController;

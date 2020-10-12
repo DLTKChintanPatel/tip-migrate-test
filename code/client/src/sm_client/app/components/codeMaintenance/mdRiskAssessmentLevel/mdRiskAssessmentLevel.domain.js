@@ -3,7 +3,7 @@
 import $log from 'hlog';
 
 const AP = new WeakMap();
-class CARiskAssessmentLevelDomain {
+class MDRiskAssessmentLevelDomain {
     constructor () {
         AP.set( this, {} );
         this.mapSource = [];
@@ -14,7 +14,7 @@ class CARiskAssessmentLevelDomain {
         this.queryDataRow = {};
         this.saveCaCategoryDataGridData = [];
         this.activeQuery = true;
-        this.caRiskAssessmentLevelGridData = [];
+        this.mdRiskAssessmentLevelGridData = [];
     }
 
 
@@ -31,8 +31,8 @@ class CARiskAssessmentLevelDomain {
     }
 
     static factory () {
-        return new CARiskAssessmentLevelDomain();
+        return new MDRiskAssessmentLevelDomain();
     }
 }
 
-export default CARiskAssessmentLevelDomain;
+export default MDRiskAssessmentLevelDomain;
