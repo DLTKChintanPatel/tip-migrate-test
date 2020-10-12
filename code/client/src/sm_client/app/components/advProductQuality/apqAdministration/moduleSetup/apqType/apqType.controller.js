@@ -1,4 +1,4 @@
-// LINT_TAG 7DD888C2E0146D89D6A1BB90D86860350AE40EC83305C708447D1799CF1CFF04
+// LINT_TAG F12D3F6ABB57ED0A2541175004AD1AA8CB3D28BC8672FC87DBCB5EF5D40325A4
 'use strict';
 
 import $log from 'hlog';
@@ -341,18 +341,22 @@ class ApqTypeController extends ComponentController {
     }
 
     checkTemplateExist(field) {
+        let isFound = false;
         this.templateList.forEach((item) => {
-            if (item.description == this.domain.currentSelectedRecord.caTypeExt[field]) {
-                return;
+            if (item.description == this.domain.currentSelectedRecord[field]) {
+                isFound = true;
             }
         });
-        this.domain.currentSelectedRecord.caTypeExt[field] = "";
-        this.dataModified();
-        this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.timeout(() => {
-                $(`#${field}`).focus();
-            }, 0);
-        });
+
+        if (!isFound) {
+            this.domain.currentSelectedRecord[field] = "";
+            this.dataModified();
+            this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    $(`#${field}`).focus();
+                }, 0);
+            });
+        }
     }
 
     checkShouldPreventStateChange() {
