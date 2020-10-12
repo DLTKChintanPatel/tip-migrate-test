@@ -740,7 +740,7 @@ class ReassigneeFindFormController {
                 break;
             case "CH":
             case "CH_APPROVALS":
-                parentScope.reassignCh(this.newWhoResp, this.reassignComntText);
+                parentScope.reassignCh(this.newWhoResp, this.reassignComntText, this.ccLoginId);
                 break;
             case "CA":
                 parentScope.reassignCa(this.newWhoResp, this.reassignComntText, this.ccLoginId);
@@ -909,7 +909,7 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
     thisScope.clearFields();
-    if (fromModuleScreen == "NC" || fromModuleScreen == "CA" || fromModuleScreen == "APQ") {
+    if (fromModuleScreen == "NC" || fromModuleScreen == "CA" || fromModuleScreen == "APQ" || fromModuleScreen == "CH") {
         thisScope.showCCLoginFld = showCCLoginFld ? true : false;
     }
     thisScope.timeout(() => {
