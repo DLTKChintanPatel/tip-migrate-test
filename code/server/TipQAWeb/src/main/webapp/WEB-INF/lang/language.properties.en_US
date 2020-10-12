@@ -9944,3 +9944,7 @@ PRINT_SELECTED_APQ_RECORDS = Print Selected APQ Records
 INCLUDE_TASK_PLANNING = Include Task Planning
 BLANK_LINE_LIMIT_EXCEEDED = 0 through 7 are the only acceped values for any "Blank Lines" value. One or more entries are greater than 7. Please review and correct.
 APQ_REASSIGNED_TO = APQ record has been reassigned to
+DUPLICATE_APQ_TYPE_TO_TASK_PLAN_TEMP_REL = A duplicate APQ Type to Task Plan Template Relationship already exists. Please select a different relationship.
+APQ_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND = APQ Type to Task Plan Template Relationship not found.
+DUPLICATE_APQ_TYPE_TO_APPR_GROUP_REL = A duplicate APQ Type to Approval Group Relationship already exists. Please select a different relationship.
+APQ_TYPE_APPR_GROUP_REL_NOT_FOUND =  APQ Type to Approval Group Relationship not found.
