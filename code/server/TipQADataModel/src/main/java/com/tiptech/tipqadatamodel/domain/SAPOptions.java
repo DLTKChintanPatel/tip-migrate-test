@@ -1,4 +1,4 @@
-// LINT_TAG 4DEC7AFB79D51DD5B70F34549415F41E204F431117E92A0961F2B27E2F34EB01
+// LINT_TAG A6D97DFEF00BFDC486FE71A3DA9556E49061A8A82659289B6E0EF62EAA399994
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,4 +46,7 @@ public class SAPOptions {
 
     @JsonProperty("vendorOrganizationList")
     public List<VendorOrganizationList> vendorOrganizationLists;
+
+    @JsonProperty("companyCodes")
+    public String companyCodes;
 }

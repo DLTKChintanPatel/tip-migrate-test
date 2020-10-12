@@ -1,4 +1,4 @@
-// LINT_TAG 8B93620AC2588EFBB58B9B8AE68E9FDA8B2E4CF74D3540B4604499F6D1F8F902
+// LINT_TAG 5E4EB46C70F225C9811F1D525B3FC66EE8058C7BC1FF7350B108D24875C05842
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -15,6 +15,9 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.SAPOptions;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.domain.StgCustomer;
+import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
+import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
@@ -99,7 +102,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 agentUrl = "etcomcodeSet?";
                 break;
             case CUSTOMER:
-                agentUrl = "etmaraSet?$filter=changedOn eq '%lastRanDate%' "; ///todo Change when requirement is available
+                agentUrl = "etcustomermasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
                 break;
             case VENDOR:
                 agentUrl = "etvendormasterSet?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%po%' and Ekorg eq '%companyCode%' &$expand=etvendoraddressSet&";
@@ -311,48 +314,158 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-//    @Override
-//    Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId) throws Exception {
-//        Boolean response = false;
-//        List<AgentLogDTO> logs = new ArrayList<>();
-//        try {
-//            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
-//            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER");
-//            Date lastRan = hostDateObj.getDateModified();
-//            Date hostRecordDate = null;
-//            Date currentDate = lastRan;
-//            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.CUSTOMER);
-//            url = url.replace("%lastRanDate%", dateFormatter.format(lastRan));
-//            InterfaceRestService restService = getSAPRestService(agentInfo);
-//            try {
-//                //agentOption
-//                //checkPlant Cod
-//                JSONArray hostCustomer = getHostRecords(restService, url);
-//                for(Object customerObject : hostCustomer) {
-//                    StgCustomer stgCustomer = populateCustomerFromJSON((JSONObject) customerObject, agentInfo);
-//                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-//                            "Customer record: " + stgCustomer.getCustomerNumber(), logs);
-//                    hostRecordDate = stgCustomer.getHostLastImportDate();
-//                    response = stgCustomerDAO.saveCustomer(stgCustomer, true, logId, agentInfo, logs);
-//                    if (hostRecordDate.after(currentDate)) {
-//                        currentDate = hostRecordDate;
-//                    }
-//                }
-//            } finally {
-//                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-//            }
-//        } catch (Exception ex) {
-//            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-//            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-//                    "InterfaceSAPToTipQaDAO.processAgentCustomer Exception: " + ex.getMessage(), logs, stackTrace);
-//            logger.error("InterfaceSAPToTipQaDAO.processAgentCustomer Exception ", ex);
-//        } finally {
-//            agentLog.pushAgentLog(logs, true);
-//            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer");
-//        }
-//        return response;
-//    }
+    @Override
+    Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER");
+            SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
+            if(isNull(sapOptions.companyCodes) || sapOptions.companyCodes.isEmpty()){
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Customer agent Error: 'Agent Company Code' is null");
+                return false;
+            }
+            String[] companyCodeList = sapOptions.companyCodes.split(";");
+            Date lastRan = hostDateObj.getDateModified();
+            Date hostRecordDate = null;
+            Date currentDate = lastRan;
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.CUSTOMER);
+            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            InterfaceRestService restService = getSAPRestService(agentInfo);
+            try {
+                for(String companyCode : companyCodeList) {
+                    String url = originalUrl.replace("%companyCode%", companyCode);
+                    ArrayNode hostCustomer = getHostRecords(restService, url, agentInfo, logId, logs);
+                    for (JsonNode customer : hostCustomer) {
+                        StgCustomer stgCustomer = populateCustomerFromJSON(customer, agentInfo);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Customer record: " + stgCustomer.getCustomerNumber(), logs);
+                        response = stgCustomerDAO.saveCustomer(stgCustomer, true, logId, agentInfo, logs);
 
+                        JsonNode customerSite = customer.get("Customeraddr");
+                        response = processSubAgentCustomerSites(customerSite, agentInfo, logId, logs);
+
+                        JsonNode customerSiteContacts = customer.get("Customercnct");
+                        response = processSubAgentCustomerSiteContacts(customerSiteContacts, agentInfo, logId, logs, customerSite.get("Adrnr").asText());
+
+                        hostRecordDate = stgCustomer.getHostLastModifiedDate();
+                        if (hostRecordDate != null && hostRecordDate.after(currentDate)) { /// Todo When New field Erdat will be added remove null checking and take max betn Update and Insert.
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+            }
+        } catch (Exception ex) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceSAPToTipQaService.processAgentCustomer Exception: " + ex.getMessage(), logs, stackTrace);
+            logger.error("InterfaceSAPToTipQaService.processAgentCustomer Exception ", ex);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer");
+        }
+        return response;
+    }
+
+    private Boolean processSubAgentCustomerSites(JsonNode customerSitesObject, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        Boolean response = true;
+        try {
+            StgCustomerSites stgCustomerSites = populateCustomerSitesFromJSON( customerSitesObject, agentInfo);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Customer Sites record: " + stgCustomerSites.getCustomerNumber(), logs);
+            response = stgCustomerDAO.saveCustomerSites(stgCustomerSites, true, logId, agentInfo, logs);
+        } catch (Exception ex) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceSAPToTipQaService.processSubAgentCustomerSites Exception: " + stackTrace, logs);
+            throw ex;
+        }
+        return response;
+    }
+
+    private Boolean processSubAgentCustomerSiteContacts(JsonNode customerSiteContactsObject, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String hostAddress) throws Exception {
+        Boolean response = true;
+        try {
+            StgCustomerSiteContacts stgCustomerSitesContacts = populateCustomerSiteContactsFromJSON( customerSiteContactsObject, agentInfo, hostAddress);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Customer Sites record: " + stgCustomerSitesContacts.getCustomerNumber(), logs);
+            response = stgCustomerDAO.saveCustomerSiteContacts(stgCustomerSitesContacts, true, logId, agentInfo, logs);
+        } catch (Exception ex) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceSAPToTipQaService.processSubAgentCustomerSiteContacts Exception: " + stackTrace, logs);
+            throw ex;
+        }
+        return response;
+    }
+
+    private StgCustomer populateCustomerFromJSON(JsonNode customerObject , AgentInfoDTO agentInfo) {
+        StgCustomer stgCustomer = new StgCustomer();
+        stgCustomer.generateDefaultValues(agentInfo);
+        stgCustomer.setCustomerNumber(customerObject.get("Kunnr").asText());
+        stgCustomer.setCustomerName(customerObject.get("Name1").asText());
+        stgCustomer.setHostCustomerId(customerObject.get("Hostcustomerid").asText());
+        stgCustomer.setTransType(getTransType(customerObject.get("Loevm").asText()));
+        stgCustomer.setHostLastModifiedDate(parseDateFromJSON(customerObject.get("Updat").asText())); // Todo when Json is available it will be update to max value of two
+        stgCustomer.setHostLastImportDate(dateUtils.getCurrentDBDate());
+
+        return stgCustomer;
+    }
+
+    String getTransType(String currentTransType) {
+        if(isNullorEmpty(currentTransType)) {
+            return "A";
+        }
+        return "X".equals(currentTransType.toUpperCase()) ? "D" : "A";
+    }
+
+    private StgCustomerSites populateCustomerSitesFromJSON(JsonNode customerSiteObject, AgentInfoDTO agentInfo) {
+        StgCustomerSites stgCustomerSites = new StgCustomerSites();
+        stgCustomerSites.generateDefaultValues(agentInfo);
+        stgCustomerSites.setCustomerNumber(customerSiteObject.get("CustomerNumber").asText()); // ToDO Replace with "Kunner" when Json is updated.
+        stgCustomerSites.setHostAddressId(customerSiteObject.get("Adrnr").asText());
+        stgCustomerSites.setAddress1(customerSiteObject.get("Address1").asText());
+        stgCustomerSites.setAddress2(customerSiteObject.get("Address2").asText());
+        stgCustomerSites.setAddress3(customerSiteObject.get("Address3").asText());
+        stgCustomerSites.setAddress4(customerSiteObject.get("Address4").asText());
+        stgCustomerSites.setCity(customerSiteObject.get("Ort01").asText());
+        stgCustomerSites.setCounty(customerSiteObject.get("Regio").asText());
+        stgCustomerSites.setCountry(customerSiteObject.get("Land1").asText());
+        stgCustomerSites.setPostalCode(customerSiteObject.get("Pstlz").asText());
+        stgCustomerSites.setLocation(customerSiteObject.get("Location").asText());
+        stgCustomerSites.setPhoneNumber(customerSiteObject.get("PhoneNumber").asText());
+        stgCustomerSites.setFaxNumber(customerSiteObject.get("Fax").asText());
+        stgCustomerSites.setEmailAddress(customerSiteObject.get("SmtpAddr").asText());
+        stgCustomerSites.setInstitution(customerSiteObject.get("Institution").asText());
+        stgCustomerSites.setTransType(getTransType(customerSiteObject.get("Loevm").asText()));
+        stgCustomerSites.setUseForComplaintReport("F"); // Default Value.
+        stgCustomerSites.setAddress5(customerSiteObject.get("Address5").asText());
+        stgCustomerSites.setAddress6(customerSiteObject.get("Address6").asText());
+        stgCustomerSites.setCustomerName2(customerSiteObject.get("Name2").asText());
+
+        return stgCustomerSites;
+    }
+
+    private StgCustomerSiteContacts populateCustomerSiteContactsFromJSON(JsonNode customerSiteConObj, AgentInfoDTO agentInfo, String hostAddress) {
+        StgCustomerSiteContacts stgCustSiteContacts = new StgCustomerSiteContacts();
+        stgCustSiteContacts.generateDefaultValues(agentInfo);
+        stgCustSiteContacts.setCustomerNumber(customerSiteConObj.get("CustomerNumber").asText());
+        stgCustSiteContacts.setHostAddressId(hostAddress);
+        stgCustSiteContacts.setHostContactId(customerSiteConObj.get("Parnr").asText());
+        String lastName = customerSiteConObj.get("Name1").asText();
+        stgCustSiteContacts.setLastName(isNullorEmpty(lastName) ? " ": lastName);
+        stgCustSiteContacts.setFirstName(customerSiteConObj.get("Namev").asText());
+        stgCustSiteContacts.setPhoneNumber(customerSiteConObj.get("Telf1").asText());
+        stgCustSiteContacts.setFaxNumber(customerSiteConObj.get("Telfx").asText());
+        stgCustSiteContacts.setEmailAddress(customerSiteConObj.get("SmtpAddr").asText());
+        stgCustSiteContacts.setTransType(getTransType(customerSiteConObj.get("Loevm").asText()));
+
+        return stgCustSiteContacts;
+    }
 
     private StgVendor populateVendorFromJSON(JsonNode vendorObject, AgentInfoDTO agentInfo) {
         StgVendor stgVendor = new StgVendor();

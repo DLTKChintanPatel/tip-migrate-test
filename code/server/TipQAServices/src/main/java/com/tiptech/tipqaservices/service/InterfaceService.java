@@ -1,4 +1,4 @@
-// LINT_TAG C97E0864F53F7323902E0F063AFFF5F9964129084EB4A1FCA160C0C927A3B36A
+// LINT_TAG C238042D7D1D3CA4E1196FA9F747EE281227141EF4B97918251E5FA57BA6E41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -684,7 +684,7 @@ public class InterfaceService {
                 columnsSet2 = getAgentMaintenanceGridColumns(StgCustomerSites.class,"customerSites");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
-                if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                if(!EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType)) {
                     columnsSet3 = getAgentMaintenanceGridColumns(StgCustomerSiteContacts.class, "customerSiteContacts");
                     classes.add(columnsSet3);
                 }
@@ -2227,7 +2227,7 @@ public class InterfaceService {
                         customerSitesGridDataQueryDTO.setFilterOptions(customerChildTableFilterOptions);
                         List<StgCustomerSites> stgCustomerSitesData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(customerSitesGridDataQueryDTO);
                         gridResults.setStgCustomerSitesData(stgCustomerSitesData);
-                        if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                        if (!EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType)) {
                             AgentMaintenanceGridDataQueryDTO<StgCustomerSiteContacts> customerSitesContactsGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgCustomerSiteContacts.class, request, false);
                             customerSitesContactsGridDataQueryDTO.setHostMrpType(null);
                             customerSitesContactsGridDataQueryDTO.setFilterOptions(customerChildTableFilterOptions);
