@@ -1,4 +1,4 @@
-// LINT_TAG 9DA9211FC81481F9E7B98A9A775CA42E9F0804C1636E2814D722CADAB7974725
+// LINT_TAG D837B2517031AE35481AC300503B04BE3A05329F9CA62EC422C1CC2155426918
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -651,7 +651,6 @@ public class TrainingManagementController {
 
     @RequestMapping(value = "/tm/skillLevelByPersonnel", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getSkillsLevelByPersonnelReport(@RequestBody TmSkillsReportRequestDTO request) {
-        //ResponseEntity<byte[]> response = null;
         ResponseEntity<byte[]> response = null;
         try {
             if(request != null && request.validate()) {
