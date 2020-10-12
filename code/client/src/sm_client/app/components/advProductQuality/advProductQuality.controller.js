@@ -1,4 +1,4 @@
-// LINT_TAG 59E3C27116583572BDDCEC081ED3505D45406C6BB9495E20A92D08DBD0183A8
+// LINT_TAG A6559B78949A509996BF92032F595D22923BCD3EF123E785A92B143A7B07F889
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1147,7 +1147,7 @@ class AdvProductQualityController extends ComponentController {
                     this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
                 });
         } else {
-            Promise.resolve(false);
+            return Promise.resolve(false);
         }
     }
 
