@@ -6,8 +6,8 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import riskAssessmentLevelQueryComponent from './caRiskAssessmentLevelQuery.component';
-import caRiskAssessmentLevelQueryService from './caRiskAssessmentLevelQuery.svc';
+import riskAssessmentLevelQueryComponent from './mdRiskAssessmentLevelQuery.component';
+import mdRiskAssessmentLevelQueryService from './mdRiskAssessmentLevelQuery.svc';
 
 let riskAssessmentLevelQuery = angular.module('riskAssessmentLevelQuery', [
 	'ui.router','dx','ngSanitize','app.common'
@@ -16,12 +16,12 @@ let riskAssessmentLevelQuery = angular.module('riskAssessmentLevelQuery', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.cariskassessmentlevel.cariskassessmentlevelquery', {
-                url: '/cariskassessmentlevelquery',
-                template: '<cariskassessmentlevelquery></cariskassessmentlevelquery>'
+            .state('app.mdriskassessmentlevel.mdriskassessmentlevelquery', {
+                url: '/mdriskassessmentlevelquery',
+                template: '<mdriskassessmentlevelquery></mdriskassessmentlevelquery>'
             });
     })
-.directive('cariskassessmentlevelquery', riskAssessmentLevelQueryComponent)
-.factory('caRiskAssessmentLevelQueryService', caRiskAssessmentLevelQueryService.factory);
+.directive('mdriskassessmentlevelquery', riskAssessmentLevelQueryComponent)
+.factory('mdRiskAssessmentLevelQueryService', mdRiskAssessmentLevelQueryService.factory);
 
 export default riskAssessmentLevelQuery;

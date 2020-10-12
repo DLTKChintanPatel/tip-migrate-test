@@ -1,4 +1,4 @@
-// LINT_TAG EF3D2B77B87831C273DF01569C4303718B7107216253216527C3145439EDE47B
+// LINT_TAG 4D387A330EE52230327F60055D8AD2C95239B76A50A8438495C0976488DBD088
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3719,11 +3719,11 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168 ? this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('CAfrmGRiskAssessmentLevel168'),
+                                        "isVisible":  this.userCanViewPage('MDfrmGRiskAssessmentLevel953'),
                                         "name":       lang.RISK_ASSESSMENT_LEVEL,
-                                        "url":        "app.cariskassessmentlevel.cariskassessmentlevelquery",
-                                        "parentName": "app.cariskassessmentlevel",
-                                        "accessType": this.userData && this.userData.menuAccessMap.CAfrmGRiskAssessmentLevel168 ? this.userData.menuAccessMap.CAfrmGRiskAssessmentLevel168.accessType : "N"
+                                        "url":        "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
+                                        "parentName": "app.mdriskassessmentlevel",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953 ? this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType : "N"
                                     }
                                 ]
                             },
