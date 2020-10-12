@@ -414,6 +414,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
         this.domain.headerData.manufacturer = critRecord ? critRecord.manufacturer : "";
         this.domain.headerData.poNumber = critRecord ? critRecord.poNumber : "";
+        this.domain.headerData.poLine = critRecord ? critRecord.poLine : "";
         this.domain.headerData.siteCode = critRecord ? critRecord.siteCode : "";
         if (critRecord) {
             this.validateSupplierAndGetSiteCodes('main');
