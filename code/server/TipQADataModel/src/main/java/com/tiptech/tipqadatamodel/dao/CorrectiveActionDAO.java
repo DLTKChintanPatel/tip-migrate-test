@@ -1,4 +1,4 @@
-// LINT_TAG ED88D81A1542536D54E17FB992AFBADCE80C719EC8A1835220C07453A24462F9
+// LINT_TAG E0CF839034A66F09B5097B9F0EC2E0EA1A580A141FCEAB12E8303409D1BFCCB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -956,7 +956,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 139;
+                    int i = 141;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();
