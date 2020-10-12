@@ -1,4 +1,4 @@
-// LINT_TAG 7B653A03769F5386BE517306C05E7386EC805F6D1026C412D64F8A72078390C3
+// LINT_TAG F5E6915674E7E0258718D307382BDCC9CB020356F45080E827E0B1A56CBF2C85
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -724,9 +724,14 @@ class GTMasterTestStationController extends GTMasterController {
             this.LocationGridkey.toolNumDesc = data[0].toolNumDesc;
             this.LocationGridkey.stockRoom = data[0].stockRoom;
             this.LocationGridkey.locationCode = data[0].locationCode;
+            this.LocationGridkey.location = data[0].location;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.LocationGridkey.businessUnit = data[0].businessUnit;
+            this.LocationGridkey.gtStatusCode = data[0].gtStatusCode;
+            this.LocationGridkey.partNumber = data[0].partNumber;
+            this.LocationGridkey.calDueDate = data[0].calDueDate;
+            this.LocationGridkey.gtype = data[0].gtype;
             this.dataModified();
         }
     }
