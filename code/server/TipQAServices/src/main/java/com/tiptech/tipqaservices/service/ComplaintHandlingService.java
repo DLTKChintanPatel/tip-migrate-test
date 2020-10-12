@@ -1,4 +1,4 @@
-// LINT_TAG 73226E9B8BBF0C3E977CBEB775D59A58F1B00EB20EA8E495A5AFE31D521E4C36
+// LINT_TAG 3D4800B710A3037EF8CD19E52EEBD9DFE1F1776CE6004837A52FCA1BEEBC48C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3078,7 +3078,13 @@ public class ComplaintHandlingService {
         return chRecord;
     }
 
-    public void reassignCh(Session session, ChIdentification chRecord, String businessUnit, ChType chTypeObj, String assignedTo, String comments) throws SQLException, Exception{
+    public void reassignCh(Session session, ChIdentification chRecord, String businessUnit,
+                           ChType chTypeObj, String assignedTo, String comments) throws Exception {
+        reassignCh(session, chRecord, businessUnit, chTypeObj, assignedTo, comments, null);
+    }
+
+    public void reassignCh(Session session, ChIdentification chRecord, String businessUnit,
+                           ChType chTypeObj, String assignedTo, String comments, String ccLoginId) throws Exception{
         if(isNullorEmpty(assignedTo)){
             //Do Nothing
         }else{
@@ -3090,7 +3096,7 @@ public class ComplaintHandlingService {
         ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();
         if(chTypeExtObj != null && !isNullorEmpty(chTypeExtObj.getNotiTempltReassigned())) {
             notificationTemplateService.writeEmailRecordForCh(chRecord, chTypeExtObj.getNotiTempltReassigned(),
-                    comments,true, false);
+                    comments,true, false, ccLoginId);
         }
 
 //        notificationTemplateService.writeEmailRecordForCh(chRecord, "", );
@@ -3621,7 +3627,8 @@ public class ComplaintHandlingService {
         ChIdentification chRecord = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
         List<String> businessUnitList = businessUnitService.getChildBusinessUnits(req.getBusinessUnit());
         ChType chTypeObj = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
-        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getNewChWhoResp(), req.getReassignComntText());
+        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getNewChWhoResp(),
+                req.getReassignComntText(), req.getCcLoginId());
         updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
         
         ChIdentification chRecordResp = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
@@ -3638,7 +3645,8 @@ public class ComplaintHandlingService {
             chTypeExtObj.setUseEmailForCh(gBusinessUnit.getUseEmailForCh());
         }
         if("T".equals(chTypeExtObj.getUseEmailForCh())) {
-            notificationTemplateService.writeEmailRecordForCh(chRecordResp, chTypeExtObj.getNotiTempltReassigned(), req.getReassignComntText(), false);
+            notificationTemplateService.writeEmailRecordForCh(chRecord, chTypeExtObj.getNotiTempltReassigned(),
+                    req.getReassignComntText(),false, false, req.getCcLoginId());
         }
         
         return response;

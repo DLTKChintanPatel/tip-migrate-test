@@ -1,4 +1,4 @@
-// LINT_TAG 85A4FD3FDF1A90CA46387FD090432727F86F49AC735BF4CF5C0DA1FF9F813957
+// LINT_TAG F714CD50F9D765E11A4423B285D3D112EE29D92BA528E19A75DAC438B36A5EAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1643,7 +1643,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                         "Started to send email for ChRecord : " + chIdentRecord.getChsn() +".",
                                         logs);
-                                emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, true);
+                                emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, true, null);
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
                                         clearEscFieldsForCH(chIdentRecord);
@@ -1686,7 +1686,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                             "Started to send email for ChRecord : " + record.getChsn() +".",
                                             logs);
-                                emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, false);
+                                emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, false, null);
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.getLastSuccessfulSentId() != null) {
                                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), chIdentRecord.getBusinessUnit());

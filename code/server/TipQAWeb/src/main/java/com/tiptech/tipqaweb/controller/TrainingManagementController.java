@@ -1,4 +1,4 @@
-// LINT_TAG F0E77A1A14FE55B996B599FDC7406289B3B8844C0BDC21474C94996B8C0F27B3
+// LINT_TAG D837B2517031AE35481AC300503B04BE3A05329F9CA62EC422C1CC2155426918
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -621,78 +621,58 @@ public class TrainingManagementController {
     }
 
     @RequestMapping(value = "/tm/skillsExpiration", method = RequestMethod.PUT)
-    public BaseDTO getSkillsExpirationReport(@RequestBody TmSkillsReportRequestDTO request) {
-        BaseDTO response = new BaseDTO();
+    public ResponseEntity<byte[]> getSkillsExpirationReport(@RequestBody TmSkillsReportRequestDTO request) {
+        ResponseEntity<byte[]> response = null;
         try {
             if(request != null && request.validate()) {
                 ReportResponseDTO attachment = trainingManagementReportService.generateSkillsExpirationReport(request);
-//                byte[] contents = attachment.getAttachment();
-//                HttpHeaders headers = new HttpHeaders();
-//                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-//                String filename = attachment.getFilename();
-//                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-//                        .filename(filename)
-//                        .build();
-//                headers.setContentDisposition(contentDisposition);
-//                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-//                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-//                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-                if (attachment.getAttachment() == null) {
-                    response.setMessage("No Record Exist");
-                } else {
-                    response.setMessage("Record Exist. Pdf Generated");
-                }
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
-//            HttpHeaders headers = new HttpHeaders();
-//            headers.setContentDispositionFormData("", "");
-//            byte[] contents = new byte[0];
-//            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
-            response.setMessage(ex.getMessage());
-
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }
 
 
-    /*
-        NOTE:
-        the following commit is temporary and it is for debugging purpose only
-        A exception is occurring in production sever but not in local sever
-        The commit will be reverted when we find and fix the issue
-    */
     @RequestMapping(value = "/tm/skillLevelByPersonnel", method = RequestMethod.PUT)
-    public BaseDTO getSkillsLevelByPersonnelReport(@RequestBody TmSkillsReportRequestDTO request) {
-        //ResponseEntity<byte[]> response = null;
-        BaseDTO response = new BaseDTO();
+    public ResponseEntity<byte[]> getSkillsLevelByPersonnelReport(@RequestBody TmSkillsReportRequestDTO request) {
+        ResponseEntity<byte[]> response = null;
         try {
             if(request != null && request.validate()) {
                 ReportResponseDTO attachment = trainingManagementReportService.generateSkillLevelByPersonnelReport(request);
-//                byte[] contents = attachment.getAttachment();
-//                HttpHeaders headers = new HttpHeaders();
-//                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-//                String filename = attachment.getFilename();
-//                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-//                        .filename(filename)
-//                        .build();
-//                headers.setContentDisposition(contentDisposition);
-//                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-//                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-//                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-                if (attachment.getAttachment() == null) {
-                   response.setMessage("No Record Exist");
-                } else {
-                    response.setMessage("Record Exist. Pdf Generated");
-                }
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
-//            HttpHeaders headers = new HttpHeaders();
-//            headers.setContentDispositionFormData("", "");
-//            byte[] contents = new byte[0];
-//            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
-            response.setMessage(ex.getMessage());
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }

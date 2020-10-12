@@ -1,4 +1,4 @@
-// LINT_TAG 645E9D8E73BABB7BB4D373E8C4B2EC66C3D0AB9B380DEEFFC63A0C4E44DA421
+// LINT_TAG 9ECAA9EB607550F76306FC38DA8ED6413778E94AEE24C1626F0BCD7A99F632BD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
@@ -70,6 +70,7 @@ public class TrainingManagementReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         List<TmSkillsExpirationReportSubGroupDTO> skillsExpirationRecords = trainingManagementDAO.getSkillsExpirationRecords(request);
         if(skillsExpirationRecords.isEmpty()) {
+            response.setFilename("Skills Expiration.pdf");
             return response;
         }
 
@@ -124,6 +125,7 @@ public class TrainingManagementReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         List<TmSkillLevelByPersonnelReportDTO> skillLevelByPersonnelReportData = trainingManagementDAO.getSkillLevelByPersonnelReportData(request);
         if(skillLevelByPersonnelReportData.isEmpty()) {
+            response.setFilename("Skill Level by Personnel.pdf");
             return response;
         }
         JRBeanCollectionDataSource skillLevelByPersonnelDataSource = new JRBeanCollectionDataSource(skillLevelByPersonnelReportData);
