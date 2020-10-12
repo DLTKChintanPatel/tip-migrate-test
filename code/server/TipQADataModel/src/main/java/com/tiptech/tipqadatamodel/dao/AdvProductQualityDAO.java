@@ -1,4 +1,4 @@
-// LINT_TAG CF5D241969758B089A855D9CE75ED4BFD82D8587E8EE612DDE09A056B9C90E67
+// LINT_TAG C016F9B0F48A2B9E2A09552CFF2BD70DD58D1CDE228318462C544BCA65BECF03
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -210,8 +210,7 @@ public class AdvProductQualityDAO extends BaseDAO {
             List<Object[]> queryResponse = query.list();
 
             for (Object item[] : queryResponse) {
-                response.add(new ApqListResultDTO(item));
-                // TODO: additional selects
+                response.add(new ApqListResultDTO(item, selects));
             }
         }
         return response;

@@ -1,11 +1,13 @@
-// LINT_TAG BC42AD08D7A08012C38A4968B5D065D0EDE297BB98415C314BB752D5497BA101
+// LINT_TAG 6D8A0CEFD43612D2A902099BEA2F905C0C0E17D0254B3C95751AE5F04AB26634
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 public class ApqListResultDTO extends ApqRecord {
 
@@ -15,11 +17,12 @@ public class ApqListResultDTO extends ApqRecord {
     private String customerName;
     private String supplierName;
     private Boolean isApqViewOnly;
+    private List<CustomDataDTO> additionalFields;
 
     public ApqListResultDTO() {
     }
 
-    public ApqListResultDTO(Object [] item) {
+    public ApqListResultDTO(Object [] item, List<SelectDTO> selects) {
         int index = 0;
         this.setApqsn(((BigDecimal) item[index++]).longValue());
         this.setApqnumber((String) item[index++]);
@@ -71,6 +74,16 @@ public class ApqListResultDTO extends ApqRecord {
         this.setBusinessUnit((String) item[index++]);
         this.setDueDate((Date) item[index++]);
         this.setOwner((String) item[index++]);
+        if ( selects.size() > 0 ) {
+            this.additionalFields = new ArrayList<>();
+            for ( SelectDTO s : selects ) {
+                CustomDataDTO data = new CustomDataDTO();
+                data.setName(s.getSelectAs());
+                data.setDisplayName(s.getDisplayKey());
+                data.setCustomValue(item[index++]);
+                additionalFields.add(data);
+            }
+        }
     }
 
     public String getAssignedToName() {
@@ -119,5 +132,13 @@ public class ApqListResultDTO extends ApqRecord {
 
     public void setApqViewOnly(Boolean apqViewOnly) {
         isApqViewOnly = apqViewOnly;
+    }
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
     }
 }
