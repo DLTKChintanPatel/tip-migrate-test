@@ -3717,13 +3717,6 @@ class AppController extends ComponentController {
                                         "url":        "app.cahumanfactorycategory.cahumanfactorycategoryquery",
                                         "parentName": "app.cahumanfactorycategory",
                                         "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168 ? this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmGRiskAssessmentLevel953'),
-                                        "name":       lang.RISK_ASSESSMENT_LEVEL,
-                                        "url":        "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
-                                        "parentName": "app.mdriskassessmentlevel",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953 ? this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType : "N"
                                     }
                                 ]
                             },
@@ -5009,6 +5002,14 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
                                         "parentName": "app.codemaintenance.mdtaskcode",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmGTaskCodes953 ? this.userData.menuAccessMap.MDfrmGTaskCodes953.accessType : "N",
+                                        "module":     "MD"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmGRiskAssessmentLevel953'),
+                                        "name":       lang.RISK_ASSESSMENT_LEVEL,
+                                        "url":        "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
+                                        "parentName": "app.mdriskassessmentlevel",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953 ? this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType : "N",
                                         "module":     "MD"
                                     }
                                 ]
