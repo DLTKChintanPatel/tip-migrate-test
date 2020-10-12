@@ -73,13 +73,6 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
         this.record.skillLevel = row.skillLevel;
     }
 
-    /*
-        NOTE:
-        the following commit is temporary and it is for debugging purpose only
-        A exception is occurring in production sever but not in local sever
-        The commit will be reverted when we find and fix the issue
-    */
-
     triggerReport() {
         let params = {
             ...this.record,
@@ -87,16 +80,11 @@ class TmSkillLevelByPersonnelController extends TmReportsController {
         };
         this.dataService.getSkillLevelByPersonnelReport(params)
             .then(result => {
-                if ( result.data.message ) {
-                    this.warningMessage = result.data.message;
+                if (result.data.byteLength === 0) {
+                    this.warningMessage = this.vari[0].NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED;
                     angular.element('#warningSkillLevelByPersonnel').modal('show');
                 } else {
-                    if (result.data.byteLength === 0) {
-                        this.warningMessage = this.vari[0].NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED;
-                        angular.element('#warningSkillLevelByPersonnel').modal('show');
-                    } else {
-                        this.downloadReport(result);
-                    }
+                    this.downloadReport(result);
                 }
             });
     }

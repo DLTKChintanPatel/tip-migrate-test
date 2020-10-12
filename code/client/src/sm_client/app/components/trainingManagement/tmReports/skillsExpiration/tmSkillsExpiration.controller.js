@@ -91,17 +91,11 @@ class TmSkillsExpirationController extends TmReportsController {
         };
         this.dataService.getSkillsExpirationReport(params)
             .then(result => {
-                if ( result.data.message ) {
-                    this.warningMessage = result.data.message;
+                if (result.data.byteLength === 0) {
+                    this.warningMessage = this.vari[0].NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED;
                     angular.element('#warningSkillsExpirationReport').modal('show');
-                } else {
-                    if (result.data.byteLength === 0) {
-                        this.warningMessage = this.vari[0].NOT_RESULT_EXIST_FOR_VALUE_SPECIFIED;
-                        angular.element('#warningSkillsExpirationReport').modal('show');
-                    } else {
-                        this.downloadReport(result);
-                    }
                 }
+                this.downloadReport(result);
             });
     }
 }

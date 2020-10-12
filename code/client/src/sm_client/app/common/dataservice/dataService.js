@@ -9104,11 +9104,11 @@ class DataService {
     }
 
     getSkillsExpirationReport(params) {
-        return this.doPut("tm/skillsExpiration", params);
+        return this.doPut("tm/skillsExpiration", params, undefined, { "responseType": "arraybuffer" });
     }
 
     getSkillLevelByPersonnelReport(params) {
-        return this.doPut('tm/skillLevelByPersonnel', params);
+        return this.doPut('tm/skillLevelByPersonnel', params, undefined, { "responseType": "arraybuffer" });
     }
 
     getTmTrainingClassHist(params) {
