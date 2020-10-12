@@ -1,4 +1,4 @@
-// LINT_TAG F95E17D28A31BB08B52EF3DA94677BDE87C116532BD115A589707D9E9307A23F
+// LINT_TAG F0A4CBEA24C9093B7E28700F20C13B3E0C60C0F44DA1A72B10A06EE9BB613FC8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2018,7 +2018,7 @@ public class NotificationTemplateService {
 
     public EmailResponseDTO writeEmailRecordForCh(ChIdentification chRecord, String templateDescription,
                                                   String comments, boolean escalation,
-                                                  boolean sendToSupervisor) throws Exception {
+                                                  boolean sendToSupervisor, String ccLoginId) throws Exception {
         Boolean response = false;
         EmailResponseDTO emailResponse = new EmailResponseDTO();
         emailResponse.setSentSuccess(false);
@@ -2036,7 +2036,7 @@ public class NotificationTemplateService {
             if(!TipUtils.isApprovalGroup(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);
             }
-            response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId, acIds);
+            response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId);
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -2054,7 +2054,7 @@ public class NotificationTemplateService {
                 for (GApprGroupsToLoginRel relRecord : approvalToLoginRel) {
                     acIds = businessUnitDAO.getAcIds(relRecord.getLoginid());
                     boolean sent = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId,
-                            acIds);
+                            acIds, ccLoginId);
                     if (sent) {
                         emailResponse.setLastSuccessfulSentId(acIds);
                         emailResponse.setSentSuccess(sent);
@@ -2067,14 +2067,14 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForCh(ChIdentification chRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, AcIds acIds) throws Exception {
+                                         boolean escalation, String toId, AcIds acIds, String ccLoginId) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = writeEmailRecordForCh(session, chRecord, templateDescription, comments, escalation, toId, acIds);
+            res = writeEmailRecordForCh(session, chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId);
 
             tx.commit();
         } catch (Exception e) {
@@ -2086,7 +2086,7 @@ public class NotificationTemplateService {
 
     public Boolean writeEmailRecordForCh(org.hibernate.Session session, ChIdentification chRecord,
                                          String templateDescription, String comments, boolean escalation, String toId,
-                                         AcIds acIds) throws Exception {
+                                         AcIds acIds, String ccLoginId) throws Exception {
         Boolean response = false;
         if (chRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -2134,6 +2134,21 @@ public class NotificationTemplateService {
                     if (escalation && !updateCCForEscalation(session, ccLogins, chRecord.getChWhoResp(), toId,
                             chRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.CH)) {
                         return true;
+                    }
+                }
+            }
+
+            if (StringUtils.isNotEmpty(ccLoginId)) {
+                if (TipUtils.isApprovalGroup(ccLoginId)) {
+                    approvalGroupLogins(session, ccLoginId, chRecord.getBusinessUnit(), primaryLogins, ccLogins,
+                            emailByLogin, nameByLogin, 0, true, MODULE_NAME.CH);
+                } else {
+                    AcIds acIdForCC = businessUnitDAO.getAcIds(session, ccLoginId);
+                    if (acIdForCC != null && "T".equals(acIdForCC.getReceiveChEmail()) && StringUtils.isNotEmpty(acIdForCC.getEmail())) {
+                        ccLogins.add(ccLoginId);
+                        emailByLogin.put(ccLoginId, acIdForCC.getEmail());
+                        String fullName = StringHelper.getConcatenatedString(acIdForCC.getFirstname(), acIdForCC.getLastname());
+                        nameByLogin.put(ccLoginId, fullName);
                     }
                 }
             }
