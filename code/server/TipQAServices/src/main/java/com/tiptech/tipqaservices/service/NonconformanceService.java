@@ -966,7 +966,8 @@ public class NonconformanceService {
             }
 
             Date currentDBDate = dateUtils.getCurrentDBDate();
-                    inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
+            if(!isNullorEmpty(nonconformance.getOperationCode()) && nonconformance.getStepOrder() != null && nonconformance.getStepOrderSub() != null) {
+                inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                         nonconformance.getWorkOrder(),
                         nonconformance.getBusinessUnit(),
                         nonconformance.getOperationCode(),
@@ -977,6 +978,7 @@ public class NonconformanceService {
                         qtyNcr,
                         userInfo.getLoginId(),
                         currentDBDate);
+            }
         }
         agingService.saveAgingInfo("NC", nonconformance.getNcsn(), "-", nonconformance.getNcStatus(),
                             nonconformance.getNcWhoResp(), nonconformance.getNcDeptResp(), nonconformance.getNcRev(),
