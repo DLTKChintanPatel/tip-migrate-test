@@ -1,4 +1,4 @@
-// LINT_TAG EC3A2AA7063C59A161EE7BA37205CBBBA35452452237FB072AD12421DDA6694A
+// LINT_TAG FC87B1F7C2C4F5937100C9E89CF995584BC9A3B1D2C42C4977587AD58F9A468D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -251,7 +251,7 @@ class LoginIdController extends ComponentController {
     }
 
     saveData() {
-        if (this.domain.isCreatingNew && (!this.domain.securityGroupGridData || !this.domain.securityGroupGridData.length) && (this.domain.currentBusinessUnitDetail.allowBuAccessValue == true)) {
+        if ((!this.domain.securityGroupGridData || !this.domain.securityGroupGridData.length) && (this.domain.currentBusinessUnitDetail.allowBuAccessValue == true)) {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_VALID_SECURITY_GROUP_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -776,9 +776,7 @@ class LoginIdController extends ComponentController {
         let leavingState = this.leavingState;
         const freeSwitchableStates = [ "app.accesscontrol.loginid.currentbusinessunit", "app.accesscontrol.loginid.loginiddetails" ];
 
-        if (this.domain.isCreatingNew) {
-            freeSwitchableStates.push("app.accesscontrol.loginid.loginidsecuritygrouplist");
-        }
+        freeSwitchableStates.push("app.accesscontrol.loginid.loginidsecuritygrouplist");
 
         return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState));
     }
