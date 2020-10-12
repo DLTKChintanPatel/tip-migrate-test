@@ -60,7 +60,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
         $scope.$on( 'BATCH_NUMBER_UPDATE', function ( event, arg ) {
             $log.info( "Batch number changed" );
-            this.customElementInstData = {};
+            self.customElementInstData = {};
             self.updateInstView(self.customInstElementsDataFromDb, null, self.domain.currentSelectedBatch);
         } );
 
@@ -1312,6 +1312,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         }
         this.assignUILayoutDataSources(this.customDataCaptureInstView);
 
+        if (this.customDataCaptureInstView.length > 0) {
+            for (let i=0; i< this.customDataCaptureInstView.length; i++) {
+                if (this.customDataCaptureInstView[i].elementType == "attachmentbarWithTextarea") {
+                    this.customDataCaptureInstView[i].attachmentSettings = this.getAttachmentSettings();
+                }
+            }
+        }
+        
         //Syncing subelements datasource to element dataSource for recordAsset
         let recordAssetElements = this.customDataCaptureInstView.filter(element => element.elementType == "recordAsset");
         if (recordAssetElements && recordAssetElements.length > 0) {
