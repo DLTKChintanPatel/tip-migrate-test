@@ -1,4 +1,4 @@
-// LINT_TAG E09692E5214FE2750B0DEAE0524D16B335691FDA36500A834B4775F60EEB1151
+// LINT_TAG 4E664F04AB0E9490C8BC7A3B655C87EB16AD0D034C26D89FB772882D05B3FC68
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -204,7 +204,9 @@ class CorrectiveActionController extends ComponentController {
             (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) &&
             this.domain.getCaRecord().caStatus != 'CLS' &&  this.domain.getCaRecord().caStatus != 'VD' &&
             !this.domain.lockedByOther &&
-            this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T');
+            this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T'
+            && ((this.domain.getCaType() && this.domain.getCaType().limitReassignToAuthor == "T")
+                ? this.userData.loginId == this.domain.getCaRecord().caInspector : true));
     }
 
     canReassign() {
@@ -215,7 +217,9 @@ class CorrectiveActionController extends ComponentController {
         (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) &&
         this.domain.getCaRecord().caStatus != 'CLS' &&  this.domain.getCaRecord().caStatus != 'VD' &&
         !this.domain.lockedByOther &&
-        this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T';
+        this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T' &&
+        ((this.domain.getCaType() && this.domain.getCaType().limitReassignToAuthor == "T")
+            ? this.userData.loginId == this.domain.getCaRecord().caInspector : true);
     }
 
     getPwadmin () {
