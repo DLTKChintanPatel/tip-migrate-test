@@ -1,4 +1,4 @@
-// LINT_TAG 4D387A330EE52230327F60055D8AD2C95239B76A50A8438495C0976488DBD088
+// LINT_TAG 50F967BC1CD660ABBBBDE29E75C3D34223FFCA9D6B969C61D37EB75069EFD948
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5727,6 +5727,13 @@ class AppController extends ComponentController {
             if ((this.openedModules.filter(row => row === "SR")).length == 0) {
                 modList = modList.filter(row => row.appliesToSr === "T");
                 this.openedModules.push("SR");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getAdvProductQuality(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "APQ")).length == 0) {
+                modList = modList.filter(row => row.gMotdExt.appliesToApq === "T");
+                this.openedModules.push("APQ");
             } else {
                 modList = [];
             }

@@ -1,4 +1,4 @@
-// LINT_TAG F6F96C6C5DB0993F74DE058F4C5EAE19ED287FC639BCDEBCE23FEE257DC992FE
+// LINT_TAG 67492625B9172B6DA30E32027ECE8F45397174FAE971B93D2CFD1B4FB5A06FD9
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -38,7 +38,8 @@ class MotdQueryController extends MotdController {
             "appliesToSpr":    undefined,
             "appliesToSfe":    undefined,
             "dmvUnrestricted": undefined,
-            "toggledCheck":    true
+            "toggledCheck":    true,
+            "appliesToApq":    undefined,
         };
     }
 
@@ -74,6 +75,7 @@ class MotdQueryController extends MotdController {
             "appliesToDmv":    this.domain.queryData.appliesToDmv == null ? null : (this.domain.queryData.appliesToDmv ? 'T' : 'F'),
             "appliesToSpr":    this.domain.queryData.appliesToSpr == null ? null : (this.domain.queryData.appliesToSpr ? 'T' : 'F'),
             "appliesToSfe":    this.domain.queryData.appliesToSfe == null ? null : (this.domain.queryData.appliesToSfe ? 'T' : 'F'),
+            "appliesToApq":    this.domain.queryData.appliesToApq == null ? null : (this.domain.queryData.appliesToApq ? 'T' : 'F'),
             "dmvUnrestricted": this.domain.queryData.dmvUnrestricted == null ? null : (this.domain.queryData.dmvUnrestricted ? 'T' : 'F'),
             "businessUnit":    this.userData.businessUnit
         };
@@ -103,6 +105,7 @@ class MotdQueryController extends MotdController {
                     row.appliesToSpr = row.appliesToSpr == 'T' ? true : false;
                     row.appliesToSfe = row.appliesToSfe == 'T' ? true : false;
                     row.dmvUnrestricted = row.dmvUnrestricted == 'T' ? true : false;
+                    row.gMotdExt.appliesToApq = row.gMotdExt.appliesToApq == 'T' ? true : false;
                     return row;
                 });
                 this.domain.originalGridData = modifiedData;
@@ -128,6 +131,7 @@ class MotdQueryController extends MotdController {
         this.domain.queryData.appliesToSr = true;
         this.domain.queryData.appliesToTm = true;
         this.domain.queryData.appliesToSfe = true;
+        this.domain.queryData.appliesToApq = true;
         //this.domain.queryData.appliesToSpr = true;
         this.domain.queryData.toggledCheck = false;
     }
@@ -147,6 +151,7 @@ class MotdQueryController extends MotdController {
         this.domain.queryData.appliesToSr = false;
         this.domain.queryData.appliesToTm = false;
         this.domain.queryData.appliesToSfe = false;
+        this.domain.queryData.appliesToApq = false;
         //this.domain.queryData.appliesToSpr = false;
         this.domain.queryData.toggledCheck = true;
     }
