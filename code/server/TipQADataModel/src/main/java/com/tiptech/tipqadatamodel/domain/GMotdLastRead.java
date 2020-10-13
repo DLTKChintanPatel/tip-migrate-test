@@ -1,4 +1,4 @@
-// LINT_TAG 8F0F51BEBF40086FCB42B657310E5C3D524CD19EDF36A21D90FA932994F7E6C2
+// LINT_TAG 21E8B74B362B59FE4524B3480F39C9699B93A4D1266FF36058F7F9091AA3422D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -29,6 +29,7 @@ public class GMotdLastRead  extends DomainBase {
      private Long lastDmvMotdSn;
      private Long lastSprMotdSn;
      private Long lastSfeMotdSn;
+     private Long lastApqMotdSn;
 
     public GMotdLastRead() {
     }
@@ -195,9 +196,13 @@ public class GMotdLastRead  extends DomainBase {
         this.lastSfeMotdSn = lastSfeMotdSn;
     }
 
+    public Long getLastApqMotdSn() {
+        return lastApqMotdSn;
+    }
 
-
-
+    public void setLastApqMotdSn(Long lastApqMotdSn) {
+        this.lastApqMotdSn = lastApqMotdSn;
+    }
 }
 
 

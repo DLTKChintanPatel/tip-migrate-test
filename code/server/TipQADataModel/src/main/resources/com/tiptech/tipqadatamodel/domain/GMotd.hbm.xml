@@ -145,6 +145,7 @@
     <property name="appliesToSfe" type="string">
       <column length="1" name="APPLIES_TO_SFE" not-null="true"/>
     </property>
+    <one-to-one name="gMotdExt" cascade="all" />
   </class>
 
   <database-object>

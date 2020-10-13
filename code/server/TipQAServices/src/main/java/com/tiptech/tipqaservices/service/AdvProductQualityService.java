@@ -1,4 +1,4 @@
-// LINT_TAG E96A968966A96823E626B777FC4DBCEFC03B840C08323EC4E47FB4847A0FD354
+// LINT_TAG 80543A62666428F27B159B1DA25177BCC1C71BD6A397BE9DC1F79C1E1B131743
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.ApqApprovalCommentsAttachResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListForEscResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqListResultDTO;
+import com.tiptech.tipqadatamodel.dto.ApqPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTrackingReportResultDTO;
@@ -49,6 +50,7 @@ import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveApqEscalationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -1406,6 +1408,13 @@ public class AdvProductQualityService extends BaseDAO {
         ApqTypeToRptTypeRelListResponseDTO response = new ApqTypeToRptTypeRelListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         response.setApqTypeToApqProcessReportList(advProductQualityDAO.getApqTypeToRptTypeRelList(businessUnits));
+        return response;
+    }
+
+    public ApqPwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
+        ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), ApqPwadmin.class);;
+        ApqPwAdminResponseDTO response = new ApqPwAdminResponseDTO();
+        response.setApqPwadmin(apqPwAdmin);
         return response;
     }
 }
