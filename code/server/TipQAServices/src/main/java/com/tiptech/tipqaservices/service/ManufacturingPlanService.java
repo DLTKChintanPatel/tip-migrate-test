@@ -1,4 +1,4 @@
-// LINT_TAG 7C332979872725DA13C31640F918C25AB2AF76402425BA2C092BABDCC9C48813
+// LINT_TAG A621D502BE4FBFE6D6ED99CFC0FB2A540BC7A736D9B48374B6B3B979DDE1E536
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1801,11 +1801,11 @@ public class ManufacturingPlanService {
                                 approval.getPlanRevision(),
                                 businessUnitList,
                                 "R", "APPROVED");
-                        if (!canInsertMfgChangeRecord("R", changeRecord, mfgChangeRecordAlreadyListed)) {
+                        if (canInsertMfgChangeRecord("R", changeRecord, mfgChangeRecordAlreadyListed)) {
                             GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
                             copyProperties(changeRecord, newRecord);
                             saveObjectList.add(newRecord);
-                            mfgChangeRecordAlreadyListed.put("R",newRecord.getBusinessUnit());
+                            mfgChangeRecordAlreadyListed.put("R", newRecord.getBusinessUnit());
                         }
                     } else if("OPERATION CODE".equals(approval.getPlanItem())) {
                         GManufacturingChangeRecord changeRecord = updateChangeEventForAll(approval.getPlanNumber(),
@@ -1816,7 +1816,7 @@ public class ManufacturingPlanService {
                             GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
                             copyProperties(changeRecord, newRecord);
                             saveObjectList.add(newRecord);
-                            mfgChangeRecordAlreadyListed.put("O",newRecord.getBusinessUnit());
+                            mfgChangeRecordAlreadyListed.put("O", newRecord.getBusinessUnit());
                         }
                     } else if("INSTRUCTIONS".equals(approval.getPlanItem())) {
                         GManufacturingChangeRecord changeRecord = updateChangeEventForAll(approval.getPlanNumber(),
@@ -1827,7 +1827,7 @@ public class ManufacturingPlanService {
                             GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
                             copyProperties(changeRecord, newRecord);
                             saveObjectList.add(newRecord);
-                            mfgChangeRecordAlreadyListed.put("S",newRecord.getBusinessUnit());
+                            mfgChangeRecordAlreadyListed.put("S", newRecord.getBusinessUnit());
                         }
                     }
 // Ending changes
