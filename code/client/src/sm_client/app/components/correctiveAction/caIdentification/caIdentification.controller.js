@@ -1,4 +1,4 @@
-// LINT_TAG C29F1F40AE3D5CFD6F0BACBFB6AF8D13510F0BAA28E13EAE181409B1D875245F
+// LINT_TAG C6409EAB6686B1C4D1849A6BFAB24BFDD2B7AD3C0C1BDC166DF30D477E22CD0A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -41,6 +41,9 @@ class CaIdentificationController extends CorrectiveActionController {
         }
         this.complainthandlingdomain = complainthandlingdomain;
         this.nonconformancedomain = nonconformancedomain;
+        this.associatedNcLetterListGridContainer = 'associatedNcLetterListGridContainer';
+        this.associatedNcLetterListConfigGenericName = 'ncletterlist';
+        this.associatedNcLetterListGridData = [];
         //if redirected from a ca-link
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("casn"))  {
@@ -3363,62 +3366,95 @@ class CaIdentificationController extends CorrectiveActionController {
     saveCaLinkedDocument() {
         if (this.canSaveCaLinkedDocument()) {
             if (this.validateMaster()) {
-                let modLinkSn = this.parseSerialNumber(this.caLinkedDocumentModifiedRow.modLinkNum);
-                if (this.caLinkedDocumentModifiedRow.modLinkFrom === "AM") {
-                    modLinkSn = this.caLinkedDocumentModifiedRow.modLinkNum;
-                }
-                let params = {
-                    "linkedDocument": {
-                        "caLinkedDocumentsPk": this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk,
-                        "casn":                this.caLinkedDocumentModifiedRow.casn,
-                        "businessUnit":        this.caLinkedDocumentModifiedRow.businessUnit,
-                        "modLinkFrom":         this.caLinkedDocumentModifiedRow.modLinkFrom,
-                        "modLinkNum":          this.caLinkedDocumentModifiedRow.modLinkNum,
-                        "modLinkSn":           modLinkSn,
-                        "ismaster":            this.caLinkedDocumentModifiedRow.ismaster
-                    },
-                    "businessUnit": this.userData.businessUnit
-                };
-                if (modLinkSn !== null && this.caRecord.casn) {
-                    //CA number is already generated
-                    this.caIdentificationService.updateSaveCaLinkedDocument(params).then(data => {
-                        if (data.message) {
-                            let warningMessage = this.getVariMessage(data.message);
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            this.caLinkedDocumentModified = false;
-                            this.caLinkedDocumentModifiedRow = null;
-                            this.caLinkedDocumentSavedRow = null;
-                            let updateDataFromMaster = this.isMasterChanged();
-                            this.getCaLinkedDocument(params.linkedDocument.casn, params.linkedDocument.modLinkFrom, modLinkSn, params.businessUnit);
-                            if (updateDataFromMaster) {
-                                this.updateCaDataFromMaster();
-                            }
-                        }
-                    });
-                } else if (!this.caRecord.casn) {
-                    //When CA is NEW and canumber is not generated yet
-                    this.caIdentificationService.validateCaLinkedDocument(params).then(data => {
-                        if (data.message) {
-                            let warningMessage = this.getVariMessage(data.message);
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            this.caLinkedDocumentModified = false;
-                            this.caLinkedDocumentModifiedRow = null;
-                            this.caLinkedDocumentSavedRow = null;
-                            let updateDataFromMaster = this.isMasterChanged();
-                            if (updateDataFromMaster) {
-                                this.updateCaDataFromMaster();
-                            }
-                        }
-                    });
+                if (!this.linkNcLetter && this.caLinkedDocumentModifiedRow.modLinkFrom === "NC") {
+                    this.getNcLettersAndPromptUser();
                 } else {
-                    this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DOCUMENT_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.linkNcLetter = false;
+                    let modLinkSn = this.parseSerialNumber(this.caLinkedDocumentModifiedRow.modLinkNum);
+                    if (this.caLinkedDocumentModifiedRow.modLinkFrom === "AM") {
+                        modLinkSn = this.caLinkedDocumentModifiedRow.modLinkNum;
+                    }
+                    let params = {
+                        "linkedDocument": {
+                            "caLinkedDocumentsPk": this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk,
+                            "casn":                this.caLinkedDocumentModifiedRow.casn,
+                            "businessUnit":        this.caLinkedDocumentModifiedRow.businessUnit,
+                            "modLinkFrom":         this.caLinkedDocumentModifiedRow.modLinkFrom,
+                            "modLinkNum":          this.caLinkedDocumentModifiedRow.modLinkNum,
+                            "modLinkSn":           modLinkSn,
+                            "ismaster":            this.caLinkedDocumentModifiedRow.ismaster,
+                            "ncLetters":           this.caLinkedDocumentModifiedRow.ncLetters
+                        },
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    if (modLinkSn !== null && this.caRecord.casn) {
+                        //CA number is already generated
+                        this.caIdentificationService.updateSaveCaLinkedDocument(params).then(data => {
+                            if (data.message) {
+                                let warningMessage = this.getVariMessage(data.message);
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.caLinkedDocumentModified = false;
+                                this.caLinkedDocumentModifiedRow = null;
+                                this.caLinkedDocumentSavedRow = null;
+                                let updateDataFromMaster = this.isMasterChanged();
+                                this.getCaLinkedDocument(params.linkedDocument.casn, params.linkedDocument.modLinkFrom, modLinkSn, params.businessUnit);
+                                if (updateDataFromMaster) {
+                                    this.updateCaDataFromMaster();
+                                }
+                            }
+                        });
+                    } else if (!this.caRecord.casn) {
+                        //When CA is NEW and canumber is not generated yet
+                        this.caIdentificationService.validateCaLinkedDocument(params).then(data => {
+                            if (data.message) {
+                                let warningMessage = this.getVariMessage(data.message);
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.caLinkedDocumentModified = false;
+                                this.caLinkedDocumentModifiedRow = null;
+                                this.caLinkedDocumentSavedRow = null;
+                                let updateDataFromMaster = this.isMasterChanged();
+                                if (updateDataFromMaster) {
+                                    this.updateCaDataFromMaster();
+                                }
+                            }
+                        });
+                    } else {
+                        this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DOCUMENT_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 }
             } else {
                 this.messageDialogBoxService.show(this.vari[0].MORE_THAN_ONE_UNIQUE_MASTER_WARN, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
+    }
+
+    getNcLettersAndPromptUser() {
+        let params = {
+            "ncnumber":     this.caLinkedDocumentModifiedRow.modLinkNum,
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId
+        };
+        this.caIdentificationService.getNcRecord(params).then(data =>{
+            let ncLines = this.getUnAssociatedNcLines(data.ncline || []);
+            if (ncLines && ncLines.length > 1) {
+                this.associatedNcLetterListGridData = ncLines;
+                this.openAssociatedNcLetterSelectModal(false);
+            } else {
+                this.saveLinkedNcLetterInformation(ncLines);
+            }
+        });
+    }
+
+    getUnAssociatedNcLines(ncLines) {
+        let filteredNcLines = [];
+        ncLines.forEach((ncLine) => {
+            if (ncLine.canumber == "") {
+                filteredNcLines.push(ncLine);
+            }
+        });
+        return filteredNcLines;
     }
 
     updateCaDataFromMaster () {
@@ -4111,6 +4147,81 @@ class CaIdentificationController extends CorrectiveActionController {
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);
         }, 0);
+    }
+
+    clickNcLetterResultOkFunction () {
+        let dataGrid = getGridInstance( this.associatedNcLetterListGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        if ( selectedRows.length > 0 ) {
+            angular.element( '#associatedNcLetterSelect' ).modal( 'hide' );
+            this.saveLinkedNcLetterInformation(selectedRows);
+        } else {
+            this.openAssociatedNcLetterSelectModal(false);
+        }
+    }
+
+    saveLinkedNcLetterInformation(ncLines) {
+        this.linkNcLetter = true;
+        let ncLetters = [];
+        ncLines.forEach((ncLine) => {
+            ncLetters.push(ncLine.ncLetter);
+        });
+        this.caLinkedDocumentModifiedRow.ncLetters = ncLetters;
+        this.caLinkedDocumentGridData.forEach((caLinkedDocument)=> {
+            if (caLinkedDocument.modLinkNum === this.caLinkedDocumentModifiedRow.modLinkNum) {
+                caLinkedDocument.ncLetters = ncLetters;
+            }
+        });
+        this.saveCaLinkedDocument();
+    }
+
+    openAssociatedNcLetterSelectModal( confirm) {
+        if ( confirm ) {
+            if (!this.associatedNcLetterListGridConfig) {
+                this.associatedNcLetterListGridConfig = this.geNcLetterListGrid();
+            }
+            angular.element( '#associatedNcLetterSelect' ).modal( 'show' );
+        } else {
+            let warningMessage = this.vari[0].MORE_THAN_ONE_NC_LETTER_EXIST_CHOOSE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(response => {
+                    this.openAssociatedNcLetterSelectModal(true);
+                });
+        }
+    }
+
+    geNcLetterListGrid () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getNcLetterListGridColumns( this.vari[0] );
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+        };
+
+        gridConfig.stateStoring = initGridStateStoring( this, this.associatedNcLetterListGridContainer, this.associatedNcLetterListConfigGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.associatedNcLetterListGridContainer, this.associatedNcLetterListConfigGenericName, this.gridConfigList, this.vari[0] );
+
+        return gridConfig;
+    }
+
+    getNcLetterListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   lang.LETTER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectCode',
+                "caption":   lang.DEFECT_CODE,
+            }
+        ];
+        return columns;
     }
 }
 
