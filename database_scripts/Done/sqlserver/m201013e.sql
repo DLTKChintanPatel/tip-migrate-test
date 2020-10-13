@@ -10,7 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm201013c'
+select @filename = 'm201013e'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
 if @res = 1
@@ -25,11 +25,7 @@ Begin
     --            Put all SQL statements here
     -- ----------------------------------------------------------------------
         
-    select @res = count(1) from Q_FIELD where ID = 954;
-    if @res >= 1
-    BEGIN
-        UPDATE Q_FIELD SET DISPLAY_KEY = 'PROJECT_PRIORITY_RATING' WHERE ID = 954;
-    END;
+    UPDATE Q_FIELD SET DISPLAY_KEY = 'PROJECT_PRIORITY_RATING' WHERE ID = 954;
 
     -- ----------------------------------------------------------------------
     -- This EXECUTE MUST be here to prevent this batch from running again
