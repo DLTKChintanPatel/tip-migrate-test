@@ -1,4 +1,4 @@
-// LINT_TAG 63F5CEDBA789A5DA8371076B69EA24D2CB0BCB0FE86AE14F0DF53033DB22F692
+// LINT_TAG 6550B3BBE8BEB8B0281C171BED0916C2EFC6D27D87D4A36568F17CA490711625
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -165,7 +165,7 @@ class TetsInspectionCreateController extends TestInspectController {
             this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F' || this.dataObject.isFailChain;
             this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F' || this.dataObject.isFailChain;
             this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" && data.snSetup.reqCnfmDfctInfo === "F";
-            this.allowPrintLabel = this.userData.businessUnitObj.printCsvLblFile === "T";
+            this.allowPrintLabel = this.userData.businessUnitObj.printCsvLblFile === "C";
             this.hideComponentdetail = (data.snSetup.disableCompDetails === "T" && data.snSetup.reqCnfmDfctInfo === "F" && data.snSetup.useRefdesigCompFromBom === "F" && data.snSetup.forceCompDetailsByDefect === "F" && this.forceCompDetail === "F");
             // this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
             this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" || this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
