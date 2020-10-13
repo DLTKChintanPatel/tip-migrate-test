@@ -1,4 +1,4 @@
-// LINT_TAG FBC659595736B76CE3E1BAC342A922F7038CE458011A682182D670EADDD3EFAC
+// LINT_TAG F7CE310726F17D806902805C0CC8F7D3C8A0235D83DAF67CE1A2DEF04815A17D
 'use strict';
 
 import $log from 'hlog';
@@ -50,6 +50,10 @@ class MDCategoryCodeFormViewController extends MDCategoryCodeController {
 
         this.loadData();
         this.setUserAccess();
+
+        if (this.domain.isNew) {
+            this.initNew();
+        }
     }
 
     setUserAccess() {
@@ -140,8 +144,7 @@ class MDCategoryCodeFormViewController extends MDCategoryCodeController {
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if ( !this.domain.saveDataDisable ) {
                     event.preventDefault();
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#warningModal' ).modal( 'show' );
+                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 doLogout = false;
                 break;
