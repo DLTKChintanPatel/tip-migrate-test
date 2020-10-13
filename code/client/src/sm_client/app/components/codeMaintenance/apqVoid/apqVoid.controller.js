@@ -1,4 +1,4 @@
-// LINT_TAG A9C17B31CDA28F96D824FF4DE8565AB2FA0F1831814746B7FCB4AC272AC948A2
+// LINT_TAG B40CAA98A489D851C1E51D2BAAD56E31C6D54D2DA4F145AA724FBD5F6E50D770
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -29,6 +29,10 @@ class APQVoidController extends ComponentController {
             this.$state.go('error', { "data": this.warningMessage });
         }
 
+        if (!this.$state.previousState.name.includes("app.apqvoid")) {
+            this.domain.clear();
+        }
+
         $scope.$on('tip:logout', (event) => {
             $log.info("APQVoidController tip:logout", event);
             this.removeOrAddListeners(false);
@@ -54,12 +58,12 @@ class APQVoidController extends ComponentController {
     }
 
     allowPrev() {
-        return (this.domain.currentGridResults && this.domain.currentGridResults.length > 0
+        return (this.domain.voidGridData && this.domain.voidGridData.length > 0
             && this.domain.currentVoidIndex > 0) ? true : false;
     }
 
     allowNext() {
-        return (this.domain.currentGridResults  && this.domain.currentGridResults.length > 0
+        return (this.domain.voidGridData  && this.domain.voidGridData.length > 0
              && this.domain.currentVoidIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
     }
 
