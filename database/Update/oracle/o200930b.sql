@@ -8,6 +8,8 @@
        desc: Adding Default APQ Reassignment Notification Template in G_NOTIFICATION_TEMPLATE table.
 */
 
+set define off;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
