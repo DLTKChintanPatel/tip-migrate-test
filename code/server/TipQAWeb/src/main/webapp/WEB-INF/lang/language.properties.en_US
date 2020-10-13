@@ -9948,3 +9948,4 @@ DUPLICATE_APQ_TYPE_TO_TASK_PLAN_TEMP_REL = A duplicate APQ Type to Task Plan Tem
 APQ_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND = APQ Type to Task Plan Template Relationship not found.
 DUPLICATE_APQ_TYPE_TO_APPR_GROUP_REL = A duplicate APQ Type to Approval Group Relationship already exists. Please select a different relationship.
 APQ_TYPE_APPR_GROUP_REL_NOT_FOUND =  APQ Type to Approval Group Relationship not found.
+PROJECT_PRIORITY_RATING = Project Priority Rating
