@@ -4895,7 +4895,7 @@ class NcIdentificationController extends NonconformanceController {
                 case "stateChange":
                     if (event) {
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && (this.domain.isNcUpdating || (this.domain.isNcCreating && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
+                        if (!this.isFromNcUIConfig && (this.domain.isNcUpdating || this.dataService.childNcCreating || (this.domain.isNcCreating && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             if (this.goingToStateWithoutSaving == "app.nonconformance.ncdiscrepancy" && this.ncRecord.ncStatus && this.ncRecord.ncStatus == "NEW") {
                                 let self = this;
@@ -4913,6 +4913,7 @@ class NcIdentificationController extends NonconformanceController {
                             break;
                         }
                     }
+                    this.dataService.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();
