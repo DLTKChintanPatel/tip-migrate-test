@@ -5218,10 +5218,15 @@ class ShopFloorExecutionController extends ComponentController {
     customeElementDataUpdated() {
         this.isCustomElementEdited = true;
     }
+    
+    isReadOnlyOrNoEditAccess() {
+        return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C';
+    }
 
     getAttachmentSettings() {
         let attachmentSetting = {
-            "isViewOnly":          false,
+            // "isViewOnly":          false,
+            "isViewOnly":          this.isReadOnlyOrNoEditAccess(),
             "moduleType":          "SN",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,

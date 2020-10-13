@@ -1,4 +1,4 @@
-// LINT_TAG 5C8B96FA82C221E7A1DD9CEA533C3C54202FF5BDF5F16A9FED934921794D5DD9
+// LINT_TAG 9D199DF777DCB408B2F04273BFCD293952540CEA4D306F127F9896CD8C50C6B8
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -162,7 +162,7 @@ import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
 import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
-import './correctiveAction/caAdministration/caCodeMaintenance/caRiskAssessmentLevel/caRiskAssessmentLevel';
+import './codeMaintenance/mdRiskAssessmentLevel/mdRiskAssessmentLevel';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
@@ -336,7 +336,7 @@ export default angular.module('app.components', [
     'app.chlettertype',
     'app.chreports',
     'app.cahumanfactorycategory',
-    'app.cariskassessmentlevel',
+    'app.mdriskassessmentlevel',
     chProcessReportType.name,
     'app.tmclassscheduling',
     'app.tmpersonnelmaster',

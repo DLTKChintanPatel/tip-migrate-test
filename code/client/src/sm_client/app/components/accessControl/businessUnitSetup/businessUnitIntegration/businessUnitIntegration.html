@@ -90,35 +90,70 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].HELP_AND_PRINTING}}">{{vm.vari[0].HELP_AND_PRINTING}}</legend>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-2 col-sm-3 col-xs-6">
-                        <label style="float:right">{{vm.vari[0].WEB_HELP_ROOT_DIRECTORY}}</label>
+                    <div class="col-md-7">
+                        <div class="col-md-4 col-sm-4 col-xs-6">
+                            <label style="float:right">{{vm.vari[0].WEB_HELP_ROOT_DIRECTORY}}</label>
+                        </div>
+                        <div class="col-md-8 col-sm-8 col-xs-6">
+                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.webHelpRootDir" maxlength="125"
+                            ng-focus="vm.helpModalListener(vm.vari[0].WEB_HELP_ROOT_DIRECTORY, 'Web_Help_Root_Directory', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:7')" ></span>
+                        </div>
+                        <div class="col-md-4 col-sm-4 col-xs-6">
+                            <label style="float:right" >{{vm.vari[0].BUSINESS_SPECIFIC_HELP_FILE}}</label>
+                        </div>
+                        <div class="col-md-8 col-sm-8 col-xs-6">
+                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.businessHelpFile" maxlength="255"
+                            ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_SPECIFIC_HELP_FILE, 'Business_Specific_Help', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:9')"></span>
+                        </div>
                     </div>
-                    <div class="col-md-5 col-sm-4 col-xs-6">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.webHelpRootDir" maxlength="125"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WEB_HELP_ROOT_DIRECTORY, 'Web_Help_Root_Directory', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:7')" ></span>
-                    </div>
-                    <div class="col-md-4 col-sm-4 col-xs-11">
-                        <label style="float:right" > {{vm.vari[0].ALL_PRINT_OPERATIONS_WILL_GENERATE_CSV }} </label>
-                    </div>
-                    <div class="col-md-1 col-sm-1 col-xs-1">
-                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.printCsvLblFile" ng-true-value="'T'" ng-false-value="'F'" 
-                        ng-focus="vm.helpModalListener(vm.vari[0].ALL_PRINT_OPERATIONS_WILL_GENERATE_CSV, 'All_Print_Label_operations', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:8')">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-2 col-sm-3 col-xs-6">
-                        <label style="float:right" >{{vm.vari[0].BUSINESS_SPECIFIC_HELP_FILE}}</label>
-                    </div>
-                    <div class="col-md-5 col-sm-4 col-xs-6">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.businessHelpFile" maxlength="255"
-                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_SPECIFIC_HELP_FILE, 'Business_Specific_Help', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:9')"></span>
-                    </div>
-                    <div class="col-md-4 col-sm-4 col-xs-11">
-                        <label style="float:right" > {{vm.vari[0].DEFAULT_TO_CODE_39_EXTENDED }} </label>
-                    </div>
-                    <div class="col-md-1 col-sm-1 col-xs-1">
-                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useCode39Extended" ng-true-value="'T'" ng-false-value="'F'" 
-                        ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_TO_CODE_39_EXTENDED, 'Default_to_Code39_Extended', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:10')">
+                    <div class="col-md-5">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].LABEL_MANAGEMENT}}">{{vm.vari[0].LABEL_MANAGEMENT}}</legend>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="pull-right">
+                                            <label>{{vm.vari[0].PRINT_LABELS}}</label>
+                                            <input type="radio" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.printCsvLblFile" value="P" ng-click="vm.changePurgeDbRecordsOlderThanValue()" ng-change="vm.dataModified()"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="col-md-11">
+                                            <label style="float:right" > {{vm.vari[0].DEFAULT_TO_CODE_39_EXTENDED }} </label>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.printCsvLblFile != 'P'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.useCode39Extended" ng-true-value="'T'" ng-false-value="'F'">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="pull-right">
+                                            <label>{{vm.vari[0].GENERATE_DATEBASE_RECORD}}</label>
+                                            <input type="radio" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.printCsvLblFile" value="D" ng-change="vm.dataModified()"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="col-md-9" style="padding-right: 0;">
+                                            <label style="float:right" > {{vm.vari[0].PURGE_DATABASE_RECORDS_OLDER_THAN }} </label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.printCsvLblFile != 'D'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.purgeDbRecordsOlderThan">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="pull-right">
+                                            <label>{{vm.vari[0].GENERATE_CSV_FILE}}</label>
+                                            <input type="radio" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.printCsvLblFile" value="C" ng-click="vm.changePurgeDbRecordsOlderThanValue()" ng-change="vm.dataModified()"/>
+                                        </div>
+                                    </div>
+                                </div>
+                        </fieldset>
                     </div>
                 </div>
                 <!-- <div class="row margin-btn-rows">

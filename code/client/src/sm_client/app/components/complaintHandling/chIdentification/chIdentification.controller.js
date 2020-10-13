@@ -1,4 +1,4 @@
-// LINT_TAG AF8C2572DEC82EBF92054886E9E5FFCB2B2F46C6A5EC2415A5481850B4430923
+// LINT_TAG 6CCEA04D18A52EF6B151174C9D047252BB265754638D7384E14451F53922473C
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1410,7 +1410,7 @@ class ChIdentificationController extends ComplaintHandlingController {
 
         this.criticalView = [ {
             "id":                      "chSummary",
-            "elementType":             "textarea",
+            "elementType":             "textareaForTextSummary",
             "displayLabelID":          "CH_SUMMARY",
             "isVisible":               true,
             "isReadOnly":              false,

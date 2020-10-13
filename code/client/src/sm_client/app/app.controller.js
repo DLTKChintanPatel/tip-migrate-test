@@ -1,4 +1,4 @@
-// LINT_TAG EF3D2B77B87831C273DF01569C4303718B7107216253216527C3145439EDE47B
+// LINT_TAG 50F967BC1CD660ABBBBDE29E75C3D34223FFCA9D6B969C61D37EB75069EFD948
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3717,13 +3717,6 @@ class AppController extends ComponentController {
                                         "url":        "app.cahumanfactorycategory.cahumanfactorycategoryquery",
                                         "parentName": "app.cahumanfactorycategory",
                                         "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168 ? this.userData.menuAccessMap.CAfrmCaHumanFactorCategory168.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('CAfrmGRiskAssessmentLevel168'),
-                                        "name":       lang.RISK_ASSESSMENT_LEVEL,
-                                        "url":        "app.cariskassessmentlevel.cariskassessmentlevelquery",
-                                        "parentName": "app.cariskassessmentlevel",
-                                        "accessType": this.userData && this.userData.menuAccessMap.CAfrmGRiskAssessmentLevel168 ? this.userData.menuAccessMap.CAfrmGRiskAssessmentLevel168.accessType : "N"
                                     }
                                 ]
                             },
@@ -5010,6 +5003,14 @@ class AppController extends ComponentController {
                                         "parentName": "app.codemaintenance.mdtaskcode",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmGTaskCodes953 ? this.userData.menuAccessMap.MDfrmGTaskCodes953.accessType : "N",
                                         "module":     "MD"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmGRiskAssessmentLevel953'),
+                                        "name":       lang.RISK_ASSESSMENT_LEVEL,
+                                        "url":        "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
+                                        "parentName": "app.mdriskassessmentlevel",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953 ? this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType : "N",
+                                        "module":     "MD"
                                     }
                                 ]
                             }
@@ -5726,6 +5727,13 @@ class AppController extends ComponentController {
             if ((this.openedModules.filter(row => row === "SR")).length == 0) {
                 modList = modList.filter(row => row.appliesToSr === "T");
                 this.openedModules.push("SR");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getAdvProductQuality(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "APQ")).length == 0) {
+                modList = modList.filter(row => row.gMotdExt.appliesToApq === "T");
+                this.openedModules.push("APQ");
             } else {
                 modList = [];
             }

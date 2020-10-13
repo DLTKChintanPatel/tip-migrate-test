@@ -1,4 +1,4 @@
-// LINT_TAG 9F0E01AE9970312454F213044780834C7F85722CA5A37F821309BC1B0612D339
+// LINT_TAG FB73E8982AA07CCF37A97D48CC45EA7FC0A952989D2A2DE1F5632997B2907062
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -291,7 +291,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
         } else {
             selectedRows = this.domain.employeeCheckedOutTempList;
         }
-        if (this.userData.businessUnitObj.printCsvLblFile == "F") {
+        if (this.userData.businessUnitObj.printCsvLblFile == "P") {
             // for (var i = 0; i < selectedRows.length;i++) {
             // setTimeout(() => {
             if (selectedRows.length > 0) {

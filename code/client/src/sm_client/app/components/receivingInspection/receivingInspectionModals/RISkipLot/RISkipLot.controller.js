@@ -1,4 +1,4 @@
-// LINT_TAG 111D24AEB45261F7C3394582570D9CF03196DD5387BCF1C457DE4B3B05443A
+// LINT_TAG 5192723ACD917A8575F2D8332131303CA217154F675E74AED3252F0982719BE9
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -275,7 +275,7 @@ class RISkipLotController extends ReceivingInspectionController {
                 "id":                      "printLabels",
                 "elementType":             "uicheckbox",
                 "displayLabelID":          "PRINT_LABELS",
-                "isVisible":               this.domain.riSetup.labelSn > 0 && this.userData.businessUnitObj.printCsvLblFile == "T",
+                "isVisible":               this.domain.riSetup.labelSn > 0 && this.userData.businessUnitObj.printCsvLblFile == "C",
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,

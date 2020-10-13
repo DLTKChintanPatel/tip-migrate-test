@@ -1,4 +1,4 @@
-// LINT_TAG 2E5637963835900714DB6D24ADC61BF8FED729B51E2C6D3B14A6020C091DF25F
+// LINT_TAG 5793ED18536DF2407303E51B85160C7F7A0ECF422BE7DDE7ECF1A7E28777DD02
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -333,7 +333,7 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].CUSTOMER_SITES;
-                if (this.queryData.mrpType === "ORACLE" || this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType !== "DELTEK") {
                     agent = {
                         "grid": "customerSiteContacts"
                     };
@@ -866,7 +866,7 @@ class maintainenceController extends configurationInterface {
             case "Customer":
                 saveRequest.stgCustomerData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgCustomerSitesData = toBeSavedOrUpdatedRows[1];
-                if (this.queryData.mrpType === "ORACLE" || this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType !== "DELTEK" ) {
                     saveRequest.stgCustomerSiteContactsData = toBeSavedOrUpdatedRows[2];
                 }
                 break;
@@ -1351,7 +1351,7 @@ class maintainenceController extends configurationInterface {
             case "Customer":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgCustomerData ? agentGridData.stgCustomerData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgCustomerSitesData ? agentGridData.stgCustomerSitesData : [];
-                if (this.queryData.mrpType === "ORACLE" || this.queryData.mrpType === "TIPQA") {
+                if (this.queryData.mrpType !== "DELTEK") {
                     this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgCustomerSiteContactsData ? agentGridData.stgCustomerSiteContactsData : [];
                 }
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];

@@ -1,19 +1,19 @@
 // LINT_TAG A97CE9DB0E0376D1FEC8B7346F56C6201CD87C4D6A9D94ED24185C6A97F15276
 'use strict';
 import $log from 'hlog';
-import CARiskAssessmentLevelController from './../caRiskAssessmentLevel.controller';
+import MDRiskAssessmentLevelController from '../mdRiskAssessmentLevel.controller';
 
-class CARiskAssessmentLevelQueryController extends CARiskAssessmentLevelController {
-    constructor(caRiskAssessmentLevelQueryService, dataService, $state, cariskassessmentleveldomain, $stateParams, $q, $scope, $location, $timeout, cariskassessmentlevelservice) {
-        super('riskAssessmentLevelQuery', dataService, cariskassessmentleveldomain, caRiskAssessmentLevelQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+class MDRiskAssessmentLevelQueryController extends MDRiskAssessmentLevelController {
+    constructor(mdRiskAssessmentLevelQueryService, dataService, $state, mdriskassessmentleveldomain, $stateParams, $q, $scope, $location, $timeout, mdriskassessmentlevelservice) {
+        super('riskAssessmentLevelQuery', dataService, mdriskassessmentleveldomain, mdRiskAssessmentLevelQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
-        this.caRiskAssessmentLevelQueryService = caRiskAssessmentLevelQueryService;
-        this.caRiskAssessmentLevelService = cariskassessmentlevelservice;
+        this.mdRiskAssessmentLevelQueryService = mdRiskAssessmentLevelQueryService;
+        this.mdRiskAssessmentLevelService = mdriskassessmentlevelservice;
         this.parentScope = $scope.$parent.$parent.vm;
         super.activate();
-        this.domain = cariskassessmentleveldomain;
+        this.domain = mdriskassessmentleveldomain;
         this.domain.clear();
         this.warningMessage = ""
         this.initializeVariables();
@@ -59,14 +59,14 @@ class CARiskAssessmentLevelQueryController extends CARiskAssessmentLevelControll
             }
             else{
                 if(data.data.riskAssessmentLevelList){
-                    this.domain.caRiskAssessmentLevelGridData = data.data.riskAssessmentLevelList;
+                    this.domain.mdRiskAssessmentLevelGridData = data.data.riskAssessmentLevelList;
                 } else{
-                    this.domain.caRiskAssessmentLevelGridData = []
+                    this.domain.mdRiskAssessmentLevelGridData = []
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedRecord = {};
                 this.domain.activeQuery = this.domain.active;
-                this.$state.go("app.cariskassessmentlevel.cariskassessmentlevellist");
+                this.$state.go("app.mdriskassessmentlevel.mdriskassessmentlevellist");
             }
         });
     }
@@ -78,4 +78,4 @@ class CARiskAssessmentLevelQueryController extends CARiskAssessmentLevelControll
   
 }
 
-export default CARiskAssessmentLevelQueryController;
+export default MDRiskAssessmentLevelQueryController;

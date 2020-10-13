@@ -1,4 +1,4 @@
-// LINT_TAG 5F65DB9591C16BE13920D658BEEBC48C7D0EC84BA49B959E16B5FC7147638B3E
+// LINT_TAG C1E2282E26D1E111BAAB4691D804E24625DEB7D54CD01DA4374A58BDC4BC68C2
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -72,6 +72,9 @@ class ApqListController extends AdvProductQualityController {
                 "paginate": false,
                 "pageSize": 8
             } );
+            setTimeout(() => {
+                self.buildAdditionalGridColumns(self);
+            }, 0);
             this.domain.currentGridResults = this.apqListGridData;
         } else {
             this.refreshData();
@@ -245,7 +248,7 @@ class ApqListController extends AdvProductQualityController {
                 } else {
                     $log.info( "loadApqList.messageType: " + data.data.messageType );
                     this.apqListGridData = data.data.apqResultDTOList ? data.data.apqResultDTOList : [];
-                    // this.updateDateGridColumnsToMapSource();
+                    this.buildAdditionalGridColumns(this);
                     this.firstLoad = true;
                     this.domain.originalApqGridData = this.apqListGridData;
                     this.apqMapSource = new DevExpress.data.DataSource( {
@@ -293,6 +296,55 @@ class ApqListController extends AdvProductQualityController {
             let pageIndex = Math.floor(rowIndex / pgSize);
             dataGrid.pageIndex(pageIndex);
         }
+    }
+
+    buildAdditionalGridColumns(self) {
+        let dataGrid = getGridInstance( self.apqListGridContainer );
+        let addon = [];
+        if (self.apqListGridData && self.apqListGridData[0] && self.apqListGridData[0].additionalFields) {
+            addon = self.apqListGridData[0].additionalFields;
+        }
+
+        let columns = self.apqListService.getListGridColumns(this.vari[0]);
+        let state = dataGrid.state();
+
+        dataGrid.beginUpdate();
+
+        for (let i = 0; i < addon.length; i++) {
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.getVariMessage(addon[i].displayName);
+            let type = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            columns.push(column);
+        }
+
+        dataGrid.option("columns", columns);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+            }
+        }
+        dataGrid.endUpdate();
     }
 }
 

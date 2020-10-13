@@ -1,4 +1,4 @@
-// LINT_TAG E7F3182AC0E9AFBAF928084C2C6150A4416081CEB95C924FA7A7B943D69C7EF8
+// LINT_TAG 28B469BEBAF5FDF2B88202BAAA2F0C6311E249EFF75C87DB8F70734ADDA5585
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -89,11 +89,11 @@ class ChProcessReportTypeController extends ComponentController {
     }
 
     disableNext() {
-        return this.domain.recordEdited || !this.domain.currentSelectedRecordOriginalData.length || this.domain.currentRecordIndex == this.domain.currentSelectedRecordOriginalData.length - 1;
+        return this.domain.recordEdited || !this.domain.chProcessReportTypeGridData.length || this.domain.currentRecordIndex == this.domain.chProcessReportTypeGridData.length - 1;
     }
 
     disablePrev() {
-        return this.domain.recordEdited || !this.domain.currentSelectedRecordOriginalData.length || !this.domain.currentRecordIndex;
+        return this.domain.recordEdited || !this.domain.chProcessReportTypeGridData.length || !this.domain.currentRecordIndex;
     }
 
     disableAdd() {
