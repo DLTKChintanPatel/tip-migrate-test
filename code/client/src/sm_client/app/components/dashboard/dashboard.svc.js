@@ -1,4 +1,4 @@
-// LINT_TAG 7CCF1FA9608875176C4339F2B7E620718BC2DE550ACECBD6B6BA17435EB21DE9
+// LINT_TAG 58359B7A33C5ABD362EA92978CE6F0789792970968E12BE63E6E106A00EE5D87
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1545,6 +1545,10 @@ class DashboardService {
             default:
                 return {};
         }
+    }
+
+    saveChartOrdersForDashboard(params) {
+        return this.dataservice.saveChartOrdersForDashboard(params).then(data => data.data);
     }
     //
     static factory(dataService) {

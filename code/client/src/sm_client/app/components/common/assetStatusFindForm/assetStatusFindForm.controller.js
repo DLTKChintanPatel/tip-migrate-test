@@ -1,4 +1,4 @@
-// LINT_TAG 10B520A1B46A13AB41072119F618449395873A829907F3433663237697A4DE5E
+// LINT_TAG DA5F60BDF0A7EC27E1E2A9F96FDF7B7D59952BFBD8BEECB5D73BFDE8930272D5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,7 +21,7 @@ class AssetStatusFindFormController {
     }
 
     initialize() {
-        $('#assetStatusQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#assetStatusQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#assetStatusQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetStatusQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -146,6 +146,7 @@ class AssetStatusFindFormController {
         let dataGrid = getGridInstance(this.assetStatusListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.assetStatusFindFormGridMutipleClickOK(selectedRows);
+        angular.element('#assetStatusQuery').modal('hide');
     }
 
     AssetStatusGridClickCancel() {

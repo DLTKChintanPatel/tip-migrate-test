@@ -3,22 +3,22 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].FIND_DM_TASK_CODE}}</h5>
+                <h5 class="modal-title text-center">{{vm.modalHeader}}</h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findDmTaskCodeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findDmTaskCodeQuery')">
-                        <a id="fndDmTaskCodeQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="fndDmTaskCodeQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findDmTaskCodeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findDmTaskCodeQueryResult')">
-                        <a id="fndDmTaskCoResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="fndDmTaskCoResult" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findDmTaskCodeQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findDmTaskCodeQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findDmTaskCodes()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR
@@ -46,11 +46,19 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.taskDesc"  name="none" autocomplete="off"/>
                         </div>
                     </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <div id="header" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled, text: vm.vari[0].HEADER}'
+                            class="dx-check-box-font-fix" ng-model="vm.findForm.header"></div>
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-sm-9 col-md-9 col-lg-9">
                             <div class="active-box">
-                            <div id="appliesToDmViewerFindform" dx-check-box='{bindingOptions:{ disabled: "vm.fromDmModule == true" }, value: undefined, onValueChanged: checkBoxToggled, text: vm.vari[0].APPLIES_TO_DM}'
+                            <div ng-show="vm.fromDmModule" id="appliesToDmViewerFindform" dx-check-box='{bindingOptions:{ disabled: "vm.fromDmModule == true" }, value: undefined, onValueChanged: checkBoxToggled, text: vm.vari[0].APPLIES_TO_DM}'
                                 class="dx-check-box-font-fix" ng-model="vm.findForm.appliesToDM"></div>
+                            <div ng-show="vm.fromAPQModule" id="appliesToAPQViewerFindform" dx-check-box='{bindingOptions:{ disabled: "vm.fromAPQModule == true" }, value: undefined, onValueChanged: checkBoxToggled, text: vm.vari[0].APPLIES_TO_APQ}'
+                            class="dx-check-box-font-fix" ng-model="vm.findForm.appliesToAPQ"></div>
                         </div>
                     </div>
                     </div>
@@ -62,11 +70,11 @@
                                     <div class="col-md-12 col-sm-12">
                                         <div class="row" id="radioset">
                                             <div class="col-md-6 col-sm-6">
-                                                <input type="radio" id="radio1" name="radio" ng-model="vm.findForm.taskPlanCompletion"
+                                                <input type="radio" id="radio1" name="radio" ng-model="vm.findForm.taskPlanCompletion" ng-disabled="!vm.fromDmModule"
                                                     value="A"><label for="radio1">{{vm.vari[0].PRE_APPROVAL}}</label>
                                             </div>
                                             <div class="col-md-6 col-sm-6">
-                                                <input type="radio" id="radio2" name="radio" ng-model="vm.findForm.taskPlanCompletion"
+                                                <input type="radio" id="radio2" name="radio" ng-model="vm.findForm.taskPlanCompletion" ng-disabled="!vm.fromDmModule"
                                                     value="P"><label for="radio1">{{vm.vari[0].POST_APPROVAL}}</label>
                                             </div>
                                         </div>
@@ -76,7 +84,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="findDmTaskCodeQueryResult" class="tabcontent white-bk">
+                <div id="findDmTaskCodeQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.clickDmTaskCodeOkFunction()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.taskCodeGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div

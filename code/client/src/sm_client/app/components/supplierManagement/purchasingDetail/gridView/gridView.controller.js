@@ -1,4 +1,4 @@
-// LINT_TAG 746B9CE6D4482C8A23341E05B01E5B89A9D1FD0785B30F32A1AE250CC901D09E
+// LINT_TAG C9C6388EEB3CEB672217FE50017AC4AF38DFBDC6E421B4DA76667DB3B13FDCAF
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -15,6 +15,7 @@ class GridViewController extends PurchasingDetailController {
         this.fromName = $state.previousState.name;
         this.timeout = $timeout;
         $log.info("previous state: " + this.fromName);
+        this.selectMode = 'single';
 
         this.routeCode = "";
         this.inspectionRequired = null;
@@ -67,25 +68,33 @@ class GridViewController extends PurchasingDetailController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.scrolling = {
-            "mode":            "virtual",
-            "showScrollbar":   "always",
-            "useNative":       false,
-            "scrollByContent": true,
-            "scrollByThumb":   true
+            "mode":          "virtual",
+            "showScrollbar": "always"
         };
         gridConfig.focusedRowEnabled = true;
+        gridConfig.selection.mode = this.selectMode;
         gridConfig.keyExpr = [ "poNumber", "poLine", "releaseNumber", "businessUnit", "routeCode", "inspRequired", "poLineStatus", "hostOrganization", "revision" ];
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
             $log.info('onContentReady');
-            superOnContentReady(e);
             let dataGrid = e.component;
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            if (sortOptions.length > 0) {
+                let opt = sortOptions[0];
+                if (opt) {
+                    if ((typeof opt.selector) == 'function') {
+                        dataGrid.getDataSource().sort(null);
+                    }
+                }
+            }
+            superOnContentReady(e);
 
             if (this.gridViewService.poLineList.length > 0) {
                 self.gridViewService.anyPurchaseOrders = true;
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                $log.info("sortOptions", sortOptions);
 
                 let keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 ) {
@@ -129,20 +138,24 @@ class GridViewController extends PurchasingDetailController {
 
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            var dataGrid = getGridInstance(this.gridContainer);
-            if (dataGrid._options.selection.mode == "single") {
+            if (self.selectMode == 'single') {
                 // this.gridViewService.currentRecordIndex = this.gridViewService.poLineList.indexOf(e.selectedRowsData[0]);
-                let delayed = false;
                 if (gridDoubleClick(e)) {
-                    this.gridViewService.getPurchaseLineData(e.data);
+                    $log.info("onRowClick gridDoubleClick: ", e);
                     this.updateHeaderSection(e.data);
+                    this.gridViewService.opLineIndex = self.gridViewService.sortedFilteredGpoLineList.findIndex( (rec) => {
+                        return rec.riPoLineItemPk == e.data.riPoLineItemPk;
+                    });
+                    this.gridViewService.getPurchaseLineData(e.data);
                     this.$state.go('app.suppliermanagement.purchasingdetail.poline', {});
                 } else {
                     this.timeout(() => {
                         this.gridViewService.getPurchaseLineData(e.data);
                     }, 350);
                     this.updateHeaderSection(e.data);
-                    this.gridViewService.opLineIndex = e.rowIndex;
+                    this.gridViewService.opLineIndex = self.gridViewService.sortedFilteredGpoLineList.findIndex( (rec) => {
+                        return rec.riPoLineItemPk == e.data.riPoLineItemPk;
+                    });
                     this.changeSelectedRow();
                 }
             }
@@ -179,10 +192,11 @@ class GridViewController extends PurchasingDetailController {
 
     toggleSelection() {
         if (this.gridViewService.multipleSelection) {
-            $('#gridViewContainer').dxDataGrid('instance').option('selection.mode', 'multiple');
+            this.selectMode = 'multiple';
         } else {
-            $('#gridViewContainer').dxDataGrid('instance').option('selection.mode', 'single');
+            this.selectMode = 'single';
         }
+        $('#gridViewContainer').dxDataGrid('instance').option('selection.mode', this.selectMode);
     }
     updateHeaderSection(rowData) {
         this.gridViewService.opLineIndex = this.gridViewService.sortedFilteredGpoLineList.indexOf(rowData);

@@ -1,4 +1,4 @@
-// LINT_TAG CBB20D578E6B5E38181AE58F42548A62F820724A01F5E4E8782DA4F4DA2A777F
+// LINT_TAG D6343F61EE0EA93DEBD02EB78BB3874A797BDF1A3F3CD1E81E56101E371C439F
 'use strict';
 import $log from 'hlog';
 
@@ -85,6 +85,12 @@ class caApprovalsService {
                 //     this.defaultSetCellValue(rowData, newValue);
                 // },
                 // width: '10%'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'apprRejectReason',
+                "dataType":  'string',
+                "caption":   lang.APPROVAL_REJECTION_REASON
             },
             {
                 "alignment": 'center',

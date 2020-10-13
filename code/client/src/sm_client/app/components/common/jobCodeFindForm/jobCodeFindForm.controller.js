@@ -1,4 +1,4 @@
-// LINT_TAG D72F479421387C21209222BC1CB9D7132ED0DE48B7BDB88786E2EE982FF4F5FC
+// LINT_TAG B7D42213063DCCD5D607EDF02084A5302CC3A24815E127A50A38A1D2ED2265CB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,7 +17,7 @@ class JobCodeFindFormController {
     }
 
     initialize() {
-        $('#jobCodeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#jobCodeQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#jobCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#jobCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -115,6 +115,7 @@ class JobCodeFindFormController {
         let dataGrid = getGridInstance(this.jobCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.jobCodeFindFormGridClickOK(selectedRows);
+        angular.element('#jobCodeQuery').modal('hide');
     }
 
     jobCodeGridClickCancel() {

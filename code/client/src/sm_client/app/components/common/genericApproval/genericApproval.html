@@ -17,7 +17,7 @@
                         ng-attr-title="{{vm.vari[0].READY_FOR_APPROVAL}}">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
                 </div>
                 <div class="row" ng-if="vm.planItem == 'WORK ORDER'">
-                    <button class="btn btn-md btn-primary ng-binding" ng-click="vm.cancelApproval()"
+                    <button class="btn btn-md btn-primary ng-binding" ng-mousedown="vm.cancelApproval()"
                         ng-disabled="vm.sfeSetup.alwAssocMfgPlan != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING'"
                         ng-attr-title="{{vm.vari[0].CANCEL_APPROVAL}}">{{vm.vari[0].CANCEL_APPROVAL}}</button>
                 </div>

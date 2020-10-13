@@ -1,4 +1,4 @@
-// LINT_TAG 2D93CECB04E103421F7857FC214941ECC7B584DF882FAF4A51A9F507DB7C4B2F
+// LINT_TAG 4723899DB63ED8B7202A1141B02B5895B92F4433D30D8AD3681B58BD64DF040D
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -120,21 +120,27 @@ class TraceableBOMQueryController extends TraceableBOMController {
 
     openUlPartNumberFind() {
         this.domain.queryPartNumberSelector = 'ulPartNumber';
+        this.domain.queryPartCriticalitySelector = 'ulPartCriticalityCode';
         openPartNumberFindForm(this, true);
     }
 
     openLlPartNumberFind() {
         this.domain.queryPartNumberSelector = 'llPartNumber';
+        this.domain.queryPartCriticalitySelector = 'llPartCriticalityCode';
         openPartNumberFindForm(this, true);
     }
 
     openPhantomPartNumberFind() {
         this.domain.queryPartNumberSelector = 'llPhantomNextAssembly';
+        this.domain.queryPartCriticalitySelector = '';
         openPartNumberFindForm(this, true);
     }
 
     partNumberFindFormGridClickOK([ row ]) {
         this.domain.query[this.domain.queryPartNumberSelector] = row.partNumber;
+        if (this.domain.queryPartCriticalitySelector) {
+            this.domain.query[this.domain.queryPartCriticalitySelector] = row.partCriticalityCode;
+        }
         angular.element('#partNumberQuery').modal('hide');
     }
 

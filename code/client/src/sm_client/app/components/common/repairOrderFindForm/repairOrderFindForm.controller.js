@@ -1,4 +1,4 @@
-// LINT_TAG B13CA438A7221B9B9079CE5ED5946ABE155EA7D4B5368C6E16026882C85F8010
+// LINT_TAG 875C8525CBD11277EA1001B006806D06C905DB1D6F1CE5D1A5B92D7C8109E281
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,7 +17,7 @@ class RepairOrderFindFormController {
     }
 
     initialize() {
-        $('#repairOrderQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#repairOrderQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#repairOrderQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#repairOrderQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -215,6 +215,7 @@ class RepairOrderFindFormController {
 
     repairOrderGridClickOK() {
         parentScope.repairOrderFindFormGridClickOK(this.repairOrderRowData);
+        angular.element('#repairOrderQuery').modal('hide');
     }
 
     repairOrderGridClickCancel() {

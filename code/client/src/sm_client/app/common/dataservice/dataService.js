@@ -1,5 +1,5 @@
 
-// LINT_TAG E09134956E03DFE1D8799772CDB3A3C06B72187557746C86A885CFB58FBF20F6
+// LINT_TAG 519B623486CEF10BEDD034118BF58C81D3A41FE8AFED61A3B789F1C3476DE683
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -38,6 +38,7 @@ class DataService {
         this.startMs = null;
         this.lastUserActivityUpdated = 0;
         this.userActivityCheckInterval = 20 * 60 * 1000;
+        this.sessionTimeout = {};
     }
 
     isUndefinedOrNull(obj) {
@@ -296,7 +297,7 @@ class DataService {
         this.updateRequests(hideLoadPanel);
         $.ajax({
             "type":     'PUT',
-            "async":    false,
+            "async":    true,
             "url":      url,
             "dataType": 'json',
             "headers":  {
@@ -319,9 +320,9 @@ class DataService {
         });
     }
 
-    updateLoggedInUsers(api) {
+    updateLoggedInUsers(api, bypassTime) {
         // this.updateRequests(hideLoadPanel);
-        if (new Date().getTime() - this.lastUserActivityUpdated < this.userActivityCheckInterval) {
+        if ((new Date().getTime() - this.lastUserActivityUpdated < this.userActivityCheckInterval) && !bypassTime) {
             return;
         }
         if (this.getUser() == undefined) {
@@ -365,6 +366,7 @@ class DataService {
         return HTTP.get(this).put(url, queryJson, customHeader).then(data => {
             $log.info('DataService::doPut Url and ms: ', [ url, new Date().getTime() - ms ]);
             this.updateReponses(hideLoadPanel);
+            this.updateSessionTimout();
             return data;
         }, response => {
             $log.error('Server Request Error: ', response);
@@ -376,6 +378,16 @@ class DataService {
             return Q.get(this).reject(response);
         });
     }
+
+    updateSessionTimout() {
+        clearTimeout(this.sessionTimeout);
+        if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
+            this.sessionTimeout = setTimeout(function() {
+                $('#timeoutWarning').modal('show');
+            }, 1000 * 60 * (this.getUser().getUserData().setupObj.inactiveUserTime - .5));
+        }
+    }
+
     doGet(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
@@ -846,9 +858,37 @@ class DataService {
         return this.doPut('getIpToolUsage', params, true);
     }
     login(loginId, businessUnit) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
         return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit });
     }
     logout(loginId, businessUnit, loginSessionID, sync) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         } else {
@@ -856,18 +896,51 @@ class DataService {
         }
     }
     springLogout(sync) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             this.doSyncPut('j_spring_security_logout', {});
         } else {
             return this.doPut('j_spring_security_logout', {});
         }
     }
-    deleteLoggedInUsers(loginId, businessUnit) {
+    deleteLoggedInUsers(loginId, businessUnit, sync) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
         let params = {
             "loginId":      loginId,
             "businessUnit": businessUnit
         };
-        return this.doPut('/deleteLoggedInUsers', params);
+        //return this.doSyncPut('/deleteLoggedInUsers', params);
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('/deleteLoggedInUsers', params);
+        } else {
+            return this.doPut('/deleteLoggedInUsers', params);
+        }
     }
     // Start NonconformanceClosureController
 
@@ -1574,11 +1647,17 @@ class DataService {
         return this.doPut('ri/getRiSpecificCriteriaHistory', params);
     }
 
-    getNCListForPartNumber(partNumber) {
+    massReassignRi(params) {
+        return this.doPut('ri/massReassign', params);
+    }
+
+    getNCListForPartNumber(partNumber, isShowLimitedRecord, ncStatus) {
         const params = {
             "partNum":            partNumber,
             "businessUnit":       this.getUser().getUserData().businessUnit,
-            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "showLimitedRecord":  isShowLimitedRecord,
+            "ncStatus":           ncStatus
         };
         return this.doPut('/getNonconformanceList', params, true);
     }
@@ -1673,9 +1752,9 @@ class DataService {
 
     // Audit Management server calls
     // TODO Remove this call
-    getAuditList(params) {
-        return this.doPut('audit/getAuditList', params);
-    }
+    // getAuditList(params) {
+    //     return this.doPut('audit/getAuditList', params);
+    // }
 
     queryAuditList(params) {
         return this.doPut('audit/queryAuditList', params);
@@ -2111,9 +2190,9 @@ class DataService {
 
     //Corrective Action
     // TODO Remove
-    getCAList(params) {
-        return this.doPut('ca/list', params);
-    }
+    // getCAList(params) {
+    //     return this.doPut('ca/list', params);
+    // }
 
     queryCAList(params) {
         return this.doPut('ca/queryCAList', params);
@@ -2121,6 +2200,10 @@ class DataService {
 
     getCAApprovals(params) {
         return this.doPut('ca/ApprovalsList', params);
+    }
+
+    getCorrectHistList(params) {
+        return this.doPut('ca/getCorrectHistList', params);
     }
 
     getCaRecord(params) {
@@ -2968,6 +3051,10 @@ class DataService {
         return this.doPut('nc/validateSerialAllotment', params);
     }
 
+    validateSerialAllotmentForCh(params) {
+        return this.doPut('ch/validateSerialAllotment', params);
+    }
+
     processToNextNcStatus(params) {
         return this.doPut('nc/processToNextNcState', params);
     }
@@ -2998,6 +3085,10 @@ class DataService {
 
     getNcTaskPlanTemplateList(params) {
         return this.doPut('nc/getNcTaskPlanTemplateList', params);
+    }
+
+    getConfirmationChildNcSaving(params) {
+        return this.doPut('nc/confirmChildNcSave', params);
     }
 
     saveNcDisposition(params) {
@@ -3968,6 +4059,14 @@ class DataService {
         return this.doPut('ac/pwAdmin', params);
     }
 
+    getRiPwAdmin(params) {
+        return this.doPut('ri/pwAdmin', params);
+    }
+
+    getApqPwAdmin(params) {
+        return this.doPut('apq/pwAdmin', params);
+    }
+
     //////////// End of PwAdmins
 
     getDmType(params) {
@@ -4341,6 +4440,10 @@ class DataService {
         return this.doPut('traceableConfiguration/snLowerLevelAuditTrail', params);
     }
 
+    getValidationResultForUpplorLevel(params) {
+        return this.doPut('tc/getValidationResultForUpplorLevel', params);
+    }
+
     getTcUpperLevelAudit(params) {
         return this.doPut('traceableConfiguration/snUpperLevelAuditTrail', params);
     }
@@ -4674,6 +4777,10 @@ class DataService {
         return this.doPut('dataCapture/deleteCustomElement', params);
     }
 
+    reactivateCustomElement(params) {
+        return this.doPut('dataCapture/reactivateCustomElement', params);
+    }
+
     customElementAuditTrail(params) {
         return this.doPut('dataCapture/dataSegment/auditTrail', params);
     }
@@ -4993,6 +5100,14 @@ class DataService {
 
     saveUpdateCauseCode(params) {
         return this.doPut('cm/updateSaveCauseCode', params);
+    }
+
+    getApprRejectList(params) {
+        return this.doPut('cm/getApprRejectList', params);
+    }
+
+    updateSaveApprReject(params) {
+        return this.doPut('cm/updateSaveApprReject', params);
     }
 
     saveUpdateCorrectiveActionCode(params) {
@@ -6304,11 +6419,11 @@ class DataService {
 
     //DM Task Code
     //query
-    getDMTaskCode(params) {
+    getMDTaskCode(params) {
         return this.doPut("dm/getDMTaskCode", params);
     }
     //Update
-    updateDMTaskCode(params) {
+    updateMDTaskCode(params) {
         return this.doPut("dm/updateDMTaskCode", params);
     }
     //Task code list
@@ -6339,10 +6454,6 @@ class DataService {
 
     deleteGDeptToApprovalRecord(params) {
         return this.doPut("gd/deleteGDeptToApprovalRecord", params);
-    }
-
-    getGTaskPlanTemplate(params) {
-        return this.doPut("g/getGTaskPlanTemplate", params);
     }
 
     SaveOrUpdateGTaskPlanTemplate(params) {
@@ -6531,11 +6642,11 @@ class DataService {
     listissuetoUpdate(params) {
         return this.doPut("cm/getInTransactions", params);
     }
-    getGtEscalationResultList2(params) {
-        return this.doPut("gt/getGtPreventMaintenance", params);
+    getGtEscalationResultList(params) {
+        return this.doPut("gt/getGtListForEsc", params);
     }
-    updateGtEscalationVoidDocument(params) {
-        return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
+    saveGtEscalationData(params) {
+        return this.doPut("gt/saveGtEscalationData", params);
     }
 
     getAssetFamilyList(params) {
@@ -7440,6 +7551,10 @@ class DataService {
 
     testDbConnection(params) {
         return this.doPut('interface/testDbConnection', params);
+    }
+
+    testRestConnection(params) {
+        return this.doPut('interface/testRestConnection', params);
     }
 
     testSoapMethod(params) {
@@ -8978,6 +9093,254 @@ class DataService {
 
     getSkillLevelListByLoginId(params) {
         return this.doPut('tm/getSkillLevelListByLoginId', params);
+    }
+
+    getSavedCustomElementDataForSr(params) {
+        return this.doPut('sr/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForSr(params) {
+        return this.doPut('sr/dataCapture/saveData', params);
+    }
+
+    validateGtMaster(params) {
+        return this.doPut('gt/validateGtMaster', params);
+    }
+
+    getSkillsExpirationReport(params) {
+        return this.doPut("tm/skillsExpiration", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getSkillLevelByPersonnelReport(params) {
+        return this.doPut('tm/skillLevelByPersonnel', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getTmTrainingClassHist(params) {
+        return this.doPut('tm/getTmTrainingClassHist', params);
+    }
+
+    saveOrUpdateApqType(params) {
+        return this.doPut('apq/saveOrUpdateApqType', params);
+    }
+
+    getApqTypeList(params) {
+        return this.doPut('apq/getApqTypeList', params);
+    }
+
+    deleteApqType(params) {
+        return this.doPut('apq/deleteApqType', params);
+    }
+
+    getApqTypeHistList(params) {
+        return this.doPut('apq/getApqTypeHistList', params);
+    }
+
+    getApqTypeApprGroupRelList(params) {
+        return this.doPut('apq/getApqTypeApprGroupRelList', params);
+    }
+
+    getApqTypesForReport(params) {
+        return this.doPut('apq/getApqTypesForReport', params);
+    }
+
+    printApqTrackingReport(params) {
+        return this.doPut("apq/getApqTrackingReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    updateSaveApqApprGroupRelRecord(params) {
+        return this.doPut('apq/updateSaveApqApprGroupRelRecord', params);
+    }
+
+    deleteApqTypeApprGroupRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeApprGroupRelRecord', params);
+    }
+
+    queryApqList(params) {
+        return this.doPut('apq/queryApqList', params);
+    }
+
+    getSavedCustomElementDataForApq(params) {
+        return this.doPut('apq/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForApq(params) {
+        return this.doPut('apq/dataCapture/saveData', params);
+    }
+
+    saveOrUpdateAdvProductQualityModule(params) {
+        return this.doPut('saveOrUpdateAdvProductQualityModule', params);
+    }
+
+    getSecGrpToApqTypeRelList(params) {
+        return this.doPut("securityGroup/apqTypeRel/list", params);
+    }
+
+    updateSecGrpToApqTypeRel(params) {
+        return this.doPut("securityGroup/apqTypeRel/update", params);
+    }
+
+    getApqTypeReportTypeRelList(params) {
+        return this.doPut('apq/getApqTypeReportTypeRelList', params);
+    }
+
+    updateSaveApqReportTypeRelRecord(params) {
+        return this.doPut('apq/updateSaveApqReportTypeRelRecord', params);
+    }
+
+    deleteApqTypeReportTypeRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeReportTypeRelRecord', params);
+    }
+
+    getApqTypeTaskPlanTempRelList(params) {
+        return this.doPut('apq/getApqTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveApqTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('apq/updateSaveApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteApqTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('apq/deleteApqTypeTaskPlanTempRelRecord', params);
+    }
+
+    getApqData(params) {
+        return this.doPut('apq/getApqData', params);
+    }
+
+    getApqAuxiliaryData(params) {
+        return this.doPut('apq/getApqAuxiliaryData', params);
+    }
+
+    getApqVoidList(params) {
+        return this.doPut('apq/getApqVoidData', params);
+    }
+
+    voidApq(params) {
+        return this.doPut('apq/voidApqDocument', params);
+    }
+
+    updateGtEscalationVoidDocument(params) {
+        return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
+    }
+
+    getApqProcessReportList(params) {
+        return this.doPut('apq/getApqProcessReportList', params);
+    }
+
+    updateSaveApqProcessReportRecord(params) {
+        return this.doPut('apq/updateSaveApqProcessReportRecord', params);
+    }
+
+    deleteApqProcessReportRecord(params) {
+        return this.doPut('apq/deleteApqProcessReportRecord', params);
+    }
+
+    getApqListForEscApq(params) {
+        return this.doPut('apq/getApqListForEscApq', params);
+    }
+
+    getApqTypeListforCurrentBu(params) {
+        return this.doPut('apq/getApqTypeListForEscApq', params);
+    }
+
+    saveApqEscalationData(params) {
+        return this.doPut('apq/saveApqEscalationData', params);
+    }
+
+    getGCategoryList(params) {
+        return this.doPut("cm/getGCategoryList", params);
+    }
+
+    saveUpdateGCategory(params) {
+        return this.doPut("cm/saveUpdateGCategory", params);
+    }
+
+    saveOrUpdateApqRecord(params) {
+        return this.doPut('apq/createOrUpdate', params);
+    }
+
+    getApqTypesToCreate(params) {
+        return this.doPut('apq/getApqTypesToCreate', params);
+    }
+
+    getApqTypeHist(params) {
+        return this.doPut('apq/getApqTypeHist', params);
+    }
+
+    saveChartOrdersForDashboard(params) {
+        return this.doPut('dashboard/saveChartOrdersInGDashboardUserWeb', params);
+    }
+
+    getApqSubscriptionList(params) {
+        return this.doPut('subscription/getApqSubscriptionList', params);
+    }
+
+    updateSaveApqSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveApqSubscriptionRelation', params);
+    }
+
+    deleteApqSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteApqSubscriptionRelation', params);
+    }
+
+    getApqTaskPlanList(params) {
+        return this.doPut('apq/getApqTaskPlanList', params);
+    }
+
+    saveApqTaskPlans(params) {
+        return this.doPut('apq/saveApqTaskPlans', params);
+    }
+
+    saveOrUpdateSrLetterDistribution(params) {
+        return this.doPut('SupplierPerformance/saveOrUpdateLetterDistribution', params);
+    }
+
+    getSrLetterDistributionList(params) {
+        return this.doPut('SupplierPerformance/getSrLetterDistributionList', params);
+    }
+
+    getApqApprovalsList(params) {
+        return this.doPut('apq/getApqApprovalsList', params);
+    }
+
+    createOrUpdateApqApproval(params) {
+        return this.doPut('apq/createOrUpdateApqApproval', params);
+    }
+
+    updateApqApprovalCommentsAndAttach(params) {
+        return this.doPut('apq/updateApqApprovalCommentsAndAttach', params);
+    }
+
+    saveApprovalList(params) {
+        return this.doPut('apq/saveApprovalList', params);
+    }
+
+    processToNextAPQStatus(params) {
+        return this.doPut('apq/processToNextStatus', params);
+    }
+
+    reverseApqRecord(params) {
+        return this.doPut('apq/reverseApqRecord', params);
+    }
+
+    getApqActionHistoryList(params) {
+        return this.doPut('apq/getApqActionHistoryList', params);
+    }
+
+    getApqProcessReportTypeList(params) {
+        return this.doPut('apq/getApqProcessReportTypeList', params);
+    }
+
+    getApqTypeToRptTypeRelList(params) {
+        return this.doPut('apq/getApqTypeToRptTypeRelList', params);
+    }
+
+    downloadApqProcessReport(params) {
+        return this.doPut("apq/apqProcessReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    reassignApqRecord(params) {
+        return this.doPut('apq/reassignApqRecord', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,10 +1,10 @@
-// LINT_TAG 9BBA45AB774475086707FF549961469B4F3E48444A29CB3A10BA44C8FDA817BA
+// LINT_TAG 781BB66D85F07D0DAB35F6B79241DBAA0BB27E718746A9A6F11DAC99C5192D20
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openCaCategoryFindForm } from '../../../common/caCategoryFindForm/caCategoryFindForm.controller';
+import { openCategoryCodeFindForm } from '../../../common/categoryCodeFindForm/categoryCodeFindForm.controller';
 import { openPoNumberFindForm } from '../../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
@@ -22,6 +22,7 @@ class assetRepairFormViewController extends AssetRepairController {
         this.domain = assetrepairdomain;
         this.warningMessOkClickAction = null;
         this.DisToolNum = false;
+        this.allowNavigationOnSaveButtonEnabled = false;
         // this.GenerateNc = true;
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
@@ -33,7 +34,7 @@ class assetRepairFormViewController extends AssetRepairController {
             this.updateDateFormatsToJSFormat(this);
         }
 
-        if (this.domain.recordEdited) {
+        if (this.domain.recordEdited && !$stateParams.ncsn) {
             this.record = {
                 "businessUnit": this.userData.businessUnit,
                 "gtype":        this.userData.gtData.gtype
@@ -41,6 +42,9 @@ class assetRepairFormViewController extends AssetRepairController {
         }
 
         if ($stateParams.ncsn) {
+            if (this.domain.recordEdited) {
+                this.record = this.domain.recordToSave;
+            }
             this.updateRecordAndSave($stateParams.ncsn);
         }
 
@@ -73,7 +77,10 @@ class assetRepairFormViewController extends AssetRepairController {
             self.getCommentsText();
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if (self.record.toolNum && self.record.toolNum != "" && self.record.repairStartDate) {
+            if (self.record.ncRequired == 'T' && !self.record.ncsn) {
+                self.warningMessage = self.vari[0].NC_REQUIRED_FOR_ASSET_REPAIR;
+                angular.element('#warningMessassetRepairFormView').modal('show');
+            } else if (self.record.toolNum && self.record.toolNum != "" && self.record.repairStartDate) {
                 self.saveDataAsset(self.record);
             } else if (!self.record.toolNum || self.record.toolNum == "") {
                 self.warningMessage = self.vari[0].PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI;
@@ -94,6 +101,7 @@ class assetRepairFormViewController extends AssetRepairController {
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
+            self.allowNavigationOnSaveButtonEnabled = false;
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.updateDateFormatsToJSFormat(self);
             self.commentAttachmentSetting.attachmentGrp = self.record.attachmentGrp;
@@ -115,11 +123,12 @@ class assetRepairFormViewController extends AssetRepairController {
         } );
 
         $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited ) {
+            if ( self.domain.recordEdited && !self.allowNavigationOnSaveButtonEnabled) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessassetRepairFormView').modal('show');
             }
+            self.allowNavigationOnSaveButtonEnabled = false;
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
@@ -210,13 +219,13 @@ class assetRepairFormViewController extends AssetRepairController {
         this.record.workOrder = rowData.workOrder;
         this.recordEdited();
     }
-    openCaCategoryFindForm() {
-        angular.element('#caCategoryQuery').modal('show');
-        openCaCategoryFindForm(this);
+    openCategoryCodeFindForm() {
+        angular.element('#categoryCodeQuery').modal('show');
+        openCategoryCodeFindForm(this, false, "CA");
     }
-    caCategoryFindFormGridClickOK(rowData) {
-        angular.element('#caCategoryQuery').modal('hide');
-        this.record.categoryCode = rowData.caCategory;
+    categoryCodeFindFormGridClickOK(rowData) {
+        angular.element('#categoryCodeQuery').modal('hide');
+        this.record.categoryCode = rowData.category;
         this.recordEdited();
     }
     openPoNumberFindForm() {
@@ -308,6 +317,7 @@ class assetRepairFormViewController extends AssetRepairController {
         this.saveUpdateAssetRepair(params)
             .then(data => {
                 $log.info('saveUpdateAssetRepair: ', data);
+                this.allowNavigationOnSaveButtonEnabled = false;
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessassetRepairFormView').modal('show');
@@ -417,7 +427,7 @@ class assetRepairFormViewController extends AssetRepairController {
                 }
             });
         }
-
+        this.domain.recordToSave = this.record;
         let propertyMap = {
             "ncPn":         "partNumber",
             "ncToolNum":    "toolNum",
@@ -504,6 +514,15 @@ class assetRepairFormViewController extends AssetRepairController {
     doFocus (id) {
         if ( id ) { //set focus for validation.
             $( '#' + id).focus();
+        }
+    }
+
+    ncRequiredChanged() {
+        this.recordEdited();
+        if (this.record.ncRequired == 'T') {
+            this.allowNavigationOnSaveButtonEnabled = true;
+        } else {
+            this.allowNavigationOnSaveButtonEnabled = false;
         }
     }
 

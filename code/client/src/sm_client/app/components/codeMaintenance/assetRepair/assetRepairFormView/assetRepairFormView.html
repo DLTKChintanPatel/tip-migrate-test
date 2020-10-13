@@ -108,7 +108,7 @@
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <button button class="btn btn-md btn-primary" ng-disabled="vm.record.ncsn || vm.isDisabled() || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord == true || vm.domain.recordEdited || !(vm.record.repairSn > 0)" ng-click="vm.generateNcStart(vm.record)">{{vm.vari[0].GENERATE_NC}}</button>
+                    <button button class="btn btn-md btn-primary" ng-disabled="vm.record.ncsn || vm.isDisabled() || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord == true || (vm.domain.recordEdited && !vm.allowNavigationOnSaveButtonEnabled) || !(vm.record.repairSn > 0)" ng-click="vm.generateNcStart(vm.record)">{{vm.vari[0].GENERATE_NC}}</button>
                 </div>
             </div>
         </div>
@@ -124,7 +124,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
                 <input type="text" ng-change="vm.recordEdited()" ng-disabled="true" class="form-control" ng-model="vm.record.categoryCode" capitalize="true" name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:13')" >
-                <!-- <span ng-click="vm.openCaCategoryFindForm()" ng-disabled="true" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
+                <!-- <span ng-click="vm.openCategoryCodeFindForm()" ng-disabled="true" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
             </div>
         </div>
     </div>
@@ -157,8 +157,8 @@
             <div class="row">
                 <div class="col-md-12">
                     <input type="checkbox" id="editCompleteDate" class="ng-pristine ng-untouched ng-valid ng-empty"
-                    ng-disabled="vm.isDisabled()" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.ncRequired"
-                    ng-change="vm.recordEdited()" />
+                    ng-disabled="vm.isDisabled() || vm.record.ncNumber || vm.domain.newRecord == true" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.ncRequired"
+                    ng-change="vm.ncRequiredChanged()" />
                     <!-- <input type="checkbox" ng-model="vm.record.waitingAudit"/> -->
                     <label>{{vm.vari[0].NONCONFORMANCE_REQ}}</label>
                  </div>
@@ -191,7 +191,7 @@
 <!-- Find loginform -->
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
-<tipcacategoryfindform lang="vm.vari[0]" pagescope="vm"></tipcacategoryfindform>
+<tipcategorycodefindform lang="vm.vari[0]" pagescope="vm"></tipcategorycodefindform>
 <tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
 <tiplinkednccreationprompt lang='vm.vari[0]' pagescope='vm'></tiplinkednccreationprompt>

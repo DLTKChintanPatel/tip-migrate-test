@@ -116,7 +116,9 @@
                                 <label for="passWord">{{vm.vari[0].ENTER_YOUR_PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="password" id="passWord" ng-model="vm.modifyPassword.password"
+                                <input type="password" id="passWord" ng-hide="vm.modifyPassword.ssoUser" ng-model="vm.modifyPassword.password"
+                                ng-focus="vm.helpModalListener(vm.vari[0].ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')"/>
+                                <input type="text" id="passWord" ng-hide="!vm.modifyPassword.ssoUser" ng-model="vm.modifyPassword.password"
                                 ng-focus="vm.helpModalListener(vm.vari[0].ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')"/>
                             </div>
                         </div>

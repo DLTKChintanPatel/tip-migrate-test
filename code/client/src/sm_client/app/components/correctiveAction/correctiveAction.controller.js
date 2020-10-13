@@ -1,4 +1,4 @@
-// LINT_TAG DD95592B6B71C849060567C083F6EA58B22D87F4294B1358467BCDB9CB3A39BE
+// LINT_TAG 4E664F04AB0E9490C8BC7A3B655C87EB16AD0D034C26D89FB772882D05B3FC68
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -204,7 +204,9 @@ class CorrectiveActionController extends ComponentController {
             (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) &&
             this.domain.getCaRecord().caStatus != 'CLS' &&  this.domain.getCaRecord().caStatus != 'VD' &&
             !this.domain.lockedByOther &&
-            this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T');
+            this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T'
+            && ((this.domain.getCaType() && this.domain.getCaType().limitReassignToAuthor == "T")
+                ? this.userData.loginId == this.domain.getCaRecord().caInspector : true));
     }
 
     canReassign() {
@@ -215,7 +217,9 @@ class CorrectiveActionController extends ComponentController {
         (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) &&
         this.domain.getCaRecord().caStatus != 'CLS' &&  this.domain.getCaRecord().caStatus != 'VD' &&
         !this.domain.lockedByOther &&
-        this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T';
+        this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T' &&
+        ((this.domain.getCaType() && this.domain.getCaType().limitReassignToAuthor == "T")
+            ? this.userData.loginId == this.domain.getCaRecord().caInspector : true);
     }
 
     getPwadmin () {
@@ -631,6 +635,7 @@ class CorrectiveActionController extends ComponentController {
             caRecord.dateResponseReceived = caRecord.dateResponseReceived ? this.frmtDateToDate( caRecord.dateResponseReceived ) : null;
             caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.frmtDateToDate( caRecord.dateSubmitToCust ) : null;
             caRecord.flwDateModified = caRecord.flwDateModified ? this.frmtDateToDate( caRecord.flwDateModified ) : null;
+            caRecord.dateEffectivenessDue = caRecord.dateEffectivenessDue ? this.frmtDateToDate( caRecord.dateEffectivenessDue ) : null;
         }
     }
 
@@ -655,6 +660,7 @@ class CorrectiveActionController extends ComponentController {
             caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.dateToFrmtDate( caRecord.dateSubmitToCust ) : null;
             caRecord.flwDateModified = caRecord.flwDateModified ? this.dateToFrmtDate( caRecord.flwDateModified ) : null;
             caRecord.nextEscDate = caRecord.nextEscDate ? this.dateToFrmtDate( caRecord.nextEscDate ) : null;
+            caRecord.dateEffectivenessDue = caRecord.dateEffectivenessDue ? this.dateToFrmtDate( caRecord.dateEffectivenessDue ) : null;
         }
     }
 
@@ -2612,6 +2618,12 @@ class CorrectiveActionController extends ComponentController {
                 }
             }
         });
+    }
+
+    canEditThisRecord(record) {
+        let setup = this.domain.getCaType();
+        let currentLoginId = this.userData.loginId;
+        return !(record && setup && currentLoginId && record.caStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.caWhoResp);
     }
 }
 

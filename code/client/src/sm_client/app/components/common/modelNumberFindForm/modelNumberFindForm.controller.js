@@ -1,4 +1,4 @@
-// LINT_TAG 4572AE84525AB9223BDBB5FA3629E5D22C7ED6C831391DC34DD93273273D02D2
+// LINT_TAG D6F8BCAB8DB6FC844F0C137C703515C3A8558CA5EF875A5D644DDD112164C9EC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -119,6 +119,7 @@ class ModelNumberFindFormController {
 
     modelNumberGridClickOK() {
         parentScope.modelNumberFindFormGridClickOK(this.modelNumberRowData);
+        angular.element('#modelNumberQuery').modal('hide');
     }
 
     modelNumberGridClickCancel() {

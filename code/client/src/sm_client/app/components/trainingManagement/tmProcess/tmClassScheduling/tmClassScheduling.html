@@ -12,7 +12,8 @@
                 <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || vm.domain.accessType != 'E'" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly()" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button> 
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.trainingClassAudit()" ng-disabled="vm.trainingClassAuditDisabled()"><i class="fa fa-history"></i></button>
                 <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.isScreenReadOnly()" ng-hide="vm.domain.currentSelectedRecord.RStatus != 'I'" ng-click="vm.reactivateSegment()"> {{ vm.vari[0].REACTIVATE }} </i></button>                  
             </div>
         </div>
@@ -89,6 +90,62 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="tmTrainingClassAudit" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].TRAINING_CLASS_AUDIT_TRAIL}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLASS_ID}}" >{{vm.vari[0].CLASS_ID}}</label>
+                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingClassSn" readonly>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.tmTrainingClassAuditContainer" gridconfig="vm.tmTrainingClassAuditGridConfig" results="vm.tmTrainingClassHistList"></tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-11">
+                        {{vm.vari[0].CLASS_PURPOSE}}
+                    </div>  
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-11">
+                        <div id="classPurposeHistContainer" dx-html-editor="vm.getEditorConfigForClassPurposeHist()"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-11" style="height:24px;">
+                        <attachmentbar class="dropdown" ng-disabled="true" settings="vm.classPurposeHistAttachments" save-parent="vm.classPurposeHistAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-11">
+                        {{vm.vari[0].INSTRUCTOR_COMMENTS}}
+                    </div>  
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-11">
+                        <div id="instructorCommentsHistContainer" dx-html-editor="vm.getEditorConfigForRemarksHist()"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-11" style="height:24px;">
+                        <attachmentbar class="dropdown" settings="vm.instructorHistCommentsAttachSettings" save-parent="vm.instructorHistCommentsAttachSettings(attachmentGrp)" ng-disabled="true"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal"  ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK }}</button>
             </div>
         </div>
     </div>

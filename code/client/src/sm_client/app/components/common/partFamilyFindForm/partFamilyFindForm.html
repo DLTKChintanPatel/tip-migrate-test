@@ -18,7 +18,7 @@
                         </a>
                     </li>
                 </ul>
-                <div id="findPartFamilyQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findPartFamilyQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findPartFamily()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
@@ -36,7 +36,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="findPartFamilyQueryResult" class="tabcontent white-bk">
+                <div id="findPartFamilyQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.clickPartFamilyOkFunction()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.partFamilyClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                

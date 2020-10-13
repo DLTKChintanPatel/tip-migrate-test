@@ -1,4 +1,4 @@
-// LINT_TAG C35B473BB22592018CCE0444D67C4A7CF923FD52848FDE4C2C7D00777A2D188F
+// LINT_TAG 4125ADE578DE6C3DCC08B180459D3AF9969C4C14F2B34E6741533CD1248CDB8F
 'use strict';
 import $log from 'hlog';
 import SupplierTypeController from '../supplierType.controller';
@@ -25,6 +25,7 @@ class SupplierTypeQueryController extends SupplierTypeController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        this.domain.active = true;
     }
 
     queryData() {

@@ -1,4 +1,4 @@
-// LINT_TAG E32683F99C75D159F0441A0C3CD10EFAC675D9E547881655A923D1540E06B94E
+// LINT_TAG 4C66D6C38F15EFB2C4A0DB75583C9E31B211966516CC0A8763A18D869262102F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -46,6 +46,7 @@ class CriteriaClassificationController extends ComponentController {
     }
 
     setAccess() {
+        this.validateUnAuthorizedAccess("MDfrmCriteriaClassification953", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap.MDfrmCriteriaClassification953 && this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {

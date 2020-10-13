@@ -49,6 +49,14 @@
                                 ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:5')" >
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label>
+                                <input type="text" capitalize="true" class="form-control"
+                                    ng-disabled="vm.domain.screenIsViewOnly || !vm.domain.newRecord" maxlength="6"
+                                    ng-change="vm.startedEditing()" ng-model="vm.routeCode.mrpRouteRev" autocomplete="off">
+                            </div>
+                        </div>
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}" ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_TYPE, 'Routing_Type', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:6')" >{{vm.vari[0].ROUTING_TYPE}}</label>
                         <div class="row">
                             <div class="col-md-6">

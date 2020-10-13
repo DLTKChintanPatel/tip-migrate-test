@@ -22,7 +22,7 @@
             <button class="btn btn-md btn-primary" ng-disabled = "vm.disableAddToPlan()"  ng-click="vm.addSpecificInstructionToPlan()" ng-hide = "vm.hideAddToPlan">{{vm.vari[0].ADD_TO_PLAN}}</button>
             <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isCopyHeaderDisable || vm.domain.accessType != 'E' || !vm.specificInstructionRecord.operationCode || this.screenIsViewOnly" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-primary" ng-hide="vm.domain.reactivateDisable || !vm.domain.currentSelectedSpecificInstructionRecord || vm.domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button>
-            <button class="btn btn-md btn-primary" ng-click="vm.openOperationCodeDetails()">{{vm.vari[0].OPERATION_CODE}}</button>
+            <button class="btn btn-md btn-primary" ng-hide="vm.userData.menuAccessMap.MDfrmOperation953.accessType == 'N'" ng-click="vm.openOperationCodeDetails()">{{vm.vari[0].OPERATION_CODE}}</button>
             <button class="btn btn-md btn-primary" ng-hide="!vm.isFromMfgPlan" ng-click="vm.goToRoutingOperationSteps()">{{vm.vari[0].ROUTING}}</button>
             <!-- <div ng-hide = "vm.hideCurrentOpFilter"> -->
                 <label ng-hide = "vm.hideCurrentOpFilter">{{vm.vari[0].CURRENT_OPERATION}}</label>
@@ -46,7 +46,7 @@
             <!-- <button class="btn" title="Reactivate" ng-hide="vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E'|| vm.domain.deleteDisable  || (vm.isFromMfgPlan && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
             || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button> -->
             <button class="btn" title="Save" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || vm.domain.saveDataDisable" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || vm.domain.saveDataDisable" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button class="btn" title="Audit Trail" ng-disabled="vm.domain.auditTrailDisable || !vm.domain.currentSelectedSpecificInstructionRecord" ng-click="vm.auditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history noMargin"></i></button>                      
         </div>
     </div>

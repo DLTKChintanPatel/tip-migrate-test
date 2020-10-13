@@ -27,7 +27,7 @@
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
                 <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].CANCEL}}"
-                    ng-disabled="vm.domain.recordChanged == false || vm.domain.readOnly" ng-click="vm.cancelChanges()">
+                    ng-disabled="vm.domain.recordChanged == false || vm.domain.readOnly" ng-mousedown="vm.cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>

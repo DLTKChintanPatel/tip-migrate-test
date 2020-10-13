@@ -1,8 +1,9 @@
-// LINT_TAG 9BBA85E6C2840B9F195DE9F94D8364B01598CD52C6F8DC3BC31BE735D271544F
+// LINT_TAG BCEFF891CB39A4E54263F65BB2D1692E4ADE997300B23CAA6A1E73172C542A56
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick } from '../../grid/grid.controller';
+import FindFormSaveQueryController from '../findFormSaveQuery/findFormSaveQuery.controller';
 var parentScope = {};
 var findForm = {};
 
@@ -21,7 +22,7 @@ class CommodityFindFormController {
     }
 
     initialize () {
-        $('#commodityQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#commodityQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#commodityQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#commodityQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -67,12 +68,11 @@ class CommodityFindFormController {
         gridConfig.columns = this.getCommodityListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        // gridConfig.selection = {
-        //     "mode": "multiple"
-        // };
+        gridConfig.selection = {
+            "mode": this.mode
+        };
         gridConfig.bindingOptions = {
-            "dataSource":     'vm.results',
-            "selection.mode": 'vm.mode'
+            "dataSource": 'vm.results'
         };
         gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
@@ -125,6 +125,7 @@ class CommodityFindFormController {
         let selectedRows = dataGrid.getSelectedRowsData();
         $log.info("clickCommodityOkFundion parentScope: ", parentScope);
         parentScope.commodityFindFormGridClickOK( selectedRows );
+        angular.element('#commodityQuery').modal('hide');
     }
 
     commodityGridClickCancel () {

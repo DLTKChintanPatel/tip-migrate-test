@@ -1,4 +1,4 @@
-// LINT_TAG B155ACD071CF4A4C730E62152334165C861913BC26201234ED836BC61ADCA14B
+// LINT_TAG 50F7D0AEB16EF7189FD9503AD6161EBC9DC82ED9BD6AD3C1C900E0A1682334AA
 /**
  * Base controller class
  */
@@ -441,7 +441,7 @@ class ComponentController {
         $log.info("Component Logout");
         let user = this.getUser();
         if (dologout) {
-            this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit());
+            this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
             this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
         }
         this.springlogout();
@@ -2213,6 +2213,15 @@ class ComponentController {
                 map = null;
                 currentElement = "";      //If this is not here when the user gets focus of something, leaves the page, and comes back, they will not be able to
             });                                                     //create a listiner right off the bat without gaining focus of something else before it.
+        }
+    }
+
+    validateUnAuthorizedAccess(menuItem, errorMsg) {
+        let accessType = this.userData && this.userData.menuAccessMap[menuItem]
+            ? this.userData.menuAccessMap[menuItem].accessType : "N";
+        if (accessType == "N") {
+            let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { "data": message });
         }
     }
 }

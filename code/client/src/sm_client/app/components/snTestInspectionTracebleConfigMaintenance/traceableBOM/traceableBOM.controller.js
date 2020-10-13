@@ -1,4 +1,4 @@
-// LINT_TAG C5073CEB2F81F62A5988DF7DEB4A13AFD1CC90B2B3B9D8C1C4D3339547F6A7B0
+// LINT_TAG BC9BBBDF7B51907CFAFEF68C30DB8B8466A773BE9C0602AE118D0BBD0EE2A8DC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -90,6 +90,7 @@ class TraceableBOMController extends ComponentController {
             }
         } );
 
+        this.validateUnAuthorizedAccess("SNfrmSnBOM5", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
@@ -172,6 +173,27 @@ class TraceableBOMController extends ComponentController {
             this.domain.currentSelectedRecord.ulPartRev = row[0].partRevision;
             this.domain.currentSelectedRecord.partDesc = row[0].partDesc;
         }
+    }
+
+    lookupPartNumber () {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ulPartNumber) {
+            let params = {
+                "partNumber":   this.domain.currentSelectedRecord.ulPartNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.partInfoFromItemMaster(data.data.itemMaster);
+                }
+            });
+        } else {
+            this.partInfoFromItemMaster({});
+        }
+    }
+
+    partInfoFromItemMaster(rec) {
+        this.domain.currentSelectedRecord.partDesc = rec.partDesc;
+        this.domain.currentSelectedRecord.ulPartRev = rec.partRevision;
     }
 
     commentAttachmentSaveEvent ( attachmentGrp ) {
@@ -480,9 +502,10 @@ class TraceableBOMController extends ComponentController {
                 const message = this.vari[0][data.message] || data.message;
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let index = this.domain.traceableBOMUpperListGridData.indexOf(this.domain.currentRecordIndex);
+                let index = this.domain.traceableBOMUpperListGridData.indexOf(this.domain.currentSelectedRecord);
                 this.domain.traceableBOMUpperListGridData.splice(index, 1);
-                this.domain.traceableBOMUpperGridResults.splice(this.domain.currentRecordIndex, 1);
+                index = this.domain.traceableBOMUpperGridResults.indexOf(this.domain.currentSelectedRecord);
+                this.domain.traceableBOMUpperGridResults.splice(index, 1);
                 if (this.domain.traceableBOMUpperGridResults.length) {
                     this.domain.currentSelectedRecord = this.domain.traceableBOMUpperGridResults[0];
                     this.domain.currentRecordIndex = 0;

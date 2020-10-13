@@ -1,4 +1,4 @@
-// LINT_TAG 9EAA97A54277760DB6FDEC22612CDEFC8C69F0F0DFF997A01C30C9C5235A6B53
+// LINT_TAG 66BC04C2FE422CC8B39E166940942F29101E17312B298C1F0EEFEF6F4B24B076
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,23 +13,26 @@ import dmTaskPlanTemplateList from './dmTaskPlanTemplateList/dmTaskPlanTemplateL
 import dmTaskPlanTemplateResult from './dmTaskPlanTemplateResult/dmTaskPlanTemplateResult';
 import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
-
 let dmTaskPlanTemplate = angular.module('app.dmtaskplantemplate', [
-        'ui.router',
-        'ui.bootstrap',
-        dmTaskPlanTemplateList.name,
-        dmTaskPlanTemplateQuery.name,
-        dmTaskPlanTemplateResult.name,
-        messageDialogBox.name
-    ])
+    'ui.router',
+    'ui.bootstrap',
+    dmTaskPlanTemplateList.name,
+    dmTaskPlanTemplateQuery.name,
+    dmTaskPlanTemplateResult.name,
+    messageDialogBox.name
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.dmtaskplantemplate', {
                 "abstract": true,
-                "url": '/dmtaskplantemplate',
-                "template": '<dmtaskplantemplate></dmtaskplantemplate>'
+                "url":      '/dmtaskplantemplate',
+                "template": '<dmtaskplantemplate></dmtaskplantemplate>',
+                "params":   {
+                    "accessType": null,
+                    "module":     null
+                }
             });
     })
     .directive('dmtaskplantemplate', dmTaskPlanTemplateComponent)

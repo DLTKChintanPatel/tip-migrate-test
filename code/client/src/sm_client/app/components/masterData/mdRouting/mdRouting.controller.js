@@ -1,4 +1,4 @@
-// LINT_TAG ADAC8AA888830D116DCAD4B141091C9D0C2AB05DD9C922265A259388716FD7F8
+// LINT_TAG C3B614A54726BAF3A7E4617D3A1985B6BA9BF1BC38313320700D50808D9F2C33
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -39,14 +39,9 @@ class mdRoutingController extends masterDataController {
             }
         } );
 
-        if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953.accessType ) {
+        this.validateUnAuthorizedAccess("MDfrmRouting953", "NOT_AUTHORIZED_ROUTING");
+        if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V") {
             this.domain.screenIsViewOnly = true;
-            if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-                this.$state.go( 'error', { "data": this.warningMessage } );
-            } else if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" ) {
-                //Do nothing
-            }
         }
 
         if (!this.$state.previousState.name.includes("app.masterdata.mdrouting")) {
@@ -220,6 +215,7 @@ class mdRoutingController extends masterDataController {
             this.copyRoute.routeCode = this.newRouteCode;
             this.copyRoute.routeNumber = this.newRouteCodeNumber;
             this.copyRoute.routeDesc = this.newRouteCodeDesc;
+            this.copyRoute.mrpRouteRev = this.mrpRouteRev;
             // this.domain.routingData.routeCode.routeRev = 1;
             // this.domain.routingData.routeCode.whoModified = this.userData.loginId;
             // this.domain.routingData.routeCode.routingSequenceId = 0;
@@ -236,6 +232,7 @@ class mdRoutingController extends masterDataController {
         this.newRouteCode = "";
         this.newRouteCodeDesc = "";
         this.newRouteCodeNumber = "";
+        this.mrpRouteRev = "";
         this.copyRoute = angular.copy(this.domain.routingData.routeCode);
         this.copyRoute.planNumber = null;
         this.copyRoute.planRevision = null;

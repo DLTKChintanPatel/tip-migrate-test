@@ -1,4 +1,4 @@
-// LINT_TAG 93B38CCA5C519147E1751D15C1330D7B151C91A319AAD7E41FFB094EC6652690
+// LINT_TAG BB001DCFEB9B5104508AEBA4D520126B683F82BE5C47C0C77DA27A0693C4CD08
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -47,7 +47,7 @@ class RecordLockFindFormController {
     }
 
     initialize() {
-        $('#recordLockFind').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#recordLockFind').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#recordLockFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#recordLockFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

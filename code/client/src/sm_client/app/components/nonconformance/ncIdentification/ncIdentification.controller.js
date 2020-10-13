@@ -1,4 +1,4 @@
-// LINT_TAG 73F7AB6C9C3D0518731190BA9DA9487216E9C953B90D3BDABE5BB0EBA8311485
+// LINT_TAG 8981D3DAF1CDB694F03DA0790E3CA6AF97B7FA23D372023A49AF088AFA8249D8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -458,7 +458,8 @@ class NcIdentificationController extends NonconformanceController {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+
+            "receive": () => {
                 this.receiving = true;
             },
             "stop": () => {
@@ -2028,82 +2029,78 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     validateTraceByLot() {
-        if (this.traceByLotGridData.length > 0) {
-            let quantity = 0;
-            for (let i = 0; i < this.traceByLotGridData.length; i++) {
-                let warningMessage = null;
-                if (this.traceByLotGridData[i].quantity == null) {
-                    warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
-                }
-                if (warningMessage != null) {
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                            angular.element('#traceByLot').modal('show');
-                        }
-                    });
-                    return this.$q.resolve(false);
-                }
-                quantity = quantity + this.traceByLotGridData[i].quantity;
+        let quantity = 0;
+        for (let i = 0; i < this.traceByLotGridData.length; i++) {
+            let warningMessage = null;
+            if (this.traceByLotGridData[i].quantity == null) {
+                warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
             }
-            if (quantity > this.ncRecord.ncQtyNc) {
-                this.warningMessForLot = this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC;
-                angular.element('#traceByLot').modal('hide');
-                angular.element('#warningMessForLot').modal('show');
+            if (warningMessage != null) {
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        angular.element('#traceByLot').modal('show');
+                    }
+                });
                 return this.$q.resolve(false);
             }
-            if (this.partInfo && this.partInfo.isValid) {
-                if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
-                    if (this.partInfo.traceByLotCode == 'T' || this.partInfo.traceByDateCode == 'T' || this.partInfo.traceByHeatCode == 'T') {
-                        let failures = [];
-                        if (!this.traceByLotGridData || !this.traceByLotGridData.length) {
+            quantity = quantity + this.traceByLotGridData[i].quantity;
+        }
+        if (this.traceByLotGridData.length > 0 && quantity > this.ncRecord.ncQtyNc) {
+            this.warningMessForLot = this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC;
+            angular.element('#traceByLot').modal('hide');
+            angular.element('#warningMessForLot').modal('show');
+            return this.$q.resolve(false);
+        }
+        if (this.partInfo && this.partInfo.isValid) {
+            if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                if (this.partInfo.traceByLotCode == 'T' || this.partInfo.traceByDateCode == 'T' || this.partInfo.traceByHeatCode == 'T') {
+                    let failures = [];
+                    if (!this.traceByLotGridData || !this.traceByLotGridData.length) {
+                        if (this.partInfo.traceByLotCode == 'T') {
+                            failures.push(this.getVariMessage('LOT_CODE'));
+                        }
+                        if (this.partInfo.traceByDateCode == 'T') {
+                            failures.push(this.getVariMessage('DATE_CODE'));
+                        }
+                        if (this.partInfo.traceByHeatCode == 'T') {
+                            failures.push(this.getVariMessage('HEAT_CODE'));
+                        }
+                    } else {
+                        for (let item of this.traceByLotGridData) {
                             if (this.partInfo.traceByLotCode == 'T') {
-                                failures.push(this.getVariMessage('LOT_CODE'));
+                                if (!item.lotCode) {
+                                    if (failures.indexOf(this.getVariMessage('LOT_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('LOT_CODE'));
+                                    }
+                                }
                             }
                             if (this.partInfo.traceByDateCode == 'T') {
-                                failures.push(this.getVariMessage('DATE_CODE'));
+                                if (!item.dateCode) {
+                                    if (failures.indexOf(this.getVariMessage('DATE_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('DATE_CODE'));
+                                    }
+                                }
                             }
                             if (this.partInfo.traceByHeatCode == 'T') {
-                                failures.push(this.getVariMessage('HEAT_CODE'));
-                            }
-                        } else {
-                            for (let item of this.traceByLotGridData) {
-                                if (this.partInfo.traceByLotCode == 'T') {
-                                    if (!item.lotCode) {
-                                        if (failures.indexOf(this.getVariMessage('LOT_CODE')) == -1) {
-                                            failures.push(this.getVariMessage('LOT_CODE'));
-                                        }
-                                    }
-                                }
-                                if (this.partInfo.traceByDateCode == 'T') {
-                                    if (!item.dateCode) {
-                                        if (failures.indexOf(this.getVariMessage('DATE_CODE')) == -1) {
-                                            failures.push(this.getVariMessage('DATE_CODE'));
-                                        }
-                                    }
-                                }
-                                if (this.partInfo.traceByHeatCode == 'T') {
-                                    if (!item.heatCode) {
-                                        if (failures.indexOf(this.getVariMessage('HEAT_CODE')) == -1) {
-                                            failures.push(this.getVariMessage('HEAT_CODE'));
-                                        }
+                                if (!item.heatCode) {
+                                    if (failures.indexOf(this.getVariMessage('HEAT_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('HEAT_CODE'));
                                     }
                                 }
                             }
                         }
-                        if (failures.length > 0) {
-                            let failureString = failures.join(', ');
-                            if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
-                                let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
-                                this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.OK);
-                                return this.$q.resolve(false);
-                            } else {
-                                let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
-                                return this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                                    return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
-                                });
-                            }
+                    }
+                    if (failures.length > 0) {
+                        let failureString = failures.join(', ');
+                        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                            let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
+                            this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            return this.$q.resolve(false);
                         } else {
-                            return this.$q.resolve(true);
+                            let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
+                            return this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+                            });
                         }
                     } else {
                         return this.$q.resolve(true);
@@ -2207,6 +2204,11 @@ class NcIdentificationController extends NonconformanceController {
                         this.lookUpUIElementById['dueDate'].isReadOnly = this.isDueDateReadOnly();
                     }
                 }
+
+                if (!this.canEditThisRecord(this.ncRecord)) {
+                    this.setScreenViewOnly(false);
+                }
+
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
@@ -2416,7 +2418,7 @@ class NcIdentificationController extends NonconformanceController {
         // Part number related fields use the same Validate rule, only ncPn can be edited
         this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
         this.setElementState("ncPnDesc", "T", this.ncType.pnValidate, "F");
-        this.setElementState("ncPnRev", this.ncType.lockPnRevFldGen, this.ncType.pnValidate, this.ncType.forcePartRevision);
+        this.setElementState("ncPnRev", this.ncType.lockPnRevFldGen, "O", this.ncType.forcePartRevision);
         this.setElementState("ncModelNumber", "T", this.ncType.pnValidate, "F");
 
         this.setElementState("ncCommodity", this.ncType.lockCommodity, this.ncType.commodityValidate, "F");
@@ -4981,6 +4983,7 @@ class NcIdentificationController extends NonconformanceController {
         } else {
             this.ncRecord.partExtendedCost = null;
         }
+        this.serialPattern = rec.patternNumber ? rec.patternNumber : "";
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -5638,6 +5641,7 @@ class NcIdentificationController extends NonconformanceController {
                         angular.element("#addRecQtyModal").modal("show");
                     } else {
                         associatedGridRow.addedReceiverQty = associatedGridRow.lotQty;
+                        this.saveReceiversData();
                     }
                 } else {
                     if (this.ncType.autoAllocateRiSnTrace == "F") {
@@ -6696,7 +6700,7 @@ class NcIdentificationController extends NonconformanceController {
                (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
                 ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
                     parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
-                    parentLines[j].ncDesc, parentLines[j].ncInvestigation)); //TODO
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
             }
         }
         if (ncLineList.length > 0) {
@@ -6744,7 +6748,7 @@ class NcIdentificationController extends NonconformanceController {
                (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
                 ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
                     parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
-                    parentLines[j].ncDesc, parentLines[j].ncInvestigation)); //TODO
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
             }
         }
         if (ncLineList.length > 0) {
@@ -6788,7 +6792,7 @@ class NcIdentificationController extends NonconformanceController {
                (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
                 ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
                     parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
-                    parentLines[j].ncDesc, parentLines[j].ncInvestigation)); //TODO
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
             }
         }
         if (ncLineList.length > 0) {
@@ -6821,9 +6825,9 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    getNcLineItem(ncsn, currentNumber, businessUnit, processCode, defectLocation, defectCode, ncDesc, ncInvestigation) {
+    getNcLineItem(ncsn, currentNumber, businessUnit, processCode, defectLocation, defectCode, ncDesc, ncInvestigation, attachmentGrp) {
         let ncLineItem = {
-            "attachmentGrp":              0,
+            "attachmentGrp":              attachmentGrp ? attachmentGrp : 0,
             "attachmentGrpInvestigation": 0,
             "businessUnit":               businessUnit,
             "canumber":                   "",

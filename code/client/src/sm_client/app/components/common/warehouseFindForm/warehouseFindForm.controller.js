@@ -1,4 +1,4 @@
-// LINT_TAG 733B95CC1327CE6CC88F4D5092E4EF0055953D6D3BB2C633FA5FBCB0FA00DAA1
+// LINT_TAG DA74996110FFEA6C2A95A21A038802C81ABEC8872AD22999E81407C84D03F673
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -130,6 +130,7 @@ class WarehouseFindFormController {
 
     warehouseGridClickOK() {
         parentScope.warehouseFindFormGridClickOK(this.warehouseRowData);
+        angular.element('#warehouseQuery').modal('hide');
     }
 
     warehouseGridClickCancel() {

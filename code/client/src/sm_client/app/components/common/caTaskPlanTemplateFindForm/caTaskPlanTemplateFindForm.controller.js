@@ -1,4 +1,4 @@
-// LINT_TAG B12DADAF853B1EECD216BCF08C6177DE3F2FBAB6D215395D487B6B1B61D2DDE5
+// LINT_TAG 85C8C701CDA4B6FC139401507DF497C0614D62F6FF8A9F33E713F7F534AE50C3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -23,7 +23,7 @@ class CaTaskPlanTemplateFindFormController {
     }
 
     initialize() {
-        $('#caTaskPlanTemplateQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#caTaskPlanTemplateQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#caTaskPlanTemplateQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#caTaskPlanTemplateQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -210,6 +210,7 @@ class CaTaskPlanTemplateFindFormController {
         } else {
             parentScope.caTaskPlanTemplateFindFormGridClickOK(rows[0]);
         }
+        angular.element('#caTaskPlanTemplateQuery').modal('hide');
     }
 
     caTaskPlanTemplateGridClickCancel() {

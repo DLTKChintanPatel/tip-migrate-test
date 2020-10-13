@@ -1,10 +1,11 @@
-// LINT_TAG 1663F86D19F5B80AA64105B7C95A0F202CBD92E6CFB2DCC63DD307D9D38C29EF
+// LINT_TAG CCA64F35C65EEBF6726731BEEBF0C671CADDC7AF1C9D1E8BD170EF57ED694410
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
+import { openStandardDispositionFindForm } from '../../../../../common/standardDispositionFindForm/standardDispositionFindForm.controller';
 
 class ncTypeSetupCodeUsageGeneralController extends ncTypeSetupController {
-    constructor(ncTypeSetupCodeUsageGeneralService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+    constructor(ncTypeSetupCodeUsageGeneralService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
         super('ncTypeSetupCodeUsageGeneral', dataService, nctypesetupdomain, ncTypeSetupCodeUsageGeneralService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -14,11 +15,17 @@ class ncTypeSetupCodeUsageGeneralController extends ncTypeSetupController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
-        this.preventDispUseIfReworkArray = ["N","M","P"];
+        this.discrepancyDescFindFormActive = false;
+        this.dispositionDescFindFormActive = false;
+        this.oldDiscrepancyDesc = this.domain.ncType.discrepancyDesc;
+        this.oldDispositionDesc = this.domain.ncType.dispositionDesc;
+        this.isChangeValid = false;
+
+        this.preventDispUseIfReworkArray = [ "N", "M", "P" ];
         this.manageScreenAccess();
 
         let self = this;
-                
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -34,12 +41,11 @@ class ncTypeSetupCodeUsageGeneralController extends ncTypeSetupController {
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.manageScreenAccess();
         } );
-
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isNcTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isNcTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }
@@ -69,6 +75,88 @@ class ncTypeSetupCodeUsageGeneralController extends ncTypeSetupController {
                 break;
         }
         return doLogout;
+    }
+
+    openDiscrepancyDescFindForm() {
+        this.discrepancyDescFindFormActive = true;
+        this.openStandardDispositionFindForm();
+    }
+
+    openDispositionDescFindForm() {
+        this.dispositionFindFormActive = true;
+        this.openStandardDispositionFindForm();
+    }
+
+    openStandardDispositionFindForm() {
+        angular.element('#dispositionDataQuery').modal('show');
+        openStandardDispositionFindForm(this, false);
+    }
+
+    standardDispositionFindFormGridClickOK(data) {
+        if (this.discrepancyDescFindFormActive) {
+            this.domain.ncType.discrepancyDesc = data[0].shortDesc;
+            this.oldDiscrepancyDesc = data[0] = data[0].shortDesc;
+            this.dataModified();
+            this.discrepancyDescFindFormActive = false;
+        }
+
+        if (this.dispositionFindFormActive) {
+            this.domain.ncType.dispositionDesc = data[0].shortDesc;
+            this.oldDispositionDesc = data[0] = data[0].shortDesc;
+            this.dataModified();
+            this.dispositionFindFormActive = false;
+        }
+        angular.element('#dispositionDataQuery').modal('hide');
+    }
+
+    validateDiscrepancyDescOnBlur() {
+        if (this.domain.ncType.discrepancyDesc != this.oldDiscrepancyDesc) {
+            let discrepancyDesc = this.domain.ncType.discrepancyDesc;
+            this.validateStandardDisposition(discrepancyDesc);
+            if (this.isChangeValid) {
+                this.oldDiscrepancyDesc = this.domain.ncType.discrepancyDesc;
+                this.isChangeValid = false;
+            } else {
+                this.domain.ncType.discrepancyDesc = this.oldDiscrepancyDesc;
+            }
+        }
+    }
+
+    validateDispositionDescOnBlur() {
+        if (this.domain.ncType.dispositionDesc != this.oldDispositionDesc) {
+            let dispositionDesc = this.domain.ncType.dispositionDesc;
+            this.validateStandardDisposition(dispositionDesc);
+            if (this.isChangeValid) {
+                this.oldDispositionDesc = this.domain.ncType.dispositionDesc;
+                this.isChangeValid = false;
+            } else {
+                this.domain.ncType.dispositionDesc = this.oldDispositionDesc;
+            }
+        }
+    }
+
+    validateStandardDisposition(standDisp) {
+        $log.info( "validating standard disposition = " + standDisp );
+        let params = {
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit,
+            "shortDesc":    standDisp
+        };
+
+        this.ncTypeSetupCodeUsageGeneralService.getStandardDispositionList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element('#codeUsageWarningMess').modal('show');
+            } else {
+                let dispositionRecordList = data.dispositionRecordList;
+                if (dispositionRecordList.length == 0) {
+                    this.warningMessage = this.vari[0].INVALID_STANDARD_DISPOSITION_DESCRIPTION;
+                    angular.element('#codeUsageWarningMess').modal('show');
+                } else {
+                    this.isChangeValid = true;
+                }
+            }
+        });
     }
 }
 

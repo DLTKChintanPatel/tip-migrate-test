@@ -1,4 +1,4 @@
-// LINT_TAG F2446A9974C3DF3D16600C7DA8F931C47DCE2DE625588B60349A38CE3B73FE0F
+// LINT_TAG F170193EE4205FD5F10A0439C61A6A33EE4D5071928926307742BD1F93AE6BF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -1050,6 +1050,7 @@ class CopyMultiNcFormController {
         if (this.newNc.ncPn != rows[0].partNumber || this.newNc.ncPnRev != rows[0].partRevision) {
             this.newNc.ncPn = rows[0].partNumber;
             this.newNc.ncPnRev = rows[0].partRevision;
+            this.newNc.ncPartCriticality = rows[0].partCriticalityCode;
             this.setChanged();
         }
         angular.element('#copy_Entry').trigger('click');

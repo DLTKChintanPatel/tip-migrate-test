@@ -30,6 +30,10 @@
                     <input type="text" size="8" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.riQuality.activeAbbr" name="activityItem"
                     name="activityItem" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_ACTIVITY, 'Activity', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:1')" >
                 </div>
+                <div class="col-sm-12" ng-if="vm.domain.currentResultType == 'byPartNumber' && (vm.domain.riQuality.dpmo || vm.domain.riQuality.dpmo == 0)">
+                    <label for="">{{vm.vari[0].DPMO_VALUE}}</label>
+                    <input type="text" size="8" class="form-control input-sm" id="dpmo" readonly ng-model="vm.domain.riQuality.dpmo" name="dpmo" name="activityItem" autocomplete="off" >
+                </div>
             </div>
             <div class="col-md-5 col-sm-12">
                 <div class="col-sm-12">

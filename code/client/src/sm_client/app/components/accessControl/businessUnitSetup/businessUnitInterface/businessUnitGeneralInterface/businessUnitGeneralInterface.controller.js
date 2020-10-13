@@ -1,4 +1,4 @@
-// LINT_TAG 559D62DBFAEACD9FE58A38295324E2E5ECD0A98CFABC15AA76F2F7294FED1F57
+// LINT_TAG 3465629BE6AC6F1367D1EC8A13E3B2CFEC0FD94C010B55C08B1E9F05E501F125
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -156,6 +156,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     addInterfaceProfile() {
         this.queryData = {};
         this.isProfileEditable = true;
+        this.changeInterfaceConfigurationLabel();
         this.getMrpTypes();
         angular.element("#interfaceProfileModal").modal("show");
     }
@@ -169,10 +170,12 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             params.revisedBy = this.userData.loginId;
             params.dateRevised = new Date();
             params.businessUnit = this.domain.currentBuRecord.businessUnit;
-            if (params.mrpType == 'TIPQA') {
+            if (params.mrpType === 'TIPQA') {
                 params.dbConnUrl = "N/A";
                 params.interfaceDbType = "N/A";
                 params.mrpVersion = "N/A";
+            } else if (params.mrpType === 'SAP') {
+                params.interfaceDbType = "N/A";
             }
             this.dataService.saveInterFaceProfile(params).then(data => {
                 if (data.data.message) {
@@ -221,12 +224,21 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     editProfile(query) {
         this.queryData = query;
         this.isProfileEditable = false;
+        this.changeInterfaceConfigurationLabel(query.mrpType);
         this.geMrpVersions();
         this.getMrpTypes(query.mrpType);
         angular.element("#interfaceProfileModal").modal("show");
     }
 
     testConnection() {
+        if (this.queryData.mrpType == 'SAP') {
+            this.testSAPConnection();
+        } else {
+            this.testDbConnection();
+        }
+    }
+
+    testDbConnection() {
         // const params = {
         //     "dbConnUrl": "jdbc:oracle:thin:@ora12c:1521:ORA12C",
         //     "schemaName": "dev_710",
@@ -521,6 +533,42 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             this.deltekWebServiceMethodObject.DeltekSystem = this.deltekWebServiceConfigObject.DeltekSystem;
             this.deltekWebServiceMethodObject.CompanyID = this.deltekWebServiceConfigObject.CompanyID;
         }
+    }
+
+    onMrpChange() {
+        this.geMrpVersions();
+        this.changeInterfaceConfigurationLabel(this.queryData.mrpType);
+    }
+
+    changeInterfaceConfigurationLabel(mrpType) {
+        if (mrpType === 'SAP') {
+            this.usernameLabel = this.vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME;
+            this.passwordLable = this.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD;
+            this.connectionLabel = this.vari[0].SAP_WEBSERVICE_URL;
+        } else {
+            this.usernameLabel = this.vari[0].SCHEMA_NAME;
+            this.passwordLable = this.vari[0].PASSWORD;
+            this.connectionLabel = this.vari[0].CONNECTION_URL;
+        }
+    }
+
+    testSAPConnection() {
+        const params = {
+            "webServiceUrl": this.queryData.dbConnUrl,
+            "username":      this.queryData.schemaName,
+            "password":      this.queryData.schemaPassword,
+            "testUrl":       "TIP/TIPQADATA_SRV_01/etitemmasterSet?$filter= Matnr eq '1' and Werks eq '0001'&"
+        };
+
+        this.dataService.testRestConnection(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element("#interfaceProfileWarningModal").modal("show");
+            } else {
+                angular.element("#interfaceProfileModal").modal("hide");
+                this.getInterfaceProfile();
+            }
+        });
     }
 }
 

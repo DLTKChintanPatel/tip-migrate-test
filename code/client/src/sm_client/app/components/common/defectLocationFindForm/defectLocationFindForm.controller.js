@@ -1,4 +1,4 @@
-// LINT_TAG 1212C0B96FE39350C7340138A191E5B749ABDAF3EC9E62B6B482E926982008E1
+// LINT_TAG E30B8C13E25D5499401C59D306FCF961FA0E512C6A771C818531A32B5D3119EB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -20,7 +20,7 @@ class DefectLocationFindFormController {
     }
 
     initialize() {
-        $('#defectLocationQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#defectLocationQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#defectLocationQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#defectLocationQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -132,6 +132,7 @@ class DefectLocationFindFormController {
             let getSelectedRowsData = gridGetSelectedRowKeys(this.defectLocationListGridContainer);
             parentScope.defectLocationFindFormGridMutipleClickOK(getSelectedRowsData);
         }
+        angular.element('#defectLocationQuery').modal('hide');
     }
 
     defectLocationGridClickCancel() {

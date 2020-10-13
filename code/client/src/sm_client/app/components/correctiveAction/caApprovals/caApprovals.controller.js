@@ -1,4 +1,4 @@
-// LINT_TAG D08C8648792B5C92A87CE2F5DFF3BDC8EB86CF779F0F1571F7BF215DE0770D22
+// LINT_TAG 337509B91067A7597A110E1AEBE44131A2A70CC5938139A980DDC4FA7BC49F25
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -44,6 +44,8 @@ class CaApprovalsController extends CorrectiveActionController {
                 self.caApprovalsGridConfig = self.getApprovalsGridConfig( self.vari );
             } );
         }
+
+        this.getHistory();
 
         this.commentsAttachSettings = {
             "isViewOnly":          true,
@@ -110,6 +112,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.caRecord = this.caData.caResults;
         this.caData.descriptionText = "";
         this.curruntRevision = "";
+        this.getApprRejectReasons();
         this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
 
         if ( this.caRecord ) {
@@ -147,6 +150,130 @@ class CaApprovalsController extends CorrectiveActionController {
         } else {
             this.domain.setProcessEnabled( true );
         }
+    }
+
+    getApprRejectReasons () {
+        let params = {
+            "apprRejectQuery": {
+                "apprReject":     null,
+                "apprRejectDesc": null,
+                "appliesToCa":    'T',
+                "appliesToCh":    null,
+                "appliesToDm":    null,
+                "appliesToNc":    null
+            },
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getApprRejectList( params )
+            .then( data => {
+                $log.info( 'apprRejectList: ', data );
+                if ( data.data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.apprRejectReasons = data.data.apprRejectList;
+                }
+            } );
+    }
+
+    requestApprReject () {
+        this.apprRejectReason = this.apprRejectReasons ? (this.apprRejectReasons.length > 0 ? this.apprRejectReasons[0].apprRejectReason : null) : null;
+        this.apprRejectComment = "";
+        this.apprRejectReasonConfirmed = false;
+        this.apprRejectCommentConfirmed = false;
+        angular.element('#apprRejectReason').modal('show');
+    }
+
+    apprReject () {
+        if (this.caType.caTypeExt.reqApprRejectReason == 'P' && !this.apprRejectReason) {
+            this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.apprRejectReasonConfirmed = false;
+            this.apprRejectCommentConfirmed = false;
+            this.timeout(() => {
+                $('#apprRejectReasonField').focus();
+            }, 100);
+            this.unlockRecord();
+            return;
+        }
+        if (this.caType.caTypeExt.reqApprRejectComment == 'P' && !this.stripTagsAndWhitespaceFromHTML(this.apprRejectComment)) {
+            this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_AN_APPROVAL_REJECTION_COMMENT_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.apprRejectReasonConfirmed = false;
+            this.apprRejectCommentConfirmed = false;
+            this.timeout(() => {
+                $('#apprRejectCommentField').focus();
+            }, 100);
+            this.unlockRecord();
+            return;
+        }
+        if (!this.apprRejectReasonConfirmed) {
+            if (this.caType.caTypeExt.reqApprRejectReason == 'M' && !this.apprRejectReason) {
+                this.messageDialogBoxService.show(this.getVariMessage('YOU_HAVE_NOT_ENTERED_AN_APPROVAL_REJECTION_REASON_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.apprRejectReasonConfirmed = true;
+                        this.apprReject();
+                        return;
+                    } else {
+                        this.apprRejectReasonConfirmed = false;
+                        this.apprRejectCommentConfirmed = false;
+                        this.timeout(() => {
+                            $('#apprRejectReasonField').focus();
+                        }, 100);
+                        this.unlockRecord();
+                    }
+                });
+                return;
+            }
+        }
+        if (!this.apprRejectCommentConfirmed) {
+            if (this.caType.caTypeExt.reqApprRejectComment == 'M' && !this.stripTagsAndWhitespaceFromHTML(this.apprRejectComment)) {
+                this.messageDialogBoxService.show(this.getVariMessage('YOU_HAVE_NOT_ENTERED_AN_APPROVAL_REJECTION_COMMENT_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.apprRejectCommentConfirmed = true;
+                        this.apprReject();
+                        return;
+                    } else {
+                        this.apprRejectReasonConfirmed = false;
+                        this.apprRejectCommentConfirmed = false;
+                        this.timeout(() => {
+                            $('apprRejectCommentField').focus();
+                        }, 100);
+                        this.unlockRecord();
+                    }
+                });
+                return;
+            }
+        }
+        angular.element('#apprRejectReason').modal('hide');
+        let newComment = this.caData.descriptionText;
+        if (this.apprRejectComment) {
+            this.caData.descriptionText = this.caData.descriptionText + '<br>' + this.apprRejectComment;
+            this.caData.currentDescriptionText = this.caData.descriptionText;
+        }
+        let coRecordParams = angular.copy( this.caRecord );
+        super.formatDatesDB ( coRecordParams );
+        let descriptionMemoReqDto = {
+            "casn":                this.caRecord.casn,
+            "approvalDescription": this.caData.descriptionText,
+            "approvalMtsn":        this.caRecord.approvalMtsn,
+            "businessUnit":        this.userData.businessUnit,
+            "caRecord":            coRecordParams
+        };
+        this.caApprovalsService.updateApprovalComment( descriptionMemoReqDto )
+            .then( data => {
+                this.domain.setCaRecord( data.caRecord );
+                this.yesMarkAsReject();
+            } );
+    }
+
+    getEditorConfigApprRejectComment() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = false;
+        editorConfig.bindingOptions = {
+            "value":    'vm.apprRejectComment',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 
     setIsStatusViewOnly ( disabled ) {
@@ -187,6 +314,28 @@ class CaApprovalsController extends CorrectiveActionController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            let selectedRow = e.component.getSelectedRowsData()[0];
+            this.commentsReadOnly = selectedRow.revision != this.curruntRevision;
+            if (!this.commentsReadOnly) {
+                this.caData.currentDescriptionText = this.caData.descriptionText;
+                this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
+            } else {
+                for (let item of this.correctHistList) {
+                    if (selectedRow.revision == item.caRev) {
+                        this.commentsAttachSettings.attachmentGrp = item.attachGrpAppr;
+                        let descriptionMemoReqDto = {
+                            "moduleType":   "CA",
+                            "rStatus":      "A",
+                            "mtsn":         item.approvalMtsn ? item.approvalMtsn : 0,
+                            "businessUnit": item.businessUnit
+                        };
+                        this.caApprovalsService.getMemoText( descriptionMemoReqDto ).then( data => {
+                            this.caData.currentDescriptionText = data.text;
+                        } );
+                        break;
+                    }
+                }
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -712,18 +861,20 @@ class CaApprovalsController extends CorrectiveActionController {
         var dataGrid = getGridInstance( this.caApprovalsGridContainer );
         let selectedRowData = dataGrid.getSelectedRowsData()[0];
         let params = {
-            "casn":           this.caRecord.casn,
-            "caType":         this.caType.type,
-            "businessUnit":   this.userData.businessUnit,
-            "groupId":        selectedRowData.presp,
-            "caWhoResp":      this.ApprUserName ? this.ApprUserName : this.userData.loginId,
-            "approvalStatus": "REJ",
-            "caApprPk":       selectedRowData.caApprPk,
-            "asmntOrder":     selectedRowData.asmntOrder,
-            "revision":       selectedRowData.revision,
-            "isInsert":       false,
+            "casn":              this.caRecord.casn,
+            "caType":            this.caType.type,
+            "businessUnit":      this.userData.businessUnit,
+            "groupId":           selectedRowData.presp,
+            "caWhoResp":         this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+            "approvalStatus":    "REJ",
+            "caApprPk":          selectedRowData.caApprPk,
+            "asmntOrder":        selectedRowData.asmntOrder,
+            "revision":          selectedRowData.revision,
+            "isInsert":          false,
             //"reassignTo":     this.caRecord.caWhoResp,
-            "reassignTo":     reassignTo,
+            "reassignTo":        reassignTo,
+            "apprRejectReason":  this.apprRejectReason,
+            "apprRejectComment": this.apprRejectComment
         };
         this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
             .then( data => {
@@ -786,6 +937,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 this.domain.setCaRecord( data.caRecord );
                 super.unlockCa( this.caRecord.casn );
                 angular.element( '#approvalCommentsModel' ).modal( 'hide' );
+                this.caData.currentDescriptionText = this.caData.descriptionText;
             } );
     }
 
@@ -935,6 +1087,29 @@ class CaApprovalsController extends CorrectiveActionController {
         angular.element( '#warningMessCaAppr' ).modal( 'show' );
     }
 
+    getHistory () {
+        if ( this.domain.selectedListRow ) {
+            let params = {
+                "casn":         this.domain.selectedListRow.casn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getCorrectHistList( params ).then(result => result.data).then( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( "#warningMessCaAction" ).modal( "show" );
+                } else {
+                    if ( data.correctHistList ) {
+                        this.correctHistList = data.correctHistList;
+                    } else {
+                        this.correctHistList = [];
+                    }
+                }
+            });
+        } else {
+            this.correctHistList = [];
+        }
+    }
+
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
@@ -950,7 +1125,7 @@ class CaApprovalsController extends CorrectiveActionController {
         };
         editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
-            "value":    'vm.caData.descriptionText',
+            "value":    'vm.caData.currentDescriptionText',
             "readOnly": 'true',
             "disabled": 'false'
         };
@@ -970,11 +1145,12 @@ class CaApprovalsController extends CorrectiveActionController {
 
             });
         };
+        this.curruntRevision;
         editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {
             "value":    'vm.caData.descriptionText',
-            "readOnly": 'false',
-            "disabled": 'false'
+            "readOnly": 'vm.commentsReadOnly',
+            "disabled": 'vm.commentsReadOnly'
         };
         return editorConfig;
     }

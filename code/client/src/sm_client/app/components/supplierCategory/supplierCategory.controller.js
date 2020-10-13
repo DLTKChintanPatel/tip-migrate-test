@@ -1,6 +1,7 @@
-// LINT_TAG 3C734F434924628843E333FB8DFCFF92F26FB8173CFB8F4DE786D3F5ACD529C8
+// LINT_TAG 3CB98943BE87762980DA92734DC8DA9F190D6BD207B237A3871A301F4038349A
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick } from '../grid/grid.controller';
@@ -8,31 +9,37 @@ import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
 class SupplierCategoryController extends ComponentController {
-    constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $compile, $timeout) {
+    constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
         super('supplierCategory', dataService, $state, $q, $scope, suppliercategorydomain);
 
-        $("#list").css("display", "block");
-        $("#listTab").addClass(" active").css("height", "40px");
+        let currentState = lodash.get(this.$state, 'current.name');
+        if (!currentState.includes("suppliercategoryuiconfig")) {
+            $("#list").css("display", "block");
+            $("#listTab").addClass("active").css("height", "40px");
+        }
         $log.info('Suppier category Constructor for[', name, ']');
         this.$scope = $scope;
         this.$compile = $compile;
+        this.$timeout = $timeout;
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
         let self = this;
         this.goingToState = null;
         this.domain = suppliercategorydomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiConfigTabActive = false;
         /*Based on menu item access set following flag*/
         if (!this.userData.menuAccessMap.SRfrmSrSetup468) {
             this.gridCanEdit = false;
-            this.isSrSetupReadOnly = true;
+            this.domain.isSrSetupReadOnly = true;
             this.warningMessage = this.vari[0].NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE;
             this.$state.go('error', { "data": this.warningMessage });
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "E") {
             this.gridCanEdit = true;
-            this.isSrSetupReadOnly = false;
+            this.domain.isSrSetupReadOnly = false;
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "V") {
             this.gridCanEdit = false;
-            this.isSrSetupReadOnly = true;
+            this.domain.isSrSetupReadOnly = true;
         }
 
         this.vari = this.dataService.returnLanguage();
@@ -138,14 +145,15 @@ class SupplierCategoryController extends ComponentController {
         };
 
         this.srCategorySpecificData = {};
-        // this.isCategoryCreating = false;
         this.isCategoryUpdating = false;
         this.isCategoryDeleting = false;
         this.setUpdatingFlagsToFalse();
-        this.loadListGrid();
+        if (!this.$state.current.name.includes('suppliercategoryuiconfig')) {
+            this.loadListGrid();
+        }
 
         this.commentAttachSettings = {
-            "isViewOnly":          this.isSrSetupReadOnly,
+            "isViewOnly":          this.domain.isSrSetupReadOnly,
             "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -193,7 +201,7 @@ class SupplierCategoryController extends ComponentController {
 
         this.descElement = {
             "id":               "tadesc",
-            "isReadOnly":       this.isSrSetupReadOnly,
+            "isReadOnly":       this.domain.isSrSetupReadOnly,
             "dataSource":       this.ta,
             "bindValue":        "srCategoryDescription",
             "ngChangeEvent":    "updateField",
@@ -345,14 +353,18 @@ class SupplierCategoryController extends ComponentController {
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
             'editing.allowUpdating': false,
-            'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding':   'vm.gridcanedit',
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig['onContentReady'] = (e) => {
             $log.info('list onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedCategoryRecord = e.component.getSelectedRowsData(0)[0];
             }
         };
         gridConfig['onSelectionChanged'] = (e) => {
@@ -366,21 +378,15 @@ class SupplierCategoryController extends ComponentController {
             this.historyGridData = [];
             dataGrid.refresh();
             if (this.categoryListGridData && e.data) {
-                this.getSrCategoryData(e.data);
+                this.domain.currentRecordIndex = this.domain.categoryListGridData.indexOf(e.data);
+                this.domain.currentSelectedCategoryRecord = e.data;
+                if (gridDoubleClick(e)) {
+                    this.getSrCategoryData(e.data);
+                    this.$timeout(()=> {
+                        angular.element('#genTab').trigger('click');
+                    }, 30);
+                }
             }
-            angular.element('#genTab').trigger('click');
-        };
-        gridConfig['onRowRemoving'] = (e) => {
-            $log.info('list onRowRemoving', e);
-            let defer = $.Deferred();
-            this.deleteSrCategory(e.data, defer);
-            e.cancel = defer.promise();
-        };
-        gridConfig['onInitNewRow'] = (e) => {
-            $log.info('list onInitNewRow', e);
-            this.isCategoryCreating = true;
-            this.emptyCategoryInfo();
-            angular.element('#genTab').trigger('click');
         };
         return gridConfig;
     }
@@ -398,6 +404,7 @@ class SupplierCategoryController extends ComponentController {
                     this.$state.go('error', { "data": data.message });
                 }
                 this.categoryListGridData = data.srCategoryList;
+                this.domain.categoryListGridData = this.categoryListGridData;
                 $log.info('RESULTS: ', this.categoryListGridData);
                 if (this.categoryListGridData) {
                     this.getSrCategoryData(this.categoryListGridData[0]);
@@ -406,7 +413,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     getSrCategoryData(categoryInfo) {
-        this.isCategoryCreating = false;
+        this.domain.isCategoryCreating = false;
         this.isCategoryUpdating = false;
         let params = {
             "loginId":          this.userData.loginId,
@@ -414,7 +421,7 @@ class SupplierCategoryController extends ComponentController {
             "supplierCategory": categoryInfo.srCategory
         };
 
-        this.supplierCategoryService.getSrCategoryData(params).then(data => {
+        return this.supplierCategoryService.getSrCategoryData(params).then(data => {
             $log.info('getSrCategoryData: ', data);
             if (data.message) {
                 this.$state.go('error', { "data": data.message });
@@ -491,6 +498,7 @@ class SupplierCategoryController extends ComponentController {
         this.ncWeightPieces = this.srCategorySpecificData.supplierCategory.ncWeightPieces;
         this.ncWeightLots = this.srCategorySpecificData.supplierCategory.ncWeightLots;
         this.useNcScales = this.srCategorySpecificData.supplierCategory.useNcScales;
+        this.includeDpmoCalc = this.srCategorySpecificData.supplierCategory.includeDpmoCalc;
         this.ncDispositionCodes = this.srCategorySpecificData.dispositionCodes;
 
         //Comments
@@ -615,6 +623,7 @@ class SupplierCategoryController extends ComponentController {
         this.ncWeightPieces = "";
         this.ncWeightLots = "";
         this.useNcScales = "F";
+        this.includeDpmoCalc = "F";
 
         //Comments
         this.comment = "";
@@ -929,10 +938,29 @@ class SupplierCategoryController extends ComponentController {
                 } else {
                     this.warningMessage = this.vari[0][message];
                 }
-                // angular.element('#warningMess').modal('show');
-                defer.reject(this.warningMessage);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                defer.resolve();
+                // defer.resolve();
+                if ( this.domain.categoryListGridData && this.domain.categoryListGridData.length > 0 ) {
+                    let rowIndex = this.domain.categoryListGridData.indexOf( row );
+                    if ( rowIndex > -1 ) {
+                        this.domain.categoryListGridData.splice( rowIndex, 1 );
+                    }
+                    this.domain.currentSelectedCategoryRecord = null;
+
+                    if (this.domain.categoryListGridData.length > 0) {
+                        if (rowIndex == 0) {
+                            this.domain.currentSelectedCategoryRecord = this.domain.categoryListGridData[rowIndex];
+                        } else {
+                            rowIndex--;
+                            this.domain.currentSelectedCategoryRecord = this.domain.categoryListGridData[rowIndex];
+                        }
+                        this.domain.currentRecordIndex = rowIndex;
+                        this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
+                    } else {
+                        this.domain.currentSelectedCategoryRecord = null;
+                    }
+                }
             }
         });
     }
@@ -940,6 +968,46 @@ class SupplierCategoryController extends ComponentController {
     donotUpdatePnCert() {
         this.updatePnCert = false;
         this.saveSrCategory();
+    }
+
+    addNewSrCategory() {
+        this.domain.isCategoryCreating = true;
+        this.domain.dataModified();
+        this.domain.currentSelectedCategoryRecord = null;
+        this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
+        this.emptyCategoryInfo();
+        if (this.$state.current.name.includes('suppliercategoryuiconfig')) {
+            this.$state.go('app.suppliercategory');
+        }
+        this.$timeout(()=> {
+            angular.element('#genTab').trigger('click');
+        });
+    }
+
+    saveData() {
+        this.validateAndSaveSrCategory();
+    }
+
+    deleteRecord() {
+        if (this.domain.currentSelectedCategoryRecord && this.domain.currentSelectedCategoryRecord.srSetupPk > 0) {
+            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSrCategory(this.domain.currentSelectedCategoryRecord);
+                }
+            });
+        }
+    }
+
+    cancelData() {
+        this.setUpdatingFlagsToFalse();
+        this.domain.resetDataModifiedFlages();
+        this.domain.isCategoryCreating = false;
+        this.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
+        this.domain.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
+        this.domain.clearOriginalSrCategorySpecificData();
+        this.updateCategoryInfo();
+        this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
     }
 
     validateAndSaveSrCategory() {
@@ -952,14 +1020,23 @@ class SupplierCategoryController extends ComponentController {
         }
     }
 
+    setValuesFromDomain() {
+        let vendorTypeValid = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.vendorTypeValidate');
+        this.vendorTypeValidate = vendorTypeValid;
+    }
+
     saveSrCategory() {
-        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated  || this.commentOriginal != this.comment ? true : false || this.isAttachmentUpdating;
-        this.isCategoryUpdating = this.isCategoryCreating ? false : this.isCategoryUpdating;
+        this.isCategoryUpdating = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating
+            || this.isSrCategroyUpdated  || this.commentOriginal != this.comment ? true : false || this.isAttachmentUpdating
+            || (this.domain.dataEdited && !this.domain.isCategoryCreating));
+        this.isCategoryUpdating = this.domain.isCategoryCreating ? false : this.isCategoryUpdating;
+        this.setValuesFromDomain();
+
         let params = {
             "businessUnit":                     this.userData.businessUnit,
             "loginId":                          this.userData.loginId,
             "srCategoryRev":                    this.srCategoryRevision,
-            "isCategoryCreating":               this.isCategoryCreating,
+            "isCategoryCreating":               this.domain.isCategoryCreating,
             "isCategoryUpdating":               this.isCategoryUpdating,
             "isCategoryDeleting":               this.isCategoryDeleting,
             "isRecScaleUpdating":               this.isRecScaleUpdating,
@@ -1010,6 +1087,7 @@ class SupplierCategoryController extends ComponentController {
             "riDelivLots":                      this.riDelivLots,
             "ncScale":                          this.ncScaleData,
             "useNcScales":                      this.useNcScales,
+            "includeDpmoCalc":                  this.includeDpmoCalc,
             "ncWeightPieces":                   this.ncWeightPieces,
             "ncWeightLots":                     this.ncWeightLots,
             "receivingDeliveryWeight":          this.receivingDeliveryWeight,
@@ -1080,11 +1158,19 @@ class SupplierCategoryController extends ComponentController {
                         }
                         angular.element('#warningMess').modal('show');
                     }
-                } else if (this.goingToState) {
+                } else if (this.goingToState && !this.goingToUiConfigStates()) { //to reload the list while saving from ui config state.
                     this.setUpdatingFlagsToFalse();
+                    this.domain.isCategoryCreating = false;
+                    this.domain.resetDataModifiedFlages();
                     this.$state.go(this.goingToState);
                 } else {
                     this.setUpdatingFlagsToFalse();
+                    this.domain.isCategoryCreating = false;
+                    this.domain.resetDataModifiedFlages();
+                    let categoryInfo = {};
+                    categoryInfo.srCategory = params.srCategory;
+                    categoryInfo.businessUnit = params.businessUnit;
+                    this.$scope.$broadcast('SR_CATEGORY_UI_CONFIG_LOADED', categoryInfo);
                     this.$state.go('app.suppliercategory', {}, { "reload": 'app.suppliercategory' });
                 }
             });
@@ -1225,7 +1311,6 @@ class SupplierCategoryController extends ComponentController {
     }
 
     loadCategoryInfo() {
-        // this.isCategoryCreating = true;
         this.srCategorySpecificData.supplierCategory = this.dupplicateCategoryResponse.supplierCategory;
         this.srCategorySpecificData.srCategoryComment = this.dupplicateCategoryResponse.srCategoryComment;
         this.srCategorySpecificData.deliveryScale = this.dupplicateCategoryResponse.deliveryScale;
@@ -1262,7 +1347,7 @@ class SupplierCategoryController extends ComponentController {
         this.rca = 10;
         this.pnValidate = "L";
         this.capabilityValidate = "O";
-        this.vendorTypeValidate = "O";
+        this.domain.srCategorySpecificData.supplierCategory.vendorTypeValidate = "O";
         this.commodityValidate = "O";
         this.partStatusEffectiveFrom = "T";
         this.partStatusEffectiveTo = "T";
@@ -1346,6 +1431,8 @@ class SupplierCategoryController extends ComponentController {
 
     updateField(toValue) {
         this.isSrCategroyUpdated = true;
+        this.domain.dataModified();
+        this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
     }
 
     updateRecDate(id) {
@@ -1392,25 +1479,35 @@ class SupplierCategoryController extends ComponentController {
 
     openListTab(event1) {
         $log.info("openListTab event:", event1);
+        this.uiConfigTabActive = false;
         this.UpdateWarningMessage = "";
         this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating || this.isAttachmentUpdating) ? true : this.isSrCategroyUpdated;
         $log.info("isSrCategroyUpdated:", this.isSrCategroyUpdated);
-        if (this.isSrCategroyUpdated) {
+        if (this.domain.isCategoryCreating || this.domain.dataEdited) {
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (this.isSrCategroyUpdated) {
             if (event1) {
                 event1.preventDefault();
             }
             this.UpdateWarningMessage = this.vari[0].SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE;
             angular.element('#SrCatUpdateWarningMess').modal('show');
         } else {
-            //openTab(event1, 'lstTab');
-            openTab(event, 'list');
+            this.$state.go("app.suppliercategory");
+            this.$timeout(()=> {
+                openTab(event1, 'list');
+            }, 300);
         }
     }
 
     openHistoryTab(event2) {
+        this.uiConfigTabActive = false;
         var dataGrid = getGridInstance(this.historyGridContainer);
         dataGrid.refresh();
-        openTab(event2, 'history');
+        this.$state.go("app.suppliercategory");
+        this.$timeout(()=> {
+            openTab(event2, 'history');
+        }, 300);
     }
 
     donotUpdateSrCat(event) {
@@ -1453,7 +1550,6 @@ class SupplierCategoryController extends ComponentController {
 
                 $log.info("goingtostate=", super.getGoingToState());
                 this.goingToState = super.getGoingToState();
-                this.openListTab(event);
                 doLogout = false;
                 break;
             // case "tip:download":
@@ -1557,13 +1653,90 @@ class SupplierCategoryController extends ComponentController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isSrSetupReadOnly';
+        editorConfig.readOnly = 'vm.domain.isSrSetupReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.comment',
-            "readOnly": 'vm.isSrSetupReadOnly',
+            "readOnly": 'vm.domain.isSrSetupReadOnly',
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    prevRecord() {
+        if (this.domain.categoryListGridData && this.domain.categoryListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.categoryListGridData && this.domain.categoryListGridData.length > 1
+            && this.domain.currentRecordIndex < this.domain.categoryListGridData.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.categoryListGridData && this.domain.categoryListGridData.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.categoryListGridData && this.domain.categoryListGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.categoryListGridData.length - 1;
+            this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedCategoryRecord = record;
+        let dataGrid = getGridInstance(this.categoryListGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedCategoryRecord, false);
+        this.getSrCategoryData(record).then(() => {
+            this.$scope.$broadcast('SR_CATEGORY_UI_CONFIG_LOADED');
+        });
+    }
+
+    allowPrev () {
+        return ( this.domain.categoryListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    }
+
+    allowNext () {
+        return ( this.domain.categoryListGridData && this.domain.saveDataDisable
+            && this.domain.currentRecordIndex < ( this.domain.categoryListGridData.length - 1 ) ) ? true : false;
+    }
+
+    openClickedTab($event, tabId) {
+        switch (tabId) {
+            case 'list':
+                this.openListTab($event);
+                break;
+            case 'history':
+                this.openHistoryTab($event);
+                break;
+            case 'uiConfig':
+                this.uiConfigTabActive = true;
+                angular.element('#generalUiConfig').trigger('click');
+                openTab($event, tabId);
+                this.$state.go('app.suppliercategory.suppliercategoryuiconfig.general');
+                break;
+            default:
+                this.uiConfigTabActive = false;
+                this.$state.go("app.suppliercategory");
+                this.$timeout(()=> {
+                    openTab($event, tabId);
+                }, 300);
+                break;
+        }
+    }
+
+    goingToUiConfigStates() {
+        return (this.goingToState.includes('app.suppliercategory.suppliercategoryuiconfig.general')
+            || this.goingToState.includes('app.suppliercategory.suppliercategoryuiconfig.address')
+            || this.goingToState.includes('app.suppliercategory.suppliercategoryuiconfig.surveyresult'));
     }
 }
 

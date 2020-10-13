@@ -1,4 +1,4 @@
-// LINT_TAG FE8CF0135AECF3B2185E8F5888A3865E772EFF1B9A62A3E78B31B4E7958CC4DE
+// LINT_TAG AAAA2424472E4780733318AE03BAE658D3907D549E5DCE1ADA26181CCBA316ED
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -32,7 +32,7 @@ class CorrectiveActionFindFormController {
     }
 
     initialize() {
-        $('#correctiveActionQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#correctiveActionQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#correctiveActionQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#correctiveActionQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -261,6 +261,7 @@ class CorrectiveActionFindFormController {
 
     correctiveActionGridClickOK() {
         parentScope.correctiveActionFindFormGridClickOK(this.correctiveActionRowData);
+        angular.element('#correctiveActionQuery').modal('hide');
     }
 
     correctiveActionGridClickCancel() {
@@ -334,6 +335,7 @@ class CorrectiveActionFindFormController {
 
     partNumberFindFormGridClickOK(rows) {
         this.findForm.partNumber = this.singleValueFromArray(rows, 'partNumber');
+        this.findForm.partCriticalityCode = this.singleValueFromArray(rows, 'partCriticalityCode');
         this.handleOK('partNumberQuery');
     }
 

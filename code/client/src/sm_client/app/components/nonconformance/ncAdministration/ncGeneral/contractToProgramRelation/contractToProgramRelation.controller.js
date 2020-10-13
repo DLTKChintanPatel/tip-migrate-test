@@ -1,4 +1,4 @@
-// LINT_TAG B418F2DC4C5E98CF4E464E9063B9D815F58341246695160E032252C460E47C73
+// LINT_TAG 81E7A1114B0604164FA6DAB503E971CB02AA0E422998D9FC44C7174AB1C6E6FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,8 @@ class ContractToProgramRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.MDfrmContractToProgram953.accessType == "V" || !this.userData.menuAccessMap.MDfrmContractToProgram953.accessType ) {
+        this.validateUnAuthorizedAccess("MDfrmContractToProgram953", "NOT_AUTHORIZED");
+        if ( this.userData.menuAccessMap.MDfrmContractToProgram953.accessType == "V") {
             this.domain.screenIsViewOnly = true;
         } else {
             this.domain.screenIsViewOnly = false;

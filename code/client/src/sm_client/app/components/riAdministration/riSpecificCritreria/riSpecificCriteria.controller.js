@@ -1,4 +1,4 @@
-// LINT_TAG CDA9BAE7AF90C40A28A3B376A2305C7AF63235BE0675EE88AD61C6B52E07986B
+// LINT_TAG EF6CF7FE5157344D62FC90E745EA39722E01CF1FEFC8DF18A98C36B3E5A9204D
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -24,6 +24,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.clickedHeaderValuesYes = false;
 
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         // this.rispecificcriteriadomain = rispecificcriteriadomain
@@ -114,6 +115,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
         this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
         this.updateHeaderInfo(record);
+        this.checkCustomTolerance(false);
         this.critCodeScope.$broadcast('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
@@ -333,6 +335,8 @@ class RiSpecificCriteriaController extends ComponentController {
                     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                     angular.element("#specCriteriaYesNoParentWarningModal").modal("show");
                     return;
+                } else {
+                    this.clickedHeaderValuesYes = false;
                 }
             }
             if (this.checkIfInspectionTypesSelected()) {
@@ -360,7 +364,7 @@ class RiSpecificCriteriaController extends ComponentController {
                 return;
             }
             this.domain.userAcceptedWarnings = [];
-            return this.saveDataToDb();
+            this.checkCustomTolerance(true);
         }
     }
 
@@ -410,6 +414,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
         this.domain.headerData.manufacturer = critRecord ? critRecord.manufacturer : "";
         this.domain.headerData.poNumber = critRecord ? critRecord.poNumber : "";
+        this.domain.headerData.poLine = critRecord ? critRecord.poLine : "";
         this.domain.headerData.siteCode = critRecord ? critRecord.siteCode : "";
         if (critRecord) {
             this.validateSupplierAndGetSiteCodes('main');
@@ -427,7 +432,6 @@ class RiSpecificCriteriaController extends ComponentController {
     deleteWarning() {
         this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element("#specCriteriaYesNoParentWarningModal").modal("show");
-        this.softWarningMessageClickYes = this.deleteRecord;
     }
 
     deleteRecord() {
@@ -583,6 +587,12 @@ class RiSpecificCriteriaController extends ComponentController {
     softWarningMessageClickYes() {
         switch (this.warningYesNoMessage) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+                this.clickedHeaderValuesYes = true;
+                this.saveRecord();
+                break;
+            case this.vari[0].DELETE_RECORD_CONFIRM:
+                this.deleteRecord();
+                break;
             case this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED:
                 break;
             case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
@@ -711,7 +721,7 @@ class RiSpecificCriteriaController extends ComponentController {
         if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.poNumber)
             && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision)
             && this.isEmptyOrNull(this.domain.headerData.supplier) && this.isEmptyOrNull(this.domain.headerData.manufacturer)
-            && this.isEmptyOrNull(this.domain.headerData.siteCode))) {
+            && this.isEmptyOrNull(this.domain.headerData.siteCode) && !this.clickedHeaderValuesYes)) {
             return true;
         }
         return false;
@@ -1426,6 +1436,67 @@ class RiSpecificCriteriaController extends ComponentController {
 
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    checkCustomTolerance(saveToDb) {
+        let record = {};
+        if (saveToDb == true || (this.domain.modifiedCritRecord && this.domain.modifiedCritRecord.toleranceType)) {
+            record = this.domain.modifiedCritRecord;
+        } else {
+            record = this.domain.selectedListRow;
+        }
+        if (record.toleranceType == "C") {
+            if (!this.domain.customDataEdited) {
+                let params = {
+                    "moduleFk":   record.riCriteriaPk,
+                    "moduleRev":  record.critRev,
+                    "moduleName": "RIS",
+                };
+                if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+                    return this.dataService.getAllCustomElements(params).then(data => {
+                        let message = data.data.message;
+                        if (message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (!data.data.elements || data.data.elements.length == 0) {
+                                this.customToleranceWarning(saveToDb, false, record);
+                            } else {
+                                this.customToleranceWarning(saveToDb, true, record);
+                            }
+                        }
+                    });
+                } else {
+                    this.customToleranceWarning(saveToDb, false, record);
+                }
+            } else {
+                this.customToleranceWarning(saveToDb, true, record);
+            }
+        } else {
+            this.customToleranceWarning(saveToDb, true, record);
+        }
+    }
+
+    customToleranceWarning(saveToDb, hasElement, record) {
+        if (hasElement) {
+            if (saveToDb) {
+                this.saveDataToDb();
+            }
+            this.displayToleranceWarning = false;
+        } else {
+            this.displayToleranceWarning = true;
+            if (saveToDb && record.isApprovedByModified && record.isApprovedByModified == 'T') {
+                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (saveToDb) {
+                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveDataToDb();
+                        }
+                    });
+            }
+        }
     }
 }
 

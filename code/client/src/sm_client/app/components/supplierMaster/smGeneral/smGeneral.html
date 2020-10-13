@@ -22,8 +22,23 @@
                                     <span class="glyphicon glyphicon-remove"></span>
                                 </button> -->
                             </div>
-    <div id="SMIdentificationParentId" class="white-bk">
-        <!-- <tipadminuidrawer  sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
+    <div id="SMGeneralParentId" class="white-bk">
+        <div class="row" ng-hide="!vm.isFromSupplierCategoryUIConfig">
+            <div class="col-sm-12">
+                <div class="pull-right">
+                    <button class="btn btn-sm btn-primary" type="button" name="button"
+                        ng-disabled="vm.supplierCategoryDomain.isSrSetupReadOnly"
+                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}
+                    </button>
+                </div>
+            </div>
+        </div>
+        <tipadminuidrawer ng-show="vm.isFromSupplierCategoryUIConfig && vm.userData.isWebAdmin" 
+            sortable-obptions="vm.sortableOptionsSMDrawer" 
+            elements-array="vm.adminDrawerView" 
+            lang="vm.vari[0]" 
+            is-visible="true">
+        </tipadminuidrawer>
         <div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                 <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.criticalView">
@@ -43,13 +58,14 @@
                 </div>
                 <div style="clear: both;"></div>
             </div>
+            <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromSupplierCategoryUIConfig && vm.userData.isWebAdmin"></div>
         </div>
         <div class="fixed-footer-button">
             <!-- <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-hide="vm.isSmGeneralViewOnly">{{vm.vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.cancelClick()" ng-hide="vm.isSmGeneralViewOnly">{{vm.vari[0].CANCEL}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-mousedown="vm.cancelClick()" ng-hide="vm.isSmGeneralViewOnly">{{vm.vari[0].CANCEL}}</button>
             </div> -->
             <!-- <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>

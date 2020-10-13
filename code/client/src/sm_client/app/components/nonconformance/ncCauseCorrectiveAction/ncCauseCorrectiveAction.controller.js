@@ -1,4 +1,4 @@
-// LINT_TAG 7E005B6D1E6BF07E4D2AA0AC5DBC6C428374FA55CC03070550CA5A666774FC0D
+// LINT_TAG B8368E43E23462C03FFF9EE58A0E9DFF7FC229D129474C88814D20FE6186B7CC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -978,6 +978,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     self.warningMessage = self.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     angular.element( '#warningMessNcCause' ).modal( 'show' );
+                } else if (data.message && data.message.includes(self.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                    self.warningMessage = data.message;
+                    angular.element( '#warningMessNcAppr' ).modal( 'show' );
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
@@ -1107,6 +1110,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
+                }
+
+                if (!this.canEditThisRecord(this.ncRecord)) {
+                    this.setScreenViewOnly(false);
                 }
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {

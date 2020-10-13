@@ -1,4 +1,4 @@
-// LINT_TAG 2B18FE1D1BD3880194E15ECE98B885876488BCB7746A7183FA2D2BFE911F387B
+// LINT_TAG 2E2EC314EA715334C9E855899BE62D7EB1F3F34132BB122DE4272392F600273F
 'use strict';
 import {
     cloneDeep,
@@ -33,7 +33,7 @@ class NotificationTemplateFindFormController {
             '#editTemplateModalFindForm',
         ];
         for (let id of ids) {
-            $(id).find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+            $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
             $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({
@@ -512,6 +512,30 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'MRP Revision', 'displayValue': 'MRP Revision' },
                 { 'displayKey': 'Alternate', 'displayValue': 'Alternate' },
                 { 'displayKey': 'Date Released', 'displayValue': 'Date Released' }
+            ];
+        }
+        if (moduleType == 'APQ') {
+            return [
+                { 'displayKey': 'APQ Number', 'displayValue': 'APQ Number' },
+                { 'displayKey': 'APQ Type', 'displayValue': 'APQ Type' },
+                { 'displayKey': 'APQ Status', 'displayValue': 'APQ Status' },
+                { 'displayKey': 'Date Created', 'displayValue': 'Date Created' },
+                { 'displayKey': 'Supplier Number', 'displayValue': 'Supplier Number' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'PO Number', 'displayValue': 'PO Number' },
+                { 'displayKey': 'Project', 'displayValue': 'Project' },
+                { 'displayKey': 'Owner', 'displayValue': 'Owner' },
+                { 'displayKey': 'Date Due', 'displayValue': 'Date Due' },
+                { 'displayKey': 'Date Extended', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'Date Modified', 'displayValue': 'Date Modified' },
+                { 'displayKey': 'Who Modified', 'displayValue': 'Who Modified' },
+                { 'displayKey': 'Who Modified Details', 'displayValue': 'Who Modified Details' },
+                { 'displayKey': 'APQ Who Resp', 'displayValue': 'APQ Who Resp' },
+                { 'displayKey': 'APQ Who Resp Details', 'displayValue': 'APQ Who Resp Details' },
+                { 'displayKey': 'Record Link', 'displayValue': 'Record Link' },
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
+                { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
+                { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' }
             ];
         }
 

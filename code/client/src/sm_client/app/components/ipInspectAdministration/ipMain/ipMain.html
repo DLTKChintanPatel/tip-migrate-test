@@ -26,8 +26,12 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-hide="vm.domain.inactiveList" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIPChanges()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-hide="vm.domain.inactiveList" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelIPChanges()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-hide="vm.domain.inactiveList" ng-disabled="vm.noSaveCancel()" ng-mousedown="vm.cancelIPChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-hide="vm.domain.inactiveList" ng-disabled="!vm.canEditIP() || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T'"
+                ng-click="vm.reverseIP()">
+                {{ vm.vari[0].REVERSE }}
             </button>
             <button class="btn btn-primary" ng-disabled="vm.domain.inspectDetails.ipRec.ipsn == null" ng-hide="!vm.domain.inactiveList" ng-click="vm.deleteOrReactivateIP()">{{vm.vari[0].REACTIVATE}}</button>               
         </div>
@@ -58,5 +62,18 @@
         </ul>
     </div>
     <ui-view></ui-view>
+</div>
+<!-- General warning modal -->
+<div class="modal2" id="ipInspectParentWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.getIpInspectMessage()}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
 </div>
 

@@ -1,4 +1,4 @@
-// LINT_TAG 358AD7C15B2ED83CC7C89375CB3C2E9F3EC8595699C39C52C1EFD14E3A40DB3
+// LINT_TAG DA7D6E1785D48C1D2980EEB5ECF9A4EA8CA4E7FC27F83AF4F9116B66DB7DFD70
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,7 +19,7 @@ class PartCriticalityFindFormController {
     }
 
     initialize() {
-        $('#partCriticalityQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#partCriticalityQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#partCriticalityQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#partCriticalityQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -113,6 +113,7 @@ class PartCriticalityFindFormController {
 
     partCriticalityGridClickOK() {
         parentScope.partCriticalityFindFormGridClickOK(this.partCriticalityRowData);
+        angular.element('#partCriticalityQuery').modal('hide');
     }
 
     partCriticalityGridClickCancel() {

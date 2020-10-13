@@ -35,7 +35,7 @@
                     class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.disableSaveOrCancel()" ng-click="vm.saveChanges()"><i
                     class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.disableSaveOrCancel()" ng-click="vm.cancelChanges()"><i
+                <button class="btn" title="Cancel" ng-disabled="vm.disableSaveOrCancel()" ng-mousedown="vm.cancelChanges()"><i
                     class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"
                         ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"

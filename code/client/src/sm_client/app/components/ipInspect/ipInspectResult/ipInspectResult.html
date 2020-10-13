@@ -454,7 +454,7 @@
 </div>
 
 <!-- validateToolsWarnModal -->
-<div class="modal3" id="#validateToolsWarnModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" id="validateToolsWarnModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
@@ -466,14 +466,14 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.toolWarnContinue()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.validateRequiredTools(true)">{{vm.vari[0].YES}}</button>
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
             </div>
         </div>
     </div>
 </div>
 <!-- validateToolsPreventModal-->
-<div class="modal3" id="#validateToolsPreventModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" id="validateToolsPreventModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
@@ -628,7 +628,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.cancelPartRevSelect()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-mousedown="vm.cancelPartRevSelect()">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.partRevFromModal()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
@@ -820,6 +820,45 @@
                     </div>
                     </br>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- IP/NC History -->
+<div class="modal" id="historyModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 100px; margin-bottom: 5px; width: 80%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <h5 class="modal-title text-center">{{vm.vari[0].IP_NC_HISTORY}}</h5>
+                </div>
+                <div ng-if="vm.showLimitedRecord" class="row">
+                    <div class="col-xs-9 col-md-9 col-lg-9">
+                        <label>{{vm.vari[0].OPEN_CLOSED_HISTORY_RECORDS}} </label>
+                    </div>
+                    <div class="col-xs-3 col-md-3 col-lg-3">
+                        <button type="button" class="btn-sm btn-primary pull-right" ng-click="vm.getAllHistory(vm)" data-dismiss="modal" ng-disable="false">{{vm.vari[0].ALL_HISTORY}}</button>
+                    </div>
+                </div>
+                <div ng-if="!vm.showLimitedRecord" style="display: inline-block" class="pull-right">
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.getLimitedHistory(vm)" data-dismiss="modal" ng-disable="false">{{vm.vari[0].LIMIT_HISTORY}}</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row" ng-if="vm.displayIPInspectList">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.ipInspectGridContainer" gridconfig="vm.ipInspectGridConfig" results="vm.ipInspectGridData" gridcanedit="false"></tipgrid>
+                    </div>
+                </div>
+                <div class="row" ng-if="vm.displayNCList">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.ncGridContainer" gridconfig="vm.ncGridConfig" results="vm.ncGridData" gridcanedit="false"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.leaveHistoryModal()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 51C1FE94D65717F84EB17D6B455931034850D0EA824608393816CF68D778B2F8
+// LINT_TAG ED493196F00F8A303554428139F2F2F385F8ECF811A3D19849F6FC1AB7676E86
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -389,10 +389,19 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
+                this.critRecord.allowAttributeSpecs = 'F';
+                this.critRecord.machineCapable = 'F';
+                this.resetMachineData(this.critRecord);
             }
         }
 
         this.dataChanged();
+    }
+
+    resetMachineData(rec) {
+        rec.machineDataTestName = null;
+        rec.machineDataRetrievalMethod = "S";
+        rec.machineDataDeviceId = null;
     }
 
     loadDescriptionListsData () {
@@ -825,6 +834,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     setDfltMachineDataTestName() {
         if (this.critRecord && this.isNullOrEmpty(this.critRecord.machineDataTestName) && this.critRecord.machineCapable == "T") {
             this.critRecord.machineDataTestName = ( !this.isNullOrEmpty(this.critRecord.critCode) && !this.isNullOrEmpty(this.critRecord.critSn) ) ? this.critRecord.critCode + " - " + this.critRecord.critSn : "";
+        } else if (this.critRecord && this.critRecord.machineCapable != "T") {
+            this.resetMachineData(this.critRecord);
         }
         this.dataChanged();
     }
@@ -1034,7 +1045,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision > 0) {
             let power = Math.pow(10, precision);
             newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
-        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0){
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0) {
             let power = Math.pow(10, 6);
             newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
         }
@@ -1427,7 +1438,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     disableCustomFunction() {
-        return this.critRecord ? this.critRecord.toleranceType == 'C' ? (this.rispecificcriteriadomain.saveDataDisable ? false : true) : true : true;
+        return this.critRecord ? this.critRecord.toleranceType == 'C' ?  (this.isScreenReadOnly  ? true : false) : true : true;
     }
 
     initializeCustomDataVariables() {
@@ -1759,6 +1770,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "appliesToCH":        'F',
             "appliesToRI":        'T',
             "appliesToIP":        'F',
+            "appliesToSR":        'F',
             "dataCaptureLevel":   'O'
         };
     }

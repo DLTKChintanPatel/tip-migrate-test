@@ -1,4 +1,4 @@
-// LINT_TAG 6648ED2206C5D5DB289E5E174FD7BE1ABA437A95F6269821BB569F3D447AD5DB
+// LINT_TAG 5B34300349E84B7CA47BA3D43E1669AD59545BA6EA507EBD93229D3A6240B0DE
 'use strict';
 import ProcedureCodeController from '../procedureCode.controller';
 
@@ -108,6 +108,12 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
         if (action) {
             action();
         }
+    }
+
+    isFieldSetDisabled() {
+        return (this.domain.viewOnly
+            || this.record.status == 'I'
+            || this.record.businessUnit != this.userData.businessUnit);
     }
 }
 

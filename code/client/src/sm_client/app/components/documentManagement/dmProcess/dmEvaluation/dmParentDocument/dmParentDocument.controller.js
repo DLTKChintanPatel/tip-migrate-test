@@ -1,4 +1,4 @@
-// LINT_TAG A4EEEA757C9A8F195CC47866CE1A1DD3417F7C3D5B00DD81A3BBF60A83C70FA5
+// LINT_TAG CEFE61BADA6AA74899E97138AE819E125DE33C5D7D569A81210E37CB470CA538
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -28,6 +28,8 @@ import TreeListController from '../../../../treeList/treeList.controller';
 import NodeViewController from '../../../../nodeView/nodeView.controller';
 import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { openFracasIdentifierFindForm } from '../../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
+import { openFileForm } from '../../../../common/fileForm/fileForm.controller';
+
 import lodash from 'lodash';
 
 class DmParentDocumentController extends dmEvaluationController {
@@ -45,6 +47,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.fromState = $stateParams.fromState;
         this.dataService = dataService;
         this.domain = dmprocessdomain;
+        this.fileDrop = [];
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.keywordDmGridContainer = 'keywordDmGridContainer';
@@ -1104,6 +1107,26 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
+    openCheckIn() {
+        let params = {
+            "url":       null,
+            "addParams": {},
+            "multi":     false,
+            "nameMatch": this.domain.dmData.dmRecord.filename,
+            "nameError": this.vari[0].CHECK_IN_DOCUMENT_ERROR_ON_NEW_DOC
+        };
+
+        this.domain.findFormLoaded.tipfileform = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openFileForm(this, params);
+        }, 0);
+    }
+
+    submitFiles(files) {
+        this.fileRef = files[0];
+        this.preparedCheckInFile(this.fileRef);
+    }
+
     checkInPrepare() {
         if (this.domain.dmData.dmType && this.domain.dmData.dmType.promptForCommentsStatus == 'T') {
             this.activateCheckIn = true;
@@ -1111,7 +1134,7 @@ class DmParentDocumentController extends dmEvaluationController {
             this.agingCommentModel = "";
             angular.element("#agingMess").modal("show");
         } else {
-            this.checkIn();
+            this.openCheckIn();
         }
     }
 
@@ -1126,8 +1149,9 @@ class DmParentDocumentController extends dmEvaluationController {
         this.checkInFileChooser.setAttribute("ng-change", "checkInFileChecks()");
         this.checkInFileChooser.addEventListener('change', function (evt) {
             let selectedFiles = evt.target.files;
-            self.fileRef = selectedFiles[0];
-            self.checkInFileChecks();
+            //self.fileRef = selectedFiles[0];
+            //self.checkInFileChecks();
+            self.handleFiles(selectedFiles);
             evt.target.value = null;
         }, false);
         // }
@@ -1232,7 +1256,7 @@ class DmParentDocumentController extends dmEvaluationController {
             if (this.activateCheckOut) {
                 this.checkOut();
             } else if (this.activateCheckIn) {
-                this.checkIn();
+                this.openCheckIn();
             }
         }
     }

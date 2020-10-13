@@ -1,4 +1,4 @@
-// LINT_TAG C526A800452572F39AC541B32C944439C2EE0C1E2E130B1970CC1A28C32F5E1C
+// LINT_TAG 3D6E4C18BD898EB49DC8B07CE55713C7611A7BF7B98ABE287DB511DEC9DB7A3C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -443,7 +443,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "viewingDoc":          false
         };
         this.resultAttachSettings = {
-            "isViewOnly":          !this.validatedCriteria,
+            "isViewOnly":          !this.validatedCriteria || (this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord.inspStatus != 'W'),
             "moduleType":          "RI",
             "canInsertAttachment": this.validatedCriteria,
             "maxAttachmentSize":   0,
@@ -454,7 +454,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "viewingDoc":          false
         };
         this.instructionEditAttachSettings = {
-            "isViewOnly":          !this.validatedCriteria,
+            "isViewOnly":          !this.validatedCriteria || (this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord.inspStatus != 'W'),
             "moduleType":          "RI",
             "canInsertAttachment": this.validatedCriteria,
             "maxAttachmentSize":   0,
@@ -512,7 +512,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     getListGridConfig(self) {
         self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain);
+        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain, !(this.domain.riPwAdmin.insertCriteria == 'F' && this.domain.riIdentRec.riRecord.inspStatus != 'W'));
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode": 'infinite'
@@ -1492,11 +1492,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER);
+                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
-                    if (validation.message == "YES_NO_VARIABLE") {
-                        this.warningMessage = this.vari[0].ENTER_VALID_TOOL_SOFT_WARN;
-                    }
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                         if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.saveToolNumEntered();
@@ -3467,11 +3464,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     getResultRemarksEditingState() {
-        return (this.getInspStatus() != 'C') && !this.fieldReadOnly;
+        let canEdit = true;
+        if (this.domain.riIdentRec.riRecord.inspStatus != 'W') {
+            canEdit = this.domain.riPwAdmin.insertCriteria == 'T';
+        }
+        return (this.getInspStatus() != 'C') && !this.fieldReadOnly && canEdit;
     }
 
     getInsTextEditingState() {
-        return (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly;
+        let canEdit = true;
+        if (this.domain.riIdentRec.riRecord.inspStatus != 'W') {
+            canEdit = this.domain.riPwAdmin.insertCriteria == 'T';
+        }
+        return (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly && canEdit;
     }
 
     expandCriteriaGrid() {

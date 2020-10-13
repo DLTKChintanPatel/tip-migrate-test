@@ -1,0 +1,152 @@
+// LINT_TAG 47CDC14E6788F99966B9077552818DEAF80A2615B96BDBA409F7C0289B781BAE
+'use strict';
+import $log from 'hlog';
+
+const AP = new WeakMap();
+class AdvProductQualityDomain {
+    constructor () {
+        AP.set( this, {} );
+        this.currentGridResults = [];
+        this.originalApqGridData = [];
+        this.selectedApqListRow = null;
+        this.allSelectedApqListRows = [];
+        this.currentApqRecordIndex = 0;
+        this.query = null;
+        this.isApqCreating = false;
+        this.isApqUpdating = false;
+        this.headerInfo = {};
+        this.originalCurrentSelectedRow = null;
+        this.apqPwadmin = null;
+        this.lockedSnInCurrentSession = 0;
+        this.currentRecordLockedByOther = false;
+        this.recordLockStatusMessage = "";
+        this.apqData = {};
+        this.categoryList = [];
+        this.riskAssessmentLevelList = [];
+        this.currentTab = "";
+        this.clear ();
+    }
+
+    clear () {
+        AP.set( this, {} );
+        this.apqPwadmin = {};
+        this.apqData = {};
+        this.processEnabled = false;
+        this.userHasEditAccess = false;
+        this.subscribedRecords = [];
+    }
+
+    getProcessEnabled () {
+        return this.processEnabled && !this.lockedByOther;
+    }
+
+    setProcessEnabled ( processEnabled ) {
+        this.processEnabled = processEnabled;
+    }
+
+    setApqRecord ( apqRecord ) {
+        this.apqData.apqRecord = apqRecord;
+    }
+
+    getApqRecord () {
+        return this.apqData.apqRecord;
+    }
+
+    setApqData ( result ) {
+        this.apqData = result;
+    }
+
+    getApqData () {
+        return this.apqData;
+    }
+
+    setApqType ( apqType ) {
+        this.apqData.apqType = apqType;
+    }
+
+    getApqType () {
+        return this.apqData.apqType;
+    }
+
+    setIsApqRecordViewOnly ( isViewOnly ) {
+        this.apqData.isViewOnly = isViewOnly;
+    }
+
+    isApqRecordViewOnly () {
+        return this.apqData.isViewOnly;
+    }
+
+    setApqRecordAdditionalInfo ( additionalInfo ) {
+        this.apqData.additionalInfo = additionalInfo;
+    }
+
+    getApqRecordAdditionalInfo () {
+        return this.apqData.additionalInfo;
+    }
+
+    setIsApqCreating(value) {
+        this.isApqCreating = value;
+    }
+
+    setIsApqUpdating(value) {
+        this.isApqUpdating = value;
+    }
+
+    setSelectedListRow(apqRecord) {
+        this.selectedApqListRow = apqRecord;
+    }
+
+    getSelectedListRow() {
+        return this.selectedApqListRow;
+    }
+
+    setHeaderInfo(rowData) {
+        if ( rowData ) {
+            this.headerInfo.apqnumber = rowData.apqnumber;
+            this.headerInfo.apqStatus = rowData.apqStatus;
+            this.headerInfo.apqWhoResp = rowData.apqWhoResp;
+            this.headerInfo.apqsn = rowData.apqsn;
+            this.headerInfo.apqRev = rowData.apqRev;
+            this.headerInfo.revision = rowData.revision;
+            this.headerInfo.whoModified = rowData.whoModified;
+            this.headerInfo.dateModified = rowData.dateModified;
+            this.headerInfo.apqSupplier = rowData.apqSupplier;
+            this.headerInfo.siteCode = rowData.siteCode;
+            this.headerInfo.businessUnit = rowData.businessUnit;
+        } else {
+            this.clearHeaderInfo();
+        }
+    }
+
+    clearHeaderInfo() {
+        this.headerInfo.apqnumber = null;
+        this.headerInfo.apqStatus = null;
+        this.headerInfo.apqWhoResp = null;
+        this.headerInfo.apqsn = null;
+        this.headerInfo.apqRev = null;
+        this.headerInfo.revision = null;
+        this.headerInfo.whoModified = null;
+        this.headerInfo.dateModified = null;
+        this.headerInfo.apqSupplier = null;
+        this.headerInfo.siteCode = null;
+        this.headerInfo.businessUnit = null;
+    }
+
+    setOriginalCurrentSelectedRow(record) {
+        this.originalCurrentSelectedRow = record;
+    }
+
+    getCategoryList() {
+        return this.categoryList;
+    }
+
+    getRiskAssessmentLevelList() {
+        return this.riskAssessmentLevelList;
+    }
+
+    static factory () {
+        return new AdvProductQualityDomain();
+    }
+}
+
+export default AdvProductQualityDomain;

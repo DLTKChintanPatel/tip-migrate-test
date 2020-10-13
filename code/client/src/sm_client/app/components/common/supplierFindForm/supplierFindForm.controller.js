@@ -1,4 +1,4 @@
-// LINT_TAG 37D9DF59E980CEBDA9D1E84CF0D9C2A3C1DC3B729F79B745E6276CB66402B7
+// LINT_TAG 694F3CD9674C2787A43DA5621F5ECA1E9F26CD3F8480C8788CFD4405A6EE6E42
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,7 +21,7 @@ class SupplierFindFormController extends ComponentController {
     }
 
     initializeForm() {
-        $('.modal2').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('.modal2').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('.modal2').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('.modal2').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -202,6 +202,7 @@ class SupplierFindFormController extends ComponentController {
                 parentScope.validateSupplierAndGetSiteCodes();
             }
         }
+        angular.element('#supplierQuery').modal('hide');
     }
 
     supplierGridClickCancel() {
@@ -229,6 +230,10 @@ export function openSupplierFindForm(pageScope, params, multi, siteReturn) {
     if (params && params.mfgOnly) {
         currentScope.findForm.mfgOnly = true;
         currentScope.mfgReadOnly = true;
+    }
+    if (params && params.supplierId) {
+        currentScope.findForm.supplier = params.supplierId;
+        currentScope.findSuppliers();
     }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }

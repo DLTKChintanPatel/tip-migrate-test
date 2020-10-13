@@ -1,4 +1,4 @@
-// LINT_TAG 8A2BD780472520882A63CD95C22CFD65CF144BCA4863FB5A1649144AA2073BE7
+// LINT_TAG 9F9EEE0B8648C877F657735AD59C4602705B5131925A9158D8744F1437584615
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -11,6 +11,8 @@ import {
     activatePivotGrid,
     updatePivotGridConfig
 } from '../../grid/grid.controller';
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { forEach } from 'lodash';
 
 class ReceivingInspectionListController extends ReceivingInspectionController {
     constructor(receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, notificationService) {
@@ -27,8 +29,12 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
+
         this.receivingInspectionGridContainer = this.enums.RECEIVING_INSPECTION_LIST_GRID_CONTAINER;
         this.receivingInspectionGenericName = this.enums.RECEIVING_INSPECTION_LIST_GENERIC_NAME;
+
+        this.riAssigneeGridContainer = this.enums.RECEIVING_INSPECTION_LIST_ASSIGN_CONTAINER;
+
         this.savedQuery = null;
 
         let self = this;
@@ -42,13 +48,16 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         });
         this.receivingInspectionGridConfig = this.getListGridConfig(this);
 
+        this.addCol = {};
+        this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
         this.queryArg = {
             "queryType":    'RI',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.handleQuery,
             "autoLoad":     true,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         if (this.passedQuery) {
@@ -66,6 +75,44 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             this.addListItem(arg);
             // }
         });
+    }
+
+    checkEscape(e) {
+        $log.info("checkEscape: ", e);
+        if (e.key === "Escape" || e.key === "Esc") {
+            this.assignClickCancel();
+            e.stopPropagation();
+            e.preventDefault();
+        }
+    }
+
+    cleanup(eventType, event) {
+        $log.info("Component CleanUp");
+        switch (eventType) {
+            case "tip:download":
+                break;
+            case "stateChange":
+                {
+                    super.cleanup();
+                    let goingTo = super.getGoingToState();
+                    $log.info( "goingtostate=", goingTo );
+                    if (this.assigneeChanged && this.shouldPreventStateChange) {
+                        event.preventDefault();
+                        this.messageDialogBoxService.show("WARNING_ABOUT_TO_DISCARD_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.shouldPreventStateChange = false;
+                                this.$state.go(goingTo);
+                            }
+                        });
+                    }
+                    doLogout = false;
+                }
+                break;
+            default:
+                this.removeOrAddListeners(false);
+                break;
+        }
+        return true;
     }
 
     addListItem (item) {
@@ -140,10 +187,12 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         this.receivingInspectionListService.queryRIList(params).then( data => {
             $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info("queryRIList result: ", data);
-            if ( data.message ) {
-                let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            if ( data.message && data.messageType != "INFO") {
+                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if (data.message) {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                }
                 if (this.passedQuery) {
                     this.passedQuery = null;
                 }
@@ -154,6 +203,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     "paginate": false
                 });
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
+                    self.buildAdditionalGridColumns();
                     self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0];
                     self.domain.currentRIIndex = 0;
                     self.changeSelectedRow();
@@ -163,13 +213,176 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         });
     }
 
-    warningClickOk() {
-        // nothing at the moment
+    assignAll() {
+        $log.info("assignAll");
+        let dataGrid = getGridInstance(this.riAssigneeGridContainer);
+        let selected = dataGrid.getSelectedRowsData();
+        for (let i = 0; i < selected.length; i++) {
+            let orig = selected[i].whoResp;
+            selected[i].whoResp = this.assignee;
+            if (orig != this.assignee) {
+                this.assigneeChanged = true;
+            }
+        }
+        dataGrid.refresh();
+    }
+
+    assignClickOk() {
+        $log.info("assignClickOK");
+        let dataGrid = getGridInstance(this.riAssigneeGridContainer);
+        dataGrid.saveEditData().then( () => {
+            let changed = [];
+            this.riAssigneeListData.forEach( (rec) => {
+                let orig = this.domain.receivingInspectionListData.find( (item) => {
+                    return item.riRecordPk == rec.riRecordPk;
+                });
+                if (!angular.equals(rec, orig)) {
+                    changed.push(rec);
+                }
+            });
+            if (changed.length) {
+                let params = {};
+                params.riRecordDtoList = changed;
+                params.businessUnit = this.userData.businessUnit;
+                params.loginid = this.userData.loginId;
+                this.dataService.massReassignRi(params).then( result => {
+                    $log.info("massReassignRi Result: ", result);
+                    let data = result.data;
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let recList = data.riRecordList;
+                        if (recList && recList.length) {
+                            recList.forEach( (rec) => {
+                                let orig = this.domain.receivingInspectionListData.find( (item) => {
+                                    return item.riRecordPk == rec.riRecordPk;
+                                });
+                                if (orig) {
+                                    orig.whoModified = rec.whoModified;
+                                    orig.whoResp = rec.whoResp;
+                                }
+                            });
+                        }
+                        let dg = getGridInstance(this.receivingInspectionGridContainer);
+                        dg.refresh();
+                        angular.element('#massReassign').modal('hide');
+                        this.assigneeChanged = false;
+                    }
+                });
+            } else {
+                angular.element('#massReassign').modal('hide');
+                this.assigneeChanged = false;
+            }
+        });
+    }
+
+    assignClickCancel() {
+        $log.info("assignClickCancel");
+        angular.element('#massReassign').modal('show');
+        if (this.assigneeChanged) {
+            this.messageDialogBoxService.show("WARNING_ABOUT_TO_DISCARD_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    angular.element('#massReassign').modal('hide');
+                    this.riAssigneeListData = [];
+                    this.assignee = null;
+                    this.assigneeChanged = false;
+                } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    angular.element('#massReassign').modal('show');
+                } else {
+                    this.assignClickCancel();
+                }
+            });
+            this.timeout(()=> {
+                angular.element('#massReassign').modal('show');
+            }, 0);
+        } else {
+            angular.element('#massReassign').modal('hide');
+        }
+    }
+
+    openAssignTo() {
+        openReassignModal(null, this, "RI_ASSIGN", false);
+    }
+
+    approvalGroupFindFormGridClickOK(row) {
+        $log.info("approvalGroupFindFormGridClickOK: ", row);
+        if (row.apprGrp) {
+            this.assignee = row.apprGrp;
+        } else if (row.loginid) {
+            this.assignee = row.loginid;
+        } else {
+            this.assignee = row.loginId;
+        }
     }
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.receivingInspectionGridContainer);
         dataGrid.selectRows([ this.domain.currentSelectedRI ], false);
+    }
+
+    buildAdditionalGridColumns(self) {
+        if (!self) {
+            self = this;
+        }
+
+        let dataGrid = getGridInstance(self.receivingInspectionGridContainer);
+
+        let addon;
+        if (self.domain.receivingInspectionListData && self.domain.receivingInspectionListData[0] && self.domain.receivingInspectionListData[0].additionalFields) {
+            addon = self.domain.receivingInspectionListData[0].additionalFields;
+        }
+
+        if (!addon) {
+            return;
+            // addon = [];
+        }
+
+        let columns = self.receivingInspectionListService.getListGridColumns(self.vari[0]);
+        let state = dataGrid.state();
+
+        // dataGrid.beginUpdate();
+
+        for (let i = 0; i < addon.length; i++) {
+            if (addon[i].displayName == 'RI_TRANSACT_SN') {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.getVariMessage(addon[i].displayName);
+            let type = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            columns.push(column);
+        }
+
+        dataGrid.option("columns", columns);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            if (addon[i].displayName == 'RI_TRANSACT_SN') {
+                continue;
+            }
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+            }
+        }
+        // dataGrid.endUpdate();
     }
 
     getListGridConfig(self) {
@@ -284,6 +497,49 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         return gridConfig;
     }
 
+    getAssigneeGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.receivingInspectionListService.getAssignGridColumns(self.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        gridConfig.editing = {
+            "allowUpdating":         true,
+            "allowDeleting":         false,
+            "allowAdding":           false,
+            "mode":                  'cell',
+            "selectTextOnEditStart": true,
+            "startEditAction":       'click'
+        };
+        gridConfig.columnChooser = {
+            "enabled": false
+        };
+        gridConfig.stateStoring = false;
+        gridConfig.height = 600;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.onContentReady = (e) => {
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            this.selectedAssigneeRows = e.selectedRowsData;
+        };
+        gridConfig.onRowUpdated = () => {
+            self.assigneeChanged = true;
+        };
+
+        return gridConfig;
+    }
+
     initializeRiIdentificationFields() {
         let params = {
             "risn":         this.domain.currentSelectedRI.risn,
@@ -310,8 +566,30 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
     }
 
+    openReassignModal() {
+        this.riAssigneeListData = [];
+        this.shouldPreventStateChange = true;
+        this.assigneeChanged = false;
+        this.assignee = null;
+        let dataGrid = getGridInstance(this.receivingInspectionGridContainer);
+        let data = dataGrid.getSelectedRowsData();
+        for (let i = 0; i < data.length; i++) {
+            this.riAssigneeListData.push(angular.copy(data[i]));
+        }
+        if (this.riAssigneeListData.length) {
+            this.riAssigneeGridConfig = this.getAssigneeGridConfig(this);
+            angular.element('#massReassign').modal('show');
+        } else {
+            this.messageDialogBoxService.show("SELECT_A_RECORD", this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
     canReProcessForAutomation() {
-        return (this.userData.businessUnitObj && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T' || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T'));
+        return (this.userData.businessUnitObj && !this.domain.isScreenReadOnly && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T' || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T'));
+    }
+
+    canMassReassign() {
+        return (this.domain.riPwAdmin && this.domain.riPwAdmin.allowMassUpdateRi == 'T' && !this.domain.isScreenReadOnly);
     }
 
     reprocessForAutomation() {

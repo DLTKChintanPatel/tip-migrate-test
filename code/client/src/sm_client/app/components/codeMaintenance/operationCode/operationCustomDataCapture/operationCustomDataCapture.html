@@ -25,7 +25,7 @@
             <div class="equal-margin">
                 <div class="row">
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}">{{vm.vari[0].DATA_CAPTURE_REVISION}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE_REVISION}}">{{vm.vari[0].DATA_CAPTURE_REVISION}}</label>
                         <input type="text" validate-number class="form-control" ng-model="vm.customRecordRev" readonly
                         ng-focus="vm.helpModalListener(vm.vari[0].DATA_CAPTURE_REVISION, 'Data_Capture_Revision', '1ed8a2bf48170cac75bce4acf734e76b45d71d9b3cbfe0e95cfc6e1e45e962e6:2')" >    
                     </div>
@@ -77,7 +77,7 @@
                                             <span class="glyphicon glyphicon-ok"></span>
                                         </button>
                                         <button class="btn" title="Cancel"
-                                            ng-click="vm.cancelTimeLapseEventChanges(element.guiElementsPk)"
+                                            ng-mousedown="vm.cancelTimeLapseEventChanges(element.guiElementsPk)"
                                             ng-disabled="!element.isDataModified">
                                             <span class="glyphicon glyphicon-remove"></span>
                                         </button>

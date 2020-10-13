@@ -1,4 +1,4 @@
-// LINT_TAG A8F03D0B9E9C29CC493161F862097EBD13CF40B305F9245BBD85D97A274621F6
+// LINT_TAG 63F5CEDBA789A5DA8371076B69EA24D2CB0BCB0FE86AE14F0DF53033DB22F692
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -9,6 +9,7 @@ import { openWorkOrderOperationStepsFindForm } from "../../../common/workOrderOp
 import { openPartNumberFindForm } from "../../../common/partNumberFindForm/partNumberFindForm.controller";
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 // import { openUidForm } from '../../../common/uidForm/uidForm.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class TetsInspectionCreateController extends TestInspectController {
     constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
@@ -41,6 +42,21 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.inspectionViewOnly = false;
         }
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "testInspectCreate tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
+
         this.loadSnSetup();
     }
 
@@ -510,7 +526,11 @@ class TetsInspectionCreateController extends TestInspectController {
                     this.dataObject.isSingleOrMultipleDefect = "single";
                     //this.showSingleMultiple = false;
                     this.resultToggle("Pass");
-                    this.clearComponents();
+                    if (this.domain.snSetup.clearAllTiFields == 'T') {
+                        this.clearPartial();
+                    } else {
+                        this.clearComponents();
+                    }
                     this.clearPopups();
                     this.setRetestReinspect(this.dataObject.selectedSerials);
                     this.dataObject.toolUsageData = [];
@@ -539,12 +559,22 @@ class TetsInspectionCreateController extends TestInspectController {
                         this.dataObject.isSingleOrMultipleDefect = "single";
                         this.showSingleMultiple = false;
                         this.resultToggle("Pass");
-                        this.clearComponents();
+                        if (this.domain.snSetup.clearAllTiFields == 'T') {
+                            this.clearPartial();
+                        } else {
+                            this.clearComponents();
+                        }
                         this.clearPopups();
                         this.setRetestReinspect(this.dataObject.selectedSerials);
                         this.dataObject.toolUsageData = [];
                         this.hidePartRevision = true;
                         this.hideWorkOrderPartRev = true;
+                    } else {
+                        if (this.domain.snSetup.clearAllTiFields == 'T') {
+                            this.clearPartial();
+                        } else {
+                            this.clearComponents();
+                        }
                     }
                 }
             });
@@ -701,10 +731,10 @@ class TetsInspectionCreateController extends TestInspectController {
         //this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
         this.dataObject.serialNumberList = null; //this.serialNumberList[0] = null;
         //this.dataObject.password;
-        //this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+        //this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
         //this.serialNumberList[this.serialNumberList.length-1] = null; //don't need if serialNumberList is being reset
         this.dataObject.workCenter = null;
-        //this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
+        //this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub
         this.dataObject.partNumber = null;
         this.dataObject.resultRemarks = '';
         this.resultAttachSettings.attachmentGrp = 0;
@@ -712,11 +742,14 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.inspQty = 0;
         this.dataObject.defectQty = 0;
         this.dataObject.workOrder = null;
-        this.dataObject.operationCode = null;
+        // this.dataObject.operationCode = null;
         this.dataObject.stepOrderSub = null;
         this.dataObject.stepOrder = null;
-        this.operation = null;
+        // this.operation = null;
         this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
+        this.dataObject.startingSerial = null;
+        this.dataObject.endingSerial = null;
+        this.dataObject.inspPartRevision = null;
         this.componentDetails.partNumber = null;
         this.componentDetails.serialNumber = null;
         this.componentDetails.operatorResponsible = null;
@@ -1519,7 +1552,7 @@ class TetsInspectionCreateController extends TestInspectController {
 
         if (dupExits) {
             validation.validated = false;
-            validation.message = "The Tool " + toolNum + ", has already been entered.";
+            validation.message = "The Asset Number " + toolNum + ", has already been entered.";
             validation.askToContinue = false;
             validation.toolNumDesc = "";
             deferred.resolve(validation);
@@ -1529,6 +1562,20 @@ class TetsInspectionCreateController extends TestInspectController {
             });
         }
         return deferred.promise;
+    }
+
+    openAssetNumberFindForm() {
+        if (!this.toolNumEntry.toolBeingValidated) {
+            angular.element('#assetNumberQuery').modal('show');
+            openAssetNumberFindForm(this, false, null, null);
+        }
+    }
+
+    assetNumberFindFormGridClickOK(dataList, multiple) {
+        if (dataList && dataList.length > 0) {
+            this.toolNumEntry.toolNum = dataList[0].toolNum;
+        }
+        angular.element('#assetNumberQuery').modal('hide');
     }
 
     doToolValidation(toolNum, gageValidate) {

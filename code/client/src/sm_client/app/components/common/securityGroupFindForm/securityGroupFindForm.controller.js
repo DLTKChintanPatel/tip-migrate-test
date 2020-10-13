@@ -1,4 +1,4 @@
-// LINT_TAG 443120D985E7C6412674AF1799C2C5985C08CB49B95B5F7B17B4DA0C159B0B84
+// LINT_TAG 841E32166F93B2DA859B978DF711F334E05E64672480563E2E61C7BDBC535CA9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,7 +17,7 @@ class SecurityGroupFindFormController {
     }
 
     initialize() {
-        $('#securityGroupQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#securityGroupQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#securityGroupQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#securityGroupQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

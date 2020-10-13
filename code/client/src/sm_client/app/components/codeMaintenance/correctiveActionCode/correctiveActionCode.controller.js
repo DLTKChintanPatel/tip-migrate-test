@@ -1,4 +1,4 @@
-// LINT_TAG 3DDEC1E0419F5572532731C3C62120793C9BF2168B9F2731A9B8C1B22553FE6B
+// LINT_TAG 82700822B83BB2EC4E568BC407AC2CD47607CCEFE3F9C67808896A9CFACE1EE0
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -19,6 +19,7 @@ class CorrectiveActionCodeController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        this.validateUnAuthorizedAccess("MDfrmCorrectiveAction953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

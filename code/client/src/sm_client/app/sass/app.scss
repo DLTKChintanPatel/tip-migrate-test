@@ -509,6 +509,10 @@ input[type="button"].btn-block {
   text-decoration: line-through;
 }
 
+.label-disabled{
+  color: #aaa;
+}
+
 // Modals --------------------------------------------------------------------------------------------------
 
 
@@ -2937,6 +2941,14 @@ div {
   background-color: #D5DADB;
 }
 
+.visually-hidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+}
+
 #general .equal-margin{
   margin-top: 10px !important;
   margin-bottom: 10px !important;
@@ -3581,6 +3593,14 @@ a.remove-chart-control {
 
 .fa-arrow-right:before {
   content: "\f061";
+}
+
+.fa-cloud-download:before {
+  content: "\f0ed";
+}
+
+.fa-cloud-upload:before {
+  content: "\f0ee";
 }
 
 .fa-trash:before {
@@ -4783,4 +4803,13 @@ a.title, a > span.title {
 
 .elem-span {
   margin-left: -80px;
+}
+
+#instructionsMemoForModal .dx-toolbar-after {
+    z-index: -10;
+}
+.apq-schedule-status {
+  option {
+    background-color: white !important;
+  }
 }

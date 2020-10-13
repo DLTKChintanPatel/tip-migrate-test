@@ -20,7 +20,7 @@
                         </a>
                     </li>
                 </ul>
-                <div id="findWorkOrderQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findWorkOrderQuery" class="tabcontent white-bk" style="display: block;" ng-keyup="$event.keyCode == 13 && vm.findWorkOrder()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">Clear</button>
@@ -211,7 +211,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="findWorkOrderQueryResult" class="tabcontent white-bk">
+                <div id="findWorkOrderQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.clickWorkOrderOkFunction()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.workOrderGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}">

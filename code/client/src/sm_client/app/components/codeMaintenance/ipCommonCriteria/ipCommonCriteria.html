@@ -17,6 +17,9 @@
                 <h4>{{vm.vari[0].COMMON_CRITERIA}}</h4>
             </div>
             <div class="col-md-4 col-sm-4">
+                <div style="text-align: center; color: red;" ng-hide="vm.displayToleranceWarning != true">
+                    <h4>{{vm.vari[0].CUSTOM_DATA_NOT_DEFINED}}</h4>
+                </div>
             </div>
             <div id="buttonbar" class="col-md-4 col-sm-4">
                 <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true">
@@ -40,7 +43,7 @@
                 <button class="btn" id="saveRecordButton" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.domain.saveDataDisable">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" id="cancelRecordChangesButton" title="Cancel" ng-click="vm.cancelRecordChanges()" ng-disabled="vm.domain.saveDataDisable">
+                <button class="btn" id="cancelRecordChangesButton" title="Cancel" ng-mousedown="vm.cancelRecordChanges()" ng-disabled="vm.domain.saveDataDisable">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>

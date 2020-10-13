@@ -10,7 +10,7 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" maxlength="40" class="form-control" ng-model="vm.record.sourceDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"
+            <input type="text" maxlength="40" class="form-control" ng-model="vm.record.sourceDesc" ng-disabled='vm.isFieldReadOnly()' ng-change="vm.dataModified()"
             name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'dfd7ce6f3740037a83b9461ecc4746b41ac257d849870a83430588f05aabe764:1')" />
         </div>
     </div>

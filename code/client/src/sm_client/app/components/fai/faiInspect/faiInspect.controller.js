@@ -1,4 +1,4 @@
-// LINT_TAG AE5C8704DDDEEDA9BEE4D9EF8391A2C74E0CEAA5F4AF9207FF0EFCAE23E62C4A
+// LINT_TAG 16F1FE578171F59DD73F527E624C30B013E4AF8006F39C24E5284C693B89B293
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -226,7 +226,8 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "operationCode",
                 "ngClickEventName":  "openOperationFind",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "maxlength":         "15"
             },
             {
                 "id":                "factoryCode",
@@ -367,20 +368,21 @@ class FaiInspectController extends FaiController {
                 "elementType":       "mixedcasesearchableinput",
                 "displayLabelID":    "COMPLETED_BY",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "completedBy",
                 "ngClickEventName":  "openLoginFind",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "maxlength":         "8"
             },
             {
                 "id":                "dateCompleted",
                 "elementType":       "date",
                 "displayLabelID":    "DATE_COMPLETED",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",

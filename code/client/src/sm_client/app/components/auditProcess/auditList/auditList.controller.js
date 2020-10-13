@@ -1,4 +1,4 @@
-// LINT_TAG D810FE5CB5624CB8D7B15BFD0DA9A16A60FA4BFCE230F6930F294A6A56A87BFF
+// LINT_TAG 78241E8AFDB175F40AD9C6F07D99C46F0C5C068DB959A0388F39E2D53B11F631
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -336,37 +336,42 @@ class AuditListController extends AuditProcessController {
         this.domain.lastQuery = params;
         var self = this;
         if (params) {
-            this.dataService.queryAuditList(params).then(data => {
-                $log.info('loadAuditList Received: ', data);
-                if (data.data.message) {
-                    self.$state.go('error', { "data": data.data.message });
-                }
-                self.domain.clearAndInitiate();
-                self.domain.setQuery(params);
-                self.auditListGridData = data.data.auditResponseDTO;
-                self.buildAdditionalGridColumns(self);
-                self.pivotGridConfig = updatePivotGridConfig(self.auditListGridData);
-                self.mapSource = new DevExpress.data.DataSource({
-                    "store":    self.auditListGridData,
-                    "paginate": false
-                });
-                if (self.auditListGridData) {
-                    self.domain.setAuditList(self.auditListGridData);
-                    if (self.auditListGridData.length > 0) {
-                        self.domain.setSelectedListRow(null);
-                        self.domain.currentAuditRecordIndex = 0;
-                        this.domain.setSelectedListRow(self.auditListGridData[0]);
-                    } else {
-                        self.clearHeaderInfo(self.parentScope);
+            this.dataService.queryAuditList(params).then(result => {
+                $log.info('loadAuditList Received: ', result);
+                let data = result.data;
+                if (data.message && data.messageType != "INFO") {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.message) {
+                        self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                     }
-                    if (self.auditListGridData.length == 1) {
-                        self.domain.currentAuditRecordIndex = 0;
-                        let record = self.auditListGridData[0];
-                        self.domain.setSelectedListRow(record);
-                        this.navigateBasedOnStatus(record, self.fromState);
+                    self.domain.clearAndInitiate();
+                    self.domain.setQuery(params);
+                    self.auditListGridData = data.auditResponseDTO;
+                    self.buildAdditionalGridColumns(self);
+                    self.pivotGridConfig = updatePivotGridConfig(self.auditListGridData);
+                    self.mapSource = new DevExpress.data.DataSource({
+                        "store":    self.auditListGridData,
+                        "paginate": false
+                    });
+                    if (self.auditListGridData) {
+                        self.domain.setAuditList(self.auditListGridData);
+                        if (self.auditListGridData.length > 0) {
+                            self.domain.setSelectedListRow(null);
+                            self.domain.currentAuditRecordIndex = 0;
+                            this.domain.setSelectedListRow(self.auditListGridData[0]);
+                        } else {
+                            self.clearHeaderInfo(self.parentScope);
+                        }
+                        if (self.auditListGridData.length == 1) {
+                            self.domain.currentAuditRecordIndex = 0;
+                            let record = self.auditListGridData[0];
+                            self.domain.setSelectedListRow(record);
+                            this.navigateBasedOnStatus(record, self.fromState);
+                        }
                     }
+                    $log.info('RESULTS: ', self.auditListGridData);
                 }
-                $log.info('RESULTS: ', self.auditListGridData);
             });
         }
     }

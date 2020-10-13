@@ -1,4 +1,4 @@
-// LINT_TAG 5BF97D14BD7F14C3A7CF1886526EE2DD7EE29BD4C6C9E0818CF727D878CF7841
+// LINT_TAG FC87B1F7C2C4F5937100C9E89CF995584BC9A3B1D2C42C4977587AD58F9A468D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -245,12 +245,13 @@ class LoginIdController extends ComponentController {
             "webAdministratorValue": false,
             "mdAccessValue":         false,
             "tcmAccessValue":        false,
+            "apqAccessValue":        false,
             "dmViewerOnlyValue":     false,
         };
     }
 
     saveData() {
-        if (this.domain.isCreatingNew && (!this.domain.securityGroupGridData || !this.domain.securityGroupGridData.length) && (this.domain.currentBusinessUnitDetail.allowBuAccessValue == true)) {
+        if ((!this.domain.securityGroupGridData || !this.domain.securityGroupGridData.length) && (this.domain.currentBusinessUnitDetail.allowBuAccessValue == true)) {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_VALID_SECURITY_GROUP_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -325,6 +326,7 @@ class LoginIdController extends ComponentController {
             this.domain.currentBusinessUnitDetail.webAdministrator = this.domain.currentBusinessUnitDetail.webAdministratorValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.mdAccess = this.domain.currentBusinessUnitDetail.mdAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.tcmAccess = this.domain.currentBusinessUnitDetail.tcmAccessValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.apqAccess = this.domain.currentBusinessUnitDetail.apqAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.dmViewerOnly = this.domain.currentBusinessUnitDetail.dmViewerOnlyValue == true ? 'T' : 'F';
             currentBusinessUnitToSave = angular.copy(this.domain.currentBusinessUnitDetail);
         }
@@ -714,6 +716,7 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.webAdministratorValue = self.domain.currentBusinessUnitDetail.webAdministrator == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.mdAccessValue = self.domain.currentBusinessUnitDetail.mdAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.tcmAccessValue = self.domain.currentBusinessUnitDetail.tcmAccess == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.apqAccessValue = self.domain.currentBusinessUnitDetail.apqAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.dmViewerOnlyValue = self.domain.currentBusinessUnitDetail.dmViewerOnly == 'T' ? true : false;
         }
     }
@@ -727,6 +730,12 @@ class LoginIdController extends ComponentController {
             "chgPwNextLogin":          false,
             "loginIdToChangePassword": this.domain.currentSelectedLoginIdDetail.loginid
         };
+        if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+            this.modifyPassword.password = "**SSO Enabled**";
+            this.modifyPassword.ssoUser = true;
+        } else {
+            this.modifyPassword.ssoUser = false;
+        }
         angular.element("#modifyPassword").modal("show");
     }
 
@@ -767,9 +776,7 @@ class LoginIdController extends ComponentController {
         let leavingState = this.leavingState;
         const freeSwitchableStates = [ "app.accesscontrol.loginid.currentbusinessunit", "app.accesscontrol.loginid.loginiddetails" ];
 
-        if (this.domain.isCreatingNew) {
-            freeSwitchableStates.push("app.accesscontrol.loginid.loginidsecuritygrouplist");
-        }
+        freeSwitchableStates.push("app.accesscontrol.loginid.loginidsecuritygrouplist");
 
         return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState));
     }

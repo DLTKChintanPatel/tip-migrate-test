@@ -1,4 +1,4 @@
-// LINT_TAG F74FC82BF5DF00A16948A4A523FF748D620FD84722CC6104476D0076EEE867DB
+// LINT_TAG 64320151CC22329DD0F9F2749F477A4B727AA8D2C297185BE5A6D66F42B48883
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -39,7 +39,7 @@ class ReassigneeFindFormController {
     }
 
     initialize() {
-        $('#reassignModel').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#reassignModel').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#reassignModel').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#reassignModel').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -98,13 +98,15 @@ class ReassigneeFindFormController {
             (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
             (fromModuleScreen == "PLANNING_APPROVAL_TYPE") || (fromModuleScreen == "LOGIN_OR_APPROVAL_GROUP") ||
             (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "DM_OWNER") || (fromModuleScreen == "NC_TYPE_FIELD") || (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") ||
-            (fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CA_APPROVALS_NO_DEFAULT")) {
+            (fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "APQ_APPROVAL")) {
             angular.element('#reassignModel').modal('hide');
             if (fromModuleScreen == "CA_APPROVALS") {
                 parentScope.createCAApprovalGroup(this.userData.loginId);
             } else if (fromModuleScreen == "NC_APPROVALS") {
                 parentScope.createNCApprovalGroup(this.userData.loginId);
             } else if ((fromModuleScreen == "NC_APPROVALS_NO_DEFAULT" || fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") && parentScope.approvalGroupFindFormGridClickCancel) {
+                parentScope.approvalGroupFindFormGridClickCancel();
+            } else if (fromModuleScreen == "APQ_APPROVAL") {
                 parentScope.approvalGroupFindFormGridClickCancel();
             }
         } else if (fromModuleScreen.startsWith("QB-")) {
@@ -373,6 +375,12 @@ class ReassigneeFindFormController {
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
+        } else if (fromModuleScreen == "APQ" && thisScope.parentType.forceReassignComment == 'T') {
+            if (!this.reassignComntText || this.reassignComntText.length == 0) {
+                this.showReassignCommentRequired = true;
+                $("#reassignCmntTextArea").css("border-color", "red");
+                return;
+            }
         }
         if (!this.userData.restrictSupplier && !this.newWhoResp) {
             $("#newAssigneeId").css("border-color", "red");
@@ -525,6 +533,9 @@ class ReassigneeFindFormController {
                 case "MASS_CA_NC_COMM":
                     parentScope.setAssignToValue(this.newWhoResp);
                     break;
+                case "RI_ASSIGN":
+                    parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
+                    break;
                 default:
                     this.reassign();
                     break;
@@ -570,7 +581,7 @@ class ReassigneeFindFormController {
         this.isFromCC = false;
         $("#newAssigneeId").css("border-color", "");
         angular.element('#reassignModel').modal('hide');
-        if (this.fromModuleScreen == "MASS_CA_NC_COMM") {
+        if (this.fromModuleScreen == "MASS_CA_NC_COMM" || this.fromModuleScreen == "APQ") {
             parentScope.cancelReassignModal();
         } else if (parentScope.cancelReassignModal) {
             parentScope.cancelReassignModal();
@@ -600,6 +611,7 @@ class ReassigneeFindFormController {
         let assigneeRowData = rows[0];
         let multiResults = [];
         if (assigneeRowData) {
+            angular.element('#findAssigneeModel').modal('hide');
             if (this.searchBy == "apprGroup" && assigneeRowData.apprGrp ) {
                 for (let i = 0; i < rows.length; i++) {
                     let row = rows[i];
@@ -663,6 +675,8 @@ class ReassigneeFindFormController {
                         parentScope.createCHApprovalGroup(this.newWhoResp);
                     } else if (fromModuleScreen == "DM_APPROVALS") {
                         parentScope.approvalGroupClickOk(this.newWhoResp);
+                    } else if (fromModuleScreen == "APQ_APPROVAL") {
+                        parentScope.createApqApprovalGroup(this.newWhoResp);
                     }
                 } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == 'ESC_LIMIT_EXC_CONTACT' || fromModuleScreen == "LOGIN_ID" || fromModuleScreen == "DM_TYPE_APPR" || fromModuleScreen == "PLANNING_APPROVAL_TYPE" || fromModuleScreen == "DM_RELEASE") {
                     angular.element('#findAssigneeModel').modal('hide');
@@ -673,6 +687,13 @@ class ReassigneeFindFormController {
                 } else if (fromModuleScreen == 'RI') {
                     parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
                     angular.element('#findAssigneeModel').modal('hide');
+                } else if (fromModuleScreen == 'RI_ASSIGN') {
+                    if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                        this.getAppIds();
+                    } else {
+                        parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
+                        angular.element('#findAssigneeModel').modal('hide');
+                    }
                 } else if (fromModuleScreen == 'DM_VOID_DOCUMENT' || fromModuleScreen == "CA_TYPE") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == 'DM') {
@@ -697,6 +718,8 @@ class ReassigneeFindFormController {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") {
                     parentScope.reassignPersonGroup(this.newWhoResp);
+                } else if (fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
+                    parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
@@ -719,7 +742,7 @@ class ReassigneeFindFormController {
                 break;
             case "CH":
             case "CH_APPROVALS":
-                parentScope.reassignCh(this.newWhoResp, this.reassignComntText);
+                parentScope.reassignCh(this.newWhoResp, this.reassignComntText, this.ccLoginId);
                 break;
             case "CA":
                 parentScope.reassignCa(this.newWhoResp, this.reassignComntText, this.ccLoginId);
@@ -738,6 +761,9 @@ class ReassigneeFindFormController {
                 break;
             case "MASS_CA_NC_COMM":
                 parentScope.setAssignToValue(this.newWhoResp);
+                break;
+            case "APQ":
+                parentScope.reassignApq(this.newWhoResp, this.reassignComntText, this.ccLoginId);
                 break;
         }
     }
@@ -882,15 +908,16 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
         defaultContacts = pageScope.defaultContacts;
         selectContact = defaultContacts[0].id;
     }
+    thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
     thisScope.clearFields();
-    if (fromModuleScreen == "NC" || fromModuleScreen == "CA") {
+    if (fromModuleScreen == "NC" || fromModuleScreen == "CA" || fromModuleScreen == "APQ" || fromModuleScreen == "CH") {
         thisScope.showCCLoginFld = showCCLoginFld ? true : false;
     }
     thisScope.timeout(() => {
         thisScope.showReassignCommentRequired = false;
     }, 0);
-    angular.element('#approvalGroupQueryTab').trigger('click');
+    thisScope.findAssignee(false);
     $("#reassignCmntTextArea").css("border-color", "");
     switch (fromModuleScreen) {
         case "NC":
@@ -915,6 +942,13 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
                 $('#commentSection').hide();
             } else {
                 $('#commentSection').show();
+            }
+            break;
+        case "APQ":
+            if (thisScope.parentType.reasCmntPrmpt == 'T') {
+                $('#commentSection').show();
+            } else {
+                $('#commentSection').hide();
             }
             break;
         case "AM":
@@ -953,6 +987,8 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     if (fromModule.startsWith("QB-")) {
         funcModule = fromModule.substring(3, fromModule.length);
     }
+    thisScope.searchBy = "person";
+    thisScope.hideSearchOn = false;
     viewApprovalGroupOnly = approvalOnly;
     if (approvalOnly) {
         timeout(()=>{

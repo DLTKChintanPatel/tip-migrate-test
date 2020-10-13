@@ -1,0 +1,60 @@
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-4 col-sm-6">
+            <div class="equal-margin form-group">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
+                <input type="text" class="form-control" ng-readonly="vm.domain.screenIsViewOnly || !vm.domain.isNew" ng-model="vm.segmentRecord.category"
+                    maxlength="5" capitalize="true" ng-change="vm.dataModified();" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:0')" >
+            </div>
+            <div class="equal-margin form-group">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" ng-model="vm.segmentRecord.categoryDesc" ng-readonly="vm.viewOnly" maxlength="40"
+                    ng-change="vm.dataModified();" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:1')" >
+            </div>
+            <div class="equal-margin form-group"></div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:2')" >
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="equal-margin">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.segmentRecord.revisedBy" readonly name="none"
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:3')" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="equal-margin">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.segmentRecord.dateRevised" readonly name="none"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:4')" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="equal-margin form-group-checkbox pl128 active-box">
+                        <div id="appliesToCaViewer" dx-check-box="{onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.viewOnly'}}" ng-model="vm.segmentRecord.appliesToCa" ng-change="vm.dataModified()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_CA, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:5')"></div>&nbsp;
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CA}}">{{vm.vari[0].APPLIES_TO_CA}}</label>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="equal-margin form-group-checkbox pl128 active-box">
+                        <div id="appliesToApqViewer" dx-check-box="{onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.viewOnly'}}" ng-model="vm.segmentRecord.appliesToApq" ng-change="vm.dataModified()" 
+                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')"></div>&nbsp;
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_APQ}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

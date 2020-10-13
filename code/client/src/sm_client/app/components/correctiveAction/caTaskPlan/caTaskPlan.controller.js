@@ -1,4 +1,4 @@
-// LINT_TAG E1A19DDD20712AFE27D2367460D69DACEA3B1C18204B3B996C3F1826010F7896
+// LINT_TAG 16C0A4A7245CD2B17EB8195230B9F246F149FFCD672ECC523B704BEF563500F6
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -521,11 +521,11 @@ class CaTaskPlanController extends CorrectiveActionController {
     }
 
     updateTaskPlanText (scope) {
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
         if (!scope) {
             scope = this;
+        }
+        if (scope.domain.lockedSn != scope.caRecord.casn) {
+            scope.lockCa(scope.caRecord.casn);
         }
         $log.info( 'updateTaskPlanText ' );
         let row = scope.getSelectedRow();
@@ -537,11 +537,11 @@ class CaTaskPlanController extends CorrectiveActionController {
     }
 
     updateFollowupText (scope) {
-        if (this.domain.lockedSn != this.caRecord.casn) {
-            super.lockCa(this.caRecord.casn);
-        }
         if (!scope) {
             scope = this;
+        }
+        if (scope.domain.lockedSn != scope.caRecord.casn) {
+            scope.lockCa(scope.caRecord.casn);
         }
         $log.info( 'updateFollowupText ' );
         let row = scope.getSelectedRow();

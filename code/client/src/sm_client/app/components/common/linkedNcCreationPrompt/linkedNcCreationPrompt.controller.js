@@ -1,4 +1,4 @@
-// LINT_TAG 5507067B6F22EB1736499D41B4D22D65123E6033690DD03755FFB3BA5F1D2C5
+// LINT_TAG 76757AB5A7645A565B37A577EC2D68F4A8333A186F07664EA5CFBAD90236772A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -193,6 +193,11 @@ class LinkedNcCreationPromptController {
             }
         }
 
+        this.memoTextCall = 0;
+        this.ncTypeStandDiscrepancyText = "";
+        this.attachmentGrp = 0;
+        this.attachmentGrpBU = "";
+
         //Return if no parentRecordSelected
         let ncRecordParams = {
             "loginId":                 this.userData.loginId,
@@ -267,6 +272,70 @@ class LinkedNcCreationPromptController {
             }
         }
 
+        if (ncType.discrepancyDesc && this.memoTextCall == 0) {
+            this.handleDefaultDiscrepanyDesc(ncType.discrepancyDesc).then(() => {
+                for (let index = 0; index < this.parentLines.length; index++) {
+                    if (this.isNullOrEmpty(this.parentLines[index].ncDesc)) {
+                        this.parentLines[index].ncDesc = this.ncTypeStandDiscrepancyText;
+                        if (this.attachmentGrp > 0 ) {
+                            this.parentLines[index].attachmentGrp = this.attachmentGrp;
+                            this.parentLines[index].businessUnit = this.attachmentGrpBU;
+                        }
+                    }
+                }
+                this.createNcWithNcTypeRouting(ncType, ncRecordParams);
+            });
+        } else {
+            this.createNcWithNcTypeRouting(ncType, ncRecordParams);
+        }
+    }
+
+    handleDefaultDiscrepanyDesc( discrepancyDesc ) {
+        let params = {
+            "shortDesc":    discrepancyDesc,
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
+
+        return this.dataService.getStandardDispositionList(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessLinedNcCreate').modal('show');
+                } else {
+                    let dispositionDataListGridData = data.data.dispositionRecordList;
+                    this.attachmentGrp = dispositionDataListGridData[0].attachmentGrp;
+                    this.attachmentGrpBU = dispositionDataListGridData[0].businessUnit;
+                    return this.getStandardDispoMemoText(dispositionDataListGridData[0])
+                        .then(()=>{
+                            this.memoTextCall = this.memoTextCall + 1;
+                        });
+                }
+            });
+    }
+
+    getStandardDispoMemoText ( selectedRowData ) {
+        $log.info( 'getStandardTextMemo()', angular.toJson( selectedRowData ) );
+        let standardDispoMemoReqDto = {
+            "moduleType":   "NC",
+            "rStatus":      "A",
+            "mtsn":         selectedRowData.standDispMtsn,
+            "businessUnit": selectedRowData.businessUnit
+        };
+
+        let memoTextPromise = Promise.resolve();
+        if ( standardDispoMemoReqDto.mtsn != null && standardDispoMemoReqDto.mtsn != 0 ) {
+            memoTextPromise = this.dataService.getMemo( standardDispoMemoReqDto )
+                .then( data => {
+                    this.ncTypeStandDiscrepancyText = data.data.text;
+                } );
+        } else {
+            this.ncTypeStandDiscrepancyText = '';
+        }
+        return memoTextPromise;
+    }
+
+    createNcWithNcTypeRouting(ncType, ncRecordParams) {
         let ncDataInfo = {
             "ncRecordParams":              ncRecordParams,
             "parentLines":                 this.parentLines,

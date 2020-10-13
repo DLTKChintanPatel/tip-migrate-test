@@ -28,7 +28,7 @@
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.element.isMachineCapable || vm.element.isInPollingMode" ng-disabled="vm.element.disableMachineEvent && vm.element.disableMachineEvent(vm.element)" ng-click="vm.element.machineEvent(vm.element)"> {{ vm.lang.MACHINE }}</button>
 			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.element.isMachineCapable || !vm.element.isInPollingMode" ng-click="vm.element.acceptPolingValueEvent(vm.element)"> {{ vm.lang.ACCEPT }}</button>
-			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder  || vm.element.isRequired}" capitalize="true" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
+			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder  || vm.element.isRequired}" capitalize="true" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 			<span ng-hide="!vm.element.isDownload" ng-click="vm.element.ngDownloadEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
 			<span ng-hide="!vm.element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
@@ -45,7 +45,7 @@
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.element.isMachineCapable || vm.element.isInPollingMode" ng-disabled="vm.element.disableMachineEvent && vm.element.disableMachineEvent(vm.element)" ng-click="vm.element.machineEvent(vm.element)"> {{ vm.lang.MACHINE }}</button>
 			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.element.isMachineCapable || !vm.element.isInPollingMode" ng-click="vm.element.acceptPolingValueEvent(vm.element)"> {{ vm.lang.ACCEPT }}</button>
-			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder  || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
+			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder  || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 			<span ng-hide="!vm.element.isDownload" ng-click="vm.element.ngDownloadEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
 			<span ng-hide="!vm.element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
@@ -60,7 +60,7 @@
 		<div class="col-sm-12">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" tolowercase="true" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off"  name="{{vm.element.id}}"/>
+			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" tolowercase="true" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off"  name="{{vm.element.id}}"/>
 			<span ng-hide="!vm.element.isDownload" ng-click="vm.element.ngDownloadEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 		</div>
@@ -71,7 +71,7 @@
 		<div class="col-sm-12">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off"  name="{{vm.element.id}}"/>
+			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off"  name="{{vm.element.id}}"/>
 			<span ng-hide="!vm.element.isDownload" ng-click="vm.element.ngDownloadEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 		</div>
@@ -82,7 +82,7 @@
 	<div class="row has-feedback">
 		<div class="row" style="margin-bottom: 5px;">
 			<div class="col-sm-6">
-				<input id="{{vm.element.id}}+'input1'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue2]}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+				<input id="{{vm.element.id}}+'input1'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue2]}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 			</div>
 			<div class="col-sm-3">
 				<label>{{vm.lang.START_TIME}}</label>
@@ -104,7 +104,7 @@
 		</div>
 		<div class="row" style="margin-bottom: 5px;">
 			<div class="col-sm-6">
-				<input id="{{vm.element.id}}+'input2'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue3]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue3]}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+				<input id="{{vm.element.id}}+'input2'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue3]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue3]}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 			</div>
 			<div class="col-sm-3">
 				<label>{{vm.lang.END_TIME}}</label>		
@@ -126,7 +126,7 @@
 		</div>
 		<div class="row" style="margin-bottom: 10px;">
 			<div class="col-sm-6">
-				<input id="{{vm.element.id}}+'input3'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue]}}" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input3'"/>
+				<input id="{{vm.element.id}}+'input3'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue]}}" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input3'"/>
 			</div>
 			<div class="col-sm-6">
 				<label>{{vm.lang.ELAPSED_TIME_IN_MINUTES}}</label>
@@ -134,7 +134,7 @@
 		</div>
 		<div class="row" style="margin-bottom: 10px;" ng-if="vm.element.duration">
 			<div class="col-sm-6">
-				<input id="{{vm.element.id}}+'input4'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.duration" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input4'"/>
+				<input id="{{vm.element.id}}+'input4'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.duration" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input4'"/>
 			</div>
 			<div class="col-sm-6">
 				<label >{{vm.lang.DURATION}}</label>	
@@ -142,7 +142,7 @@
 		</div>
 		<div class="row" style="margin-bottom: 10px;" ng-if="vm.element.minDuration">
 			<div class="col-sm-6">
-				<input id="{{vm.element.id}}+'input5'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.minDuration" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input5'"/>
+				<input id="{{vm.element.id}}+'input5'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.minDuration" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input5'"/>
 			</div>
 			<div class="col-sm-6">
 				<label >{{vm.lang.MINIMUM_DURATION}}</label>	
@@ -150,7 +150,7 @@
 		</div>
 		<div class="row" style="margin-bottom: 10px;" ng-if="vm.element.maxDuration">
 			<div class="col-sm-6">
-				<input id="{{vm.element.id}}+'input6'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.maxDuration" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input6'"/>
+				<input id="{{vm.element.id}}+'input6'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.maxDuration" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input6'"/>
 			</div>
 			<div class="col-sm-6">
 				<label >{{vm.lang.MAXIMUM_DURATION}}</label>	
@@ -249,7 +249,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="none"/>
+			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="none"/>
 		</div>
 	</div>
 </div>
@@ -257,7 +257,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="none" capitalize="true"/>
+			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="none" capitalize="true"/>
 		</div>
 	</div>
 </div>
@@ -266,7 +266,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="none"/>
+			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="none"/>
 			<span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent2(vm.element.id, vm.element.multi)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
 		</div>
 	</div>
@@ -275,7 +275,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="none" capitalize="true"/>
+			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="none" capitalize="true"/>
 			<span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent2(vm.element.id, vm.element.multi)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
 		</div>
 	</div>
@@ -285,15 +285,15 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'QBinputDoubledate'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
-			<input type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
-			<input type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue2]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
+			<input type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue2]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
 </div>
@@ -301,15 +301,15 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input type="text" validate-number ng-model="vm.element.dataSource[vm.element.bindValue]" onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input type="text" validate-number ng-model="vm.element.dataSource[vm.element.bindValue]" onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'QBinputDoublenumber'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
-			<input type="text" validate-number ng-model="vm.element.dataSource[vm.element.bindValue]" onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
-			<input type="text" validate-number ng-model="vm.element.dataSource[vm.element.bindValue2]" onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input type="text" validate-number ng-model="vm.element.dataSource[vm.element.bindValue]" onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
+			<input type="text" validate-number ng-model="vm.element.dataSource[vm.element.bindValue2]" onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
 </div>
@@ -317,7 +317,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
-			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
+			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"></select>
 		</div>
 	</div>
 </div>
@@ -325,7 +325,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
-			<select ng-model="vm.element.dataSource[vm.element.bindValue]" multiple class="form-control" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
+			<select ng-model="vm.element.dataSource[vm.element.bindValue]" multiple class="form-control" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"></select>
 		</div>
 	</div>
 </div>
@@ -336,7 +336,7 @@
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.element.isMachineCapable || vm.element.isInPollingMode" ng-disabled="vm.element.disableMachineEvent(vm.element)" ng-click="vm.element.machineEvent(vm.element)"> {{ vm.lang.MACHINE }}</button>
 			<button style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.element.isMachineCapable || !vm.element.isInPollingMode" ng-click="vm.element.acceptPolingValueEvent(vm.element)"> {{ vm.lang.ACCEPT }}</button>
-			<input id="{{vm.element.id}}" type="text" validate-number maxlength="{{vm.element.maxlength}}" min="{{vm.element.numMinValue}}" max="{{vm.element.numMaxValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" onkeydown="javascript: return event.keyCode == 69 ? false : true" min="0" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired, '{{vm.element.className}}': vm.element.className }" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input id="{{vm.element.id}}" type="text" validate-number maxlength="{{vm.element.maxlength}}" min="{{vm.element.numMinValue}}" max="{{vm.element.numMaxValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" onkeydown="javascript: return event.keyCode == 69 ? false : true" min="0" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired, '{{vm.element.className}}': vm.element.className }" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
 </div>
@@ -345,7 +345,7 @@
 		<div class="col-sm-12 has-feedback">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="text" validate-number maxlength="{{vm.element.maxlength}}" min="{{vm.element.numMinValue}}" max="{{vm.element.numMaxValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" onkeydown="javascript: return event.keyCode == 69 ? false : true" min="0" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input id="{{vm.element.id}}" type="text" validate-number maxlength="{{vm.element.maxlength}}" min="{{vm.element.numMinValue}}" max="{{vm.element.numMaxValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" onkeydown="javascript: return event.keyCode == 69 ? false : true" min="0" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 			<span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" ng-if="vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback icon-position-1">
 				<i class="fa fa-ellipsis-v"></i>
 			</span>
@@ -357,8 +357,8 @@
 		<div class="col-sm-12 has-feedback">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="text" validate-number maxlength="{{vm.element.maxlength}}" min="{{vm.element.numMinValue}}" max="{{vm.element.numMaxValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]" onkeydown="javascript: return event.keyCode == 69 ? false : true" min="0" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
-			<!-- <input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/> -->
+			<input id="{{vm.element.id}}" type="text" validate-number maxlength="{{vm.element.maxlength}}" min="{{vm.element.numMinValue}}" max="{{vm.element.numMaxValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]" onkeydown="javascript: return event.keyCode == 69 ? false : true" min="0" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
+			<!-- <input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/> -->
 			<span ng-hide="!vm.element.externalLinkEventName || !vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.externalLinkEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback" ng-class="{'icon-position-2': vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch, 'icon-position-1': vm.element.showSearch != undefined && vm.element.showSearch != null && !vm.element.showSearch}">
 				<i class="fa fa-external-link"></i>
 			</span>
@@ -396,14 +396,14 @@
 <div ng-if="vm.element.elementType == 'QBdropdown'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
+			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"></select>
 		</div>
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'QBdropdownOper'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
+			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"></select>
 		</div>
 	</div>
 </div>
@@ -411,7 +411,7 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
+			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"></select>
 		</div>
 	</div>
 </div>
@@ -419,7 +419,7 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<select multiple id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control"  ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
+			<select multiple id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control"  ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"></select>
 		</div>
 	</div>
 </div>
@@ -431,7 +431,7 @@
 				<button class="btn btn-primary" ng-attr-title="{{vm.lang.ALL_OPEN}}" ng-click="vm.element.allOpenEvent(vm.element.bindValue,vm.element.id)">{{vm.lang.ALL_OPEN}}</button>
 				<button class="btn btn-primary" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.element.clearEvent(vm.element.bindValue,vm.element.id)">{{vm.lang.CLEAR}}</button>
 			</div>
-			<select multiple id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control"  ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
+			<select multiple id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control"  ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"></select>
 		</div>
 	</div>
 </div>
@@ -440,7 +440,7 @@
 		<div class="col-sm-12 has-feedback">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" capitalize="true" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/><span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" capitalize="true" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/><span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 			<span ng-hide="!vm.element.externalLinkEventName || !vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.externalLinkEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback" ng-class="{'icon-position-2': vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch, 'icon-position-1': vm.element.showSearch != undefined && vm.element.showSearch != null && !vm.element.showSearch}">
 				<i class="fa fa-external-link"></i>
 			</span>
@@ -453,7 +453,7 @@
 		<div class="col-sm-12 has-feedback">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="text" validate-number  ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()"  ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
+			<input id="{{vm.element.id}}" type="text" validate-number  ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()"  ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
 			<span ng-hide="!vm.element.externalLinkEventName || !vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.externalLinkEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback" ng-class="{'icon-position-2': vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch, 'icon-position-1': vm.element.showSearch != undefined && vm.element.showSearch != null && !vm.element.showSearch}">
 				<i class="fa fa-external-link"></i>
 			</span>
@@ -466,7 +466,7 @@
 		<div class="col-sm-12 has-feedback">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback">
 				<i class="glyphicon glyphicon-info-sign"></i>
 			</span>
@@ -484,7 +484,7 @@
 		<div class="col-sm-12 has-feedback">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" tolowercase="true" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" tolowercase="true" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback">
 				<i class="glyphicon glyphicon-info-sign"></i>
 			</span>
@@ -499,7 +499,7 @@
 		<div class="col-sm-12 has-feedback">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback">
 				<i class="glyphicon glyphicon-info-sign"></i>
 			</span>
@@ -514,7 +514,7 @@
 		<div class="col-sm-12 has-feedback">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/><span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" ng-if="vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span><span ng-click="vm.element.removeEvent()" ng-if="vm.element.showRemove && vm.element.showSearch === false" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-remove"></span><span ng-click="vm.element.removeEvent()" ng-if="vm.element.showRemove && (vm.element.showSearch === null || vm.element.showSearch == undecided || vm.element.showSearch)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 65px)" class="form-control-feedback glyphicon glyphicon-remove"></span>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/><span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" ng-if="vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span><span ng-click="vm.element.removeEvent()" ng-if="vm.element.showRemove && vm.element.showSearch === false" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-remove"></span><span ng-click="vm.element.removeEvent()" ng-if="vm.element.showRemove && (vm.element.showSearch === null || vm.element.showSearch == undecided || vm.element.showSearch)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 65px)" class="form-control-feedback glyphicon glyphicon-remove"></span>
 		</div>
 	</div>
 </div>
@@ -523,7 +523,7 @@
 		<div class="col-sm-12 has-feedback">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active' : vm.element.isViewOnlyUser }" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/><span ng-click="!vm.element.isReadOnly  && vm.element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback" ng-class="{'icon-position-2': vm.element.isAddButtonEnable, 'icon-position-1': !vm.element.isAddButtonEnable}" ng-class="vm.element.isAddButtonEnable? "><i class="fa fa-ellipsis-v"></i></span><span ng-if="vm.element.isAddButtonEnable" ng-click="vm.element.isAddButtonEnable && vm.element.ngClickEvent2()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback icon-position-1"><i class="glyphicon glyphicon-plus"></i></span>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/><span ng-click="!vm.element.isReadOnly  && vm.element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback" ng-class="{'icon-position-2': vm.element.isAddButtonEnable, 'icon-position-1': !vm.element.isAddButtonEnable}" ng-class="vm.element.isAddButtonEnable? "><i class="fa fa-ellipsis-v"></i></span><span ng-if="vm.element.isAddButtonEnable" ng-click="vm.element.isAddButtonEnable && vm.element.ngClickEvent2()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback icon-position-1"><i class="glyphicon glyphicon-plus"></i></span>
 		</div>
 	</div>
 </div>
@@ -532,7 +532,7 @@
 		<div class="col-sm-12">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection] || vm.element.dropdownselection" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
+			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, vm.element.cssClass]" ng-change="vm.element.ngChangeEvent()" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection] || vm.element.dropdownselection" ng-disabled="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"></select>
 		</div>
 	</div>
 </div>
@@ -658,7 +658,7 @@
 		<div class="col-sm-12">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="date"  max="{{vm.element.max || 2999-12-31}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" ng-blur="vm.element.ngBlurEvent()"/>
+			<input id="{{vm.element.id}}" type="date"  max="{{vm.element.max || 2999-12-31}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" ng-blur="vm.element.ngBlurEvent()"/>
 		</div>
 	</div>
 </div>
@@ -681,7 +681,7 @@
 				</span>			
 			</div>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="datetime-local"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input id="{{vm.element.id}}" type="datetime-local"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
 </div>
@@ -694,7 +694,7 @@
 	</div>
 	<div class="row">
 		<div class="col-sm-9">
-			<input id="{{vm.element.id}}" type="datetime-local" placeholder="dd/mm/yy hh:mm AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue]}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input id="{{vm.element.id}}" type="datetime-local" placeholder="dd/mm/yy hh:mm AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue]}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 		</div>
 		<div class="col-sm-3" ng-if="!vm.element.dataSource[vm.element.bindValue]">
 			<span>
@@ -716,11 +716,11 @@
 	<div class="row">
 		<div class="col-sm-6">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}" type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input id="{{vm.element.id}}" type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 		</div>
 		<div class="col-sm-6">
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID_2]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}" type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue2]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input id="{{vm.element.id}}" type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue2]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
 </div>
@@ -811,7 +811,7 @@
 		ng-class="{'active':vm.element.forceRequired == true, 'inactive':vm.element.forceRequired == false}" style="position: absolute; font-size: 90%; margin-left: -13px;" title="Required - Required Parameter"></i> -->
 		<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 		<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
-		<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" capitalize="true" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
+		<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" capitalize="true" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
 		<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 		<span ng-hide="!vm.element.isDownload" ng-click="vm.element.ngDownloadEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
 		<span ng-hide="!vm.element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
@@ -868,7 +868,7 @@
 		<div class="col-sm-12"> -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
-			<input id="{{vm.element.id}}" type="date"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" ng-blur="vm.element.ngBlurEvent()"/>
+			<input id="{{vm.element.id}}" type="date"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" ng-blur="vm.element.ngBlurEvent()"/>
 		<!-- </div>
 	</div> -->
 	</span>
@@ -883,7 +883,7 @@
 		<div class="col-sm-12"> -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
-			<input id="{{vm.element.id}}" type="datetime-local"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input id="{{vm.element.id}}" type="datetime-local"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 			<span ng-if="!vm.element.dataSource[vm.element.bindValue] && vm.element.showStampUnStampButton">
 				<span>
 					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startStampClickEvent(vm.element)">
@@ -912,7 +912,7 @@
 		<div class="col-sm-12"> -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
-			<input id="{{vm.element.id}}" type="text" validate-number maxlength="{{vm.element.maxlength}}" min="{{vm.element.numMinValue}}" max="{{vm.element.numMaxValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" onkeydown="javascript: return event.keyCode == 69 ? false : true" min="0" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input id="{{vm.element.id}}" type="text" validate-number maxlength="{{vm.element.maxlength}}" min="{{vm.element.numMinValue}}" max="{{vm.element.numMaxValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" onkeydown="javascript: return event.keyCode == 69 ? false : true" min="0" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 		<!-- </div>
 	</div> -->
 	</span>
@@ -930,7 +930,7 @@
 	<!-- </span>
 	<span class="row">
 		<span class="col-sm-9"> -->
-			<input id="{{vm.element.id}}" type="datetime-local" placeholder="dd/mm/yy hh:mm AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue]}}" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input id="{{vm.element.id}}" type="datetime-local" placeholder="dd/mm/yy hh:mm AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue]}}" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 		<!-- </span>
 		<span class="col-sm-3" ng-if="!vm.element.dataSource[vm.element.bindValue]"> -->
 			<span>
@@ -993,7 +993,7 @@
 	<span ng-class="{'elem-span': vm.element.updateElement }">
 		<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 		<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active' : vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
-		<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" style="width: 200px;" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection] || vm.element.dropdownselection" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
+		<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" style="width: 200px;" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection] || vm.element.dropdownselection" ng-disabled="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"></select>
 	</span>
 </span>
 <span ng-if="vm.element.elementType == 'timeControlled' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
@@ -1005,7 +1005,7 @@
 	<span class="row has-feedback">
 		<span style="margin-bottom: 5px; display: block;">
 			<span>
-				<input id="{{vm.element.id}}+'input1'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue2]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+				<input id="{{vm.element.id}}+'input1'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue2]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 			</span>
 			<span>
 				<label>{{vm.lang.START_TIME}}</label>
@@ -1027,7 +1027,7 @@
 		</span>
 		<span style="margin-bottom: 5px; display: block;">
 			<span>
-				<input id="{{vm.element.id}}+'input2'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue3]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue3]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+				<input id="{{vm.element.id}}+'input2'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue3]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue3]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
 			</span>
 			<span>
 				<label>{{vm.lang.END_TIME}}</label>		
@@ -1049,7 +1049,7 @@
 		</span>
 		<span style="margin-bottom: 10px; display: block;">
 			<span>
-				<input id="{{vm.element.id}}+'input3'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input3'"/>
+				<input id="{{vm.element.id}}+'input3'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input3'"/>
 			</span>
 			<span>
 				<label>{{vm.lang.ELAPSED_TIME_IN_MINUTES}}</label>
@@ -1057,7 +1057,7 @@
 		</span>
 		<span style="margin-bottom: 10px; display: block;" ng-if="vm.element.duration">
 			<span>
-				<input id="{{vm.element.id}}+'input4'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.duration" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input4'"/>
+				<input id="{{vm.element.id}}+'input4'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.duration" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input4'"/>
 			</span>
 			<span>
 				<label >{{vm.lang.DURATION}}</label>	
@@ -1065,7 +1065,7 @@
 		</span>
 		<span style="margin-bottom: 10px; display: block;" ng-if="vm.element.minDuration">
 			<span>
-				<input id="{{vm.element.id}}+'input5'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.minDuration" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input5'"/>
+				<input id="{{vm.element.id}}+'input5'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.minDuration" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input5'"/>
 			</span>
 			<span>
 				<label >{{vm.lang.MINIMUM_DURATION}}</label>	
@@ -1073,7 +1073,7 @@
 		</span>
 		<span style="margin-bottom: 10px; display: block;" ng-if="vm.element.maxDuration">
 			<span>
-				<input id="{{vm.element.id}}+'input6'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.maxDuration" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input6'"/>
+				<input id="{{vm.element.id}}+'input6'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.maxDuration" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input6'"/>
 			</span>
 			<span>
 				<label >{{vm.lang.MAXIMUM_DURATION}}</label>	

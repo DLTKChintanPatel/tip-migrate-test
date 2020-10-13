@@ -20,7 +20,8 @@
                         </a>
                     </li>
                 </ul>
-                <div id="findInventoryItemNumberQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findInventoryItemNumberQuery" class="tabcontent white-bk" style="display: block;"
+                    ng-keyup="$event.keyCode == 13 && vm.findInventoryItemNumber()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">Clear</button>
@@ -111,7 +112,8 @@
                         </div> 
                     </div>
                 </div>
-                <div id="findInventoryItemNumberQueryResult" class="tabcontent white-bk">
+                <div id="findInventoryItemNumberQueryResult" class="tabcontent white-bk"
+                    ng-keyup="$event.keyCode == 13 && vm.clickInventoryItemNumberOkFunction()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.inventoryItemNumberGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}">

@@ -1,4 +1,4 @@
-// LINT_TAG 9BFFAF45BB588869386F93822EA1576B6C46DC95F580FB2728503E0961F6AB00
+// LINT_TAG 2C940DB27EBD80A7D2AEFB73CC0AD4F9622BA9F62514EFC5FD3DCB3A358E7455
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2462,7 +2462,7 @@ class tcDetailService {
 
     commitRowChangesForValidate ( tcLowerLevelGridContainer, skipDupRowValidation ) {
         skipDupRowValidation = true; //Skip duplicate sn/pn check on row change.
-        getGridInstance( tcLowerLevelGridContainer ).saveEditData().then( ()=>{
+        return getGridInstance( tcLowerLevelGridContainer ).saveEditData().then( ()=>{
             skipDupRowValidation = false;
         } );
     }

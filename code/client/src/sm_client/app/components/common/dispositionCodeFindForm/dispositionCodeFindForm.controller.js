@@ -1,4 +1,4 @@
-// LINT_TAG 6D522555450C71F91A1434E0AFDC71F9C9F91549548CCE71632D7F4822B8A704
+// LINT_TAG FB8B9893554CBFB0DB7897A20EA2DDC26D9BD7DC72D5F1848D0682B2E5976219
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,7 +18,7 @@ class DispositionCodeFindFormController {
     }
 
     initialize() {
-        $('#dispositionCodeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#dispositionCodeQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#dispositionCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dispositionCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -206,6 +206,7 @@ class DispositionCodeFindFormController {
         } else {
             parentScope.dispositionCodeFindFormGridClickOK(this.dispositionCodeRowData);
         }
+        angular.element('#dispositionCodeQuery').modal('hide');
     }
 
     dispositionCodeGridClickCancel() {

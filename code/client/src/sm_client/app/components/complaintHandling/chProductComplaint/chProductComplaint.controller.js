@@ -1,4 +1,4 @@
-// LINT_TAG 9D5F85E983F12534BDA4DC4F3567D67FA102C5ED200CF92DA41D40AA61FD842F
+// LINT_TAG 112AB7444DF9E39CAFD1281CCABEB5D817D904446301CADA6FED653F7A996274
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1821,6 +1821,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 chProductComplaintList[i].complaint.dateOfIncident = this.dateToFrmtDate( chProductComplaintList[i].complaint.dateOfIncident );
                 chProductComplaintList[i].complaint.dateShipped = this.dateToFrmtDate( chProductComplaintList[i].complaint.dateShipped );
                 chProductComplaintList[i].complaint.dateWarrantyExp = this.dateToFrmtDate( chProductComplaintList[i].complaint.dateWarrantyExp );
+                chProductComplaintList[i].complaint.lineQty = chProductComplaintList[i].product.lineQty;
             }
 
             let params = {
@@ -2666,6 +2667,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 this.enableDisableFields();
                 $('#commentsText').attr('contenteditable', !this.lookUpUIElementById["commentsText"].isReadOnly);
                 $('#eventProblemDescription').attr('contenteditable', !this.lookUpUIElementById["eventProblemDescription"].isReadOnly);
+
+                if (!this.canEditThisRecord(this.chRecord)) {
+                    this.setScreenViewOnly();
+                }
+
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
                         if (!this.objectIsEmpty(data)) {

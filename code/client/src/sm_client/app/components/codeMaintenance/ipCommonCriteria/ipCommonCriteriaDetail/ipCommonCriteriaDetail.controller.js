@@ -1,4 +1,4 @@
-// LINT_TAG F5D8A903FE1A7B32A8C04AE3310A5D6ADC209D1D3CC79207AFA084E72F38DAAB
+// LINT_TAG 6ACE1A18C25B846877F4528C119E5AA4C5DA7E5E46739C7762B8E5057950B554
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -12,7 +12,7 @@ import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/d
 
 class IpCommonCriteriaListController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaDetailService, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile ) {
-        super( 'ipCommonCriteriaDetail', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+        super( 'ipCommonCriteriaDetail', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$compile = $compile;
@@ -539,6 +539,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
+                this.critRecord.allowAttributeSpecs = 'F';
+                this.critRecord.machineCapable = 'F';
+                this.resetMachineData(this.critRecord);
             }
         }
 
@@ -921,8 +924,16 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     setDfltMachineDataTestName() {
         if (this.critRecord && this.isNullOrEmpty(this.critRecord.machineDataTestName) && this.critRecord.machineCapable == "T") {
             this.critRecord.machineDataTestName = ( !this.isNullOrEmpty(this.critRecord.critCode) ) ? 'IP - ' + this.critRecord.critCode : "";
+        } else if (this.critRecord && this.critRecord.machineCapable != "T") {
+            this.resetMachineData(this.critRecord);
         }
         this.dataChanged();
+    }
+
+    resetMachineData(rec) {
+        rec.machineDataTestName = null;
+        rec.machineDataRetrievalMethod = "S";
+        rec.machineDataDeviceId = null;
     }
 
     createNewCrit () {
@@ -1125,7 +1136,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             let power = Math.pow(10, precision);
             //fieldValue = parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision);
             newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
-        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0){
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0) {
             let power = Math.pow(10, 6);
             newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
         }
@@ -1353,7 +1364,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     disableCustomFunction() {
-        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true : true;
+        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.isScreenReadOnly  ? true : false) : true : true;
     }
 
     initializeCustomDataVariables() {
@@ -1624,6 +1635,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "appliesToCH":        'F',
             "appliesToRI":        'T',
             "appliesToIP":        'F',
+            "appliesToSR":        'F',
             "dataCaptureLevel":   'O'
         };
     }

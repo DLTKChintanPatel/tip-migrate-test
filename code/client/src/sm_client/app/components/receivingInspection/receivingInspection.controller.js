@@ -1,4 +1,4 @@
-// LINT_TAG 3751019446046F0B7497A1579F6E6AF05DE4B7DF0E4E0BE9A6356BCDD2BCB58
+// LINT_TAG 7B2C265A5945C72B9A3B880E97B5ADA785BCE6DE954AE47B75100B088B1221E8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -24,6 +24,10 @@ class ReceivingInspectionController extends ComponentController {
         this.notificationService = notificationService;
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+
+        if (!this.domain.riPwadmin) {
+            this.getRiPwadmin();
         }
         this.messageDialogBoxService = messageDialogBoxService;
         let self = this;
@@ -238,7 +242,7 @@ class ReceivingInspectionController extends ComponentController {
     /**Load custom element in screen */
     loadCustomElements ( ) {
         let params = {
-            "moduleFk":     this.domain.riSetup.riSetupPk,
+            "moduleFk":     1,
             "moduleRev":    this.domain.riSetup.risetupSn,
             "moduleSn":     this.domain.riSetup.risetupSn,
             "businessUnit": this.userData.businessUnit,
@@ -247,7 +251,7 @@ class ReceivingInspectionController extends ComponentController {
         };
         // this.customDataCaptureView = [];
         this.domain.customElementData = {};
-        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+        if (params.moduleFk && params.moduleRev && params.moduleRev != 0) {
             return this.receivingInspectionService.getAllCustomElements(params).then(data => {
                 let message = data.message;
                 if (message) {
@@ -505,7 +509,7 @@ class ReceivingInspectionController extends ComponentController {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params = {
                 "enableDataCapture": true,
-                "moduleFk":          this.domain.riSetup.riSetupPk,
+                "moduleFk":          1,
                 "moduleRev":         this.domain.riSetup.risetupSn,
                 "moduleName":        "RI",
                 "loginId":           this.userData.loginId,
@@ -1205,6 +1209,32 @@ class ReceivingInspectionController extends ComponentController {
                 } else if (data.data.recordLock) {
                     this.updateLockStatus(data.data.recordLock.lockSn);
                 }
+            }
+        });
+    }
+
+    convertDateForRiTransactRecord(riTransactList) {
+        if (!riTransactList || riTransactList.length == 0) {
+            return riTransactList;
+        }
+        return riTransactList.map( (data) => {
+            data.shelfLifeExpire = this.dateToFrmtDateDetailed(new Date( data.shelfLifeExpire));
+            return data;
+        });
+    }
+
+    getRiPwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getRiPwAdmin(params).then(data => {
+            data = data.data;
+            if (data.message) {
+                let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.riPwadmin = data.riPwadmin;
             }
         });
     }

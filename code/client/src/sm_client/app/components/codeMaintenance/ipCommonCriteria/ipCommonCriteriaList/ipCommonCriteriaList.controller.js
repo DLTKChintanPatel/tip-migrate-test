@@ -1,4 +1,4 @@
-// LINT_TAG C54595461E0CA3B75476872913B935B8C57357F2C54FD9B0A612A7F6A3009CE1
+// LINT_TAG 3B28767C28D8F2E1ED9AB1812A626CD29ED93A4A102FC7EA27B6877A5A6C0B4E
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow, gridDoubleClick } from '../../../grid/grid.controller';
 
 class IpCommonCriteriaListController extends IpCommonCriteriaController {
-    constructor ( ipCommonCriteriaService, dataService, ipcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'ipCommonCriteriaList', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( ipCommonCriteriaService, dataService, ipcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'ipCommonCriteriaList', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
 
         this.scope = $scope;
         this.location = $location;
@@ -17,7 +17,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.ipCommonCriteriaService = ipCommonCriteriaService;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = $scope;
-
+        this.messageDialogBoxService =  messageDialogBoxService;
         this.ipCommonCriteriaListGridContainer = this.enums.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER;
         this.ipCommonCriteriaListGenericName = this.enums.IP_COMMON_CRITERIA_LIST_GENERIC_NAME;
         this.ipCommonCriteriaHistoryListGridContainer = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;

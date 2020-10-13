@@ -1,4 +1,4 @@
-// LINT_TAG 54BE44C1BDAB08ECBE377B489752624422CFECB6145904CCAFBED07515E4A7CC
+// LINT_TAG 2E241A543EB5EAC28F02440C4F5F53AEF29EC8BFE6496AC0B9090A1C654E4174
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -897,6 +897,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
         return missing;
     }
+
     doTestInspectComplete() {
         this.needsFailChain = this.isNeedsFailChain();
         let customPopupRevision = 0;
@@ -949,6 +950,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.preDoTestInspectComplete();
         }
     }
+
     preDoTestInspectComplete() {
         let params = this.setBaseParams();
         this.service.validateTestInspect(params).then(validRtn => {
@@ -1418,23 +1420,30 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             } else {
                 this.hasDestroyedSerial = false;
                 if (data.data.serializedWorkOrder == true) {
+                    this.gSerialAssignList = data.data.gSerialAssignList;
+                    this.gSerialUnassigned = data.data.gSerialUnassigned;
                     this.isSerialized = true;
-                    this.serialNumbers = [];
                     this.assignedSerialNumbers = [];
-                    this.serialNumbers = data.data.gSerialUnassigned;
+                    this.serialNumbers = this.gSerialAssignList.map( item => {
+                        return item.serialnum;
+                    });
                     this.scrapStatusBySerial = {};
-                    for (let key in data.data.gSerialAssignList) {
-                        this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
-                    }
-                    for (let key in this.scrapStatusBySerial) {
-                        this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
-                    }
-                    this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
-                    if (this.serialNumbers && this.serialNumbers.length > 0) {
-                        if (this.serialNumbers.length == 1) {
-                            this.assignedSerialNumbers = angular.copy(this.serialNumbers);
-                            this.serialNumbers.splice(0);
+                    for (let rec in data.data.gSerialAssignList) {
+                        this.scrapStatusBySerial[rec.serialnum] = rec.isScrapped;
+                        if (rec.isScrapped) {
+                            this.hasDestroyedSerial = true;
                         }
+                    }
+                    // for (let key in data.data.gSerialAssignList) {
+                    //     this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
+                    // }
+                    // for (let key in this.scrapStatusBySerial) {
+                    //     this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
+                    // }
+                    this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
+                    if (this.serialNumbers && this.serialNumbers.length == 1) {
+                        this.assignedSerialNumbers = angular.copy(this.serialNumbers);
+                        this.serialNumbers.splice(0);
                     }
                     if (this.dataObject.isTraceBySerialNumber) {
                         if (this.assignedSerialNumbers && this.assignedSerialNumbers.length > 0) {
@@ -1531,6 +1540,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.isRetest = false;
         }
     }
+
     selectedSerialNumberListUpdate(selectedSerialNumbers) {
         this.dataObject.inspQty = selectedSerialNumbers.length;
         if (this.dataObject.inspQty > 0) {
@@ -1544,9 +1554,29 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.setRetestReinspect(this.dataObject.selectedSerials);
         angular.element('#serialCompletionModal').modal('hide');
     }
+
     clickSubmitSN(allowOpenNc) {
         $log.info(this.assignedSerialNumbers);
+        // check if any are retest, make sure all same
+        this.asnList = [];
+        this.unList = [];
+        for (let sn of this.assignedSerialNumbers) {
+            let idx = this.gSerialUnassigned.findIndex( item => {
+                return item == sn;
+            });
+            if (idx > -1) {
+                this.unList.push(sn);
+            } else {
+                this.asnList.push(sn);
+            }
+        }
+        if (this.asnList.length) {
+            this.isRetest = true;
+        } else {
+            this.isRetest = false;
+        }
         this.dataObject.serialNumberList = this.assignedSerialNumbers;
+        // check nc
         this.openNcSnList = [];
         let params = {
             "workOrder":     this.dataObject.gWorkOrders.workOrder,
@@ -1974,7 +2004,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = validation.message;
+                this.warningMessage = validation.message.replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
                     this.modalYesEvent = this.saveToolNumEntered;
                     angular.element('#warningMessYesNo').modal('show');
@@ -1998,7 +2028,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
         if (dupExits) {
             validation.validated = false;
-            validation.message = "The Tool " + toolNum + ", has already been entered.";
+            validation.message = "The Asset Number " + toolNum + ", has already been entered.";
             validation.askToContinue = false;
             validation.toolNumDesc = "";
             deferred.resolve(validation);

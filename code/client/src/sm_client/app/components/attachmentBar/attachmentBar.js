@@ -1,4 +1,4 @@
-// LINT_TAG 2E55522FB3F1CAABF47543086F2545CD05A5579FED5F38C33751DF1BAD4FE9EA
+// LINT_TAG 522B54839531F31803D2E3934949F3EB6150151F7C1A1C69B489B46ECF3620DE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -195,8 +195,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
         attachmentUploadDTO.storeFile = "T";
         attachmentUploadDTO.storeDoc = "F";
+        attachmentUploadDTO.dmsn = 0;
+        attachmentUploadDTO.isDmTemplate = false;
         attachmentUploadDTO.businessUnit = thisScope.settings.businessUnit;
-        attachmentUploadDTO.dmsnBusinessUnit = thisScope.settings.businessUnit;
         attachmentUploadDTO.docViewed = "F";
         attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
 
@@ -1128,6 +1129,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
     thisScope.captureImage = function () {
         let cleanup = null;
+        let doActive = null;
         let canvas = null;
         let modalController = function ( thisScope_, $uibModalInstance ) {
             let state = {
@@ -1135,7 +1137,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 "showVideo":   false,
                 "recording":   false,
                 "recordedUrl": null,
-                "captured":    false
+                "captured":    false,
+                "useFallback": false
             };
             thisScope_.modalHeader = thisScope.vari[0].CAPTURE_IMAGE_OR_VIDEO;
             thisScope_.modalMessage = thisScope.vari[0].FILENAME;
@@ -1147,6 +1150,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             thisScope_.canShowCancel = true;
             thisScope_.modalOkText = thisScope.vari[0].OK;
             thisScope_.modalCancelText = thisScope.vari[0].CANCEL;
+            thisScope_.modalSelectCameraText = thisScope.vari[0].SELECT_CAMERA;
             thisScope_.state = state;
 
             thisScope_.ok = function () {
@@ -1157,48 +1161,73 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 $uibModalInstance.dismiss( 'cancel' );
             };
 
-            setTimeout(function () {
-                let previewVideo = document.getElementById('previewVideo');
-                canvas = document.getElementById('imageCanvas');
-                let recordVideo = document.getElementById('recordVideo');
-                let context = canvas.getContext('2d');
-                let recorder = null;
-                fileData = null;
+            let doFallback = function () {
+                setTimeout(() => {
+                    canvas = document.getElementById('imageCanvas');
+                    let recordVideo = document.getElementById('recordVideo');
+                    let context = canvas.getContext('2d');
+                    let recorder = null;
+                    fileData = null;
 
-                navigator.mediaDevices.getUserMedia({ "video": true }).then(function (stream) {
-                    $log.info('got user media!');
-                    previewVideo.srcObject = stream;
-                    previewVideo.onloadmetadata = function (e) {
-                        previewVideo.play();
-                    };
-                    thisScope_.imageCapture = function () {
-                        $log.info('clicked capture');
-                        if (recorder && recorder.state == 'recording') {
-                            $log.info('stopping preexisting record');
-                            let oldRecorder = recorder;
-                            recorder = null;
-                            oldRecorder.stop();
-                        }
-                        fileData = null;
-                        state.showImage = true;
-                        state.showVideo = false;
-                        state.captured = true;
-                        context.drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
-                    };
-                    thisScope_.startRecord = function () {
-                        $log.info('clicked start record');
-                        if (!recorder) {
-                            $log.info('starting record');
-                            recorder = new MediaRecorder(stream, { "mimeType": 'video/webm' });
-                            let data = [];
-                            let handleRecordStop = function () {
-                                $log.info('handling record stop');
-                                if (recorder) {
-                                    $log.info('actually handling record stop');
-                                    fileData = new Blob(data, { "type": 'video/webm' });
-                                    if (state.recordedUrl) {
-                                        URL.revokeObjectURL(state.recordedUrl);
-                                    }
+                    thisScope_.state.useFallback = true;
+                    // thisScope_.imageCapture = () => {
+                    //     let fileElem = document.createElement("INPUT");
+                    //     fileElem.setAttribute('type', 'file');
+                    //     fileElem.setAttribute('accept', 'image/*;capture=camera');
+                    //     fileElem.addEventListener('change', (evt) => {
+                    //         fileElem.remove();
+                    //         fileData = evt.target.files[0];
+                    //         if (fileData) {
+                    //             thisScope_.modalInput = fileData.name;
+                    //             state.showVideo = false;
+                    //             state.showImage = false;
+                    //             state.captured = true;
+                    //             createImageBitmap(fileData).then(image => {
+                    //                 state.showImage = true;
+                    //                 if ( navigator.platform != "iPad" && navigator.platform != "iPhone" && navigator.platform != "iPod" ) {
+                    //                     context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                    //                 } else {
+                    //                     context.drawImage(image, 0, 0, 320, 240);
+                    //                 }
+                    //                 thisScope_.$apply();
+                    //             });
+                    //             thisScope_.$apply();
+                    //         }
+                    //     }, false);
+                    //     fileElem.click();
+                    // };
+                    thisScope_.startRecord = () => {
+                        let fileElem = document.createElement("INPUT");
+                        fileElem.setAttribute('type', 'file');
+                        fileElem.setAttribute('accept', 'video/*;capture=camcorder');
+                        fileElem.addEventListener('change', (evt) => {
+                            fileElem.remove();
+                            fileData = evt.target.files[0];
+                            if (fileData) {
+                                thisScope_.modalInput = fileData.name;
+                                let suffixes = [ '.png', '.jpg', '.jpeg' ];
+                                let matches = suffixes.filter(suffix => {
+                                    let index = fileData.name.indexOf(suffix);
+                                    let uppercaseIndex = fileData.name.indexOf(suffix.toUpperCase());
+                                    return ((index != -1) && (index == fileData.name.length - suffix.length)) || ((uppercaseIndex != -1) && (uppercaseIndex == fileData.name.length - suffix.length));
+                                });
+                                if (matches.length > 0) {
+                                    state.showVideo = false;
+                                    state.showImage = false;
+                                    state.captured = true;
+                                    // if (createImageBitmap) {
+                                    //     createImageBitmap(fileData).then(image => {
+                                    //         state.showImage = true;
+                                    //         if ( navigator.platform != "iPad" && navigator.platform != "iPhone" && navigator.platform != "iPod" ) {
+                                    //             context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                                    //         } else {
+                                    //             context.drawImage(image, 0, 0, 320, 240);
+                                    //         }
+                                    //         thisScope_.$apply();
+                                    //     });
+                                    // }
+                                    thisScope_.$apply();
+                                } else {
                                     state.recordedUrl = URL.createObjectURL(fileData);
                                     state.showImage = false;
                                     state.showVideo = true;
@@ -1207,40 +1236,139 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                     recordVideo.src = state.recordedUrl;
                                     recordVideo.load();
                                     recordVideo.play();
+                                    thisScope_.$apply();
                                 }
-                                state.recording = false;
-                                thisScope_.$apply();
-                            };
-                            recorder.onstop = handleRecordStop;
-                            recorder.onerror = handleRecordStop;
-                            recorder.ondataavailable = function (e) {
-                                data.push(e.data);
-                            };
-                            state.recording = true;
-                            recorder.start();
-                        }
+                            }
+                        }, false);
+                        fileElem.click();
                     };
                     thisScope_.stopRecord = function () {
-                        $log.info('clicked stop record');
-                        if (recorder && recorder.state == 'recording') {
-                            $log.info('stopping record');
-                            recorder.stop();
-                        }
                     };
-                }).catch(function (error) {
-                    $log.info('rejected', error);
-                });
-                cleanup = function () {
-                    if (state.recordedUrl) {
-                        URL.revokeObjectURL(state.recordedUrl);
-                    }
-                    if (previewVideo.srcObject) {
-                        previewVideo.srcObject.getVideoTracks().forEach(function (track) {
+                    cleanup = function () {
+                        thisScope_.imageCapture = function () {
+                        };
+                        thisScope_.startRecord = function () {
+                        };
+                        thisScope_.stopRecord = function () {
+                        };
+                    };
+                }, 0);
+            };
+
+            thisScope_.devices = [];
+            if (navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && navigator.mediaDevices.enumerateDevices) {
+                navigator.mediaDevices.getUserMedia({ "video": true }).then(function (fullStream) {
+                    navigator.mediaDevices.enumerateDevices().then(devices => {
+                        thisScope_.devices = devices.filter(device => device.kind == "videoinput");
+                        thisScope_.selectedDevice = thisScope_.devices ? (thisScope_.devices.length > 0 ? thisScope_.devices[0] : null) : null;
+                        for (let track of fullStream.getTracks()) {
                             track.stop();
-                        });
-                    }
-                };
-            });
+                        }
+                        thisScope_.$apply();
+                        thisScope_.deviceChange = function () {
+                            cleanup();
+                            doActive();
+                        };
+                        doActive = function () {
+                            if (thisScope_.selectedDevice && thisScope_.selectedDevice.deviceId) {
+                                setTimeout(function () {
+                                    let previewVideo = document.getElementById('previewVideo');
+                                    canvas = document.getElementById('imageCanvas');
+                                    let recordVideo = document.getElementById('recordVideo');
+                                    let context = canvas.getContext('2d');
+                                    let recorder = null;
+                                    fileData = null;
+
+                                    navigator.mediaDevices.getUserMedia({ "video": { "deviceId": { "exact": thisScope_.selectedDevice.deviceId } } }).then(function (stream) {
+                                        $log.info('got user media!');
+                                        previewVideo.srcObject = stream;
+                                        previewVideo.onloadmetadata = function (e) {
+                                            previewVideo.play();
+                                        };
+                                        thisScope_.imageCapture = function () {
+                                            $log.info('clicked capture');
+                                            if (recorder && recorder.state == 'recording') {
+                                                $log.info('stopping preexisting record');
+                                                let oldRecorder = recorder;
+                                                recorder = null;
+                                                oldRecorder.stop();
+                                            }
+                                            fileData = null;
+                                            state.showImage = true;
+                                            state.showVideo = false;
+                                            state.captured = true;
+                                            context.drawImage(previewVideo, 0, 0, canvas.width, canvas.height);
+                                        };
+                                        thisScope_.startRecord = function () {
+                                            $log.info('clicked start record');
+                                            if (!recorder) {
+                                                $log.info('starting record');
+                                                recorder = new MediaRecorder(stream, { "mimeType": 'video/webm' });
+                                                let data = [];
+                                                let handleRecordStop = function () {
+                                                    $log.info('handling record stop');
+                                                    if (recorder) {
+                                                        $log.info('actually handling record stop');
+                                                        fileData = new Blob(data, { "type": 'video/webm' });
+                                                        if (state.recordedUrl) {
+                                                            URL.revokeObjectURL(state.recordedUrl);
+                                                        }
+                                                        state.recordedUrl = URL.createObjectURL(fileData);
+                                                        state.showImage = false;
+                                                        state.showVideo = true;
+                                                        state.captured = true;
+                                                        recorder = null;
+                                                        recordVideo.src = state.recordedUrl;
+                                                        recordVideo.load();
+                                                        recordVideo.play();
+                                                    }
+                                                    state.recording = false;
+                                                    thisScope_.$apply();
+                                                };
+                                                recorder.onstop = handleRecordStop;
+                                                recorder.onerror = handleRecordStop;
+                                                recorder.ondataavailable = function (e) {
+                                                    data.push(e.data);
+                                                };
+                                                state.recording = true;
+                                                recorder.start();
+                                            }
+                                        };
+                                        thisScope_.stopRecord = function () {
+                                            $log.info('clicked stop record');
+                                            if (recorder && recorder.state == 'recording') {
+                                                $log.info('stopping record');
+                                                recorder.stop();
+                                            }
+                                        };
+                                    }).catch(function (error) {
+                                        $log.info('rejected', error);
+                                    });
+                                    cleanup = function () {
+                                        if (state.recordedUrl) {
+                                            URL.revokeObjectURL(state.recordedUrl);
+                                        }
+                                        if (previewVideo.srcObject) {
+                                            previewVideo.srcObject.getVideoTracks().forEach(function (track) {
+                                                track.stop();
+                                            });
+                                        }
+                                        thisScope_.imageCapture = function () {
+                                        };
+                                        thisScope_.startRecord = function () {
+                                        };
+                                        thisScope_.stopRecord = function () {
+                                        };
+                                    };
+                                });
+                            }
+                        };
+                        doActive();
+                    });
+                });
+            } else {
+                doFallback();
+            }
         };
 
         modalController.$inject = [ '$scope', '$uibModalInstance' ];
@@ -1258,19 +1386,31 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 cleanup();
                 fileRef = null;
                 fileName = name;
+                let suffixes = [ '.png', '.jpg', '.jpeg', '.webm', '.mov' ];
+                let matches = suffixes.filter(suffix => {
+                    let index = fileName.indexOf(suffix);
+                    let uppercaseIndex = fileName.indexOf(suffix.toUpperCase());
+                    return ((index != -1) && (index == fileName.length - suffix.length)) || ((uppercaseIndex != -1) && (uppercaseIndex == fileName.length - suffix.length));
+                });
                 if (!fileData) {
                     canvas.toBlob(function (blob) {
-                        let index = fileName.indexOf('.png');
-                        if (index == -1 || index != fileName.length - 4) {
-                            fileName = fileName + '.png';
-                        }
                         fileData = blob;
+                        if (matches.length == 0) {
+                            if ( navigator.platform != "iPad" && navigator.platform != "iPhone" && navigator.platform != "iPod" ) {
+                                fileName = fileName + '.png';
+                            } else {
+                                fileName = fileName + '.jpg';
+                            }
+                        }
                         thisScope.uploadFileChecks(true);
                     });
                 } else {
-                    let index = fileName.indexOf('.webm');
-                    if (index == -1 || index != fileName.length - 5) {
-                        fileName = fileName + '.webm';
+                    if (matches.length == 0) {
+                        if ( navigator.platform != "iPad" && navigator.platform != "iPhone" && navigator.platform != "iPod" ) {
+                            fileName = fileName + '.webm';
+                        } else {
+                            fileName = fileName + '.mov';
+                        }
                     }
                     thisScope.uploadFileChecks(true);
                 }

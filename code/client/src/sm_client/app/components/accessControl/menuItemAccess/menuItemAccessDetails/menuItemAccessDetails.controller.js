@@ -1,4 +1,4 @@
-// LINT_TAG BF18C587A08CE9FF392192D1DC31D3EEF6066301A9C412DDC7FF0958D2821DC1
+// LINT_TAG 2C43C4D5E2DB6D6049524016D0BDE1684DFC2101A026E877002A5B9052A86566
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -29,6 +29,7 @@ import { openGageAndToolModule } from '../../../common/moduleSetup/gageAndToolMo
 import { openShopFloorExecutionModule } from '../../../common/moduleSetup/shopFloorExecutionModule/shopFloorExecutionModule.controller';
 import { openTemperatureControlledInventoryModule } from '../../../common/moduleSetup/temperatureControlledInventoryModule/temperatureControlledInventoryModule.controller';
 import { openMasterDataModule } from '../../../common/moduleSetup/masterDataModule/masterDataModule.controller';
+import { openAdvProductQualityModule } from '../../../common/moduleSetup/advProductQualityModule/advProductQualityModule.controller';
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -552,6 +553,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             // case "MD":
             //     openMasterDataModule(this);
             //     break;
+            case "APQ":
+                openAdvProductQualityModule(this);
+                break;
             default:
                 break;
         }

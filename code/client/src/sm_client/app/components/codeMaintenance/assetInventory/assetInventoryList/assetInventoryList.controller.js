@@ -1,4 +1,4 @@
-// LINT_TAG 572D298A979D6CFA123B29EC1AB9D183E9F8EAA24D026F1A3C98F0289F027B23
+// LINT_TAG CF4C27EDF06BA3B71C630EADFBB6B03565B5DF5774ACBDE0CFCAA3D3DA085565
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -162,8 +162,12 @@ class AssetInventoryListController extends AssetInventoryController {
 
     applyChanges() {
         if (this.applyToolList.length > 0) {
-            let invDate = this.dateToFrmtDate(this.dateOfInventory);
+            let invDate = this.frmtDateDetailedToDate(this.dateOfInventory, true);
             let invRefDocDate = this.dateToFrmtDate(this.dateofAuthorizing);
+            this.applyToolList.forEach(rec => {
+                rec.invDate = this.frmtDateDetailedToDate(rec.invDate, true);
+                rec.invRefDocDate = this.dateToFrmtDate(rec.invRefDocDate);
+            });
             let params = {
                 "inventoryList": this.applyToolList,
                 "invDate":       invDate,

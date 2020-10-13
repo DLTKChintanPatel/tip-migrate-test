@@ -1,4 +1,4 @@
-// LINT_TAG EA9D0EBE15AE53B3845A2701F46BA0D3BDEC264B95A7796B139AE96BBCB8F2E0
+// LINT_TAG E604AD1FD623F5983335F83D1264AD4E9585601B975A83F7B5736C1AEB878562
 'use strict';
 import template from './warehouseFormView.html!text';
 import controller from './warehouseFormView.controller';

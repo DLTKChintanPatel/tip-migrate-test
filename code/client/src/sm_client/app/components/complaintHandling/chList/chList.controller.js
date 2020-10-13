@@ -1,4 +1,4 @@
-// LINT_TAG ED447D4D17958385E0E86890455D81A8032F23CA2FB5FF0816C91E541D2657B4
+// LINT_TAG 94747FFBFD5298BF33154F6C0119FE98F0F21B4B174A443DD610823841680BE0
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -382,8 +382,11 @@ class ChListController extends ComplaintHandlingController {
             e.component.endUpdate();
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
             if (e.currentDeselectedRowKeys.length > 0) {
                 super.unlockCh(e.currentDeselectedRowKeys[0].chsn);
             }
@@ -477,9 +480,12 @@ class ChListController extends ComplaintHandlingController {
                     $log.info(`queryChList received: ${new Date().getTime() - this.domain.startMs}`);
                     $log.info('loadChListGrid Received: ', data);
                     getGridInstance(this.chListGridContainer).beginUpdate();
-                    if (data.data.message) {
-                        self.$state.go('error', { "data": data.data.message });
+                    if (data.data.message && data.data.messageType != "INFO") {
+                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        if (data.data.message) {
+                            self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
                         self.chListGridData = data.data.chList ? data.data.chList : [];
                         self.buildAdditionalGridColumns(self);
                         self.pivotGridConfig = updatePivotGridConfig(self.chListGridData);
@@ -503,7 +509,6 @@ class ChListController extends ComplaintHandlingController {
                     // var dataGrid = getGridInstance(self.chListGridContainer);
                     // dataGrid.refresh();
                     getGridInstance(this.chListGridContainer).endUpdate();
-                    $log.info('RESULTS: ', data);
                 });
         }
     }

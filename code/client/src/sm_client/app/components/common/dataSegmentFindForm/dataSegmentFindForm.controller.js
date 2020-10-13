@@ -1,4 +1,4 @@
-// LINT_TAG 9CFC7334E0F1F22C419E9392C1502C3322966CBB9FF98EE860F0EE67CACC39E2
+// LINT_TAG 824539B536BDE8643F5CB4A639D9A127125741355A59AC83E948E77732013D8D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -54,7 +54,7 @@ class DataSegmentFindFormController {
     }
 
     setup() {
-        $('#dataSegmentQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#dataSegmentQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#dataSegmentQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dataSegmentQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -110,6 +110,8 @@ class DataSegmentFindFormController {
             "appliesToRI":            self.appliesToRI == true ? "T" : (self.appliesToRI == false ? 'F' : self.appliesToRI),
             "appliesToIP":            self.appliesToIP == true ? "T" : (self.appliesToIP == false ? 'F' : self.appliesToIP),
             "appliesToCH":            self.appliesToCH == true ? "T" : (self.appliesToCH == false ? 'F' : self.appliesToCH),
+            "appliesToSR":            self.appliesToSR == true ? "T" : (self.appliesToSR == false ? 'F' : self.appliesToSR),
+            "appliesToAPQ":           self.appliesToAPQ == true ? "T" : (self.appliesToAPQ == false ? 'F' : self.appliesToAPQ),
             "dataCaptureLevel":       self.dataCaptureLevel,
             "isFromDataSegmentQuery": true,
             "machineCapable":         self.isFromSpecificInstruction ? "F" : null
@@ -294,6 +296,24 @@ class DataSegmentFindFormController {
                     let cellvalue = (data.appliesToCA == 'T' || data.appliesToCA == true) ? true : false;
                     return cellvalue;
                 }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToSR',
+                "caption":            lang.APPLIES_TO_SR,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToSR == 'T' || data.appliesToSR == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToAPQ',
+                "caption":            lang.APPLIES_TO_APQ,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToAPQ == 'T' || data.appliesToAPQ == true) ? true : false;
+                    return cellvalue;
+                }
             }
         ];
         return columns;
@@ -324,7 +344,9 @@ class DataSegmentFindFormController {
         this.appliesToCH = self.isFromCH ? true : undefined;
         this.appliesToRI = self.isFromRI ? true : undefined;
         this.appliesToIP = self.isFromIP ? true : undefined;
-        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP) {
+        this.appliesToSR = self.isFromSR ? true : undefined;
+        this.appliesToAPQ = self.isFromAPQ ? true : undefined;
+        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ) {
             this.appliesToOperation = undefined;
         }
     }
@@ -360,6 +382,8 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
         self.isFromRI = params && params.appliesTo == 'RI';
         self.isFromSN = params && params.appliesTo == 'SN';
         self.isFromGT = params && params.appliesTo == 'GT';
+        self.isFromSR = params && params.appliesTo == 'SR';
+        self.isFromAPQ = params && params.appliesTo == 'APQ';
         self.setup();
     }
     parentScope = pageScope;

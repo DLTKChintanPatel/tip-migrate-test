@@ -1,4 +1,4 @@
-// LINT_TAG E2056208B91D964E581D56D9F0B7B7347769DB26CD01987A946C11437A9F2888
+// LINT_TAG 790183DEF9654FF98FA188143B1F9FA81F3D5C95B445E7CDBE404BAD93B1DF86
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -809,14 +809,17 @@ class CheckInTransactionController extends ComponentController {
             }
         }
         if (Object.keys(calDueDate).length || Object.keys(pmDueDate).length) {
-            let message = this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_BASE');
+            let message = '';
+            message = message + this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_BASE') + "\n\n";
             for (const [ key, value ] of Object.entries(calDueDate)) {
-                message = message + this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_END;
-                message = message.replace('%1%', key).replace("%2%", value.calDueDate.toolNumDesc || "").replace("%3%", value.calDueDate.calDueDate ? this.dateToFrmtDate(value.calDueDate.calDueDate) : '' ).replace("%4%", value.calDueDate.dueDate ? this.dateToFrmtDate(toolInfoObj.calDueDate.dueDate) : '');
+                message = message + this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_END + '\n\n';
+                message = message.replace('%1%', key).replace("%2%", value.calDueDate.toolNumDesc || "").replace("%3%", value.calDueDate.calDueDate ? this.dateToFrmtDate(value.calDueDate.calDueDate) : '' );
             }
             for (const [ key, value ] of Object.entries(pmDueDate)) {
-                message = message + this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_END;
-                message = message.replace('%1%', key).replace("%2%", value.pmDueDate.toolNumDesc || "").replace("%3%", value.pmDueDate.calDueDate ? this.dateToFrmtDate(value.pmDueDate.calDueDate) : '' ).replace("%4%", value.pmDueDate.dueDate ? this.dateToFrmtDate(toolInfoObj.pmDueDate.dueDate) : '');
+                for (var i = 0; i < value.pmDueDate.pmList.length; i++) {
+                    message = message + this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_PM_END + '\n\n';
+                    message = message.replace('%1%', key).replace("%2%", value.pmDueDate.toolNumDesc || "").replace("%3%", value.pmDueDate.pmList[i].pmType || "" ).replace("%4%", value.pmDueDate.pmList[i].pmDueDate ? this.dateToFrmtDate(value.pmDueDate.pmList[i].pmDueDate) : '' );
+                }
             }
             this.showWarningMessage(message);
         }
@@ -845,13 +848,14 @@ class CheckInTransactionController extends ComponentController {
 
     getGtData() {
         let gtData = {
-            "gtype":     this.userData.gtData.gtype,
-            "stockRoom": this.userData.gtData.stockRoom,
-            "readOnly":  true
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "stockRoomList": this.userData.gtData.stockRoomList,
+            "readOnly":      true
         };
         if (this.domain.screenName == "TransferIn") {
             gtData.isForTransfer = true;
-            gtData.readOnly = false;
+            // gtData.readOnly = false;
         }
         return gtData;
     }

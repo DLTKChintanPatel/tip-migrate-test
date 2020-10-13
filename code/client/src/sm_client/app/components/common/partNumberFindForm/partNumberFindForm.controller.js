@@ -1,4 +1,4 @@
-// LINT_TAG AB780C0D18D4F30FCCE8D840AA6AA905921ADA300CD20FFAA7C35A959935E9B0
+// LINT_TAG 37952BC05F01B29F3AF33DB121079104A8E8E00CD16DFFC41CB0DCBAD9D49261
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -65,7 +65,7 @@ class PartNumberFindFormController {
             '#partNumberQueryPrevent',
         ];
         for (let id of ids) {
-            $(id).find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+            $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
             $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({
@@ -288,6 +288,7 @@ class PartNumberFindFormController {
         let dataGrid = getGridInstance( this.partNumberListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.partNumberFindFormGridClickOK( selectedRows );
+        angular.element('#partNumberQuery').modal('hide');
     }
 
     partNumberGridClickCancel () {

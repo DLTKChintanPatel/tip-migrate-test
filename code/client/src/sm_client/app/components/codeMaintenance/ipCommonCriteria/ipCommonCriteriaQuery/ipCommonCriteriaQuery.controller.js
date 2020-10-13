@@ -1,4 +1,4 @@
-// LINT_TAG 12DDB71C5543C3C3BDA19C228C808C0584F6F97B03C80EEEFB1C5C8E5E9EFD4E
+// LINT_TAG 7477CCAE73B816AE0CD7EC0E3E0E74CB70EE83B58733418CCC02A1D0A6E2CA68
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -9,8 +9,8 @@ import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindFo
 import { openCriteriaClassCodeFindForm } from '../../../common/criteriaClassCodeFindForm/criteriaClassCodeFindForm.controller';
 
 class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
-    constructor ( ipCommonCriteriaService, dataService, ipcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'ipCommonCriteriaQuery', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( ipCommonCriteriaService, dataService, ipcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'ipCommonCriteriaQuery', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
 
         this.ipcommoncriteriadomain = ipcommoncriteriadomain;
         this.ipCommonCriteriaService = ipCommonCriteriaService;
@@ -27,6 +27,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
         } else {
             this.ipcommoncriteriadomain.createNewDisable = false;
         }
+        this.messageDialogBoxService =  messageDialogBoxService;
         this.ipcommoncriteriadomain.saveDataDisable = true;
         this.updateButtons();
         // this.query = {

@@ -1,4 +1,4 @@
-// LINT_TAG 5E10BA16481CDF05CC0C16834A4822B84970AE895782994E992D9038019735E6
+// LINT_TAG 75D1D10AFE021B816749847B765C7A04BD266B32CAB9C985A394A0373DFE9450
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,7 +18,7 @@ class SurveyApprovalFindFormController {
     }
 
     initialize() {
-        $('#surveyApprovalQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#surveyApprovalQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#surveyApprovalQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#surveyApprovalQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -124,6 +124,7 @@ class SurveyApprovalFindFormController {
             let getSelectedRowsData = gridGetSelectedRowKeys(this.surveyApprovalListGridContainer);
             parentScope.surveyApprovalFindFormGridMutipleClickOK(getSelectedRowsData);
         }
+        angular.element('#surveyApprovalQuery').modal('hide');
     }
 
     surveyApprovalGridClickCancel() {

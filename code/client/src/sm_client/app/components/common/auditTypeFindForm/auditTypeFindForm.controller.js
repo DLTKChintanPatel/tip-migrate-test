@@ -1,4 +1,4 @@
-// LINT_TAG 9E45F92ACE9BD3B6219EDE786DC322911E2D8C66221CF879B3C2EBB45EAE35B4
+// LINT_TAG 3C604ECBA02EECCDF0A9B009EAE2164165FF9C82FCEE89052A40F7BB782A1112
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,7 +18,7 @@ class AuditTypeFindFormController {
     }
 
     initialize() {
-        $('#auditTypeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#auditTypeQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#auditTypeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#auditTypeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -145,6 +145,7 @@ class AuditTypeFindFormController {
             let getSelectedRowsData = gridGetSelectedRowKeys(this.auditTypeListGridContainer);
             parentScope.auditTypeFindFormGridMutipleClickOK(getSelectedRowsData);
         }
+        angular.element('#auditTypeQuery').modal('hide');
     }
 
     auditTypeGridClickCancel() {

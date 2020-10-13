@@ -1,4 +1,4 @@
-// LINT_TAG 6A1B3F8DDF982DB74B1E5FD4D91C29CBFCB53C3B76B9E58FFA449D46764B389A
+// LINT_TAG AA35F6342E065466E776DBC04F46709E1BA6DBDDF2E112125380880671339DD1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -136,6 +136,7 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
         this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
         this.updateHeaderInfo( record );
+        this.checkCustomTolerance();
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
@@ -396,7 +397,7 @@ class SpecificCriteriaController extends ComponentController {
                 return;
             }
             this.domain.userAcceptedWarnings = [];
-            return this.saveDataToDb();
+            this.checkCustomTolerance(true);
         }
     }
 
@@ -1396,6 +1397,67 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
         this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
         this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
+    }
+
+    checkCustomTolerance(saveToDb) {
+        let record = {};
+        if (saveToDb == true || (this.domain.modifiedCritRecord && this.domain.modifiedCritRecord.toleranceType)) {
+            record = this.domain.modifiedCritRecord;
+        } else {
+            record = this.domain.selectedListRow;
+        }
+        if (record.toleranceType == "C") {
+            if (!this.domain.customDataEdited) {
+                let params = {
+                    "moduleFk":   record.ipCriteriaPk,
+                    "moduleRev":  record.critRev,
+                    "moduleName": "IPS",
+                };
+                if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+                    return this.dataService.getAllCustomElements(params).then(data => {
+                        let message = data.data.message;
+                        if (message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (!data.data.elements || data.data.elements.length == 0) {
+                                this.customToleranceWarning(saveToDb, false, record);
+                            } else {
+                                this.customToleranceWarning(saveToDb, true, record);
+                            }
+                        }
+                    });
+                } else {
+                    this.customToleranceWarning(saveToDb, false, record);
+                }
+            } else {
+                this.customToleranceWarning(saveToDb, true, record);
+            }
+        } else {
+            this.customToleranceWarning(saveToDb, true, record);
+        }
+    }
+
+    customToleranceWarning(saveToDb, hasElement, record) {
+        if (hasElement) {
+            if (saveToDb) {
+                this.saveDataToDb();
+            }
+            this.displayToleranceWarning = false;
+        } else {
+            this.displayToleranceWarning = true;
+            if (saveToDb && record.isApprovedByModified && record.isApprovedByModified == 'T') {
+                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (saveToDb) {
+                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveDataToDb();
+                        }
+                    });
+            }
+        }
     }
 }
 

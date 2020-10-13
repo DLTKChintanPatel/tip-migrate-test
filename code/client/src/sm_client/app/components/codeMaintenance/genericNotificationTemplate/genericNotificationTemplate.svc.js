@@ -1,4 +1,4 @@
-// LINT_TAG 2520A6AEDA33AC921967661FE2231F1989F68A805F565E10B65226BAE35FCF7C
+// LINT_TAG 71B4AE536047AE9184147C771D8BA8A05DE016010BFDF48A366A41646165A641
 'use strict';
 
 class genericNotificationTemplateService {
@@ -41,7 +41,8 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'CORRECT.CA_PRIORITY', 'displayValue': 'Priority' },
                 { 'displayKey': 'CORRECT.CA_END_ITEM_SN', 'displayValue': 'CA End Item SN' },
                 { 'displayKey': 'CORRECT.CA_DRAW_NUM', 'displayValue': 'Drawing Number' },
-                { 'displayKey': 'CORRECT.CA_DRAW_REV', 'displayValue': 'Drawing Revision' }
+                { 'displayKey': 'CORRECT.CA_DRAW_REV', 'displayValue': 'Drawing Revision' },
+                { 'displayKey': 'CORRECT.DATE_EFFECTIVENESS_DUE', 'displayValue': 'Date Effectiveness Due' }
             ];
         }
         if (moduleType == 'NC') {
@@ -184,6 +185,30 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'Removed Data', 'displayValue': 'Removed Data' },
                 { 'displayKey': 'Sysdate', 'displayValue': 'Sysdate' },
                 { 'displayKey': 'Current User', 'displayValue': 'Current User' }
+            ];
+        }
+        if (moduleType == 'APQ') {
+            return [
+                { 'displayKey': 'APQ Number', 'displayValue': 'APQ Number' },
+                { 'displayKey': 'APQ Type', 'displayValue': 'APQ Type' },
+                { 'displayKey': 'APQ Status', 'displayValue': 'APQ Status' },
+                { 'displayKey': 'Date Created', 'displayValue': 'Date Created' },
+                { 'displayKey': 'Supplier Number', 'displayValue': 'Supplier Number' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'PO Number', 'displayValue': 'PO Number' },
+                { 'displayKey': 'Project', 'displayValue': 'Project' },
+                { 'displayKey': 'Owner', 'displayValue': 'Owner' },
+                { 'displayKey': 'Date Due', 'displayValue': 'Date Due' },
+                { 'displayKey': 'Date Extended', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'Date Modified', 'displayValue': 'Date Modified' },
+                { 'displayKey': 'Who Modified', 'displayValue': 'Who Modified' },
+                { 'displayKey': 'Who Modified Details', 'displayValue': 'Who Modified Details' },
+                { 'displayKey': 'APQ Who Resp', 'displayValue': 'APQ Who Resp' },
+                { 'displayKey': 'APQ Who Resp Details', 'displayValue': 'APQ Who Resp Details' },
+                { 'displayKey': 'Record Link', 'displayValue': 'Record Link' },
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
+                { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
+                { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' }
             ];
         }
         return [];

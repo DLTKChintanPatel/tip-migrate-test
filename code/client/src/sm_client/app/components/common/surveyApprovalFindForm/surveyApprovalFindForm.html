@@ -8,17 +8,18 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findSurveyApprovalQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findSurveyApprovalQuery')">
-                        <a id="surveyApprovalQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="surveyApprovalQueryTab" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findSurveyApprovalQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findSurveyApprovalQueryResult')">
-                        <a id="surveyApprovalListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="surveyApprovalListTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findSurveyApprovalQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findSurveyApprovalQuery" class="tabcontent white-bk" style="display: block;"
+                    ng-keyup="$event.keyCode == 13 && vm.findSurveyApproval()">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
@@ -44,7 +45,7 @@
                         </div>
                     </div>         
                 </div>
-                <div id="findSurveyApprovalQueryResult" class="tabcontent white-bk">
+                <div id="findSurveyApprovalQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.surveyApprovalGridClickOK()">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.surveyApprovalGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                

@@ -1,4 +1,4 @@
-// LINT_TAG 4F93842DC623ECD351AC4DA0D5968E6EAB2B9C60E79E8AF1F3D8E0FE35C44696
+// LINT_TAG EEA8ECC92849AEAAF07B4136EE6246E2313B32F6714A764787FF3E5A9C0BE924
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -576,7 +576,7 @@ class ComplaintHandlingController extends ComponentController {
         switch (this.processParams.reportOption) {
             case "selectedCh":
                 {
-                    let rec = this.domain.selectedRows[0];
+                    let rec = this.domain.selectedListRow;
                     this.processParams.chList.push(rec.chsn);
                 }
                 this.getProcessReport();
@@ -1299,10 +1299,10 @@ class ComplaintHandlingController extends ComponentController {
                 this.lockCh(this.chRecord.chsn).then (data =>{
                     if (this.chRecord.chsn == this.domain.lockedChsn && !this.domain.lockedByOther) {
                         this.domain.findFormLoaded.tipreassigneefindform = true;
-                        this.timeout(() => {
+                        setTimeout(() => {
                             angular.element('#reassignModel').modal('show');
-                            openReassignModal(this.chType, this, "CH");
-                        }, 0);
+                            openReassignModal(this.chType, this, "CH",  this.domain.getPwadmin().allowReassignEmailCc == 'T');
+                        },0);
                     } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -1315,7 +1315,7 @@ class ComplaintHandlingController extends ComponentController {
         this.unlockCh(this.chRecord.chsn, false);
     }
 
-    reassignCh(newWhoResp, reassignComntText) {
+    reassignCh(newWhoResp, reassignComntText, ccLoginId) {
         if (!this.isNullOrEmpty(this.chRecord.chsn)) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
@@ -1323,7 +1323,8 @@ class ComplaintHandlingController extends ComponentController {
                 "chsn":              this.chRecord.chsn,
                 "reassignComntText": reassignComntText ? reassignComntText : null,
                 "newChWhoResp":      newWhoResp,
-                "isSupplier":        this.userData.restrictSupplier ? true : false
+                "isSupplier":        this.userData.restrictSupplier ? true : false,
+                "ccLoginId":         ccLoginId
             };
             this.dataService.reassignCh(params).then(data => {
                 if (data.data.message) {
@@ -2949,6 +2950,12 @@ class ComplaintHandlingController extends ComponentController {
 
     getUserHasViewAccessForChType(thisScope) {
         return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.CHfrmChType506) && thisScope.userData.menuAccessMap.CHfrmChType506.accessType == 'V');
+    }
+
+    canEditThisRecord(record) {
+        let setup = this.domain.getChData().chTypeObject;
+        let currentLoginId = this.userData.loginId;
+        return !(record && setup && currentLoginId && record.chStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.chWhoResp);
     }
 }
 

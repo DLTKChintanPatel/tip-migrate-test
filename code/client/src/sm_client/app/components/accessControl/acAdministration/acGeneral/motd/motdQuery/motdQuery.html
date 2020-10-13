@@ -122,6 +122,10 @@
                     <div id="appliesToSfe" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSfe"
                     ng-focus="vm.helpModalListener(vm.vari[0].SFE_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:17')" ></div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="apq">{{vm.vari[0].APQ_MODULE}}</label>
+                    <div id="appliesToApq" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToApq"></div>
+                </div>
                 <!-- <div class="row margin-btn-rows">
                     <label style="width: 30px" for="spr">{{vm.vari[0].SPR_MODULE}}</label>
                     <div id="appliesToSpr" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSpr"></div>

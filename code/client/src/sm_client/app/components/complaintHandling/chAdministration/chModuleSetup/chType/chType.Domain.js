@@ -1,4 +1,4 @@
-// LINT_TAG 51B5C4AC6C020EA69F05D7F639E1D135B5A0D130ADE25E1E905E3C0B5235DF69
+// LINT_TAG 326A93EFB166BBAA40ABFBF362ABE6698AB0E9E369785A5E1A4155953F23D875
 'use strict';
 import $log from 'hlog';
 
@@ -174,6 +174,7 @@ class ChTypeDomain {
         item.forceReassignCommentValue = item.forceReassignComment == 'T' ? true : false;
         item.resetEscIfReassignValue = item.resetEscIfReassign == 'T' ? true : false;
         item.alwEditWoRevPopupValue = item.alwEditWoRevPopup == 'T' ? true : false;
+        item.chTypeExt.allowAssociationExistingCa = item.chTypeExt.allowAssociationExistingCa == 'T' ? true : false;
     }
 
     convertDataForServer(item) {
@@ -233,6 +234,7 @@ class ChTypeDomain {
         item.forceReassignComment = item.forceReassignCommentValue == true ? 'T' : 'F';
         item.resetEscIfReassign = item.resetEscIfReassignValue == true ? 'T' : 'F';
         item.alwEditWoRevPopup = item.alwEditWoRevPopupValue == true ? 'T' : 'F';
+        item.chTypeExt.allowAssociationExistingCa = item.chTypeExt.allowAssociationExistingCa == true ? 'T' : 'F';
     }
 
     dumpToLog () {

@@ -1,4 +1,4 @@
-// LINT_TAG C6CDA400B3521C558A1375EB6E74D6821CF19045F2253200E3BDBF3ABDF8FEEE
+// LINT_TAG EC593157956BEA56F2E6E29D24D563B1C1D3B71B96A0450F6721CF3B4CCBAEB
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -152,8 +152,13 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             $log.info( 'onSelectionChanged', e );
             if (!this.domain.deselectAll) {
                 superOnRowScroll(e);
-                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
-                self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
+                if (self.domain.currentGridResults && self.domain.currentGridResults.length > 0) {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+                    self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
+                } else {
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
+                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+                }
                 if ( self.domain.currentRecordIndex > -1) {
                     this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
                     this.getClassPurpose(this.domain.currentSelectedRecord);

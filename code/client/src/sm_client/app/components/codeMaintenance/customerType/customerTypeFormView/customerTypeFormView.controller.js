@@ -35,6 +35,16 @@ class CustomerTypeFormViewController extends CustomerTypeController {
             businessUnit: this.userData.businessUnit
         }
     }
+    
+    isFieldReadOnly() {
+        return this.domain.screenReadOnly ||
+            (this.domain.newRecord == false &&
+                (this.objectIsEmpty(this.domain.currentSelectedRecord) ||
+                    this.domain.currentSelectedRecord.rstatus != 'A' ||
+                    this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
+                )
+            );
+    }
 
     changeRecordTo(record) {
         this.timeout(() => {

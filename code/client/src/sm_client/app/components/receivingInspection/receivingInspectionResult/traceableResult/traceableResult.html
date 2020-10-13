@@ -19,6 +19,45 @@
                         </attachmentbar>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].REVIEW_APPROVAL}}</legend>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="equal-margin has-feedback" ng-hide="vm.domain.modifiedRiIdentRec.riRecord.riApproved == 'T'">
+                                        <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.riPwadmin.alwApproveInsp != 'T'" ng-click="vm.markRiApproved()"> {{vm.vari[0].MARK_AS_APPROVED}} </button>
+                                    </div>
+                                    <div class="equal-margin has-feedback" ng-hide="vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T'">
+                                        <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.riPwadmin.alwApproveInsp != 'T'" ng-click="vm.markRiApproved()"> {{vm.vari[0].MARK_AS_UNAPPROVED}} </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="equal-margin has-feedback">
+                                        <input type="checkbox" ng-disabled="true" ng-readonly="true"
+                                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.riApproved"/>
+                                        {{vm.vari[0].INSPECTION_APPROVED}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="equal-margin has-feedback">
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVED_BY}}">{{vm.vari[0].APPROVED_BY}}</label>
+                                        <input type="text" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.approvedBy" readonly name="none" autocomplete="off"/>
+                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.drilldownApprovedBy()"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="equal-margin has-feedback">
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_APPROVED}}">{{vm.vari[0].DATE_APPROVED}}</label>
+                                        <input type="text" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dateApproved" readonly name="none" autocomplete="off"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="col-md-4">
@@ -45,7 +84,7 @@
             <button type="button" class="btn btn-primary" style="margin: 1px; width:10em" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly" ng-click="vm.openStandardRemarks()"> {{vm.vari[0].STANDARD_REMARK}} </button>
             <!-- <button type="button" class="btn btn-primary" style="margin: 1px; width:10em" ng-click=""> {{vm.vari[0].SUPPLIER_SN_ENTRY}} </button> -->
             <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled=" !vm.domain.riSetup.dispRiNcBthHst || vm.objectIsEmpty(vm.domain.modifiedRiIdentRec) || vm.domain.riSetup.dispRiNcBthHst == 'N'" ng-click="vm.openRiNcHistoryModal()"> {{vm.vari[0].RI_NC_HISTORY}} </button>
-            <button type="button" class="btn btn-primary" style="margin: 1px; width:11.5em" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.lockedByOther" ng-click="vm.inspectionComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" style="margin: 1px; width:11.5em" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.lockedByOther || (vm.domain.riSetup.reqApprPriorComplete == 'T' && vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" ng-click="vm.inspectionComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="!vm.uidEnabled || vm.fieldReadOnly || vm.getInspStatus() == 'C'" ng-click="vm.openUidForm()"> {{vm.vari[0].UID}} </button>
             <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.lockedByOther" ng-click="vm.openRITraceabilityModal()"> {{vm.vari[0].UPDATE_TRACEABILITY}} </button>
         </div>
@@ -55,7 +94,7 @@
             <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="vm.getInspStatus() != 'C' && vm.domain.riSetup.allowLblPrintingStarted != 'T'" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || vm.domain.riSetup.labelSn == 0">{{vm.vari[0].PRINT_LABEL}}</button>
             <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="!vm.allowGenerateNc() || vm.fieldReadOnly" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
             <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="(vm.getInspStatus() != 'S' && !(vm.getInspStatus() == 'C' && vm.domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !vm.canCreateConfig || vm.domain.lockedByOther" ng-click="vm.clickConfiguration()">{{vm.vari[0].CONFIGURATION}}</button>
-            <button type="button" class="btn btn-primary" style="margin: 1px; width: 15em" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.lotQty" ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" style="margin: 1px; width: 15em" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.lotQty || (vm.domain.riSetup.reqApprPriorComplete == 'T' && vm.domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
             <button type="button" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" class="btn btn-primary" style="margin: 1px;" ng-click="vm.viewAuditTrail()"> {{vm.vari[0].AUDIT_TRAIL}} </button>
         </div>
         <div class="col-md-6 text-right">
@@ -101,8 +140,8 @@
                                 <label>{{vm.vari[0].FAI_COMPLETE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="checkbox" ng-model="vm.riFirstArticle.faiComplete" ng-true-value="'T'" ng-disabled="vm.domain.riPwAdmin.allowCheckFaiRecComplete !== 'T'"
-                                    ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].FAI_COMPLETE, 'FAI_COMPLETE', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:2')"/>
+                                <input type="checkbox" ng-model="vm.riFirstArticle.faiComplete" ng-true-value="'T'" ng-false-value="'F'" 
+                                    ng-focus="vm.helpModalListener(vm.vari[0].FAI_COMPLETE, 'FAI_COMPLETE', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:2')"/>
                             </div>
                         </div>
                         <br />
@@ -570,7 +609,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.cancelPartRevSelect()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-mousedown="vm.cancelPartRevSelect()">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.partRevFromModal()">{{vm.vari[0].OK}}</button>
             </div>
         </div>

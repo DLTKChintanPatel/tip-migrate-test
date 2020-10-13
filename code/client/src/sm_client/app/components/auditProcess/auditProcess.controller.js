@@ -1,4 +1,4 @@
-// LINT_TAG 2D70707943E34811594E274F3F363C550FC1E778E56ED1DD6322130AE216C214
+// LINT_TAG 79ED8949AD9259B24D61CB7992D9F20CEA55FA4625CA701D149A02E62A79E448
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -379,6 +379,7 @@ class AuditProcessController extends ComponentController {
                 "supplierName":         null,
                 "toBeAudited":          null,
                 "toBeAuditedName":      null,
+                "whoModified":          this.userData.loginId
             }
 
         };
@@ -921,7 +922,7 @@ class AuditProcessController extends ComponentController {
     loadCustomElements() {
         let auditType = this.domain.getAmType();
         let params = {
-            "moduleFk":     auditType.amTypePk,
+            "moduleFk":     auditType.amTypeKey,
             "moduleRev":    auditType.typeRev,
             "moduleSn":     this.domain.amRecord ? this.domain.amRecord.amsn : "",
             "businessUnit": this.domain.amRecord ? this.domain.amRecord.businessUnit : "",
@@ -1196,7 +1197,7 @@ class AuditProcessController extends ComponentController {
             let auditType = this.domain.getAmType();
             let params = {
                 "enableDataCapture": true,
-                "moduleFk":          auditType.amTypePk,
+                "moduleFk":          auditType.amTypeKey,
                 "moduleRev":         auditType.typeRev,
                 "moduleName":        "AM",
                 "loginId":           this.userData.loginId,
@@ -1297,6 +1298,12 @@ class AuditProcessController extends ComponentController {
                 }
             }
         });
+    }
+
+    canEditThisRecord(record) {
+        let setup = this.domain.amPwadmin;
+        let currentLoginId = this.userData.loginId;
+        return !(record && setup && currentLoginId && setup.alwAssignedToEditOnly == 'T' && currentLoginId != record.whoModified);
     }
 }
 

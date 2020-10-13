@@ -1,0 +1,89 @@
+<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && vm.queryData()">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="pull-right">
+                <label>
+                    <div dx-check-box='{value: true, text: vm.vari[0].ACTIVE}' ng-model="vm.domain.queryData.active" class="dx-check-box-font-fix"></div>
+                </label>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div  class="row">
+        <div class="col-sm-4 col-md-4">
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label>{{vm.vari[0].DISTRIBUTION_NAME}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.queryData.distributionName" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DISTRIBUTION_NAME, 'Distribution_Name', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:0')" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.queryData.description" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:1')"/>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label>{{vm.vari[0].SUPPLIER}}</label>
+                        <input type="text" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.domain.queryData.supplier" name="supplier" capitalize="true" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:2')"><span ng-click="vm.openSupplierFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label>{{vm.vari[0].SUPPLIER_TYPE}}</label>
+                        <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.domain.queryData.supplierType" ng-options="item as item.vendorTypeDesc for item in vm.domain.supplierTypeList" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:3')"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label>{{vm.vari[0].SM_SR_CATEGORY}}</label>
+                        <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.domain.queryData.srCategory" ng-options="item as item.srCategory for item in vm.domain.srCategoryList"   ng-focus="vm.helpModalListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:4')"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4 col-md-4">
+            <div class="row">
+                <div class="col-sm-6 col-md-6">
+                    <label for="printGroup" style="float:right">{{vm.vari[0].PRINT_GROUP}}</label>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <input type="text" class="form-control input-sm" id="printGroup" placeholder="" ng-model="vm.domain.queryData.printGroup" name="printGroup" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PRINT_GROUP, 'PRINT_GROUP', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:5')">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 col-md-6">
+                    <label for="mrpStatus" style="float:right" >{{vm.vari[0].SM_MRP_STATUS}}</label>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <select type="text" class="form-control input-sm" id='mrpStatus' ng-model="vm.domain.queryData.mrpStatus" ng-options="temp for temp in vm.domain.mrpStatusList" ng-focus="vm.helpModalListener(vm.vari[0].SM_MRP_STATUS, 'MRP_Status', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:6')"></select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-8 col-md-8 pull-right">
+                    <label>
+                        <div class="dx-check-box-font-fix" id="letterDisQueryAutomateDis" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled, text: vm.vari[0].AUTOMATE_DISTRIBUTION}' ng-model="vm.domain.queryData.automateDistribution" ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATE_DISTRIBUTION, 'Letter_Distribution_Query_Automate',  'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:7')">    
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Supplier Find Form -->
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>

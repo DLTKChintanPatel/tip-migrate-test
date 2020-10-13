@@ -1,4 +1,4 @@
-// LINT_TAG 3EFF0A4BB68D1CB6B7E19407D9E3EAC67BF937865EB4D0268F8F696B0AC84D44
+// LINT_TAG 735BA931E614032529176B40ACF4733D6C5B04006F7625F7ABB1A2DE6482BA7E
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -918,6 +918,11 @@ class AuditResultController extends AuditProcessController {
                     this.lookUpUIElementById[2].isReadOnly = this.domain.isAuditReadOnly;
                     this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
                 }
+
+                if (!this.canEditThisRecord(this.uiDataSource)) {
+                    this.setScreenViewOnly();
+                }
+
                 if (this.uiDataSource && this.uiDataSource.amsn > 0) {
                     if (!this.isRecordViewOnly) {
                         //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked

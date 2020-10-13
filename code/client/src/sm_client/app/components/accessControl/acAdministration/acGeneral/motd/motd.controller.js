@@ -1,4 +1,4 @@
-// LINT_TAG 2ACFAD770F664E55DE7E1E88E6CAC575D1D482BCD0073AC62E2606FD19E16118
+// LINT_TAG 928A98A09104792EB44ED665229A24392015803A87004E8CEE6093C473B433D0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -106,6 +106,32 @@ class MotdController extends ComponentController {
         });
     }
 
+    getDefaultValuesForExtension(motdData) {
+        return {
+            "businessUnit": motdData.businessUnit,
+            "motdSn":       motdData.motdSn,
+            "gmotdPk":      motdData.gmotdPk,
+            "appliesToApq": false
+        };
+    }
+
+    getParamForExtensionToSave(record) {
+        if (this.objectIsEmpty(record.gMotdExt)) {
+            record.gMotdExt = {};
+        }
+        return {
+            ...record.gMotdExt,
+            "appliesToApq": record.gMotdExt.appliesToApq == true ? 'T' : 'F',
+        };
+    }
+
+    processResponseExtensionForUI(motd) {
+        if (this.objectIsEmpty(motd.gMotdExt)) {
+            motd.gMotdExt = {};
+        }
+        motd.gMotdExt.appliesToApq = motd.gMotdExt.appliesToApq == 'T' ? true : false;
+    }
+
     addMotd() {
         this.domain.selectedRow = {};
         this.domain.selectedRow.readEveryLogin = false;
@@ -127,6 +153,8 @@ class MotdController extends ComponentController {
         this.domain.selectedRow.dmvUnrestricted = false;
         this.domain.selectedRow.appliesToDmv = false;
         this.domain.selectedRow.businessUnit = this.userData.businessUnit;
+        this.domain.selectedRow.gMotdExt = this.getDefaultValuesForExtension(this.domain.selectedRow);
+        this.recordIsEdited();
         this.$state.go("app.motd.motddetail", {}, { "reload": "app.motd.motddetail" });
     }
 

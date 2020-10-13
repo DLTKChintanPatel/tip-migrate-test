@@ -1,4 +1,4 @@
-// LINT_TAG E01708E026EEDF0463DD4B1F735A203CA9D9BD2CFB11590EB88079ED7E54C494
+// LINT_TAG A96669184CD5322D90B748AC3BF9BEC40A49994B2067EFC373DDA16F51AD16C6
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -890,6 +890,11 @@ class chClosureController extends ComplaintHandlingController {
                 } else {
                     this.setScreenViewOnly();
                 }
+
+                if (!this.canEditThisRecord(this.chRecord)) {
+                    this.setScreenViewOnly();
+                }
+
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
                         if (!this.objectIsEmpty(data)) {

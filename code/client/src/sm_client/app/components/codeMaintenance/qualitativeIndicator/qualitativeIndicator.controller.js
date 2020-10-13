@@ -1,4 +1,4 @@
-// LINT_TAG 60DAC5B3EB5E3352786B5BCB828C938D029A97512DBFEB9B461385FB4CA1F77
+// LINT_TAG 6A09A7D529FD6A9E345BE98BC95BE79E35A4B84038B398048E3CD8976BA99977
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -25,7 +25,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         // } else {
         //     this.domain.viewOnly = true;
         // }
-        this.domain.viewOnly = this.userData.menuAccessMap.SRfrmQualitativeIndicator467 != "E";
+        this.domain.viewOnly = this.userData.menuAccessMap.SRfrmQualitativeIndicator467.accessType != "E";
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
@@ -169,7 +169,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.originalGridData.splice(index, 1);
+                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
                 if (this.domain.originalGridData.length > 0) {
                     if (this.domain.currentRecordIndex == 0) {
                         this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
@@ -205,7 +205,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.originalGridData.splice(index, 1);
+                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
                 if (this.domain.originalGridData.length > 0) {
                     if (this.domain.currentRecordIndex == 0) {
                         this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];

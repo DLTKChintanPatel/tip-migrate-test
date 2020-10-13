@@ -1,4 +1,4 @@
-<div class=" white-bk" style="padding:20px">
+<div class=" white-bk" style="padding:20px"  ng-keydown="vm.checkEscape($event)">
     <div class="row">
         <div style="border: 1px solid #e2e0e1; padding: 10px;">
             <!-- <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].PART}}">{{vm.vari[0].REVISION}}</label> -->
@@ -34,9 +34,10 @@
             </div>
         </div>
     </div>
-    <div class="row" ng-if="vm.canReProcessForAutomation()" style="margin-bottom:-20px;">
-        <div class="pull-right" id="purchasingDetail" style="margin-top:5px">
-            <button class="btn btn-sm btn-primary" type="button" ng-click="vm.reprocessForAutomation()" ng-attr-title="{{vm.vari[0].RE_PROCESS_FOR_AUTOMATION}}">{{vm.vari[0].RE_PROCESS_FOR_AUTOMATION}}</button>
+    <div class="row margin-btn-rows" ng-if="vm.canReProcessForAutomation() || vm.canMassReassign()" style="margin-bottom: -25px;">
+        <div class="pull-right">
+            <button class="btn btn-sm btn-primary" ng-if="vm.canMassReassign()" type="button" ng-click="vm.openReassignModal()" ng-attr-title="{{vm.vari[0].MASS_REASSIGN}}">{{vm.vari[0].MASS_REASSIGN}}</button>
+            <button class="btn btn-sm btn-primary"  ng-if="vm.canReProcessForAutomation()" type="button" ng-click="vm.reprocessForAutomation()" ng-attr-title="{{vm.vari[0].RE_PROCESS_FOR_AUTOMATION}}">{{vm.vari[0].RE_PROCESS_FOR_AUTOMATION}}</button>
         </div>
     </div>
     <div id="" class="white-bk">
@@ -70,15 +71,57 @@
 </div>
 
 <!-- Modal dialogs-->
-<div class="modal2" id="warningMessRiList" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
+<div class="modal" id="massReassign" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" ng-keydown="vm.checkEscape($event)">
+    <div class="modal-dialog-wide" role="document"  style="margin-top: 80px; margin-bottom: 10px; margin-left: 10%">   
         <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+            <div class="modal-header">
+                <h4 class="text-center">{{vm.vari[0].MASS_REASSIGN_HEADER}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row" style="margin-top: -15px; margin-bottom: 5px;">
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="row margin-btn-rows">
+                            <div class="pull-right">
+                                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SET_SELECTED_ROWS}}" ng-click="vm.assignAll()"><div>{{vm.vari[0].SET_SELECTED_ROWS}}</div></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-5">
+                        <div class="row margin-btn-rows">
+                            <div class="col-xs-6 col-sm-5 col-md-4">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].ASSIGNEE}}</label>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-7 col-md-8">
+                                <input type="text" class="form-control" maxlength="8" ng-model="vm.assignee" name="none" autocomplete="off"/>
+                                <span ng-click="vm.openAssignTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>    
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.assignClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.assignClickCancel()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <tipgrid 
+                            gridcontainer="vm.riAssigneeGridContainer"
+                            gridconfig="vm.riAssigneeGridConfig"
+                            results="vm.riAssigneeListData"
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
+
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>

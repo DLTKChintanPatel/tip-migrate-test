@@ -1,4 +1,4 @@
-// LINT_TAG 8DB6D73FE35920BDA7D8E65A8E7DD49BF178131D21A21A9AA6C72152E5BBB773
+// LINT_TAG E3698ECC31C6FB4C8CD1B589D567BEE151BB37CABCC7F446BDDBF7888FFF363
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -86,6 +86,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
     }
 
     loadPartGroupCommonCriteriaList () {
+        this.currentCriteriaRecord = {};
         if ( this.domain.currentSelectedPartGroupRecord ) {
             let params = {
                 "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
@@ -103,6 +104,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                         this.originalPartGroupToCommonCriteriaGridData = angular.copy( this.partGroupToCommonCriteriaGridData );
                     }
                     getGridInstance(this.partGroupToCommonCriteriaGridContainer).refresh();
+                    if (this.partGroupToCommonCriteriaGridData && this.partGroupToCommonCriteriaGridData.length > 0) {
+                        this.currentCriteriaRecord = this.partGroupToCommonCriteriaGridData[0];
+                        this.changeSelectedRow();
+                    }
                 }
             } );
         }
@@ -494,6 +499,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             this.currentCriteriaRecord.warehouse = rowData.warehouse;
             this.relationDataEdited = true;
         }
+    }
+
+    disableComCritRelDelete() {
+        return (!this.domain.currentSelectedPartGroupRecord || this.relationDataEdited  || this.isScreenReadOnly || this.screenIsViewOnly || this.objectIsEmpty(this.currentCriteriaRecord));
     }
 }
 

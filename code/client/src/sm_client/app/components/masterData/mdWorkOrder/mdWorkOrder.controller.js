@@ -1,4 +1,4 @@
-// LINT_TAG 5D67D6C7A07DD1D1F15FBFDDD0949585784BB0C3E22353BF32C02960B983ACFA
+// LINT_TAG A532A43DCB978B08324645E86AA0E32E45DCCCEA40C3DC40EE4498E3B48EFA8D
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -39,6 +39,28 @@ class MDWorkOrderController extends MasterDataController {
                 self.springlogout();
             }
         });
+
+        this.domain.screenIsViewOnly = false;
+
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
+        }
+
+        let mdMenuAccess = this.userData &&  this.userData.menuAccessMap.MDfrmWorkOrder953
+            ? this.userData.menuAccessMap.MDfrmWorkOrder953.accessType : "N";
+
+        let sfeMenuAccess = this.userData && this.userData.menuAccessMap.SFEfrmGWorkOrders822
+            ? this.userData.menuAccessMap.SFEfrmGWorkOrders822.accessType : "N";
+
+        //As work order menu item can be accessed from both sfe and md
+        //that's why if both the access is restricted, then redirect to the error state
+        if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go( 'error', { "data": this.warningMessage } );
+        }
+        if (this.domain.accessType == "V") {
+            this.domain.screenIsViewOnly = true;
+        }
 
         //Moved this code to woQuery.controller
         // this.domain.screenIsViewOnly = false;
@@ -196,6 +218,20 @@ class MDWorkOrderController extends MasterDataController {
     cancelWorkOrder() {
         this.domain.recordEdited = false;
         this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentWoRecordIndex];
+        if ( this.domain.selectedListRow) {
+            this.domain.selectedListRow.orderQty = null;
+            this.domain.selectedListRow.woPriority = null;
+            this.domain.selectedListRow.woOffset = null;
+            this.domain.selectedListRow.partStdCost = null;
+            this.domain.selectedListRow.actualCost = null;
+            this.domain.selectedListRow.totalIncurredCost = null;
+            this.domain.selectedListRow.routeRev = null;
+            this.domain.selectedListRow.planNumber = null;
+            this.domain.selectedListRow.planRevision = null;
+        }
+
+        this.scope.$broadcast('WORK_ORDER_CHANGED');
+
         this.getWorkOrderData(this.domain.selectedListRow);
     }
 

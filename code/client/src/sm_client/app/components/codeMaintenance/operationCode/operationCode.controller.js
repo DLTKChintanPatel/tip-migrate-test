@@ -1,10 +1,12 @@
-// LINT_TAG 373E9EC8D8DEC95D9F6215D44AF85439A4A5D57A56B7C73BC0BA96B8CACB705D
+// LINT_TAG EF35D8709C74DCEF03C963C9B459498C351180BD3BE82AC70F7FFC00920D4D65
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import GridController from '../../grid/grid.controller';
 import {
     openSpecificInstructionsForm
 } from "../specificInstruction/specificInstructionQuery/specificInstructionQuery.controller";
+import { initGridStateStoring, getGridInstance, getToolBarConfig } from '../../grid/grid.controller';
 
 class OperationCodeController extends ComponentController {
     constructor(name, dataService, operationcodedomain, operationcodeservice, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService) {
@@ -38,6 +40,19 @@ class OperationCodeController extends ComponentController {
             this.domain.accessType = $stateParams.accessType;
         }
 
+        let mdMenuAccess = this.userData &&  this.userData.menuAccessMap.MDfrmOperation953
+            ? this.userData.menuAccessMap.MDfrmOperation953.accessType : "N";
+
+        let sfeMenuAccess = this.userData && this.userData.menuAccessMap.SFEfrmGOperation828
+            ? this.userData.menuAccessMap.SFEfrmGOperation828.accessType : "N";
+
+        //As operation code menu item can be accessed from both sfe and md
+        //that's why if both the access is restricted, then redirect to the error state
+        if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go( 'error', { "data": this.warningMessage } );
+        }
+
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
@@ -66,6 +81,8 @@ class OperationCodeController extends ComponentController {
             this.displayDetail = false;
         }
         this.initializeStateVariables();
+        this.operationCodeAuditTrailListGridContainer = this.enums.OPERATION_CODE_AUDIT_TRAIL_CONTAINER;
+        this.operationCodeAuditTrailListGenericName = this.enums.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME;
     }
 
     hideManufactureElements() {
@@ -370,6 +387,56 @@ class OperationCodeController extends ComponentController {
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
         || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I');
+    }
+
+    openAuditTrailModal () {
+        angular.element( "#operationCodeAuditTrailWarningModal" ).modal( "show" );
+        let params = {
+            "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
+            "operationCode": this.domain.currentSelectedOperationRecord.operationCode
+        };
+        this.operationCodeService.getOperationCodeAuditTrail( params ).then( data =>{
+            if ( data.message ) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.operationCodeAuditTrailListGridConfig = this.listAuditTrailGetGridConfig( this );
+                if ( data.gOperationHistList ) {
+                    this.operationCodeAuditTrailListGridData = data.gOperationHistList;
+                } else {
+                    this.operationCodeAuditTrailListGridData = [];
+                }
+
+                let dataGrid = getGridInstance(this.operationCodeAuditTrailListGridContainer);
+                dataGrid.refresh();
+                dataGrid.repaint();
+            }
+        } );
+    }
+
+    listAuditTrailGetGridConfig ( self ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.operationCodeService.getAuditTrailListGridColumns( this.vari[0] );
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 500;
+        gridConfig.stateStoring = initGridStateStoring( self, self.operationCodeAuditTrailListGridContainer, self.operationCodeAuditTrailListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.operationCodeAuditTrailListGridContainer, self.operationCodeAuditTrailListGenericName, self.operationCodeAuditTrailListGridConfig, self.vari[0], self.qyeryButton );
+        };
+        return gridConfig;
+    }
+
+    disableAuditTrail() {
+        return this.objectIsEmpty(this.domain.currentSelectedOperationRecord);
     }
 }
 

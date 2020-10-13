@@ -1,4 +1,4 @@
-// LINT_TAG FDED22DAA64810B0D5B9BCC997F6157918E4A905178CC999FE29FE647E0D8A7D
+// LINT_TAG 7D85B3D5C96D732E678B372D766EA6234AF7C892996F85EFB367A4CA002C71E9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -161,10 +161,12 @@ class IpGlobalParamsController extends ComponentController {
 
     setRecord ( record ) {
         this.domain.selectedListRow = record;
+        this.domain.selectedListRow.aqlDflt = parseFloat(this.domain.selectedListRow.aqlDflt);
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.dataChanged = false;
         this.domain.saveDataDisable = true;
         this.domain.screenEditable = false;
+        this.getAqlSampleListByPlanCode();
         this.ipGlobalParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
@@ -200,6 +202,7 @@ class IpGlobalParamsController extends ComponentController {
         this.dataChanged();
         this.domain.screenEditable = true;
         this.ipGlobalParamsScope.$broadcast( 'NAV_TO_ACTIVATION' );
+        this.ipGlobalParamsScope.$broadcast( 'INITIATE_NEW_RECORD' );
     }
 
     saveRecord() {
@@ -235,7 +238,7 @@ class IpGlobalParamsController extends ComponentController {
                 if (data.data.message == "NO_MODIFICATION_MADE") {
                     this.cancelEdit();
                 } else {
-                    data.data.ipSetup.aqlDflt = `${data.data.ipSetup.aqlDflt}`;
+                    //data.data.ipSetup.aqlDflt = `${data.data.ipSetup.aqlDflt}`;
                     this.domain.globalParamsGridData[this.domain.currentIpGlobalParamsRecordIndex] = angular.copy(this.domain.originalRecord);
                     this.domain.globalParamsGridData.unshift( data.data.ipSetup );
                     this.domain.currentIpGlobalParamsRecordIndex = 0;

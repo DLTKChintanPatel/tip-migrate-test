@@ -111,7 +111,7 @@
                     </div>
                     <div class="col-md-5">
                         <input type="checkbox" id="faiCompleteChkBox" ng-model="vm.domain.currentRecord.faiComplete" ng-change="vm.valChanged()" ng-true-value="'T'" ng-false-value="'F'"
-                        ng-disabled="vm.userViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE, 'First_Article_Insp_Complete', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:10')" />
+                        ng-disabled="vm.userViewOnly || vm.turnOffComplete" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE, 'First_Article_Insp_Complete', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:10')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

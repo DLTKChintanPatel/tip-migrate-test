@@ -1,4 +1,4 @@
-// LINT_TAG 1451A69AAA1398522762932CCA23826A16F776C4438A0D241F202EC7D5641905
+// LINT_TAG D989E39AB473E0787994B90B1DC2511A88F1AD54C120521C5DE35ACDCA93FBBC
 
 'use strict';
 import $log from 'hlog';
@@ -1826,6 +1826,10 @@ class caDiscrepancyController extends CorrectiveActionController {
                     this.setIsStatusViewOnly(!this.canEditThisStatus);
                     this.canEditWithoutReverse = canEditWithoutReverse;
                     if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                        this.setScreenViewOnly();
+                    }
+
+                    if (!this.canEditThisRecord(this.caRecord)) {
                         this.setScreenViewOnly();
                     }
                 }

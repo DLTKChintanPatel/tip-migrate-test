@@ -1,4 +1,4 @@
-// LINT_TAG 366DD81D2DE1D8D874000A3C8FFBBEC407BCBBBC9AAB6B08BAE35A09C06C5928
+// LINT_TAG 23A82C43615AD543BBDD1AC7134053E31BAEE6E7212164BFE07C582FB0DAFD3D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -149,7 +149,7 @@ class CaSupplierRecoveryPopUpController extends ComponentController {
                 "caption":   lang.LABOR_HOURS,
                 "format":    {
                     "type":      'fixedPoint',
-                    "precision": 1
+                    "precision": 2
                 }
             },
             {
@@ -168,7 +168,11 @@ class CaSupplierRecoveryPopUpController extends ComponentController {
                 "dataType":     'number',
                 "caption":      lang.LABOR_COST,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass":     'readonly',
+                "format":       {
+                    "type":      'fixedPoint',
+                    "precision": 2
+                }
             },
             {
                 "alignment": 'center',
@@ -177,7 +181,7 @@ class CaSupplierRecoveryPopUpController extends ComponentController {
                 "caption":   lang.OTHER_COST,
                 "format":    {
                     "type":      'fixedPoint',
-                    "precision": 1
+                    "precision": 2
                 }
             },
             {
@@ -187,7 +191,7 @@ class CaSupplierRecoveryPopUpController extends ComponentController {
                 "caption":   lang.MATERIAL_COST,
                 "format":    {
                     "type":      'fixedPoint',
-                    "precision": 1
+                    "precision": 2
                 }
             },
             {
@@ -196,7 +200,11 @@ class CaSupplierRecoveryPopUpController extends ComponentController {
                 "dataType":     'number',
                 "caption":      lang.TOTAL_COST,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass":     'readonly',
+                "format":       {
+                    "type":      'fixedPoint',
+                    "precision": 2
+                }
             },
             {
                 "alignment": 'center',
@@ -315,7 +323,7 @@ class CaSupplierRecoveryPopUpController extends ComponentController {
             tempSummaryRemarks = this.summaryRemarks;
         }
         let params = {
-            "supplierRecoveryDetailRecord": [ this.selectedRecord ],
+            "supplierRecoveryDetailRecord": this.selectedRecord,
             "casn":                         parentScope.caLineItem.casn,
             "caLetter":                     parentScope.caLineItem.caLetter,
             "businessUnit":                 parentScope.caLineItem.businessUnit,
@@ -677,7 +685,10 @@ class CaSupplierRecoveryPopUpController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (self.gridDataEdited == false) {
-                self.selectedRecordIndex = self.caSupplierRecoveryDetailGridData.indexOf(e.selectedRowsData[0]);
+                let currentSelectedRecord = self.caSupplierRecoveryDetailGridData.filter(record => {
+                    return record.caSuprecPopDetailPk === e.selectedRowsData[0].caSuprecPopDetailPk;
+                });
+                self.selectedRecordIndex = self.caSupplierRecoveryDetailGridData.indexOf(currentSelectedRecord[0]);
                 self.selectedRecord = self.caSupplierRecoveryDetailGridData[self.selectedRecordIndex];
                 if (e.selectedRowKeys.length > 0) {
                     e.component.byKey(e.selectedRowKeys[0]).then(keyData => {

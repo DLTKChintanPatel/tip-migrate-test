@@ -1,4 +1,4 @@
-// LINT_TAG 6CC9FCF050766D23E6DEC351CFECDADD2104F5527C0AF3AFE29951C6BBDD9DF0
+// LINT_TAG 78FF12ECEDAD18E33BBBBB2D3373A998D1A4F90BF7ACE2173457DF25DF36B00F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -284,6 +284,13 @@ class RIResultController extends ReceivingInspectionController {
     inspectorsRemarksSaveEvent(attachmentGrp) {
         this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
         this.valueChanged();
+    }
+
+    drilldownApprovedBy() {
+        this.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.approvedBy, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     drilldownInspectedBy() {
@@ -829,7 +836,7 @@ class RIResultController extends ReceivingInspectionController {
         return isValid;
     }
 
-    saveRiResult(fai) {
+    saveRiResult(fai, approvalToggle) {
         if (fai && !this.validateFai()) {
             return;
         }
@@ -844,11 +851,12 @@ class RIResultController extends ReceivingInspectionController {
             "businessUnit":         angular.copy(this.domain.modifiedRiIdentRec.riRecord.businessUnit),
             "riRecord":             angular.copy(this.domain.modifiedRiIdentRec.riRecord),
             "inspectorMemoChanged": false,
-            "transactList":         angular.copy(this.domain.modifiedRiIdentRec.transactList),
+            "transactList":         angular.copy(this.convertDateForRiTransactRecord(this.domain.modifiedRiIdentRec.transactList)),
             "userAcceptedWarnings": angular.copy(this.resultAcceptedWarnings),
+            "approvalToggle":       approvalToggle ? true : false
         };
         this.resultAcceptedWarnings = [];
-        if (this.isInspectionComplete || fai) {
+        if ((this.isInspectionComplete || fai) && !approvalToggle) {
             params.completeInspection = true;
         }
 
@@ -1676,6 +1684,10 @@ class RIResultController extends ReceivingInspectionController {
         } else {
             this.actuallyGenerateNc(qtyInsp, qtyMrb, true);
         }
+    }
+
+    markRiApproved() {
+        this.saveRiResult(false, true);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG A423683D645F976876ADC90E04A0D45DCE3DA482B519F305A043B7AC5660C53D
+// LINT_TAG 934D02DA6F0A4BBD390A7A9F53C182868EF3AAFC340011AA6DB3F0B337B608E5
 'use strict';
 
 class ncDiscrepancyService {
@@ -339,6 +339,10 @@ class ncDiscrepancyService {
 
     saveUpdateNcPopup75DetailData(params) {
         return this.dataService.saveUpdateNcPopup75DetailData( params ).then( result => result.data );
+    }
+
+    getStandardDispositionList(params) {
+        return this.dataService.getStandardDispositionList( params ).then( result => result.data );
     }
 
     static factory(dataService) {

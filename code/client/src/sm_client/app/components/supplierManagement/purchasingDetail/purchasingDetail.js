@@ -1,4 +1,4 @@
-// LINT_TAG E8038A1A81B89759A47F57ED6CD5B6FE71D6A82A785AFF6C1F31A8E61C309A1D
+// LINT_TAG 8DF06013D0A139F768A612950200544297B99191D7E0EA5B26C8CC90FF3492F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,8 +21,8 @@ import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm'
 import shipments from './shipments/shipments';
 
 let purchasingDetail = angular.module('purchasingdetail', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
-    'ui.sortable','adminuidrawer','tipqauicomponent', 'infodrilldownform',
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap',
+    'ui.sortable', 'adminuidrawer', 'tipqauicomponent', 'infodrilldownform',
     gridView.name,
     poLine.name,
     receipts.name,
@@ -34,11 +34,11 @@ let purchasingDetail = angular.module('purchasingdetail', [
 
         $stateProvider
             .state('app.suppliermanagement.purchasingdetail', {
-                url: '/purchasingdetail',
-                abstract: true,
-                template: '<purchasingdetail></purchasingdetail>'
+                "url":      '/purchasingdetail',
+                "abstract": true,
+                "template": '<purchasingdetail></purchasingdetail>'
             });
     })
-.directive('purchasingdetail', purchasingDetailComponent)
-.factory('purchasingDetailService', PurchasingDetailService.factory)
+    .directive('purchasingdetail', purchasingDetailComponent)
+    .factory('purchasingDetailService', PurchasingDetailService.factory);
 export default purchasingDetail;

@@ -1,4 +1,4 @@
-// LINT_TAG 45A154EAED42E258E8892C79366E39CA069BDF48B1E8CDAEEC6FC6E85AE34092
+// LINT_TAG 9D199DF777DCB408B2F04273BFCD293952540CEA4D306F127F9896CD8C50C6B8
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -161,9 +161,8 @@ import checkOutTransaction from './gageAndTool/process/transactions/checkOutTran
 import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
-import './correctiveAction/caAdministration/caCodeMaintenance/caCategory/caCategory';
 import './correctiveAction/caAdministration/caCodeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory';
-import './correctiveAction/caAdministration/caCodeMaintenance/caRiskAssessmentLevel/caRiskAssessmentLevel';
+import './codeMaintenance/mdRiskAssessmentLevel/mdRiskAssessmentLevel';
 import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
@@ -189,6 +188,14 @@ import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/c
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 import './codeMaintenance/gtAssetHistory/gtAssetHistory';
+import './advProductQuality/advProductQuality';
+import apqNotificationTemplate from './advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate';
+import apqType from './advProductQuality/apqAdministration/moduleSetup/apqType/apqType';
+import apqVoid from './codeMaintenance/apqVoid/apqVoid';
+import aqpReports from './advProductQuality/apqReports/apqReports';
+import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
+import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
+
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
@@ -326,11 +333,10 @@ export default angular.module('app.components', [
     //'app.issuetoupdate',
     'app.rimasterrelation',
     'app.rimaintenance',
-    'app.cacategory',
     'app.chlettertype',
     'app.chreports',
     'app.cahumanfactorycategory',
-    'app.cariskassessmentlevel',
+    'app.mdriskassessmentlevel',
     chProcessReportType.name,
     'app.tmclassscheduling',
     'app.tmpersonnelmaster',
@@ -366,6 +372,13 @@ export default angular.module('app.components', [
     caNotificationTemplate.name,
     amNotificationTemplate.name,
     "app.motd",
-    testInspection.name
+    testInspection.name,
+    'app.advproductquality',
+    apqNotificationTemplate.name,
+    apqType.name,
+    apqVoid.name,
+    aqpReports.name,
+    apqProcessReportType.name,
+    apqEscalation.name
 ])
     .controller('ComponentController', ComponentController);

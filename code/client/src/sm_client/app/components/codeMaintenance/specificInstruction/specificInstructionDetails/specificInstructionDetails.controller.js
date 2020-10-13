@@ -1,4 +1,4 @@
-// LINT_TAG FE99E2D16D1A074A55781E90B5E2DC2E3D965FE52A18CBD2A85D20C77A7DFC7F
+// LINT_TAG 40D65C0AD7E0E3565A003713B4F4CA056B6543BF7DCEB8A1B01931F616E5E726
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -99,8 +99,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             self.dataSegmentFindFormClickCancel();
         } );
         if (this.domain.createNewRecord) {
-            this.domain.createNewRecord = false;
-            this.createNewSpecificInstruction();
+            this.timeout(() => {
+                this.domain.createNewRecord = false;
+                this.createNewSpecificInstruction();
+            }, 0);
         } else {
             this.initializeVariables();
         }
@@ -792,25 +794,37 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         }
                     }
                 }
-                if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
-                    this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
-                        this.domain.saveDataDisable = true;
-                        if (data.operationUpdated) {
-                            this.updateOperationRevisionForTemplates(this.specificInstructionRecord);
-                            // let formParams = {
-                            //     "operationRecord": this.operationRecord
-                            // };
-                            // openOperationUpdateForm(this, formParams);
+                let params = {
+                    "operationCode": this.specificInstructionRecord.operationCode,
+                    "planNumber":    this.specificInstructionRecord.planNumber,
+                    "planRevision":  this.specificInstructionRecord.planRevision,
+                    "businessUnit":  this.userData.businessUnit
+                };
+                this.dataService.getOperationCodeByPlanAndOperation(params).then(result1 => result1.data).then(data1 => {
+                    if (data1.message) {
+                        console.log(data1.message);
+                    } else {
+                        if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
+                            this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
+                                this.domain.saveDataDisable = true;
+                                if (data.operationUpdated) {
+                                    this.updateOperationRevisionForTemplates(data1.gOperation);
+                                // let formParams = {
+                                //     "operationRecord": this.operationRecord
+                                // };
+                                // openOperationUpdateForm(this, formParams);
+                                }
+                            //this.loadElements();
+                            });
+                        } else {
+                            if (data.operationUpdated) {
+                                this.updateOperationRevisionForTemplates(data1.gOperation);
+                            }
                         }
-                        //this.loadElements();
-                    });
-                } else {
-                    if (data.operationUpdated) {
-                        this.updateOperationRevisionForTemplates(this.specificInstructionRecord);
-                    }
-                }
 
-                console.log("saved elements");
+                        console.log("saved elements");
+                    }
+                });
             }
         } );
     }

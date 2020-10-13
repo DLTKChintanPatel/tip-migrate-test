@@ -1,5 +1,5 @@
 
-// LINT_TAG A3220149EC06CCB5AF22063A904E8873A2C75A8D7F05EE58C62CFEE5435CD36
+// LINT_TAG B6A5C4628A0EDF5D15417AB829837F4A0EA2D9FD2342CA3F029E54C9340BED42
 'use strict';
 
 class Enums {
@@ -53,6 +53,8 @@ class Enums {
         this.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME = 'smsubtiers';
 
         this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
+        this.SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer";
+        this.SUPPLIER_LETTER_DISTRIBUTION_GENERIC_NAME = "smLetterDistributionGenericName";
 
         //DM Grids
         this.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME = 'dmlist';
@@ -669,13 +671,16 @@ class Enums {
 
         //Message Dialog Box
         this.MESSAGE_DIALOG_BOX = {
-            "YES":         "Yes",
-            "NO":          "No",
-            "CANCEL":      "CANCEL",
-            "OK":          "Ok",
-            "YESNO":       "YesNo",
-            "YESNOCANCEL": "YesNoCancel",
-            "OKCANCEL":    "OkCancel"
+            "YES":            "Yes",
+            "NO":             "No",
+            "CANCEL":         "CANCEL",
+            "OK":             "Ok",
+            "YESNO":          "YesNo",
+            "YESNOCANCEL":    "YesNoCancel",
+            "OKCANCEL":       "OkCancel",
+            "WIPE":           "Wipe",
+            "KEEP":           "Keep",
+            "WIPEKEEPCANCEL": "WipeKeepCancel"
         };
 
         //Ca Type List
@@ -711,6 +716,7 @@ class Enums {
         // Receiving Inspection
         this.RECEIVING_INSPECTION_LIST_GRID_CONTAINER = "receivingInspectionGridContainer";
         this.RECEIVING_INSPECTION_LIST_GENERIC_NAME = "receivingInspectionGridGenericName";
+        this.RECEIVING_INSPECTION_LIST_ASSIGN_CONTAINER = "receivingInspectionAssignContainer";
         this.RECEIVING_INSPECTION_CRITERIA_LIST_GRID_CONTAINER = "receivingInspectionCriteriaGridContainer";
         this.RECEIVING_INSPECTION_CRITERIA_LIST_GENERIC_NAME = "receivingInspectionCriteriaGridGenericName";
         this.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER = "RINonTraceableResultListGridContainer";
@@ -1201,7 +1207,7 @@ class Enums {
         this.NCLETTER_LIST_GENERIC_NAME = 'ncLetterListGenericName';
         this.GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer';
         this.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER = 'gridAgentOverwriteSettingsContainer';
-
+        this.GRID_AGENT_SAP_VENDOR_CONTAINER = 'gridAgentSAPVendorContainer';
         // Repair Order constants
         this.REPAIR_ORDER_LIST_GRID_CONTAINER = 'repairOrderListGridContainer';
         this.REPAIR_ORDER_LIST_GENERIC_NAME = 'repairOrderListGenericName';
@@ -1382,6 +1388,68 @@ class Enums {
         this.HISTORY_ROUTE_CODE_GENERIC_NAME = "historyRouteCodeGenericName";
         this.HISTORY_OP_STEPS_GRID_CONTAINER = "historyOpStepsGridContainer";
         this.HISTORY_OP_STEPS_GENERIC_NAME = "historyOpStepsGenericName";
+
+        // APQ Type List
+        this.APQ_TYPE_LIST_GRID_CONTAINER = "apqTypeListGridContainer";
+        this.APQ_TYPE_LIST_GRID_GENERIC_NAME = "apqTypeListGridGenericName";
+
+        // APQ Type Approval Group Relation
+        this.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "apqTypeRelApprovalGroupGridContainer";
+        this.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "apqTypeRelApprovalGroupGridGenericName";
+
+        // APQ Type Process Report Relation
+        this.APQ_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "apqTypeRelProcessReportGridContainer";
+        this.APQ_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "apqTypeRelProcessReportGridGenericName";
+
+        // APQ Type Task Plan Template Relation
+        this.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "apqTypeRelTaskPlanTemplateGridContainer";
+        this.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "apqTypeRelTaskPlanTemplateGridGenericName";
+
+        //APQ Process List
+        this.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER = "advProductQualityGridContainer";
+        this.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME = "advProductQualityGridGenericName";
+
+        //APQ Void Grid
+        this.APQ_VOID_LIST_GENERIC_NAME =  "apqVoidListGenericName";
+
+        //APQ Process Report Type
+        this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "apqProcessReportTypeListGridContainer";
+        this.APQ_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "apqProcessReportTypeListGridGenericName";
+
+        //APQ Escalation Grid
+        this.APQ_ESCALATION_LIST_GENERIC_NAME =  "apqEscalationListGenericName";
+        this.APQ_ESCALATION_LIST_GRID_CONTAINER =  "apqEscalationListContainer";
+
+        //MD Category Code
+        this.MD_CATEGORY_CODE_LIST_GRID_CONTAINER = "mdCategoryCodeGridContainer";
+        this.MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME = "mdCategoryCodeGridGenericName";
+
+        // APQ Type List For APQ Create
+        this.SELECT_APQ_TYPE_LIST_GRID_CONTAINER = "selectApqTypeListGridContainer";
+        this.SELECT_APQ_TYPE_LIST_GRID_GENERIC_NAME = "selectApqTypeListGridGenericName";
+
+        //APQ Subscription Grid
+        this.APQ_SUBSCRIPTION_GRID_CONTAINER = "apqSubscriptionGridContainer";
+        this.APQ_SUBSCRIPTION_GRID_GENERIC_NAME = "apqSubscriptionGridGenericName";
+
+        // Approval Rejection Reason Grid
+        this.APPR_REJECT_GRID_CONTAINER = "apprRejectGridContainer";
+        this.APPR_REJECT_GRID_GENERIC_NAME = "apprRejectGridGenericName";
+
+        // APQ Approvals
+        this.APQ_APPROVALS_GRID_CONTAINER = "apqApprovalsGridContainer";
+        this.APQ_APPROVALS_GRID_GENERIC_NAME = "apqApprovalsGridGenericName";
+
+        //APQ Task Plan Grid
+        this.APQ_TASK_PLAN_GRID_CONTAINER = "apqTaskPlanGridContainer";
+        this.APQ_TASK_PLAN_GRID_GENERIC_NAME = "apqTaskPlanGridGenericName";
+        this.APQ_TASK_CODE_GRID_CONTAINER = "apqTaskCodeGridContainer";
+        this.APQ_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "apqTaskPlanTemplateUpperGridContainer";
+        this.APQ_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "apqTaskPlanTemplateLowerGridContainer";
+
+        // APQ Action History
+        this.APQ_ACTION_HISTORY_GRID_CONTAINER = "apqActionHistoryGridContainer";
+        this.APQ_ACTION_HISTORY_GENERIC_NAME = "apqActionHistoryGenericName";
     }
 }
 

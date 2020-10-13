@@ -1,4 +1,4 @@
-// LINT_TAG 5CA6B4653CEC3575A0D25F810DE396EFCB24C42C0798AD66D05907032D9CF298
+// LINT_TAG E049674DD21AF42551224A64D5100C871710E97984C8FA40C83479F1594DAF09
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -13,6 +13,7 @@ class NcApprovalsController extends NonconformanceController {
         this.stateName = $state.current.name;
         this.location = $location;
         this.ncScope = $scope;
+        this.scope = $scope;
         this.stateParams = $stateParams;
         this.fromState = $stateParams.fromState;
         this.ncApprovalsService = ncApprovalsService;
@@ -28,6 +29,9 @@ class NcApprovalsController extends NonconformanceController {
         this.$compile = $compile;
         this.messageDialogBoxService = messageDialogBoxService;
         this.forceLoginChange = null;
+        // if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" ) {     
+        //     this.ncRecord.ncsn = $stateParams.ncsn;
+        // }
         this.setIsStatusViewOnly( false );
         this.loadData( this );
 
@@ -79,11 +83,15 @@ class NcApprovalsController extends NonconformanceController {
         // No need to check where it came from, ncList always loads current record
         this.ncData = this.domain.getNcData();
         this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();        
         this.ncPwAdmin = this.domain.getPwadmin();
 
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
+        }
+
+        if (!this.canEditThisRecord(this.ncRecord)) {
+            this.setScreenViewOnly(false);
         }
 
         this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
@@ -530,6 +538,9 @@ class NcApprovalsController extends NonconformanceController {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
                         angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
                     } else {
                         this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                         angular.element( '#warningMessNcAppr' ).modal( 'show' );
@@ -739,8 +750,11 @@ class NcApprovalsController extends NonconformanceController {
         }
     }
 
-    markAsApprove ( clickedYes, approvalGroup ) {
+    markAsApprove ( clickedYes, approvalGroup ) {        
         super.lockNc(this.ncRecord.ncsn);
+        if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+            window.localStorage.setItem('ncType', this.ncType.type);
+        }
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
                 this.warningMessage = "This approval has already been marked.";
@@ -762,14 +776,31 @@ class NcApprovalsController extends NonconformanceController {
                             angular.element( '#warningMessNcAppr' ).modal( 'show' );
                         } else {
                             if ( data.isValid == true ) {
-                                this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
-                                angular.element( '#markAsApproval' ).modal( 'show' );
-                            } else {
+                                //alert('Admin as approver');
+                                this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.userData.loginId + " ?";
+                                angular.element( '#markAsApproval' ).modal( 'show' );                            
+                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {                                
+                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                window.localStorage.setItem('groupId', this.selectedRowData.presp);                                
+                                window.localStorage.setItem('responsibleForAppr',this.userData.loginId);
+                                window.localStorage.setItem('approvalStatus', 'ACC');
+                                window.localStorage.setItem('ncApprPk', this.selectedRowData.ncApprPk);
+                                window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                                window.localStorage.setItem('revision', this.selectedRowData.revision);
+                                window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
+                                window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
+                                window.localStorage.setItem('userChanged', true);                                        
+                                window.localStorage.setItem('moduleName', 'NC');
+                                window.localStorage.setItem('moduleSn',this.ncRecord.ncsn);    
+                                                      
+                                window.open("../saml/login", '_blank');
+                            } else {                                
+                                //alert('Tip Authentication Approval');
                                 angular.element( '#changeApprovalModel' ).modal( 'show' );
                             }
                         }
-                    } );
-            }
+                    });
+            } 
         } else {
             let params = {
                 "ncsn":           this.ncRecord.ncsn,
@@ -818,6 +849,7 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     changeLogin() {
+        //alert('Entering changeLogin');
         angular.element( '#changeLoginModel' ).modal( 'hide' );
         if ( !this.ApprUserName && !this.ApprPassword ) {
             this.warningMessage = "Please enter a valid login and Password combination before continuing.";
@@ -852,7 +884,7 @@ class NcApprovalsController extends NonconformanceController {
                             angular.element( '#changeLoginModel' ).modal( 'show' );
                         }
                     }
-                } );
+                });
         }
     }
 
@@ -930,6 +962,7 @@ class NcApprovalsController extends NonconformanceController {
 
     //copyed functionality not ideal but works for now
     markAsReject( clickedYes, approvalGroup ) {
+        //alert('Entering to Mark As Reject');
         super.lockNc(this.ncRecord.ncsn);
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {

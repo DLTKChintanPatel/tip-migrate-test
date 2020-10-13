@@ -1,4 +1,4 @@
-// LINT_TAG CFF6AC6D04F3345EC3B704B5BF02C336BC2C3CB340A8EF89A158E5F23D5869F6
+// LINT_TAG D31EBB58BD385C4CE4E66B97745D2404D078BA2865C1F7C40267E80839935C1A
 'use strict';
 import $log from 'hlog';
 
@@ -953,6 +953,16 @@ class ncTypeSetupHistoryService {
                 "alignment": 'center',
                 "dataField": 'unlockWoFromSn',
                 "caption":   lang.NCTYPE_UNLOCK_WO_FROM_SN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncTypeExtHist.discrepancyDesc',
+                "caption":   lang.DISCREPANCY_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncTypeExtHist.dispositionDesc',
+                "caption":   lang.DISPOSITION_DESCRIPTION
             },
         ];
         return columns;

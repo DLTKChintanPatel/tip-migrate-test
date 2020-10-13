@@ -1,4 +1,4 @@
-// LINT_TAG 46EB27968C281203E8EA48BE78763745BCADE30A70421E0C0662C0DD1C9ABE5C
+// LINT_TAG 672A6805F5248A7486C0C7046FBA1627018D3273690DB90D62F8022D694A8F24
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -453,6 +453,8 @@ class CaTypeController extends ComponentController {
                 'sendTaskEmailApproved':   'F',
                 'sendTaskEmailPrior':      'F',
                 'ownerValidate':           'O',
+                "reqApprRejectReason":     "N",
+                "reqApprRejectComment":    "N"
             }
         };
     }

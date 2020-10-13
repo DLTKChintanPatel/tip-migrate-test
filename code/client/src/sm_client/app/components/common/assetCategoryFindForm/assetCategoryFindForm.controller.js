@@ -1,4 +1,4 @@
-// LINT_TAG 97C0D1578DD42A38DE996381255DBCA662267F09AF63185C062665B1D4081484
+// LINT_TAG 2F71F83DEE40A805A81155E58A9A89E4A0ADCD9D4761C879C87F0C3F81FD9175
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,7 +22,7 @@ class AssetCategoryFindFormController {
     }
 
     initialize() {
-        $('#assetCategoryQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#assetCategoryQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#assetCategoryQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetCategoryQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -123,6 +123,7 @@ class AssetCategoryFindFormController {
         } else {
             parentScope.assetCategoryFindFormGridClickOK(rows[0]);
         }
+        angular.element('#assetCategoryQuery').modal('hide');
     }
 
     assetCategoryGridClickCancel() {

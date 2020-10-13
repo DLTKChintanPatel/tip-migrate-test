@@ -1,4 +1,4 @@
-// LINT_TAG AAA94BC5D7F2D7EA3645A40A3A2BBD82EEF0E0E6E78BB793CA52F0F41C1571DF
+// LINT_TAG 2523A2FF7D454E442FC5DA6CDAE0699B1E664EA2FE2668EB00720E0C82B911DA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,7 +25,7 @@ class AssetFamilyFindFormController {
     }
 
     initialize() {
-        $('#assetFamilyQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#assetFamilyQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#assetFamilyQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetFamilyQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -126,6 +126,7 @@ class AssetFamilyFindFormController {
         let dataGrid = getGridInstance(this.assetFamilyListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.assetFamilyFindFormGridClickOK(selectedRows);
+        angular.element('#assetFamilyQuery').modal('hide');
     }
 
     assetFamilyGridClickCancel() {

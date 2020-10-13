@@ -1,4 +1,4 @@
-// LINT_TAG FA9B8788AEA66140BD37F721B9EF8C65FADEB0FC98F1578ED72E304EAEE271D6
+// LINT_TAG CE8FCAEC14904031C1B9217009F2A088928D08188FAD419E4273505E20CD815
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -20,7 +20,7 @@ class AssetLimitaionFindFormController {
     }
 
     initialize() {
-        $('#assetLimitaionQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#assetLimitaionQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#assetLimitaionQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetLimitaionQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -118,6 +118,7 @@ class AssetLimitaionFindFormController {
         let dataGrid = getGridInstance(this.assetLimitaionListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.assetLimitaionFindFormGridClickOK(selectedRows);
+        angular.element('#assetLimitaionQuery').modal('hide');
     }
 
     assetLimitaionGridClickCancel() {

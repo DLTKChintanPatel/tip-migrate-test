@@ -1,4 +1,4 @@
-// LINT_TAG C663904238E359833F86BB49EE0A855F3E38B14E66F1F28741F03616A39CDB3C
+// LINT_TAG CDF0B7ACE21C8D778DA756BB36E372DF29FBEF72A01778BF048DC7F01B7BA301
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,7 +28,7 @@ class ComplaintCodeFindFormController {
     }
 
     initialize() {
-        $('#complaintQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#complaintQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#complaintQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#complaintQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -130,6 +130,7 @@ class ComplaintCodeFindFormController {
             let getSelectedRowsData = gridGetSelectedRowKeys(this.complaintListGridContainer);
             parentScope.complaintFindFormGridMultipleClickOK(getSelectedRowsData);
         }
+        angular.element('#complaintQuery').modal('hide');
     }
 
     complaintGridClickCancel() {

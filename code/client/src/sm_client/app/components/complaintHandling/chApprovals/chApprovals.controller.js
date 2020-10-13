@@ -1,4 +1,4 @@
-// LINT_TAG 43AF1B38940255F552691B60F18A9D08D6CAE4300CE3FBE726A72A8B4B39CAA
+// LINT_TAG 9196A091D284825D54DF7611D551FB6FB810D349627AAA3565BFEF1615576EF
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -97,6 +97,11 @@ class ChApprovalsController extends ComplaintHandlingController {
         this.initAttachmentBars();
         // this.userData = this.dataService.getUser().getUserData();
         this.ApprUserName = this.userData.loginId;
+
+        if (!this.canEditThisRecord(this.chRecord)) {
+            this.setScreenViewOnly();
+        }
+
         if ( this.chRecord ) {
             this.loadCHApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.chRecord.attachGrpAppr;

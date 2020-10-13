@@ -1,4 +1,4 @@
-// LINT_TAG 16764FF65014CE9E86E86EA76993E33499B9915544F2EF9E9AD53A823BE1CC53
+// LINT_TAG 9E09A0114B5862D22B575E3CC1C9B33ACF243479264183271BD47BEC8482E2B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,7 +24,7 @@ class CommonCriteriaFindFormController {
     }
 
     initialize () {
-        $('#commonCriteriaQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#commonCriteriaQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#commonCriteriaQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#commonCriteriaQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -223,6 +223,7 @@ class CommonCriteriaFindFormController {
         let dataGrid = getGridInstance( this.commonCriteriaListGridContainer );
         let selectedCriterias = dataGrid.getSelectedRowsData();
         parentScope.commonCriteriaFindFormGridClickOK( selectedCriterias );
+        angular.element('#commonCriteriaQuery').modal('hide');
     }
 
     commonCriteriaGridClickCancel () {

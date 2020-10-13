@@ -1,4 +1,4 @@
-// LINT_TAG 7B82C7FD6ED723B2632F43A6659CBA2B434E1DC0826EF520698BFCCDA56FB697
+// LINT_TAG CF920C2743A252E91084AB5DD305793D6238B0568CB36559076C8D426BEA242D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -541,7 +541,7 @@ class GTMasterController extends CodeMaintenanceController {
         return this.dataService.deleteReactiveGtMaster(params).then(result => result.data);
     }
 
-    handleValidationErrors(message) {
+    handleValidationErrors(message, isFromCopyWizard = false) {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.warningMessage = message;
             angular.element('#warningMessGTMasterIdentification').modal('show');
@@ -557,7 +557,7 @@ class GTMasterController extends CodeMaintenanceController {
             let errorMsg = "";
 
             Object.keys(errors).forEach(key => {
-                if (errors[key] == 'V' || errors[key] == 'N') {
+                if (errors[key] == 'V' || errors[key] == 'N' || (errors[key] == 'L' && isFromCopyWizard)) {
                     this.validData = false;
                     // Have to handle FORCE_MATCHING_PART differently
                     if (key == 'chRcvrWoPn') {
@@ -567,7 +567,9 @@ class GTMasterController extends CodeMaintenanceController {
                         let item = this.lookUpUIElementById ? this.lookUpUIElementById[key] : null;
                         if (item) {
                             item.drawRedBorder = true;
-                            str = this.vari[0].ENTER_VALID_VARIABLE;
+                            str = isFromCopyWizard
+                                ? this.vari[0].MISSING_VALID_VARIABLE_IN_THE_ORIGINAL_RECORD
+                                : this.vari[0].ENTER_VALID_VARIABLE;
                             let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : item.displayLabelID;
                             errorMsg += str.replace("%1%", this.vari[0][fieldLabelKey]) + '\n';
                             if (this.focusId == "") {
@@ -577,20 +579,27 @@ class GTMasterController extends CodeMaintenanceController {
                             let itemValidateElement = this.validateLookupElementbyId();
                             if (itemValidateElement[key]) {
                                 key = itemValidateElement[key];
-                                str = this.vari[0].ENTER_VALID_VARIABLE;
+                                str = isFromCopyWizard
+                                    ? this.vari[0].MISSING_VALID_VARIABLE_IN_THE_ORIGINAL_RECORD
+                                    : this.vari[0].ENTER_VALID_VARIABLE;
                                 if (errorMsg != "") {
                                     errorMsg += ', ' +  str.replace("%1%", key) ;
                                 } else {
                                     errorMsg += str.replace("%1%", key);
                                 }
                             } else {
-                                str = this.vari[0].ENTER_VALID_VARIABLE;
+                                str = isFromCopyWizard
+                                    ? this.vari[0].MISSING_VALID_VARIABLE_IN_THE_ORIGINAL_RECORD
+                                    : this.vari[0].ENTER_VALID_VARIABLE;
                                 if (errorMsg != "") {
                                     errorMsg += ', ' +  str.replace("%1%", key) ;
                                 } else {
                                     errorMsg += str.replace("%1%", key);
                                 }
                             }
+                        }
+                        if (isFromCopyWizard) {
+                            errorMsg = errorMsg.replace("%2%", this.vari[0].GT_MASTER);
                         }
                     }
                 } else {
@@ -602,7 +611,14 @@ class GTMasterController extends CodeMaintenanceController {
                 // If there are Errors, user cannot continue.
                 this.savedDataWarningMsgs = [];
                 this.warningMessage = errorMsg;
-                angular.element('#warningMessGTMasterIdentification').modal('show');
+                if (isFromCopyWizard) {
+                    this.focusId = 'newAssetNumberInput';
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.doFocus();
+                    });
+                } else {
+                    angular.element('#warningMessGTMasterIdentification').modal('show');
+                }
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.savedDataWarningMsgs != []) {
@@ -972,12 +988,29 @@ class GTMasterController extends CodeMaintenanceController {
             newGtMasterRecord.toolNum = this.domain.copyWizardNewRecordAssetNumber.toUpperCase();
             newGtMasterRecord.isNew = true;
             newGtMasterRecord.calStatus = "N";
+            newGtMasterRecord.fromCopyWizard = "T";
+            newGtMasterRecord.sourceToolNum = this.domain.currentSelectedRecord.toolNum;
             this.changeDateFormatForSaving(newGtMasterRecord);
-            this.domain.copyWizardNewRecordList.push(newGtMasterRecord);
-            let warningMessage = this.vari[0].ASSET_HAS_BEEN_ADDED_IN_QUEUE_TO_BE_COPIED;
-            warningMessage = warningMessage.replace("%1%", this.domain.copyWizardNewRecordAssetNumber.toUpperCase());
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.domain.copyWizardNewRecordAssetNumber = "";
+
+            this.dataService.validateGtMaster(newGtMasterRecord).then(data => {
+                $log.info('Received: ', data);
+                let message = data.data.message;
+                if (message) {
+                    if (message == "DUPLICATE_GTMASTER") {
+                        this.warningMessage = this.vari[0].DUPLICATE_GTMASTER;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        let isFromCopyWizard = true;
+                        this.handleValidationErrors(message, isFromCopyWizard);
+                    }
+                } else {
+                    this.domain.copyWizardNewRecordList.push(newGtMasterRecord);
+                    let warningMessage = this.vari[0].ASSET_HAS_BEEN_ADDED_IN_QUEUE_TO_BE_COPIED;
+                    warningMessage = warningMessage.replace("%1%", this.domain.copyWizardNewRecordAssetNumber.toUpperCase());
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                this.domain.copyWizardNewRecordAssetNumber = "";
+            });
         }
     }
 
@@ -1583,6 +1616,33 @@ class GTMasterController extends CodeMaintenanceController {
         newGtMasterRecord.recalcCalStatusDate = this.dateToFrmtDate(newGtMasterRecord.recalcCalStatusDate);
         newGtMasterRecord.dateConfirmed = this.dateToFrmtDate(newGtMasterRecord.dateConfirmed);
         newGtMasterRecord.dateModified = this.dateToFrmtDate(newGtMasterRecord.dateModified);
+    }
+
+    getStockRoomLocationsList() {
+        if (!this.domain.gtMaster.stockRoom) {
+            this.domain.gtMaster.stockRoom = this.userData.gtData.stockRoom;
+        }
+        if (!this.domain.gtLocations || this.domain.gtLocations.length == 0 || this.domain.gtLocations[0].gtype != this.domain.gtMaster.gtype || this.domain.gtLocations[0].stockRoom != this.domain.gtMaster.stockRoom) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "status":       "A",
+                "stockRoom":    this.domain.gtMaster.stockRoom,
+                "gtype":        this.domain.gtMaster.gtype
+            };
+            this.dataService.listStockRoomLocation(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessGTMasterIdentification').modal('show');
+                } else {
+                    this.domain.gtLocations = data.data.gtLocationList;
+                    this.domain.gtMaster.gtLocations = data.data.gtLocationList;
+                    this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
+                }
+            });
+        } else {
+            this.domain.gtMaster.gtLocations = this.domain.gtLocations;
+            this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 287CA69384F117576EBB742AFDF953AC925D411D03FDEB1D478EEDF2F1173807
+// LINT_TAG 59C97FDF946BE57B0913D6E9FA536C1B3D70CCF8CED49792CE4E99EE2E591161
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,7 +21,7 @@ class CauseCodeFindFormController {
     }
 
     initialize() {
-        $('#causeCodeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#causeCodeQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#causeCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#causeCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -149,6 +149,7 @@ class CauseCodeFindFormController {
             let getSelectedRowsData = gridGetSelectedRowKeys(this.causeCodeListGridContainer);
             parentScope.causeCodeFindFormGridMutipleClickOK(getSelectedRowsData);
         }
+        angular.element('#causeCodeQuery').modal('hide');
     }
 
     causeCodeGridClickCancel() {

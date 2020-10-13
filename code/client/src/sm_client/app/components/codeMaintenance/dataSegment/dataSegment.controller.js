@@ -1,4 +1,4 @@
-// LINT_TAG F4A03EB706B02349070F224554CD03F564F393991072D2D8636EC0AF13C1AFB9
+// LINT_TAG 875FB2E1C8065854EC46506E1653B83EB5A49AA330949DD10D5FF3671B5D3F40
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -6,17 +6,19 @@ import GridController from './../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from './../../grid/grid.controller';
 
 class DataSegmentController extends ComponentController {
-    constructor ( name, dataService, datasegmentdomain, datasegmentservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, datasegmentdomain, datasegmentservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = datasegmentdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         // this.$stateParams = $stateParams;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.dataSegmentService = datasegmentservice;
         this.vari = this.dataService.returnLanguage();
 
+        this.validateUnAuthorizedAccess("MDfrmDataSegments953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
             if (this.domain.accessType != "E") {
@@ -66,6 +68,33 @@ class DataSegmentController extends ComponentController {
         this.segmentScope.$broadcast('DELETE_SEGMENT');
     }
 
+    reactivateSegment() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].DATA_SEGMENT);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "guiElementsPk": this.domain.currentSelectedDataSegment.guiElementsPk,
+                        "loginId":       this.userData.loginId,
+                        "businessUnit":  this.userData.businessUnit
+                    };
+                    this.dataSegmentService.reactivateCustomElement(params).then(data => {
+                        let message = data.message;
+                        if (message) {
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            angular.element('#warningModal').modal('show');
+                        } else {
+                            if (data.success) {
+                                this.removeFromGrid();
+                                this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+                            }
+                        }
+                    });
+                }
+            });
+    }
+
     prevRecord() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
@@ -102,6 +131,19 @@ class DataSegmentController extends ComponentController {
         //this.domain.elementType = record.elementType;
         this.domain.label = record.label;
         this.segmentScope.$broadcast('SEGMENT_RECORD_CHANGED');
+    }
+
+    removeFromGrid() {
+        this.domain.dataSegmentGridData.splice(this.domain.currentRecordIndex, 1);
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedDataSegment));
+        if (this.domain.dataSegmentGridData.length == 0) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedDataSegment = null;
+            this.domain.elementType = "";
+            this.domain.label = "";
+        } else if (this.domain.currentRecordIndex == this.domain.dataSegmentGridData.length) {
+            this.domain.currentRecordIndex--;
+        }
     }
 
     allowPrev () {

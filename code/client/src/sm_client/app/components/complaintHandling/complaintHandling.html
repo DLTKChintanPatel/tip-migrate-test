@@ -53,7 +53,7 @@
             <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.createCh()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-click="vm.deleteWarning()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-mousedown="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('CH', vm.chsn)" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
             <!-- future report button -->
             <button class="btn" title="Report" ng-click="vm.processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
@@ -328,7 +328,7 @@
                             <button class="btn" title="New" ng-disabled="!vm.canCreateChSubscription()" ng-click="vm.createChSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button class="btn" title="Delete" ng-disabled="!vm.canDeleteChSubscription()" ng-click="vm.deleteChSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                             <button class="btn" title="Save" ng-disabled="!vm.canSaveChSubscription()" ng-click="vm.saveChSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn" title="Cancel" ng-disabled="!vm.canCancelChSubscription()" ng-click="vm.cancelChSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            <button class="btn" title="Cancel" ng-disabled="!vm.canCancelChSubscription()" ng-mousedown="vm.cancelChSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -363,7 +363,7 @@
                         <button class="btn" title="Forward" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.nextKeyData()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                         <button class="btn" title="End" ng-disabled="!vm.allowKeyDataLast()" ng-click="vm.lastKeyData()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                         <button class="btn" title="Save" ng-disabled="!vm.canSaveKeyData()" ng-click="vm.saveKeyData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" ng-disabled="!vm.canCancelKeyData()" ng-click="vm.cancelKeyDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-disabled="!vm.canCancelKeyData()" ng-mousedown="vm.cancelKeyDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                     </div>
                 </div>
                 <div class="row">
@@ -481,7 +481,7 @@
     </div>
 </div>
 
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipreassigneefindform'></tipreassigneefindform>
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform>
 <tiploginidfindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tiploginidfindform'></tiploginidfindform>
 <tiplinkedcacreationprompt lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tiplinkedcacreationprompt'></tiplinkedcacreationprompt>

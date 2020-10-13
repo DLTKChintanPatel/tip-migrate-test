@@ -1,4 +1,4 @@
-// LINT_TAG 74BE231110438E3DC9E39AF9CFE7AF455442BF20AC7365BE1361B781F553B73D
+// LINT_TAG BB8316B71AD017C57C6C8835218CCB690E745ED6F8F9FB33A5096AD548EFF34F
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
 
 class DataSegmentQueryController extends DataSegmentController {
-    constructor(dataSegmentQueryService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice) {
-        super('dataSegmentQuery', dataService, datasegmentdomain, dataSegmentQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(dataSegmentQueryService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice, messageDialogBoxService) {
+        super('dataSegmentQuery', dataService, datasegmentdomain, dataSegmentQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -61,6 +61,8 @@ class DataSegmentQueryController extends DataSegmentController {
         this.appliesToCH = undefined;
         this.appliesToRI = undefined;
         this.appliesToIP = undefined;
+        this.appliesToSR = undefined;
+        this.appliesToAPQ = undefined;
         this.dataCaptureLevel = "";
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
@@ -88,6 +90,8 @@ class DataSegmentQueryController extends DataSegmentController {
             "appliesToRI":            this.appliesToRI == true ? "T" : (this.appliesToRI == false ? 'F' : this.appliesToRI),
             "appliesToIP":            this.appliesToIP == true ? "T" : (this.appliesToIP == false ? 'F' : this.appliesToIP),
             "appliesToCH":            this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' : this.appliesToCH),
+            "appliesToSR":            this.appliesToSR == true ? "T" : (this.appliesToSR == false ? 'F' : this.appliesToSR),
+            "appliesToAPQ":           this.appliesToAPQ == true ? "T" : (this.appliesToAPQ == false ? 'F' : this.appliesToAPQ),
             "dataCaptureLevel":       this.dataCaptureLevel,
             "isFromDataSegmentQuery": true,
             "RStatus":                this.domain.active == true ? "A" : "I"

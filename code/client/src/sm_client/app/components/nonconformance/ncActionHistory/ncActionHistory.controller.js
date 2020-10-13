@@ -1,4 +1,4 @@
-// LINT_TAG 355E1C773F09F75AADFE470271EA16F95B3890FAB454C3C168C643E5AD26C57C
+// LINT_TAG 7D531B1C245693887ACEBEE287E5D99FA4A0E84BF5AB90838CE6E8109D925DC6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -134,6 +134,7 @@ class NcActionHistoryController extends NonconformanceController {
                 "businessUnit": e.data.businessUnit
             };
             this.getActionHistoryComments( params );
+            this.getActionHistoryAttachmentSetting(e.data);
         };
         gridConfig.onKeyDown = ( e ) => {
             let self = this;
@@ -181,6 +182,9 @@ class NcActionHistoryController extends NonconformanceController {
             };
             this.getActionHistoryComments( params );
         }
+        if (selKey && selKey.attachmentGrp) {
+            this.getActionHistoryAttachmentSetting(selKey);
+        }
     }
 
     getActionHistoryComments ( params ) {
@@ -194,6 +198,20 @@ class NcActionHistoryController extends NonconformanceController {
                 this.currentActionHistoryComments = data.text;
                 $log.info( 'RESULTS: ', this.currentActionHistoryComments );
             } );
+    }
+
+    getActionHistoryAttachmentSetting(record) {
+        this.commentsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "NC",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       record && record.attachmentGrp ? record.attachmentGrp : 0,
+            "viewingDoc":          false
+        };
     }
 
     drilldownActionBy(index) {

@@ -1,4 +1,4 @@
-// LINT_TAG D9D415E83288EFD186414045BA11F00D7C2889C33F891C6ABB181418C69979C2
+// LINT_TAG 3B4DCC0CDB4573E524DAA6C8115B9C36571FA724656D828D543F812396DE0D0B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,8 @@ class FactoryToOperationRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.MDfrmFactoryToOperation953.accessType == "V" || !this.userData.menuAccessMap.MDfrmFactoryToOperation953.accessType ) {
+        this.validateUnAuthorizedAccess("MDfrmFactoryToOperation953", "NOT_AUTHORIZED");
+        if (this.userData.menuAccessMap.MDfrmFactoryToOperation953.accessType == "V") {
             this.domain.screenIsViewOnly = true;
         } else {
             this.domain.screenIsViewOnly = false;

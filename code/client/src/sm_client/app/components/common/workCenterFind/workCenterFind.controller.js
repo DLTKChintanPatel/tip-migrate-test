@@ -1,4 +1,4 @@
-// LINT_TAG ED77F15C3F7EF11E78962DCE67D7E9FAE0C66E2911F2569144422BDCE40636F7
+// LINT_TAG A2A372882BE9008BE899F3C69986EDC7257F1833B32FCD413296720D1B44D816
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,7 +19,7 @@ class WorkCenterFindController {
     }
 
     initialize() {
-        $('#workCenterQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#workCenterQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#workCenterQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#workCenterQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -117,6 +117,7 @@ class WorkCenterFindController {
 
     workCenterGridClickOK() {
         parentScope.workCenterFindFormGridClickOK(this.workCenterRowData);
+        angular.element('#workCenterQuery').modal('hide');
     }
 
     workCenterGridClickCancel() {

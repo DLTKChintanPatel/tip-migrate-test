@@ -1,4 +1,4 @@
-// LINT_TAG 2966E6CD975740BC97E0D61F6BB8B4B305BBC56F5B612479165BA0E577AD34DF
+// LINT_TAG DFB2F629B95AAB075DB2E78C20AFB87533B6C29E63309B04F3BB745CB506A123
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -6,6 +6,7 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, initGridStateStoring, getToolBarConfig } from '../../../grid/grid.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openDmTaskCodeFindForm } from '../../../common/dmTaskCodeFindForm/dmTaskCodeFindForm.controller';
 
 class DmTaskPlanController extends dmProcessController {
     constructor ( dmTaskPlanService, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout, messageDialogBoxService, $http, notificationService ) {
@@ -86,7 +87,11 @@ class DmTaskPlanController extends dmProcessController {
         this.dmPwadmin = this.domain.getPwadmin();
         this.dmType = this.domain.dmType;
         this.domain.dmData.dmRecord = this.dmData.dmRecord;
-        this.dmTaskPlanService.getDmTaskCodeList({}).then(data => {
+        this.dmTaskPlanService.getDmTaskCodeList({
+            "RStatus":      "A",
+            "appliesToDM":  "T",
+            "businessUnit": this.userData.businessUnit
+        }).then(data => {
             this.dmTaskCodeList = data.dmTaskCodeList;
         });
         if (this.domain.dmData.dmRecord) {
@@ -210,6 +215,10 @@ class DmTaskPlanController extends dmProcessController {
                 clickedCell.component.selectRows( clickedCell.key, false );
                 this.selectTask = true;
             }
+
+            if (clickedCell.rowType == 'data' && clickedCell.column.dataField == 'assignTo') {
+                clickedCell.component.columnOption("assignTo", "allowEditing", clickedCell.data.header == 'F');
+            }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
@@ -232,6 +241,34 @@ class DmTaskPlanController extends dmProcessController {
                             "displayExpr": 'letter'
                         };
                     }
+                }
+                if (col.dataField === 'taskCode') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.taskCode) {
+                            container.append(`${options.data.taskCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})"></i>`)(self.dmscope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.taskCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value.toUpperCase());
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                        style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.dmscope));
+                    };
                 }
                 if (col.dataField === 'assignTo') {
                     col.cellTemplate = (container, options) => {
@@ -1134,6 +1171,7 @@ class DmTaskPlanController extends dmProcessController {
                 "resultsText":             '',
                 "taskPlanText":            selectedRows[i].dmTaskCodeText ? selectedRows[i].dmTaskCodeText : null,
                 "taskPlanType":            selectedRows[i].taskPlanType ? selectedRows[i].taskPlanType : null,
+                "header":                  selectedRows[i].header ? selectedRows[i].header : 'F',
                 //"isEditable":            true
             };
             this.dmTaskPlanGridData.push( taskObject );
@@ -1271,6 +1309,7 @@ class DmTaskPlanController extends dmProcessController {
         this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
         this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
         let request = {
+            "appliesToDM":  "T",
             "businessUnit": this.userData.businessUnit
         };
         this.taskPlanTemplates = this.dmTaskPlanService.getTaskPlanTemplate( request )
@@ -1407,7 +1446,9 @@ class DmTaskPlanController extends dmProcessController {
     openPersonApprovalGroupModal(rowIndex) {
         let datagrid = getGridInstance( this.dmTaskPlanGridContainer );
         this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
-        openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+        if (this.gridKey.header != 'T') {
+            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+        }
     }
 
     approvalGroupFindFormGridClickOK(selectedRow) {
@@ -1450,6 +1491,22 @@ class DmTaskPlanController extends dmProcessController {
         }
 
         return isDisabled;
+    }
+
+    openDmTaskCodeFindForm(rowIndex) {
+        let datagrid = getGridInstance( this.dmTaskPlanGridContainer );
+        this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
+        angular.element("#dmTaskCodeQuery").modal('show');
+        openDmTaskCodeFindForm(this, false, "DM");
+    }
+
+    dmTaskCodeFindFormGridClickOK(data) {
+        angular.element("#dmTaskCodeQuery").modal('hide');
+        if (data && data.length > 0) {
+            this.gridKey.taskCode = data[0].taskCode;
+            this.gridKey.taskDesc = data[0].taskDesc;
+            this.gridKey.header = data[0].header;
+        }
     }
 }
 

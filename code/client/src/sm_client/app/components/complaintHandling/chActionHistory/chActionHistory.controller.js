@@ -1,4 +1,4 @@
-// LINT_TAG 6094F4BF07F5D46162672FD72DAB16B77CC75EF89673CE42E88C177B3D161AAC
+// LINT_TAG A6795C3D61597C4D36C2892746F5EAC0AC451081075848C614A05FE53F58710D
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -105,6 +105,7 @@ class ChActionHistoryController extends ComplaintHandlingController {
                 "businessUnit": this.userData.businessUnit
             };
             this.getActionHistoryComments( params );
+            this.getActionHistoryAttachmentSetting(e.data);
         };
 
         gridConfig.stateStoring = initGridStateStoring( self, self.chActionHistoryGridContainer, self.chActionHistoryGenericName );
@@ -125,6 +126,20 @@ class ChActionHistoryController extends ComplaintHandlingController {
                 this.currentActionHistoryComments = data.text;
                 $log.info( 'RESULTS: ', this.currentActionHistoryComments );
             } );
+    }
+
+    getActionHistoryAttachmentSetting(record) {
+        this.commentsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "CH",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       record && record.attachmentGrp ? record.attachmentGrp : 0,
+            "viewingDoc":          false
+        };
     }
 
     drilldownActionBy(index) {

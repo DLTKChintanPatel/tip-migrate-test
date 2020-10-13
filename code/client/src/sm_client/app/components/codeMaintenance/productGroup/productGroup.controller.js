@@ -1,4 +1,4 @@
-// LINT_TAG 4642FB1F71E0757AC74E5E853A4FAC3281B0ECA417AD799FF916ACD22532DF7
+// LINT_TAG FDD78E44C44B0314B280805CED9F3B14005FBE09E3D1CECC346837C1BD0E2B4C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -19,6 +19,7 @@ class ProductGroupController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
+        this.validateUnAuthorizedAccess("MDfrmProductGroup953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

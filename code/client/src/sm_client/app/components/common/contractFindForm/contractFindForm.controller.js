@@ -1,4 +1,4 @@
-// LINT_TAG C7542B0EAFA16EC7FD933E97FB275FD75139245C45C1B69E94E93BCB1BA72E22
+// LINT_TAG 6BA20D40A77748C0561D3ADA4CE7603D78C85B171A08FCBC90499B1CBC90E08C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -20,7 +20,7 @@ class ContractFindFormController {
     }
 
     initialize() {
-        $('#contractQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#contractQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#contractQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#contractQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -145,6 +145,7 @@ class ContractFindFormController {
         let dataGrid = getGridInstance(this.contractListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.contractFindFormGridClickOK(selectedRows);
+        angular.element('#contractQuery').modal('hide');
     }
 
     contractGridClickCancel() {

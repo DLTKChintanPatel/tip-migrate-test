@@ -1,4 +1,4 @@
-// LINT_TAG A48320F84FC78638B472806506177A3F7D0E29F06271F97345E8840EE3AA80CB
+// LINT_TAG 43B00B3598980AAEC3A66A2D3715655EFE7DE39F5ADE4B23499781A425FBA3FC
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -106,7 +106,7 @@ class ReceivingInspectionCriteriaService {
 
         if (dupExits) {
             validation.validated = false;
-            validation.message = "ERROR: The Tool, " + toolNum + ", has already been entered for this criteria " + criteriaRow.critCode + ".";
+            validation.message = "ERROR: The Asset Number, " + toolNum + ", has already been entered for this criteria " + criteriaRow.critCode + ".";
             validation.askToContinue = false;
             validation.toolNumDesc = "";
             deferred.resolve(validation);
@@ -140,7 +140,7 @@ class ReceivingInspectionCriteriaService {
         return count;
     }
 
-    getListGridColumns(lang, riSetup, riRecord, domain) {
+    getListGridColumns(lang, riSetup, riRecord, domain, allowEdit) {
         let self = this;
         let columns = [ {
             "alignment":    'center',
@@ -204,7 +204,8 @@ class ReceivingInspectionCriteriaService {
                         }
                     }
                 }
-            }
+            },
+            "allowEditing": allowEdit
         },
         {
             "alignment":    'center',
@@ -234,7 +235,8 @@ class ReceivingInspectionCriteriaService {
             },
             "editorOptions": {
                 "step": 0
-            }
+            },
+            "allowEditing": allowEdit
         },
         {
             "alignment":    'center',
@@ -249,7 +251,8 @@ class ReceivingInspectionCriteriaService {
             },
             "editorOptions": {
                 "step": 0
-            }
+            },
+            "allowEditing": allowEdit
         },
         {
             "alignment":    'center',
@@ -267,7 +270,8 @@ class ReceivingInspectionCriteriaService {
                         container.css('background-color', 'red');
                     }
                 }
-            }
+            },
+            "allowEditing": allowEdit
         },
         {
             "alignment":    'center',
@@ -281,7 +285,8 @@ class ReceivingInspectionCriteriaService {
                 } else {
                     container[0].innerText = '';
                 }
-            }
+            },
+            "allowEditing": allowEdit
         },
         {
             "alignment":    'center',
@@ -294,14 +299,16 @@ class ReceivingInspectionCriteriaService {
                 } else {
                     container[0].innerText = '';
                 }
-            }
+            },
+            "allowEditing": allowEdit
         },
         {
-            "alignment": 'center',
-            "minWidth":  '100',
-            "dataField": 'serialNum',
-            "visible":   riRecord.isSerialized == 'T' ? true : false,
-            "caption":   lang.SERIAL_NUMBER
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'serialNum',
+            "visible":      riRecord.isSerialized == 'T' ? true : false,
+            "caption":      lang.SERIAL_NUMBER,
+            "allowEditing": allowEdit
         },
         {
             "alignment":    'center',
@@ -337,6 +344,7 @@ class ReceivingInspectionCriteriaService {
                 let cellValue = (data.faiComplete == 'T') ? true : false;
                 return cellValue;
             },
+            "allowEditing": allowEdit
         },
         {
             "alignment":    'center',
@@ -419,10 +427,11 @@ class ReceivingInspectionCriteriaService {
             "cssClass":     'readonly',
         },
         {
-            "alignment": 'center',
-            "minWidth":  '100',
-            "dataField": 'referenceLocation',
-            "caption":   lang.REFERENCE_LOCATION
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'referenceLocation',
+            "caption":      lang.REFERENCE_LOCATION,
+            "allowEditing": allowEdit
         },
         {
             "alignment":    'center',
@@ -466,10 +475,11 @@ class ReceivingInspectionCriteriaService {
             "cssClass":     'readonly',
         },
         {
-            "alignment": 'center',
-            "minWidth":  '100',
-            "dataField": 'piece',
-            "caption":   lang.PIECE,
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'piece',
+            "caption":      lang.PIECE,
+            "allowEditing": allowEdit
         },
         {
             "alignment":    'center',
@@ -511,16 +521,18 @@ class ReceivingInspectionCriteriaService {
             "cssClass":     'readonly',
         },
         {
-            "alignment": 'center',
-            "minWidth":  '100',
-            "dataField": 'actionCode',
-            "caption":   lang.ACTION
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'actionCode',
+            "caption":      lang.ACTION,
+            "allowEditing": allowEdit
         },
         {
-            "alignment": 'center',
-            "minWidth":  '100',
-            "dataField": 'findingCode',
-            "caption":   lang.FINDING
+            "alignment":    'center',
+            "minWidth":     '100',
+            "dataField":    'findingCode',
+            "caption":      lang.FINDING,
+            "allowEditing": allowEdit
         },
         ];
         return columns;

@@ -21,28 +21,28 @@
                 </button>
                 <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedSn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevIP()" ng-click="vm.firstIP()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevIP() || !vm.noSaveCancel()" ng-click="vm.firstIP()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrevIP()" ng-click="vm.prevIP()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrevIP() || !vm.noSaveCancel()" ng-click="vm.prevIP()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNextIP()" ng-click="vm.nextIP()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNextIP() || !vm.noSaveCancel()" ng-click="vm.nextIP()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextIP()" ng-click="vm.lastIP()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextIP() || !vm.noSaveCancel()" ng-click="vm.lastIP()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP()" ng-click="vm.createIPInspect()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP() || !vm.noSaveCancel()" ng-click="vm.createIPInspect()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.ipPwadmin.allowInspDelete != 'T' || vm.domain.lockedByOther" ng-click="vm.deleteRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.ipPwadmin.allowInspDelete != 'T' || vm.domain.lockedByOther || !vm.noSaveCancel()" ng-click="vm.deleteRecord()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIpChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelIpChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-mousedown="vm.cancelIpChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canEditIP() || vm.domain.lockedByOther || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' "
@@ -298,8 +298,16 @@
                 <div class="row">
                     <h5 class="modal-title text-center">{{vm.vari[0].IP_NC_HISTORY}}</h5>
                 </div>
-                <div class="row pull-right">
-                    <button type="button" class="btn-sm btn-primary" ng-click="vm.leaveHistoryModal()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
+                <div ng-if="vm.showLimitedRecord" class="row">
+                    <div class="col-xs-9 col-md-9 col-lg-9">
+                        <label>{{vm.vari[0].OPEN_CLOSED_HISTORY_RECORDS}} </label>
+                    </div>
+                    <div class="col-xs-3 col-md-3 col-lg-3">
+                        <button type="button" class="btn-sm btn-primary pull-right" ng-click="vm.getAllHistory(vm)" data-dismiss="modal" ng-disable="false">{{vm.vari[0].ALL_HISTORY}}</button>
+                    </div>
+                </div>
+                <div ng-if="!vm.showLimitedRecord" style="display: inline-block" class="pull-right">
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.getLimitedHistory(vm)" data-dismiss="modal" ng-disable="false">{{vm.vari[0].LIMIT_HISTORY}}</button>
                 </div>
             </div>
             <div class="modal-body">
@@ -313,6 +321,9 @@
                         <tipgrid gridcontainer="vm.ncGridContainer" gridconfig="vm.ncGridConfig" results="vm.ncGridData" gridcanedit="false"></tipgrid>
                     </div>
                 </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.leaveHistoryModal()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

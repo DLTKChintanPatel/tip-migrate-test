@@ -1,4 +1,4 @@
-// LINT_TAG 37D50B507203F310702323A5E677EE05CE85CD6D89EF99966C406870CE3C2142
+// LINT_TAG C5820EE3D5295FF2F379CFF3741C8C8BCD71BCA114927AF1F77FD29533843BF2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,7 +24,7 @@ class BinLocationFindFormController {
     }
 
     initialize () {
-        $('#binLocationQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#binLocationQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#binLocationQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#binLocationQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -129,6 +129,7 @@ class BinLocationFindFormController {
         let dataGrid = getGridInstance( this.binLocListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.binLocFindFormGridClickOK( selectedRows );
+        angular.element('#binLocationQuery').modal('hide');
     }
 
     customerGridClickCancel () {

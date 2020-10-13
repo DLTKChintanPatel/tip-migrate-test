@@ -66,7 +66,7 @@
                 <button id="saveSFETcDetailFrom" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
-                <button id="cancelSFETcDetailFrom" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange"  ng-click="vm.cancel()">
+                <button id="cancelSFETcDetailFrom" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange"  ng-mousedown="vm.cancel()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button> 
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
@@ -346,7 +346,7 @@
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.saveGridChanges()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].SAVE}}</button>
                     </div>
                     <div>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancel()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].CANCEL}}</button>
                     </div> -->
 
                     <!-- 8/14/2018: ANP: As talked with Badri,  Put this navigation as disable till the BO demo finish. After Demo we need to fix the navigation bar -->
@@ -376,7 +376,7 @@
                         <button class="btn btn-default btn-md" ng-click="vm.cancelGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">
                             <span class="glyphicon glyphicon-remove"></span>
                         </button>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancel()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].CANCEL}}</button>
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].APPLY}}</button>
                     
                         <!-- <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
@@ -745,11 +745,11 @@
                                 <label >{{ vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control required-field" list="partNumberMRUList" ng-disabled="vm.isScreenViewOnly" ng-model="vm.modifyTcRecord.ulPartNumber" ng-blur="vm.getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:33')">
+                                <input class="form-control required-field" list="partNumberMRUList" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" ng-model="vm.modifyTcRecord.ulPartNumber" ng-blur="vm.getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:33')">
                                 <datalist id="partNumberMRUList" ng-disabled="vm.isScreenViewOnly">
                                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                 </datalist>
-                                <span ng-click="vm.openPartNumberFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span ng-click="vm.openPartNumberFindFormModal(true)" ng-if="!vm.isScreenViewOnly && vm.domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -757,7 +757,7 @@
                                 <label >{{ vm.vari[0].OPERATION_CODE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control" id="modifyTcRecord_ulOperation" ng-blur="vm.operationCodeBlurred(false)" ng-model="vm.modifyTcRecord.ulOperation" ng-disabled="vm.isScreenViewOnly" type="text" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:34')"> <span ng-click="vm.openOperationFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control" id="modifyTcRecord_ulOperation" ng-blur="vm.operationCodeBlurred(false)" ng-model="vm.modifyTcRecord.ulOperation" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:34')"> <span ng-click="vm.openOperationFindFormModal(true)" ng-if="!vm.isScreenViewOnly && vm.domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -765,7 +765,7 @@
                                 <label >{{vm.vari[0].CONFIGURATION_COMPLETE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly" ng-model="vm.modifyTcRecord.isConfigComplete" ng-disabled="vm.snUpperLevel.isConfigComplete != 'T'" ng-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_COMPLETE, 'Configuration_Complete', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:35')">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" ng-model="vm.modifyTcRecord.isConfigComplete" ng-disabled="vm.snUpperLevel.isConfigComplete != 'T'" ng-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_COMPLETE, 'Configuration_Complete', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:35')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -773,7 +773,7 @@
                                 <label>{{vm.vari[0].DEVICE_APPROVED}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly" ng-model="vm.modifyTcRecord.deviceApproved" ng-disabled="vm.snUpperLevel.deviceApproved != 'T'"
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" ng-model="vm.modifyTcRecord.deviceApproved" ng-disabled="vm.snUpperLevel.deviceApproved != 'T'"
                                 g-focus="vm.helpModalListener(vm.vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:36')" >
                             </div>
                         </div>
@@ -782,11 +782,11 @@
                                 <label >{{ vm.vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control uppercase" list="workOrderMRUListMK" ng-model="vm.modifyTcRecord.workOrder" ng-disabled="vm.isScreenViewOnly" ng-blur="vm.getWorkOrder(true)" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:37')">
+                                <input class="form-control uppercase" list="workOrderMRUListMK" ng-model="vm.modifyTcRecord.workOrder" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" ng-blur="vm.getWorkOrder(true)" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:37')">
                                 <datalist id="workOrderMRUListMK" ng-disabled="vm.isScreenViewOnly">
                                     <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                                 </datalist>
-                                <span ng-click="vm.openWorkOrderFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span ng-click="vm.openWorkOrderFindFormModal(true)" ng-if="!vm.isScreenViewOnly  && vm.domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">
@@ -797,7 +797,7 @@
                                     <label >{{ vm.vari[0].LOT_CODE}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <input class="form-control" ng-model="vm.modifyTcRecord.ulLotCode" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:38')">
+                                    <input class="form-control" ng-model="vm.modifyTcRecord.ulLotCode" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:38')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -805,7 +805,7 @@
                                     <label >{{ vm.vari[0].DATE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulDateCode" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:39')">
+                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulDateCode" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:39')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -813,7 +813,7 @@
                                     <label >{{ vm.vari[0].HEAT_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulHeatCode" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:40')">
+                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulHeatCode" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:40')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -821,7 +821,7 @@
                                     <label >{{ vm.vari[0].TRACE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulTraceCode" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:41')">
+                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulTraceCode" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:41')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -829,7 +829,7 @@
                                     <label >{{ vm.vari[0].RECEIVER_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulReceiverNumber" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:42')"><span ng-click="vm.openReceiverFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulReceiverNumber" ng-disabled="vm.isScreenViewOnly || vm.domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:42')"><span ng-click="vm.openReceiverFindFormModal(true)" ng-if="!vm.isScreenViewOnly && vm.domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <hr style="margin-bottom: 2px">
@@ -1047,7 +1047,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelBomPartRevModal()"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-mousedown="vm.cancelBomPartRevModal()"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.okBomPartRevModal()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>

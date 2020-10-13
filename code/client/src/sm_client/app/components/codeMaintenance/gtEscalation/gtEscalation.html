@@ -1,20 +1,23 @@
 <div class="white-bk">
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vm.vari[0].ESCALATION}}</h4>
+        </div>
+        <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst() || vm.domain.disabledNavigationBar || vm.domain.screenIsViewOnly"
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst() || vm.domain.disabledNavigationBar"
                     ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev() || vm.domain.disabledNavigationBar || vm.domain.screenIsViewOnly"
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev() || vm.domain.disabledNavigationBar"
                     ng-click="vm.prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext() || vm.domain.disabledNavigationBar || vm.domain.screenIsViewOnly"
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext() || vm.domain.disabledNavigationBar"
                     ng-click="vm.nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast() || vm.domain.disabledNavigationBar || vm.domain.screenIsViewOnly"
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast() || vm.domain.disabledNavigationBar"
                     ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
@@ -47,9 +50,9 @@
                     </a>
                 </li>
                 <li id="locationCoderel" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_2" ng-attr-title="{{vm.vari[0].RESULT}}" class="inner_tab wrap-lablel" ui-sref="app.gtescalation.gtescalationform"
+                    <a id="tab_2" ng-attr-title="{{vm.vari[0].RESULT}}" class="inner_tab wrap-lablel" ui-sref="app.gtescalation.gtescalationresult"
                         aria-controls="" role="tab">
-                        {{vm.vari[0].FORM}}
+                        {{vm.vari[0].RESULT}}
                     </a>
                 </li>
             </ul>

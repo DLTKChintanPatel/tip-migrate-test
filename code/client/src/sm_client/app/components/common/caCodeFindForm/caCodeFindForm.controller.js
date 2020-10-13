@@ -1,4 +1,4 @@
-// LINT_TAG C5938AD9651B58C331F5B7F92857DFB8657952615EB4AABFEB4690716DF45114
+// LINT_TAG 6AE21E427E5ECD76D13E1496983BCE2379353C82DB4189B02D98C3456EACDFDC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -53,7 +53,7 @@ class CaCodeFindFormController {
     }
 
     initialize() {
-        $('#caCodeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#caCodeQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#caCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#caCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -194,6 +194,7 @@ class CaCodeFindFormController {
         } else {
             parentScope.caCodeFindFormGridClickOK(rows[0]);
         }
+        angular.element('#caCodeQuery').modal('hide');
     }
 
     caCodeGridClickCancel() {

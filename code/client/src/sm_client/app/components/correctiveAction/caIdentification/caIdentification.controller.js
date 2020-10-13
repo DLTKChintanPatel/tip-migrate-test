@@ -1,4 +1,4 @@
-// LINT_TAG CA2DEC3C75D00878A0723840847DC11144851D62CBED2C7D0048A5E89D5D98B1
+// LINT_TAG C29F1F40AE3D5CFD6F0BACBFB6AF8D13510F0BAA28E13EAE181409B1D875245F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1231,9 +1231,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                      "fracasIdentifier",
@@ -1513,6 +1513,7 @@ class CaIdentificationController extends CorrectiveActionController {
         } else if (this.caRecord) {
             this.caRecord.releaseNum = null;
         }
+        this.dataModified();
     }
 
     onSupplierChange() {
@@ -1871,7 +1872,13 @@ class CaIdentificationController extends CorrectiveActionController {
                 if (element.isCustomElement) {
                     this.warningMessage = this.warningMessage.replace("%1%", element.label);
                 } else {
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                    if (element.id == 'customerDueDate') {
+                        this.warningMessage = this.getVariMessage("CUSTOMER_DUE_DATE_IS_REQUIRED");
+                    } else if (element.id == 'dateSubmitToCust') {
+                        this.warningMessage = this.getVariMessage("DATE_SUBMITTED_TO_CUSTOMER_IS_REQUIRED");
+                    } else {
+                        this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                    }
                 }
                 this.focusId = element.id;
             }
@@ -1977,8 +1984,14 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.savedDataWarningMsgs.length) {
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
-            this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]);
+            if (key == 'customerDueDate') {
+                this.warningMessage = this.getVariMessage("CUSTOMER_DUE_DATE_HAS_NOT_BEEN_ENTERED_DO_YOU_WISH_TO_CONTINUE");
+            } else if (key == 'dateSubmitToCust') {
+                this.warningMessage = this.getVariMessage("DATE_SUBMITTED_TO_CUSTOMER_HAS_NOT_BEEN_ENTERED_DO_YOU_WISH_TO_CONTINUE");
+            } else {
+                this.warningMessage = this.vari[0].YES_NO_VARIABLE;
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]);
+            }
             angular.element('#warningMessYesNoCaIdent').modal('show');
             return false;
         } else {
@@ -2021,8 +2034,14 @@ class CaIdentificationController extends CorrectiveActionController {
                 if (errors[key] == 'V' || errors[key] == 'N') {
                     self.validData = false;
                     self.lookUpUIElementById[key].drawRedBorder = true;
-                    str = self.vari[0].ENTER_VALID_VARIABLE;
-                    errorMsg += str.replace("%1%", self.vari[0][self.lookUpUIElementById[key].displayLabelID]) + '\n';
+                    if (key == 'customerDueDate') {
+                        errorMsg += this.getVariMessage("CUSTOMER_DUE_DATE_IS_REQUIRED") + '\n';
+                    } else if (key == 'dateSubmitToCust') {
+                        errorMsg += this.getVariMessage("DATE_SUBMITTED_TO_CUSTOMER_IS_REQUIRED") + '\n';
+                    } else {
+                        str = self.vari[0].ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", self.vari[0][self.lookUpUIElementById[key].displayLabelID]) + '\n';
+                    }
                     if (self.focusId == "") {
                         self.focusId = key;
                     }
@@ -2136,6 +2155,10 @@ class CaIdentificationController extends CorrectiveActionController {
                     if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
                     }
+
+                    if (!this.canEditThisRecord(this.caRecord)) {
+                        this.setScreenViewOnly();
+                    }
                 }
                 this.enableDisableFields();
                 if (this.caRecord && this.caRecord.casn > 0) {
@@ -2244,9 +2267,9 @@ class CaIdentificationController extends CorrectiveActionController {
             // });
             this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F", this.caType.editAssocPartsWoReverse);
             this.setElementState("customerCanumber", "F", this.caType.custCaNumberValidate, (this.caType.requireCanumber == "P") ? "T" : "F");
-            this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);
+            this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate == "P" ? "V" : this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);
             this.setElementState("customerNumber", !this.userData.restrictCustomer ? this.caType.lockCustomerNumber : "T", this.caType.customerNumberValidate, "F");
-            this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, 'F', this.caType.editDateSubCustWoReverse);
+            this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, 'F', this.caType.editDateSubCustWoReverse);
             this.setElementState("fracasIdentifier", "F'", this.caType.validateFracasIdentifier, "F", this.caType.editFracasWoReverse);
             this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
             this.setElementState("mfgPartNumber", "F", this.caType.manPartNumValidate, "F");
@@ -2295,8 +2318,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F", "F");
                 this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F", "F");
                 this.setElementState("caPriority", "F", this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F", "F");
-                this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F", "F");
-                this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, "F", "F");
+                this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate == "P" ? "V" : this.caType.custDueDateValidate, "F", "F");
+                this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, "F", "F");
                 this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F", "F");
             }
         }

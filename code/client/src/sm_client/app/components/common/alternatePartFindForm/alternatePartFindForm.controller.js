@@ -1,4 +1,4 @@
-// LINT_TAG 64196457236F9DBC5266DABB62B766E4304E75731684E1ADF72140675288A0AC
+// LINT_TAG D4EEFB9BDBA59C0DF7D24BBC17DF6C8FD4AC66602C37B08E090DC86F882A27A1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -23,7 +23,7 @@ class AlternatePartFindFormController {
         this.$compile = $compile;
         ffo = this;
 
-        $('#alternatePartQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#alternatePartQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#alternatePartQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#alternatePartQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -290,6 +290,7 @@ class AlternatePartFindFormController {
 
     alternatePartGridClickOK() {
         parentScope.alternatePartGridClickOK(this.alternatePartRowData);
+        angular.element('#alternatePartQuery').modal('hide');
     }
 
     alternatePartGridClickCancel() {

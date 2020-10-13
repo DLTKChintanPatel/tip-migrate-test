@@ -1,4 +1,4 @@
-// LINT_TAG 223FBE598D06C38837A635ADDD4CAD4907DFF9382A5D10B2D6E01E9A1E1291E5
+// LINT_TAG 9E7DE3149F8AFBE0E7E5D359D8E7E2466972576B0A16241ABEF0D0ED9B7B1B10
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -23,7 +23,7 @@ class CriteriaClassCodeFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         childScope = this;
-        $('#criteriaClassQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#criteriaClassQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#criteriaClassQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#criteriaClassQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -184,6 +184,7 @@ class CriteriaClassCodeFindFormController {
         let dataGrid = getGridInstance(this.findCriteriaClassListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.criteriaClassCodeFindFormGridClickOK(selectedRows);
+        angular.element('#criteriaClassQuery').modal('hide');
     }
 
     criteriaClassGridClickCancel() {

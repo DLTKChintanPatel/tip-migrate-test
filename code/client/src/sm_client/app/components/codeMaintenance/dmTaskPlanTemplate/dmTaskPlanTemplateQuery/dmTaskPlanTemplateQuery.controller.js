@@ -1,4 +1,4 @@
-// LINT_TAG F4CACE28540D82B50AD6A949B68D2B2C3A944E3D26ECDED391C77AF7BFB26A51
+// LINT_TAG A819CB2B93B435EB801F429888B96D07F4EC94F123029779614A4F94E76A7D3F
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -24,27 +24,25 @@ class dmTaskPlanTemplateQueryController extends dmTaskPlanTemplateController {
                 self.springlogout();
             }
         });
-        if (!$state.previousState.name.includes("app.dmtaskplantemplate")) {
-            this.domain.clear();
-        }
     }
 
     queryTemplateName() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            rstatus: this.domain.active === true ? "A":"I",
-            templateName: this.domain.queryData.templateName,
-            templateDesc: this.domain.queryData.templateDesc,
-            appliesToDM: this.domain.queryData.appliesToDM == false ? 'F' : (this.domain.queryData.appliesToDM == true ? 'T' : null)
-        }
+            "businessUnit": this.userData.businessUnit,
+            "rstatus":      this.domain.active === true ? "A" : "I",
+            "templateName": this.domain.queryData.templateName,
+            "templateDesc": this.domain.queryData.templateDesc,
+            "appliesToDM":  this.domain.queryData.appliesToDM == false ? 'F' : (this.domain.queryData.appliesToDM == true ? 'T' : null),
+            "appliesToAPQ": this.domain.queryData.appliesToAPQ == false ? 'F' : (this.domain.queryData.appliesToAPQ == true ? 'T' : null)
+        };
         this.dataService.getGTaskPlanTemplateUpperList(params)
             .then(data => {
                 if (data.data.message) {
                     this.showWarningMessage(data.data.message);
-                }
-                else {
+                } else {
                     let modifiedData = data.data.gtaskPlanTemplateUpper.map(row => {
                         row.appliesToDM = row.appliesToDM == 'T' ? true : false;
+                        row.appliesToAPQ = row.appliesToAPQ == 'T' ? true : false;
                         return row;
                     });
                     this.domain.originalGridData = modifiedData;
@@ -56,12 +54,13 @@ class dmTaskPlanTemplateQueryController extends dmTaskPlanTemplateController {
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.dmtaskplantemplate.dmtaskplantemplatelist'); 
+    navigateToListTab() {
+        this.$state.go('app.dmtaskplantemplate.dmtaskplantemplatelist');
     }
 
-    clearTemplateName(){
+    clearTemplateName() {
         this.domain.queryData = {};
+        this.setDefaultFieldValues();
     }
 }
 

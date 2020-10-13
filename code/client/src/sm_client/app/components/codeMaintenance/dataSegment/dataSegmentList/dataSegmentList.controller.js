@@ -1,4 +1,4 @@
-// LINT_TAG D18DE2185E7D7FF8AC92B5507FEAC2D199013CE8296AFA1C7B14010C7F1BFBF7
+// LINT_TAG 76F3FC178D1ACA24C74075D76B011249941AE7B284E6B27983BFC9A25B4C34F5
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class DataSegmentListController extends DataSegmentController {
-    constructor(dataSegmentListService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice) {
-        super('dataSegmentList', dataService, datasegmentdomain, dataSegmentListService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(dataSegmentListService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice, messageDialogBoxService) {
+        super('dataSegmentList', dataService, datasegmentdomain, dataSegmentListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $location);
         super.activate();
         this.parentScope = $scope.$parent.$parent.vm;
         this.dataSegmentListService = dataSegmentListService;
@@ -35,6 +35,7 @@ class DataSegmentListController extends DataSegmentController {
         $scope.$on('CREATE_SEGMENT', function (event, arg) {
             self1.$state.go("app.datasegment.datasegmentdetail", { 'initNew': true });
         });
+
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.dataSegmentGridData,
             "paginate": false
