@@ -1,4 +1,4 @@
-// LINT_TAG ADE4D7B4348E46A320551864E5B611AB03DAD302B1C10440D11517BEE1E48DC2
+// LINT_TAG 5F20716F299F0F105CC416FD774D681C45783E4EC8A4A8487A0197C9DFEB12E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -108,8 +108,8 @@ class TransferController extends ComponentController {
     doTransfer() {
         $log.info("doTransfer");
         angular.element('#successForce').modal('hide');
-       
-        if (window.localStorage.getItem('responsibleForAppr')) {            
+
+        if (window.localStorage.getItem('responsibleForAppr')) {
             let deferred = this.$q.defer();
             let params = {
                 "loginid":            localStorage.getItem('loginId'),
@@ -118,27 +118,31 @@ class TransferController extends ComponentController {
                 "userChanged":        localStorage.getItem('userChanged'),
                 "responsibleForAppr": localStorage.getItem("responsibleForAppr"),
                 "moduleName":         localStorage.getItem("moduleName"),
-                "moduleSn":           localStorage.getItem('moduleSn')            
+                "moduleSn":           localStorage.getItem('moduleSn')
             };
-            console.log("before validate approved group");            
-            this.dataService.validateApprovedGrp(params)             
+            console.log("before validate approved group");
+            this.dataService.validateApprovedGrp(params)
                 .then(data => {
                     if ( data.data.isValid === false) {
                         this.warningMessage = "You are not authorized to approve this line item";
                         angular.element( '#warningMessAppr' ).modal( 'show' );
-                        deferred.reject();                   
+                        deferred.reject();
                     } else {
                         if ( data.data.isValid === true ) {
                             console.log("inside callback before state.go of validate approved group");
-                            $log.info('validategroup return values',data);
+                            $log.info('validategroup return values', data);
                             console.log("inside callback after state.go of validate approved group");
                             //alert('Admin as approver');
-                            this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + data.data.loginId + " ?";
-                            angular.element( '#markAsApproval' ).modal( 'show' );                              
+                            if (window.localStorage.getItem("approvalStatus") == "ACC") {
+                                this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + data.data.loginId + " ?";
+                            } else if (window.localStorage.getItem("approvalStatus") == "REJ") {
+                                this.markAsApprovalMsg = "Do you want to mark as 'Reject' the line assigned to " + data.data.loginId + " ?";
+                            }
+
+                            angular.element( '#markAsApproval' ).modal( 'show' );
                             deferred.resolve();
                         }
                     }
-                    
                 });
             console.log("after validate approved group");
             return deferred.promise();
@@ -367,21 +371,31 @@ class TransferController extends ComponentController {
     }
 
     markAsApprove() {
+        switch (window.localStorage.getItem("moduleName")) {
+            case "NC":
+                this.ncUpdateAppr();
+                break;
+            default:
+                break;
+        }
+    }
+
+    ncUpdateAppr() {
         let params = {
             "ncsn":           localStorage.getItem('moduleSn'),
-            "ncType":         localStorage.getItem('ncType'),            
+            "ncType":         localStorage.getItem('ncType'),
             "businessUnit":   localStorage.getItem('businessUnit'),
             "groupId":        localStorage.getItem('groupId'),
             "ncWhoResp":      localStorage.getItem('responsibleForAppr'),
-            "approvalStatus": "ACC",
+            "approvalStatus": localStorage.getItem("approvalStatus"),
             "ncApprPk":       localStorage.getItem("ncApprPk"),
-            "asmntOrder":     localStorage.getItem('asmntOrder'),            
+            "asmntOrder":     localStorage.getItem('asmntOrder'),
             "revision":       localStorage.getItem('revision'),
             "markNoNaAppr":   localStorage.getItem('markNoNaAppr'),
-            "apprGroup":      localStorage.getItem('apprGroup')            
-            
+            "apprGroup":      localStorage.getItem('apprGroup')
+
         };
-        this.dataService.createOrUpdateNcApproval( params )
+        this.dataService.createOrUpdateNcApproval(params)
             .then( data => {
                 let message = data.data.message;
                 if (message ) {
@@ -390,30 +404,33 @@ class TransferController extends ComponentController {
                     } else {
                         this.warningMessage = this.vari[0][message];
                     }
-                    angular.element( '#warningMessAppr' ).modal( 'show' );                   
+                    angular.element( '#warningMessAppr' ).modal( 'show' );
                 } else {
-                    this.successMessage = "You have successfully approved the requested line item";
+                    if (window.localStorage.getItem("approvalStatus") == "ACC") {
+                        this.successMessage = "You have successfully approved the requested line item";
+                    } else if (window.localStorage.getItem("approvalStatus") == "REJ") {
+                        this.successMessage = "You have successfully rejected the requested line item";
+                    }
                     angular.element( '#successMessAppr' ).modal( 'show' );
                     this.ncData.ncRecord = data.ncRecord;
                     this.updateWithNcRecord( this.ncData.ncRecord );
-                    super.unlockNc(this.ncRecord.ncsn);      
+                    super.unlockNc(this.ncRecord.ncsn);
                     window.localStorage.removeItem('moduleSn');
                     window.localStorage.removeItem('ncType');
-                    window.localStorage.removeItem('businessUnit');                                        
+                    window.localStorage.removeItem('businessUnit');
                     window.localStorage.removeItem('groupId');
                     window.localStorage.removeItem('responsibleForAppr');
                     window.localStorage.removeItem('ncApprPk');
                     window.localStorage.removeItem('asmntOrder');
                     window.localStorage.removeItem('revision');
                     window.localStorage.removeItem('markNoNaAppr');
-                    window.localStorage.removeItem('apprGroup');   
+                    window.localStorage.removeItem('apprGroup');
                     this.$timeout(() => {
                         window.close();
                     }, 2000);
                 // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                 }
-            });  
-        
+            });
     }
 
     donePassword() {
