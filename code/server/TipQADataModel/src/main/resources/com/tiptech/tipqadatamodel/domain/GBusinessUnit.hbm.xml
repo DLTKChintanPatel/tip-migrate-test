@@ -116,8 +116,8 @@
         </property>
         <property name="printCsvLblFile" type="string">
             <column length="1" name="PRINT_CSV_LBL_FILE" not-null="true">
-                <comment>All file instead of a label: When checked, all generate a comma separated value (CSV) file instead of trying to print directly to a specified
-                    printer.</comment>
+                <comment>All file instead of a label: When "C", all generate a comma separated value (CSV) file, when "P", print directly to a specified
+                    printer, when "D", save record in the database.</comment>
             </column>
         </property>
         <property name="activateProjAccs" type="string">
@@ -688,7 +688,11 @@
                 <comment>Controls the DIT Destroyed functionality during Receiver Completion</comment>
             </column>
         </property>
-
+        <property name="purgeDbRecordsOlderThan" type="java.lang.Long">
+            <column name="PURGE_DB_RECORDS_OLDER_THAN" precision="10" scale="0" not-null="true">
+                <comment>Purge db records older than days specified in this field</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

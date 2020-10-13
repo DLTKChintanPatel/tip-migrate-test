@@ -1,4 +1,4 @@
-// LINT_TAG DB027A705F78A60598B081D65D2172B9B78E994C062079D567A75911204DA940
+// LINT_TAG A4A751EA0C60710EF5B095EA777788B9301D564A94B3F534B9281A1343CC0691
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
-import java.util.List;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
@@ -41,10 +40,6 @@ import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
-import com.tiptech.tipqadatamodel.domain.TmWorkShift;
-import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
-import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
-
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -55,33 +50,49 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
+import com.tiptech.tipqadatamodel.domain.TmWorkShift;
+import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
+import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdResponseDTO;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqaservices.dto.SaveLoginIdRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveLoginIdResponseDTO;
-import static java.util.Objects.isNull;
+import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
-import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
-import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryRespObj;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MotdLastReadRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
+import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
+import com.tiptech.tipqadatamodel.util.AcGtAccessCompare;
+import com.tiptech.tipqadatamodel.util.AcModuleSortModuleMenuGt;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqaservices.domain.AcIdAssociationAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AllBusinessUnitResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.CopyMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdProjectAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdExportLicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessAllBusinessUnitsResponseDTO;
@@ -89,58 +100,46 @@ import com.tiptech.tipqaservices.dto.LoginIdProjectAccessHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdProjectAccessSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListRequestDTO;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.LoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessAllBusinessUnitsResponseDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessHistoryResponseDTO;
-import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
-import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
-import com.tiptech.tipqaservices.dto.AcIdsBumAuditResponseDTO;
-import com.tiptech.tipqaservices.dto.AllBusinessUnitResponseDTO;
-import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.MotdLastReadRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
-import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
-import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
-import com.tiptech.tipqadatamodel.util.AcModuleSortModuleMenuGt;
-import com.tiptech.tipqadatamodel.util.AcGtAccessCompare;
-import com.tiptech.tipqaservices.domain.AcIdAssociationAuditResponseDTO;
-import com.tiptech.tipqaservices.dto.CopyMenuItemAccessRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveLoginIdRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveLoginIdResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdLastReadDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
-import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.inject.Singleton;
 import java.lang.reflect.Constructor;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.stereotype.Service;
+import java.util.List;
 
-import javax.inject.Singleton;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
-import org.springframework.beans.BeanUtils;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.annotation.Transactional;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Service(value = "AccessControlService")
 @Singleton
@@ -1179,7 +1178,8 @@ public class AccessControlService {
                 request.getAppliesToDmv(),
                 request.getAppliesToSpr(),
                 request.getAppliesToSfe(),
-                request.getDmvUnrestricted()
+                request.getDmvUnrestricted(),
+                request.getAppliesToApq()
                 ));
         return response;
     }

@@ -12,6 +12,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o200930c';
   res := update_begin_step(filename, '10.0.0.15');
@@ -26,14 +28,29 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table G_DASHBOARD_USER_WEB add CHART_ORDER number(10, 0)';
+	  BEGIN
+      Execute Immediate
+	    'alter table G_DASHBOARD_USER_WEB add CHART_ORDER number(10, 0)';
+      EXCEPTION
+        WHEN column_exists THEN
+            NULL;
+        END;
 	  
-	  Execute Immediate
-	  'alter table G_DASHBOARD_CHART add X_LABEL varchar2(80 char) default ''Time''';
+	  BEGIN
+      Execute Immediate
+	    'alter table G_DASHBOARD_CHART add X_LABEL varchar2(80 char) default ''Time''';
+      EXCEPTION
+        WHEN column_exists THEN
+            NULL;
+        END;
 	  
-	  Execute Immediate
-	  'alter table G_DASHBOARD_CHART add Y_LABEL varchar2(80 char) default ''Value''';
+	  BEGIN
+      Execute Immediate
+	    'alter table G_DASHBOARD_CHART add Y_LABEL varchar2(80 char) default ''Value''';
+      EXCEPTION
+        WHEN column_exists THEN
+            NULL;
+        END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -1,8 +1,8 @@
-// LINT_TAG 3566DD5F56D0AF8CB31FAE5E029DE19F3B051612E9FBE55D9EA4E4E484632ADF
+// LINT_TAG 6631366276F918277EE4D03C98FB977F030BED4F24F25F899A97795B7201944E
 
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
+import com.tiptech.tipqadatamodel.domain.CaLinkedDocumentsRequestDTO;
 
 /**
  *
@@ -10,14 +10,14 @@ import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
  */
 public class CaLinkedDocumentUpdateRequestDTO extends BaseRequestDTO{
     
-    private CaLinkedDocuments linkedDocument;
+    private CaLinkedDocumentsRequestDTO linkedDocument;
     private String businessUnit;
 
-    public CaLinkedDocuments getLinkedDocument() {
+    public CaLinkedDocumentsRequestDTO getLinkedDocument() {
         return linkedDocument;
     }
 
-    public void setLinkedDocument(CaLinkedDocuments linkedDocument) {
+    public void setLinkedDocument(CaLinkedDocumentsRequestDTO linkedDocument) {
         this.linkedDocument = linkedDocument;
     }
 

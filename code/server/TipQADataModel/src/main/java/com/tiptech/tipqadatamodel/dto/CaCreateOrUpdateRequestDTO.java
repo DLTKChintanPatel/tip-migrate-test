@@ -1,4 +1,4 @@
-// LINT_TAG 122715B43F55C9242B3612DE64BFF8B4C2F786191ED396BD359F38FDB580C5E0
+// LINT_TAG B4CB74AA7199D8CAC86A97B09C83246BC74EEC752234FA0D1343CCC69016FA17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
+import com.tiptech.tipqadatamodel.domain.CaLinkedDocumentsRequestDTO;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import java.util.List;
 
@@ -28,7 +28,7 @@ public class CaCreateOrUpdateRequestDTO {
     private String effectivenessText;
     private String dateExtendedComments;
     private String modLinkNum;
-    private List<CaLinkedDocuments> initialLinkedDocuments;
+    private List<CaLinkedDocumentsRequestDTO> initialLinkedDocuments;
 
     public CaCreateOrUpdateRequestDTO(String loginId, boolean isCaCreating, boolean isCaUpdating, boolean isCaDeleting, boolean userAcceptedAllWarnings, String businessUnit, Correct correct) {
         this.loginId = loginId;
@@ -142,11 +142,11 @@ public class CaCreateOrUpdateRequestDTO {
         this.dateExtendedComments = dateExtendedComments;
     }
 
-    public List<CaLinkedDocuments> getInitialLinkedDocuments() {
+    public List<CaLinkedDocumentsRequestDTO> getInitialLinkedDocuments() {
         return initialLinkedDocuments;
     }
 
-    public void setInitialLinkedDocuments(List<CaLinkedDocuments> initialLinkedDocuments) {
+    public void setInitialLinkedDocuments(List<CaLinkedDocumentsRequestDTO> initialLinkedDocuments) {
         this.initialLinkedDocuments = initialLinkedDocuments;
     }
 

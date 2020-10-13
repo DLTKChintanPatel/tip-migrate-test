@@ -95,6 +95,11 @@
     <property name="lastSfeMotdSn" type="java.lang.Long">
       <column name="LAST_SFE_MOTD_SN" precision="10" scale="0"/>
     </property>
+    <property name="lastApqMotdSn" type="java.lang.Long">
+      <column name="LAST_APQ_MOTD_SN" precision="10" scale="0">
+        <comment>The last MOTD message that the user has read for Module APQ.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

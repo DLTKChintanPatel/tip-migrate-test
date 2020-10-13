@@ -1,4 +1,4 @@
-// LINT_TAG A8E385C9D2C5C688151BE3431331F4C19674B509490B203DDB0F924259326227
+// LINT_TAG 87BB07809E2A349FAA8C68E13C6D321B38CD0441F1D14D658ACC6096683702E5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1827,94 +1827,100 @@ public class AccessControlDAO extends BaseDAO {
             String appliesToDmv,
             String appliesToSpr,
             String appliesToSfe,
-            String dmvUnrestricted
+            String dmvUnrestricted,
+            String appliesToApq
             ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GMotd.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        Criteria cr = session.createCriteria(GMotd.class, "GMotd");
+        cr.createAlias("GMotd.gMotdExt", "gMotdExt");
+        cr.add(Restrictions.eq("GMotd.businessUnit", businessUnit));
 
         if (!isNullorEmpty(motdTitle)) {
-            cr.add(Restrictions.like("motdTitle", motdTitle));
+            cr.add(Restrictions.like("GMotd.motdTitle", motdTitle));
         }
 
         if (expireDateFrom != null) {
-            cr.add(Restrictions.ge("expireDate", expireDateFrom));
+            cr.add(Restrictions.ge("GMotd.expireDate", expireDateFrom));
         }
         
         if (expireDateTo != null) {
-            cr.add(Restrictions.lt("expireDate", expireDateTo));
+            cr.add(Restrictions.lt("GMotd.expireDate", expireDateTo));
         }
         
         if (!isNullorEmpty(appliesToAc)) {
-            cr.add(Restrictions.eq("appliesToAc", appliesToAc));
+            cr.add(Restrictions.eq("GMotd.appliesToAc", appliesToAc));
         }
         
         if (!isNullorEmpty(readEveryLogin)) {
-            cr.add(Restrictions.eq("readEveryLogin", readEveryLogin));
+            cr.add(Restrictions.eq("GMotd.readEveryLogin", readEveryLogin));
         }
 
         if (!isNullorEmpty(appliesToCa)) {
-            cr.add(Restrictions.eq("appliesToCa", appliesToCa));
+            cr.add(Restrictions.eq("GMotd.appliesToCa", appliesToCa));
         }
 
         if (!isNullorEmpty(appliesToGt)) {
-            cr.add(Restrictions.eq("appliesToGt", appliesToGt));
+            cr.add(Restrictions.eq("GMotd.appliesToGt", appliesToGt));
         }
 
         if (!isNullorEmpty(appliesToIp)) {
-            cr.add(Restrictions.eq("appliesToIp", appliesToIp));
+            cr.add(Restrictions.eq("GMotd.appliesToIp", appliesToIp));
         }
 
         if (!isNullorEmpty(appliesToNc)) {
-            cr.add(Restrictions.eq("appliesToNc", appliesToNc));
+            cr.add(Restrictions.eq("GMotd.appliesToNc", appliesToNc));
         }
 
         if (!isNullorEmpty(appliesToRi)) {
-            cr.add(Restrictions.eq("appliesToRi", appliesToRi));
+            cr.add(Restrictions.eq("GMotd.appliesToRi", appliesToRi));
         }
 
         if (!isNullorEmpty(appliesToSn)) {
-            cr.add(Restrictions.eq("appliesToSn", appliesToSn));
+            cr.add(Restrictions.eq("GMotd.appliesToSn", appliesToSn));
         }
 
         if (!isNullorEmpty(appliesToSpc)) {
-            cr.add(Restrictions.eq("appliesToSpc", appliesToSpc));
+            cr.add(Restrictions.eq("GMotd.appliesToSpc", appliesToSpc));
         }
 
         if (!isNullorEmpty(appliesToSr)) {
-            cr.add(Restrictions.eq("appliesToSr", appliesToSr));
+            cr.add(Restrictions.eq("GMotd.appliesToSr", appliesToSr));
         }
 
         if (!isNullorEmpty(appliesToAm)) {
-            cr.add(Restrictions.eq("appliesToAm", appliesToAm));
+            cr.add(Restrictions.eq("GMotd.appliesToAm", appliesToAm));
         }
 
         if (!isNullorEmpty(appliesToCh)) {
-            cr.add(Restrictions.eq("appliesToCh", appliesToCh));
+            cr.add(Restrictions.eq("GMotd.appliesToCh", appliesToCh));
         }
 
         if (!isNullorEmpty(appliesToTm)) {
-            cr.add(Restrictions.eq("appliesToTm", appliesToTm));
+            cr.add(Restrictions.eq("GMotd.appliesToTm", appliesToTm));
         }
 
         if (!isNullorEmpty(appliesToDm)) {
-            cr.add(Restrictions.eq("appliesToDm", appliesToDm));
+            cr.add(Restrictions.eq("GMotd.appliesToDm", appliesToDm));
         }
 
         if (!isNullorEmpty(appliesToDmv)) {
-            cr.add(Restrictions.eq("appliesToDmv", appliesToDmv));
+            cr.add(Restrictions.eq("GMotd.appliesToDmv", appliesToDmv));
         }
 
         if (!isNullorEmpty(appliesToSpr)) {
-            cr.add(Restrictions.eq("appliesToSpr", appliesToSpr));
+            cr.add(Restrictions.eq("GMotd.appliesToSpr", appliesToSpr));
         }
 
         if (!isNullorEmpty(appliesToSfe)) {
-            cr.add(Restrictions.eq("appliesToSfe", appliesToSfe));
+            cr.add(Restrictions.eq("GMotd.appliesToSfe", appliesToSfe));
         }
 
         if (!isNullorEmpty(dmvUnrestricted)) {
-            cr.add(Restrictions.eq("dmvUnrestricted", dmvUnrestricted));
+            cr.add(Restrictions.eq("GMotd.dmvUnrestricted", dmvUnrestricted));
+        }
+
+        if (!isNullorEmpty(appliesToApq)) {
+            cr.add(Restrictions.eq("gMotdExt.appliesToApq", appliesToApq));
         }
 
         List<GMotd> response = cr.list();
@@ -1939,6 +1945,11 @@ public class AccessControlDAO extends BaseDAO {
         if(motd.getMotdSn() == 0){
             zNextId = getNext("G_MOTD", motd.getBusinessUnit(), "MOTD_SN");
             motd.setMotdSn(zNextId.getNextId());
+        }
+        if(!isDelete) {
+            motd.getgMotdExt().setBusinessUnit(motd.getBusinessUnit());
+            motd.getgMotdExt().setMotdSn(motd.getMotdSn());
+            motd.getgMotdExt().setgMotd(motd);
         }
         //boolean isSuccess = false;
         try{
@@ -2053,6 +2064,10 @@ public class AccessControlDAO extends BaseDAO {
                 moduleParam = "appliesToSfe";
                 lastModuleReadParam = "lastSfeMotdSn";
                 break;
+            case "APQ":
+                moduleParam = "appliesToApq";
+                lastModuleReadParam = "lastApqMotdSn";
+                break;
             default:
                 moduleParam = null;
                 lastModuleReadParam = null;
@@ -2116,6 +2131,9 @@ public class AccessControlDAO extends BaseDAO {
                         break;
                     case "SFE":
                         topSN = motdLastRead.getLastSfeMotdSn();
+                        break;
+                    case "APQ":
+                        topSN = motdLastRead.getLastApqMotdSn();
                         break;
                     default:
                         break;

@@ -1,4 +1,4 @@
-// LINT_TAG 5CE2773008F2E5C81C7BB7AB82C3937B3F11F972EBD01A3DFD41F526A7FBDC3C
+// LINT_TAG D43A47B18A43C844AF56CF6D515CEA0A69432BB1917D608F058B701AD1A07527
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -42,6 +43,7 @@ public class GMotd  extends DomainBase {
      private String dmvUnrestricted;
      private String appliesToSpr;
      private String appliesToSfe;
+     GMotdExt gMotdExt;
      
      private String motdCommentText;
      private boolean commentsUpdated;
@@ -294,9 +296,13 @@ public class GMotd  extends DomainBase {
         this.appliesToSfe = appliesToSfe;
     }
 
+    public GMotdExt getgMotdExt() {
+        return gMotdExt;
+    }
 
-
-
+    public void setgMotdExt(GMotdExt gMotdExt) {
+        this.gMotdExt = gMotdExt;
+    }
 }
 
 

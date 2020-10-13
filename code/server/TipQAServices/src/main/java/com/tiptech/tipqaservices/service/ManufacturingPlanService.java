@@ -1,4 +1,4 @@
-// LINT_TAG 3EF85CEC7669D255D7924683C83F226FA5C92DE936480B407B6BA4B6AB1A1F45
+// LINT_TAG 7C332979872725DA13C31640F918C25AB2AF76402425BA2C092BABDCC9C48813
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1777,12 +1777,18 @@ public class ManufacturingPlanService {
         }
     }
 
+    private boolean canInsertMfgChangeRecord ( String eventType, GManufacturingChangeRecord changeRecord, Map<String, String> mfgChangeRecordAlreadyListed) {
+        return (!isNull(changeRecord) && !(mfgChangeRecordAlreadyListed.containsKey(eventType) &&
+                mfgChangeRecordAlreadyListed.get(eventType).equals(changeRecord.getBusinessUnit())));
+    }
+
     public CreateUpdatePlanApprovalRequestDTO createUpdatePlanApprovals(CreateUpdatePlanApprovalRequestDTO req) throws SQLException, Throwable {
         CreateUpdatePlanApprovalRequestDTO response = new CreateUpdatePlanApprovalRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GPlanAppr> approvalList = req.getApprovalList();
         List<Object> saveObjectList = new ArrayList<>();
         List<GPlanAppr> items = new ArrayList<>();
+        Map<String, String> mfgChangeRecordAlreadyListed = new HashMap<>();
         for (GPlanAppr approval : approvalList) {
             approval.setPlanNumber(req.getPlanNumber());
             approval.setPlanRevision(req.getPlanRevision());
@@ -1795,30 +1801,33 @@ public class ManufacturingPlanService {
                                 approval.getPlanRevision(),
                                 businessUnitList,
                                 "R", "APPROVED");
-                        if (!isNull(changeRecord)) {
+                        if (!canInsertMfgChangeRecord("R", changeRecord, mfgChangeRecordAlreadyListed)) {
                             GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
                             copyProperties(changeRecord, newRecord);
                             saveObjectList.add(newRecord);
+                            mfgChangeRecordAlreadyListed.put("R",newRecord.getBusinessUnit());
                         }
                     } else if("OPERATION CODE".equals(approval.getPlanItem())) {
                         GManufacturingChangeRecord changeRecord = updateChangeEventForAll(approval.getPlanNumber(),
                                 approval.getPlanRevision(),
                                 businessUnitList,
                                 "O", "APPROVED");
-                        if (!isNull(changeRecord)) {
+                        if (canInsertMfgChangeRecord("O", changeRecord, mfgChangeRecordAlreadyListed)) {
                             GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
                             copyProperties(changeRecord, newRecord);
                             saveObjectList.add(newRecord);
+                            mfgChangeRecordAlreadyListed.put("O",newRecord.getBusinessUnit());
                         }
                     } else if("INSTRUCTIONS".equals(approval.getPlanItem())) {
                         GManufacturingChangeRecord changeRecord = updateChangeEventForAll(approval.getPlanNumber(),
                                 approval.getPlanRevision(),
                                 businessUnitList,
                                 "S", "APPROVED");
-                        if (!isNull(changeRecord)) {
+                        if (canInsertMfgChangeRecord("S", changeRecord, mfgChangeRecordAlreadyListed)) {
                             GManufacturingChangeRecord newRecord = new GManufacturingChangeRecord();
                             copyProperties(changeRecord, newRecord);
                             saveObjectList.add(newRecord);
+                            mfgChangeRecordAlreadyListed.put("S",newRecord.getBusinessUnit());
                         }
                     }
 // Ending changes
