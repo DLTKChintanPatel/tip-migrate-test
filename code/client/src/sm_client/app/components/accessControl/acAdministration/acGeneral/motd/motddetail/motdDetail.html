@@ -132,6 +132,11 @@
                     ng-model="vm.record.appliesToSfe" ng-change="vm.valueChanged()"
                     ng-focus="vm.helpModalListener(vm.vari[0].SFE_MODULE, 'Modules_MOTD_Applies_to', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:16')" ></div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="tm">{{vm.vari[0].APQ_MODULE}}</label>
+                    <div id="appliesToApq" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.apqModSpecificMotd || vm.domain.readOnly || vm.recordIsReadOnly'}}"
+                    ng-model="vm.record.gMotdExt.appliesToApq" ng-change="vm.valueChanged()"></div>
+                </div>
                 <!-- <div class="row margin-btn-rows">
                     <label for="tm">{{vm.vari[0].SPR_MODULE}}</label>
                     <div id="appliesToSpr" dx-check-box="{value: false, onValueChanged: checkBoxToggled}" ng-model="vm.record.appliesToSpr" ng-change="vm.valueChanged()"></div>

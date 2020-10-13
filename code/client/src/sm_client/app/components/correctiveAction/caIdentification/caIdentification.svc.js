@@ -1,4 +1,4 @@
-// LINT_TAG 4AE79E451B4C6EE8ED2BF424287F997623817CAF9A0DDDB375C937387EE44EAA
+// LINT_TAG AB74422113BA979C18861AB2F8D510B44FB0347231890AD5539F063E107960D
 'use strict';
 
 class caIdentificationService {
@@ -63,6 +63,10 @@ class caIdentificationService {
 
     getItemMaster(params) {
         return this.dataService.getItemMaster(params).then(result => result.data);
+    }
+
+    getNcRecord(params) {
+        return this.dataService.getNcRecord(params).then(result => result.data);
     }
 
     getCaLinkedDocumentGridColumns (lang) {

@@ -1,4 +1,4 @@
-// LINT_TAG C1E2282E26D1E111BAAB4691D804E24625DEB7D54CD01DA4374A58BDC4BC68C2
+// LINT_TAG 377BD4E29A0708454137E13EF0F0373939BD93F336E5B4628188D5D76DBF5FC8
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -90,10 +90,6 @@ class ApqListController extends AdvProductQualityController {
             this.subscribeForRecordLockNotification();
         } );
 
-        $scope.$on( 'APQPWADMIN_LOADED', function () {
-            self.setGridOptions();
-        } );
-
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.domain.selectedApqListRow ) {
             this.setCurrentRecord( this.domain.selectedApqListRow );
         }
@@ -123,7 +119,6 @@ class ApqListController extends AdvProductQualityController {
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e, true );
             $log.info( 'onContentReady', e );
-            this.domain.currentGridResults = e.component.getVisibleRows().map(row => row.data);
             var dataGrid = getGridInstance(self.apqListGridContainer);
             if (self.domain.currentGridResults && self.domain.currentGridResults.length > 0 && self.firstLoad) {
                 self.firstLoad = false;
@@ -155,6 +150,10 @@ class ApqListController extends AdvProductQualityController {
                                 .done(function (items) {
                                     $log.info('My filtered datasource', items);
                                     self.domain.currentGridResults = items;
+                                    if (self.domain.selectedApqListRow) {
+                                        self.domain.currentApqRecordIndex = self.domain.currentGridResults.indexOf(self.domain.selectedApqListRow);
+                                        self.changeSelectedRow(false);
+                                    }
                                 });
                         }
                     }
@@ -206,21 +205,6 @@ class ApqListController extends AdvProductQualityController {
             e.toolbarOptions.items.push( mr );
         };
         return gridConfig;
-    }
-
-    setGridOptions() {
-        let datagrid = getGridInstance(this.apqListGridContainer);
-        if (this.domain && this.domain.apqPwadmin && this.domain.apqPwadmin.alwProcessGridExport == 'T') {
-            datagrid.option("export.enabled", true);
-        } else {
-            datagrid.option("export.enabled", false);
-        }
-        if (this.domain && this.domain.apqPwadmin && this.domain.apqPwadmin.alwProcessRptPrint == 'T') {
-            datagrid.option("selection.mode", "multiple");
-        } else {
-            datagrid.option("selection.mode", "single");
-        }
-        datagrid.repaint();
     }
 
     getDataAndGo(source) {

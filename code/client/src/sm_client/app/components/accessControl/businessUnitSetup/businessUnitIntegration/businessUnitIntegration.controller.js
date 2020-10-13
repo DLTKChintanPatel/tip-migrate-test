@@ -1,4 +1,4 @@
-// LINT_TAG CFC593699A7415EE57BEF246ECBACA0AA8DFABFF6185B3A95557F209C9719155
+// LINT_TAG FD5552DA329D64158BA5FC55366A71A4C08266FE3E46977AC3CCD81F51C4C5F8
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from './../businessUnitSetup.controller';
@@ -130,6 +130,10 @@ class BusinessUnitIntegrationController extends BusinessUnitSetupController {
         angular.element("#businessIntegrationSMWarningModal").modal("hide");
         this.domain.currentBuRecord.activateSupplierBySiteCode = 'F';
         this.domain.currentBuRecord.defaultSiteCode = this.domain.originalRecord.defaultSiteCode;
+    }
+
+    changePurgeDbRecordsOlderThanValue() {
+        this.domain.currentBuRecord.purgeDbRecordsOlderThan = 0;
     }
 }
 

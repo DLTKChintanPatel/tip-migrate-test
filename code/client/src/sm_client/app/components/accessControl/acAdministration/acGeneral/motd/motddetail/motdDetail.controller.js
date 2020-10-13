@@ -1,4 +1,4 @@
-// LINT_TAG FB2F4166BB119CA85376A085472BC41654003A657A9BC3EAFD4D79750256D7E4
+// LINT_TAG 262060A8DE41DDC31516C3A0848197E47EBA7D117D573C4B493A5F872FC11913
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -15,6 +15,7 @@ class MotdDetailController extends MotdController {
         this.timeout = $timeout;
         this.getCaPwadmin();
         this.getNcPwadmin();
+        this.getApqPwAdmin();
         this.getAllGtPwadminList();
         let self = this;
 
@@ -73,6 +74,25 @@ class MotdDetailController extends MotdController {
         });
     }
 
+    getApqPwAdmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getApqPwAdmin(params).then(data => {
+            $log.info('get pwadmin: ', data);
+            if (data.data.message) {
+                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.apqPwadmin = data.data.apqPwadmin;
+                if (this.apqPwadmin.modSpecificMotd != "T") {
+                    this.apqModSpecificMotd = true;
+                }
+            }
+        });
+    }
+
     getAllGtPwadminList() {
         let params = {
             "businessUnit":      this.userData.businessUnit,
@@ -92,6 +112,9 @@ class MotdDetailController extends MotdController {
 
     changeRecordTo(record) {
         this.timeout(() => {
+            if(this.objectIsEmpty(record)) {
+                record = {};
+            }
             record.expireDate = this.frmtDateToDate(record.expireDate);
             this.record = angular.copy(record);
             this.record.isScreenReadOnly = this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly;
@@ -152,7 +175,8 @@ class MotdDetailController extends MotdController {
                 "appliesToDmv":    this.record.appliesToDmv == true ? 'T' : 'F',
                 "appliesToSpr":    this.record.appliesToSpr == true ? 'T' : 'F',
                 "appliesToSfe":    this.record.appliesToSfe == true ? 'T' : 'F',
-                "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F'
+                "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F',
+                "gMotdExt":        this.getParamForExtensionToSave(this.record)
             }
         };
         delete params.motd.expireDateValue;
@@ -183,7 +207,7 @@ class MotdDetailController extends MotdController {
                 motd.appliesToSfe = motd.appliesToSfe == 'T' ? true : false;
                 motd.dmvUnrestricted = motd.dmvUnrestricted == 'T' ? true : false;
                 motd.appliesToDmv = motd.appliesToDmv == 'T' ? true : false;
-
+                this.processResponseExtensionForUI(motd);
                 let index = this.domain.originalGridData.findIndex(row => row.gmotdPk == motd.gmotdPk);
                 if (index != -1) {
                     this.domain.originalGridData[index] = motd;
@@ -304,6 +328,7 @@ class MotdDetailController extends MotdController {
         this.record.appliesToSr = true;
         this.record.appliesToTm = true;
         this.record.appliesToSfe = true;
+        this.record.gMotdExt.appliesToApq = true;
         this.toggledCheck = false;
         this.valueChanged();
         //this.record.appliesToSpr = true;
@@ -324,6 +349,7 @@ class MotdDetailController extends MotdController {
         this.record.appliesToSr = false;
         this.record.appliesToTm = false;
         this.record.appliesToSfe = false;
+        this.record.gMotdExt.appliesToApq = false;
         this.toggledCheck = true;
         this.valueChanged();
         //this.record.appliesToSpr = false;

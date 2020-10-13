@@ -1,4 +1,4 @@
-// LINT_TAG A6559B78949A509996BF92032F595D22923BCD3EF123E785A92B143A7B07F889
+// LINT_TAG CA9B1114711B8B1FB36863D77C9CE0B99B5E03AB5E2BC074EE472E68399FE071
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -498,12 +498,9 @@ class AdvProductQualityController extends ComponentController {
                         }
                         if (data.apqPwadmin) {
                             this.domain.apqPwadmin = data.apqPwadmin;
-                            this.scope.$broadcast( 'APQPWADMIN_LOADED' );
                         }
                     }
                 });
-        } else {
-            this.scope.$broadcast( 'APQPWADMIN_LOADED' );
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 5F8D3E48E33433167874BD6056EC111DB3A97B5D8109FE5905DE6CA12A305D0E
+// LINT_TAG F4A3A632B0EA8440159EA2E8C77BF6EDA8C1901BBBB9DBA1462DF33211FD3FE
 'use strict';
 import $log from 'hlog';
 
@@ -100,6 +100,11 @@ class motdListService {
                 "alignment": "center",
                 "dataField": 'appliesToSfe',
                 "caption":   lang.APPLIES_TO_SFE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'gMotdExt.appliesToApq',
+                "caption":   lang.APPLIES_TO_APQ
             },
             // {
             //     "alignment": "center",

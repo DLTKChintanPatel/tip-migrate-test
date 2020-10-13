@@ -1,4 +1,4 @@
-// LINT_TAG C2263AECA870974FF1402053E6E0F2DBFA296512B6EAA075E86D255B666FB70E
+// LINT_TAG C40904522D5109EAB4C3849A3309F37E6E7C1109AA285145025662923C4D5029
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1795,7 +1795,7 @@ class IpInspectResultController extends IpInspectController {
         if ( this.domain.inspectDetails.ipTypeObj.labelPrompt === "T" ) {
             this.messageDialogBoxService.show("PRINT_A_LABEL", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    if (this.userData.businessUnitObj.printCsvLblFile == 'T') {
+                    if (this.userData.businessUnitObj.printCsvLblFile == 'C') {
                         this.doDownload();
                     } else {
                         //this.messageDialogBoxService.show("NO_LABELS_DEFINED", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1804,7 +1804,7 @@ class IpInspectResultController extends IpInspectController {
                 }
             });
         } else {
-            if (this.userData.businessUnitObj.printCsvLblFile == 'T') {
+            if (this.userData.businessUnitObj.printCsvLblFile == 'C') {
                 this.doDownload();
             } else {
                 this.doLabelDownload();

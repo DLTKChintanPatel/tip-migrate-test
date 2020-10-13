@@ -1,4 +1,4 @@
-// LINT_TAG D69B9B131E72B29CA6F8200A722A063E30CBAD2BE796DBAC687FE8F9A8111AC4
+// LINT_TAG B184BB92E8E7A89AE1C4E5451D869A2F6B7B9374330BD51F9B2604D3609D90C8
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -311,10 +311,19 @@ class ItemMasterListController extends ItemMasterController {
         angular.element("#massUpdateModal").modal("show");
     }
 
+    convertToDataToSaveForMassUpdate(itemMaster) {
+        for (let index in itemMaster) {
+            itemMaster[index].dateModified = this.dateToFrmtDate(itemMaster[index].dateModified);
+        }
+        return itemMaster;
+    }
+
     performMassUpdate() {
         let dataGrid = getGridInstance( this.itemMasterListGridContainer );
         let keys = dataGrid.getSelectedRowKeys();
+
         if (keys && keys.length > 0) {
+            keys = this.convertToDataToSaveForMassUpdate(keys);
             let params = {
                 "partFamily":       this.partFamily,
                 "serialPattern":    this.serialPattern,

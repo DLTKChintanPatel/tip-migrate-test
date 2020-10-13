@@ -1,4 +1,4 @@
-// LINT_TAG CAE7763887CACE90D5732004354C6948E046FC025149D182081C801F34946CB1
+// LINT_TAG 9C69B9C01F263B721F3A8B8DB5392293F4B4FC33690608A6FAF40758397A1146
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -109,9 +109,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.showSfeHeader = true;
 
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
-        this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4);
+        this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4) && this.domain.sfePwAdmin && this.domain.sfePwAdmin.shopFloorInspection == 'T';
         this.sfeNCAccess = this.userCanViewPage(this.userData.menuAccessMap.NCfrmNcProcess65);
-        this.sfeTestAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnTestInsp5);
+        this.sfeTestAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnTestInsp5) && this.domain.sfePwAdmin && this.domain.sfePwAdmin.shopFloorInspection == 'T';
         this.snTcAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnConfiguration5);
 
         this.domain.sfeOperationsgridCanEdit = false;
@@ -247,7 +247,10 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 self.refreshCurrentData();
             }
+            self.sfeIPAccess = self.userCanViewPage(self.userData.menuAccessMap.IPfrmIpInspect4) && self.domain.sfePwAdmin && self.domain.sfePwAdmin.shopFloorInspection == 'T';
+            self.sfeTestAccess = self.userCanViewPage(self.userData.menuAccessMap.SNfrmSnTestInsp5)  && self.domain.sfePwAdmin && self.domain.sfePwAdmin.shopFloorInspection == 'T';
         });
+
         //Auto focus input field when page opens
         angular.element('#qeInput').focus();
 
@@ -1448,6 +1451,16 @@ class ShopFloorExecutionController extends ComponentController {
             self.enableShopData(self, self.canInitiateOp && self.woIsActive);
             self.enableSerialNumbers(self, self.woIsActive);
             self.enableViewTime(self, isNotAlt);
+            switch ( selectedRow.launchExternalType ) {
+                case "S":
+                case "I":
+                    self.completionsVisible = false;
+                    break;
+                case "N":
+                default:
+                    self.completionsVisible = (self.domain.sfePwAdmin && self.domain.sfePwAdmin.shopFloorManufacturing == 'T');
+                    break;
+            }
         }
     }
 
@@ -1518,7 +1531,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     enableCompletion(thisScope, isEnabled) {
-        thisScope.completionDisabled = !isEnabled;
+        if (isEnabled) {
+            thisScope.completionDisabled = false;
+        } else {
+            thisScope.completionDisabled = true;
+        }
     }
 
     enableShopData(thisScope, isEnabled) {
@@ -4269,8 +4286,9 @@ class ShopFloorExecutionController extends ComponentController {
                 while (nextOp && nextOp.launchExternalType == 'P') {
                     nextIdx++;
                     nextOp = this.domain.opGridResults[nextIdx];
+                }
             }
-            }
+
             if (nextOp) {
                 params.nextOperation = nextOp.operationCode;
                 params.nextStepOrder = nextOp.stepOrder;
@@ -5218,7 +5236,7 @@ class ShopFloorExecutionController extends ComponentController {
     customeElementDataUpdated() {
         this.isCustomElementEdited = true;
     }
-    
+
     isReadOnlyOrNoEditAccess() {
         return this.domain.sfeViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C';
     }

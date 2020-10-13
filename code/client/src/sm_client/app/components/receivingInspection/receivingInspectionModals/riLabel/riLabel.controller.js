@@ -1,4 +1,4 @@
-// LINT_TAG 4208C600B0646CCE9EFF180E08932024C00884524C7300B6FDDD55174616F4A0
+// LINT_TAG F7E8A44CB30CE0423BDFFF934B6F64EB393680C4066B266EF06BB0D8D6CC6AD0
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
@@ -21,7 +21,7 @@ class riLabelController extends ReceivingInspectionController {
     }
 
     createRiLabels() {
-        if (this.userData.businessUnitObj.printCsvLblFile == 'T') {
+        if (this.userData.businessUnitObj.printCsvLblFile == 'C') {
             if ( this.domain.riSetup.labelPrompt === "T" ) {
                 this.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
