@@ -1,4 +1,4 @@
-// LINT_TAG 311BBCF179B2E5F704EAF846AE5B16EBBF33A4C184792FF346F79A3CAA53CF32
+// LINT_TAG C4C9767C6247009CC08DF29E40548E7323B657C752450BDC4915ED8B621832A3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -228,6 +228,8 @@ class CaLetterController extends ComponentController {
                 this.caLetterList[this.currentSelectedRecordIndex] = data.caLetterRecord;
                 this.currentSelectedRecord = angular.copy(this.caLetterList[this.currentSelectedRecordIndex]);
                 this.recordEdited = false;
+                this.loadCaLetterCloseText();
+                this.loadCaLetterIndroductionText();
             }
         });
     }
@@ -240,7 +242,7 @@ class CaLetterController extends ComponentController {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
@@ -251,6 +253,7 @@ class CaLetterController extends ComponentController {
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }
