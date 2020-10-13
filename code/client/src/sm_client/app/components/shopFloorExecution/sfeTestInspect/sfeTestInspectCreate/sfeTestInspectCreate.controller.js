@@ -1,4 +1,4 @@
-// LINT_TAG 2E241A543EB5EAC28F02440C4F5F53AEF29EC8BFE6496AC0B9090A1C654E4174
+// LINT_TAG EB867ECFBAFD6B2BC7DF757CEEEFAF2E6B57C75F8139F99589DC28C6FAA65819
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -286,7 +286,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F' || this.dataObject.isFailChain;
         this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F' || this.dataObject.isFailChain;
         this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" && data.snSetup.reqCnfmDfctInfo === "F";
-        this.allowPrintLabel = this.userData.businessUnitObj.printCsvLblFile === "T";
+        this.allowPrintLabel = this.userData.businessUnitObj.printCsvLblFile === "C";
         //this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
         // this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";

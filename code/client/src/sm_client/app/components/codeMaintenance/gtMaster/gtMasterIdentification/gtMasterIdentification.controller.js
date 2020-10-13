@@ -1,4 +1,4 @@
-// LINT_TAG DCA7CA2EECF2C0DEEA61220EE8CB8D8CE527FB035F9797BA3E55FFC81DE975B9
+// LINT_TAG 439D7940D9F7773915EAB43AE57EC28116D6FDFC483E4FDEF3C0B48F70DDD58D
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -2376,7 +2376,7 @@ class GTMasterIdentificationController extends GTMasterController {
             selectedRows.push(this.domain.currentSelectedRecord);
         }
 
-        if (this.userData.businessUnitObj.printCsvLblFile == "F") {
+        if (this.userData.businessUnitObj.printCsvLblFile == "P") {
             if (selectedRows.length > 0) {
                 let form = self.constructDownloadForm(selectedRows);
                 form.submit();

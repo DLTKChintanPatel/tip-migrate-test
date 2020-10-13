@@ -1,4 +1,4 @@
-// LINT_TAG D507CA4B857ACFCD3F2B3243BB4FBAA98DB6FCA2B37EDC0DBB15F53F8118DC28
+// LINT_TAG A90146742425FD0677112A6C3648666B16A10A426DE2715E429E10765DC958EB
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -72,7 +72,7 @@ class BusinessUnitSetupDomain {
             "attachmentLink":              'F',
             "attachmentRemove":            'T',
             "attachmentWeb":               'F',
-            "printCsvLblFile":             'F',
+            "printCsvLblFile":             'P',
             "activateProjAccs":            'F',
             "sigNumOfPrjCh":               null,
             "inclNullProjects":            "T",
@@ -211,7 +211,8 @@ class BusinessUnitSetupDomain {
             "materialTransaction":         "F",
             "escLevelLimit":               0,
             "escLimitExcContact":          null,
-            "mrpDispositionCode":          'Accept'
+            "mrpDispositionCode":          'Accept',
+            "purgeDbRecordsOlderThan":     0
         };
         this.dataModified = true;
         this.newRec = true;

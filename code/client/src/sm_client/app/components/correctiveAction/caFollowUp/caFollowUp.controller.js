@@ -1500,6 +1500,11 @@ class CaFollowUpController extends CorrectiveActionController {
         };
         return editorConfig;
     }
+
+    shouldDisableStandardTextButton() {
+        return !this.caRecord || !(this.caRecord.caStatus == 'NEW'
+            || this.caRecord.caStatus == 'WCA' || this.caType.editFlwCommOnFlwTab == "T");
+    }
 }
 
 export default CaFollowUpController;

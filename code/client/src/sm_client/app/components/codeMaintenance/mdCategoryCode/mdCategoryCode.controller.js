@@ -1,4 +1,4 @@
-// LINT_TAG 531F14B5E387DE03523B0852CEFA03AFE6A97B8A22891C1A1AC90D17B5763DD0
+// LINT_TAG 56DCBF8F56A997C3CFBFF3D28053283C44D9F3737D0487199D78C2551EBE25A1
 'use strict';
 
 import $log from 'hlog';
@@ -133,6 +133,7 @@ class MDCategoryCodeController extends ComponentController {
     }
 
     createRecord() {
+        this.domain.isNew = true;
         this.scope.$broadcast('CREATE_RECORD');
         this.$state.go('app.codemaintenance.mdcategorycode.mdcategorycodeformview');
     }
