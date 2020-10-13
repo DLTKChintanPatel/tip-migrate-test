@@ -1,4 +1,4 @@
-// LINT_TAG FB89B8BECFD47ED259AC56AF1B9F2970BD6C3A075D91EBD2CC3417CAC7C93660
+// LINT_TAG 435A6ACBEFAFBA0AD5091D7F0FC2F3F04F8B4F2F4D22F32B9D8DB25993524521
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -522,50 +522,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             String mainViewName = "TIPQA_ITEM_MASTER_V";
-            sql.append("SELECT IM.ORGANIZATION_ID, ");
-            sql.append(" IM.WAREHOUSE, ");
-            sql.append(" IM.INVENTORY_ITEM_ID, ");
-            sql.append(" IM.LAST_UPDATE_DATE, ");
-            sql.append(" IM.PART_NUMBER, ");
-            sql.append(" IM.PART_PLANNER, ");
-            sql.append(" IM.CLASS_CODE, ");
-            sql.append(" IM.PART_REVISION, ");
-            sql.append(" IM.PART_DESC, ");
-            sql.append(" IM.PART_BUYER, ");
-            sql.append(" IM.PROD_GROUP, ");
-            sql.append(" IM.COMM_REF_NUM, ");
-            sql.append(" IM.INV_CODE, ");
-            sql.append(" IM.FACTORY_CODE, ");
-            sql.append(" IM.SHELF_LIFE, ");
-            sql.append(" IM.SERIAL_NUMBER_CONTROL_CODE, ");
-            sql.append(" IM.TRACE_BY_SERIAL_NUMBER, ");
-            sql.append(" IM.TRACE_BY_LOT_CODE, ");
-            sql.append(" IM.TRACE_BY_DATE_CODE, ");
-            sql.append(" IM.TRACE_BY_SHELF_LIFE, ");
-            sql.append(" IM.TRACE_BY_RECEIVER_NUMBER, ");
-            sql.append(" IM.UNIT_OF_MEASURE, ");
-            sql.append(" IM.MODEL_NUMBER, ");
-            sql.append(" IM.ITEM_MAKE, ");
-            sql.append(" IM.ITEM_BUY, ");
-            sql.append(" IM.INSP_REQUIRED, ");
-            sql.append(" IM.RI_PLANNING_REQUIRED, ");
-            sql.append(" IM.TRANS_TYPE, ");
-            sql.append(" ( SELECT DISTINCT  A.CATEGORY  FROM TIPQA_CATEGORIES_V A " +
-                    " LEFT JOIN TIPQA_ITEM_CATEGORY_V B ON A.CATEGORY_ID = B.CATEGORY_ID " +
-                    " WHERE IM.INVENTORY_ITEM_ID = B.INVENTORY_ITEM_ID " +
-                    " AND IM.ORGANIZATION_ID = B.ORGANIZATION_ID " +
-                    " AND ROWNUM <= 1 "+
-                    ") AS CATEGORY ");
-            sql.append(" FROM ");
-            sql.append(mainViewName + " IM ");
-            sql.append(" WHERE 1=1 ");
-
-            if (!agentOptions.organizationID.isEmpty()) {
-                sql.append(" AND IM.WAREHOUSE IN :warehouseFilters ");
-            }
-
-
-            sql.append("AND ( IM.LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+            String itemCostViewName = "TIPQA_ITEM_COST_V";
 
             Date hostRecordDate = null;
             //Date hostRecordDateSets = null;
@@ -584,6 +541,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Item Master agent Error: " + mainViewName + " not found");
                         return false;
                     }
+                    boolean itemCostViewPresent = isViewPresent(sessionFactoryORA, itemCostViewName, agentInfo);
+                    if(!itemCostViewPresent) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                "Item Master agent Warning: " + itemCostViewName + " not found");
+                    }
+                    getItamMasterSql(sql, agentOptions, mainViewName, itemCostViewPresent);
                     SQLQuery query = session.createSQLQuery(sql.toString());
 
                     if (!agentOptions.organizationID.isEmpty()) {
@@ -649,6 +612,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgItemMaster.setItemBuy((String) queryResult[fieldNo++]);
                         stgItemMaster.setInspRequired(queryResult[fieldNo++].toString());
                         stgItemMaster.setRiPlanningRequired(queryResult[fieldNo++].toString());
+                        fieldNo = 29;
+                        stgItemMaster.setPartStdCost((BigDecimal) queryResult[fieldNo++]);
 
                         stgItemMaster.setTransType("A");
                         stgItemMaster.setrStatus("A");
@@ -714,6 +679,67 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
         }
         return response;
+    }
+
+    void joinItemCost(StringBuilder sql) {
+        sql.append(" LEFT JOIN TIPQA_ITEM_COST_V  ");
+        sql.append(" ON (TIPQA_ITEM_COST_V.INVENTORY_ITEM_ID = IM.INVENTORY_ITEM_ID) ");
+        sql.append(" AND (TIPQA_ITEM_COST_V.ORGANIZATION_ID = IM.ORGANIZATION_ID) ");
+    }
+
+    void getItamMasterSql(StringBuilder sql, OracleToQAOptions agentOptions, String mainViewName,boolean itemCostViewPresent) {
+        sql.append("SELECT IM.ORGANIZATION_ID, ");
+        sql.append(" IM.WAREHOUSE, ");
+        sql.append(" IM.INVENTORY_ITEM_ID, ");
+        sql.append(" IM.LAST_UPDATE_DATE, ");
+        sql.append(" IM.PART_NUMBER, ");
+        sql.append(" IM.PART_PLANNER, ");
+        sql.append(" IM.CLASS_CODE, ");
+        sql.append(" IM.PART_REVISION, ");
+        sql.append(" IM.PART_DESC, ");
+        sql.append(" IM.PART_BUYER, ");
+        sql.append(" IM.PROD_GROUP, ");
+        sql.append(" IM.COMM_REF_NUM, ");
+        sql.append(" IM.INV_CODE, ");
+        sql.append(" IM.FACTORY_CODE, ");
+        sql.append(" IM.SHELF_LIFE, ");
+        sql.append(" IM.SERIAL_NUMBER_CONTROL_CODE, ");
+        sql.append(" IM.TRACE_BY_SERIAL_NUMBER, ");
+        sql.append(" IM.TRACE_BY_LOT_CODE, ");
+        sql.append(" IM.TRACE_BY_DATE_CODE, ");
+        sql.append(" IM.TRACE_BY_SHELF_LIFE, ");
+        sql.append(" IM.TRACE_BY_RECEIVER_NUMBER, ");
+        sql.append(" IM.UNIT_OF_MEASURE, ");
+        sql.append(" IM.MODEL_NUMBER, ");
+        sql.append(" IM.ITEM_MAKE, ");
+        sql.append(" IM.ITEM_BUY, ");
+        sql.append(" IM.INSP_REQUIRED, ");
+        sql.append(" IM.RI_PLANNING_REQUIRED, ");
+        sql.append(" IM.TRANS_TYPE, ");
+        sql.append(" ( SELECT DISTINCT  A.CATEGORY  FROM TIPQA_CATEGORIES_V A " +
+                " LEFT JOIN TIPQA_ITEM_CATEGORY_V B ON A.CATEGORY_ID = B.CATEGORY_ID " +
+                " WHERE IM.INVENTORY_ITEM_ID = B.INVENTORY_ITEM_ID " +
+                " AND IM.ORGANIZATION_ID = B.ORGANIZATION_ID " +
+                " AND ROWNUM <= 1 "+
+                ") AS CATEGORY ");
+        if(itemCostViewPresent) {
+            sql.append(", TIPQA_ITEM_COST_V.PART_STD_COST ");
+        } else {
+            sql.append(", NULL ");
+        }
+        sql.append(" FROM ");
+        sql.append(mainViewName + " IM ");
+        if(itemCostViewPresent) {
+            joinItemCost(sql);
+        }
+        sql.append(" WHERE 1=1 ");
+
+        if (!agentOptions.organizationID.isEmpty()) {
+            sql.append(" AND IM.WAREHOUSE IN :warehouseFilters ");
+        }
+
+        sql.append("AND ( IM.LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+
     }
 
     public Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent

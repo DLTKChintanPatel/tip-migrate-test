@@ -1,4 +1,4 @@
-// LINT_TAG C238042D7D1D3CA4E1196FA9F747EE281227141EF4B97918251E5FA57BA6E41
+// LINT_TAG 4542A190291D52FB796BB51E0F7DAC2BEE2D330EC24D26819110F4C6CD947989
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3236,7 +3236,7 @@ public class InterfaceService {
                         "PRVNT_WO_CLOSE_MISSING_CONFIG", "PRVNT_WO_CLOSE_INCOMP_CONFIG", "PRVNT_WO_CLOSE_DEVICE_CONFIG", "PRVNT_WO_CLOSE_ROUTED_QTY",
                         "ENDING_SERIAL_NUMBER", "LIFE_CYCLE_DURATION", "TIME_CONTROLLED_ITEM", "SOFTWARE_REQUIRED", "HAZMAT_CONTROLLED",
                         "MSDS_NUMBER", "NATIONAL_STOCK_NUMBER", "ITEM_TYPE", "SOFTWARE_TYPE", "LINE_REPLACEABLE_UNIT", "MSL_LEVEL",
-                        "PRODUCT_SUBGROUP", "COTS_ITEM", "EXTERNALLY_MANAGED", "PROD_GROUP", "PART_STD_COST", };
+                        "PRODUCT_SUBGROUP", "COTS_ITEM", "EXTERNALLY_MANAGED", "PROD_GROUP", };
                 break;
             default:
                 break;
