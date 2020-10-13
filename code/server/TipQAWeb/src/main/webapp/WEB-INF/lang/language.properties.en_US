@@ -9949,3 +9949,7 @@ APQ_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND = APQ Type to Task Plan Template Relations
 DUPLICATE_APQ_TYPE_TO_APPR_GROUP_REL = A duplicate APQ Type to Approval Group Relationship already exists. Please select a different relationship.
 APQ_TYPE_APPR_GROUP_REL_NOT_FOUND =  APQ Type to Approval Group Relationship not found.
 PROJECT_PRIORITY_RATING = Project Priority Rating
+LABEL_MANAGEMENT = Label Management
+GENERATE_DATEBASE_RECORD = Generate Database Record
+PURGE_DATABASE_RECORDS_OLDER_THAN = Purge Database Records Older Than
+GENERATE_CSV_FILE = Generate Comma Separated Value (CSV) File

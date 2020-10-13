@@ -1,4 +1,4 @@
-// LINT_TAG 6DE3E597D17CF1D46BC47AA6456D2C3D5A40FE554159A1964D2F249B897D0AD5
+// LINT_TAG 70B55076723DB832B98204EAB3C20D9053194D0FF781D7F40FDF6661A003F614
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -195,6 +195,7 @@ public class GBusinessUnit  extends DomainBase {
     private Long escLevelLimit;
     private String escLimitExcContact;
     private String mrpDispositionCode;
+    private Long purgeDbRecordsOlderThan;
      
      //Non DB
      private String isCommentRevised;
@@ -1411,5 +1412,13 @@ public class GBusinessUnit  extends DomainBase {
 
     public void setMrpDispositionCode(String mrpDispositionCode) {
         this.mrpDispositionCode = mrpDispositionCode;
+    }
+
+    public Long getPurgeDbRecordsOlderThan() {
+        return purgeDbRecordsOlderThan;
+    }
+
+    public void setPurgeDbRecordsOlderThan(Long purgeDbRecordsOlderThan) {
+        this.purgeDbRecordsOlderThan = purgeDbRecordsOlderThan;
     }
 }
