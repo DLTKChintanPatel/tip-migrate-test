@@ -20,7 +20,7 @@
                         <label>{{vm.vari[0].COUNTRY_OF_ORIGIN}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6 ">
-                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.country"
+                        <input maxlength="3" type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.country"
                         name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_OF_ORIGIN, 'Country_of_Origin', 'adcd3567a53ce2cd36867a8afcc5bf48821bf1e654c3e992acc9a48bc37ac205:1')" />
                     </div>
                 </div>
