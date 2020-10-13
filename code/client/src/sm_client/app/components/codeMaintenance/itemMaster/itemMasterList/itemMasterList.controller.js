@@ -1,4 +1,4 @@
-// LINT_TAG BC31184D4DEBA785F32D50D659FB4768085DF4092D3170FF12F079F6A0F2CAA6
+// LINT_TAG B184BB92E8E7A89AE1C4E5451D869A2F6B7B9374330BD51F9B2604D3609D90C8
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -320,7 +320,7 @@ class ItemMasterListController extends ItemMasterController {
 
     performMassUpdate() {
         let dataGrid = getGridInstance( this.itemMasterListGridContainer );
-        let keys = dataGrid.getSelectedRowKeys(keys);
+        let keys = dataGrid.getSelectedRowKeys();
 
         if (keys && keys.length > 0) {
             keys = this.convertToDataToSaveForMassUpdate(keys);
