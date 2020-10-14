@@ -1,4 +1,4 @@
-// LINT_TAG EFD1BDE5B32F69E952F779949E22CBFD32D2FC0060180BA82C7ACF9C569D3F02
+// LINT_TAG 6484861E5B679BA8769F206DD5FDCA7BB16A6621CEAE6C75CB617457F9DE7E30
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -577,6 +577,10 @@ class DataManagerController extends ComponentController {
                 uniqueId = 356;
                 this.aggregateFunctionDisabled = false;
                 // this.addDataSet.aggregateFunction = this.aggregateFunctions[0].value;
+                break;
+            case "APQ":
+                uniqueId = 912;
+                this.aggregateFunctionDisabled = false;
                 break;
             default:
                 break;
