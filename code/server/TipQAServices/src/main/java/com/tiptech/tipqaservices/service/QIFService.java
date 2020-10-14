@@ -1,4 +1,4 @@
-// LINT_TAG 558A5D3B9FD6819F79E54F02B9CAB573A7A349A624D027534BF31870ABFE18B5
+// LINT_TAG 625A4474A393E59FCC71801A9BC7041215D699843FD4DFEA371506D75A887217
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -202,7 +202,10 @@ public class QIFService {
             NodeList characteristicItemNodeList = characteristicItemsNode.getChildNodes();
             for (int itemChild = 0; itemChild < characteristicItemNodeList.getLength(); itemChild++) {
                 Node itemChildNode = characteristicItemNodeList.item(itemChild);
-                if ("LinearCoordinateCharacteristicItem".equals(itemChildNode.getNodeName()) && itemChildNode.getNodeType() == Node.ELEMENT_NODE) {
+                if (("LinearCoordinateCharacteristicItem".equals(itemChildNode.getNodeName()) ||
+                        "UserDefinedAttributeCharacteristicItem".equals(itemChildNode.getNodeName()) ||
+                        "LengthCharacteristicItem".equals(itemChildNode.getNodeName()) ||
+                        "RadiusCharacteristicItem".equals(itemChildNode.getNodeName())) && itemChildNode.getNodeType() == Node.ELEMENT_NODE) {
                     Element itemChildNodeData = (Element) itemChildNode;
                     qifCriteriaDataDTO = null;
                     if ( itemChildNodeData.getElementsByTagName("Name").getLength() > 0 &&
@@ -213,7 +216,9 @@ public class QIFService {
                     if ( qifCriteriaDataDTO != null ) {
                         if ( itemChildNodeData.getElementsByTagName("Description").getLength() > 0 &&
                                 itemChildNodeData.getElementsByTagName("Description").item(0).getTextContent() != null ) {
-                            qifCriteriaDataDTO.setCritDesc(itemChildNodeData.getElementsByTagName("Description").item(0).getTextContent());
+                            qifCriteriaDataDTO.setInstText(itemChildNodeData.getElementsByTagName("Description").item(0).getTextContent());
+                            qifCriteriaDataDTO.setIsInstTextRevised("T");
+                            qifCriteriaDataDTO.setCritDesc("Note");
                         }
                         if ( itemChildNodeData.getElementsByTagName("CharacteristicNominalId").getLength() > 0 &&
                                 itemChildNodeData.getElementsByTagName("CharacteristicNominalId").item(0).getTextContent() != null ) {
@@ -257,10 +262,20 @@ public class QIFService {
                                                                     if ( childNodeData.getElementsByTagName("MinValue").getLength() > 0 &&
                                                                             childNodeData.getElementsByTagName("MinValue").item(0).getTextContent() != null ) {
                                                                         qifCriteriaDataDTO.setSpecMin(childNodeData.getElementsByTagName("MinValue").item(0).getTextContent());
+                                                                        if (qifCriteriaDataDTO.getCritDesc() == null) {
+                                                                            qifCriteriaDataDTO.setCritDesc(childNodeData.getElementsByTagName("MinValue").item(0).getTextContent());
+                                                                        }
                                                                     }
                                                                     if ( childNodeData.getElementsByTagName("MaxValue").getLength() > 0 &&
                                                                             childNodeData.getElementsByTagName("MaxValue").item(0).getTextContent() != null ) {
                                                                         qifCriteriaDataDTO.setSpecMax(childNodeData.getElementsByTagName("MaxValue").item(0).getTextContent());
+                                                                        if (qifCriteriaDataDTO.getCritDesc() == null) {
+                                                                            qifCriteriaDataDTO.setCritDesc(childNodeData.getElementsByTagName("MaxValue").item(0).getTextContent());
+                                                                        } else {
+                                                                            if (!"Note".equals(qifCriteriaDataDTO.getCritDesc())) {
+                                                                                qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getCritDesc().concat(" ").concat(childNodeData.getElementsByTagName("MaxValue").item(0).getTextContent()));
+                                                                            }
+                                                                        }
                                                                     }
                                                                 }                            
                                                             }

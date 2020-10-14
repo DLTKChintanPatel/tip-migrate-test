@@ -1,4 +1,4 @@
-// LINT_TAG A9C4F5A8D4B1DF179014AF0EE58883F7BE155AD087E6455DEFC7A91FCD574005
+// LINT_TAG 3F78BD16CAFCC5CC0EB454E30F5D3834BED02532652601CA2005E0D3548BBB78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,8 @@ public class QIFCriteriaDataDTO {
     private String measurementType;
     private String toleranceType;
     private String minDecimalPrecision;
+    private String instText;
+    private String isInstTextRevised;
 
     public String getCritCode() {
         return critCode;
@@ -102,4 +104,12 @@ public class QIFCriteriaDataDTO {
     public void setMinDecimalPrecision(String minDecimalPrecision) {
         this.minDecimalPrecision = minDecimalPrecision;
     }
+
+    public String getInstText() { return instText; }
+
+    public void setInstText(String instText) { this.instText = instText; }
+
+    public String getIsInstTextRevised() { return isInstTextRevised; }
+
+    public void setIsInstTextRevised(String isInstTextRevised) { this.isInstTextRevised = isInstTextRevised; }
 }
