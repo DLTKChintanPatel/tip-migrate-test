@@ -324,10 +324,10 @@ public class RoutingCodeService {
        operationList = operationList.stream().filter(ListUtils.distinctByKey(GOperation::getOperationCode)).collect(Collectors.toList());
 
        for(GOperation gOp : operationList){
-           GOperationExt ext = operationDAO.getOperationCodeExtensionByRev(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getRevision());
-           if(ext != null) {
-               BeanUtils.copyProperties(ext, gOp, "GOperationPk");
-           }
+//           GOperationExt ext = operationDAO.getOperationCodeExtensionByRev(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getRevision());
+//           if(ext != null) {
+//               BeanUtils.copyProperties(ext, gOp, "GOperationPk");
+//           }
            operationListResponse.add(gOp);
        }
 
