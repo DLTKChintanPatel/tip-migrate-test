@@ -1,4 +1,4 @@
-// LINT_TAG EEA8ECC92849AEAAF07B4136EE6246E2313B32F6714A764787FF3E5A9C0BE924
+// LINT_TAG 5FB8DD41438D91E2A383FB2B0E5EF4F1FC569AC123436CA037AA27EB6211ACBA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -99,7 +99,7 @@ class ComplaintHandlingController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
 
-        if (this.objectIsEmpty(this.userData.menuAccessMap.CHfrmChProcess502) || this.userData.menuAccessMap.CHfrmChProcess502 == 'N') {
+        if (this.objectIsEmpty(this.userData.menuAccessMap.CHfrmChProcess502) || this.userData.menuAccessMap.CHfrmChProcess502.accessType == 'N') {
             $state.go(this.$state.previousState.name);
         }
     }
@@ -1302,7 +1302,7 @@ class ComplaintHandlingController extends ComponentController {
                         setTimeout(() => {
                             angular.element('#reassignModel').modal('show');
                             openReassignModal(this.chType, this, "CH",  this.domain.getPwadmin().allowReassignEmailCc == 'T');
-                        },0);
+                        }, 0);
                     } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
