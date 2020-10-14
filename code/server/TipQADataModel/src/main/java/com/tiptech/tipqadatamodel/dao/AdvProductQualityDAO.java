@@ -1,4 +1,4 @@
-// LINT_TAG C016F9B0F48A2B9E2A09552CFF2BD70DD58D1CDE228318462C544BCA65BECF03
+// LINT_TAG 32A2BF4F3DF7BEAF59AFDEBEA1379A890BE2D1F3D93C899A0F61AF05E95E056A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -111,7 +111,6 @@ public class AdvProductQualityDAO extends BaseDAO {
             // handle selection additions here
             // TODO: we are not handling custom data in query builder properly
             // Only selecting those records but no database changes for APQ_CUSTOM_DATA in Q_JOIN
-            // And also not populating those data in DTO
             for(SelectDTO s : selects) {
                 sql.append(", \n");
                 sql.append(s.getDbField());
@@ -648,12 +647,12 @@ public class AdvProductQualityDAO extends BaseDAO {
         return queryList(ApqAppr.class, conditions, orderConditions);
     }
 
-    public ApqAppr getApqApproval(long apqsn, String presp, String businessUnit) {
+    public List<ApqAppr> getApqApprovalsByPresp(long apqsn, String presp, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "presp", presp));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        return querySingle(ApqAppr.class, conditions);
+        return queryList(ApqAppr.class, conditions);
     }
 
     public List<ApqAging> getApqActionHistoryList(long apqsn, String businessUnit) {
