@@ -1,4 +1,4 @@
-// LINT_TAG 35C605CE96A766B8D1D19F1C106E8F591166F67E6FA90B8815D5B129DAB58785
+// LINT_TAG 1DE52538FDE5C24F7423A3E147CEE80BA1BED9A1AA6BF351CCFFE217FD701A4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -810,6 +810,7 @@ public class SecurityGroupService {
         for (GSecToApqType gSecToApqType : secGrpToApqTypes) {
             SecGrpToApqTypeRelDTO obj = new SecGrpToApqTypeRelDTO();
             ApqType apqType = apqType = apqTypeDAO.getApqType(gSecToApqType.getApqType(), businessUnitList);
+            BeanUtils.copyProperties(gSecToApqType, obj);
             if (!isNull(apqType)) {
                 obj.setApqTypeDesc(apqType.getTypeDesc());
                 res.add(obj);
