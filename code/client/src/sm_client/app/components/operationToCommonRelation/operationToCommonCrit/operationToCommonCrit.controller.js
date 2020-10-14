@@ -1,4 +1,4 @@
-// LINT_TAG 62273212ADE4F9689AC3D54DCC00BDC5E3F1EA372F491968076787C73699E888
+// LINT_TAG 24DEC2D972C8CC5CA80AB21D6049D87C692B85454B5206F5916F1D7A7F4362EB
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -238,12 +238,13 @@ class OperationToCommonCritController extends OperationToCommonRelation {
             const maxCritCodeOrder = this.getMaxCritCodeOrder();
             for (let i = 0;i < selectedCriterias.length ; i++) {
                 let criteriaObj = {
-                    "criteriaCode":     selectedCriterias[i].criteriaCode,
+                    "criteriaCode":     selectedCriterias[i].critCode,
                     "critDesc":         selectedCriterias[i].critDesc,
                     "critCodeOrder":    maxCritCodeOrder + 1 + i,
                     "origBusinessUnit": selectedCriterias[i].businessUnit,
                     "businessUnit":     this.userData.businessUnit,
-                    "operationCode":    this.domain.currentSelectedOperationRecord.operationCode,
+                    "loginId":          this.userData.loginId,
+                    "operationCode":    this.domain.currentSelectedOperationRecord.operationCode
                 };
                 newCriterias.push(criteriaObj);
             }
@@ -275,14 +276,14 @@ class OperationToCommonCritController extends OperationToCommonRelation {
 
     saveOperationToCommonCritData() {
         if (this.currentSelectedRecord.criteriaCode) {
-            this.saveOperationToCommonCritList(this.currentSelectedRecord);
+            this.saveOperationToCommonCrit(this.currentSelectedRecord);
         } else {
             this.warningMessage = this.vari[0].INVALID_CRITERIA_CODE;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
-    saveOperationToCommonCritList(row) {
+    saveOperationToCommonCrit(row) {
         let params = {
             "operationCode":       this.domain.currentSelectedOperationRecord.operationCode,
             "criteriaCode":        row.criteriaCode,
@@ -302,6 +303,23 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                 this.loadOpToCritList();
             }
         });
+    }
+
+    saveOperationToCommonCritList(selectedCriterias) {
+        if (selectedCriterias && selectedCriterias.length > 0) {
+            let params = {
+                "opToCritList": selectedCriterias,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.operationToCommonCritService.saveMultipleOperationToCommonCriteria(params).then(data => {
+                if (data.message) {
+                    let message = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.loadOpToCritList();
+                }
+            });
+        }
     }
 
     openDeleteConfirmationModal() {
