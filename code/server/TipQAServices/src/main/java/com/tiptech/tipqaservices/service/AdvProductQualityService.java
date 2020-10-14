@@ -1,4 +1,4 @@
-// LINT_TAG 80543A62666428F27B159B1DA25177BCC1C71BD6A397BE9DC1F79C1E1B131743
+// LINT_TAG 94859FA420CBCC17175C0951349FDED2457377966AEF7284EE112340951BEA32
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1039,7 +1039,7 @@ public class AdvProductQualityService extends BaseDAO {
             );
             if ("T".equals(typeHist.getActivateParallelEmails())) {
                 for (ApqAppr apqAppr : apqApprList) {
-                    if (!apqAppr.getPresp().equals(assignedTo)) {
+                    if (!apqAppr.getPresp().equals(assignedTo) && !emailSentToLogins.contains(apqAppr.getPresp())) {
                         // sending emails in separate session
                         emailSentToLogins.addAll(
                                 notificationTemplateService.writeEmailRecordForApq(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
@@ -1191,8 +1191,8 @@ public class AdvProductQualityService extends BaseDAO {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         ApqAppr apqAppr = request.getApqAppr();
         if (request.getApqAppr().getApqApprPk() == 0) {
-            ApqAppr existingRecord = advProductQualityDAO.getApqApproval(apqAppr.getApqsn(), apqAppr.getPresp(), apqAppr.getBusinessUnit());
-            if (existingRecord != null) {
+            List<ApqAppr> existingRecord = advProductQualityDAO.getApqApprovalsByPresp(apqAppr.getApqsn(), apqAppr.getPresp(), apqAppr.getBusinessUnit());
+            if (existingRecord.stream().filter(row -> isNullorEmpty(row.getApprovalStatus())).count() >= 1) {
                 response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                 return response;
             }
