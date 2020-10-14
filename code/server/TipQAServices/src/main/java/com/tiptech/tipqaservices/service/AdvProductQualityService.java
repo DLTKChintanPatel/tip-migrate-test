@@ -377,7 +377,7 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     private String validateApqRecord(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist,
-                                     boolean userAcceptAllWarning, boolean isCreating) throws JsonProcessingException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
         Map<String, String> fails = new HashMap();
         String businessUnit = apqRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -394,8 +394,8 @@ public class AdvProductQualityService extends BaseDAO {
         //  as the user can't edit them. However this would be a case of a bad setup
         //  for NC Type, and should be corrected there not worked around in code
 
-        this.validateApqRecordIdentification(session, apqRecord, apqTypeHist, userAcceptAllWarning || !isCreating, fails, businessUnitList);
-        if(!isCreating) { // While creating there will be no owner field in identification
+        this.validateApqRecordIdentification(session, apqRecord, apqTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList);
+        if(!fromIdentification) { // While creating there will be no owner field in identification
             this.validateApqRecordAtNew(session, apqRecord, apqTypeHist, userAcceptAllWarning, fails);
             if("WP".equals(apqRecord.getApqStatus())) {
                 this.validateApqRecordAtWp(apqRecord, fails);
@@ -504,8 +504,8 @@ public class AdvProductQualityService extends BaseDAO {
                 this.initializeOrUpdateApqRecord(apqRecordToSave, businessUnit, userInfo.getLoginId(), req.isIsCreating());
                 this.updateMemoTextsForApqRecord(session, req, apqRecordToSave);
                 canSave = req.isIsCreating() || (req.isIsUpdating() && this.isApqRecordModified(originalApqRecordInDB, apqRecordToSave));
-
-                String errorMsg = this.validateApqRecord(session, apqRecordToSave, apqTypeHist, req.isUserAcceptedAllWarnings(), req.isIsCreating());
+                boolean fromIdentification = !isNullorEmpty(req.getScreenName()) && EnumTypes.APQ_SCREEN_NAME.APQ_IDENTIFICATION.getValue().equals(req.getScreenName());
+                String errorMsg = this.validateApqRecord(session, apqRecordToSave, apqTypeHist, req.isUserAcceptedAllWarnings(), fromIdentification);
                 if (!isNullorEmpty(errorMsg)) {
                     response.setMessage(errorMsg);
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
