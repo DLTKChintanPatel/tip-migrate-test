@@ -1,4 +1,4 @@
-// LINT_TAG 85811ABA63E30FC5855A7C3701C6F64EF2C831BA169D4F5F9053D6F50A0424C8
+// LINT_TAG 13A2D38C00179BF1215D1357DAE64A4609B43727C7F7E5B1F338AB4EC3F84E6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,6 +94,7 @@ public final class QueryProcess {
         tempInfo.put("CA", "Corrective Action");
         tempInfo.put("IP", "In-Process Inspection");
         tempInfo.put("RI", "Receiving Inspection");
+        tempInfo.put("APQ", "Adv. Product Quality");
         queryTypes = Collections.unmodifiableMap(tempInfo);
     }
     

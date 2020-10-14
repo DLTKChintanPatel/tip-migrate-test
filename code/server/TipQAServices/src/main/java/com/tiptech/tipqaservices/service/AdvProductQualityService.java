@@ -1,4 +1,4 @@
-// LINT_TAG 80543A62666428F27B159B1DA25177BCC1C71BD6A397BE9DC1F79C1E1B131743
+// LINT_TAG 94859FA420CBCC17175C0951349FDED2457377966AEF7284EE112340951BEA32
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -377,7 +377,7 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     private String validateApqRecord(Session session, ApqRecord apqRecord, ApqTypeHist apqTypeHist,
-                                     boolean userAcceptAllWarning, boolean isCreating) throws JsonProcessingException {
+                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
         Map<String, String> fails = new HashMap();
         String businessUnit = apqRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -394,8 +394,8 @@ public class AdvProductQualityService extends BaseDAO {
         //  as the user can't edit them. However this would be a case of a bad setup
         //  for NC Type, and should be corrected there not worked around in code
 
-        this.validateApqRecordIdentification(session, apqRecord, apqTypeHist, userAcceptAllWarning || !isCreating, fails, businessUnitList);
-        if(!isCreating) { // While creating there will be no owner field in identification
+        this.validateApqRecordIdentification(session, apqRecord, apqTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList);
+        if(!fromIdentification) { // While creating there will be no owner field in identification
             this.validateApqRecordAtNew(session, apqRecord, apqTypeHist, userAcceptAllWarning, fails);
             if("WP".equals(apqRecord.getApqStatus())) {
                 this.validateApqRecordAtWp(apqRecord, fails);
@@ -504,8 +504,8 @@ public class AdvProductQualityService extends BaseDAO {
                 this.initializeOrUpdateApqRecord(apqRecordToSave, businessUnit, userInfo.getLoginId(), req.isIsCreating());
                 this.updateMemoTextsForApqRecord(session, req, apqRecordToSave);
                 canSave = req.isIsCreating() || (req.isIsUpdating() && this.isApqRecordModified(originalApqRecordInDB, apqRecordToSave));
-
-                String errorMsg = this.validateApqRecord(session, apqRecordToSave, apqTypeHist, req.isUserAcceptedAllWarnings(), req.isIsCreating());
+                boolean fromIdentification = !isNullorEmpty(req.getScreenName()) && EnumTypes.APQ_SCREEN_NAME.APQ_IDENTIFICATION.getValue().equals(req.getScreenName());
+                String errorMsg = this.validateApqRecord(session, apqRecordToSave, apqTypeHist, req.isUserAcceptedAllWarnings(), fromIdentification);
                 if (!isNullorEmpty(errorMsg)) {
                     response.setMessage(errorMsg);
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -1039,7 +1039,7 @@ public class AdvProductQualityService extends BaseDAO {
             );
             if ("T".equals(typeHist.getActivateParallelEmails())) {
                 for (ApqAppr apqAppr : apqApprList) {
-                    if (!apqAppr.getPresp().equals(assignedTo)) {
+                    if (!apqAppr.getPresp().equals(assignedTo) && !emailSentToLogins.contains(apqAppr.getPresp())) {
                         // sending emails in separate session
                         emailSentToLogins.addAll(
                                 notificationTemplateService.writeEmailRecordForApq(apqRecord, typeHist.getNotifiTempltReassigned(), comments,
@@ -1191,8 +1191,8 @@ public class AdvProductQualityService extends BaseDAO {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         ApqAppr apqAppr = request.getApqAppr();
         if (request.getApqAppr().getApqApprPk() == 0) {
-            ApqAppr existingRecord = advProductQualityDAO.getApqApproval(apqAppr.getApqsn(), apqAppr.getPresp(), apqAppr.getBusinessUnit());
-            if (existingRecord != null) {
+            List<ApqAppr> existingRecord = advProductQualityDAO.getApqApprovalsByPresp(apqAppr.getApqsn(), apqAppr.getPresp(), apqAppr.getBusinessUnit());
+            if (existingRecord.stream().filter(row -> isNullorEmpty(row.getApprovalStatus())).count() >= 1) {
                 response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                 return response;
             }

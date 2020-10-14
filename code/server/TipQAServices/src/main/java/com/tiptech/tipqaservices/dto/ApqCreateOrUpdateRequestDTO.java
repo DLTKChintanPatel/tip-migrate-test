@@ -11,6 +11,7 @@ public class ApqCreateOrUpdateRequestDTO extends BaseRequestDTO {
     private boolean isDeleting;
     private boolean userAcceptedAllWarnings;
     private String conditions;
+    private String screenName;
     // memo text fields
     private String processingCommentText;
     private String riskAssessmentCommentText;
@@ -86,5 +87,13 @@ public class ApqCreateOrUpdateRequestDTO extends BaseRequestDTO {
 
     public void setClosureCommentText(String closureCommentText) {
         this.closureCommentText = closureCommentText;
+    }
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
     }
 }

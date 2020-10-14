@@ -1,4 +1,4 @@
-// LINT_TAG 64ED8AA2A5970B0907B3B1477EC69ADD449CC2C72868BDC651B0E3BD18BB4E80
+// LINT_TAG 78F14FA43928C5CAF743A450FA77660A0BD3D2613401AA44B953C47473A1AD3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2258,6 +2258,11 @@ public class ReceivingInspectionCodeMaintenanceService {
             riCriteria.setMeasurementReq(criteriaData.getMeasurementReq());
             riCriteria.setMeasurementType(criteriaData.getMeasurementType());
             riCriteria.setToleranceType(criteriaData.getToleranceType());
+            riCriteria.setIsInstTextRevised(criteriaData.getIsInstTextRevised());
+
+            if ("T".equals(riCriteria.getIsInstTextRevised())) {
+                riCriteria.setInstText(criteriaData.getInstText());
+            }
                         
             if ( !isNullorEmpty(criteriaData.getCritDesc()) ) {
                 riCriteria.setCritDesc(criteriaData.getCritDesc());

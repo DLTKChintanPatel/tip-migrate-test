@@ -1,4 +1,4 @@
-// LINT_TAG C001974B2F7F4464779781930891DCC48219C461A2C835D0C3C20D0E196056B2
+// LINT_TAG D215C1119F4B417D46CE61AEC8FDED858647696F488CE13D0C4EA42694EFD0F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5473,7 +5473,12 @@ public class InspectionService {
             ipCriteria.setMeasurementReq(criteriaData.getMeasurementReq());
             ipCriteria.setMeasurementType(criteriaData.getMeasurementType());
             ipCriteria.setToleranceType(criteriaData.getToleranceType());
-                        
+            ipCriteria.setIsInstTextRevised(criteriaData.getIsInstTextRevised());
+
+            if ("T".equals(ipCriteria.getIsInstTextRevised())) {
+                ipCriteria.setInstText(criteriaData.getInstText());
+            }
+
             if ( !isNullorEmpty(criteriaData.getCritDesc()) ) {
                 ipCriteria.setCritDesc(criteriaData.getCritDesc());
             }

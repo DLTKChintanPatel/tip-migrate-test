@@ -1,4 +1,4 @@
-// LINT_TAG FEBD4139F3539EC7ECB3D9F53DDBDFA7466C524C1EA21DC14BE3A7069CC4FE62
+// LINT_TAG BD2A4F573B2E7B8A68B513BE8A4698E97BADD2D57FDC0FE05E0ED367CA1D8D74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2303,8 +2303,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     StgClauseCode getStgClauseCodeObject(Object[] queryResults, AgentInfoDTO agentInfo) throws Exception {
         StgClauseCode stgClauseCode = new StgClauseCode();
         stgClauseCode.setClauseCode(Objects.toString(queryResults[4], null));
-        stgClauseCode.setClauseDesc((String) queryResults[5]);
-        stgClauseCode.setClauseText((String) queryResults[6]);
+        stgClauseCode.setClauseDesc(Objects.toString(queryResults[5], null));
+        stgClauseCode.setClauseText(Objects.toString(queryResults[6], null));
         stgClauseCode.setTransType("A");
         stgClauseCode.setrStatus("A");
         stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());

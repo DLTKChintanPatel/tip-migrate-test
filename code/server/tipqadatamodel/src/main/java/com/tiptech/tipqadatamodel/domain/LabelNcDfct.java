@@ -1,6 +1,7 @@
-// LINT_TAG 97C4E3CFC7F395A24C71F0EAA027DF58E4C5E9B67CAC5328B1FD5A509EF5632C
+// LINT_TAG 97C4E3CFC7F395A24C71F0EAA027DF58E4C5E9B67CAC5328B1FD5A509EF5632E
 package com.tiptech.tipqadatamodel.domain;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class LabelNcDfct extends DomainBase {
@@ -10,7 +11,7 @@ public class LabelNcDfct extends DomainBase {
     private String ncPn;
     private String partDesc;
     private String ncPo;
-    private Long ncQtyNc;
+    private BigDecimal ncQtyNc;
     private String loginid;
     private String ncSummary;
     private String ncReferenceDoc;
@@ -64,11 +65,11 @@ public class LabelNcDfct extends DomainBase {
         this.ncPo = ncPo;
     }
 
-    public Long getNcQtyNc() {
+    public BigDecimal getNcQtyNc() {
         return ncQtyNc;
     }
 
-    public void setNcQtyNc(Long ncQtyNc) {
+    public void setNcQtyNc(BigDecimal ncQtyNc) {
         this.ncQtyNc = ncQtyNc;
     }
 

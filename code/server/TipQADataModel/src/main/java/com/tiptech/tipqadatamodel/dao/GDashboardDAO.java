@@ -1,4 +1,4 @@
-// LINT_TAG A04AAC460EE1193DC01040F486F0B233C7928EA9332E710625ADB312C578928E
+// LINT_TAG 865F457D88D1125D065B1E40691A1470C73171B9B86BD42BC2A5F949B945F8D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -426,5 +426,72 @@ public class GDashboardDAO {
     public int executeQuery(String sql, Session session){
         NativeQuery query = session.createNativeQuery(sql);
         return (int) query.uniqueResult();
+    }
+
+    public Map<String,Map<String,Integer>> getApqCounts(Session session, List<String> whoResp) {
+        return  getApqCounts(session, whoResp, null,false);
+    }
+
+    public Map<String,Map<String,Integer>> getApqCounts(Session session, List<String> whoResp, String businessUnit, boolean isApprovalGroup) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT BUSINESS_UNIT, APQ_WHO_RESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM APQ_RECORD \n");
+        sql.append("WHERE APQ_WHO_RESP IN ( :logs ) \n");
+        if(!isApprovalGroup) {
+            sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = APQ_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
+        } else {
+            sql.append("AND BUSINESS_UNIT = (:bu) \n");
+        }
+        sql.append("AND (APQ_STATUS <> 'VD') \n");
+        sql.append("AND (APQ_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY BUSINESS_UNIT, APQ_WHO_RESP ");
+
+        LOGGER.debug("getApqCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("logs", whoResp);
+        if(isApprovalGroup) {
+            query.setParameter("bu", businessUnit);
+        }
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getApqTaskCounts(Session session, List<String> assignTo) {
+        return getApqTaskCounts(session, assignTo, null, false);
+    }
+
+    public Map<String,Map<String,Integer>> getApqTaskCounts(Session session, List<String> assignTo, String businessUnit, boolean isApprovalGroup) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT APQ_RECORD.BUSINESS_UNIT, APQ_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM APQ_RECORD \n");
+        sql.append("INNER JOIN (SELECT DISTINCT APQSN, BUSINESS_UNIT, ASSIGN_TO FROM APQ_TASK_PLAN WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) APQ_TASK_PLAN " +
+                "ON APQ_RECORD.APQSN = APQ_TASK_PLAN.APQSN AND APQ_RECORD.BUSINESS_UNIT = APQ_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append("WHERE APQ_TASK_PLAN.ASSIGN_TO IN ( :logs ) \n");
+        if(!isApprovalGroup) {
+            sql.append("AND (APQ_RECORD.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = APQ_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
+        } else {
+            sql.append("AND APQ_RECORD.BUSINESS_UNIT = ( :bu ) \n");
+        }
+        sql.append("AND (APQ_RECORD.APQ_STATUS <> 'VD') \n");
+        sql.append("AND (APQ_RECORD.APQ_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY APQ_RECORD.BUSINESS_UNIT, APQ_TASK_PLAN.ASSIGN_TO ");
+
+        LOGGER.debug("getApqTaskCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("logs", assignTo);
+        if(isApprovalGroup) {
+            query.setParameter("bu", businessUnit);
+        }
+
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
     }
 }

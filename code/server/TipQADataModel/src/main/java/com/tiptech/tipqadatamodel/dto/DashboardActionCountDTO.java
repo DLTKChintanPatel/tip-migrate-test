@@ -1,4 +1,4 @@
-// LINT_TAG 5E70AFBD15CCBD0A8AB0A92D48CB3699B53CD8666E0B9B1E05D4F76882C2A14A
+// LINT_TAG C44CCAABBECE1E411996A4684325FE9C73E65356D153BC52F77336BA082DC327
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -25,6 +25,8 @@ public class DashboardActionCountDTO {
     private int workOrderCount;
     private String approvalGroup;
     private String groupName;
+    private int apqCount;
+    private int apqTaskCount;
 
     public DashboardActionCountDTO() {
     }
@@ -171,5 +173,21 @@ public class DashboardActionCountDTO {
 
     public void setGroupName(String groupName) {
         this.groupName = groupName;
+    }
+
+    public int getApqCount() {
+        return apqCount;
+    }
+
+    public void setApqCount(int apqCount) {
+        this.apqCount = apqCount;
+    }
+
+    public int getApqTaskCount() {
+        return apqTaskCount;
+    }
+
+    public void setApqTaskCount(int apqTaskCount) {
+        this.apqTaskCount = apqTaskCount;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C5CD2D6225F543BACCDE7CDC25167ED3DD1FED95E0AB5BB9249441844716A6FE
+// LINT_TAG 9B5E411CBC4E294A2264DB235A161C8858C62057204C6E5BAF3B188B5204A722
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,11 +12,13 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import org.apache.commons.lang.StringUtils;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Objects;
+
 import static java.util.Objects.isNull;
-import org.apache.commons.lang.StringUtils;
 
 /**
  *
@@ -136,7 +138,7 @@ public class InspectionPlanDTO extends BaseDTO {
         if(!isNull(item[32])) {
             this.minDecimalPrecision = ((Number)item[32]).longValue();
         }
-        this.measurementType = (String)item[33];
+        this.measurementType = !isNull(item[33]) ? item[33].toString() : null;
         if(!isNull(item[34])) {
             this.percentQty = ((Number)item[34]).longValue();
         }
@@ -150,19 +152,19 @@ public class InspectionPlanDTO extends BaseDTO {
             if(!isNull(item[37])) {
                 this.quantity = (BigDecimal)item[37];
             }
-            this.periodType = (String)item[38];
+            this.periodType = !isNull(item[38]) ? item[38].toString() : null;
             if(!isNull(item[39])) {
                 this.dateNextLoad = (Date)item[39];
             }
             if(!isNull(item[40])) {
                 this.dateExpires = (Date)item[40];
             }
-            this.quantityType = (String)item[41];
-            this.toleranceType = (String)item[42];
-            this.firstarticle = (String)item[43];
+            this.quantityType = !isNull(item[41]) ? item[41].toString() : null;
+            this.toleranceType = !isNull(item[42]) ? item[42].toString() : null;
+            this.firstarticle = !isNull(item[43]) ? item[43].toString() : null;
         } else {
-            this.toleranceType = (String)item[36];
-            this.firstarticle = (String)item[37];
+            this.toleranceType = !isNull(item[36]) ? item[36].toString() : null;
+            this.firstarticle = !isNull(item[37]) ? item[37].toString() : null;
         }
     }
 

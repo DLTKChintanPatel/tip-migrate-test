@@ -40,7 +40,7 @@
                 <comment>PO Number: Purchase Order Number (from Host).</comment>
             </column>
         </property>
-        <property name="ncQtyNc" type="java.lang.Long">
+        <property name="ncQtyNc" type="big_decimal">
             <column name="NC_QTY_NC" precision="14" scale="4">
                 <comment>Quantity Nonconforming: The number of parts within a given lot that have been found to be
                     nonconrforming and for which a NC record is to be generated and
@@ -97,7 +97,7 @@
             CREATE OR REPLACE TRIGGER "LABEL_NC_DFCT_TRG"
             BEFORE INSERT ON LABEL_NC_DFCT
             FOR EACH ROW
-            WHEN ((NEW.LABEL_NC_DFCT_ID IS NULL) OR (NEW.LABEL_NC_DFCT_ID < 1)) BEGIN
+            WHEN ((NEW.LABEL_NC_DFCT_ID IS NULL) OR (NEW.LABEL_NC_DFCT_ID &lt; 1)) BEGIN
             :NEW.LABEL_NC_DFCT_ID := LABEL_NC_DFCT_SEQ.NEXTVAL;
             END;
         </create>

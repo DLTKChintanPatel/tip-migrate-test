@@ -1,4 +1,4 @@
-// LINT_TAG A3039B82C0679DC2659473AD2B0E571BD58FF8904130CA6703B75A03422F6E72
+// LINT_TAG 6F8CD32E1B1AD01B9B861606AC216B18D6A02BC92824C28298F4C24E04B9F485
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1172,7 +1172,7 @@ public class TrainingManagementService {
                 else{
                     gSkillsToEmpUpdate.setOrigBusinessUnit(skillLevelRec.getBusinessUnit());
                 }
-                this.setSkillExpiryDate(skillLevelRec, gSkillsToEmpUpdate, businessUnitList);
+                this.setSkillExpiryDate(skillLevelRec, gSkillsToEmpUpdate, businessUnitList, false);
                 this.savePersonnelToSkillRelComments(gSkillsToEmpUpdate);
                 gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentDBDate());
                 gSkillsToEmpUpdate.setWhoModified(userInfo.getLoginId());
@@ -1182,7 +1182,7 @@ public class TrainingManagementService {
                 String[] excludedProperties = {"GSkillsToEmpPk"};
                 BeanUtils.copyProperties(updatesTmSkillToCourseTemp, gSkillsToEmpUpdate, excludedProperties);
                 this.savePersonnelToSkillRelComments(gSkillsToEmpUpdate);
-                this.setSkillExpiryDate(null, gSkillsToEmpUpdate, businessUnitList);
+                this.setSkillExpiryDate(null, gSkillsToEmpUpdate, businessUnitList, false);
                 gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentDBDate());
                 gSkillsToEmpUpdate.setWhoModified(userInfo.getLoginId());
                 gSkillsToEmpUpdate.setRevision(gSkillsToEmpUpdate.getRevision() + 1);
@@ -1192,11 +1192,11 @@ public class TrainingManagementService {
         return response;
     }
     
-    private void setSkillExpiryDate(GInspSkillLevel skillLevelRec, GSkillsToEmp gSkillsToEmpUpdate, List<String> busienssUnitList){
+    private void setSkillExpiryDate(GInspSkillLevel skillLevelRec, GSkillsToEmp gSkillsToEmpUpdate, List<String> busienssUnitList, boolean ignoreExistingExpiry){
         if(isNull(skillLevelRec)){
             skillLevelRec = inspSkillLevelDAO.checkSkillLevel(gSkillsToEmpUpdate.getSkillLevel(), busienssUnitList);
         }
-        if(!isNull(gSkillsToEmpUpdate.getDateSkillObtained()) && isNull( gSkillsToEmpUpdate.getDateSkillExpires()) && !isNullorEmpty(skillLevelRec.getFrequencyType()) ){
+        if(!isNull(gSkillsToEmpUpdate.getDateSkillObtained()) && (isNull( gSkillsToEmpUpdate.getDateSkillExpires()) || ignoreExistingExpiry) && !isNullorEmpty(skillLevelRec.getFrequencyType()) ){
             Long frequency = isNull(skillLevelRec.getFrequency()) ? 0L : skillLevelRec.getFrequency();
             switch(skillLevelRec.getFrequencyType()){
                 case "D":
@@ -1767,7 +1767,7 @@ public class TrainingManagementService {
             gSkillsToEmp.setSkillLevel(tmClassScheduleDTO.getSkillLevel());
             gSkillsToEmp.setPisn(personnel.getPisn());
             gSkillsToEmp.setDateSkillObtained(tmClassScheduleDTO.getDateCompleted());
-            setSkillExpiryDate(inspSkillLevel, gSkillsToEmp, businessUnits);
+            setSkillExpiryDate(inspSkillLevel, gSkillsToEmp, businessUnits, true);
             gSkillsToEmp.setReasonModified(req.getReasonModified());
             gSkillsToEmp.setTestResult(tmSchedulingDTO.getTestResults());
             gSkillsToEmp.setDateExtended(null);
