@@ -1,4 +1,4 @@
-// LINT_TAG E91B09C7DB365FFA27C4F698A6F16D10CC3D04EDD661144447580C942247F8C8
+// LINT_TAG 55C7BF35037520FDEA90AE0547710D4F38BA6E0624D8D032DEDD731530C3C1D9
 'use strict';
 import $log from 'hlog';
 
@@ -68,6 +68,10 @@ class ipInspectResultService {
 
     listSpcCriteria(request) {
         return this.dataService.listCriteria(request).then(result => result.data);
+    }
+
+    saveLabelData(request) {
+        return this.dataService.saveLabelData(request).then(result => result.data);
     }
 
     getDispositionListColumns ( lang, self, $scope, $compile ) {

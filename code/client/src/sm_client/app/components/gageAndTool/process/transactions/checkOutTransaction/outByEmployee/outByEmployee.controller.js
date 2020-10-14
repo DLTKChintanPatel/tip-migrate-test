@@ -1,4 +1,4 @@
-// LINT_TAG FB73E8982AA07CCF37A97D48CC45EA7FC0A952989D2A2DE1F5632997B2907062
+// LINT_TAG 6388FB9BD476469CEAB283610FB98B2730D83F9123AA59BB615D945E10C83F2
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -301,11 +301,33 @@ class OutByEmployeeController extends CheckOutTransactionController {
             }
             // }, 500);
             //}
-        } else {
+        } else if (this.userData.businessUnitObj.printCsvLblFile == "C") {
             let form = this.constructDownloadCvsForm(selectedRows);
             form.submit();
             document.body.removeChild( form );
+        } else {
+            if (selectedRows.length > 0) {
+                this.saveLabelData(selectedRows);
+            } else {
+                this.messageDialogBoxService.show(this.vari[0].NO_CHECKED_OUT_RECORD_SELECTED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         }
+    }
+
+    saveLabelData(selectedRows) {
+        let gtTransactionCSVData = this.prepParamsForReportCvs(selectedRows);
+        let params = {
+            "businessUnit":         this.userData.businessUnit,
+            "gtTransactionCSVData": gtTransactionCSVData
+        };
+
+        this.gtOutByEmployeeService.saveLabelData(params).then(data => {
+            if ( data.message ) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.messageDialogBoxService.show(this.vari[0].CHECKED_OUT_LABEL_RECORD_SAVED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 
     constructDownloadCvsForm (rows) {

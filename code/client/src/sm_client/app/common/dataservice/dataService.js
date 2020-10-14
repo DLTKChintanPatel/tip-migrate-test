@@ -1,5 +1,5 @@
 
-// LINT_TAG 519B623486CEF10BEDD034118BF58C81D3A41FE8AFED61A3B789F1C3476DE683
+// LINT_TAG 6FE71BD368D13682D2A1FB5C9C10A4D0E9970400B07775AF902735BC2E726F52
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9341,6 +9341,10 @@ class DataService {
 
     reassignApqRecord(params) {
         return this.doPut('apq/reassignApqRecord', params);
+    }
+
+    saveLabelData(params) {
+        return this.doPut('saveLabelData', params);
     }
 
     static factory($q, $http, restService) {

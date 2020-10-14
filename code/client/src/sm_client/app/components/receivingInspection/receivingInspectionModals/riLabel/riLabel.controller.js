@@ -1,4 +1,4 @@
-// LINT_TAG F7E8A44CB30CE0423BDFFF934B6F64EB393680C4066B266EF06BB0D8D6CC6AD0
+// LINT_TAG A9872A98EB2A892D31DBB7C6AA744A04D3116F2AA582C516570C2B291F5A312A
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
@@ -31,12 +31,30 @@ class riLabelController extends ReceivingInspectionController {
             } else {
                 this.createCsv();
             }
-        } else {
+        } else if (this.userData.businessUnitObj.printCsvLblFile == 'P') {
             this.form = {
                 "riLabelOption": '1'
             };
             angular.element('#rilabeloptionmodal').modal('show');
+        } else {
+            this.saveLabelData();
         }
+    }
+
+    saveLabelData() {
+        let riResultCSVData = this.prepParamsForCsv();
+        let params = {
+            "businessUnit":    this.userData.businessUnit,
+            "riResultCSVData": riResultCSVData
+        };
+
+        this.dataService.saveLabelData(params).then(data => {
+            if ( data.data.message ) {
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.messageDialogBoxService.show(this.vari[0].RI_INSP_LABEL_RECORD_SAVED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 
     riLabelOptionOk () {
