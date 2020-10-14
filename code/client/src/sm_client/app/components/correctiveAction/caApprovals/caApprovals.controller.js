@@ -616,6 +616,21 @@ class CaApprovalsController extends CorrectiveActionController {
                         if ( data.isValid == true ) {
                             this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
                             angular.element( '#markAsApproval' ).modal( 'show' );
+                        } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            window.localStorage.setItem('moduleSn', this.caRecord.casn);
+                            window.localStorage.setItem('caType', this.caType.type);
+                            window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                            window.localStorage.setItem('groupId', selectedRowData.presp);
+                            window.localStorage.setItem('caWhoResp', this.ApprUserName ? this.ApprUserName : this.userData.loginId);
+                            window.localStorage.setItem('approvalStatus', "ACC");
+                            window.localStorage.setItem('caApprPk', selectedRowData.caApprPk);
+                            window.localStorage.setItem('asmntOrder', selectedRowData.asmntOrder);
+                            window.localStorage.setItem('revision', selectedRowData.revision);
+                            window.localStorage.setItem('isInsert', false);
+                            window.localStorage.setItem('moduleName', 'CA');
+                            window.localStorage.setItem('userChanged', true);
+
+                            window.open("../saml/login", '_blank');
                         } else {
                             this.changeApprovalType = "APR";
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
@@ -648,6 +663,21 @@ class CaApprovalsController extends CorrectiveActionController {
                             this.markAsApprovalMsg = this.vari[0].MARK_LINE_AS_REJECT;
                             this.markAsApprovalMsg = this.markAsApprovalMsg.replace("%1%", this.selectedRowData.presp);
                             angular.element( '#markAsReject' ).modal( 'show' );
+                        } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            window.localStorage.setItem('moduleSn', this.caRecord.casn);
+                            window.localStorage.setItem('caType', this.caType.type);
+                            window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                            window.localStorage.setItem('groupId', selectedRowData.presp);
+                            window.localStorage.setItem('caWhoResp', this.ApprUserName ? this.ApprUserName : this.userData.loginId);
+                            window.localStorage.setItem('approvalStatus', "REJ");
+                            window.localStorage.setItem('caApprPk', selectedRowData.caApprPk);
+                            window.localStorage.setItem('asmntOrder', selectedRowData.asmntOrder);
+                            window.localStorage.setItem('revision', selectedRowData.revision);
+                            window.localStorage.setItem('isInsert', false);
+                            window.localStorage.setItem('moduleName', 'CA');
+                            window.localStorage.setItem('userChanged', true);
+
+                            window.open("../saml/login", '_blank');
                         } else {
                             this.changeApprovalType = "REJ";
                             angular.element( '#changeApprovalModel' ).modal( 'show' );

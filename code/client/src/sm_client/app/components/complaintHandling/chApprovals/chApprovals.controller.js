@@ -629,6 +629,22 @@ class ChApprovalsController extends ComplaintHandlingController {
                             if ( data.isValid == true ) {
                                 this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
                                 angular.element( '#markAsApproval' ).modal( 'show' );
+                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
+                                window.localStorage.setItem('moduleSn', this.chRecord.chsn);
+                                window.localStorage.setItem('chType', this.chType.chType);
+                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                window.localStorage.setItem('groupId', this.selectedRowData.presp);
+                                window.localStorage.setItem('chWhoResp', this.ApprUserName ? this.ApprUserName : this.userData.loginId);
+                                window.localStorage.setItem('approvalStatus', "ACC");
+                                window.localStorage.setItem('chApprPk', this.selectedRowData.chApprPk);
+                                window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                                window.localStorage.setItem('revision', this.selectedRowData.revision);
+                                window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
+                                window.localStorage.setItem('isInsert', false);
+                                window.localStorage.setItem('moduleName', 'CH');
+                                window.localStorage.setItem('userChanged', true);
+
+                                window.open("../saml/login", '_blank');
                             } else {
                                 angular.element( '#changeApprovalModel' ).modal( 'show' );
                             }
@@ -688,6 +704,22 @@ class ChApprovalsController extends ComplaintHandlingController {
                             if ( data.isValid == true ) {
                                 this.markAsApprovalMsg = this.vari[0].DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO.replace( "%1%", this.selectedRowData.presp );
                                 angular.element( '#markAsReject' ).modal( 'show' );
+                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
+                                window.localStorage.setItem('moduleSn', this.chRecord.chsn);
+                                window.localStorage.setItem('chType', this.chType.chType);
+                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                window.localStorage.setItem('groupId', this.selectedRowData.presp);
+                                window.localStorage.setItem('chWhoResp', this.ApprUserName ? this.ApprUserName : this.userData.loginId);
+                                window.localStorage.setItem('approvalStatus', "REJ");
+                                window.localStorage.setItem('chApprPk', this.selectedRowData.chApprPk);
+                                window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                                window.localStorage.setItem('revision', this.selectedRowData.revision);
+                                window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
+                                window.localStorage.setItem('isInsert', false);
+                                window.localStorage.setItem('moduleName', 'CH');
+                                window.localStorage.setItem('userChanged', true);
+
+                                window.open("../saml/login", '_blank');
                             } else {
                                 angular.element( '#changeRejectModel' ).modal( 'show' );
                             }

@@ -1,4 +1,4 @@
-// LINT_TAG EEA8ECC92849AEAAF07B4136EE6246E2313B32F6714A764787FF3E5A9C0BE924
+// LINT_TAG 4EEE8593DD5EA3E13D96F39C3BCCD122EA9B381CA14377F0C66AF44BDAE83F71
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -99,7 +99,7 @@ class ComplaintHandlingController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
 
-        if (this.objectIsEmpty(this.userData.menuAccessMap.CHfrmChProcess502) || this.userData.menuAccessMap.CHfrmChProcess502 == 'N') {
+        if (this.objectIsEmpty(this.userData.menuAccessMap.CHfrmChProcess502) || this.userData.menuAccessMap.CHfrmChProcess502.accessType == 'N') {
             $state.go(this.$state.previousState.name);
         }
     }
@@ -806,6 +806,7 @@ class ComplaintHandlingController extends ComponentController {
         if (this.domain.ncPwadmin &&
                 this.domain.ncPwadmin.allowDocumentCreation == 'T' &&
                 this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingNcTrace == 'T' &&
+                this.domain.userHasEditAccess &&
                 !this.domain.lockedByOther &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
@@ -820,6 +821,7 @@ class ComplaintHandlingController extends ComponentController {
             (this.domain.caPwadmin &&
                 this.domain.caPwadmin.allowDocumentCreation == 'T' &&
                 this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingCaTrace == 'T' &&
+                this.domain.userHasEditAccess &&
                 !this.domain.lockedByOther &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
@@ -1302,7 +1304,7 @@ class ComplaintHandlingController extends ComponentController {
                         setTimeout(() => {
                             angular.element('#reassignModel').modal('show');
                             openReassignModal(this.chType, this, "CH",  this.domain.getPwadmin().allowReassignEmailCc == 'T');
-                        },0);
+                        }, 0);
                     } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
