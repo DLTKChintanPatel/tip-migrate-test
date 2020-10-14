@@ -262,6 +262,10 @@
         <property name="fileStoragePath" type="string">
             <column length="255" name="FILE_STORAGE_PATH" />
         </property>
+        <property name="suppressSsoApproval" type="string">
+            <column length="1" name="SUPPRESS_SSO_APPROVAL">
+            </column>
+        </property>
     </class>
 
   <database-object>

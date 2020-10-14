@@ -9959,3 +9959,4 @@ CHECKED_OUT_LABEL_RECORD_SAVED = Checked Out label record is saved.
 NO_CHECKED_OUT_RECORD_SELECTED = No Checked Out record selected.
 IP_INSP_LABEL_RECORD_SAVED = IP Inspection label record is saved.
 RI_INSP_LABEL_RECORD_SAVED = RI Inspection label record is saved.
+SUPPRESS_SSO_AUTHENTICATION_FOR_OVER_THE_SHOULDER_APPROVALS=Suppress SSO Authentication for Over The Shoulder Approvals

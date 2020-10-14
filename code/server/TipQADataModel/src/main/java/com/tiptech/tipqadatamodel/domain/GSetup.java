@@ -67,6 +67,7 @@ public class GSetup extends DomainBase {
      private String storeAttachmentsToFile;
      private String fileStoragePath;
      private String allowFreeFormDataset;
+     private String suppressSsoApproval;
 
      //nonDb Field
      private String dbVersionInfo;
@@ -74,6 +75,14 @@ public class GSetup extends DomainBase {
     public GSetup() {
         super();
         this.storeAttachmentsToFile = "F";
+    }
+
+    public String getSuppressSsoApproval() {
+        return suppressSsoApproval;
+    }
+
+    public void setSuppressSsoApproval(String suppressSsoApproval) {
+        this.suppressSsoApproval = suppressSsoApproval;
     }
 
     public long getGSetupPk() {
