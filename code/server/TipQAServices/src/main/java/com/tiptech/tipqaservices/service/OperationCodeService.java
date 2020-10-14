@@ -1,4 +1,4 @@
-// LINT_TAG BBA8F844075770B8F5468D636598114FEB5AAB61F935368541B459C068AE9947
+// LINT_TAG 4CBD11506BD2F1D4F250F2028222A60A260B22EE4EACD39AEBECEB502946C265
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -735,8 +735,15 @@ public class OperationCodeService {
     public BaseDTO createOrUpdateMultipleOpToCommonCriteria(OperationToCommonCriteriaListRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList;
+        businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        for (OperationToCommonCriteriaRequestDTO opToComCrit : request.getOpToCritList()) {
+            List<IpOperationToCrit> existingCriteria = criteriaDAO.getIpOperationtoCritList(opToComCrit.getOperationCode(), opToComCrit.getCriteriaCode(), opToComCrit.getWarehouse(), businessUnitList);
+            if (existingCriteria.size() > 0) {
+                response.setMessage("DUPLICATE_CRITERIA_EXISTS");
+                return response;
+            }
+        }
         for(OperationToCommonCriteriaRequestDTO opToComCrit : request.getOpToCritList()){
-            businessUnitList = businessUnitService.getChildParentBusinessUnitList(opToComCrit.getBusinessUnit());
             criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(opToComCrit, businessUnitList);
         }
 
