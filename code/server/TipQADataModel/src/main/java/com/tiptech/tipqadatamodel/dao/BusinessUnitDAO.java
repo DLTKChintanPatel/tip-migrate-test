@@ -1,4 +1,4 @@
-// LINT_TAG C262A36FD2EE9A5DD4A5FE55BBE55344DFB139CE9D51BF33F72726E3B8FBC684
+// LINT_TAG D248110D3F770E2B43DAB599A6A1A58E1E739D7C907603CD85FC6592E3C08F44
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -15,6 +15,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -575,6 +576,23 @@ public class BusinessUnitDAO extends BaseDAO {
                 buList.add(gBusinessUnit.getParentBu());
         }
         return buList;
+    }
+
+    @Transactional
+    public void deleteLabelDataFromTable(String businessUnit, String tableName, Date deleteFromDate) {
+        StringBuilder labelDataDeletionSql = new StringBuilder(1024);
+        labelDataDeletionSql.append(" DELETE FROM ");
+        labelDataDeletionSql.append(tableName);
+        labelDataDeletionSql.append(" where BUSINESS_UNIT = :businessUnit  ");
+        labelDataDeletionSql.append(" and DATE_GENERATED <= :deleteFrom ");
+
+        Session session = sessionFactory.getCurrentSession();
+        String qStr = labelDataDeletionSql.toString();
+        NativeQuery query = session.createNativeQuery(qStr);
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("deleteFrom", deleteFromDate);
+        query.executeUpdate();
     }
     
 }

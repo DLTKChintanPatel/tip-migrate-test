@@ -1,4 +1,4 @@
-// LINT_TAG 97C4E3CFC7F395A24C71F0EAA027DF58E4C5E9B67CAC5328B1FD5A509EF5632C
+// LINT_TAG 97C4E3CFC7F395A24C71F0EAA027DF58E4C5E9B67CAC5328B1FD5A509EF5632D
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -7,6 +7,7 @@ import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.FetchType;
 import javax.persistence.Lob;
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -16,8 +17,8 @@ public class LabelIpInsp extends DomainBase {
     private String workOrder;
     private String partNumber;
     private String partDesc;
-    private Long lotQty;
-    private Long acceptedQty;
+    private BigDecimal lotQty;
+    private BigDecimal acceptedQty;
     @JsonIgnore
     @Lob
     @Basic(fetch = FetchType.EAGER)
@@ -127,19 +128,19 @@ public class LabelIpInsp extends DomainBase {
         this.partDesc = partDesc;
     }
 
-    public Long getLotQty() {
+    public BigDecimal getLotQty() {
         return lotQty;
     }
 
-    public void setLotQty(Long lotQty) {
+    public void setLotQty(BigDecimal lotQty) {
         this.lotQty = lotQty;
     }
 
-    public Long getAcceptedQty() {
+    public BigDecimal getAcceptedQty() {
         return acceptedQty;
     }
 
-    public void setAcceptedQty(Long acceptedQty) {
+    public void setAcceptedQty(BigDecimal acceptedQty) {
         this.acceptedQty = acceptedQty;
     }
 

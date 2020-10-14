@@ -1,4 +1,4 @@
-// LINT_TAG 45DCD9BEC0F040BF566ED9FD628BC10737CDD4E7D7FD768569FE1F4E3BACDAE
+// LINT_TAG 39628A9900E225AA726AC8C2595F296334A0D12F8C034EB1FA56D8D7E8B9E239
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,6 +135,7 @@ import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GAutoLevelExt;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -232,6 +233,9 @@ import com.tiptech.tipqadatamodel.domain.GtTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.domain.LabelCheckOutToolNum;
+import com.tiptech.tipqadatamodel.domain.LabelIpInsp;
+import com.tiptech.tipqadatamodel.domain.LabelRiInsp;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
@@ -372,6 +376,8 @@ import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
@@ -427,6 +433,7 @@ import com.tiptech.tipqadatamodel.dto.RepairOrderListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiResultCSVGenerateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
@@ -598,6 +605,7 @@ import com.tiptech.tipqaservices.dto.GtTstStationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtVendUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GtVendUseResponseListDTO;
+import com.tiptech.tipqaservices.dto.IPInspectResultCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTypeBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
@@ -616,6 +624,9 @@ import com.tiptech.tipqaservices.dto.SampleAdjustRequestDTO;
 import com.tiptech.tipqaservices.dto.SampleAdjustSetupReponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveLabelDataProcessDTO;
+import com.tiptech.tipqaservices.dto.SaveLabelDataRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveLabelDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListResponseDTO;
@@ -645,6 +656,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -666,8 +678,13 @@ public class CommonCodeMaintService {
 
     final static Logger logger = LogManager.getLogger(CommonCodeMaintService.class);
 
+    private static final long DAY_IN_MS = 86400000L; // 1000 * 60 * 60 * 24
+
     @Autowired
     private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDao;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -6477,5 +6494,91 @@ public class CommonCodeMaintService {
         gCategoryDAO.saveOrUpdate(gCategory);
         response.setgCategory(gCategoryDAO.getGCategoryByCategory(gCategory.getCategory(), businessUnitList));
         return response;
+    }
+
+    public SaveLabelDataResponseDTO saveLabelData(SaveLabelDataRequestDTO request) throws Exception{
+        SaveLabelDataResponseDTO response = new SaveLabelDataResponseDTO();
+        SaveLabelDataProcessDTO saveLabelDataProcessDTO = processSaveLabelDataProcessDTOData(request);
+
+        if(!isNull(request.getGtTransactionCSVData())) {
+            List<LabelCheckOutToolNum> labelCheckOutToolNumList = saveLabelCheckOutToolNum(
+                    request.getGtTransactionCSVData(), saveLabelDataProcessDTO);
+            response.setLabelCheckOutToolNumList(labelCheckOutToolNumList);
+            purgeLabelData("LABEL_CHECK_OUT_TOOL_NUM", saveLabelDataProcessDTO);
+        }
+
+        if(!isNull(request.getIpInspectCSVData())) {
+            LabelIpInsp labelIpInsp = saveLabelIpInsp(request.getIpInspectCSVData(), saveLabelDataProcessDTO);
+            response.setLabelIpInsp(labelIpInsp);
+            purgeLabelData("LABEL_IP_INSP", saveLabelDataProcessDTO);
+        }
+
+        if(!isNull(request.getRiResultCSVData())) {
+            LabelRiInsp labelRiInsp = saveLabelRiInsp(request.getRiResultCSVData(), saveLabelDataProcessDTO);
+            response.setLabelRiInsp(labelRiInsp);
+            purgeLabelData("LABEL_RI_INSP", saveLabelDataProcessDTO);
+        }
+
+        return response;
+    }
+
+    private SaveLabelDataProcessDTO processSaveLabelDataProcessDTOData(SaveLabelDataRequestDTO request) {
+        String businessUnit = request.getBusinessUnit();
+        GBusinessUnit businessUnitObj = businessUnitDao.getGBusinessUnit(businessUnit);
+        Date currentDate = dateUtils.getCurrentDBDate();
+        Long noOfDaysToPurgeLog = businessUnitObj.getPurgeDbRecordsOlderThan();
+        Date removeBeforeDate = new Date(currentDate.getTime() - noOfDaysToPurgeLog * DAY_IN_MS);
+
+        SaveLabelDataProcessDTO saveLabelDataProcessDTO = new SaveLabelDataProcessDTO();
+        saveLabelDataProcessDTO.setBusinessUnit(businessUnit);
+        saveLabelDataProcessDTO.setCurrentDate(currentDate);
+        saveLabelDataProcessDTO.setNoOfDaysToPurgeLog(noOfDaysToPurgeLog);
+        saveLabelDataProcessDTO.setRemoveBeforeDate(removeBeforeDate);
+
+        return saveLabelDataProcessDTO;
+    }
+
+    private List<LabelCheckOutToolNum> saveLabelCheckOutToolNum(GtTransactionOutCvsDTO gtTransactionCSVData,
+                                                                SaveLabelDataProcessDTO saveLabelDataProcessDTO) throws Exception {
+        List<LabelCheckOutToolNum> labelCheckOutToolNumList = new ArrayList<>();
+        List<GtTransactionOutCvsListDTO> csvList = gtTransactionCSVData.getCvsList();
+
+        for (GtTransactionOutCvsListDTO csvData : csvList) {
+            LabelCheckOutToolNum labelCheckOutToolNum = new LabelCheckOutToolNum();
+            PropertyHelper.copyProperties(csvData, labelCheckOutToolNum);
+            Date calDueDate = new SimpleDateFormat("MM/dd/yyyy").parse(csvData.getCalDueDate());
+            labelCheckOutToolNum.setCalDueDate(calDueDate);
+            labelCheckOutToolNum.setBusinessUnit(saveLabelDataProcessDTO.getBusinessUnit());
+            labelCheckOutToolNum.setDateGenerated(saveLabelDataProcessDTO.getCurrentDate());
+            businessUnitDao.saveOrUpdateObject(labelCheckOutToolNum);
+            labelCheckOutToolNumList.add(labelCheckOutToolNum);
+        }
+        return labelCheckOutToolNumList;
+    }
+
+    private LabelIpInsp saveLabelIpInsp(IPInspectResultCSVGenerateRequestDTO gtTransactionOutCsvData,
+                                        SaveLabelDataProcessDTO saveLabelDataProcessDTO) throws Exception {
+        LabelIpInsp labelIpInsp = new LabelIpInsp();
+        PropertyHelper.copyProperties(gtTransactionOutCsvData, labelIpInsp);
+        labelIpInsp.setBusinessUnit(saveLabelDataProcessDTO.getBusinessUnit());
+        labelIpInsp.setDateGenerated(saveLabelDataProcessDTO.getCurrentDate());
+        businessUnitDao.saveOrUpdateObject(labelIpInsp);
+        return labelIpInsp;
+    }
+
+    private LabelRiInsp saveLabelRiInsp(RiResultCSVGenerateRequestDTO riResultCSVData,
+                                        SaveLabelDataProcessDTO saveLabelDataProcessDTO) throws Exception{
+        LabelRiInsp labelRiInsp = new LabelRiInsp();
+        PropertyHelper.copyProperties(riResultCSVData, labelRiInsp);
+        labelRiInsp.setBusinessUnit(saveLabelDataProcessDTO.getBusinessUnit());
+        labelRiInsp.setDateGenerated(saveLabelDataProcessDTO.getCurrentDate());
+        businessUnitDao.saveOrUpdateObject(labelRiInsp);
+        return  labelRiInsp;
+    }
+    private void purgeLabelData(String tableName, SaveLabelDataProcessDTO saveLabelDataProcessDTO) throws Exception {
+        if (saveLabelDataProcessDTO.getNoOfDaysToPurgeLog() > 0) {
+            businessUnitDao.deleteLabelDataFromTable(saveLabelDataProcessDTO.getBusinessUnit(), tableName,
+                    saveLabelDataProcessDTO.getRemoveBeforeDate());
+        }
     }
 }

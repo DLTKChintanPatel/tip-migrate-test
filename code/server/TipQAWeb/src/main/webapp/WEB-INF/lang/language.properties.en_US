@@ -9955,3 +9955,7 @@ PURGE_DATABASE_RECORDS_OLDER_THAN = Purge Database Records Older Than
 GENERATE_CSV_FILE = Generate Comma Separated Value (CSV) File
 MORE_THAN_ONE_NC_LETTER_EXIST_CHOOSE = More than one NC Letter exists with no CA Number Association. Please choose one or more NC Letter.
 APQ_TASKS = APQ Tasks
+CHECKED_OUT_LABEL_RECORD_SAVED = Checked Out label record is saved.
+NO_CHECKED_OUT_RECORD_SELECTED = No Checked Out record selected.
+IP_INSP_LABEL_RECORD_SAVED = IP Inspection label record is saved.
+RI_INSP_LABEL_RECORD_SAVED = RI Inspection label record is saved.

@@ -29,7 +29,7 @@
                 <comment>PO Number: Purchase Order Number (from Host).</comment>
             </column>
         </property>
-        <property name="lineNumber" type="long">
+        <property name="lineNumber" type="java.lang.Long">
             <column name="LINE_NUMBER" precision="10" scale="0" not-null="true">
                 <comment>PO Line Number: The number of the line item on the purchase order associated with a material
                     receipt (Purchase Order Line Number from Host).
@@ -63,12 +63,12 @@
                 </comment>
             </column>
         </property>
-        <property name="lotQty" type="java.lang.Long">
+        <property name="lotQty" type="big_decimal">
             <column name="LOT_QTY" precision="14" scale="4">
                 <comment>Lot Quantity: The quantity of parts within a lot.</comment>
             </column>
         </property>
-        <property name="acceptedQty" type="java.lang.Long">
+        <property name="acceptedQty" type="big_decimal">
             <column name="ACCEPTED_QTY" precision="14" scale="4">
                 <comment>Lot Quantity: The quantity of parts within a lot.</comment>
             </column>
@@ -139,7 +139,7 @@
             CREATE OR REPLACE TRIGGER "LABEL_RI_INSP_TRG"
             BEFORE INSERT ON LABEL_RI_INSP
             FOR EACH ROW
-            WHEN ((NEW.LABEL_RI_INSP_ID IS NULL) OR (NEW.LABEL_RI_INSP_ID < 1)) BEGIN
+            WHEN ((NEW.LABEL_RI_INSP_ID IS NULL) OR (NEW.LABEL_RI_INSP_ID &lt; 1)) BEGIN
             :NEW.LABEL_RI_INSP_ID := LABEL_RI_INSP_SEQ.NEXTVAL;
             END;
         </create>

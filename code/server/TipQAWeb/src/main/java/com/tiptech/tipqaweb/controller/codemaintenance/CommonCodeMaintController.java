@@ -1,4 +1,4 @@
-// LINT_TAG 88A362618E701529081FA2073821F2A8F7247DBD56DB3FA2B312570EFE79814
+// LINT_TAG E725A60E24459194F567B1A76197518B576A152E1EC4B4780974B8202BA7AE13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -365,6 +365,8 @@ import com.tiptech.tipqaservices.dto.SampleAdjustRequestDTO;
 import com.tiptech.tipqaservices.dto.SampleAdjustSetupReponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveLabelDataRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveLabelDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListResponseDTO;
@@ -4095,6 +4097,20 @@ public class CommonCodeMaintController {
             logger.error(e.getMessage(), e);
             response = new GCategorySaveUpdateResponseDTO();
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveLabelData", method = RequestMethod.PUT)
+    public @ResponseBody
+    SaveLabelDataResponseDTO saveLabelData(@RequestBody SaveLabelDataRequestDTO request) {
+        SaveLabelDataResponseDTO response = new SaveLabelDataResponseDTO();
+        try{
+            response = commonCodeMaintService.saveLabelData(request);
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

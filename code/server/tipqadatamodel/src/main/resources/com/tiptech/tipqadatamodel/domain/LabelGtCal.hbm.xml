@@ -79,7 +79,7 @@
             CREATE OR REPLACE TRIGGER "LABEL_GT_CAL_TRG"
             BEFORE INSERT ON LABEL_GT_CAL
             FOR EACH ROW
-            WHEN ((NEW.LABEL_GT_CAL_ID IS NULL) OR (NEW.LABEL_GT_CAL_ID < 1)) BEGIN
+            WHEN ((NEW.LABEL_GT_CAL_ID IS NULL) OR (NEW.LABEL_GT_CAL_ID &lt; 1)) BEGIN
             :NEW.LABEL_GT_CAL_ID := LABEL_GT_CAL_SEQ.NEXTVAL;
             END;
         </create>

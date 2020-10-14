@@ -1,4 +1,4 @@
-// LINT_TAG 97C4E3CFC7F395A24C71F0EAA027DF58E4C5E9B67CAC5328B1FD5A509EF5632C
+// LINT_TAG 97C4E3CFC7F395A24C71F0EAA027DF58E4C5E9B67CAC5328B1FD5A509EF5632F
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -7,6 +7,7 @@ import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.FetchType;
 import javax.persistence.Lob;
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -15,14 +16,14 @@ public class LabelRiInsp extends DomainBase {
     private String businessUnit;
     private String receiverNum;
     private String poNumber;
-    private long lineNumber;
+    private Long lineNumber;
     private String partNumber;
     private String partDesc;
     private String partRevision;
     private String supplier;
     private Date shelfLifeExpire;
-    private Long lotQty;
-    private Long acceptedQty;
+    private BigDecimal lotQty;
+    private BigDecimal acceptedQty;
     private String inspectedBy;
     private String siteCode;
     private String wdsProject;
@@ -69,11 +70,11 @@ public class LabelRiInsp extends DomainBase {
         this.poNumber = poNumber;
     }
 
-    public long getLineNumber() {
+    public Long getLineNumber() {
         return lineNumber;
     }
 
-    public void setLineNumber(long lineNumber) {
+    public void setLineNumber(Long lineNumber) {
         this.lineNumber = lineNumber;
     }
 
@@ -117,19 +118,19 @@ public class LabelRiInsp extends DomainBase {
         this.shelfLifeExpire = shelfLifeExpire;
     }
 
-    public Long getLotQty() {
+    public BigDecimal getLotQty() {
         return lotQty;
     }
 
-    public void setLotQty(Long lotQty) {
+    public void setLotQty(BigDecimal lotQty) {
         this.lotQty = lotQty;
     }
 
-    public Long getAcceptedQty() {
+    public BigDecimal getAcceptedQty() {
         return acceptedQty;
     }
 
-    public void setAcceptedQty(Long acceptedQty) {
+    public void setAcceptedQty(BigDecimal acceptedQty) {
         this.acceptedQty = acceptedQty;
     }
 

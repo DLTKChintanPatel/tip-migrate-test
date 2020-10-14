@@ -32,12 +32,12 @@
                 <comment>Part Description : An explanation of the Part.</comment>
             </column>
         </property>
-        <property name="lotQty" type="java.lang.Long">
+        <property name="lotQty" type="big_decimal">
             <column name="LOT_QTY" precision="14" scale="4">
                 <comment>Lot Quantity: The quantity of parts within a lot.</comment>
             </column>
         </property>
-        <property name="acceptedQty" type="java.lang.Long">
+        <property name="acceptedQty" type="big_decimal">
             <column name="ACCEPTED_QTY" precision="14" scale="4">
                 <comment>Lot Quantity: The quantity of parts within a lot.</comment>
             </column>
@@ -266,7 +266,7 @@
             CREATE OR REPLACE TRIGGER "LABEL_IP_INSP_TRG"
             BEFORE INSERT ON LABEL_IP_INSP
             FOR EACH ROW
-            WHEN ((NEW.LABEL_IP_INSP_ID IS NULL) OR (NEW.LABEL_IP_INSP_ID < 1)) BEGIN
+            WHEN ((NEW.LABEL_IP_INSP_ID IS NULL) OR (NEW.LABEL_IP_INSP_ID &lt; 1)) BEGIN
             :NEW.LABEL_IP_INSP_ID := LABEL_IP_INSP_SEQ.NEXTVAL;
             END;
         </create>
