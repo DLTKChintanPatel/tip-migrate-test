@@ -1,4 +1,4 @@
-// LINT_TAG A44EB77159DEBB72EB7D54878FF2E60079FE10492E42ACBA2D092D9866869348
+// LINT_TAG C691A935E8482E500331B16DDC2223082AD78BD1251AF2E750326360E6A9D065
 'use strict';
 
 import GridController from '../../grid/grid.controller';
@@ -91,6 +91,8 @@ class ApqActionHistoryController extends AdvProductQualityController {
         if (mtsn > 0) {
             let params = {
                 "mtsn":         mtsn,
+                "moduleType":   "APQ",
+                "rStatus":      "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.apqActionHistoryService.getMemo(params).then(data => {

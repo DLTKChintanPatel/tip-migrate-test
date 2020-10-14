@@ -1,4 +1,4 @@
-// LINT_TAG F7DAAF193C62A98306320E5553F3A4BC2AFF6220920325CFEBE02AD5BE236DB
+// LINT_TAG 8A1D743ED667D0B4A131465D47D0EA3D3A308AD8CFC53E902256FBC93F2AB2BD
 'use strict';
 import $log from 'hlog';
 
@@ -66,6 +66,10 @@ class OperationToCommonCritService {
 
     saveOperationToCommonCritData(request) {
         return this.dataService.saveOrUpdateOperationToCommonCriteria(request).then(result => result.data);
+    }
+
+    saveMultipleOperationToCommonCriteria(request) {
+        return this.dataService.saveMultipleOperationToCommonCriteria(request).then(result => result.data);
     }
 
     getOperationToCommonCriteriaList(request) {

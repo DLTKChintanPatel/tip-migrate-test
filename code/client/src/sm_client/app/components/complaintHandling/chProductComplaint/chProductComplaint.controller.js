@@ -1,4 +1,4 @@
-// LINT_TAG 112AB7444DF9E39CAFD1281CCABEB5D817D904446301CADA6FED653F7A996274
+// LINT_TAG D8B050F4A2E40EFF90B8AAB10519AFD01E7761C4CA3C0A94C20F546E5B474577
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -737,7 +737,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "ngBlurEventName":         "contractChanged"
             },
             {
                 "id":                      "project",
@@ -3369,7 +3370,9 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
+        this.chProductComplaint.product.project = selectedRow[0].project;
         this.chProductComplaint.product.contract = selectedRow[0].contract;
+        this.chProductComplaint.product.priorityRating = selectedRow[0].priorityRating;
     }
 
     openSupPartFindForm() {
@@ -3592,6 +3595,14 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     projectChanged() {
+        this.projectOrContractChanged('project');
+    }
+
+    contractChanged() {
+        this.projectOrContractChanged('contract');
+    }
+
+    projectOrContractChanged(field) {
         if (!this.projectList) {
             let params = {
                 "businessUnit": this.userData.businessUnit
@@ -3602,21 +3613,30 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }  else {
                     this.projectList = data.projectList;
-                    this.updateProjectAssociatedFields();
+                    this.updateProjectOrContractAssociatedFields(field);
                 }
             });
         } else {
-            this.updateProjectAssociatedFields();
+            this.updateProjectOrContractAssociatedFields(field);
         }
     }
 
-    updateProjectAssociatedFields() {
-        let index = this.projectList.findIndex(row => row.project == this.chProductComplaint.product.project);
+    updateProjectOrContractAssociatedFields(field) {
+        let index;
+
+        if (field == "project") {
+            index = this.projectList.findIndex(row => row.project == this.chProductComplaint.product.project);
+            this.chProductComplaint.product.contract = null;
+        } else {
+            index = this.projectList.findIndex(row => row.contract == this.chProductComplaint.product.contract);
+            this.chProductComplaint.product.project = null;
+        }
+
         if (index != -1) {
+            this.chProductComplaint.product.project = this.projectList[index].project;
             this.chProductComplaint.product.contract = this.projectList[index].contract;
             this.chProductComplaint.product.priorityRating = this.projectList[index].priorityRating;
         } else {
-            this.chProductComplaint.product.contract = null;
             this.chProductComplaint.product.priorityRating = null;
         }
     }

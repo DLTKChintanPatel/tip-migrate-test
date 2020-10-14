@@ -1,4 +1,4 @@
-// LINT_TAG BA79B1FF582A279C8D017C6C234EE68402AD5329E219322C52DD5995F21760D5
+// LINT_TAG 85773BF3D53907F8E47693693502E879A802DCC43AFA5A79E3926F097C9B8B9F
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -491,7 +491,7 @@ class ApqProcessingController extends AdvProductQualityController {
         this.standardView = [
             {
                 "id":                      "dueDate",
-                "elementType":             "datetime",
+                "elementType":             "date",
                 "displayLabelID":          "DATE_DUE",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -508,7 +508,7 @@ class ApqProcessingController extends AdvProductQualityController {
             },
             {
                 "id":                      "apqExtension",
-                "elementType":             "datetime",
+                "elementType":             "date",
                 "displayLabelID":          "DATE_EXTENDED",
                 "isVisible":               true,
                 "isReadOnly":              false,

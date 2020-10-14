@@ -1,4 +1,4 @@
-// LINT_TAG C40904522D5109EAB4C3849A3309F37E6E7C1109AA285145025662923C4D5029
+// LINT_TAG 510206107D311369661015CE0122BAD733E5407B5282D298D43268664E688062
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1797,17 +1797,21 @@ class IpInspectResultController extends IpInspectController {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (this.userData.businessUnitObj.printCsvLblFile == 'C') {
                         this.doDownload();
-                    } else {
+                    } else if (this.userData.businessUnitObj.printCsvLblFile == 'P') {
                         //this.messageDialogBoxService.show("NO_LABELS_DEFINED", this.enums.MESSAGE_DIALOG_BOX.OK);
                         this.doLabelDownload();
+                    } else {
+                        this.saveLabelData();
                     }
                 }
             });
         } else {
             if (this.userData.businessUnitObj.printCsvLblFile == 'C') {
                 this.doDownload();
-            } else {
+            } else if (this.userData.businessUnitObj.printCsvLblFile == 'P') {
                 this.doLabelDownload();
+            } else {
+                this.saveLabelData();
             }
         }
     }
@@ -1833,6 +1837,22 @@ class IpInspectResultController extends IpInspectController {
                 document.body.removeChild(dllink);
             });
         }
+    }
+
+    saveLabelData() {
+        let ipInspectCSVData = this.prepParamsForReport();
+        let params = {
+            "businessUnit":     this.userData.businessUnit,
+            "ipInspectCSVData": ipInspectCSVData
+        };
+
+        this.ipInspectService.saveLabelData(params).then(data => {
+            if ( data.message ) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.messageDialogBoxService.show(this.vari[0].IP_INSP_LABEL_RECORD_SAVED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 
     prepParamsForLabel() {

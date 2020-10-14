@@ -1,4 +1,4 @@
-// LINT_TAG F5E6915674E7E0258718D307382BDCC9CB020356F45080E827E0B1A56CBF2C85
+// LINT_TAG 6E5168D8EB89A9E8740C4887CFA747B14F4DD5FD822FDC71C2C60D930B7AF077
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -240,7 +240,7 @@ class GTMasterTestStationController extends GTMasterController {
                 data[i].subToolNum = angular.copy(data[i].toolNum);
                 data[i].isNew = true;
             }
-            if (data[i].subToolNum) {
+            if (!this.isNullOrEmpty(data[i].subToolNum)) {
                 exists = false;
                 let duplicateCnt = 0;
                 for (var j = 0; j < this.gtMasterTestStationListGridData.length; j++) {
@@ -456,8 +456,9 @@ class GTMasterTestStationController extends GTMasterController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    self.dataModified();
+                                    if (e.value) {
+                                        self.validateSubToolNum(e.value.toUpperCase(), options.rowIndex, cellElement);
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
@@ -720,19 +721,7 @@ class GTMasterTestStationController extends GTMasterController {
         if (this.multiSelectProgramFindForm) {
             this.saveUpdateTestStation(data);
         } else {
-            this.LocationGridkey.subToolNum = data[0].toolNum;
-            this.LocationGridkey.toolNumDesc = data[0].toolNumDesc;
-            this.LocationGridkey.stockRoom = data[0].stockRoom;
-            this.LocationGridkey.locationCode = data[0].locationCode;
-            this.LocationGridkey.location = data[0].location;
-            this.LocationGridkey.whoModified = this.userData.loginId;
-            this.LocationGridkey.dateModified = this.getCurrentDate();
-            this.LocationGridkey.businessUnit = data[0].businessUnit;
-            this.LocationGridkey.gtStatusCode = data[0].gtStatusCode;
-            this.LocationGridkey.partNumber = data[0].partNumber;
-            this.LocationGridkey.calDueDate = data[0].calDueDate;
-            this.LocationGridkey.gtype = data[0].gtype;
-            this.dataModified();
+            this.setSubToolNumData(data[0]);
         }
     }
 
@@ -857,6 +846,54 @@ class GTMasterTestStationController extends GTMasterController {
             this.domain.recordIsEdited();
             super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
         }
+    }
+
+    validateSubToolNum(subToolNum, rowIndex, cellElement) {
+        if (!this.assetNumberList || this.assetNumberList.length == 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findAssetNumberList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.assetNumberList = data.data.gtMasterList;
+                    this.actualValidateSubToolNum(subToolNum, rowIndex, cellElement);
+                }
+            });
+        } else {
+            this.actualValidateSubToolNum(subToolNum, rowIndex, cellElement);
+        }
+    }
+
+    actualValidateSubToolNum(subToolNum, rowIndex, cellElement) {
+        let dataGrid = getGridInstance(this.gridTestStationListContainer);
+        let index = this.assetNumberList.findIndex(row => row.toolNum == subToolNum);
+        if (index > -1) {
+            this.LocationGridkey = dataGrid.getKeyByRowIndex(rowIndex);
+            this.setSubToolNumData(this.assetNumberList[index]);
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                dataGrid.focus(cellElement);
+                dataGrid.editCell(rowIndex, "subToolNum");
+            });
+        }
+    }
+
+    setSubToolNumData(data) {
+        this.LocationGridkey.subToolNum = data.toolNum;
+        this.LocationGridkey.toolNumDesc = data.toolNumDesc;
+        this.LocationGridkey.stockRoom = data.stockRoom;
+        this.LocationGridkey.locationCode = data.locationCode;
+        this.LocationGridkey.location = data.location;
+        this.LocationGridkey.whoModified = this.userData.loginId;
+        this.LocationGridkey.dateModified = this.getCurrentDate();
+        this.LocationGridkey.businessUnit = data.businessUnit;
+        this.LocationGridkey.gtStatusCode = data.gtStatusCode;
+        this.LocationGridkey.partNumber = data.partNumber;
+        this.LocationGridkey.calDueDate = data.calDueDate;
+        this.LocationGridkey.gtype = data.gtype;
+        this.dataModified();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CDACFE2F1605B668CCB035F0CF626B8FB9A7A801CD5CE7EBF9026897750DDBC6
+// LINT_TAG 39E686DDFEDC2A9A7482015E7DF4C47BADD04BE0729600E6685A45D4685B0456
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -361,7 +361,8 @@ class ApqIdentificationController extends AdvProductQualityController {
             "isDeleting":              false,
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
             "businessUnit":            this.userData.businessUnit,
-            "conditions":              this.getListQueryConditions()
+            "conditions":              this.getListQueryConditions(),
+            "screenName":              this.name
         };
         this.formatDatesToString(apqRecordParams.apqRecord);
 

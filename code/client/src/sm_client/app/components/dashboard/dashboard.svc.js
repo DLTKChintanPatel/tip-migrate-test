@@ -1,4 +1,4 @@
-// LINT_TAG 58359B7A33C5ABD362EA92978CE6F0789792970968E12BE63E6E106A00EE5D87
+// LINT_TAG 5868DC37B4CA69EC906B004A18F69352AE183A77781139AF2BB91CED2454367
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -493,6 +493,92 @@ class DashboardService {
                                 };
                                 let navigateToState = 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist';
                                 params.menuAccessMap = 'SFEfrmManufacturingPlan822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'apqCount',
+                "caption":      lang.ADV_PRODUCT_QUALITY,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.apqCount);
+                    if (options.data.apqCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "APQ"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    950,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    913,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    913,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.advproductquality.apqlist';
+                                params.menuAccessMap = 'APQfrmApqProcess1075';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'apqTaskCount',
+                "caption":      lang.APQ_TASKS,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.apqTaskCount);
+                    if (options.data.apqTaskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "APQ"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    955,
+                                            "operationValue": "31",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    913,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    913,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.advproductquality.apqlist';
+                                params.menuAccessMap = 'APQfrmApqProcess1075';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);

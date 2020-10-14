@@ -1,4 +1,4 @@
-// LINT_TAG F604125AC11257CE34359D8A5D796F17BA2D94C9E6D38BEA997F0DF908E4874F
+// LINT_TAG EC313483BD401451271A23984AF89ED7C02AF28F4209717D5129272B5B0276A9
 'use strict';
 
 class outByEmployee {
@@ -113,6 +113,10 @@ class outByEmployee {
 
     getWorkOrder(params) {
         return this.dataService.getWorkOrder(params).then(result => result.data);
+    }
+
+    saveLabelData(request) {
+        return this.dataService.saveLabelData(request).then(result => result.data);
     }
 
     static factory(dataService) {

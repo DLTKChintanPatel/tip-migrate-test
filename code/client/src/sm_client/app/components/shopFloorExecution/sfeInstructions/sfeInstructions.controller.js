@@ -1,4 +1,4 @@
-// LINT_TAG 9FEC15E460A75E5953137013E72668EDE489B35A80B1FA14AF9864D4B450B408
+// LINT_TAG 8A7906340167F687A26855644554A9B6D61307CAC3FD4BE6EDCCACE739AEE380
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1313,13 +1313,13 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.assignUILayoutDataSources(this.customDataCaptureInstView);
 
         if (this.customDataCaptureInstView.length > 0) {
-            for (let i=0; i< this.customDataCaptureInstView.length; i++) {
+            for (let i = 0; i < this.customDataCaptureInstView.length; i++) {
                 if (this.customDataCaptureInstView[i].elementType == "attachmentbarWithTextarea") {
                     this.customDataCaptureInstView[i].attachmentSettings = this.getAttachmentSettings();
                 }
             }
         }
-        
+
         //Syncing subelements datasource to element dataSource for recordAsset
         let recordAssetElements = this.customDataCaptureInstView.filter(element => element.elementType == "recordAsset");
         if (recordAssetElements && recordAssetElements.length > 0) {
