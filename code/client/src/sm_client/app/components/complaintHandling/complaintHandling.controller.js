@@ -1,4 +1,4 @@
-// LINT_TAG 4EEE8593DD5EA3E13D96F39C3BCCD122EA9B381CA14377F0C66AF44BDAE83F71
+// LINT_TAG 1F8F33F3CDC73D6E574AED2530853E7CE649DC12EC2A51180E2001922E0CF735
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -84,6 +84,14 @@ class ComplaintHandlingController extends ComponentController {
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         this.domain.userHasViewAccessForChType = this.getUserHasViewAccessForChType(this);
 
+        let menuMap = this.userData.menuAccessMap;
+        this.domain.userCanViewProduct = menuMap.CHtsProduct503 && (menuMap.CHtsProduct503.accessType == 'E' || menuMap.CHtsProduct503.accessType == 'V');
+        this.domain.userCanViewComplaint = menuMap.CHtsComplaint503 && (menuMap.CHtsComplaint503.accessType == 'E' || menuMap.CHtsComplaint503.accessType == 'V');
+        this.domain.userCanViewEvaluation = menuMap.CHtsEvaluation503 && (menuMap.CHtsEvaluation503.accessType == 'E' || menuMap.CHtsEvaluation503.accessType == 'V');
+        this.domain.userCanViewCCA = menuMap.CHtsCause503 && (menuMap.CHtsCause503.accessType == 'E' || menuMap.CHtsCause503.accessType == 'V');
+        this.domain.userCanViewApprovals = menuMap.CHtsApprovals503 && (menuMap.CHtsApprovals503.accessType == 'E' || menuMap.CHtsApprovals503.accessType == 'V');
+        this.domain.userCanViewClosure = menuMap.CHtsClosure503 && (menuMap.CHtsClosure503.accessType == 'E' || menuMap.CHtsClosure503.accessType == 'V');
+
         this.setReassignButton();
 
         if (this.$state.previousState.name.includes('nonconformance') && this.domain.currentGridResults
@@ -99,7 +107,7 @@ class ComplaintHandlingController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
 
-        if (this.objectIsEmpty(this.userData.menuAccessMap.CHfrmChProcess502) || this.userData.menuAccessMap.CHfrmChProcess502.accessType == 'N') {
+        if (this.objectIsEmpty(menuMap.CHfrmChProcess502) || menuMap.CHfrmChProcess502.accessType == 'N') {
             $state.go(this.$state.previousState.name);
         }
     }
