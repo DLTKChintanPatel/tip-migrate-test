@@ -1,4 +1,4 @@
-// LINT_TAG 5FB8DD41438D91E2A383FB2B0E5EF4F1FC569AC123436CA037AA27EB6211ACBA
+// LINT_TAG 4EEE8593DD5EA3E13D96F39C3BCCD122EA9B381CA14377F0C66AF44BDAE83F71
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -806,6 +806,7 @@ class ComplaintHandlingController extends ComponentController {
         if (this.domain.ncPwadmin &&
                 this.domain.ncPwadmin.allowDocumentCreation == 'T' &&
                 this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingNcTrace == 'T' &&
+                this.domain.userHasEditAccess &&
                 !this.domain.lockedByOther &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
@@ -820,6 +821,7 @@ class ComplaintHandlingController extends ComponentController {
             (this.domain.caPwadmin &&
                 this.domain.caPwadmin.allowDocumentCreation == 'T' &&
                 this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingCaTrace == 'T' &&
+                this.domain.userHasEditAccess &&
                 !this.domain.lockedByOther &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
                 (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
