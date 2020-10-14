@@ -1,4 +1,4 @@
-// LINT_TAG 513813A4513CDE6A491425D97824D985BD4A4952FBF199DAA8645AF21486B5
+// LINT_TAG CD584CC3F13B7044AB4447496102FC1FF0FD0F7EE21D218DF37FF2655D356EF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2158,6 +2158,7 @@ class ncDispositionController extends NonconformanceController {
                 this.domain.setNcType( ncType );
                 this.domain.ncTypeObject = ncType;
                 this.ncData.ncRecord = this.ncRecord;
+                this.ncData.ncRecord.workOrder = null;
                 if (this.ncLineItem.dispPn) {
                     this.ncData.ncPn = this.ncLineItem.dispPn;
                     this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
