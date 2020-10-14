@@ -1,4 +1,4 @@
-// LINT_TAG D8D6A4E57C12FDA4DE43B37B7CA107FB621112FE5888396B5774D325D1090D02
+// LINT_TAG 65D908D98DB5E0CADAE2BE989D85AD3BFFCF849EEC290E86719D0B2B129374BE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -302,7 +302,7 @@ class ViewMonthlyResultsService {
             {
                 "alignment": 'center',
                 "dataField": 'dpmo',
-                "caption":   lang.TOTAL_DPMO_VALUE,
+                "caption":   lang.DPMO_VALUE,
             },
             {
                 "alignment": 'center',
