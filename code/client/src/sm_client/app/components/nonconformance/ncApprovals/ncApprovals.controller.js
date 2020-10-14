@@ -779,7 +779,7 @@ class NcApprovalsController extends NonconformanceController {
                                 //alert('Admin as approver');
                                 this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.userData.loginId + " ?";
                                 angular.element( '#markAsApproval' ).modal( 'show' );
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
                                 window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                 window.localStorage.setItem('groupId', this.selectedRowData.presp);
                                 window.localStorage.setItem('responsibleForAppr', this.userData.loginId);
@@ -964,6 +964,9 @@ class NcApprovalsController extends NonconformanceController {
     markAsReject( clickedYes, approvalGroup ) {
         //alert('Entering to Mark As Reject');
         super.lockNc(this.ncRecord.ncsn);
+        if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+            window.localStorage.setItem('ncType', this.ncType.type);
+        }
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
                 this.warningMessage = "This approval has already been marked.";
@@ -987,7 +990,7 @@ class NcApprovalsController extends NonconformanceController {
                             if ( data.isValid == true ) {
                                 this.markAsApprovalMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
                                 angular.element( '#markAsReject' ).modal( 'show' );
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
                                 window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                 window.localStorage.setItem('groupId', this.selectedRowData.presp);
                                 window.localStorage.setItem('responsibleForAppr', this.userData.loginId);
