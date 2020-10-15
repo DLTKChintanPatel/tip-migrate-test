@@ -1,4 +1,4 @@
-// LINT_TAG 99D9A0C1AF3B30EA179F79571F3E74086E38ED02B1407AF3037FB146E7EA9A02
+// LINT_TAG 607441FD50F544737FC21B36F55BA03363D93DD0C4BB46D017C3B13AE1A173D3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ApqClosureReportDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqExportGanttRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveRequestDTO;
@@ -605,5 +606,41 @@ public class AdvProductQualityReportService extends BaseDAO {
 
     private String getTextForApqReport(Long mtsn, String businessUnit, boolean shouldPrint){
         return reportService.getTextForReport(mtsn, businessUnit, shouldPrint, "APQ", "A");
+    }
+
+    public ReportResponseDTO exportGanttChart(ApqExportGanttRequestDTO request) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(request.getApqsn(), request.getBusinessUnit());
+        if (isNull(apqRecord)) {
+            response.setMessage("ADVANCE_PRODUCT_QUALITY_PLANNING_NOT_FOUND");
+            return response;
+        }
+        String partDesc = "";
+        if (!isNullorEmpty(apqRecord.getApqPn())) {
+            GItemMaster itemMaster = itemDAO.getItemMaster(apqRecord.getApqPn(), buList);
+            if(itemMaster != null) {
+                partDesc = itemMaster.getPartDesc();
+            }
+        }
+
+        JRBeanCollectionDataSource ganttTaskDataSource = new JRBeanCollectionDataSource(request.getGanttChartTaskData());
+
+        Map<String, Object> parameters = new HashMap<>();
+
+        parameters.put("taskData", ganttTaskDataSource);
+        parameters.put("apqNumber", apqRecord.getApqnumber());
+        parameters.put("partNumber", apqRecord.getApqPn());
+        parameters.put("partDesc", partDesc);
+        parameters.put("completionDate", isNull(apqRecord.getApqExtension()) ? apqRecord.getDueDate() : apqRecord.getApqExtension());
+
+        /* Using compiled version(.jasper) of Jasper report to generate PDF */
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "apqGanttChart" + File.separator + "apqGanttChart.jasper";
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+
+        reportService.exportToPdf(jasperPrint, response, "Gantt.pdf");
+        return response;
     }
 }
