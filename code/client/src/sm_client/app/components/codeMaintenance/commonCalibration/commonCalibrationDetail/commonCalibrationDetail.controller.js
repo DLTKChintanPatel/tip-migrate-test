@@ -1,4 +1,4 @@
-// LINT_TAG 1992ECF9339285A3CFD5EFD8CE97FA16EC98382018EF645C5A6A2547E3DBAC7E
+// LINT_TAG 2D2CF8EAC916FEA7DD05334132E97DB42AD8B6E33695948AE1590912A709FBCA
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -1050,7 +1050,10 @@ class CommonCalibrationListController extends CommonCalibrationController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

@@ -1,4 +1,4 @@
-// LINT_TAG 5C571396863A75EBE47627561A8584B8E2C1CA017311C0AD0149CB6217F77381
+// LINT_TAG 3FBBE0BBB589C427FF171B762C0F0A85778A89DD7FADB8250EB21786619D45D9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -21,6 +21,8 @@ class DocumentViewerController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        super.activate();
 
         if (this.userData.dmViewerOnly) {
             angular.element("#stickySidebar").hide();

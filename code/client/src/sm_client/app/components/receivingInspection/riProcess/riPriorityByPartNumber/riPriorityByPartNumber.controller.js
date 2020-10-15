@@ -1,4 +1,4 @@
-// LINT_TAG 406F96B071688D8093E43760B548B2FD78DEEDDFF5F996093F775D65B1AFF4D9
+// LINT_TAG 599F91B360C62C9EF6CFE5BD25A7C81A238551B1798EAB1ACBD2AC49F2764491
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -20,6 +20,8 @@ class RiPriorityByPartNumberController extends ComponentController {
         if (!this.vari) {
             this.initLanguage(timeout);
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

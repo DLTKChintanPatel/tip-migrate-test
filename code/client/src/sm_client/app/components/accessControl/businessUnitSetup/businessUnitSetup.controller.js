@@ -1,4 +1,4 @@
-// LINT_TAG 20A89E3ED7B537BD8AE589AC853638A4E3AD836F03D6FDACEF03702A6042EC99
+// LINT_TAG 9C446B5D395ADBB824E13D5E4FA92B1D081DB5145BC04E3D64F3D2DF8A05ECCF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -20,6 +20,9 @@ class BusinessUnitSetupController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        super.activate();
+
         let self = this;
         $scope.$on('tip:logout', () => {
             $log.info("BusinessUnitSetupController tip:logout");

@@ -1324,6 +1324,8 @@ class CaClosureController extends CorrectiveActionController {
                 }
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 if ( this.caRecord && this.caRecord.casn > 0 ) {

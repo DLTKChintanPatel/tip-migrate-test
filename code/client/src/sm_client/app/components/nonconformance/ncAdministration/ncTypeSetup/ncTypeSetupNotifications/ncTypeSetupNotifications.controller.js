@@ -1,4 +1,4 @@
-// LINT_TAG 938AB98FE4A6D6BF5D0F1157098B99E461C3530CD4088E407F416E02C1A6311B
+// LINT_TAG B1787CBD8363521D5475C1511279E6A5427AE0AFDA09DE81078853090B758580
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -21,15 +21,15 @@ class ncTypeSetupNotificationsController extends ncTypeSetupController {
         } );
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            
+
         } );
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-            
+
         } );
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            
+
         } );
     }
 
@@ -59,6 +59,8 @@ class ncTypeSetupNotificationsController extends ncTypeSetupController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

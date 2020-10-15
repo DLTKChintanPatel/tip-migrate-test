@@ -1,4 +1,4 @@
-// LINT_TAG 2E8EEBCAFC4A063B2EA289FFCBB38C6FAFBABD7A06BF17027C7CC232E1A6F5A2
+// LINT_TAG 9D33D35C5F3E63D171F2EF9E1D56B38840E75A1D514AFEEE23A1944D97FB14F4
 'use strict';
 import $log from 'hlog';
 import CriteriaClassificationController from '../criteriaClassification.controller';
@@ -115,6 +115,8 @@ class CriteriaClassificationFormViewController extends CriteriaClassificationCon
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

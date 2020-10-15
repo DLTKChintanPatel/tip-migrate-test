@@ -1,4 +1,4 @@
-// LINT_TAG 8A7906340167F687A26855644554A9B6D61307CAC3FD4BE6EDCCACE739AEE380
+// LINT_TAG BCB48717AD4677C1F8D235587DB3E24A3B62B274583BA23FA1FC59C80854A815
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -98,6 +98,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
         }
         this.showSideBar();
+        super.activate();
     }
 
     getSpecificInstructions () {
@@ -1476,7 +1477,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 $log.info("goingtostate=", super.getGoingToState());
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 doLogout = false;

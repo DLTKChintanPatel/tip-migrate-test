@@ -1,4 +1,4 @@
-// LINT_TAG 9F239FFAE8BADCAC754E35C7108B47F1DE8227670AD4CEFC67C26586102FDF57
+// LINT_TAG 617B07C3902C664A5B2573A011868E9BF425B32487ED097F9A7DAC4799FCC3CD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -20,20 +20,22 @@ class NcVoidController extends ComponentController {
             let access = this.userData.menuAccessMap.NCfrmNcVoid199.accessType;
             if (access == 'E') {
                 this.domain.readOnly = false;
-            } else if (access = 'V') {
+            } else if (access == 'V') {
                 this.domain.readOnly = true;
             } else {
                 // access state error, you shouldn't have gotten here
                 this.domain.readOnly = true;
                 this.warningMessage = "You are not authorized to access NC Void";
-                this.$state.go('error', { data: this.warningMessage });
+                this.$state.go('error', { "data": this.warningMessage });
             }
         } else {
             // access state error, you shouldn't have gotten here
             this.domain.readOnly = true;
             this.warningMessage = "You are not authorized to access NC Void";
-            this.$state.go('error', { data: this.warningMessage });
+            this.$state.go('error', { "data": this.warningMessage });
         }
+
+        super.activate();
 
         $scope.$on('tip:logout', (event) => {
             $log.info("NcVoidController tip:logout", event);

@@ -1,4 +1,4 @@
-// LINT_TAG 8E1C9D9B1819C609C0C7EC20DF964E524FBBEBDABEC601E52261C9CDF70FBA38
+// LINT_TAG A62143E95C1A679ED2C91C45CC17BCAE98914CC09E9FBD298AAE61E7D7706315
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -18,6 +18,8 @@ class AllocationStatusController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

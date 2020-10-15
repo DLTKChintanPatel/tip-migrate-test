@@ -1,4 +1,4 @@
-// LINT_TAG F813F523D1D72B8F53BB14F81762E5F932BC6742F30ACFA2B3232A3367738F2F
+// LINT_TAG 7D7883ECB652148EF3BE7A7B7F514237542896942F0C2C506C6EBE80F9DF1B72
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -65,10 +65,10 @@ class ItemMasterIntegration extends ItemMasterController {
         // this.isDataModified = false
         this.tcmOverConsumptionValidationArray = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE 
+            "name": this.vari[0].NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE 
+            "name": this.vari[0].NMP_MESSAGE
         }, {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
@@ -179,6 +179,8 @@ class ItemMasterIntegration extends ItemMasterController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

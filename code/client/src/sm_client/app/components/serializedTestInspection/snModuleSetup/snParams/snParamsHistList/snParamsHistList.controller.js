@@ -1,4 +1,4 @@
-// LINT_TAG BB8817C6DA237C77BED469DA8EC93BF5E087D261F20F2B264D02B109F40F1B02
+// LINT_TAG FFBB94A54309CF3D4ED54ED391B6F26EBE9FBE690EED59F0BC9FB9B06CFEF065
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -216,6 +216,8 @@ class SnParamsHistListController extends SnParamsController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

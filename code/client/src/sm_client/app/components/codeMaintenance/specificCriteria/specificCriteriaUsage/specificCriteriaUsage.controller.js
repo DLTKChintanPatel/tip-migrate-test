@@ -1,4 +1,4 @@
-// LINT_TAG A30AC378921826C76A637EBC7A35946ACC8FBA54E147D10CB8ADB12897129E8A
+// LINT_TAG 80F715DCF7A0387C7AB9235C5EEBACDAAFF6359D2BF986ECDE4D5ECE33E389E0
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -145,6 +145,8 @@ class SpecificCriteriaUsageController extends SpecificCriteriaController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

@@ -1,4 +1,4 @@
-// LINT_TAG 9F9EEE0B8648C877F657735AD59C4602705B5131925A9158D8744F1437584615
+// LINT_TAG F1588E459F47FBB6B5FE5D0E5FDBE8DE0B2EDC8816CB3E0C493B283B68FAF15F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -108,8 +108,11 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     doLogout = false;
                 }
                 break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             default:
-                this.removeOrAddListeners(false);
                 break;
         }
         return true;

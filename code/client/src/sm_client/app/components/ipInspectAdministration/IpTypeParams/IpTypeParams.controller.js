@@ -1,4 +1,4 @@
-// LINT_TAG 711C7A887A87F96C46DDF204F2B0CCC48DD0ACE69C50727C96CC3EB91D270B29
+// LINT_TAG 1566A44288BCA5AEF18D0DA489DF3562852341F46BB34B95DEDFE3EB5D8C8896
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -56,6 +56,8 @@ class IpTypeParamsController extends ComponentController {
         } );
 
         this.getOperationStatusList();
+
+        super.activate();
     }
 
     // Navigation

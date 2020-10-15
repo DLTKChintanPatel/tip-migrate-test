@@ -1,4 +1,4 @@
-// LINT_TAG D728AF6C36BFB79E84F0DAF3CAFA82829494354702BB37381269D09EA610ADAF
+// LINT_TAG D3D47EC54EFFA209CE0ABEEB8790A5E08ED827BB123AB5DC613EAE5E9A7E39AB
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignments from '../serialNumAssignments.controller';
@@ -286,6 +286,8 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

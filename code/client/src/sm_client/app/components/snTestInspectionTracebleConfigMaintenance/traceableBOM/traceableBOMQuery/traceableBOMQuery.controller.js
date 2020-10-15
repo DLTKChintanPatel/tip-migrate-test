@@ -1,4 +1,4 @@
-// LINT_TAG 4723899DB63ED8B7202A1141B02B5895B92F4433D30D8AD3681B58BD64DF040D
+// LINT_TAG 7FC34159069123246F0832AA57C80CB4C71580E82E73D17ED7E325FDEE023953
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -41,6 +41,8 @@ class TraceableBOMQueryController extends TraceableBOMController {
                 this.springlogout();
             }
         } );
+
+        super.activate();
     }
 
     performQuery() {

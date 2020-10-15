@@ -1,4 +1,4 @@
-// LINT_TAG 5F0FCE8A075B7AAC66A9C52D9989AD66E2DFF84BFBCFEC8C9D87946CAB10A713
+// LINT_TAG 3B4DB0ADB7DF59322C7BE3EC824A50C3537146151D944383FB000885D2C01E88
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -72,6 +72,8 @@ class ProcessMonthlyResultsController extends ComponentController {
         });
 
         this.setToFromDates();
+
+        super.activate();
     }
 
     selectResultType () {

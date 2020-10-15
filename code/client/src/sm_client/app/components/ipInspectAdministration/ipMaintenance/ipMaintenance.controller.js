@@ -1,4 +1,4 @@
-// LINT_TAG 3CE4910ADB60FA11CFACA6046950738307C7D16D98031F53BAEA56380BB6F6F2
+// LINT_TAG AD8B869A240C2C6889B01E9AA695C64970CC7390230041349204A4752ED02F9D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -16,6 +16,8 @@ class IpMaintenanceController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.scope = $scope;
         this.$stateParams = $stateParams;
+
+        super.activate();
 
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "auditident tip:logout", event );
@@ -68,6 +70,8 @@ class IpMaintenanceController extends ComponentController {
                 }
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 this.unlockIP( true );

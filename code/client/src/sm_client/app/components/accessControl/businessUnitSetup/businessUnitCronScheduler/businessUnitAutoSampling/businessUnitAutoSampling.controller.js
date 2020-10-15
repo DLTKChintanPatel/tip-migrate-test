@@ -1,4 +1,4 @@
-// LINT_TAG C95EB42EEB0184E5F09C50AAC1AC5BD6B3B6AECAA33340C290812DAA45F5C115
+// LINT_TAG 966EC8E83E63BDA6A7E604E49E6DD25B2EE69DCA5385B99B28990CB109C02D38
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -144,8 +144,11 @@ class businessUnitAutoSamplingController extends ComponentController {
                 doLogout = false;
 
                 break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             default:
-                super.cleanup();
                 break;
         }
         return doLogout;

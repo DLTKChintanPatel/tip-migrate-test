@@ -1,4 +1,4 @@
-// LINT_TAG BBAD8D2C4528F02EF2174B4FEB016FE728717123ADD9F29AC3E9A6F4AF397745
+// LINT_TAG 62253D3FCC4B68040655D6491E043859C898BB17894D43BD8FA51F2E850B170B
 'use strict';
 
 import $log from 'hlog';
@@ -19,6 +19,8 @@ class AssetFamilyController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

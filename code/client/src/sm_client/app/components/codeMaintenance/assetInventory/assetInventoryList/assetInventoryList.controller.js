@@ -1,4 +1,4 @@
-// LINT_TAG CF4C27EDF06BA3B71C630EADFBB6B03565B5DF5774ACBDE0CFCAA3D3DA085565
+// LINT_TAG C3938E2DD59341F451CAD17F51791DED115519F8158F901CFE00C39B0C4D423F
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -690,7 +690,10 @@ class AssetInventoryListController extends AssetInventoryController {
                 super.cleanup();
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 doLogout = false;

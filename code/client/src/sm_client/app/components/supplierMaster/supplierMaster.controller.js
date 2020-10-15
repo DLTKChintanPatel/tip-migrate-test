@@ -1,4 +1,4 @@
-// LINT_TAG 7999282B3F9BF30B8545F3B24BB7476E70B595FF1D9E63DC2927DE19904A93E5
+// LINT_TAG 87FCA04494627170C9F48BC0E18F7F990803B1F147434E45552AC5FBE7F2C561
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,6 +23,7 @@ class SupplierMasterController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         this.buildAccessMap();
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {

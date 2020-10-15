@@ -1,4 +1,4 @@
-// LINT_TAG 47D141CD41201A68D38F49AA8C580A36DD02B026979883A1FB64A3165C5AA774
+// LINT_TAG E6CD1E6CDC344A43B366D386D932EC58E52EF7D850ED846F1D9E1F86D46E355E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -377,7 +377,10 @@ class ChLetterTypeController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

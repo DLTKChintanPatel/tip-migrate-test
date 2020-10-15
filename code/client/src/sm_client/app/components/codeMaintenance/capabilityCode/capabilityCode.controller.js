@@ -1,4 +1,4 @@
-// LINT_TAG 413D5943E9F1E75B966210E2B5735078DA387D9B099745CBB0C4B9BA19CFA890
+// LINT_TAG CE49E43E9BD7601864F028827D938C5D62CC6047EA617558DE4BE5F878AEB24B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -24,6 +24,8 @@ class CapabilityCodeController extends CodeMaintenanceController {
         } else {
             this.domain.viewOnly = true;
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

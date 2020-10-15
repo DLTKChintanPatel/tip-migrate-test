@@ -1,4 +1,4 @@
-// LINT_TAG EAA2F71C59E0102A544234A74343F2B276E7F9172A1E022E65E2C85D5C70F9CC
+// LINT_TAG A0FEA61F933228302F32BFF0F83C444A3564AED09304E88852182F0C8514DE76
 'use strict';
 
 import $log from 'hlog';
@@ -145,7 +145,10 @@ class SfeWorkOrderPriorityFormViewController extends SfeWorkOrderPriorityControl
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

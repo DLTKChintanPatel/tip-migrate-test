@@ -1,4 +1,4 @@
-// LINT_TAG 1229987D9C4860EC8DD300256C15AEB0932AD1E7C05BDCD20087C2F2FE286E59
+// LINT_TAG 998477DE2FA807C40C6DB1A6D77587EE367C18BC48AF4D39046021D274DAEFF9
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -167,6 +167,8 @@ class IpInspectListController extends IpInspectController {
                 }
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 doLogout = false;

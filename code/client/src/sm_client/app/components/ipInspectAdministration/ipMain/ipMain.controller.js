@@ -1,4 +1,4 @@
-// LINT_TAG B403D6C68D47ABC2768626E6815967D58F3BC44E237383EFFDE31AFC0AC11A
+// LINT_TAG 6AFB99F401D9FBA25F400C68650FDA5A47FCF68845E76DB986751B9487546F94
 'use strict';
 
 import $log from 'hlog';
@@ -20,6 +20,7 @@ class IpMainController extends ComponentController {
         if (this.domain.ipTypes.length == 0) {
             this.getIPTypeList();
         }
+        super.activate();
     }
 
     createIPInspect() {

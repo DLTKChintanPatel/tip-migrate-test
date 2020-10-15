@@ -1,4 +1,4 @@
-// LINT_TAG EB867ECFBAFD6B2BC7DF757CEEEFAF2E6B57C75F8139F99589DC28C6FAA65819
+// LINT_TAG DC48580A00974D340F0F69D84A12DA43032566210316613FA64CA9C8C066C201
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1158,7 +1158,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 this.standardRemarkAttachSettings.viewingDoc = false;
                 doLogout = false;
             } else {
-                super.cleanup();
+                super.cleanup("unloadHandler");
             }
         }
         return doLogout;

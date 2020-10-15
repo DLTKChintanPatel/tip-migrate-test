@@ -1,4 +1,4 @@
-// LINT_TAG AC9F4518224DB328EEA6161C6B3E7C3D41E96365F7C984FF68DE86E8A6058472
+// LINT_TAG 28BCCE5CF9D5CCF2744A6528C7C51E6BF2C0BDEAD1F8D0025E358C365303A185
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -484,7 +484,10 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 this.unlockDocument(true);

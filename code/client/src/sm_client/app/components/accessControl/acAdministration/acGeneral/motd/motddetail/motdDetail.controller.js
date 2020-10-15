@@ -1,4 +1,4 @@
-// LINT_TAG 262060A8DE41DDC31516C3A0848197E47EBA7D117D573C4B493A5F872FC11913
+// LINT_TAG 5A576DC0367E3E39394EBD0B23BF63C017F217F620D9B817CD95F342E978D211
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -112,7 +112,7 @@ class MotdDetailController extends MotdController {
 
     changeRecordTo(record) {
         this.timeout(() => {
-            if(this.objectIsEmpty(record)) {
+            if (this.objectIsEmpty(record)) {
                 record = {};
             }
             record.expireDate = this.frmtDateToDate(record.expireDate);
@@ -257,6 +257,7 @@ class MotdDetailController extends MotdController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

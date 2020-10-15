@@ -1,4 +1,4 @@
-// LINT_TAG 2E07FF91B81CEA29FF9E857E939CCC00DD68413A6273A51B9D11446666201D4D
+// LINT_TAG FBABC02791721B84D0ADCF0FA1F9F00690F32FF10CEF6491BF9EBD02BF7771D2
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -360,7 +360,10 @@ class dmListController extends dmProcessController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 this.unlockDocument(true);

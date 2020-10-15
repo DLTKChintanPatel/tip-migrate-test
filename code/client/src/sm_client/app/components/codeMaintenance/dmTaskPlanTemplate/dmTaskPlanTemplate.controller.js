@@ -1,4 +1,4 @@
-// LINT_TAG C8A014AC41A17295D1646CC246CCAEC2F008CED6169ACE4567A289BC9008B0BF
+// LINT_TAG FB9FD42F9C78D6BD91407B0CB2C49C281627D1FE6850A0E5750697D58203DD5C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -225,7 +225,10 @@ class DMTaskPlanTemplateController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

@@ -3461,6 +3461,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                     break;
                 case "unloadHandler":
+                    super.cleanup("unloadHandler");
+                    break;
                 case "tip:logout":
                     //this.validateNclinesData( () => {
                     super.cleanup();

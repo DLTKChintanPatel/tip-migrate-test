@@ -1,4 +1,4 @@
-// LINT_TAG FC87B1F7C2C4F5937100C9E89CF995584BC9A3B1D2C42C4977587AD58F9A468D
+// LINT_TAG 5D866979431B228A51FAF8B4FF18DA899668DF392501FBDA1089F36BA8DD7CC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -858,6 +858,7 @@ class LoginIdController extends ComponentController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

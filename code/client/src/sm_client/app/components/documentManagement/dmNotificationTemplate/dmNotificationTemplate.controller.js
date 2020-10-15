@@ -1,4 +1,4 @@
-// LINT_TAG 862AC73F95D11BEA3B7D378F35E8C0C9110255CD1CD0053E6ACD01E28950538F
+// LINT_TAG B37379F98CF0CC9067F3A1F6D18F5A0E2243DA1AC8D1D71D1CF7B8E3E97E74AC
 'use strict';
 import ComponentController from '../../components.controller';
 import $log from 'hlog';
@@ -16,7 +16,9 @@ class dmNotificationTemplateController extends ComponentController {
         this.timeout = $timeout;
         this.moduleType = 'DM';
         var self = this;
-        
+
+        super.activate();
+
         $scope.$on('tip:logout', () => {
             $log.info("dmNotificationtemplate tip:logout");
             self.removeOrAddListeners(false);

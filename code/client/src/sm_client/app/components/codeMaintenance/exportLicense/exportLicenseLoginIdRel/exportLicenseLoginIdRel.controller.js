@@ -1,4 +1,4 @@
-// LINT_TAG 65DBA82E688833C0101939A35E0A90BC6CA3F91450365F22BA2FB3516B696755
+// LINT_TAG F946B6FA0079412FA6069DFDA8E07DCC1228DC13F68FAC4D731D41A13A6297BC
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -523,6 +523,8 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

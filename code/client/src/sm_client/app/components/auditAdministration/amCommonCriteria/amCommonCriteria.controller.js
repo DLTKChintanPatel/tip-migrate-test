@@ -1,4 +1,4 @@
-// LINT_TAG 4719DD30E779F9C2D0DE593DCF294D70C0DA4D4AD031E8A2567B0303EC8D0D75
+// LINT_TAG 2098DF666C64FF7EC0794ECDC947D18C834EAB25F5D3FF5EC783AA026DCCDBFD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,6 +24,8 @@ class AmCommonCriteriaController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        super.activate();
     }
 
     isReviewApprovalEnabled () {

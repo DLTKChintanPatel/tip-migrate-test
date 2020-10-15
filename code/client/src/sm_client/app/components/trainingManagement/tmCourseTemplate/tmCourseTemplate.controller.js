@@ -1,4 +1,4 @@
-// LINT_TAG 93C079FE1EE378E9E866965418DA9D3E8FE4FEB5DFE5A2E0ACA6A3CF3FB84A1E
+// LINT_TAG 5C63BBA79592122AEC01DDB928E8BB357643502C3A7470D2459AD0CF38BE01F0
 
 'use strict';
 import $log from 'hlog';
@@ -17,6 +17,8 @@ class TmCourseTemplateController extends ComponentController {
         this.tmCourseTemplateService = tmCourseTemplateService;
         this.enums = new Enums();
         this.vari = this.dataService.returnLanguage();
+
+        super.activate();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "tmCourseTemplate tip:logout" );

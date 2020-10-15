@@ -1,4 +1,4 @@
-// LINT_TAG 1FF4E83CE7656AA5B17B664BFB8F85F5E827E8B8C1A26F077DF593975FF341E0
+// LINT_TAG 3F78CFD7389AB213FF10DC2CD71FE214A441EC3EB6183B80AE20963792FD205F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -862,7 +862,10 @@ class SmSurveyResultsController extends SupplierMasterController {
                 $log.info("goingtostate=", super.getGoingToState());
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 doLogout = false;

@@ -1,4 +1,4 @@
-// LINT_TAG 9E8F6C49A3D55696BE190486E7F190DDBF8672E074A7DD46EB43209B726A4704
+// LINT_TAG 98ADE2D8EACE8F6F129CA3C91941AA5BB4D7A12F8346E916E6602331588A4BB0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,6 +23,8 @@ class FracasController extends ComponentController {
         } else {
             this.domain.accessType = 'V';
         }
+
+        super.activate();
 
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "auditident tip:logout", event );

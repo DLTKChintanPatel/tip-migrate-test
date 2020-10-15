@@ -1,4 +1,4 @@
-// LINT_TAG 6C2FF6995AA53CECBBF8C22CA3E4C69C54B819F5BDB70E016ECFC1204D579FC1
+// LINT_TAG 6AAEA77FB390B0CA9D70EB7B558A1A6BC4EE887AE929756274DE9C4D5F69A8BE
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -751,6 +751,8 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

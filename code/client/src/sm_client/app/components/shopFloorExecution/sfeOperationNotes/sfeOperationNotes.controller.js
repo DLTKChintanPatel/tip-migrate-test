@@ -1,4 +1,4 @@
-// LINT_TAG 264686AD8F2C5F7BE9484A73C8289ADEE0546FD685679684ADC02B5CABF9DF5B
+// LINT_TAG 825B233A81D6C93913B64325766604058BAFEAF6250ACA4D5F2CBE9237266888
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -132,6 +132,8 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
                     doLogout = false;
                     break;
                 case "unloadHandler":
+                    super.cleanup("unloadHandler");
+                    break;
                 case "tip:logout":
                     $log.info( "unloadHandler" );
                     super.cleanup();

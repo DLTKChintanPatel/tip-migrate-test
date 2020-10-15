@@ -1,4 +1,4 @@
-// LINT_TAG 29E2393ED9C3BC79149D7047D674FE80235346E1D90DD44EB335BB2FE10DE10A
+// LINT_TAG AC943E61A32F58F22FFA872942700CFE068FEBBE29665473E4431C2F2EDB6B9F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -29,6 +29,8 @@ class AmPassFailCodeController extends ComponentController {
         } else {
             // shouldn't be here
         }
+
+        super.activate();
 
         var self = this;
 

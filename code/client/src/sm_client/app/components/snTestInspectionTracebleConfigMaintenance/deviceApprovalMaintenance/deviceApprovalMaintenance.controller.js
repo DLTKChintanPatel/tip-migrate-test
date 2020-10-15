@@ -1,3 +1,4 @@
+// LINT_TAG 613A0451A3562CE8E711B41806EC8DE5A908D1F23565F9F36D1382933A947653
 'use strict';
 import $log from 'hlog';
 import SnTestInspTcMaintenanceController from '../snTestInspTcMaintenance.controller';
@@ -6,7 +7,7 @@ class DeviceApprovalMaintenanceController extends SnTestInspTcMaintenanceControl
     constructor ( deviceApprovalMaintenanceService, dataService, $state, sntestinsptcmaintenancedomain, $stateParams, $q, $scope, $location, $timeout ) {
         super( 'deviceApprovalMaintenance', dataService, sntestinsptcmaintenancedomain, deviceApprovalMaintenanceService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
-        this.dataService = dataService
+        this.dataService = dataService;
         this.state = $state;
         this.stateParams = $stateParams;
         this.location = $location;
@@ -32,65 +33,63 @@ class DeviceApprovalMaintenanceController extends SnTestInspTcMaintenanceControl
         let self = this;
 
         this.snSetupObj = {};
-        this.origSnSetup = {}
+        this.origSnSetup = {};
 
         this.activate();
         this.getSnSetUp();
-        this.isDataModified = false
-        this.screenIsViewOnly = false
-        this.messageOptions = ["N","P","M"]
+        this.isDataModified = false;
+        this.screenIsViewOnly = false;
+        this.messageOptions = [ "N", "P", "M" ];
     }
 
     activate () {
         super.activate();
     }
 
-    dataModified(){
-        this.isDataModified= true
-        if(this.snSetupObj.pvtDvaprSerialNoAcptRidis == "F"){
-            this.snSetupObj.alwDvaprSerialAccept = "F"
+    dataModified() {
+        this.isDataModified = true;
+        if (this.snSetupObj.pvtDvaprSerialNoAcptRidis == "F") {
+            this.snSetupObj.alwDvaprSerialAccept = "F";
         }
-        if(this.snSetupObj.prvntDevApprIncompWoRoute == "F"){
-            this.snSetupObj.useAltOpDeviceApproval = "F"
+        if (this.snSetupObj.prvntDevApprIncompWoRoute == "F") {
+            this.snSetupObj.useAltOpDeviceApproval = "F";
         }
     }
 
-    cancelChange(){
+    cancelChange() {
         this.snSetupObj = angular.copy(this.origSnSetup);
         this.isDataModified = false;
     }
 
-    saveDeviceApprSetup(){
-        if(!angular.equals(this.origSnSetup, this.snSetupObj) && this.isDataModified){
+    saveDeviceApprSetup() {
+        if (!angular.equals(this.origSnSetup, this.snSetupObj) && this.isDataModified) {
             let params = {
-                snSetup : this.snSetupObj,
-                businessUnit: this.userData.businessUnit
-            }
+                "snSetup":      this.snSetupObj,
+                "businessUnit": this.userData.businessUnit
+            };
             this.deviceApprovalMaintenanceService.saveSnSetup(params).then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = data.message;
                     angular.element("#warningDeviceApprSetup").modal('show');
-                }
-                else{
+                } else {
                     this.snSetupObj = data.snSetup;
                     this.origSnSetup = angular.copy(this.snSetupObj);
                     this.isDataModified = false;
                 }
-            })
+            });
         }
     }
 
-    getSnSetUp(){
+    getSnSetUp() {
         this.deviceApprovalMaintenanceService.getSnSetup().then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#warningDeviceApprSetup").modal('show');
-            }
-            else{
+            } else {
                 this.snSetupObj = data.snSetup;
                 this.origSnSetup = angular.copy(this.snSetupObj);
             }
-        })
+        });
     }
 
     cleanup ( eventType, event ) {
@@ -112,6 +111,8 @@ class DeviceApprovalMaintenanceController extends SnTestInspTcMaintenanceControl
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 super.cleanup();

@@ -75,6 +75,8 @@ class ComplaintHandlingController extends ComponentController {
 
         this.processParams = {};
 
+        super.activate();
+
         this.domain.isShopFloorCh = ($state.current.name.includes('shopfloorexecution'));
         // for standalone this should always be true, from external need to set according to their rules
         this.domain.externalCreateFlag = (!this.domain.isShopFloorCh);

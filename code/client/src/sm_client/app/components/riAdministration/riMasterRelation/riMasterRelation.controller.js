@@ -1,4 +1,4 @@
-// LINT_TAG 3AE4410DFD2F6EC57B12792C802082FAC90965EF212A8EBC7D5BE2F81CFC1AB0
+// LINT_TAG F16DB4ED6D71A87117FAE75509EE2EA95C19A9C478BD7056C6C76F6A2E587AF6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,6 +38,7 @@ class RiMasterRelationController extends ComponentController {
         }
         this.getPwAdmin();
         this.getRiSetup();
+        super.activate();
     }
 
     getPwAdmin() {

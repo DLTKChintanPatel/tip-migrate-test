@@ -1,4 +1,4 @@
-// LINT_TAG 9BA45A144095D9A75C9D5EC22C0A3D043A1C5F5E5BF60F80FE0E8A105537695E
+// LINT_TAG C0CE1574FC619670B70E54ACCE2DDA9CD1347A398DC030F7D47042E79CBA9667
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components.controller';
@@ -21,6 +21,8 @@ class RiPriorityByInspectionController extends ComponentController {
         }
 
         this.updateReadOnly();
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

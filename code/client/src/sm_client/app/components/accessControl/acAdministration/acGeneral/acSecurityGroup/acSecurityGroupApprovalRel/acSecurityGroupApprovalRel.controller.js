@@ -1,4 +1,4 @@
-// LINT_TAG 56C927145FE110EFD7AED911EEBB3BE8E0486E237ADAB3625CBAFC67FEF9B3F0
+// LINT_TAG 17EE253F0113DF632A8EEF981360011A826BDFD6FAFEF50289EDD5B4871BA1E9
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -41,6 +41,8 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        super.activate();
 
         var self = this;
         $scope.$on('RECORD_CHANGED', function (event, arg) {

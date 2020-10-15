@@ -1,4 +1,4 @@
-// LINT_TAG 10F7ADB6F9BBB7D2AAB064DD18C7B9008C1C083B14E10ECA38F6F24C263FDCB3
+// LINT_TAG 71B7D76EB3C6EC4EF251BD8C49A563A7C5DA888FC77E2354241FFCEDC7ACEDEA
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -25,7 +25,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         } else {
             this.userCanEdit = false;
         }
-        this.isSmCurrentRatingViewOnly = (!this.userCanEdit); 
+        this.isSmCurrentRatingViewOnly = (!this.userCanEdit);
 
         this.activate();
         this.initUISortingOptions();
@@ -561,7 +561,10 @@ class SmCurrentRatingController extends SupplierMasterController {
                 $log.info("goingtostate=", super.getGoingToState());
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 doLogout = false;

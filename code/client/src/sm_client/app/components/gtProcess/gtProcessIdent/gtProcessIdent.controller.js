@@ -1,4 +1,4 @@
-// LINT_TAG F7D1A688EC175C48AA25A33D9B8A2A1CE1FF2931C0CC50F9B9C5AE19B5041361
+// LINT_TAG B98D29EA63957FD225E847EF805F28C9643B5F139B32967982B9DCB9D89F21D
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -529,7 +529,10 @@ class GtProcessIdentController extends GtProcessController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 if (this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtsn > 0) {

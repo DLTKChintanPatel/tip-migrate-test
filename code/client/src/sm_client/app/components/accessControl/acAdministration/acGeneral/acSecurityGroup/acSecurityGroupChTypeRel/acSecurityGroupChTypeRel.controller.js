@@ -1,4 +1,4 @@
-// LINT_TAG 1C3AA880397B7EA2875BC6470C205AFDA3103B073918FED981E8FB5608D9CC70
+// LINT_TAG A8392015978287B033B74CF307FFE99461BAF5846CEB4A01CBA72427462C105B
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -38,6 +38,7 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
             this.initLanguage($timeout);
         }
 
+        super.activate();
         var self = this;
         $scope.$on('RECORD_CHANGED', function (event, arg) {
             if (self.domain.currentSelectedRecord) {
