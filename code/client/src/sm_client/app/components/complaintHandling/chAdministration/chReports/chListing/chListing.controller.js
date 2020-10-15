@@ -1,4 +1,4 @@
-// LINT_TAG 970ACCF616EA94A5BC05DAB94404F296490631547C39527510B040A29BC290B2
+// LINT_TAG 17D6CE7E12585C3077D6B141174FEEC7245CD6F15734A56EF7D2AB35A0DF18A4
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -168,8 +168,10 @@ class chListingController extends chReportsController {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (!data.success) {
+                        let message = this.vari[0].CH_NUMBER_NOT_VALID;
+                        message = message.replace("%1%", this.chNumber);
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         this.chNumber = null;
-                        this.messageDialogBoxService.show("CH_NUMBER_NOT_VALID", this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.showChNumberRead = false;
                     }
