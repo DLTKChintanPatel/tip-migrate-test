@@ -1,9 +1,13 @@
-// LINT_TAG 34D4EE1797181B361BCB4934C0AB62F37B805101B03941EADD3B2F30F0F5230C
+// LINT_TAG D5D9F1DC3A912E0B46EB88FFF1789E622D6BFEA7F62B65468577A425FB5CBFBC
 'use strict';
 
 class ApqProcessingService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    getApqTaskPlanList( params ) {
+        return this.dataService.getApqTaskPlanList( params ).then( result => result.data );
     }
 
     static factory ( dataService ) {
