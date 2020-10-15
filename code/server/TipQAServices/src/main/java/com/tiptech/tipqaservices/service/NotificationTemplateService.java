@@ -419,7 +419,7 @@ public class NotificationTemplateService {
             toId = ncRecord.getNcWhoResp();
         }
         if (!StringHelper.isNullorEmpty(toId)) {
-            response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing);
+            response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false);
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -550,14 +550,14 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean isProcessing) throws Exception {
-        return writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, ccLoginId, null, isProcessing);
+                                         boolean escalation, String toId, String ccLoginId, boolean isProcessing, boolean doNotCcAssignee) throws Exception {
+        return writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, ccLoginId, null, isProcessing, doNotCcAssignee);
     }
 
     @Transactional
     public boolean writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments,
                                          boolean escalation, String toId, String ccLoginId,
-                                         String ncTaskPlanAssignTo, boolean isProcessing) throws Exception {
+                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
@@ -565,7 +565,7 @@ public class NotificationTemplateService {
             tx.setTimeout(1000);
 
             res = writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId,
-                    ncTaskPlanAssignTo, isProcessing);
+                    ncTaskPlanAssignTo, isProcessing, doNotCcAssignee);
 
             tx.commit();
         } catch (Exception e) {
@@ -576,14 +576,14 @@ public class NotificationTemplateService {
 
     public boolean writeEmailRecordForNc(org.hibernate.Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
-                                         String ccLoginId, boolean isProcessing) throws Exception {
+                                         String ccLoginId, boolean isProcessing, boolean doNotCcAssignee) throws Exception {
         return writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId,
-                null, isProcessing);
+                null, isProcessing, doNotCcAssignee);
     }
 
     public boolean writeEmailRecordForNc(org.hibernate.Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId, String ccLoginId,
-                                         String ncTaskPlanAssignTo, boolean isProcessing) throws Exception {
+                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee) throws Exception {
         boolean result = false;
         if (ncRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -645,7 +645,7 @@ public class NotificationTemplateService {
                 }
             }
 
-            if (!toId.equals(ncRecord.getNcWhoResp()) && !escalation) {
+            if (!toId.equals(ncRecord.getNcWhoResp()) && !escalation && !doNotCcAssignee) {
                 toId = ncRecord.getNcWhoResp();
                 if (TipUtils.isApprovalGroup(toId)) {
                     approvalGroupLogins(session, toId, ncRecord.getBusinessUnit(), primaryLogins, ccLogins,
@@ -1925,7 +1925,7 @@ public class NotificationTemplateService {
 
         if (!StringHelper.isNullorEmpty(toId) && !userLogin.equals(toId)) {
             response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "",
-                    ncTaskPlanAssignTo, false);
+                    ncTaskPlanAssignTo, false, false);
             if(toId != null && !TipUtils.isApprovalGroup(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);
             }
