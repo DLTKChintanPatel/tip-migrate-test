@@ -1,4 +1,4 @@
-// LINT_TAG 533E62BF38A667E1F18A7516B326C6553D4A0FEF5466CABC91C8DBA482F431D3
+// LINT_TAG CD87DEA6B87A053326193C291BB3EBB5471B18662CB0B6070EC6CB4FC1B03FB5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,6 +24,8 @@ class CommonCalibrationController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        super.activate();
     }
 
     isSaveDisabled () {

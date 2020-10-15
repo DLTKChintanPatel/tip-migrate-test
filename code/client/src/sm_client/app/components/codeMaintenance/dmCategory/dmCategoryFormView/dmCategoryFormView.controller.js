@@ -1,4 +1,4 @@
-// LINT_TAG 8CE4A5FAE2BE2AC16B5CBCFD3D06595BB1505BC9F3F9D2533F2A4D8CD98FB2C8
+// LINT_TAG DE1ED589CA80253B4182F76F88AF78EB15D3A7E94A86B469E60FC1BC473DB592
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -112,8 +112,11 @@ class DMCategoryFormViewController extends DMCategoryController {
                     super.cleanup();
                 }
                 break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             default:
-                super.cleanup();
                 break;
         }
     }

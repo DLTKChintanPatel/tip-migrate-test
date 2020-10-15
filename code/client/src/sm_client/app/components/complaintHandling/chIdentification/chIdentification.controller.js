@@ -1,4 +1,4 @@
-// LINT_TAG 6CCEA04D18A52EF6B151174C9D047252BB265754638D7384E14451F53922473C
+// LINT_TAG E8F1A29D4FFC2A2F6D15E9AEC4299BD52CE6CE3766F63EAE85B12156B5FCBADA
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -2404,7 +2404,10 @@ class ChIdentificationController extends ComplaintHandlingController {
                 case "tip:download":
                     doLogout = false;
                     break;
-                case "unloadHandler":
+                case "unloadHandler": {
+                    super.cleanup("unloadHandler");
+                    break;
+                }
                 case "tip:logout":
                     $log.info("unloadHandler");
                     super.cleanup();

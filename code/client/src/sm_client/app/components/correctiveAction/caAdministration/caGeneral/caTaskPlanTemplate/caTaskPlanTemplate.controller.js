@@ -1,4 +1,4 @@
-// LINT_TAG E3235B53FE660BE47DD19777EB75F3B882353B0105BE418A71C86C36C826431
+// LINT_TAG 8535FD4902A724A7365A6A5BFB87B8943E3862E19A089269D6CED2BE1EA844CF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18,6 +18,7 @@ class CaTaskPlanTemplateController extends ComponentController {
         if ( this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType == "V" || !this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
+        super.activate();
     }
 
     getTemplateNameData(templateNameData, onClick) {

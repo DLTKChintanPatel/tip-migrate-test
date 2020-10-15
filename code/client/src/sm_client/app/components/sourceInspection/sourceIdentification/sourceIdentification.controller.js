@@ -1,4 +1,4 @@
-// LINT_TAG 99F45AFF281FBAEFE8DD09A55B8B7EDBE439A5C4E0401060B6A23A5BDA4FBA27
+// LINT_TAG 25CC16EB480A30504C552299843E49C2A5461C0DD36F23BD02882FC702BCCD61
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -438,6 +438,8 @@ class SourceIdentificationController extends SourceInspectionController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 this.unlockInspection( true );

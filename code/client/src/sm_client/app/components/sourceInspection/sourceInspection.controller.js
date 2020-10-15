@@ -1,4 +1,4 @@
-// LINT_TAG B22D7909585EA600CEDEAAE8BD6BEC7A0D14C0B59A605AE48E105E3BF0043BA1
+// LINT_TAG 1EE6F39F1A34463660C00A52E9D95F0C02BDB4FD38C5E46B4FE0326431B8F416
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -58,6 +58,7 @@ class SourceInspectionController extends ComponentController {
         this.poResolve = null;
         this.poReject = null;
         let self = this;
+        super.activate();
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });

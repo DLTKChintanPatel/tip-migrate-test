@@ -1,4 +1,4 @@
-// LINT_TAG C603CBCBCADAA6CEE700526C2F1C55A72D3D258DA8EF6890B7D31D3EBE617F48
+// LINT_TAG 640AF4197F58C2886B3F4EE0DE25D5396002295BC76098B7248A3FA24840E34
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,6 +15,8 @@ class GlobalProductParametersController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
         let self = this;
+
+        super.activate();
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();

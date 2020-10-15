@@ -1,4 +1,4 @@
-// LINT_TAG 3EC08F577809485904611D38BD0BEB3B06E1648929F4D9DCFFE58216DBB216F5
+// LINT_TAG A3AD6BFAD24514B9F509CFFAFBBBE09B03BBA3B04D22DD7CD762716B886600F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -21,6 +21,8 @@ class CommodityToCommonRelation extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        super.activate();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "riCommodityToCommon tip:logout" );

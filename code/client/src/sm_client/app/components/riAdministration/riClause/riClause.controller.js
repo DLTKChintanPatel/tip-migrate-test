@@ -1,4 +1,4 @@
-// LINT_TAG 112A1CB5FE1F828789B3822D8CF8CDBF29329F1F770BB661CD7E65938F61EC17
+// LINT_TAG 623198B09A080C1EDEDB38DAEC593D776D4E1ED7D96D48A24601201D5289E21C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -37,6 +37,8 @@ class RiClauseController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        super.activate();
 
         this.setAccess();
     }

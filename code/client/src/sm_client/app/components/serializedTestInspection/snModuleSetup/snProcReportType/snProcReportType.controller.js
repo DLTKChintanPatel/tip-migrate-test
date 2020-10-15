@@ -1,4 +1,4 @@
-// LINT_TAG D286428C1D1668F0ED52DC404CD1D6E3D15DA9F92B176DCCDFD252EF1A0B515A
+// LINT_TAG 5EDFA1BBE5B79E0ADCA003FE2D706822EB5860CC01782FE6AD52DF4EFE70CCE3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -19,6 +19,7 @@ class SnProcReportTypeController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+        super.activate();
 
         // this.snProcReportTypeListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
         // this.snProcReportTypeListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;

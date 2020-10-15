@@ -1,4 +1,4 @@
-// LINT_TAG D296FE79994CA7F837DE29B9629357E4BB1A458CE452ABFCFB3562D8236CC19E
+// LINT_TAG 12FF0F03B19A3B92EF5951497C983D85EC10FA1FBBCB7991CCDA3DA4537D1C6D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -565,7 +565,10 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 this.unlockDocument(true);

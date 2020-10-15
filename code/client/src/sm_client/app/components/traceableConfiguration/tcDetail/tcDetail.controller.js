@@ -1,4 +1,4 @@
-// LINT_TAG FEEF82EEF1D59D11F34AE68C57ECA648246BB70E719A043EC7B28B28383F7940
+// LINT_TAG AC8AC26EACD4F4FA10213C8D49B826AE53252F8277F6E9DDC5FF7F81D9890C9E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1718,6 +1718,8 @@ class TcDetailController extends TraceableConfigurationController {
                 }
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 this.notificationService.unsubscribe("SN" + this.snUpperLevel.ulsn + this.userData.businessUnit, this);

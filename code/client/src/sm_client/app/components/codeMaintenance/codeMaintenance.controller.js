@@ -1,4 +1,4 @@
-// LINT_TAG ED132CA9B8B335501622FC4DC88BC6832A0D5ECD0E4FC88BE0E2D8341955D31F
+// LINT_TAG CB1D42CE45800E468D820E67892371387E070BA25AA153CEE4176C488596BCF6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -13,6 +13,8 @@ class CodeMaintenanceController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

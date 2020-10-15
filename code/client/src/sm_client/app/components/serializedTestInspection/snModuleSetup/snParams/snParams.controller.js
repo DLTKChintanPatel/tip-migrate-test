@@ -1,4 +1,4 @@
-// LINT_TAG 6C180C60C4F13C8E9AEF241F9CD96F70491EC575151C479FC8661EA11D12052B
+// LINT_TAG 677B70124E015C2431305813316B71A3094CA31AA834E5CED004011B298AF80B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,6 +15,7 @@ class SnParamsController extends ComponentController {
         this.$state = $state;
         this.vari = this.dataService.returnLanguage();
         var self = this;
+        super.activate();
     }
 
     // Navigation

@@ -1,4 +1,4 @@
-// LINT_TAG D9C8E7C14F9F48E7DC32249856A108D698EDA8425388171D65FFEA05D78350DE
+// LINT_TAG 7F061A27C1A3FB360C9955806B7A29EE17BF728E14F6FB35CCB68B0838CF2F75
 'use strict';
 import $log from 'hlog';
 import RiPriorityByInspectionController from './../riPriorityByInspection.controller';
@@ -90,6 +90,8 @@ class RiPriorityByInspectionDetailController extends RiPriorityByInspectionContr
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 super.cleanup();

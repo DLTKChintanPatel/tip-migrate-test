@@ -1,4 +1,4 @@
-// LINT_TAG 513813A4513CDE6A491425D97824D985BD4A4952FBF199DAA8645AF21486B5
+// LINT_TAG 285DF875A092D9A825B19830B733685389ABA2A48C17C81B74A9EAB7151A4E58
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -4714,6 +4714,8 @@ class ncDispositionController extends NonconformanceController {
                     }
                     break;
                 case "unloadHandler":
+                    super.cleanup("unloadHandler");
+                    break;
                 case "tip:logout":
                     super.cleanup();
                     if (this.useDispositionManager) {

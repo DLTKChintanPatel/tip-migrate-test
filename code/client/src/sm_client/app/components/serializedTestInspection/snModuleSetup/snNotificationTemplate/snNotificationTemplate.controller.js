@@ -1,4 +1,4 @@
-// LINT_TAG A7E8D3B4999512439558C354489E64D3DE2560B56335BD2811084F4AE8064ED5
+// LINT_TAG CDF935FE43DEE35B754F1716DC7D8A59423FE675FF124533FD04ADE5E619C713
 'use strict';
 import ComponentController from '../../../components.controller';
 import $log from 'hlog';
@@ -16,6 +16,8 @@ class snNotificationTemplateController extends ComponentController {
         this.timeout = $timeout;
         this.moduleType = 'SN';
         var self = this;
+
+        super.activate();
 
         $scope.$on('tip:logout', () => {
             $log.info("snNotificationtemplate tip:logout");

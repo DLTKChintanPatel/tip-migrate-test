@@ -1,4 +1,4 @@
-// LINT_TAG ABB263CCA95797E960B2CECCE77059AD29258D9D2B0FDF93A2D8966BE4A8978
+// LINT_TAG 2B23F5C8BB00803859329A01BBD8923FE4E447A866E7644F8C48AEBBA3E610C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -20,6 +20,8 @@ class RiPriorityByPoLineNumberController extends ComponentController {
         if (!this.vari) {
             this.initLanguage(timeout);
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

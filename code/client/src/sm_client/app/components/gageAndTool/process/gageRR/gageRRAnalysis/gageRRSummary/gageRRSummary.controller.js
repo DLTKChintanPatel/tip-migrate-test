@@ -1,4 +1,4 @@
-// LINT_TAG 384A3694CB5273B2CAFACC6E2069179D2FAFC7000B59C413A34002F3F2E884B0
+// LINT_TAG E66B4D8401356198F057F76824E08614AD4DB5370F5B503DFCA48F7B8D8A1ADD
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../../gageRR.controller';
@@ -28,7 +28,10 @@ class GageRRSummaryController extends GageRRController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;
@@ -36,7 +39,6 @@ class GageRRSummaryController extends GageRRController {
         }
         return doLogout;
     }
-
 }
 
 export default GageRRSummaryController;

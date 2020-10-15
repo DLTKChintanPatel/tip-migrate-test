@@ -1,4 +1,4 @@
-// LINT_TAG 405E4BBE666280B7C157C4509E8AC5F8BA7EC1947C8B9C830AABD3A630A4163
+// LINT_TAG FF955EE6EAE286D7EE1945C91EA50F2DBABE4C12311B257A26F92E75C392E6DA
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -42,6 +42,7 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         });
 
         this.loadTmPwAdmin();
+        super.activate();
     }
 
     loadTmPwAdmin() {

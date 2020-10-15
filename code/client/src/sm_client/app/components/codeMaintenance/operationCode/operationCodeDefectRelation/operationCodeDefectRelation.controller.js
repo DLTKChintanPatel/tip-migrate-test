@@ -1,4 +1,4 @@
-// LINT_TAG 20B07279EE6BF0CFE82B48286606057ABC5CBCC4E4B69069C9C8895D76A7AACE
+// LINT_TAG 313B0D636AFBD9B416E45E73FA1D7D205FB8112CA099FA44BAFA70FBAE68D252
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -250,6 +250,8 @@ class OperationCodeDefectController extends OperationCodeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 super.cleanup();

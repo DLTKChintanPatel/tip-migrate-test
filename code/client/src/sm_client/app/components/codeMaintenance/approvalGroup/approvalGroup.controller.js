@@ -1,4 +1,4 @@
-// LINT_TAG E15DF1A68873D366F49A9D5A7099450FC7997CF75F3A8D0B1FDAB068567D2F50
+// LINT_TAG 5CA3563AD9435BCDE9C3B69BAAE9CE81CC3C0A433E519523FA3DF9698EEFCA4B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -23,6 +23,8 @@ class ApprovalGroupController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

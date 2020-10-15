@@ -1,4 +1,4 @@
-// LINT_TAG 5C67414329678E0299457D1376DDE50BD41DC79C37464C58028FD31503DB6849
+// LINT_TAG B83778A735BA34C520D43315E4CCEB27566989A30331A0098390AE8BE77BB169
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -960,7 +960,10 @@ class NcListController extends NonconformanceController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout": {
                 $log.info("unloadHandler");
                 super.cleanup();

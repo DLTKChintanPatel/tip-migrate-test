@@ -1,4 +1,4 @@
-// LINT_TAG E35F3A1ED94EC29BB90DBC9C28D2F14AA99B749792A55CD652AB4B6F38DC3C95
+// LINT_TAG 9D6A38B099C958A1E9E62CB0BCB0039E7B3BE9F60029423F918F35827CB905D4
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -149,6 +149,8 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 super.cleanup();

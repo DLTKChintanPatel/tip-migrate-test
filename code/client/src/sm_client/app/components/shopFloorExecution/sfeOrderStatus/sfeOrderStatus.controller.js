@@ -1,4 +1,4 @@
-// LINT_TAG B297A1123D8A36AECDDEF11478088F0602E36ADBE18DC05AB3FEBB44A859C88F
+// LINT_TAG D43326427D70A99DB279537E6BD22DC12A34BE033569DC870FFD87EF38C421A1
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -69,6 +69,7 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         this.nonconformanceGridConfig = this.getGridConfig(this.sfeOrderStatusService.getNonconformanceColumns(this.vari[0]), row => this.clickNonconformance(row));
         this.traceableConfigurationGridConfig = this.getGridConfig(this.sfeOrderStatusService.getTraceableConfigurationColumns(this.vari[0]), row => this.clickTraceableConfiguration(row));
         this.updateData();
+        super.activate();
     }
 
     toggleShowCurrentOperation() {

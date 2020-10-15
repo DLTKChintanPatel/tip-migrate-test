@@ -1,4 +1,4 @@
-// LINT_TAG 7870A7E1529B7BA7F06DB0429AE77A0ACAFF1F459B66F41A026DD2C2624D680C
+// LINT_TAG B9B9C50663F1DF04716D76CD969796C6C5A37A87676F72F6F26FF91E9DD5A4B
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -6,7 +6,7 @@ import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
 
 class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupController {
-    constructor(ncTypeSetupProcessReportTypeRelationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+    constructor(ncTypeSetupProcessReportTypeRelationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
         super('ncTypeSetupProcessReportTypeRelation', dataService, nctypesetupdomain, ncTypeSetupProcessReportTypeRelationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -51,12 +51,11 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
             self.isGridDataModified = false;
             self.loadGridData(self.domain.ncType);
         } );
-        
 
         this.loadGridData();
     }
 
-    loadGridData(){
+    loadGridData() {
         let self = this;
         this.dataLoading = true;
         this.manageScreenAccess();
@@ -66,39 +65,38 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
         }, 300 );
         if ( this.vari ) {
             this.processReportNcTypeListGridConfig = this.procReportGetGridConfig( this );
-        } 
-    }
-
-    manageScreenAccess(){
-        this.isScreenReadOnlyGrid = false;
-        this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.isNcTypeModuleViewOnly()){
-            this.isScreenReadOnlyGrid = true;
-            this.gridCanEdit = !this.isScreenReadOnlyGrid
         }
     }
 
-    getProcReportTypeListData(){
-        if(this.domain.ncType && this.domain.ncType.typeCode){
-            let params ={
-                typeCode:       this.domain.ncType.typeCode,
-                businessUnit:   this.domain.ncType.businessUnit
-            }
+    manageScreenAccess() {
+        this.isScreenReadOnlyGrid = false;
+        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        if (this.isNcTypeModuleViewOnly()) {
+            this.isScreenReadOnlyGrid = true;
+            this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        }
+    }
+
+    getProcReportTypeListData() {
+        if (this.domain.ncType && this.domain.ncType.typeCode) {
+            let params = {
+                "typeCode":     this.domain.ncType.typeCode,
+                "businessUnit": this.domain.ncType.businessUnit
+            };
             this.ncTypeSetupProcessReportTypeRelationService.getNcTypeToNcProcessReportType(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
+                if (data.message) {
+                    this.warningMessage = data.message;
                     angular.element("#processReportWarningMess").modal("show");
-                }
-                else{
+                } else {
                     this.processReportNcTypeList = data.ncTypeToNcProcessReportList ? data.ncTypeToNcProcessReportList : [];
                     this.orignalGridData = [];
                     this.orignalGridData = angular.copy(this.processReportNcTypeList);
                 }
-            })
+            });
         }
     }
 
-    procReportGetGridConfig(self){
+    procReportGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getNcTypeToProcReportListColumn( this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -118,7 +116,7 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
             "dataSource": 'vm.results',
         };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": this.gridCanEdit,
             // "allowDeleting": this.gridCanEdit,
             // "allowAdding":   this.gridCanEdit,
@@ -126,7 +124,7 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance( self.processReportNcTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && !this.newRecIndex) {
@@ -143,15 +141,15 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
                 return;
             }
             $.each( columns, function ( index, col ) {
-                if(col.dataField === 'ncRptType'){
+                if (col.dataField === 'ncRptType') {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.domain.processReportList
+                                "store": self.domain.processReportList
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr": 'ncRptType',
+                        "valueExpr":   'ncRptType',
                         "displayExpr": 'ncRptType'
                     };
                 }
@@ -160,11 +158,11 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-                if ( e.dataField == 'ncRptType' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.maxLength = 20;
-                    self.columnValueChanged(e, "ncRptType");
-                }
+            if ( e.dataField == 'ncRptType' ) {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.maxLength = 20;
+                self.columnValueChanged(e, "ncRptType");
+            }
             // }
         };
         gridConfig.onEditingStart = (e) => {
@@ -190,17 +188,15 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
                 e.cancel = true;
             }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (self.isGridDataModified == false) {
-                let data =  e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
-                if(data){
+                let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
+                if (data) {
                     self.selectedRelationIndex = self.processReportNcTypeList.indexOf(data);
-                }
-                else{
-                    self.selectedRelationIndex = self.processReportNcTypeList.length-1;
+                } else {
+                    self.selectedRelationIndex = self.processReportNcTypeList.length - 1;
                 }
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
@@ -216,9 +212,9 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
             // if ( this.itemMasterRecord.businessUnit != this.userData.businessUnit ) {
             //     e.cancel = true;
             // } else {
-                let defer = $.Deferred();
-                this.deleteRow( e.data, defer, e);
-                e.cancel = defer.promise();
+            let defer = $.Deferred();
+            this.deleteRow( e.data, defer, e);
+            e.cancel = defer.promise();
             // }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.processReportNcTypeListGridContainer, self.processReportNcTypeListGenericName );
@@ -230,149 +226,149 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
         return gridConfig;
     }
 
-    getNcTypeToProcReportListColumn(lang){
+    getNcTypeToProcReportListColumn(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'ncRptType',
+                "alignment":    'center',
+                "dataField":    'ncRptType',
                 "allowEditing": true,
-                caption: lang.REPORT_SETUP_TYPE,
+                "caption":      lang.REPORT_SETUP_TYPE,
             },
             {
-                alignment: 'center',
-                dataField: 'ncRptIntExt',
+                "alignment":    'center',
+                "dataField":    'ncRptIntExt',
                 "allowEditing": false,
-                caption: lang.NC_RPT_INT_EXT,
-                cssClass: 'readonly'
+                "caption":      lang.NC_RPT_INT_EXT,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'allowReportNew',
-                "allowEditing": false,
-                caption: lang.APPLY_TO_NEW,
-                cssClass: 'readonly',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.allowReportNew == "T" || data.allowReportNew == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'allowReportNew',
+                "allowEditing":       false,
+                "caption":            lang.APPLY_TO_NEW,
+                "cssClass":           'readonly',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.allowReportNew == "T" || data.allowReportNew == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'allowReportSpr',
-                caption: lang.APPLY_TO_SPR,
-                "allowEditing": false,
-                cssClass: 'readonly',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.allowReportSpr == "T" || data.allowReportSpr == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'allowReportSpr',
+                "caption":            lang.APPLY_TO_SPR,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.allowReportSpr == "T" || data.allowReportSpr == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'allowReportWpd',
-                caption: lang.APPLY_TO_WPD,
-                "allowEditing": false,
-                cssClass: 'readonly',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.allowReportWpd == "T" || data.allowReportWpd == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'allowReportWpd',
+                "caption":            lang.APPLY_TO_WPD,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.allowReportWpd == "T" || data.allowReportWpd == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'allowReportWca',
-                caption: lang.APPLY_TO_WCA,
-                "allowEditing": false,
-                cssClass: 'readonly',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.allowReportWca == "T" || data.allowReportWca == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'allowReportWca',
+                "caption":            lang.APPLY_TO_WCA,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.allowReportWca == "T" || data.allowReportWca == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'allowReportWd',
-                caption: lang.APPLY_TO_WD,
-                "allowEditing": false,
-                cssClass: 'readonly',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.allowReportWd == "T" || data.allowReportWd == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'allowReportWd',
+                "caption":            lang.APPLY_TO_WD,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.allowReportWd == "T" || data.allowReportWd == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'allowReportWa',
-                caption: lang.APPLY_TO_WA,
-                "allowEditing": false,
-                cssClass: 'readonly',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.allowReportWa == "T" || data.allowReportWa == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'allowReportWa',
+                "caption":            lang.APPLY_TO_WA,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.allowReportWa == "T" || data.allowReportWa == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'allowReportWcl',
-                caption: lang.APPLY_TO_WCL,
-                "allowEditing": false,
-                cssClass: 'readonly',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.allowReportWcl == "T" || data.allowReportWcl == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'allowReportWcl',
+                "caption":            lang.APPLY_TO_WCL,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.allowReportWcl == "T" || data.allowReportWcl == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'allowReportCls',
-                caption: lang.APPLY_TO_CLS,
-                "allowEditing": false,
-                cssClass: 'readonly',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.allowReportCls == "T" || data.allowReportCls == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'allowReportCls',
+                "caption":            lang.APPLY_TO_CLS,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.allowReportCls == "T" || data.allowReportCls == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'allowReportVd',
-                caption: lang.APPLY_TO_VD,
-                "allowEditing": false,
-                cssClass: 'readonly',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.allowReportVd == "T" || data.allowReportVd == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'allowReportVd',
+                "caption":            lang.APPLY_TO_VD,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.allowReportVd == "T" || data.allowReportVd == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
+                "alignment":    'center',
+                "dataField":    'dateModified',
                 "allowEditing": false,
-                caption: lang.DATE_MODIFIED,
-                dataType: "date",
-                cssClass: 'readonly'
+                "caption":      lang.DATE_MODIFIED,
+                "dataType":     "date",
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                "alignment":    'center',
+                "dataField":    'whoModified',
                 "allowEditing": false,
-                caption: lang.WHO_MODIFIED,
-                cssClass: 'readonly'
+                "caption":      lang.WHO_MODIFIED,
+                "cssClass":     'readonly'
             },
         ];
         return columns;
     }
 
-    columnValueChanged(e, fieldName){
+    columnValueChanged(e, fieldName) {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
             $log.info('onValueChanged', args);
@@ -388,54 +384,53 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
         }
     }
 
-    cancelChange(){
+    cancelChange() {
         this.processReportNcTypeList = angular.copy(this.orignalGridData);
         getGridInstance(this.processReportNcTypeListGridContainer).refresh();
         this.isGridDataModified = false;
     }
 
-    addRow(){
-        let row ={            
-            "ncTypeRptTypeRelPk":        0,
-            "ncType":                   this.domain.ncType.typeCode,
-            "ncRptType":                "",
-            "businessUnit":             this.domain.ncType.businessUnit,
-            "allowReportNew":           "F",
-            "allowReportSpr":           "F",
-            "allowReportWca":           "F",
-            "allowReportWcl":           "F",
-            "allowReportWd":            "F",
-            "allowReportWpd":           "F",
-            "allowReportWa":            "F",
-            "allowReportCls":           "F",
-            "allowReportVd":            "F",
-            "isNew":                    "T",
-            "isEdited":                 "F",
-            "isDelete":                 "F"
-        }
+    addRow() {
+        let row = {
+            "ncTypeRptTypeRelPk": 0,
+            "ncType":             this.domain.ncType.typeCode,
+            "ncRptType":          "",
+            "businessUnit":       this.domain.ncType.businessUnit,
+            "allowReportNew":     "F",
+            "allowReportSpr":     "F",
+            "allowReportWca":     "F",
+            "allowReportWcl":     "F",
+            "allowReportWd":      "F",
+            "allowReportWpd":     "F",
+            "allowReportWa":      "F",
+            "allowReportCls":     "F",
+            "allowReportVd":      "F",
+            "isNew":              "T",
+            "isEdited":           "F",
+            "isDelete":           "F"
+        };
         this.processReportNcTypeList.push(row);
         this.selectedRelationIndex = this.processReportNcTypeList.length - 1;
         this.newRecIndex = this.selectedRelationIndex;
         let dataGrid = getGridInstance(this.processReportNcTypeListGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
         this.dataChangedInGrid();
-
     }
 
     saveData () {
         let error = false;
-        for(let i = 0;i<this.processReportNcTypeList.length;i++){
-            if(!this.processReportNcTypeList[i].ncRptType){
-                this.warningMessage = this.vari[0].PLEASE_ENTER_REPORT_SETUP_TYPE
+        for (let i = 0;i < this.processReportNcTypeList.length;i++) {
+            if (!this.processReportNcTypeList[i].ncRptType) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_REPORT_SETUP_TYPE;
                 angular.element( "#processReportWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
         }
-        if(!error){
-            for(let i = 0;i<this.processReportNcTypeList.length && !error;i++){
-                for(let j =0;j<this.orignalGridData.length && this.processReportNcTypeList[i].isEdited == "T" && !error;j++){
-                    if( this.orignalGridData[j].ncRptType == this.processReportNcTypeList[i].ncRptType){
+        if (!error) {
+            for (let i = 0;i < this.processReportNcTypeList.length && !error;i++) {
+                for (let j = 0;j < this.orignalGridData.length && this.processReportNcTypeList[i].isEdited == "T" && !error;j++) {
+                    if ( this.orignalGridData[j].ncRptType == this.processReportNcTypeList[i].ncRptType) {
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST;
                         angular.element( "#processReportWarningMess" ).modal( "show" );
                         error = true;
@@ -444,11 +439,11 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
                 }
             }
         }
-        if(!error){
+        if (!error) {
             let params = {
-                ncTypeToNcProcessTypeList: this.processReportNcTypeList,
-                businessUnit: this.domain.ncType.businessUnit,
-                typeCode: this.domain.ncType.typeCode
+                "ncTypeToNcProcessTypeList": this.processReportNcTypeList,
+                "businessUnit":              this.domain.ncType.businessUnit,
+                "typeCode":                  this.domain.ncType.typeCode
             };
             this.ncTypeSetupProcessReportTypeRelationService.createUpdateDeleteNcTypeToNcProcReportType( params ).then( data =>{
                 $log.info( 'Received: ', data );
@@ -457,8 +452,7 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST;
                     } else if ( data.message == "INVALID_PROCESS_REPORT_TYPE" ) {
                         this.warningMessage = this.vari[0].INVALID_PROCESS_REPORT_TYPE;
-                    }
-                    else{
+                    } else {
                         this.warningMessage = data.message;
                     }
                     angular.element( "#processReportWarningMess" ).modal( "show" );
@@ -491,9 +485,9 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
             row.isDelete = "T";
             provReportTypeArray.push(row);
             let params = {
-                ncTypeToNcProcessTypeList: provReportTypeArray,
-                businessUnit: this.domain.ncType.businessUnit,
-                typeCode: this.domain.ncType.typeCode
+                "ncTypeToNcProcessTypeList": provReportTypeArray,
+                "businessUnit":              this.domain.ncType.businessUnit,
+                "typeCode":                  this.domain.ncType.typeCode
             };
             this.ncTypeSetupProcessReportTypeRelationService.createUpdateDeleteNcTypeToNcProcReportType( params ).then( data =>{
                 if ( data.message ) {
@@ -531,6 +525,8 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;
@@ -538,7 +534,6 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
         }
         return doLogout;
     }
-
 }
 
 export default ncTypeSetupProcessReportTypeRelationController;

@@ -1,4 +1,4 @@
-// LINT_TAG D1C5D12CBA14C1F64B94B9F4092CB2BB3ACDF8EE1E84662453563175B8675A2B
+// LINT_TAG 77062A5E757EF9AFE16D725066C9E5DFE3E9340FD2451EB9DA2BF04E783022A2
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1387,7 +1387,10 @@ class GtProcessPmResultsController extends GtResultController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     super.unlockRecord(this.domain.gtSelectRow.gtsn);

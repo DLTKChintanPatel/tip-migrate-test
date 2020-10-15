@@ -1,4 +1,4 @@
-// LINT_TAG 3C1CAB510E48716E0E5A984BEE956921309FF381587AFE277B1988BE203D42BD
+// LINT_TAG D43CF77AB85055469DAE09A99D14E9B047A1B1DCDCBE89CFC6FDE186177A7431
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -39,6 +39,8 @@ class RiSkipLotGeneralController extends ComponentController {
         });
 
         this.setAccess();
+
+        super.activate();
     }
 
     setAccess() {

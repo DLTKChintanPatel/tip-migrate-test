@@ -1,4 +1,4 @@
-// LINT_TAG 4EEE8593DD5EA3E13D96F39C3BCCD122EA9B381CA14377F0C66AF44BDAE83F71
+// LINT_TAG 37DF921447C019F687F5DA04F65B557455888E153CF4CE30664940B8881BB100
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -74,6 +74,8 @@ class ComplaintHandlingController extends ComponentController {
         }
 
         this.processParams = {};
+
+        super.activate();
 
         this.domain.isShopFloorCh = ($state.current.name.includes('shopfloorexecution'));
         // for standalone this should always be true, from external need to set according to their rules

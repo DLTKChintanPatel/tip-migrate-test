@@ -1,4 +1,4 @@
-// LINT_TAG EFBE68CDCB7D89DDD718CBC084C4FF027DB86CDE8AEFF327364DE47466238607
+// LINT_TAG 613E949A534EB765D4697D8FD6584048385E251DC1BED3781B4630590D0E099D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -199,6 +199,8 @@ class RiFaiInspectController extends RiFaiController {
                 // }
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 //this.unlockAudit( true );

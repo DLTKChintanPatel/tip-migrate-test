@@ -1,4 +1,4 @@
-// LINT_TAG 2B2FCB5B99DC4B13B79B913C7D5E88186E57256D10A84116F2BF83C88A698D64
+// LINT_TAG FBC2D897FD89FDA655ECDE811A50178CD10F34914F89D721822249123C303EF4
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class SerialNumAssignmentsListController extends SerialNumAssignmentsController {
     constructor(serialNumAssignmentsListService, dataService, $state, serialnumassignmentsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('serialNumAssignmentsList', dataService, serialnumassignmentsdomain,serialNumAssignmentsListService, $state, $stateParams, $q, $scope, $timeout);
+        super('serialNumAssignmentsList', dataService, serialnumassignmentsdomain, serialNumAssignmentsListService, $state, $stateParams, $q, $scope, $timeout);
 
         this.scope = $scope;
         this.location =  $location;
@@ -17,11 +17,11 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
         this.serialNumAssignmentsListService = serialNumAssignmentsListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         this.serialNumAssignmentsListGridContainer = this.enums.SN_SERIAL_ASSIGNS_LIST_GRID_CONTAINER;
         this.serialNumAssignmentsListGenericName = this.enums.SN_SERIAL_ASSIGNS_LIST_GENERIC_NAME;
-        this.serialNumAssignmentsList = []
+        this.serialNumAssignmentsList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -53,22 +53,22 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
             } );
         }
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
 
-        this.loadListData()
+        this.loadListData();
     }
 
-    loadListData(){
-        this.serialNumAssignmentsList = this.domain.serialNumAssignmentsGridData? this.domain.serialNumAssignmentsGridData: [];
+    loadListData() {
+        this.serialNumAssignmentsList = this.domain.serialNumAssignmentsGridData ? this.domain.serialNumAssignmentsGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.serialNumAssignmentsList );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.serialNumAssignmentsList,
             "paginate": false
         } );
-        if(this.domain.newQueryExecuted){
+        if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
             this.domain.newQueryExecuted = false;
@@ -81,7 +81,7 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
         gridConfig.columns = this.serialNumAssignmentsListService.getListGridColumns( this.vari[0], this.domain.snPwadmin.allowSecControlData);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { mode: 'single' };
+        gridConfig.selection = { "mode": 'single' };
         gridConfig.export = {
             "enabled": true
         };
@@ -102,7 +102,7 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.domain.serialNumAssignmentsGridData && this.domain.serialNumAssignmentsGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
@@ -138,7 +138,7 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true
+                                self_.domain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -162,15 +162,14 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-                if (gridDoubleClick(e)) {
-                    this.navigateToDetailPage();
-                } else {
-                    this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSerialNumAssignmentsRecordIndex];
-                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                    this.changeSelectedRow()
-                }
-
+            if (gridDoubleClick(e)) {
+                this.navigateToDetailPage();
+            } else {
+                this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSerialNumAssignmentsRecordIndex];
+                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                this.changeSelectedRow();
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -203,9 +202,9 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
             }
         }
     }
-    
-    navigateToDetailPage(){
-        this.$state.go( 'app.serialnumassignments.serialnumassignmentsformview' ); 
+
+    navigateToDetailPage() {
+        this.$state.go( 'app.serialnumassignments.serialnumassignmentsformview' );
     }
 
     cleanup ( eventType, event ) {
@@ -226,6 +225,8 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;
@@ -233,7 +234,6 @@ class SerialNumAssignmentsListController extends SerialNumAssignmentsController 
         }
         return doLogout;
     }
-  
 }
 
 export default SerialNumAssignmentsListController;

@@ -1,4 +1,4 @@
-// LINT_TAG CA46846C6DE167BC23007A82CA16B58292683279319BE47731748634930B05B
+// LINT_TAG F5532B71B2A49492FC0AD9924CEAE41EC3FDEE5AF99C5AB5295DF06117437904
 'use strict';
 import $log from 'hlog';
 import CostWorkTypeController from '../costWorkType.controller';
@@ -126,6 +126,8 @@ class CostWorkTypeFormViewController extends CostWorkTypeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

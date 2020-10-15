@@ -1,4 +1,4 @@
-// LINT_TAG 7D85B3D5C96D732E678B372D766EA6234AF7C892996F85EFB367A4CA002C71E9
+// LINT_TAG E8EB46263F79C31479853AE6FE37A917A3EA461F8807DD1DDB714689729F105B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -27,6 +27,8 @@ class IpGlobalParamsController extends ComponentController {
             this.getAqlSampleListByPlanCode();
         }
         this.loadDefaultListsData();
+
+        super.activate();
     }
 
     getAqlSampleListByPlanCode () {

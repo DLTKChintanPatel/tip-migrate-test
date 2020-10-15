@@ -1,4 +1,4 @@
-// LINT_TAG D88DAE42D1520E509DDE06C5C6220FBE49DDDC4E8814DA05C1FC6F78C5A5C4CE
+// LINT_TAG 80AEE2DE2C2FEE4F0B45158AF753933E1EC00AAED57A41B0076654960853A21B
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -202,6 +202,8 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

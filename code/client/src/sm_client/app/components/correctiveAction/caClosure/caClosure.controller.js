@@ -1,4 +1,4 @@
-// LINT_TAG C60474E4E97B73FC6F9345B6B72CF6FF4BB65DFE37F532551F629056196C24B0
+// LINT_TAG 29CB5EEC91EF1FB18C34FA3944AC6DC31BE293DB68BF1EEACFB8F04974EAAFA7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1320,6 +1320,8 @@ class CaClosureController extends CorrectiveActionController {
                 }
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 if ( this.caRecord && this.caRecord.casn > 0 ) {

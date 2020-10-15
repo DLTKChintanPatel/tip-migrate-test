@@ -1,4 +1,4 @@
-// LINT_TAG 45D2C73CA61425A7D03FF634CA3614324DB16C1B4C32C0E51CD9424CADD01177
+// LINT_TAG 7D083C1E90D8670DEE5F2957EB8A051BD20160D5815D02B3BF2B287B02FBEBFE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -136,7 +136,10 @@ class SampleMethodToSampleSizeController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

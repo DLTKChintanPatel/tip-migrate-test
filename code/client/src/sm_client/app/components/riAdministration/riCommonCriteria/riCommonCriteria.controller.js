@@ -1,4 +1,4 @@
-// LINT_TAG 2B1DB7C1883613B24D84F170DAE0B719F9975A9DE3C69463CD302BD4F4A6C67
+// LINT_TAG 4EBBE461F27768D97C005930801B712CBB12DA306417A4A695C4EA2C4C591EA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -34,6 +34,8 @@ class RiCommonCriteriaController extends ComponentController {
         this.getRiSetup();
         this.gridCanEdit = false;
         this.isCritCreated = false;
+
+        super.activate();
     }
 
     getRiSetup () {

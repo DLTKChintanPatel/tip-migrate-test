@@ -1,4 +1,4 @@
-// LINT_TAG 46E8B0D226461F1FA6A1BB194EE66352811AE6393F24DB3908DAEFA1CA4AC7A0
+// LINT_TAG D956F8A18C8367FA64F95FC83C7E79C1887AC324FCCBE22F578D4392F7FBCE71
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -113,7 +113,7 @@ class SnParamsCommentsController extends SnParamsController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if (this.domain.selectedListRow) {
-                    if (this.domain.dataChanged&& !super.getGoingToState().includes("snparams")  ) {
+                    if (this.domain.dataChanged && !super.getGoingToState().includes("snparams")  ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#snParamsCommentsWarningModal' ).modal( 'show' );
@@ -126,6 +126,8 @@ class SnParamsCommentsController extends SnParamsController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

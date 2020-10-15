@@ -1,10 +1,10 @@
-// LINT_TAG ED0EC308304C8933FFE349834A70DF6725F5D387FAA208379031940354753AEE
+// LINT_TAG 534DD8290D98B42342A900FD6301B43BBBB9D151EB17973518DA64E9CFEAA9E9
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
 
 class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
-    constructor(ncTypeSetupCodeUsageForceService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+    constructor(ncTypeSetupCodeUsageForceService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
         super('ncTypeSetupCodeUsageForce', dataService, nctypesetupdomain, ncTypeSetupCodeUsageForceService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -40,20 +40,19 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
         } );
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isNcTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isNcTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }
-    
 
     loadCauseCodeByNcType( useRelation ) {
         if ( this.domain.ncType && this.domain.ncType.typeCode ) {
             let req = {
-                "typeCode": this.domain.ncType.typeCode,
-                "loginid": this.userData.loginId,
-                "useRelation": useRelation,
+                "typeCode":     this.domain.ncType.typeCode,
+                "loginid":      this.userData.loginId,
+                "useRelation":  useRelation,
                 "businessUnit": this.userData.businessUnit
             };
             this.ncTypeSetupCodeUsageForceService.getCauseCodesFromNcType( req )
@@ -63,13 +62,13 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
                         angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                     } else {
                         this.causeCodeList = data.causeRecordList;
-                        if( this.causeCodeList.length == 0 && useRelation === 'T') {
+                        if ( this.causeCodeList.length == 0 && useRelation === 'T') {
                             this.loadCauseCodeByNcType("F");
                         } else {
-                            for(let i=0; i<this.causeCodeList.length; i++) {
-                                this.causeCodeList[i].causeLongDesc = this.causeCodeList[i].causeCode + " - " +this.causeCodeList[i].causeLongDesc;
+                            for (let i = 0; i < this.causeCodeList.length; i++) {
+                                this.causeCodeList[i].causeLongDesc = this.causeCodeList[i].causeCode + " - " + this.causeCodeList[i].causeLongDesc;
                             }
-                            this.causeCodeList.push({causeCode:"", causeLongDesc: ""});
+                            this.causeCodeList.push({ "causeCode": "", "causeLongDesc": "" });
                         }
                     }
                 } );
@@ -79,9 +78,9 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
     loadDispositionCodeByNcType ( useRelation ) {
         if ( this.domain.ncType && this.domain.ncType.typeCode ) {
             let req = {
-                "typeCode": this.domain.ncType.typeCode,
-                "loginid": this.userData.loginId,
-                "useRelation": useRelation,
+                "typeCode":     this.domain.ncType.typeCode,
+                "loginid":      this.userData.loginId,
+                "useRelation":  useRelation,
                 "businessUnit": this.userData.businessUnit
             };
             this.ncTypeSetupCodeUsageForceService.findDispositionCodeList( req )
@@ -91,13 +90,13 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
                         angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                     } else {
                         this.dispositionCodeList = data.dispositionCodeList;
-                        if( this.dispositionCodeList.length == 0 && useRelation === 'T') {
+                        if ( this.dispositionCodeList.length == 0 && useRelation === 'T') {
                             this.loadDispositionCodeByNcType("F");
                         } else {
-                            for(let i=0; i<this.dispositionCodeList.length; i++) {
-                                this.dispositionCodeList[i].disLongDesc = this.dispositionCodeList[i].disCode + " - " +this.dispositionCodeList[i].disLongDesc;
+                            for (let i = 0; i < this.dispositionCodeList.length; i++) {
+                                this.dispositionCodeList[i].disLongDesc = this.dispositionCodeList[i].disCode + " - " + this.dispositionCodeList[i].disLongDesc;
                             }
-                            this.dispositionCodeList.push({disCode:"", disLongDesc: ""});
+                            this.dispositionCodeList.push({ "disCode": "", "disLongDesc": "" });
                         }
                     }
                 } );
@@ -116,16 +115,15 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
                         angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                     } else {
                         this.processCodeList = data.processCodeList;
-                        for(let i=0; i<this.processCodeList.length; i++) {
-                            this.processCodeList[i].processDesc = this.processCodeList[i].processCode + " - " +this.processCodeList[i].processDesc;
+                        for (let i = 0; i < this.processCodeList.length; i++) {
+                            this.processCodeList[i].processDesc = this.processCodeList[i].processCode + " - " + this.processCodeList[i].processDesc;
                         }
-                        this.processCodeList.push({processCode:"", processDesc: ""});
+                        this.processCodeList.push({ "processCode": "", "processDesc": "" });
                     }
                 } );
         }
     }
 
-    
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
@@ -145,6 +143,8 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

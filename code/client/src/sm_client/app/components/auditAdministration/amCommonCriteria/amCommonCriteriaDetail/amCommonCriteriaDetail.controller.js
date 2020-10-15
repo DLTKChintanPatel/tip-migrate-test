@@ -1,4 +1,4 @@
-// LINT_TAG D13791A2B0349DA5A21C76D18F4C1605F863D3A741C380A54B0E6237E2F453B1
+// LINT_TAG D1A78CA46DAA4562F84B722D199F1B8EF15064D8EF38BE3BDA6644BEBD85BAD
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -471,6 +471,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

@@ -1,4 +1,4 @@
-// LINT_TAG 26158F1686ED349C11C1DEAD8C03EE1F5273784C83A1BB2AB7D8E5AB5C9FEA2
+// LINT_TAG 446E8DDD2AA8B55FF81A96764759ACD4E1D49CEAD425E0BD82D99D9851E8FAE1
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -1200,6 +1200,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                     }
                     break;
                 case "unloadHandler":
+                    super.cleanup("unloadHandler");
+                    break;
                 case "tip:logout":
                     super.cleanup();
                     if ( this.chRecord && this.chRecord.chsn > 0 ) {

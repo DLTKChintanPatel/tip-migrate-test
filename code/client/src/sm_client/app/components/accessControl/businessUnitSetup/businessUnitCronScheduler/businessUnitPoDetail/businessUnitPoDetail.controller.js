@@ -1,4 +1,4 @@
-// LINT_TAG A48FFAA935ADA4BF75A3979AA631101082F9ACB9078AFA380711D9AA5B3830C
+// LINT_TAG 683A193D511E9EC52C72D3260EFC5F29568E08F2024EA3412E3F4038A6A97CF8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -144,8 +144,11 @@ class businessUnitPoDetailController extends ComponentController {
                 doLogout = false;
 
                 break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             default:
-                super.cleanup();
                 break;
         }
         return doLogout;

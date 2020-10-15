@@ -1,4 +1,4 @@
-// LINT_TAG D693C6B1609D62FDD8921BE32DD3C2F2FD1522AAA3DA80A253E493AC6B9CCB27
+// LINT_TAG 9293C4F1E75C2A3A39316636A5DB585E364334FB8BCB977C168ECE1D014D1CFC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -29,6 +29,8 @@ class AmEscalationController extends ComponentController {
         } else {
             // shouldn't be here
         }
+
+        super.activate();
 
         var self = this;
 

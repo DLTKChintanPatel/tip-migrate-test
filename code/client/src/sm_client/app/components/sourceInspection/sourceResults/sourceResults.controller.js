@@ -1,4 +1,4 @@
-// LINT_TAG 28C199C8CD807DB69247709339DE5728F44F1A4065F41BCB82747CEBC7A85C1
+// LINT_TAG 288D52DCBDCE62122394854A6DECBECB6F1DDF8DA43B482D35AAEDDA85E80CAB
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -281,7 +281,10 @@ class SourceResultsController extends SourceInspectionController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 this.unlockInspection(true);

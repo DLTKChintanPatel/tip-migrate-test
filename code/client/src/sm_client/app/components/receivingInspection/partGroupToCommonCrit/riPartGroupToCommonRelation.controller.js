@@ -1,4 +1,4 @@
-// LINT_TAG 975A3197413299068A94255043B57EDC207D871639E44DF0E2BEEBA439868659
+// LINT_TAG B198C00F64F314C521411637EB2CF4265598A035727A020D44ADADCFCBB93E47
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -19,6 +19,8 @@ class PartGroupToCommonRelation extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        super.activate();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "traceableBOMQuery tip:logout" );

@@ -1,4 +1,4 @@
-// LINT_TAG C48D84AF6F5EA4C2C39B1BB2A96ADB4E4254BBA5F91B9E968610FD62883D3312
+// LINT_TAG 944EFF802255FCD31234E59C518476430C659A985B193B289CC5EEFCCAFEF8A1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -43,6 +43,8 @@ class SerialNumAssignmentsController extends ComponentController {
         });
 
         this.getPwadmin();
+
+        super.activate();
     }
 
     //get SN PwAdmin Data

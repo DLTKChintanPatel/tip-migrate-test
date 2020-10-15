@@ -1,4 +1,4 @@
-// LINT_TAG E05413A0E73C2CAFFF846DCFBB53AB128A9CEC995751AD3F10D901285942112
+// LINT_TAG 5F360C4719954F7775B054619A94832FB2C9AA6779A122D668F98A2B144DA297
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -30,6 +30,8 @@ class CAHumanFactoryCategoryController extends ComponentController {
                 this.domain.createNewDisable = false;
             }
         }
+
+        super.activate();
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );

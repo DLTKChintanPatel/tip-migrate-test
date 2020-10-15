@@ -1,4 +1,4 @@
-// LINT_TAG 3D06E4DDD3BE838EC9F0A4D292C48E81199FC9622A39EFC3B35A3BAE224B28BC
+// LINT_TAG 5D00A7E8CC571CF90370D517F33A9D02D3B691875972FB4F333BD65BE6E56CB1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,7 +40,6 @@ class DMDepartmentToApprovalRelationController extends ComponentController {
         if (this.userData.menuAccessMap["DMfrmDepartmentToApproval657"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -127,7 +126,10 @@ class DMDepartmentToApprovalRelationController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;
@@ -135,6 +137,5 @@ class DMDepartmentToApprovalRelationController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 export default DMDepartmentToApprovalRelationController;

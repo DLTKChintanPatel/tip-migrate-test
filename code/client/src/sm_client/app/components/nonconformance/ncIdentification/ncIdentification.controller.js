@@ -1,4 +1,4 @@
-// LINT_TAG 8981D3DAF1CDB694F03DA0790E3CA6AF97B7FA23D372023A49AF088AFA8249D8
+// LINT_TAG 3A47F1A90AC2963EED799DEA8C779D90B8C4E4F898E974A37F762E1C3E1F51FA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4931,7 +4931,10 @@ class NcIdentificationController extends NonconformanceController {
                 case "tip:download":
                     doLogout = false;
                     break;
-                case "unloadHandler":
+                case "unloadHandler": {
+                    super.cleanup("unloadHandler");
+                    break;
+                }
                 case "tip:logout":
                     $log.info("unloadHandler");
                     super.cleanup();

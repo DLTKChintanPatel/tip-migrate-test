@@ -1,4 +1,4 @@
-// LINT_TAG B6E251CF252E2D20209E36356F770EB1D9431B581D10F39839417DAD2D45A268
+// LINT_TAG BD43DDCF10A709BDCB858ABBF0BDB5FCBB4CE9AA7BAB4F9FECCA9CD4211F2885
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRel from '../internalCustSerialNumRel.controller';
@@ -267,6 +267,8 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

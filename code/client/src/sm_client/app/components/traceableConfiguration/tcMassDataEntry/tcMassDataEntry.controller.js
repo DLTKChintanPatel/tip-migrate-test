@@ -1,4 +1,4 @@
-// LINT_TAG 7EB8D678DFEE6FEF182FE0FBA0E0F2D724F82D375EC8E36730492E208035F24E
+// LINT_TAG DB7863189C946BE6EA10D282E531E5436AD43D5ABE74911EE88F19B792325AB2
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -720,6 +720,8 @@ class TcMassDataEntryController extends TraceableConfigurationController {
                 }
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 doLogout = false;

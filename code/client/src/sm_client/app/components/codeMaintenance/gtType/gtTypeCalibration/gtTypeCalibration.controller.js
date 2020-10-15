@@ -1,4 +1,4 @@
-// LINT_TAG 708A07FEFC89813A6D885F46A3FE309ABC877CC8C5B29BA3C9DD29985201DA3B
+// LINT_TAG 95018A85BC8C7A4FC18AC1FD75B5D027255376BB894AD692F26132426F904D6D
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -24,10 +24,10 @@ class gtTypeCalibrationController extends gtTypeController {
         } ];
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE 
+            "name": this.vari[0].NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE 
+            "name": this.vari[0].NMP_MESSAGE
         }, {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
@@ -131,6 +131,8 @@ class gtTypeCalibrationController extends gtTypeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

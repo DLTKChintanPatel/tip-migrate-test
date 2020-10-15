@@ -1,4 +1,4 @@
-// LINT_TAG F7CE310726F17D806902805C0CC8F7D3C8A0235D83DAF67CE1A2DEF04815A17D
+// LINT_TAG FD1733AB9D45260491AD752D3676A783F236440C93D1900091E48B95DD75314A
 'use strict';
 
 import $log from 'hlog';
@@ -151,7 +151,10 @@ class MDCategoryCodeFormViewController extends MDCategoryCodeController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 super.cleanup();
