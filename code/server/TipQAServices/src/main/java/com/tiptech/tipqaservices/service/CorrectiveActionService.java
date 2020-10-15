@@ -1,4 +1,4 @@
-// LINT_TAG A5E55B1C54BA157C70373F31A460E56B69B4897100CED872FC98D8DBF87ABDD5
+// LINT_TAG EB6ECD1CC84B59B897FD6AEC3ACF9B20DDBA1461CE7A99D5E64610616285CBA8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3916,6 +3916,8 @@ public class CorrectiveActionService extends BaseDAO {
     
     public CaSupplierRecoveryDataDTO saveCaSupplierRecoveryPopupData(caSupplierRecoverySaveRequestDTO req) throws Exception {
         CaSupplierRecoveryDataDTO response = new CaSupplierRecoveryDataDTO();
+        final RoundingMode roundingMode = RoundingMode.HALF_UP;
+        final int roundingScale = 2;
         
         CaSuprecPopDetailDTO caSupplierRecoveryDetailRecord = req.getSupplierRecoveryDetailRecord();
         if (caSupplierRecoveryDetailRecord != null) {
@@ -3925,6 +3927,7 @@ public class CorrectiveActionService extends BaseDAO {
             BigDecimal laborCost = new BigDecimal(0L);
             if (caSupplierRecoveryDetailRecord.getLaborHours() != null && caSupplierRecoveryDetailRecord.getLaborHours().compareTo(new BigDecimal(0L)) > 0) {
                 laborCost = caSupplierRecoveryDetailRecord.getLaborHours().multiply(caSupplierRecoveryDetailRecord.getLaborRate());
+                laborCost = laborCost.setScale(roundingScale, roundingMode);
             }
             
             BigDecimal totalCost = new BigDecimal(0L);
@@ -3935,7 +3938,7 @@ public class CorrectiveActionService extends BaseDAO {
                 totalCost = totalCost.add(caSupplierRecoveryDetailRecord.getOtherCost());
             }
             totalCost = totalCost.add(laborCost);
-            
+            totalCost = totalCost.setScale(roundingScale, roundingMode);
             if (caSupplierRecoveryDetailRecord.getRecoveredAmount() != null && caSupplierRecoveryDetailRecord.getRecoveredAmount().compareTo(totalCost) > 0) {
                 response.setMessage("RECOVERED_AMT_MORE_THAN_TOTAL");
                 return response;
@@ -4014,16 +4017,17 @@ public class CorrectiveActionService extends BaseDAO {
             }
             
             if (totalRecoveredAmt.compareTo(new BigDecimal(0L)) > 0 && totalCost.compareTo(new BigDecimal(0L)) > 0) {
-                BigDecimal recoveryPercentage = totalRecoveredAmt.divide(totalCost, 3, RoundingMode.HALF_UP).multiply(new BigDecimal(100L));
+                BigDecimal recoveryPercentage = totalRecoveredAmt.divide(totalCost, roundingScale, roundingMode).multiply(new BigDecimal(100L));
+                recoveryPercentage = recoveryPercentage.setScale(roundingScale, roundingMode);
                 caSuprecPopHeaderData.setRecoveryPct(recoveryPercentage);
             }
             
-            caSuprecPopHeaderData.setTotalCostIncurred(totalCostIncurred);
-            caSuprecPopHeaderData.setTotalCostRecovered(totalRecoveredAmt);
-            caSuprecPopHeaderData.setTotalLaborCost(totalLaborCost);
-            caSuprecPopHeaderData.setTotalMaterial(totalMaterialCost);
-            caSuprecPopHeaderData.setTotalLabor(totalLaborHours);
-            caSuprecPopHeaderData.setTotalOther(totalOtherCost);
+            caSuprecPopHeaderData.setTotalCostIncurred(totalCostIncurred.setScale(roundingScale, roundingMode));
+            caSuprecPopHeaderData.setTotalCostRecovered(totalRecoveredAmt.setScale(roundingScale, roundingMode));
+            caSuprecPopHeaderData.setTotalLaborCost(totalLaborCost.setScale(roundingScale, roundingMode));
+            caSuprecPopHeaderData.setTotalMaterial(totalMaterialCost.setScale(roundingScale, roundingMode));
+            caSuprecPopHeaderData.setTotalLabor(totalLaborHours.setScale(roundingScale, roundingMode));
+            caSuprecPopHeaderData.setTotalOther(totalOtherCost.setScale(roundingScale, roundingMode));
             caSuprecPopHeaderData.setWhoModified(caSupplierRecoveryDetailRecord.getWhoModified());
             caSuprecPopHeaderData.setDateModified(dateUtils.getCurrentDBDate());
             

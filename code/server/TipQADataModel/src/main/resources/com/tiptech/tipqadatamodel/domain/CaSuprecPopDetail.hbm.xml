@@ -58,22 +58,22 @@
       <column length="8" name="ENTERED_BY"/>
     </property>
     <property name="laborHours" type="big_decimal">
-      <column name="LABOR_HOURS" precision="5" scale="1"/>
+      <column name="LABOR_HOURS" precision="6" scale="2"/>
     </property>
     <property name="laborRate" type="big_decimal">
-      <column name="LABOR_RATE" precision="6"/>
+      <column name="LABOR_RATE" precision="6" scale="2"/>
     </property>
     <property name="laborCost" type="big_decimal">
-      <column name="LABOR_COST" precision="6" scale="1"/>
+      <column name="LABOR_COST" precision="7" scale="2"/>
     </property>
     <property name="otherCost" type="big_decimal">
-      <column name="OTHER_COST" precision="10" scale="1"/>
+      <column name="OTHER_COST" precision="10" scale="2"/>
     </property>
     <property name="materialCost" type="big_decimal">
-      <column name="MATERIAL_COST" precision="10"/>
+      <column name="MATERIAL_COST" precision="10" scale="2"/>
     </property>
     <property name="totalCost" type="big_decimal">
-      <column name="TOTAL_COST" precision="10"/>
+      <column name="TOTAL_COST" precision="10" scale="2"/>
     </property>
     <property name="recoveryStatus" type="string">
       <column length="1" name="RECOVERY_STATUS" not-null="true"/>
