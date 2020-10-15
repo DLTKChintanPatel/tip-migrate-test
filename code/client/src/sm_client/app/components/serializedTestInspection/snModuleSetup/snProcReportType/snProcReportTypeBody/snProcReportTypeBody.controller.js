@@ -1,4 +1,4 @@
-// LINT_TAG 40E392C9389AD9BA50021A671B8F8C612E5260CC4D8BD58E80A7BBF3116E1DE7
+// LINT_TAG 7E766BAC88168F5128DD45004CC0D8A314395DAF702C4BCF24F0BFD512C53015
 'use strict';
 import $log from 'hlog';
 import SnProcReportTypeController from '../snProcReportType.controller';
@@ -105,6 +105,8 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

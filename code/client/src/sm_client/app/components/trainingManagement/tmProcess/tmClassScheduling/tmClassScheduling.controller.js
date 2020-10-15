@@ -1,4 +1,4 @@
-// LINT_TAG FF233E57BF60EB94BE76FA3DE6C4579FAC237DCA2250E4BCBBC1A870B578CA49
+// LINT_TAG 7DA944F8BA76300513AA09F6C8C62B54041F2ECA020DFAC1236F8BEFBD06F6D
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -26,6 +26,8 @@ class TmClassSchedulingController extends ComponentController {
             this.initLanguage( $timeout );
         }
         this.getSetupParams();
+
+        super.activate();
 
         // if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
         //     this.domain.viewOnly = false;

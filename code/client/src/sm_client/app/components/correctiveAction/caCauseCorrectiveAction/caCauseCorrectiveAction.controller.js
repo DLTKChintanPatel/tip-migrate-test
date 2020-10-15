@@ -1,4 +1,4 @@
-// LINT_TAG 99D7F733652F79D34D017D069D8EC1CACBF07FF0C113E2B5300D9184D76B57C4
+// LINT_TAG 538F960F3777879C794BA764F192686E5E075CF21C627C4222F61777D020FE3F
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -2169,6 +2169,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 }
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 if ( this.caRecord && this.caRecord.casn > 0 ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 4A4BD9C3DAF405CDEC2AC63894F02C9A0C548FA7CC0F406325F68300BF2F70CD
+// LINT_TAG E05B22F20DC03B8535FB8212C0ABE71AB8D19DD820BAFDCACB6F6F0B298A4807
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -23,6 +23,8 @@ class SpcParametersController extends ComponentController {
         if (!this.vari) {
             this.initLanguage(timeout);
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

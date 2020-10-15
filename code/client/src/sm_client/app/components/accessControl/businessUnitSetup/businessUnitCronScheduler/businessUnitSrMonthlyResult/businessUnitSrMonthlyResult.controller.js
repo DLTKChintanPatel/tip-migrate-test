@@ -1,4 +1,4 @@
-// LINT_TAG DA1E446C6E42FE6360213F4CAB7B3CFF2892765D3122245456C4C900EE2EFCA3
+// LINT_TAG 7EAE33DD6BB262021D4F56F8384BC1B79D14628850E4FED8E5D7D550CCC6033E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -118,6 +118,10 @@ class businessUnitSrMonthlyResultController extends ComponentController {
                 doLogout = false;
 
                 break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             default:
                 break;
         }

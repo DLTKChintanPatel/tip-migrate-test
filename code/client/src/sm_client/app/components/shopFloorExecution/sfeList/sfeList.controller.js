@@ -1,4 +1,4 @@
-// LINT_TAG 8805F68F5AA9A5620E3627BE2F880ABCF9CD7319A540CF684BC352E876AD2A33
+// LINT_TAG 87E0A09B4C531492A6084983BA965668FB42AC5193F161A2E10064A1CD410C0A
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -144,6 +144,8 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info("CONDITIONFORMAT_READY: ", event, val);
             setupConditionFormat(self, "SN");
         });
+
+        super.activate();
 
         this.getCurrentDate();
     }

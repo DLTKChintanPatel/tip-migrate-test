@@ -1,41 +1,41 @@
-// LINT_TAG 6FBE287E698ADA9CCEBCABB65F91393A761D7CABD75003E3646D16EB792EBA35
+// LINT_TAG 665683937357E89400E9B63BF4C43F2C88E79BC0A9F98F754464FAADD014F4BC
 'use strict';
 import $log from 'hlog';
-import CustomerTypeController from '../customerType.controller'
+import CustomerTypeController from '../customerType.controller';
 
 class CustomerTypeFormViewController extends CustomerTypeController {
     constructor(customerTypeFormViewService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $location, $timeout, customerTypeService, messageDialogBoxService) {
-        super("customerTypeFormView", customerTypeService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("customerTypeFormView", customerTypeService, dataService, $state, customerTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.customerTypeFormViewService = customerTypeFormViewService;
         let self = this;
 
         if (this.domain.newRecord) {
-            this.changeRecordTo(this.getNewCustomerTypeRecord())
+            this.changeRecordTo(this.getNewCustomerTypeRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
         $scope.$on('CUSTOMER_TYPE_RECORD_CHANGED', function (event, arg) {
             if (self.domain.newRecord) {
-                self.changeRecordTo(self.getNewCustomerTypeRecord())
+                self.changeRecordTo(self.getNewCustomerTypeRecord());
             } else {
                 self.changeRecordTo(self.domain.currentSelectedRecord);
             }
         });
-        
+
         $scope.$on('SAVE_CUSTOMER_TYPE_CHANGES', (event) => {
             this.saveData();
         });
     }
-        
+
     getNewCustomerTypeRecord() {
         return {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
     }
-    
+
     isFieldReadOnly() {
         return this.domain.screenReadOnly ||
             (this.domain.newRecord == false &&
@@ -49,7 +49,7 @@ class CustomerTypeFormViewController extends CustomerTypeController {
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.CHfrmChCustomerTypeCode509 && this.userData.menuAccessMap.CHfrmChCustomerTypeCode509.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.CHfrmChCustomerTypeCode509 && this.userData.menuAccessMap.CHfrmChCustomerTypeCode509.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -57,9 +57,9 @@ class CustomerTypeFormViewController extends CustomerTypeController {
         }, 0);
     }
 
-    validationCheck(){
+    validationCheck() {
         let validate = true;
-        if(!this.record.customerType) {
+        if (!this.record.customerType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_CUSTOMER_TYPE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_CUSTOMER_TYPE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_CUSTOMER_TYPE_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             validate = false;
@@ -67,34 +67,34 @@ class CustomerTypeFormViewController extends CustomerTypeController {
         return validate;
     }
 
-    saveData(){
+    saveData() {
         if (!this.validationCheck()) {
             return;
         }
         let params = {
-            customerType: {
+            "customerType": {
                 ...this.record,
-               rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: this.domain.newRecord
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        this.domain.newRecord
         };
 
         this.customerTypeService.updateSaveCustomerType(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.customerType){
+            } else if (data.customerType) {
                 this.domain.currentSelectedRecord = data.customerType;
                 let index = this.domain.originalGridData.findIndex(item => item.customerType == this.domain.currentSelectedRecord.customerType);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
                 index = this.domain.originalGridDataResults.findIndex(item => item.customerType == this.domain.currentSelectedRecord.customerType);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
@@ -103,7 +103,7 @@ class CustomerTypeFormViewController extends CustomerTypeController {
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
+        });
     }
 
     cleanup ( eventType, event ) {
@@ -113,7 +113,7 @@ class CustomerTypeFormViewController extends CustomerTypeController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                 if (this.domain.recordEdited) {
+                if (this.domain.recordEdited) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -125,6 +125,8 @@ class CustomerTypeFormViewController extends CustomerTypeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

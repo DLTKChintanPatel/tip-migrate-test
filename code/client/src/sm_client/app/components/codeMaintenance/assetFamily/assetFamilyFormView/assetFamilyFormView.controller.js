@@ -1,4 +1,4 @@
-// LINT_TAG 79B00FA9320DC9266570166F9357D853BCD10A6A2F0B09A058325EBE78E31B6B
+// LINT_TAG D4A4DF6EEFF33FA2A54562FB4C36DD8831638ACF2E9DCEF4747246FCFD232C1E
 'use strict';
 
 import $log from 'hlog';
@@ -163,7 +163,10 @@ class AssetFamilyFormViewController extends AssetFamilyController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

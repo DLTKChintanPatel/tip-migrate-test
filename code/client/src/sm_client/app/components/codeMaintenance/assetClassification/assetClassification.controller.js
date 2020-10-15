@@ -1,4 +1,4 @@
-// LINT_TAG 573ED49A7E79E37AB30D914DF61739FA330CDEFD91BAEE571B0B20AB97F7654
+// LINT_TAG 9E2AC47EDC5231DF66811D5CDE45A662E9AE33F713969CFE965963062F03FF8A
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -24,6 +24,8 @@ class AssetClassificationController extends CodeMaintenanceController {
         } else {
             this.domain.viewOnly = true;
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {

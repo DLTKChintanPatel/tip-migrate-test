@@ -1,4 +1,4 @@
-// LINT_TAG 18CE80215817FA9AF99EC1483A00EE5BF70809DC1C2310F3B5B76C31A8A2407B
+// LINT_TAG BDEC34289FE9F44EBA5AA61E6A8FCEAB5CB0CCF8E57244D688C154AFF782B01F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -175,6 +175,8 @@ class ShopFloorExecutionController extends ComponentController {
                 self.sfeOperationQuickGridConfig = self.OperationQuickGetGridConfig(self);
             });
         }
+
+        super.activate();
 
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();

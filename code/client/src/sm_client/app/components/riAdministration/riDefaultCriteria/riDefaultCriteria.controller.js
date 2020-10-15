@@ -1,4 +1,4 @@
-// LINT_TAG EBAF4F237C702E26D235A9164A39261AAD85C1CE21F9121386B6525D8FF0A877
+// LINT_TAG 56526AFDDA4672DF0F812A8FBAFFBE2B029C5068AEE53A79F6677A5E04F62D8A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -62,6 +62,7 @@ class RiDefaultCriteriaController extends ComponentController {
     }
 
     activate() {
+        super.activate();
         this.getRiSetup();
         this.getDefaultCriteria();
     }

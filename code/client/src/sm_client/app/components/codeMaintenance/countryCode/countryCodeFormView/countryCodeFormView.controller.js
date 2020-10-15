@@ -1,11 +1,11 @@
-// LINT_TAG DB2B609E42C4ADF729609601B1276A898FA6370E1BBA3AE30AF282660E1A48B9
+// LINT_TAG 7E9676C6BA20889C155F3C0CC3EB81A0AE24F7DC4817AC4C2E34835D42F3433F
 'use strict';
 import $log from 'hlog';
-import CountryCodeController from '../countryCode.controller'
+import CountryCodeController from '../countryCode.controller';
 
 class CountryCodeFormViewController extends CountryCodeController {
     constructor(countryCodeFormViewService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("countryCodeFormView",countryCodeFormViewService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService)
+        super("countryCodeFormView", countryCodeFormViewService, dataService, $state, countryCodeDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -13,13 +13,13 @@ class CountryCodeFormViewController extends CountryCodeController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.timeout = $timeout;
         let self = this;
-        
+
         this.newCountryCodeRecord = {
-            whoModified: this.userData.loginId
+            "whoModified": this.userData.loginId
         };
 
         if (this.domain.newRecord) {
-            this.changeRecordTo(this.newCountryCodeRecord)
+            this.changeRecordTo(this.newCountryCodeRecord);
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
@@ -43,7 +43,7 @@ class CountryCodeFormViewController extends CountryCodeController {
         $scope.$on('DELETE_COUNTRY_CODE_RECORD', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on('SAVE_COUNTRY_CODE_CHANGES', (event) => {
             self.saveData();
         });
@@ -54,38 +54,38 @@ class CountryCodeFormViewController extends CountryCodeController {
             this.record = angular.copy(record);
         }, 0);
     }
-    
+
     valueChanged() {
         this.recordIsEdited();
     }
 
-    validationCheck(){
-        if( !this.record.countryCode ) {
+    validationCheck() {
+        if ( !this.record.countryCode ) {
             let warningMessage = this.vari[0].ENTER_COUNTRY_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return true
+            return true;
         }
         return false;
     }
 
-    saveData(){
+    saveData() {
         if ( this.validationCheck() ) {
             return;
         }
         let params = {
-            gCountryCode: {
+            "gCountryCode": {
                 ...this.record,
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
         };
 
         this.countryCodeFormViewService.saveOrUpdateCountryCode(params).then(data => {
             let self = this;
-            if(data.message){
+            if (data.message) {
                 let message = data.message;
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.gCountryCode){
+            } else if (data.gCountryCode) {
                 let countryCodeRecord = data.gCountryCode;
                 countryCodeRecord.dateModifiedValue = self.dateToFrmtDateDetailed(countryCodeRecord.dateModified);
                 let index = self.domain.originalGridData.findIndex(item => item.countryCode == countryCodeRecord.countryCode);
@@ -123,7 +123,7 @@ class CountryCodeFormViewController extends CountryCodeController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
+                if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -135,6 +135,8 @@ class CountryCodeFormViewController extends CountryCodeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

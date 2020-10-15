@@ -1,4 +1,4 @@
-// LINT_TAG 508538F27266CA76DE6C9727ACB1F3D7E16792A708AF228E48268DE1A21C7FA3
+// LINT_TAG B77DFA8FFD0F46EC415979797A2B4EE38A79DB43B9205A7B86B9D51A083B3288
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -115,6 +115,8 @@ class ncTypeSetupIntegrationModuleController extends ncTypeSetupController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

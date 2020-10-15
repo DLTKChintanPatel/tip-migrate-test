@@ -1,4 +1,4 @@
-// LINT_TAG FF9FE425C4F70D2E7EC64FC89E83BDA736DE70BBF7BB3CC5C15EDC673A1B59E5
+// LINT_TAG D874AB2DE7CE2DACBF7B77667BCAE821D2FB596503F0257B70C26DD2F0B49CF1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -588,7 +588,10 @@ class CaListController extends CorrectiveActionController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 if (this.domain.selectedListRow && this.domain.selectedListRow.casn > 0) {

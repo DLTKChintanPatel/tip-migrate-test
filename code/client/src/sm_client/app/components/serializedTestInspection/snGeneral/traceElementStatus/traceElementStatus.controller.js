@@ -1,4 +1,4 @@
-// LINT_TAG 24896CFBE96EFA54C6B2B02C7D0CC1BFC06B1A8F1E99942B3AD45DD4824434F9
+// LINT_TAG 91BDD58078D3345BE2144741C569A3B18D62A59E2C4E92A96E701BFAD9402132
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -20,6 +20,8 @@ class TraceElementStatusController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {

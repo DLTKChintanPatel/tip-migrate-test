@@ -1,4 +1,4 @@
-// LINT_TAG CC4AA86694DBC0C94FC21B1C776F9EDD2D68079734BBB250A9569AF047185A6C
+// LINT_TAG 8F11C1004B82AE6658D92FFC2D9F4AF1D95FC1A53670C4894353B2903D43EE33
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRelController from '../internalCustSerialNumRel.controller';
@@ -242,6 +242,8 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

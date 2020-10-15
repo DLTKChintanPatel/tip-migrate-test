@@ -1,4 +1,4 @@
-// LINT_TAG 16F1FE578171F59DD73F527E624C30B013E4AF8006F39C24E5284C693B89B293
+// LINT_TAG A032F714E8C77AFED9E09CE7D3E38155F307A180CF4DCC1C99D2F4A2A627AC58
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -680,6 +680,8 @@ class FaiInspectController extends FaiController {
                 // }
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 //this.unlockAudit( true );

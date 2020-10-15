@@ -1,4 +1,4 @@
-// LINT_TAG 3CB98943BE87762980DA92734DC8DA9F190D6BD207B237A3871A301F4038349A
+// LINT_TAG AA8A808903CB5D04ED8C4989A2585E5650C1E921E4FA2EE69A1A5A01224665A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1560,7 +1560,10 @@ class SupplierCategoryController extends ComponentController {
             //         doLogout = false;
             //     }
             //     break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 this.validateAndSaveSrCategory();
                 doLogout = false;

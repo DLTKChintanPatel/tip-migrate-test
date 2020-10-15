@@ -1,4 +1,4 @@
-// LINT_TAG C4C9767C6247009CC08DF29E40548E7323B657C752450BDC4915ED8B621832A3
+// LINT_TAG B2E2BEA6F97C88F7BA9EED7EDCA8B8D4E3CC2D4093912D03F89D4F38D10B5983
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -32,6 +32,8 @@ class CaLetterController extends ComponentController {
         this.letterList = [];
         this.currentSelectedRecordIndex = 0;
         this.loadData();
+
+        super.activate();
 
         $scope.$on('tip:logout', (event) => {
             this.removeOrAddListeners(false);

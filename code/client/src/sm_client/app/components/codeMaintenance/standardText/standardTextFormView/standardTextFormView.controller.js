@@ -1,4 +1,4 @@
-// LINT_TAG BE52B582DA11741BA631179755A38A09F93075AA8B3D0D03210411E695AC44D0
+// LINT_TAG E0F86AE2B7AD7FB4537643BE906AB22D352801D0CB48C06B2E37E6CE235A975B
 'use strict';
 import $log from 'hlog';
 import StandardTextController from '../standardText.controller';
@@ -190,6 +190,8 @@ class StandardTextFormViewController extends StandardTextController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

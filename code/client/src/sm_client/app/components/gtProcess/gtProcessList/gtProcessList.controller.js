@@ -1,4 +1,4 @@
-// LINT_TAG DCABC9E4B69A033C9F8B53AD5A0751BE27F0A077736B56BF4D9B961FC1FFD056
+// LINT_TAG C3011059276B300180D5ACA18F2D9FA9C393260A2F293CE3FEEFADAE136669BB
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -476,6 +476,10 @@ class GtProcessListController extends GtProcessController {
                 }
                 doLogout = false;
                 break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
         }
         return doLogout;
     }

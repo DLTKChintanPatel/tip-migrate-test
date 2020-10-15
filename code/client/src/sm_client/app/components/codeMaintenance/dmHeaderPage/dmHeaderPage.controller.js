@@ -1,4 +1,4 @@
-// LINT_TAG 8D5C9178E00D31A903902B3B1DB77C3474C35A7AB5370ABF1F8785ECF890BB6A
+// LINT_TAG 460D99A4FF741475F8040E47256895A03A984753274CAEEED0621E6D01A3B749
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -245,6 +245,10 @@ class DmHeaderPageController extends ComponentController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 doLogout = false;
+                break;
+            }
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
                 break;
             }
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 9FE49F8964F5E0E08C39C022EE312BD2F33610CD06E3C3C4C8017FCE62118668
+// LINT_TAG 33E2B1561BEDB8F037303BB1D0BE27020D6C1F819EED64586F0BA23966AB8DEC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,7 +16,7 @@ class ViewDpmResultsController extends ComponentController {
 
         var self = this;
 
-
+        super.activate();
     }
 
     prevRecord() {
@@ -59,6 +59,5 @@ class ViewDpmResultsController extends ComponentController {
     allowNext () {
         return ( this.domain.currentGridResults && this.domain.currentViewDpmResultsRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
-
 }
 export default ViewDpmResultsController;

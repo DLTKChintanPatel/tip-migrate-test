@@ -1,4 +1,4 @@
-// LINT_TAG 7F4ACF0108B3B53576186E9FD361F5273D5A39C396453F188C3CF9233891BE42
+// LINT_TAG DBAD7E0B365F1E8B31AF32332BB05601C51401A5B52B5166C4123E222CF7FD0D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -72,6 +72,8 @@ class ReceivingInspectionController extends ComponentController {
         } else {
             this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
+
+        super.activate();
     }
 
     // checkAssignTraceCodesActive() {
@@ -750,7 +752,10 @@ class ReceivingInspectionController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

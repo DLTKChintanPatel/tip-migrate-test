@@ -1,4 +1,4 @@
-// LINT_TAG 84FA5621E696D388E32169C84D83F592B458D9A09FA22713F3DF9E10DC5CE165
+// LINT_TAG 1C9A8089A1723033F888A3AB28016D462E2FDD49BDD6BCBD85756F178FE94FB4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -15,6 +15,8 @@ class CaReportsController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
         var self = this;
+
+        super.activate();
         $scope.$on('tip:logout', () => {
             $log.info("careports tip:logout");
             self.removeOrAddListeners(false);

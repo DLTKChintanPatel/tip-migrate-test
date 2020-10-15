@@ -1,4 +1,4 @@
-// LINT_TAG 251FDCFB03490D94703F53B4DC219DA34407E6B8949CA8F85575D951E9741D46
+// LINT_TAG 45B3B2150D479B11FBC3513BB446A54856A6C6C8F35BBDDEB687E2AA1788D18F
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -415,7 +415,10 @@ class LetterDistributionFormViewController extends LetterDistributionController 
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

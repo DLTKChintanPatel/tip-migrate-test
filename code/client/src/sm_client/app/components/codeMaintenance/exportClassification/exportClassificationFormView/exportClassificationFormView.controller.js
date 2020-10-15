@@ -1,4 +1,4 @@
-// LINT_TAG 16D1A8D2CAC1EA560B48F481A0DF5EB9F50E4D35D1476FDFEB699AB4A94E401
+// LINT_TAG F06695AFA1441C9416CC28BD9929C37FBFB17BF54AEBB358A20ED0ECF9ABA880
 'use strict';
 import $log from 'hlog';
 import ExportClassificationController from '../exportClassification.controller';
@@ -138,7 +138,10 @@ class ExportClassificationFormViewController extends ExportClassificationControl
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

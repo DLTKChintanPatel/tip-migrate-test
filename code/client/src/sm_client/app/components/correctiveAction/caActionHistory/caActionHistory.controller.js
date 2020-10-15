@@ -1,4 +1,4 @@
-// LINT_TAG D3B0349871F1E455EF950F3D8471EFA17C25E2CC5CD6B7C6E7F461D481392816
+// LINT_TAG 6934BBCEFF08E3D42AA0A57616145D6F2CB59610F3760F62CEDE79961E0EF04E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -232,6 +232,8 @@ class CaActionHistoryController extends CorrectiveActionController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 if ( this.domain.selectedListRow && this.domain.selectedListRow.casn > 0 ) {

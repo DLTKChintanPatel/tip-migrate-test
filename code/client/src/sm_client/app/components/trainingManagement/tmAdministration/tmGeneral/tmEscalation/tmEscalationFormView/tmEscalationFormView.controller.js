@@ -1,4 +1,4 @@
-// LINT_TAG 6FB290885BC0D3109629766242915569C1599978237B00654F4DB8CC9C88A945
+// LINT_TAG 1FC4CEB3BEF75CE0B627661CDD7689E6D73B18F5D847EE18ABD5337A851CE27C
 'use strict';
 import $log from 'hlog';
 import TmEscalationController from '../tmEscalation.controller';
@@ -95,6 +95,8 @@ class TmEscalationFormViewController extends TmEscalationController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

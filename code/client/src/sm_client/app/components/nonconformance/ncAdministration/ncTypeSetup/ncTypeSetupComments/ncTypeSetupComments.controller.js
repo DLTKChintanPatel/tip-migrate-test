@@ -1,10 +1,10 @@
-// LINT_TAG 2F92165CB7DA7D3BD887CE181442979BC495C91C30DBE9C9BF92257F5CBE0B86
+// LINT_TAG 9FD13267752BE50A210344BED7C116B91BE4E7BCA25B205D0250E14AB299D3FC
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
 
 class ncTypeSetupCommentsController extends ncTypeSetupController {
-    constructor(ncTypeSetupCommentsService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+    constructor(ncTypeSetupCommentsService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
         super('ncTypeSetupComments', dataService, nctypesetupdomain, ncTypeSetupCommentsService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -15,9 +15,9 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
         this.initAttachmentBars();
-        this.loadCommentData(this.domain.ncType)
+        this.loadCommentData(this.domain.ncType);
         let self = this;
-                
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -44,16 +44,15 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         } );
     }
 
-    
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isNcTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isNcTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }
 
     initAttachmentBars () {
-        this.commentAttachmentSetting ={
+        this.commentAttachmentSetting = {
             "isViewOnly":          this.screenIsViewOnly,
             "moduleType":          "NC",
             "canInsertAttachment": false,
@@ -63,14 +62,14 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-        }
+        };
 
         this.setupAttachBars( this.commentAttachmentSetting );
     }
 
     loadCommentData (ncType) {
         this.commentAttachmentSetting.attachmentGrp = ncType.attachmentGrp;
-        if(ncType && ncType.commentsMtsn > 0){
+        if (ncType && ncType.commentsMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "NC",
                 "rStatus":      "A",
@@ -85,22 +84,21 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
             } else {
                 this.commentsForType = "";
             }
-        }
-        else{
+        } else {
             this.commentsForType = "";
         }
     }
 
-    commentAttachmentSaveEvent(attachmentGrp){
+    commentAttachmentSaveEvent(attachmentGrp) {
         this.domain.ncType.attachmentGrp = attachmentGrp;
         this.domain.ncType.isAttachmentModified = "T";
         this.dataModified();
     }
 
-    commentChanged(){
+    commentChanged() {
         this.domain.ncType.commentText = this.commentsForType;
-        this.domain.ncType.isCommentRevised = "T"
-        this.dataModified()
+        this.domain.ncType.isCommentRevised = "T";
+        this.dataModified();
     }
 
     cleanup ( eventType, event ) {
@@ -122,6 +120,8 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;
@@ -152,7 +152,6 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         };
         return editorConfig;
     }
-
 }
 
 export default ncTypeSetupCommentsController;

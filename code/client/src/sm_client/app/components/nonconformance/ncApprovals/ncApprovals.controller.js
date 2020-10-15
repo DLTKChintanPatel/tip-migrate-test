@@ -1,4 +1,4 @@
-// LINT_TAG 318175B8A3730D3A643678AEF17D44679B3A1CA7D9EC141AF8277E37EEFC3BE5
+// LINT_TAG 561D16C2391AA23CA9A01BA55DA2CCD9001CEE0C61A80E5621C0C42B7860A91
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1163,6 +1163,8 @@ class NcApprovalsController extends NonconformanceController {
                 }
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {

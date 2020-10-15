@@ -1,4 +1,4 @@
-// LINT_TAG ADC42C52511B27B081531FA3A90DF4EC9D2850CB372AF713EAD04AFC184BB337
+// LINT_TAG 9B912B2BDBD471DC69ED50423864B1D14E225310AB56AC8778E18540FFD2D1DE
 'use strict';
 import $log from 'hlog';
 import ProgramToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -188,6 +188,8 @@ class ProgramToNotificationRelationReviewController extends ProgramToNotificatio
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

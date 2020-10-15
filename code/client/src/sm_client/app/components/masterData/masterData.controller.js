@@ -1,4 +1,4 @@
-// LINT_TAG 7A35FD8E8AB9CCBEB9E56439A02635125E39EC6ADFAD7AFC1BADC64F1DCE186D
+// LINT_TAG 1C16BB2A1F06940D0C017E0C10383446E40236120AE057B5A6E6B2E0946A71FC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -17,7 +17,7 @@ class MasterDataController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.masterDataService = masterdataservice;
         this.vari = this.dataService.returnLanguage();
-
+        super.activate();
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }

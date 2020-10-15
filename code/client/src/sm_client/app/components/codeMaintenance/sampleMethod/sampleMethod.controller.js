@@ -1,4 +1,4 @@
-// LINT_TAG 4E58B6F5E52F802F7D321CD3ED5773FB1076865C1922092F353603C581BAD065
+// LINT_TAG A6F587F180ED4C5E708B3ED5DCB9AF4C5ED65B35E41BCCC45E51452E4B7016E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -48,7 +48,7 @@ class SampleMethodController extends ComponentController {
 
     prevRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentSampleMethodGridResults && this.domain.currentSampleMethodGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex]);
@@ -57,7 +57,7 @@ class SampleMethodController extends ComponentController {
 
     nextRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentSampleMethodGridResults && this.domain.currentSampleMethodGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentSampleMethodGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex]);
@@ -66,7 +66,7 @@ class SampleMethodController extends ComponentController {
 
     firstRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentSampleMethodGridResults && this.domain.currentSampleMethodGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex]);
@@ -75,7 +75,7 @@ class SampleMethodController extends ComponentController {
 
     lastRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentSampleMethodGridResults && this.domain.currentSampleMethodGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentSampleMethodGridResults.length - 1;
             this.setRecord(this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex]);
@@ -121,8 +121,8 @@ class SampleMethodController extends ComponentController {
         let params = {
             "sampleMethod": {
                 ...this.domain.currentSelectedRecord,
-                samplForRiTrace: this.domain.currentSelectedRecord.samplForRiTrace ? 'T' : 'F',
-                samplForIpTrace: this.domain.currentSelectedRecord.samplForIpTrace ? 'T' : 'F',
+                "samplForRiTrace": this.domain.currentSelectedRecord.samplForRiTrace ? 'T' : 'F',
+                "samplForIpTrace": this.domain.currentSelectedRecord.samplForIpTrace ? 'T' : 'F',
             },
             "isNew":        false,
             "isDeleting":   true,
@@ -211,7 +211,10 @@ class SampleMethodController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

@@ -1,4 +1,4 @@
-// LINT_TAG D22C156D20EDCD7537632337941F410DE8E3D35481500F585CFB820B96339155
+// LINT_TAG E888359AC95E5F1D59907818228419A0C9C17FB6D0B74E5AED432E7FD61D3EEB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -36,6 +36,8 @@ class TmJobToSkillController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        super.activate();
 
         this.domain.screenReadOnly = true;
         if (this.userData.menuAccessMap["TMfrmTMJobToSkills598"].accessType == 'E') {
@@ -127,7 +129,10 @@ class TmJobToSkillController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

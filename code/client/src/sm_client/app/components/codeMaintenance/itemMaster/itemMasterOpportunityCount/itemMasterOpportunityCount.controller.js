@@ -1,4 +1,4 @@
-// LINT_TAG 52C9523ED5013691800A44603ED16E192417D6A29BEEEB253149E2DDB2C2FBDD
+// LINT_TAG 48A8059FA3E4C0CA059074018A5A5CF910AE9FABC312F01E94B8D605145B8513
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -765,6 +765,8 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

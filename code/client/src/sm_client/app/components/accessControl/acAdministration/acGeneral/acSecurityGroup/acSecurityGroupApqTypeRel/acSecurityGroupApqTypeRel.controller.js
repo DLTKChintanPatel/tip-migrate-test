@@ -1,4 +1,4 @@
-// LINT_TAG F25B9677CBE7C433A8359B11D30DE01E4E19B24B46EB5B20301BFED80E8387C
+// LINT_TAG 535361ABA57E16E7D48A7AE5A1DC34C4CD80023BC03F6B0F1623FC0B654D6038
 'use strict';
 
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -27,6 +27,8 @@ class acSecurityGroupApqTypeRelController extends acSecurityGroupController {
         this.continueModel = [];
         this.newRec = 0;
         var self = this;
+
+        super.activate();
 
         $scope.$on('RECORD_CHANGED', function(event, arg) {
             if (self.domain.currentSelectedRecord) {

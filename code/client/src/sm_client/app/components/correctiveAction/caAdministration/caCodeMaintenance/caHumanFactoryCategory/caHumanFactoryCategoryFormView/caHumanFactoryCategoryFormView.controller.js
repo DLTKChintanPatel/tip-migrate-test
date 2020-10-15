@@ -1,4 +1,4 @@
-// LINT_TAG 589661C91944EFB1EDA32F717E448E04CA472EEEEE69A701A4084CC8E81CEA27
+// LINT_TAG 42AA0F469FAE4B3CF62B90CC4D64C4F554737B9568A94F01818E1FC253594FC5
 'use strict';
 import $log from 'hlog';
 import CAHumanFactoryCategoryController from './../caHumanFactoryCategory.controller';
@@ -201,6 +201,8 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 super.cleanup();

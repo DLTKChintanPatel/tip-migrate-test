@@ -1,4 +1,4 @@
-// LINT_TAG C867A190DC2B3EEFD624B14B1524C7CFF2F73A3E842E5E10BF72FCB05C04F00
+// LINT_TAG 37401CFA50CF4F4AD5432B39CD317E5E92A085274BDB77A0B1E9D69B0C17D425
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3461,6 +3461,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                     break;
                 case "unloadHandler":
+                    super.cleanup("unloadHandler");
+                    break;
                 case "tip:logout":
                     //this.validateNclinesData( () => {
                     super.cleanup();

@@ -1,4 +1,4 @@
-// LINT_TAG 3F4FD4916EAAD12468FBA6AC76992865CA43CCE806969ED3C5B2884DF69F80C2
+// LINT_TAG E4F3F581517F26E690919BFF0230C3D8D824AAE2DEE5145779A612AFDA7058D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -18,6 +18,8 @@ class RiWarningController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        super.activate();
 
         $scope.$on('tip:logout', () => {
             $log.info("riClauseToCommon tip:logout");

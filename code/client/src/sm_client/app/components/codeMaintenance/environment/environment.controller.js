@@ -1,4 +1,4 @@
-// LINT_TAG 33E87E61BA59D90A3EEDEB03CF017032003996E2039FE51350DB10B69D28A493
+// LINT_TAG 52CC2E236C7603409DA0F98D6CB5F459DD4DECD93FBFE86BF6E5F619636F1F0B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -215,7 +215,10 @@ class EnvironmentController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

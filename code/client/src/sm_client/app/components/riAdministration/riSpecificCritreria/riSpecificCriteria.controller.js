@@ -1,4 +1,4 @@
-// LINT_TAG EF6CF7FE5157344D62FC90E745EA39722E01CF1FEFC8DF18A98C36B3E5A9204D
+// LINT_TAG C1550879498CA8E69A8877A97C08BD52CB9382CFA8286BE9FA1B1B5E00736B97
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -72,6 +72,8 @@ class RiSpecificCriteriaController extends ComponentController {
         this.isCritCreated = false;
 
         this.showError = false;
+
+        super.activate();
     }
 
     getRiSetup() {

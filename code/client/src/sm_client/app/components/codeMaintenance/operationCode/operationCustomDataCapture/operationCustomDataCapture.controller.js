@@ -1,4 +1,4 @@
-// LINT_TAG 8E4AB0BF5772066BE121D6B0BC354F44DE5F9D6D8A033E16391F809E23E43314
+// LINT_TAG 51867552D115FA03E59880CDE52A5E885422CB570D4D77C4C77709F3D957E8E4
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -966,6 +966,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 super.cleanup();

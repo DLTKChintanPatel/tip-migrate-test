@@ -1,4 +1,4 @@
-// LINT_TAG 416A355CFDA4AA87C08E9B29B24871E5C1EEBE7C475D907D5DDF35099BA710BF
+// LINT_TAG BA4C4486B79801462E68DDA3795668DA9FD88F7E30E782EA5D1D6517D7EF00AC
 'use strict';
 
 import $log from 'hlog';
@@ -66,6 +66,10 @@ class IpMainIdentController extends IpMainController {
                 }
                 super.cleanup();
                 doLogout = false;
+                break;
+            }
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
                 break;
             }
             case "tip:logout":

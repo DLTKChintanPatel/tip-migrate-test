@@ -1,4 +1,4 @@
-// LINT_TAG 7D531B1C245693887ACEBEE287E5D99FA4A0E84BF5AB90838CE6E8109D925DC6
+// LINT_TAG 35CB7D6506CA1FA1B46A18422A2F027A6380585F6A7350F069C6B97C0F51AAC6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -243,6 +243,8 @@ class NcActionHistoryController extends NonconformanceController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 if ( this.domain.selectedListRow && this.domain.selectedListRow.ncsn > 0 ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 40D65C0AD7E0E3565A003713B4F4CA056B6543BF7DCEB8A1B01931F616E5E726
+// LINT_TAG 18F7BFC7027132BA7D4E0E85F1ECFC873E6ADAA4081263DB5A6F69D705CF99C1
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1767,6 +1767,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

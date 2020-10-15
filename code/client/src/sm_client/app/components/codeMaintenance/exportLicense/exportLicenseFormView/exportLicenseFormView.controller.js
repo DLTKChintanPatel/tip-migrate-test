@@ -1,4 +1,4 @@
-// LINT_TAG BBB2E9EE85EFC62BC079613A8AF72FF42DB32C5133C557A3F83F91EA0296C48
+// LINT_TAG 9A871DD96BF4F49D4E0AE59BDA830C2D46307769B6D7DEFFBC912F86BCFD5B79
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -788,6 +788,8 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

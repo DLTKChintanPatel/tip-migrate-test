@@ -1,4 +1,4 @@
-// LINT_TAG 18F079D1DD8075371D7FECFD70473FE7F0459F66F2DB09265986DC2A2D2A8410
+// LINT_TAG F5C211281859E02347767BC8CDA9B87BF91A3ED73D5BCD472282F0C3D91BB6CD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,6 +24,8 @@ class AmSpecificCriteriaController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        super.activate();
 
         this.domain.accessType = this.userData.menuAccessMap.AMfrmAmCriteria389.accessType;
         this.domain.isScreenReadOnly =  this.domain.accessType == 'E' ? false : true;

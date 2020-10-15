@@ -1,4 +1,4 @@
-// LINT_TAG B40CAA98A489D851C1E51D2BAAD56E31C6D54D2DA4F145AA724FBD5F6E50D770
+// LINT_TAG 506CDD127BD4BF0E4A97BA82EBC0B025210DDCE37D0F39933AEEB28306A17058
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -32,6 +32,8 @@ class APQVoidController extends ComponentController {
         if (!this.$state.previousState.name.includes("app.apqvoid")) {
             this.domain.clear();
         }
+
+        super.activate();
 
         $scope.$on('tip:logout', (event) => {
             $log.info("APQVoidController tip:logout", event);

@@ -1,4 +1,4 @@
-// LINT_TAG EBB59CDB6A505A64FACD20C4E59599490C02955AE4728275A31515BDCE7BA8B5
+// LINT_TAG 821BED69309F0852AB6FC91BA7BEA066DB4EBC9D8AA474900C8A764B63436730
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -14,7 +14,7 @@ class SnParamsCodeUsageController extends SnParamsController {
         this.snParamsCodeUsageService = snParamsCodeUsageService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         var self = this;
 
@@ -32,11 +32,9 @@ class SnParamsCodeUsageController extends SnParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-
     }
 
     cleanup ( eventType, event ) {
@@ -46,7 +44,7 @@ class SnParamsCodeUsageController extends SnParamsController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.selectedListRow){
+                if (this.domain.selectedListRow) {
                     if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -60,14 +58,15 @@ class SnParamsCodeUsageController extends SnParamsController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
         return doLogout;
-     }
-  
+    }
 }
 
 export default SnParamsCodeUsageController;

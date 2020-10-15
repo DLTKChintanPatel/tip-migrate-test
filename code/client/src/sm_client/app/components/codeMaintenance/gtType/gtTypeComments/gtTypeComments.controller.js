@@ -1,4 +1,4 @@
-// LINT_TAG 65A8D477A300624CE2D3B8B9A32031D6A2B600AC49413037CE4CD68E1C204A81
+// LINT_TAG 8F7182D04109E346397B275FCC094CC27CFE37AF3A2EDFABE0C8DB6BAC2FED45
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -120,6 +120,8 @@ class gtTypeCommentsController extends gtTypeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

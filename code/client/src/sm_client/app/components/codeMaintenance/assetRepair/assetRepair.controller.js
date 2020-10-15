@@ -1,4 +1,4 @@
-// LINT_TAG 176969A125C9077D656A2CEA621C857899764CE8856A4CCAEE0A16E4DABAC6E9
+// LINT_TAG 219043293FE1B0344AF9CECF7771FA7C582D3C52D2F4B64EC35F88C92156430E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -26,6 +26,8 @@ class AssetRepairController extends CodeMaintenanceController {
         } else {
             this.domain.viewOnly = true;
         }
+
+        super.activate();
 
         this.getGtType();
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4B7A2F980CBF447BA0F62F802657FB2746961F903A3876AD36471CC1B39697E8
+// LINT_TAG F2A7103B6B927BA451C2C33316763571D4EEBD3A3C5468BA27CC82681A8C72CB
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -35,6 +35,8 @@ class TmSkillLevelController extends ComponentController {
         this.skillLevelHistoryListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
         this.skillLevelHistoryListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;
         this.domain.skillLevelHistoryList = [];
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {

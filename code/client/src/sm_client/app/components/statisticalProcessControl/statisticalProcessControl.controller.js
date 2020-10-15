@@ -1,4 +1,4 @@
-// LINT_TAG FB6483153D6AC8F708C1D9ECC3B63A461AE6F03C01E2AFF0323191FAEE1E6DD9
+// LINT_TAG 14BC0BD9D2E369DCD45BE1B39CE652EAE4268382C56702A122AE949BA3FCA6DC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -13,6 +13,8 @@ class StatisticalProcessControlController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

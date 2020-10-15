@@ -1,4 +1,4 @@
-// LINT_TAG 6259F98C09C6C7AE13C0AE87F6DC7890EDC3E887B7677B89EE0067143807A30E
+// LINT_TAG C0E600CA46A16EC34A6D3F650E11F8D804E333F7427D867A70BE069C753CA852
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1114,7 +1114,10 @@ class DataSegmentDetailController extends DataSegmentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 super.cleanup();

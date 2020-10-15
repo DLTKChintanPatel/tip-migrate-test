@@ -1,4 +1,4 @@
-// LINT_TAG 210E8A7EA1456F1C3CED9655A69655564BE7648D74A7B135B4A96AE1046F08F
+// LINT_TAG 798715A66FD2CE5B25D82916CA4DFD6A3CD3A35FC84D58DCE47FD3A5EB47F3E2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,6 +23,8 @@ class TrainingManagementController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on( 'UPDATE_LANG', function () {

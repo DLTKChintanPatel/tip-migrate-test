@@ -1,4 +1,4 @@
-// LINT_TAG 89240837C19A9C7B257A57A07C5393843DFE11B26302E4FE0E81169DCEC97400
+// LINT_TAG 5427E7FAB3AACF3C0375D7456F0C3FC57D667F392A3AB29D06D8E5A1C24E544F
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -275,6 +275,8 @@ class traceableElementTransactionsListController extends traceableElementTransac
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

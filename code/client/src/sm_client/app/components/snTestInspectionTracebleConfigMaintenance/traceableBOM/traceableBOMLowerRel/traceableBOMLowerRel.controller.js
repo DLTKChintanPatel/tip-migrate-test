@@ -1,4 +1,4 @@
-// LINT_TAG 6CD7BF82AE785B35E9544F1423214AC1D03F2B4DE562321A6B2AD9170D384288
+// LINT_TAG 7DDAFAD12BF5A72C2BEB83939E42FD9483558504837BCC6904AB4E499CE8E030
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -47,7 +47,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             }
         });
         this.loadMapSource();
-
+        super.activate();
         this.loadData();
         this.initAttachmentBars();
     }

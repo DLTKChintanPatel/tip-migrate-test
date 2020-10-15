@@ -1,4 +1,4 @@
-// LINT_TAG 9A086809022F1F639604E7F048384148A84D9406260217B9B3FD3E6CD72E5EAD
+// LINT_TAG 753E9D80462DD60AA8AE31E0B74469269645FEE6179ED996A424BBEFA81EEB73
 'use strict';
 import $log from 'hlog';
 import DMCategoryFormViewController from './../dmCategoryFormView.controller';
@@ -137,6 +137,8 @@ class ApprsNotificationsController extends DMCategoryFormViewController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 super.cleanup();

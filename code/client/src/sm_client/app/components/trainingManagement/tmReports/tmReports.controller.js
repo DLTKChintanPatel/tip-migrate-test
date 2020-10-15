@@ -1,4 +1,4 @@
-// LINT_TAG A133319BC2BD7F145A36C38DB7CAC1EAF4F9D16DC8E8B094A33CE939DB281BD4
+// LINT_TAG 45DD7616509B37FFA51F3FFF2DA00114018126F6E4ADD2CAA725F59708FE72FB
 'use strict';
 
 import ComponentController from '../../components.controller';
@@ -11,6 +11,7 @@ class TmReportsController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         let self = this;
+        super.activate();
         $scope.$on('tip:logout', () => {
             $log.info("tmreports tip:logout");
             self.removeOrAddListeners(false);

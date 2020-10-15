@@ -1,4 +1,4 @@
-// LINT_TAG CA9B1114711B8B1FB36863D77C9CE0B99B5E03AB5E2BC074EE472E68399FE071
+// LINT_TAG 296720A6630C9F473D321AD972953B01EB86CCD9410D64C0C8AE305CBC223FD
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1267,6 +1267,7 @@ class AdvProductQualityController extends ComponentController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                break;
             case "tip:logout":
                 super.cleanup();
                 if ( this.getCurrentRecordSn() ) {

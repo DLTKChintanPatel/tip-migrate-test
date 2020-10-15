@@ -1,10 +1,10 @@
-// LINT_TAG E74446612E82195B8E8FB604D31D39F48D955F2D79883BCB6CA68C572E30B34
+// LINT_TAG E6C0107ECB9006AC0F507D2F98E05EC6D2847A7EA1BD3D52F13F5A9FFD50EF12
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
 
 class ncTypeSetupValidationController extends ncTypeSetupController {
-    constructor(ncTypeSetupValidationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+    constructor(ncTypeSetupValidationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
         super('ncTypeSetupValidation', dataService, nctypesetupdomain, ncTypeSetupValidationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -30,17 +30,17 @@ class ncTypeSetupValidationController extends ncTypeSetupController {
         } ];
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE 
+            "name": this.vari[0].NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE 
+            "name": this.vari[0].NMP_MESSAGE
         }, {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
         this.cdbOptions = [ {
             "id":   'C',
-            "name": "Create" 
+            "name": "Create"
         }, {
             "id":   'D',
             "name": "Dispostion"
@@ -53,7 +53,7 @@ class ncTypeSetupValidationController extends ncTypeSetupController {
         this.manageScreenAccess();
 
         let self = this;
-        
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -71,9 +71,9 @@ class ncTypeSetupValidationController extends ncTypeSetupController {
         } );
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isNcTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isNcTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }
@@ -97,6 +97,8 @@ class ncTypeSetupValidationController extends ncTypeSetupController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

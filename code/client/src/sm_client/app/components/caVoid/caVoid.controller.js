@@ -1,4 +1,4 @@
-// LINT_TAG DCBF4ACD7F9F83D2257A852E07ED0F8D01DF48FD938C6EEF3C45D69FDCE7ABFE
+// LINT_TAG 4064906A1CDE82B266CE188406DE90E0828E7B521E2838E979ED70BC2C4DF6C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -34,6 +34,8 @@ class CaVoidController extends ComponentController {
             this.warningMessage = "You are not authorized to access CA Void";
             this.$state.go('error', { "data": this.warningMessage });
         }
+
+        super.activate();
 
         $scope.$on('tip:logout', (event) => {
             $log.info("CaVoidController tip:logout", event);

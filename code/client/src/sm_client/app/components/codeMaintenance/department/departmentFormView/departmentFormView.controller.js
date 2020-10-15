@@ -1,11 +1,11 @@
-// LINT_TAG BCE777A98B062683DD1698362CFA71F6B17BD760BDCE1479FA890438CD5235DF
+// LINT_TAG 50F4F37A28E07CB3A5D71909C7648AF6B2CC29E05FB6DB3EF3D3E9B05753B6A5
 'use strict';
 import $log from 'hlog';
-import DepartmentController from '../department.controller'
+import DepartmentController from '../department.controller';
 
 class DepartmentFormViewController extends DepartmentController {
     constructor(departmentFormViewService, dataService, $state, departmentDomain, $stateParams, $q, $scope, $location, $timeout, departmentService, messageDialogBoxService) {
-        super("departmentformview",departmentFormViewService, dataService, $state, departmentDomain, $stateParams, $q, $scope, messageDialogBoxService)
+        super("departmentformview", departmentFormViewService, dataService, $state, departmentDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,16 +16,16 @@ class DepartmentFormViewController extends DepartmentController {
         this.domain = departmentDomain;
         this.timeout = $timeout;
         this.record = {};
-        
+
         let newDepartmentRecord = {
-            businessUnit: this.userData.businessUnit,
-            appliesToDmViewer: false,
+            "businessUnit":      this.userData.businessUnit,
+            "appliesToDmViewer": false,
         };
 
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
-            this.changeRecordTo(newDepartmentRecord)
+            this.changeRecordTo(newDepartmentRecord);
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
@@ -48,13 +48,13 @@ class DepartmentFormViewController extends DepartmentController {
         $scope.$on('DELETE_DEPARTMENT_RECORD', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on('SAVE_DEPARTMENT_CHANGES', (event) => {
             self.saveData();
         });
 
         this.readOnly = false;
-        if(this.domain.accessType != "E"){
+        if (this.domain.accessType != "E") {
             this.readOnly = true;
         }
     }
@@ -62,69 +62,69 @@ class DepartmentFormViewController extends DepartmentController {
     changeRecordTo(record) {
         this.timeout(()=>{
             this.record = angular.copy(record);
-        },0);
+        }, 0);
     }
-    
+
     valueChanged() {
         this.recordIsEdited();
     }
 
-    validationCheck(){
-        if( !this.record.deptNumber ) {
+    validationCheck() {
+        if ( !this.record.deptNumber ) {
             let warningMessage = this.vari[0].ENTER_DEPARTMENT_NUMBER;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return true
-        } else if( !this.record.deptCode ) {
+            return true;
+        } else if ( !this.record.deptCode ) {
             let warningMessage = this.vari[0].ENTER_DEPARTMENT_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return true
+            return true;
         }
         return false;
     }
 
-    saveData(){
-        if( this.validationCheck() ){
+    saveData() {
+        if ( this.validationCheck() ) {
             return;
         }
         let params = {
-            departmentRecord: {
+            "departmentRecord": {
                 ...this.record,
-                deptName: this.record.deptName,
-                deptCode: this.record.deptCode,
-                appliesToDmViewer: this.record.appliesToDmViewer ? 'T' : 'F',
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                "deptName":          this.record.deptName,
+                "deptCode":          this.record.deptCode,
+                "appliesToDmViewer": this.record.appliesToDmViewer ? 'T' : 'F',
+                "rstatus":           this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            isNew: this.domain.newRecord
+            "isNew": this.domain.newRecord
         };
 
-        if(this.domain.newRecord) {
+        if (this.domain.newRecord) {
             params.departmentRecord = {
                 ...params.departmentRecord,
-                deptNumber: this.record.deptNumber
-            }
+                "deptNumber": this.record.deptNumber
+            };
         }
 
         this.departmentFormViewService.saveOrUpdateRecord(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let message = data.message;
                 let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.departmentRecord){
-                if(!params.isNew) {
+            } else if (data.departmentRecord) {
+                if (!params.isNew) {
                     let departmentRecord = angular.copy(data.departmentRecord);
-                    departmentRecord.appliesToDmViewer = (departmentRecord.appliesToDmViewer == 'T') ? true :false;
+                    departmentRecord.appliesToDmViewer = (departmentRecord.appliesToDmViewer == 'T') ? true : false;
                     data.departmentRecord.appliesToDmViewer = departmentRecord.appliesToDmViewer;
-                    let index = this.domain.originalGridData.findIndex(row => angular.equals(row,this.domain.currentSelectedRecord));
-                    if(index != -1){
+                    let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
+                    if (index != -1) {
                         this.domain.originalGridData[index] = departmentRecord;
                     }
-                    if (angular.equals(this.domain.currentDepartmentGridResults[this.domain.currentRecordIndex],this.domain.currentSelectedRecord)) {
+                    if (angular.equals(this.domain.currentDepartmentGridResults[this.domain.currentRecordIndex], this.domain.currentSelectedRecord)) {
                         this.domain.currentDepartmentGridResults[this.domain.currentRecordIndex] = departmentRecord;
                     }
                     this.domain.currentSelectedRecord = departmentRecord;
                     this.record = data.departmentRecord;
                 } else {
-                    data.departmentRecord.appliesToDmViewer = data.departmentRecord.appliesToDmViewer == "T"
+                    data.departmentRecord.appliesToDmViewer = data.departmentRecord.appliesToDmViewer == "T";
                     this.record = data.departmentRecord;
                     this.domain.currentDepartmentGridResults.push(angular.copy(this.record));
                     this.domain.originalGridData.push(angular.copy(this.record));
@@ -133,7 +133,7 @@ class DepartmentFormViewController extends DepartmentController {
                 }
                 this.clearDomainFlags();
             }
-        })
+        });
     }
 
     cleanup(eventType, event) {
@@ -152,7 +152,10 @@ class DepartmentFormViewController extends DepartmentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

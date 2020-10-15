@@ -1,4 +1,4 @@
-// LINT_TAG 18FBF2AB986A55BB9972A874CB6C6BE5D59EE266781861E83458FF04CBA56E5D
+// LINT_TAG DD93C683451E51AC5F8C41E975BDD91FE80426422469A850E0BAEDEFC483965F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -27,6 +27,8 @@ class RiParametersController extends ComponentController {
         if (!this.$state.previousState.name.includes("app.riparameters")) {
             this.domain.clear();
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
@@ -208,7 +210,10 @@ class RiParametersController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

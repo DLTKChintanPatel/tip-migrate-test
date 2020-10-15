@@ -1,4 +1,4 @@
-// LINT_TAG B2AB037A90515A9C37AE3A8577F43412EBDB3AA615AE5C62FEAB3227E9499088
+// LINT_TAG 70442F698C6382E9BC06BE962F79E5A18F6808F310B44142E268DB09FCC388CD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -19,6 +19,8 @@ class CostWorkTypeController extends ComponentController {
         if (!this.vari) {
             this.initLanguage(timeout);
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

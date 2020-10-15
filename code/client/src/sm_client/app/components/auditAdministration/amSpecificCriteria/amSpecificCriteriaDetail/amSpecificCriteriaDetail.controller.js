@@ -1,4 +1,4 @@
-// LINT_TAG 591D6238F104F1E3E3F6E6C652354A0F6C6EAE39D44FD3F6055DDA9F4F861DAC
+// LINT_TAG 90800B89298A5997F3AF3C412C160D58289ADFFE68CD13555DE5698632C67A60
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -458,6 +458,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

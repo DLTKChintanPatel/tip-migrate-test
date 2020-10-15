@@ -1,4 +1,4 @@
-// LINT_TAG EE19AFABCF9CCA6C1DEAE68B9473B5A2F78A6165181CAEC6670B500491375CF6
+// LINT_TAG 74ED3AA3D9F3197B1FB171A30296D0A7C19E09006AB5237B63DF8A41590D2C5
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -144,7 +144,7 @@ class ItemMasterSnControl extends ItemMasterController {
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
-        angular.element( '#partNumberQuery' ).modal( 'hide' ); 
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (rowData && rowData[0].partNumber && rowData[0].partNumber == this.itemMasterRecord.partNumber) {
             this.itemMasterRecord.partFamily = rowData[0].partNumber;
             this.itemMasterRecord.patternNumber = rowData[0].patternNumber;
@@ -241,7 +241,7 @@ class ItemMasterSnControl extends ItemMasterController {
                     };
                 } else {
                     if (this.itemMasterRecord.serialNumberUniqueness == "F" && this.itemMasterRecord.partFamily && (this.itemMasterRecord.partNumber != this.itemMasterRecord.partFamily)) {
-                        if(data.data.gItemMaster.startingSerialNumber != "") {
+                        if (data.data.gItemMaster.startingSerialNumber != "") {
                             this.itemMasterRecord.startingSerialNumber = "";
                             this.itemMasterRecord.lastSerialNumberUsed = "";
                             this.itemMasterRecord.endingSerialNumber = "";
@@ -291,6 +291,8 @@ class ItemMasterSnControl extends ItemMasterController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

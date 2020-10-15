@@ -1,4 +1,4 @@
-// LINT_TAG EA60250FCDB150B97D1F596C26B3BA73A533DE0457D4835BD97B41A5F21510B8
+// LINT_TAG 5410FE8638B91C4C1A0960331684E52151A6BBC60A60D4B56FC4B41A4A7EC02E
 'use strict';
 import ComponentController from '../../components.controller';
 //import GridController from '../../../../grid/grid.controller';
@@ -43,7 +43,6 @@ class DMEscalationController extends ComponentController {
         if (this.userData.menuAccessMap["DMfrmDmEscalation657"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -152,13 +151,15 @@ class DMEscalationController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 doLogout = false;
                 break;
         }
         return doLogout;
     }
-
 }
 export default DMEscalationController;

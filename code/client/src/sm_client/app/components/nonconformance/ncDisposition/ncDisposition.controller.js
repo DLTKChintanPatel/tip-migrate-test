@@ -1,4 +1,4 @@
-// LINT_TAG A44DC2440B114F85BF285A9FA49906A7F9A1EBC772A59A73204E4091DDB31F51
+// LINT_TAG E65EEA9B1CE4A51CB5B1B031E63B508CD9A45272513F24EDC3881FA79D678A6F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2189,7 +2189,7 @@ class ncDispositionController extends NonconformanceController {
                     this.dataService.childNcCreating = true;
                     this.dataService.priviousState = this.$state.current.name;
                     this.domain.stateToReturn = this.$state.current.name;
-                    this.navigateToIdentification(null, true);
+                    this.navigateToIdentification( null, true);
                 });
             }
         }
@@ -4774,6 +4774,8 @@ class ncDispositionController extends NonconformanceController {
                     }
                     break;
                 case "unloadHandler":
+                    super.cleanup("unloadHandler");
+                    break;
                 case "tip:logout":
                     super.cleanup();
                     if (this.useDispositionManager) {

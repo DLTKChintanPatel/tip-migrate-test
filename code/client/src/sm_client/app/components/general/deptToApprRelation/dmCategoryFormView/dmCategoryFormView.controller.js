@@ -1,4 +1,4 @@
-// LINT_TAG B6684C5EE23713FC888E64C55EFCB2BF9397B58A6E2E4BCAEA22123303A3628D
+// LINT_TAG B1E343C91AFFE5305FC92803128258EA88B6F51688B70559648761B1F7186CE4
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -17,7 +17,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.dmCategoryService = dmcategoryservice;
         this.domain = dmcategorydomain;
         super.activate();
-        
+
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
@@ -50,17 +50,16 @@ class DMCategoryFormViewController extends DMCategoryController {
 
     setUserAccess() {
         this.screenIsViewOnly = false;
-        if(this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+        if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
             this.domain.createNewDisable = false;
-            this.domain.deleteDisable = this.screenIsViewOnly? true : false;
+            this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         } else {
             // empty record
             this.domain.deleteDisable = true;
             if (this.isNew) {
                 this.screenIsViewOnly = false;
                 this.domain.createNewDisable = true;
-                
             } else {
                 this.screenIsViewOnly = true;
                 this.domain.createNewDisable = false;
@@ -69,9 +68,8 @@ class DMCategoryFormViewController extends DMCategoryController {
         if (this.domain.viewOnly) {
             this.screenIsViewOnly = true;
         }
-        
     }
-    
+
     loadData () {
         $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
@@ -96,13 +94,11 @@ class DMCategoryFormViewController extends DMCategoryController {
     }
 
     saveFormData() {
-        if (!this.segmentRecord.dmCategory) {
-        } else {
+        if (this.segmentRecord.dmCategory) {
             this.saveRecord(this.segmentRecord).then( () => {
                 this.loadData();
                 this.setUserAccess();
             });
-            
         }
     }
 
@@ -139,6 +135,8 @@ class DMCategoryFormViewController extends DMCategoryController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 super.cleanup();
@@ -147,8 +145,6 @@ class DMCategoryFormViewController extends DMCategoryController {
         }
         return doLogout;
     }
-    
-  
 }
 
 export default DMCategoryFormViewController;

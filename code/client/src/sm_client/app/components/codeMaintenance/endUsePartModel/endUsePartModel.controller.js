@@ -1,4 +1,4 @@
-// LINT_TAG BB652B6B8E70CBA61C013F25E7E8826B8BB9F0E23E7670A98F3EA50F8FDD8AF3
+// LINT_TAG 1F4459D6F0E4F0C10F51FDEA34A9E75F5D24DDB92B4423E1E06E789F2F53CFE4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -213,7 +213,10 @@ class EndUsePartModelController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

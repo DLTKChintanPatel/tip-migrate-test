@@ -1,4 +1,4 @@
-// LINT_TAG 963E2AFD45CDECADA015F8372429188ABA4A48186A14CD4C2D9BC6EE3981DA03
+// LINT_TAG 942071CCCC6FDC2B789BC2BDF455C8C269BA4F599D871B92F7D43579591B43F9
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -15,6 +15,8 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
         if (this.domain.recordEdited) {
             this.createRecord();
         }
+
+        super.activate();
 
         let self = this;
 

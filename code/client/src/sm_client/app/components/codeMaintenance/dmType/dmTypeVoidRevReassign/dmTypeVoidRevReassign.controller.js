@@ -1,4 +1,4 @@
-// LINT_TAG CE4EB55839EBE1C6A04C65C6B647C345F7EA7FB289C196ADACF4CC05346FD742
+// LINT_TAG 889B750943C742C925E57FEB5BA71B790D9B045F0D2903C476DF69C4B0BA9D65
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -70,6 +70,8 @@ class dmTypeVoidRevReassignController extends dmTypeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

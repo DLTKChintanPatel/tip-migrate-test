@@ -1,4 +1,4 @@
-// LINT_TAG 6B0D9DB323CE4467AABD7E23395300C935E006FA801203E9557D0CCBB7476D4E
+// LINT_TAG 5B94E4DE1F148D665B2B776F14DBF72ECC4915AEDA5D4E5D42FA75B1EE3C781C
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1476,6 +1476,8 @@ class GtProcessCaliResultsController extends GtResultController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {

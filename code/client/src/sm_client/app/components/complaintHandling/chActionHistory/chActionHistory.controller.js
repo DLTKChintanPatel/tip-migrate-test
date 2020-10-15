@@ -1,4 +1,4 @@
-// LINT_TAG A6795C3D61597C4D36C2892746F5EAC0AC451081075848C614A05FE53F58710D
+// LINT_TAG E5D1CF0D1ECFC0E9BE9DFCC34E303F9294A91F1C528A4509500830F36226FF1
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -169,6 +169,8 @@ class ChActionHistoryController extends ComplaintHandlingController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 if ( this.domain.selectedListRow && this.domain.selectedListRow.ncsn > 0 ) {

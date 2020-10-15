@@ -1,4 +1,4 @@
-// LINT_TAG B55EE02DB5E4B2ACF43DC4BF26917B02ABA2D1A88817006C1802911FD82B32B7
+// LINT_TAG FCADE73A278D9AC9B648F9F9CCBBBC68E6A1FAEBAA282EABE0EAD75D2620496E
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -232,39 +232,39 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
     getDefectCodeToNcTypeListColumn(lang) {
         let columns = [
             {
-                "alignment":      'center',
-                "dataField":      'defectCode',
+                "alignment":    'center',
+                "dataField":    'defectCode',
                 "allowEditing": true,
-                "caption":        lang.DEFECT_CODE,
+                "caption":      lang.DEFECT_CODE,
             },
             {
-                "alignment":      'center',
-                "dataField":      'description',
+                "alignment":    'center',
+                "dataField":    'description',
                 "allowEditing": false,
-                "caption":        lang.DESCRIPTION,
-                "cssClass":       'readonly'
+                "caption":      lang.DESCRIPTION,
+                "cssClass":     'readonly'
             },
             {
-                "alignment":      'center',
-                "dataField":      'origBusinessUnit',
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
                 "allowEditing": false,
-                "caption":        lang.ORIGINATING_BUSINESS_UNIT,
-                "cssClass":       'readonly',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass":     'readonly',
             },
             {
-                "alignment":      'center',
-                "dataField":      'whoModified',
+                "alignment":    'center',
+                "dataField":    'whoModified',
                 "allowEditing": false,
-                "caption":        lang.WHO_MODIFIED,
-                "cssClass":       'readonly',
+                "caption":      lang.WHO_MODIFIED,
+                "cssClass":     'readonly',
             },
             {
-                "alignment":      'center',
-                "dataField":      'dateModified',
+                "alignment":    'center',
+                "dataField":    'dateModified',
                 "allowEditing": false,
-                "dataType":       "date",
-                "caption":        lang.DATE_MODIFIED,
-                "cssClass":       'readonly',
+                "dataType":     "date",
+                "caption":      lang.DATE_MODIFIED,
+                "cssClass":     'readonly',
             }
         ];
         return columns;
@@ -467,6 +467,8 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;
