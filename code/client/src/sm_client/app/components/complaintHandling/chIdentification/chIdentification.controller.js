@@ -1,4 +1,4 @@
-// LINT_TAG 6CCEA04D18A52EF6B151174C9D047252BB265754638D7384E14451F53922473C
+// LINT_TAG 70DBFA14C1CE475CCB178303989AC21DE280A485D4F00AFA0022244D31D33475
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -2601,20 +2601,26 @@ class ChIdentificationController extends ComplaintHandlingController {
 
     loadCustomerDetails() {
         this.dataModified();
-        let params1 = {
-            "customerNumber": this.chRecord.customerNumber,
-            "businessUnit":   this.userData.businessUnit
-        };
-        this.chIdentificationService.getCustomerData(params1).then(data1 => {
-            if (data1.message) {
-                this.warningMessage = this.vari[0][data1.message] ? this.vari[0][data1.message] : data1.message;
-                angular.element('#warningMessChIdent').modal('show');
-            } else {
-                let customer = data1.customer ? data1.customer : {};
-                let customerSite = data1.customerSite ? data1.customerSite : {};
-                this.updateCustomerInfo(customer, customerSite);
-            }
-        });
+        if (this.chRecord.customerNumber) {
+            let params1 = {
+                "customerNumber": this.chRecord.customerNumber,
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.chIdentificationService.getCustomerData(params1).then(data1 => {
+                if (data1.message) {
+                    this.warningMessage = this.vari[0][data1.message] ? this.vari[0][data1.message] : data1.message;
+                    angular.element('#warningMessChIdent').modal('show');
+                } else {
+                    let customer = data1.customer ? data1.customer : {};
+                    let customerSite = data1.customerSite ? data1.customerSite : {};
+                    this.updateCustomerInfo(customer, customerSite);
+                }
+            });
+        } else {
+            let customer = {};
+            let customerSite = {};
+            this.updateCustomerInfo(customer, customerSite);
+        }
     }
 
     updateCustomerInfo( customer, customerSite ) {
