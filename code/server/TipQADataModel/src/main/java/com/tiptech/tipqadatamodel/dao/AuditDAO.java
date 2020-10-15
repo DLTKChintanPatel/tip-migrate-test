@@ -1,4 +1,4 @@
-// LINT_TAG CED79D727AA8B8F0EFB165D72334D2594E8C7BA73ED1DD728AD57319CF4CF0E6
+// LINT_TAG C87BF05F80FAC3F008F9A368EBCD851BE714DC077EA1B57E23B19BE9FC52B5AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2327,6 +2327,7 @@ public class AuditDAO extends BaseDAO{
         sql.append("Select DISTINCT am.amsn, am.AUDIT_TYPE, am.SUPPLIER \n");
         sql.append(" from AM_RECORD am \n");
         sql.append(" LEFT JOIN CORRECT ca on am.amsn = ca.MOD_LINK_SN and am.BUSINESS_UNIT = ca.BUSINESS_UNIT \n");
+        sql.append(" LEFT JOIN AM_AUDIT_TO_PROC ON (am.AMSN = AM_AUDIT_TO_PROC.AMSN AND am.BUSINESS_UNIT = AM_AUDIT_TO_PROC.BUSINESS_UNIT) \n");
         sql.append(" Where am.BUSINESS_UNIT in :businessUnitList \n");
         sql.append(" and ca.MOD_LINK_FROM = 'AM' \n");
         sql.append(" and am.AUDIT_TYPE in :auditType \n");
@@ -2405,10 +2406,10 @@ public class AuditDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getProcessCode())){
            if(req.getToBeAudited().contains("_") || req.getToBeAudited().contains("%"))
            {
-               sql.append("and am.PROCESS LIKE :processCode\n");
+               sql.append("and AM_AUDIT_TO_PROC.PROCESS_CODE LIKE :processCode\n");
            }
            else{
-               sql.append("and am.PROCESS = :processCode\n");
+               sql.append("and AM_AUDIT_TO_PROC.PROCESS_CODE = :processCode\n");
            }
         }
         
