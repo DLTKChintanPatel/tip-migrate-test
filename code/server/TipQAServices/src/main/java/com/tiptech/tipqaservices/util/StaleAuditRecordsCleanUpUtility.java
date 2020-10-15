@@ -1,4 +1,4 @@
-// LINT_TAG 626D444B18D2117DB48DBC707570E1C94315F02A9CE19FD5A95FE8A7FAD21525
+// LINT_TAG C5E61C107B07CA77A6F4E88264BEC33B4F0553D129AF69285A2C9B60A36F909B
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
@@ -33,6 +33,8 @@ public class StaleAuditRecordsCleanUpUtility {
         if (ConnectionStats.USED_DATABASE != null) {
             gUserSettings.cleanUpStaleAuditRecords();
             gUserSettings.unlockStaleRecords();
+
+
         }
     }
 

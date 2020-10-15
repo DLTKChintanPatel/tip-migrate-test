@@ -1,4 +1,4 @@
-// LINT_TAG 98B7197B324B47C23C9B6FFA1C007017850EE148A10C5DCF9A17C9C78A053A08
+// LINT_TAG A722EB0CAD8E1F72122A2FEA7055756B7F655310A7DB66929B232C84C6FD4E63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaweb.security;
 
+import com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO;
+import com.tiptech.tipqaservices.service.LoggedInUsersService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.NotificationService;
@@ -36,6 +38,9 @@ public class SessionEndedListener implements ApplicationListener<SessionDestroye
     
     @Autowired
     private NotificationService notificationService;
+
+    @Autowired
+    private LoggedInUsersService loggedInUsersService;
     
     @Autowired
     private HttpSession session;
@@ -67,12 +72,16 @@ public class SessionEndedListener implements ApplicationListener<SessionDestroye
 //                      For this we also sending email in catch block.
                         notificationService.sendNotificationForSessionOut(user.getUsername(), user.getBusinessUnit());
                     }
+                    LoggedInUsersRequestDTO deleteLoggedInUsersReq = new LoggedInUsersRequestDTO(user.getUsername(), user.getBusinessUnit());
+                    loggedInUsersService.deleteLoggedInUsers(deleteLoggedInUsersReq, session.getId());
                     
                     recordLockingService.unLockRecord(0, null, user.getUsername(), user.getBusinessUnit());
                     userService.logout(userLoginRequestDTO, user.getRemoteHost(), context.getRealPath(""), user.getModuleId(), user.isIsRestrictSupplier());
                 } catch (Exception e) {
                     System.out.println(userLoginRequestDTO.toString());
                     logger.error(e.getMessage(), e);
+                } catch (Throwable throwable) {
+                    throwable.printStackTrace();
                 }
             }
         }
