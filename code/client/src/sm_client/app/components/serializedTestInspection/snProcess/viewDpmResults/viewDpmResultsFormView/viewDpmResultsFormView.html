@@ -77,12 +77,12 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.domain.selectedListRow.appliesTo" value="I" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '8a37db921012ed9815c6296e57b74b41cce99b32fee5e3984809c2b463504947:9')"><label >{{vm.vari[0].IP_MODULE}} </label> 
+                                <input type="radio" ng-model="vm.domain.selectedListRow.appliesTo" value="I" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '8a37db921012ed9815c6296e57b74b41cce99b32fee5e3984809c2b463504947:9')"><label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}" >{{vm.vari[0].IP_MODULE}} </label> 
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.domain.selectedListRow.appliesTo" value="S" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].SN_MODULE, 'Applies_to', '8a37db921012ed9815c6296e57b74b41cce99b32fee5e3984809c2b463504947:10')"><label >{{vm.vari[0].SN_MODULE}} </label> 
+                                <input type="radio" ng-model="vm.domain.selectedListRow.appliesTo" value="S" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].SN_MODULE, 'Applies_to', '8a37db921012ed9815c6296e57b74b41cce99b32fee5e3984809c2b463504947:10')"><label ng-attr-title="{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}">{{vm.vari[0].SN_MODULE}} </label> 
                             </div>
                         </div>
                     </fieldset>

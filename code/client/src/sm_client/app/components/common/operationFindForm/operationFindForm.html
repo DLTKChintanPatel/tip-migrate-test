@@ -111,7 +111,7 @@
                                     <div class="col-sm-12">
                                         <div class="row">
                                             <div id="operationAppliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.disableAllAppliesToFields"}}' ng-model="vm.findForm.appliesToIp"></div>
-                                            <label>{{vm.vari[0].IP_MODULE}}</label>
+                                            <label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}" >{{vm.vari[0].IP_MODULE}}</label>
                                         </div>
                                         <div class="row">
                                             <div id="appliesToRouting" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: "vm.disableAllAppliesToFields"}}' ng-model="vm.findForm.appliesToRouting"></div>

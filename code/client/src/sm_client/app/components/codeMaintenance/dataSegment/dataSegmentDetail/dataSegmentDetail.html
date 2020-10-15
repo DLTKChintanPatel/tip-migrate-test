@@ -78,64 +78,64 @@
                             dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToAM"
                             ng-focus="vm.helpModalListener('AM', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:2')" ></div>
-                            <label>AM</label>
+                            <label ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}" >AM</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToCA"
                             dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCA"
                             ng-focus="vm.helpModalListener('CA', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:3')" ></div>
-                            <label>CA</label>
+                            <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}" >CA</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToCH"
                             dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCH"
                             ng-focus="vm.helpModalListener('CH', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:4')" ></div>
-                            <label>CH</label>
+                            <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}" >CH</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToDM"
                             dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToDM"
                             ng-focus="vm.helpModalListener('DM', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:5')" ></div>
-                            <label>DM</label>
+                            <label ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}" >DM</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToGT"
                             dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToGT"
                             ng-focus="vm.helpModalListener('GT', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:6')" ></div>
-                            <label>GT</label>
+                            <label ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}" >GT</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToIP"
                             dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToIP"
                             ng-focus="vm.helpModalListener('IP', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:7')" ></div>
-                            <label>IP</label>
+                            <label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}">IP</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToNC"
                             dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToNC"
                             ng-focus="vm.helpModalListener('NC', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:8')" ></div>
-                            <label>NC</label>
+                            <label ng-attr-title="{{vm.vari[0].NC}}" >NC</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToRI"
                             dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToRI"
                             ng-focus="vm.helpModalListener('RI', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:9')" ></div>
-                            <label>RI</label>
+                            <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}" >RI</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToSR" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToSR"></div>
-                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SR_MODULE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].SUPPLIER_RATING}}">{{vm.vari[0].SR_MODULE}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToAPQ" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToAPQ"></div>
-                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APQ_MODULE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
                         </div>
                     </div>
                     <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">

@@ -16,51 +16,51 @@
                     <div class="col-sm-3 col-md-3">
                         <div id="appliesToAM" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToAM"
                         ng-focus="vm.helpModalListener('AM', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:0')" ></div>
-                        <label>AM</label>
+                        <label ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}">AM</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <div id="appliesToCA" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToCA"
                         ng-focus="vm.helpModalListener('CA', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:1')" ></div>
-                        <label>CA</label>
+                        <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">CA</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <div id="appliesToCH" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToCH"
                         ng-focus="vm.helpModalListener('CH', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:2')" ></div>
-                        <label>CH</label>
+                        <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}" >CH</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <div id="appliesToDM" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToDM"
                         ng-focus="vm.helpModalListener('DM', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:3')" ></div>
-                        <label>DM</label>
+                        <label ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}">DM</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <div id="appliesToGT" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToGT"
                         ng-focus="vm.helpModalListener('GT', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:4')" ></div>
-                        <label>GT</label>
+                        <label ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}">GT</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <div id="appliesToIP" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToIP"
                         ng-focus="vm.helpModalListener('IP', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:5')" ></div>
-                        <label>IP</label>
+                        <label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}"  >IP</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <div id="appliesToNC" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToNC"
                         ng-focus="vm.helpModalListener('NC', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:6')" ></div>
-                        <label>NC</label>
+                        <label ng-attr-title="{{vm.vari[0].NC}}">NC</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <div id="appliesToRI" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToRI"
                         ng-focus="vm.helpModalListener('RI', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:7')" ></div>
-                        <label>RI</label>
+                        <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}" >RI</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <div id="appliesToSR" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToSR"></div>
-                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SR_MODULE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].SUPPLIER_RATING}}">{{vm.vari[0].SR_MODULE}}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <div id="appliesToAPQ" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToAPQ"
                         ng-focus="vm.helpModalListener('APQ', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" ></div>
-                        <label>APQ</label>
+                        <label ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}" >APQ</label>
                     </div>
                 </div>
                 <hr style="background: #ddd; height: 2px; margin: 5px 0;">

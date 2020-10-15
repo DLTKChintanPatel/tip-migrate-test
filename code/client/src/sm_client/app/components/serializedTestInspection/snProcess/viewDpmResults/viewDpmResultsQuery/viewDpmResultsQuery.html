@@ -95,12 +95,12 @@
                         </div> -->
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
-                                <input type="checkbox" ng-model="vm.domain.queryObject.appliesToIp" ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '7f7da27e4f25c5174ec84caf803784d50f93576861f34d28799b159321bd7be4:9')"><label >{{vm.vari[0].IP_MODULE}} </label> 
+                                <input type="checkbox" ng-model="vm.domain.queryObject.appliesToIp" ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '7f7da27e4f25c5174ec84caf803784d50f93576861f34d28799b159321bd7be4:9')"><label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}" >{{vm.vari[0].IP_MODULE}} </label> 
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
-                                <input type="checkbox" ng-model="vm.domain.queryObject.appliesToSn" ng-focus="vm.helpModalListener(vm.vari[0].SN_MODULE, 'Applies_to', '7f7da27e4f25c5174ec84caf803784d50f93576861f34d28799b159321bd7be4:10')"><label >{{vm.vari[0].SN_MODULE}} </label> 
+                                <input type="checkbox" ng-model="vm.domain.queryObject.appliesToSn" ng-focus="vm.helpModalListener(vm.vari[0].SN_MODULE, 'Applies_to', '7f7da27e4f25c5174ec84caf803784d50f93576861f34d28799b159321bd7be4:10')"><label ng-attr-title="{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}">{{vm.vari[0].SN_MODULE}} </label> 
                             </div>
                         </div>
                     </fieldset>
