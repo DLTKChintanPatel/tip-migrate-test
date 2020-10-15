@@ -1,4 +1,4 @@
-// LINT_TAG 8DA1395533DFDFB806D7977B0B17536C44433408CD39B253C70113E1CC49756D
+// LINT_TAG FF99A95B436603D9FF1BD545B21F23347F8E017E614D57BCED98136A7D10231E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -207,7 +207,8 @@ public class QIFService {
                 if (("LinearCoordinateCharacteristicItem".equals(itemChildNode.getNodeName()) ||
                         "UserDefinedAttributeCharacteristicItem".equals(itemChildNode.getNodeName()) ||
                         "LengthCharacteristicItem".equals(itemChildNode.getNodeName()) ||
-                        "RadiusCharacteristicItem".equals(itemChildNode.getNodeName())) && itemChildNode.getNodeType() == Node.ELEMENT_NODE) {
+                        "RadiusCharacteristicItem".equals(itemChildNode.getNodeName()) ||
+                        "DiameterCharacteristicItem".equals(itemChildNode.getNodeName())) && itemChildNode.getNodeType() == Node.ELEMENT_NODE) {
                     Element itemChildNodeData = (Element) itemChildNode;
                     qifCriteriaDataDTO = null;
                     if ( itemChildNodeData.getElementsByTagName("Name").getLength() > 0 &&
