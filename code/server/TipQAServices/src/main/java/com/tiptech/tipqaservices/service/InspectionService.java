@@ -1,4 +1,4 @@
-// LINT_TAG D215C1119F4B417D46CE61AEC8FDED858647696F488CE13D0C4EA42694EFD0F
+// LINT_TAG 9C92CE20899F19ED8634C882C1CE3340E7839AE06726568636B0099F877A3F02
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5483,16 +5483,24 @@ public class InspectionService {
                 ipCriteria.setCritDesc(criteriaData.getCritDesc());
             }
             
-            if ( !isNullorEmpty(criteriaData.getSpecMin()) ) {
-                ipCriteria.setSpecMin(new BigDecimal(criteriaData.getSpecMin()));
+            if ( !isNull(criteriaData.getSpecMin()) ) {
+                ipCriteria.setSpecMin(criteriaData.getSpecMin());
             }
             
-            if ( !isNullorEmpty(criteriaData.getSpecMax()) ) {
-                ipCriteria.setSpecMax(new BigDecimal(criteriaData.getSpecMax()));
+            if ( !isNull(criteriaData.getSpecMax()) ) {
+                ipCriteria.setSpecMax(criteriaData.getSpecMax());
             }
             
             if ( !isNullorEmpty(criteriaData.getTarget()) ) {
                 ipCriteria.setTarget(new BigDecimal(criteriaData.getTarget()));
+            }
+
+            if ( !isNullorEmpty(criteriaData.getNegativeTolerance()) ) {
+                ipCriteria.setNegativeTolerance(new BigDecimal(criteriaData.getNegativeTolerance()));
+            }
+
+            if ( !isNullorEmpty(criteriaData.getPositiveTolerance()) ) {
+                ipCriteria.setPositiveTolerance(new BigDecimal(criteriaData.getPositiveTolerance()));
             }
         
             saveIpCriteriaRequest.setCritRecord(ipCriteria);

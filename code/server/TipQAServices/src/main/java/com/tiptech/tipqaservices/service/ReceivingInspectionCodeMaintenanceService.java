@@ -1,4 +1,4 @@
-// LINT_TAG 78F14FA43928C5CAF743A450FA77660A0BD3D2613401AA44B953C47473A1AD3B
+// LINT_TAG 4E3BF20B8500387833D9D8E0D51C37D5AA718EC7CA450999363E6D81C2A3AC4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2268,16 +2268,24 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCriteria.setCritDesc(criteriaData.getCritDesc());
             }
             
-            if ( !isNullorEmpty(criteriaData.getSpecMin()) ) {
-                riCriteria.setSpecMin(new BigDecimal(criteriaData.getSpecMin()));
+            if ( !isNull(criteriaData.getSpecMin()) ) {
+                riCriteria.setSpecMin(criteriaData.getSpecMin());
             }
             
-            if ( !isNullorEmpty(criteriaData.getSpecMax()) ) {
-                riCriteria.setSpecMax(new BigDecimal(criteriaData.getSpecMax()));
+            if ( !isNull(criteriaData.getSpecMax()) ) {
+                riCriteria.setSpecMax(criteriaData.getSpecMax());
             }
             
             if ( !isNullorEmpty(criteriaData.getTarget()) ) {
                 riCriteria.setTarget(new BigDecimal(criteriaData.getTarget()));
+            }
+
+            if ( !isNullorEmpty(criteriaData.getNegativeTolerance()) ) {
+                riCriteria.setNegativeTolerance(new BigDecimal(criteriaData.getNegativeTolerance()));
+            }
+
+            if ( !isNullorEmpty(criteriaData.getPositiveTolerance()) ) {
+                riCriteria.setPositiveTolerance(new BigDecimal(criteriaData.getPositiveTolerance()));
             }
         
             saveRiCriteriaRequest.setCritRecord(riCriteria);

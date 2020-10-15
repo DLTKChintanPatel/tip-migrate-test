@@ -1,10 +1,12 @@
-// LINT_TAG 3F78BD16CAFCC5CC0EB454E30F5D3834BED02532652601CA2005E0D3548BBB78
+// LINT_TAG 77861E179E0DC31B427917DCD482FB7D43257071D8DB3AFAF0C8902DF3793B66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -15,8 +17,8 @@ public class QIFCriteriaDataDTO {
     private String critCode;
     private String critDesc;
     private String measurementReq;
-    private String specMin;
-    private String specMax;
+    private BigDecimal specMin;
+    private BigDecimal specMax;
     private String target;
     private String bilateralTolerance;
     private String measurementType;
@@ -24,6 +26,8 @@ public class QIFCriteriaDataDTO {
     private String minDecimalPrecision;
     private String instText;
     private String isInstTextRevised;
+    private String negativeTolerance;
+    private String positiveTolerance;
 
     public String getCritCode() {
         return critCode;
@@ -49,21 +53,13 @@ public class QIFCriteriaDataDTO {
         this.measurementReq = measurementReq;
     }
 
-    public String getSpecMin() {
-        return specMin;
-    }
+    public BigDecimal getSpecMin() { return specMin; }
 
-    public void setSpecMin(String specMin) {
-        this.specMin = specMin;
-    }
+    public void setSpecMin(BigDecimal specMin) { this.specMin = specMin; }
 
-    public String getSpecMax() {
-        return specMax;
-    }
+    public BigDecimal getSpecMax() { return specMax; }
 
-    public void setSpecMax(String specMax) {
-        this.specMax = specMax;
-    }
+    public void setSpecMax(BigDecimal specMax) { this.specMax = specMax; }
 
     public String getTarget() {
         return target;
@@ -112,4 +108,12 @@ public class QIFCriteriaDataDTO {
     public String getIsInstTextRevised() { return isInstTextRevised; }
 
     public void setIsInstTextRevised(String isInstTextRevised) { this.isInstTextRevised = isInstTextRevised; }
+
+    public String getNegativeTolerance() { return negativeTolerance; }
+
+    public void setNegativeTolerance(String negativeTolerance) { this.negativeTolerance = negativeTolerance; }
+
+    public String getPositiveTolerance() { return positiveTolerance; }
+
+    public void setPositiveTolerance(String positiveTolerance) { this.positiveTolerance = positiveTolerance; }
 }

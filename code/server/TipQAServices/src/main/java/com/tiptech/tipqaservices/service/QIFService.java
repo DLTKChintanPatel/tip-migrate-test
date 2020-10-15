@@ -1,4 +1,4 @@
-// LINT_TAG 625A4474A393E59FCC71801A9BC7041215D699843FD4DFEA371506D75A887217
+// LINT_TAG 8DA1395533DFDFB806D7977B0B17536C44433408CD39B253C70113E1CC49756D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqaservices.dto.SerialDTO;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.context.annotation.Scope;
@@ -256,19 +258,18 @@ public class QIFService {
                                                             if ("Tolerance".equals(childNode.getNodeName())) {
                                                                 qifCriteriaDataDTO.setMeasurementReq("T");
                                                                 qifCriteriaDataDTO.setMeasurementType("V");
-                                                                qifCriteriaDataDTO.setToleranceType("B");
                                                                 if (childNode.getNodeType() == Node.ELEMENT_NODE) {
                                                                     Element childNodeData = (Element) childNode;
                                                                     if ( childNodeData.getElementsByTagName("MinValue").getLength() > 0 &&
                                                                             childNodeData.getElementsByTagName("MinValue").item(0).getTextContent() != null ) {
-                                                                        qifCriteriaDataDTO.setSpecMin(childNodeData.getElementsByTagName("MinValue").item(0).getTextContent());
+                                                                        qifCriteriaDataDTO.setNegativeTolerance(childNodeData.getElementsByTagName("MinValue").item(0).getTextContent());
                                                                         if (qifCriteriaDataDTO.getCritDesc() == null) {
                                                                             qifCriteriaDataDTO.setCritDesc(childNodeData.getElementsByTagName("MinValue").item(0).getTextContent());
                                                                         }
                                                                     }
                                                                     if ( childNodeData.getElementsByTagName("MaxValue").getLength() > 0 &&
                                                                             childNodeData.getElementsByTagName("MaxValue").item(0).getTextContent() != null ) {
-                                                                        qifCriteriaDataDTO.setSpecMax(childNodeData.getElementsByTagName("MaxValue").item(0).getTextContent());
+                                                                        qifCriteriaDataDTO.setPositiveTolerance(childNodeData.getElementsByTagName("MaxValue").item(0).getTextContent());
                                                                         if (qifCriteriaDataDTO.getCritDesc() == null) {
                                                                             qifCriteriaDataDTO.setCritDesc(childNodeData.getElementsByTagName("MaxValue").item(0).getTextContent());
                                                                         } else {
@@ -298,9 +299,42 @@ public class QIFService {
                         if ( isNullorEmpty(qifCriteriaDataDTO.getMeasurementType()) ){
                             qifCriteriaDataDTO.setMeasurementType("A");
                         }
+                        if (!isNullorEmpty(qifCriteriaDataDTO.getTarget())) {
+                            if (!isNullorEmpty(qifCriteriaDataDTO.getNegativeTolerance()) || !isNullorEmpty(qifCriteriaDataDTO.getPositiveTolerance())) {
+                                // set tolerance control to Unilateral and calculate the specmin and specmax
+                                BigDecimal target = new BigDecimal(qifCriteriaDataDTO.getTarget());
+                                if (!isNullorEmpty(qifCriteriaDataDTO.getNegativeTolerance())) {
+                                    BigDecimal negativeTolerance = new BigDecimal(qifCriteriaDataDTO.getNegativeTolerance());
+                                    qifCriteriaDataDTO.setSpecMin(target.subtract(negativeTolerance.abs()));
+                                }
+                                if (!isNullorEmpty(qifCriteriaDataDTO.getPositiveTolerance())) {
+                                    BigDecimal positiveTolerance = new BigDecimal(qifCriteriaDataDTO.getPositiveTolerance());
+                                    qifCriteriaDataDTO.setSpecMax(target.add(positiveTolerance));
+                                }
+                                qifCriteriaDataDTO.setToleranceType("U");
+                            } else {
+                                qifCriteriaDataDTO.setToleranceType("T");
+                            }
+                        } else if (!isNullorEmpty(qifCriteriaDataDTO.getNegativeTolerance()) && !isNullorEmpty(qifCriteriaDataDTO.getPositiveTolerance())) {
+                            qifCriteriaDataDTO.setToleranceType("M");
+                            qifCriteriaDataDTO.setSpecMin(new BigDecimal(qifCriteriaDataDTO.getNegativeTolerance()));
+                            qifCriteriaDataDTO.setSpecMax(new BigDecimal(qifCriteriaDataDTO.getPositiveTolerance()));
+                            qifCriteriaDataDTO.setNegativeTolerance("");
+                            qifCriteriaDataDTO.setPositiveTolerance("");
+                        } else if (!isNullorEmpty(qifCriteriaDataDTO.getNegativeTolerance()) && isNullorEmpty(qifCriteriaDataDTO.getPositiveTolerance())) {
+                            qifCriteriaDataDTO.setToleranceType("N");
+                            qifCriteriaDataDTO.setSpecMin(new BigDecimal(qifCriteriaDataDTO.getNegativeTolerance()));
+                            qifCriteriaDataDTO.setNegativeTolerance("");
+                        } else if (isNullorEmpty(qifCriteriaDataDTO.getNegativeTolerance()) && !isNullorEmpty(qifCriteriaDataDTO.getPositiveTolerance())) {
+                            qifCriteriaDataDTO.setToleranceType("X");
+                            qifCriteriaDataDTO.setSpecMax(new BigDecimal(qifCriteriaDataDTO.getPositiveTolerance()));
+                            qifCriteriaDataDTO.setPositiveTolerance("");
+                        }
+
                         if ( isNullorEmpty(qifCriteriaDataDTO.getToleranceType()) ){
                             qifCriteriaDataDTO.setToleranceType("T");
                         }
+
                         qifCriteriaDataDTOList.add(qifCriteriaDataDTO);
                     }
                 }
