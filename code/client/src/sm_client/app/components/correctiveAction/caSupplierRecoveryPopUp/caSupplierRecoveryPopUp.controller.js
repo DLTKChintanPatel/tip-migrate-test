@@ -1,4 +1,4 @@
-// LINT_TAG 23A82C43615AD543BBDD1AC7134053E31BAEE6E7212164BFE07C582FB0DAFD3D
+// LINT_TAG 8648B7BCD68EC05DC4E1CD83AB498EF824D9A853CB5AF3FED2FB20256A403F75
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -831,6 +831,41 @@ class CaSupplierRecoveryPopUpController extends ComponentController {
                     self.gridDataEdited = true;
                     self.saveDataDisable = false;
                 };
+            } else if (e.dataField == 'laborHours') {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.laborHours = self.roundNumberToTwoDecimalPlace(args.value);
+                    self.gridDataEdited = true;
+                    self.saveDataDisable = false;
+                };
+            } else if (e.dataField == 'laborRate') {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.laborRate = self.roundNumberToTwoDecimalPlace(args.value);
+                    self.gridDataEdited = true;
+                    self.saveDataDisable = false;
+                };
+            } else if (e.dataField == 'otherCost') {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.otherCost = self.roundNumberToTwoDecimalPlace(args.value);
+                    self.gridDataEdited = true;
+                    self.saveDataDisable = false;
+                };
+            } else if (e.dataField == 'materialCost') {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.materialCost = self.roundNumberToTwoDecimalPlace(args.value);
+                    self.gridDataEdited = true;
+                    self.saveDataDisable = false;
+                };
+            }  else if (e.dataField == 'recoveredAmount') {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.recoveredAmount = self.roundNumberToTwoDecimalPlace(args.value);
+                    self.gridDataEdited = true;
+                    self.saveDataDisable = false;
+                };
             } else {
                 var onValueChanged = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged = function (args) {
@@ -1105,6 +1140,10 @@ class CaSupplierRecoveryPopUpController extends ComponentController {
             }
         ];
         return columns;
+    }
+
+    roundNumberToTwoDecimalPlace(number) {
+        return Math.round((number +  Number.EPSILON) * 100) / 100;
     }
 }
 

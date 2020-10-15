@@ -1,4 +1,4 @@
-// LINT_TAG 50F7D0AEB16EF7189FD9503AD6161EBC9DC82ED9BD6AD3C1C900E0A1682334AA
+// LINT_TAG 7BB7E7B4C0EC862CE336CF5586F2DD343A19C868377601585819087F0BE3CD3A
 /**
  * Base controller class
  */
@@ -2223,6 +2223,11 @@ class ComponentController {
             let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { "data": message });
         }
+    }
+
+    //https://spin.atomicobject.com/2016/01/04/javascript-math-precision-decimals/
+    roundDecimal(num) {
+        return Math.round(num * 1e9) / 1e9;
     }
 }
 

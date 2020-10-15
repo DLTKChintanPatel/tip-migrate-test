@@ -1,4 +1,4 @@
-// LINT_TAG D1068ACDE029EA278CB2D9DB4312FF4AFEE7A37278DF9BB597336458DAD72458
+// LINT_TAG 7F4ACF0108B3B53576186E9FD361F5273D5A39C396453F188C3CF9233891BE42
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1162,6 +1162,9 @@ class ReceivingInspectionController extends ComponentController {
 
     updateTransactList(data, deleteMissing) {
         this.transactList = angular.copy(data);
+        this.transactList.forEach(item => {
+            item.shelfLifeExpire = this.dateToFrmtDate(item.shelfLifeExpire);
+        });
         this.saveRITransactList(false, deleteMissing).then(res => {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';

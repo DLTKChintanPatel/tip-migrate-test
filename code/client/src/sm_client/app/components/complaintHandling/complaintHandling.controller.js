@@ -1,4 +1,4 @@
-// LINT_TAG 37DF921447C019F687F5DA04F65B557455888E153CF4CE30664940B8881BB100
+// LINT_TAG 5830948AB3901DA497D027A3BB3EF5CAA139D73B41483349A293C4F8DB61C2BE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -86,6 +86,14 @@ class ComplaintHandlingController extends ComponentController {
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         this.domain.userHasViewAccessForChType = this.getUserHasViewAccessForChType(this);
 
+        let menuMap = this.userData.menuAccessMap;
+        this.domain.userCanViewProduct = menuMap.CHtsProduct503 && (menuMap.CHtsProduct503.accessType == 'E' || menuMap.CHtsProduct503.accessType == 'V');
+        this.domain.userCanViewComplaint = menuMap.CHtsComplaint503 && (menuMap.CHtsComplaint503.accessType == 'E' || menuMap.CHtsComplaint503.accessType == 'V');
+        this.domain.userCanViewEvaluation = menuMap.CHtsEvaluation503 && (menuMap.CHtsEvaluation503.accessType == 'E' || menuMap.CHtsEvaluation503.accessType == 'V');
+        this.domain.userCanViewCCA = menuMap.CHtsCause503 && (menuMap.CHtsCause503.accessType == 'E' || menuMap.CHtsCause503.accessType == 'V');
+        this.domain.userCanViewApprovals = menuMap.CHtsApprovals503 && (menuMap.CHtsApprovals503.accessType == 'E' || menuMap.CHtsApprovals503.accessType == 'V');
+        this.domain.userCanViewClosure = menuMap.CHtsClosure503 && (menuMap.CHtsClosure503.accessType == 'E' || menuMap.CHtsClosure503.accessType == 'V');
+
         this.setReassignButton();
 
         if (this.$state.previousState.name.includes('nonconformance') && this.domain.currentGridResults
@@ -101,7 +109,7 @@ class ComplaintHandlingController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
 
-        if (this.objectIsEmpty(this.userData.menuAccessMap.CHfrmChProcess502) || this.userData.menuAccessMap.CHfrmChProcess502.accessType == 'N') {
+        if (this.objectIsEmpty(menuMap.CHfrmChProcess502) || menuMap.CHfrmChProcess502.accessType == 'N') {
             $state.go(this.$state.previousState.name);
         }
     }
@@ -150,7 +158,8 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     setReassignButton() {
-        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false && !this.domain.lockedByOther && this.domain.getSelectedListRow().chStatus != 'CLS');
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false && !this.domain.lockedByOther && this.domain.getSelectedListRow().chStatus != 'CLS'
+        && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T");
     }
 
     getPwadmin() {

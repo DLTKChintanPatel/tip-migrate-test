@@ -1,4 +1,4 @@
-// LINT_TAG B228F48CEDD0680BE3B08FAD7AD007401EBC836F54F723BE28435D3DAAA07C31
+// LINT_TAG 1A840FEE5E5FD2EC723A254C4CCB281257C49914BDD077FBF496480A15B8590C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -46,6 +46,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             if (self.opStepListGridData && self.opStepListGridData.length > 0) {
                 self.selectedStepIndex = 0;
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
                 let dataGrid = getGridInstance( self.gridListContainer );
                 dataGrid.selectRows(self.selectedStep, false );
                 // self.calculateGOperationPks();
@@ -54,6 +55,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 self.domain.routingData.operationSteps = self.opStepListGridData;
                 self.selectedStepIndex = 0;
                 self.selectedStep = {};
+                self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
             }
             self.opRecordedEdited = false;
             self.domain.recordEdited = false;
@@ -165,6 +167,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         }
         this.opStepListGridData.splice(this.selectedStepIndex, 0, params);
         this.selectedStep = params;
+        this.domain.currentSelectedRoutingOperationStep = params;
         this.newRec = this.selectedStepIndex;
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRowsByIndexes( this.selectedStepIndex );
@@ -262,6 +265,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             }
         }
 
+        this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
         this.opRecordedEdited = false;
         this.domain.recordEdited = false;
         this.opNewRecord = false;
@@ -282,6 +286,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 this.newRec = this.selectedStepIndex;
                 this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
             }
+            this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
             let dataGrid = getGridInstance( this.gridListContainer );
             dataGrid.selectRows(this.selectedStep, false );
         }
@@ -347,6 +352,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         }
 
                         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
                         this.scope.$broadcast('ROUTING_CHANGED');
                         this.domain.currentScreenName = this.name;
                         this.newRec = this.selectedStepIndex;
@@ -434,6 +440,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     e.component.selectRowsByIndexes( 0 );
                     self.selectedStepIndex = 0;
                     self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                    self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
                 }
             } else {
                 e.component.selectRowsByIndexes( self.newRec );
@@ -444,6 +451,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             if (self.opRecordedEdited == false) {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
             } else {
                 e.component.selectRowsByIndexes( self.selectedStepIndex );
             }
@@ -776,6 +784,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     e.editorOptions.onValueChanged = (args) => {
                         if (self.opRecordedEdited == false) {
                             self.selectedStep = e.row.data;
+                            self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                             let dataGrid = getGridInstance(this.gridListContainer);
                             dataGrid.selectRows(self.selectedStep);
@@ -933,6 +942,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             }
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
             this.selectedStep = this.gridKey;
+            this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
             datagrid.selectRows(this.selectedStep, false);
             this.findFormLoaded.operationFindForm = true;
             this.$timeout(() => {
@@ -1020,6 +1030,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             }
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
             this.selectedStep = this.gridKey;
+            self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
             datagrid.selectRows(this.selectedStep, false);
             this.findFormLoaded.workCenterFindForm = true;
             this.$timeout(() => {
@@ -1050,6 +1061,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             }
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
             this.selectedStep = this.gridKey;
+            this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
             datagrid.selectRows(this.selectedStep, false);
             this.findFormLoaded.departmentFindForm = true;
             this.$timeout(() => {
