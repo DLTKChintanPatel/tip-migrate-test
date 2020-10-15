@@ -1,4 +1,4 @@
-// LINT_TAG CD584CC3F13B7044AB4447496102FC1FF0FD0F7EE21D218DF37FF2655D356EF
+// LINT_TAG 8AC4705B9EC170741BC4A1B4CE65C8763D2013D1E62B9B0044EB548550B19A6F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -4466,7 +4466,7 @@ class ncDispositionController extends NonconformanceController {
             }
             //Sometime lineqty gets changed by the save response of previous request. Hence make another request to save data with new quantity
             if (this.ncLineItem.lineQty != quantity) {
-                this.ncLineItem.lineQty = quantity;
+                this.ncLineItem.lineQty = this.roundDecimal(quantity);
                 this.saveData(false, false);
             }
             this.updateViews();
