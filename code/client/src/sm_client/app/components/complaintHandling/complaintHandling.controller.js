@@ -1,4 +1,4 @@
-// LINT_TAG 1F8F33F3CDC73D6E574AED2530853E7CE649DC12EC2A51180E2001922E0CF735
+// LINT_TAG 5830948AB3901DA497D027A3BB3EF5CAA139D73B41483349A293C4F8DB61C2BE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -156,7 +156,8 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     setReassignButton() {
-        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false && !this.domain.lockedByOther && this.domain.getSelectedListRow().chStatus != 'CLS');
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false && !this.domain.lockedByOther && this.domain.getSelectedListRow().chStatus != 'CLS'
+        && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T");
     }
 
     getPwadmin() {
