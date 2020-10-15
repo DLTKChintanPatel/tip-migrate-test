@@ -29,7 +29,7 @@ BEGIN
 		-- ----------------------------------------------------------------------
 			   
 		BEGIN
-		  Execute Immediate 'ALTER TABLE G_SETUP ADD SUPPRESS_SSO_APPROVAL (VARCHAR2(1))';
+		  Execute Immediate 'ALTER TABLE G_SETUP ADD SUPPRESS_SSO_APPROVAL VARCHAR2(1 char)';
 		EXCEPTION
 		  WHEN column_exists THEN
 			NULL;
