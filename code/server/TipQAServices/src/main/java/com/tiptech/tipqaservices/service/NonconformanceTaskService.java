@@ -224,9 +224,9 @@ public class NonconformanceTaskService {
             }
             //NC Type - Send Email When Previous Task in Sequence is Completed
             if(priorTaskCompleted && sendEmailOnPriorTaskCompletion && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "P".equals(ncTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(ncRecord.getNcStatus())) {
-                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null, false);
+                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null, false, false);
             } else if (priorTaskCompleted && sendEmailOnPriorTaskCompletion && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "W".equals(ncTypeHistObj.getStatusForTaskEmail()) && "WCL".equals(ncRecord.getNcStatus())) {
-                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null, false);
+                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null, false, false);
             }
 
             if (canSave) {
@@ -472,7 +472,7 @@ public class NonconformanceTaskService {
     
     private void createNcTaskPlanEmail(Nonconform aNonconformance, NcTypeHistDTO ncType, NcTaskPlanDTO ncTaskPlanDTO) throws Exception{
         
-        notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncType.getNotiTempltAssigned(), "", false, ncTaskPlanDTO.getAssignTo(), ncTaskPlanDTO.getLastEscLoginid(), false);
+        notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncType.getNotiTempltAssigned(), "", false, ncTaskPlanDTO.getAssignTo(), ncTaskPlanDTO.getLastEscLoginid(), false, false);
         
     }
     
