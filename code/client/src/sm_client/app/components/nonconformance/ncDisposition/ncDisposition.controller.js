@@ -1,4 +1,4 @@
-// LINT_TAG 8AC4705B9EC170741BC4A1B4CE65C8763D2013D1E62B9B0044EB548550B19A6F
+// LINT_TAG A44DC2440B114F85BF285A9FA49906A7F9A1EBC772A59A73204E4091DDB31F51
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2157,8 +2157,20 @@ class ncDispositionController extends NonconformanceController {
             if ( pass ) {
                 this.domain.setNcType( ncType );
                 this.domain.ncTypeObject = ncType;
-                this.ncData.ncRecord = this.ncRecord;
-                this.ncData.ncRecord.workOrder = null;
+                let newNcRecord = {
+                    "ncsn":           this.ncRecord.ncsn,
+                    "ncnumber":       this.ncRecord.ncnumber,
+                    "ncFailChain":    this.ncRecord.ncFailChain,
+                    "ncFailChainLvl": this.ncRecord.ncFailChainLvl,
+                    "ncFactoryCode":  this.ncRecord.ncFactoryCode,
+                    "ncLocation":     this.ncRecord.ncLocation,
+                    "ncProgramcode":  this.ncRecord.ncProgramcode,
+                    "customerNumber": this.ncRecord.customerNumber,
+                    "ncProject":      this.ncRecord.ncProject,
+                    "ncContract":     this.ncRecord.ncContract,
+                    "ncPriority":     this.ncRecord.ncPriority
+                };
+                this.ncData.ncRecord = newNcRecord;
                 if (this.ncLineItem.dispPn) {
                     this.ncData.ncPn = this.ncLineItem.dispPn;
                     this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
@@ -2167,17 +2179,64 @@ class ncDispositionController extends NonconformanceController {
                     this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
                     this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
                 }
-                this.domain.setNcData(this.ncData);
-                this.dataService.tempNcType = this.ncType;
-                this.dataService.tempNcData = this.ncData;
-                this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
-                this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
-                this.dataService.tempNcData.lineQty = this.ncLineItem.lineQty;
-                this.dataService.childNcCreating = true;
-                this.dataService.priviousState = this.$state.current.name;
-                this.domain.stateToReturn = this.$state.current.name;
-                this.navigateToIdentification( null, true);
+                this.loadPartNumberDetails(this.ncData.ncRecord).then(() => {
+                    this.domain.setNcData(this.ncData);
+                    this.dataService.tempNcType = this.ncType;
+                    this.dataService.tempNcData = this.ncData;
+                    this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                    this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+                    this.dataService.tempNcData.lineQty = this.ncLineItem.lineQty;
+                    this.dataService.childNcCreating = true;
+                    this.dataService.priviousState = this.$state.current.name;
+                    this.domain.stateToReturn = this.$state.current.name;
+                    this.navigateToIdentification(null, true);
+                });
             }
+        }
+    }
+
+    loadPartNumberDetails(ncRecord) {
+        if (ncRecord.ncPn) {
+            let params = {
+                "partNumber":   ncRecord.ncPn,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.partInfoFromItemMaster(ncRecord, data.data.itemMaster);
+                }
+            });
+        } else {
+            return $q.resolve([]);
+        }
+    }
+
+    partInfoFromItemMaster (ncRecord, rec) {
+        ncRecord.ncBuyer = rec.partBuyer;
+        ncRecord.ncPn = rec.partNumber;
+        ncRecord.ncPnDesc = rec.partDesc;
+        ncRecord.planner = rec.partPlanner;
+        /**
+         * Only if there is no workorder or receiver number or PO
+         */
+        if (!ncRecord.workOrder && !ncRecord.ncRecNum  && !ncRecord.ncPo) {
+            ncRecord.ncPnRev = rec.partRevision;
+        }
+        ncRecord.ncCommodity = rec.commRefNum;
+        ncRecord.ncModelNumber = rec.modelNumber;
+        ncRecord.ncPartCriticality = rec.partCriticalityCode;
+        ncRecord.partFamily = rec.partFamily;
+        ncRecord.mslLevel = rec.mslLevel;
+        ncRecord.unitOfMeasure = rec.unitOfMeasure;
+        ncRecord.productGroup = rec.prodGroup;
+        ncRecord.productSubgroup = rec.productSubgroup;
+        ncRecord.ncEndItemSn = rec.endingSerialNumber;
+        ncRecord.ncDrawNum = rec.drawingNumber;
+        ncRecord.ncPnCost = rec.partStdCost;
+        if (ncRecord.ncQtyNc && ncRecord.ncPnCost) {
+            ncRecord.partExtendedCost = ncRecord.ncPnCost * ncRecord.ncQtyNc;
+        } else {
+            ncRecord.partExtendedCost = null;
         }
     }
 
