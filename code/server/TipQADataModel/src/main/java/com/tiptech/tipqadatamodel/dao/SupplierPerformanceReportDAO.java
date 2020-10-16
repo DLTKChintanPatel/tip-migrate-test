@@ -1,4 +1,4 @@
-// LINT_TAG 7E990EAA523294E4A948BF357020269A811381F5EC382B7F9E0E78A33DD1DD71
+// LINT_TAG 49E65ACD72336767BE249F2216D1F566A25B84F68A5B8ED16B4EA4E01B83EFA1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,8 +92,8 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         sql.append("    ON VS.V_NUMBER = V.V_NUMBER ");
         if ("supplier".equals(request.getReportOption())) {
             sql.append("    AND VS.SITE_CODE = 'N/A' ");
-        }else{
-            if(!"T".equals(request.getUseAllSiteCodes())){
+        } else {
+            if(!"T".equals(request.getUseAllSiteCodes())) {
                 sql.append("    AND VS.SITE_CODE = :SITE_CODE ");
             }
         }
@@ -352,10 +352,10 @@ order by V.V_NUMBER;
         );
 
         SrLetterDistribution response;
-        try{
+        try {
             response = session.createQuery(criteria).getSingleResult();
         }
-        catch (NoResultException e){
+        catch (NoResultException ex) {
             response = null;
         }
         return response;
@@ -392,59 +392,66 @@ order by V.V_NUMBER;
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("rStatus", req.getrStatus()));
 
-        if(!StringHelper.isNullorEmpty(req.getDistributionName())){
-            if(req.getDistributionName().contains("%") || req.getDistributionName().contains("_")){
+        if (!StringHelper.isNullorEmpty(req.getDistributionName())) {
+            if (req.getDistributionName().contains("%") || req.getDistributionName().contains("_")) {
                 cr.add(Restrictions.like("distributionName", req.getDistributionName()));
             } else {
                 cr.add(Restrictions.eq("distributionName", req.getDistributionName()));
             }
         }
-        if(!StringHelper.isNullorEmpty(req.getDistributionDesc())){
-            if(req.getDistributionDesc().contains("%") || req.getDistributionDesc().contains("_")){
+        if (!StringHelper.isNullorEmpty(req.getDistributionDesc())) {
+            if (req.getDistributionDesc().contains("%") || req.getDistributionDesc().contains("_")) {
                 cr.add(Restrictions.like("distributionDesc", req.getDistributionDesc()));
-            }else{
+            } else{
                 cr.add(Restrictions.eq("distributionDesc", req.getDistributionDesc()));
             }
         }
 
-        if(!StringHelper.isNullorEmpty(req.getSupplier())){
-            if(req.getSupplier().contains("%") || req.getSupplier().contains("_")){
+        if (!StringHelper.isNullorEmpty(req.getSupplier())) {
+            if (req.getSupplier().contains("%") || req.getSupplier().contains("_")) {
                 cr.add(Restrictions.like("supplier", req.getSupplier()));
-            }else{
+            } else {
                 cr.add(Restrictions.eq("supplier", req.getSupplier()));
             }
         }
 
         if(!StringHelper.isNullorEmpty(req.getSupplierType())){
-            if(req.getSupplierType().contains("%") || req.getSupplierType().contains("_")){
+            if (req.getSupplierType().contains("%") || req.getSupplierType().contains("_")) {
                 cr.add(Restrictions.like("supplierType", req.getSupplierType()));
-            }else{
+            } else {
                 cr.add(Restrictions.eq("supplierType", req.getSupplierType()));
             }
         }
 
-        if(!StringHelper.isNullorEmpty(req.getPrintGroup())){
-            if(req.getPrintGroup().contains("%") || req.getPrintGroup().contains("_")){
+        if (!StringHelper.isNullorEmpty(req.getSrCategory())) {
+            if (req.getSrCategory().contains("%") || req.getSrCategory().contains("_")) {
+                cr.add(Restrictions.like("srCategory", req.getSrCategory()));
+            } else {
+                cr.add(Restrictions.eq("srCategory", req.getSrCategory()));
+            }
+        }
+
+        if (!StringHelper.isNullorEmpty(req.getPrintGroup())) {
+            if (req.getPrintGroup().contains("%") || req.getPrintGroup().contains("_")) {
                 cr.add(Restrictions.like("printGroup", req.getPrintGroup()));
-            }else{
+            } else {
                 cr.add(Restrictions.eq("printGroup", req.getPrintGroup()));
             }
         }
 
-        if(!StringHelper.isNullorEmpty(req.getMrpStatus())){
-            if(req.getMrpStatus().contains("%") || req.getMrpStatus().contains("_")){
+        if (!StringHelper.isNullorEmpty(req.getMrpStatus())) {
+            if (req.getMrpStatus().contains("%") || req.getMrpStatus().contains("_")) {
                 cr.add(Restrictions.like("mrpStatus", req.getMrpStatus()));
-            }else{
+            } else {
                 cr.add(Restrictions.eq("mrpStatus", req.getMrpStatus()));
             }
         }
 
-        if(!StringHelper.isNullorEmpty(req.getAutomateDistribution())){
+        if (!StringHelper.isNullorEmpty(req.getAutomateDistribution())) {
             cr.add(Restrictions.eq("automateDistribution", req.getAutomateDistribution()));
         }
 
         List<SrLetterDistribution> srLetterDistributionList = cr.list();
-
         return srLetterDistributionList;
     }
 }
