@@ -1,4 +1,4 @@
-// LINT_TAG 5816E6E4EEFDC577AEF687BB2909837CDA9F751ED9E847DB6C746AAC70BF627A
+// LINT_TAG 66C89661B54EF2E553927E80A6F21038EF24C43898FD579C3CA284127F82781E
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -317,6 +317,7 @@ class GTMasterTestStationController extends GTMasterController {
                     this.gtMasterTestStationListGridData = this.domain.testStationData ? this.domain.testStationData : [];
                     this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[0] ? this.gtMasterTestStationListGridData[0] : {};
                     getGridInstance(this.gridTestStationListContainer).refresh();
+                    super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
                 }
             });
         }
@@ -344,6 +345,7 @@ class GTMasterTestStationController extends GTMasterController {
         //this.testStationDataEdited = false;
         this.relationDataEdited = false;
         this.testStationNewRecord = false;
+        super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
     }
 
     getMasterTestListGridConfigs(self) {

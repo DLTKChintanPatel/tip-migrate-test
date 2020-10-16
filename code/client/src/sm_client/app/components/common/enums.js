@@ -1,5 +1,5 @@
 
-// LINT_TAG B6A5C4628A0EDF5D15417AB829837F4A0EA2D9FD2342CA3F029E54C9340BED42
+// LINT_TAG D2141D995D304E58DA9C74C42194F43BAC4531F6B621830441627150D85791F3
 'use strict';
 
 class Enums {
@@ -1450,6 +1450,10 @@ class Enums {
         // APQ Action History
         this.APQ_ACTION_HISTORY_GRID_CONTAINER = "apqActionHistoryGridContainer";
         this.APQ_ACTION_HISTORY_GENERIC_NAME = "apqActionHistoryGenericName";
+
+        this.TIP_GANTT_THEME = {
+            "RED_AND_BLUE": "tip-red-blue"
+        };
     }
 }
 

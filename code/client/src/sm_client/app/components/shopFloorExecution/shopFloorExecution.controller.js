@@ -4057,15 +4057,17 @@ class ShopFloorExecutionController extends ComponentController {
                         woCloseVerificationMsgPromise = this.domain.messageDialogBoxService.show(data.data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     woCloseVerificationMsgPromise.then(modalCloseAction => {
-                        this.getClockState().then(() => {
-                            if (this.clockOnActive && data.data.isStepComplete == true) {
-                                if (this.userData.businessUnitObj.allowMultiTime != "T") {
-                                    this.clockOff();
-                                } else {
-                                    this.performMultiClock();
+                        if (this.ClockOffCompletingSFEOP) {
+                            this.getClockState().then(() => {
+                                if (this.clockOnActive && data.data.isStepComplete == true) {
+                                    if (this.userData.businessUnitObj.allowMultiTime != "T") {
+                                        this.clockOff();
+                                    } else {
+                                        this.performMultiClock();
+                                    }
                                 }
-                            }
-                        });
+                            });
+                        }
                     });
                 });
             }
@@ -8536,10 +8538,12 @@ class ShopFloorExecutionController extends ComponentController {
                 this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
                 this.defaultOperationCode = userPrefdata.defaultOperationCode;
                 this.promptWhenSNAssignTCCreateIsInited = userPrefdata.promptWhenSNAssignTCCreateIsInited;
+                this.ClockOffCompletingSFEOP = userPrefdata.ClockOffCompletingSFEOP;
             } else {
                 this.enableDefaultOperationCodeForNewTC = false;
                 this.defaultOperationCode = '';
                 this.promptWhenSNAssignTCCreateIsInited = false;
+                this.ClockOffCompletingSFEOP = false;
             }
         } );
     }

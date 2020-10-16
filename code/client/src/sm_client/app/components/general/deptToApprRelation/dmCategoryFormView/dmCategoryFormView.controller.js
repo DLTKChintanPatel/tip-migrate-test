@@ -1,4 +1,4 @@
-// LINT_TAG B6684C5EE23713FC888E64C55EFCB2BF9397B58A6E2E4BCAEA22123303A3628D
+// LINT_TAG B1E343C91AFFE5305FC92803128258EA88B6F51688B70559648761B1F7186CE4
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -94,8 +94,7 @@ class DMCategoryFormViewController extends DMCategoryController {
     }
 
     saveFormData() {
-        if (!this.segmentRecord.dmCategory) {
-        } else {
+        if (this.segmentRecord.dmCategory) {
             this.saveRecord(this.segmentRecord).then( () => {
                 this.loadData();
                 this.setUserAccess();

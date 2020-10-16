@@ -219,25 +219,25 @@
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
                         ng-model="vm.domain.currentSelectedLoginIdDetail.receiveAmEmailValue"
                         ng-focus="vm.helpModalListener('AM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:18')" ></div>
-                        <label>AM</label>
+                        <label ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}" >AM</label>
                     </div>
                     <div class="col-sm-3">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
                         ng-model="vm.domain.currentSelectedLoginIdDetail.receiveCaEmailValue"
                         ng-focus="vm.helpModalListener('CA', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:19')" ></div>
-                        <label>CA</label>
+                        <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">CA</label>
                     </div>
                     <div class="col-sm-3">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
                         ng-model="vm.domain.currentSelectedLoginIdDetail.receiveChEmailValue"
                         ng-focus="vm.helpModalListener('CH', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:20')" ></div>
-                        <label>CH</label>
+                        <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}">CH</label>
                     </div>
                     <div class="col-sm-3">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
                         ng-model="vm.domain.currentSelectedLoginIdDetail.receiveDmEmailValue"
                         ng-focus="vm.helpModalListener('DM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:21')" ></div>
-                        <label>DM</label>
+                        <label ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}">DM</label>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -245,25 +245,25 @@
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
                         ng-model="vm.domain.currentSelectedLoginIdDetail.receiveNcEmailValue"
                         ng-focus="vm.helpModalListener('NC', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:22')" ></div>
-                        <label>NC</label>
+                        <label ng-attr-title="{{vm.vari[0].NC}}">NC</label>
                     </div>
                     <div class="col-sm-3">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
                         ng-model="vm.domain.currentSelectedLoginIdDetail.receiveRiEmailValue"
                         ng-focus="vm.helpModalListener('RI', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:23')" ></div>
-                        <label>RI</label>
+                        <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">RI</label>
                     </div>
                     <div class="col-sm-3">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
                         ng-model="vm.domain.currentSelectedLoginIdDetail.receiveTmEmailValue"
                         ng-focus="vm.helpModalListener('TM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:24')" ></div>
-                        <label>TM</label>
+                        <label ng-attr-title="{{vm.vari[0].TRAINING_MANAGEMENT}}">TM</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
                         ng-model="vm.domain.currentSelectedLoginIdDetail.receiveGtEmailValue"
                         ng-focus="vm.helpModalListener('GT', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:25')" ></div>
-                        <label>GT</label>
+                        <label ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}">GT</label>
                     </div>
                 </div>
             </div>

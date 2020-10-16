@@ -1,4 +1,4 @@
-// LINT_TAG 2CDAE1CBB8F3484CF792B633BC5FF4C775BEB14FC38B72FF31AD786188AE51BF
+// LINT_TAG E5FCFC3D8FB32ECF896BD1136D0166BD0BF05CB4219BEB97C25463719E392B3B
 'use strict';
 import $log from 'hlog';
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';

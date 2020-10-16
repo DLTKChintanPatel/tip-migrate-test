@@ -1,4 +1,4 @@
-// LINT_TAG 5CD470D621AD67D02853DB3762E3561879014B8A66C34C99322D2186C7DCC5E1
+// LINT_TAG AE40FFB0BFB84443C7828E442375D930D189DB2B38227672CB05CACB2CBFE4B5
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1557,6 +1557,78 @@ class GtProcessCaliResultsController extends GtResultController {
             "businessUnit": this.domain.gtSelectRow.businessUnit,
         };
         return params;
+    }
+
+    handlePrintLabelOption() {
+        if (this.userData.businessUnitObj.printCsvLblFile == 'C') {
+            this.createCsv();
+        } else if (this.userData.businessUnitObj.printCsvLblFile == 'P') {
+            this.openCalibrationLabelOption();
+        } else {
+            this.saveLabelData();
+        }
+    }
+
+    saveLabelData() {
+        if (!this.validateRequestData()) {
+            this.messageDialogBoxService.show(this.vari[0].INVALID_REQUEST, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        let gtCalCSVData = this.prepParamsForCsv();
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "gtCalCSVData": gtCalCSVData
+        };
+
+        this.gtProcessCaliResultsService.saveLabelData(params).then(data => {
+            if ( data.message ) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.messageDialogBoxService.show(this.vari[0].GT_CAL_LABEL_RECORD_SAVED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    prepParamsForCsv() {
+        return {
+            "toolNum":         this.domain.gtSelectRow.toolNum,
+            "toolDesc":        this.domain.gtSelectRow.toolNumDesc,
+            "partNumber":      this.domain.gtSelectRow.partNumber,
+            "calCompleteDate": this.domain.gtSelectRow.completeDate,
+            "calDueDate":      this.frmtDateToDate(this.domain.gtSelectRow.calDueDate),
+            "passFail":        this.domain.gtSelectRow.passFail,
+            "certNumber":      this.domain.gtSelectRow.certificateNum
+        };
+    }
+
+    createCsv () {
+        let form = this.constructCsvDownloadForm();
+        form.submit();
+        document.body.removeChild( form );
+    }
+
+    constructCsvDownloadForm () {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'gt/downloadGtCalCSV';
+        var form = document.createElement( "form" );
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToCsvDownloadForm( form );
+
+        document.body.appendChild( form );
+        this.messageDialogBoxService.show(this.vari[0].CSV_CREATED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return form;
+    }
+
+    addFieldsToCsvDownloadForm ( form ) {
+        let data = JSON.stringify( this.prepParamsForCsv() );
+        let hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "data" );
+        hiddenField.setAttribute( "value", data );
+        form.appendChild( hiddenField );
     }
 
     openCalibrationLabelOption() {

@@ -78,7 +78,7 @@
             <hr class="sqm-hr">
             <div >
                 <div id="appliesToIPChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToIp" ></div>
-                <label ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:12')" >{{vm.vari[0].IP_MODULE}}</label>
+                <label ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:12')" ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}"  >{{vm.vari[0].IP_MODULE}}</label>
             </div>
             <div >
                 <div id="appliesToRoutingChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToRouting" ></div>

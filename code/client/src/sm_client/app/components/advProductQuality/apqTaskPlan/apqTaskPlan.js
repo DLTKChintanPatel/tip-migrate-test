@@ -1,4 +1,4 @@
-// LINT_TAG E08713904D7B4ABAF3104BDD7E059D2234EC9C08B03ADF41C40B860ED7947872
+// LINT_TAG 146A2C3BABFAE1FC4EBFDF2FF73A743877F6165FF9A1378BA05ADC4B975BE2FF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,6 +10,7 @@ import apqTaskPlanComponent from './apqTaskPlan.component.js';
 import ApqTaskPlanService from './apqTaskPlan.svc';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import dmTaskCodeFindFormModule from '../../common/dmTaskCodeFindForm/dmTaskCodeFindForm';
+import apqStatusPresentationModal from "./apqStatusPresentationModal/apqStatusPresentationModal";
 
 let apqTaskPlan = angular.module('apqTaskPlan', [
     'dx',
@@ -18,7 +19,8 @@ let apqTaskPlan = angular.module('apqTaskPlan', [
     'ngSanitize',
     ZoomMemoForm.name,
     Grid.name,
-    dmTaskCodeFindFormModule.name
+    dmTaskCodeFindFormModule.name,
+    apqStatusPresentationModal.name
 ]).config(($stateProvider, $urlRouterProvider) => {
     $urlRouterProvider.otherwise('/');
     $stateProvider.state('app.advproductquality.apqtaskplan', {

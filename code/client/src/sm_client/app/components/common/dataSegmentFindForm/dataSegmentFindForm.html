@@ -42,43 +42,43 @@
                                 <div class="row">
                                     <div class="col-sm-3 col-md-3">
                                         <div id="appliesToAM" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromAM'}}" ng-model="vm.appliesToAM"></div>
-                                        <label>AM</label>
+                                        <label  ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}">AM</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <div id="appliesToCA" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromCA'}}" ng-model="vm.appliesToCA"></div>
-                                        <label>CA</label>
+                                        <label  ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">CA</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <div id="appliesToCH" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromCH'}}" ng-model="vm.appliesToCH"></div>
-                                        <label>CH</label>
+                                        <label  ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}">CH</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <div id="appliesToDM" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromDM'}}" ng-model="vm.appliesToDM"></div>
-                                        <label>DM</label>
+                                        <label  ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}">DM</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <div id="appliesToGT" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromGT'}}" ng-model="vm.appliesToGT"></div>
-                                        <label>GT</label>
+                                        <label  ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}">GT</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <div id="dataSegmentAppliesToIP" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromIP'}}" ng-model="vm.appliesToIP"></div>
-                                        <label>IP</label>
+                                        <label  ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}" >IP</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <div id="dataSegmentAppliesToNC" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromNC'}}" ng-model="vm.appliesToNC"></div>
-                                        <label>NC</label>
+                                        <label  ng-attr-title="{{vm.vari[0].NC}}">NC</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <div id="appliesToRI" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromRI'}}" ng-model="vm.appliesToRI"></div>
-                                        <label>RI</label>
+                                        <label  ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">RI</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <div id="appliesToSR" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromSR'}}" ng-model="vm.appliesToSR"></div>
-                                        <label>{{vm.vari[0].SR_MODULE}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].SUPPLIER_RATING}}">{{vm.vari[0].SR_MODULE}}</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
                                         <div id="appliesToAPQ" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromAPQ'}}" ng-model="vm.appliesToAPQ"></div>
-                                        <label>{{vm.vari[0].APQ_MODULE}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
                                     </div>
                                 </div>
                                 <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">

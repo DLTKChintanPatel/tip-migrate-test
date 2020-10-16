@@ -44,7 +44,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].CA}}</label>
+                            <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}" >{{vm.vari[0].CA}}</label>
                             <div id="caTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.caTrace"
                             ng-focus="vm.helpModalListener(vm.vari[0].CA, 'Applies_to', '81e05576aa204946ff2d67e2c1118d786baadf023112f516cf93c49454b11b2f:4')" ></div> 
                         </div>
@@ -53,7 +53,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].CH}}</label>
+                            <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}" >{{vm.vari[0].CH}}</label>
                             <div id="chTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.chTrace"
                             ng-focus="vm.helpModalListener(vm.vari[0].CH, 'Applies_to', '81e05576aa204946ff2d67e2c1118d786baadf023112f516cf93c49454b11b2f:5')" ></div> 
                         </div>
@@ -62,7 +62,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].NC}}</label>
+                            <label ng-attr-title="{{vm.vari[0].NC}}" >{{vm.vari[0].NC}}</label>
                             <div id="ncTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.ncTrace"
                             ng-focus="vm.helpModalListener(vm.vari[0].NC, 'Applies_to', '81e05576aa204946ff2d67e2c1118d786baadf023112f516cf93c49454b11b2f:6')" ></div> 
                         </div>

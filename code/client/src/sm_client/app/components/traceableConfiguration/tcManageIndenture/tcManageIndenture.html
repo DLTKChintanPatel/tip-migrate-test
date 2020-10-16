@@ -6,15 +6,15 @@
             </div>
             <div class = "col-md-6">
                 <!-- <div id="generateCA" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.ca"></div>
-                <label>CA</label>
+                <label  ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">CA</label>
                 <div id="generateCH" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.ch"></div>
-                <label>CH</label> -->
+                <label  ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}">CH</label> -->
                 <div id="generateIP" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.ip"></div>
-                <label>IP</label>
+                <label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}" >IP</label>
                 <div id="generateNC" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.nc"></div>
-                <label>NC</label>
+                <label ng-attr-title="{{vm.vari[0].NC}}">NC</label>
                 <div id="generateRI" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.ri"></div>
-                <label>RI</label>
+                <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">RI</label>
             </div>
         </div>
         <ul class="nav nav-tabs" role="tablist">
