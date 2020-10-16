@@ -1,4 +1,4 @@
-// LINT_TAG CADE30C387113CAC3E0D7F0D9803035838128E4B0ECC45CCE91257D046F36626
+// LINT_TAG D3281558AFEB6EDF6F4BB51A1123A64A7AB226E3C78CC7F9EB716E2E3ECEF4DC
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -105,7 +105,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                             }
                         });
                     }
-                    doLogout = false;
+                    //doLogout = false;
                 }
                 break;
             case "unloadHandler": {
