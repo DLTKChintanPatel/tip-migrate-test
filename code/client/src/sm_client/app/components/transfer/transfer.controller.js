@@ -1,4 +1,4 @@
-// LINT_TAG 5F20716F299F0F105CC416FD774D681C45783E4EC8A4A8487A0197C9DFEB12E
+// LINT_TAG FDC19E96814EB719CAF8DA12E77719E0705E71D8D4EE88B993E1F7668AF2572D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -124,8 +124,8 @@ class TransferController extends ComponentController {
             this.dataService.validateApprovedGrp(params)
                 .then(data => {
                     if ( data.data.isValid === false) {
-                        this.warningMessage = "You are not authorized to approve this line item";
-                        angular.element( '#warningMessAppr' ).modal( 'show' );
+                        this.warningMessage = this.vari[0].APPROVAL_UNSUCCESSFUL_ATTEMPT_TO_RE_AUTHO;
+                        angular.element( '#reAuthAttempt' ).modal( 'show' );
                         deferred.reject();
                     } else {
                         if ( data.data.isValid === true ) {
@@ -357,6 +357,19 @@ class TransferController extends ComponentController {
         }
     }
 
+    reAuthAttemptYes() {
+        this.$timeout(() => {
+            window.close();
+            window.open("../saml/login", '_blank');
+        }, 2000);
+    }
+
+    reAuthAttemptNo() {
+        this.$timeout(() => {
+            window.close();
+        }, 2000);
+    }
+
     openForcePassword() {
         this.loginId = this.userData.loginId;
         this.password = "";
@@ -415,12 +428,6 @@ class TransferController extends ComponentController {
                     }
                     angular.element( '#warningMessAppr' ).modal( 'show' );
                 } else {
-                    if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                        this.successMessage = "You have successfully approved the requested line item";
-                    } else if (window.localStorage.getItem("approvalStatus") == "REJ") {
-                        this.successMessage = "You have successfully rejected the requested line item";
-                    }
-                    angular.element( '#successMessAppr' ).modal( 'show' );
                     this.ncData.ncRecord = data.ncRecord;
                     this.updateWithNcRecord( this.ncData.ncRecord );
                     super.unlockNc(this.ncRecord.ncsn);
@@ -549,9 +556,6 @@ class TransferController extends ComponentController {
                 window.localStorage.removeItem('isInsert');
                 window.localStorage.removeItem('groupId');
                 window.localStorage.removeItem('moduleName');
-                this.$timeout(() => {
-                    window.close();
-                }, 2000);
             } );
     }
 
