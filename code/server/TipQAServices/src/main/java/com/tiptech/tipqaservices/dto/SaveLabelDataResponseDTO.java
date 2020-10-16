@@ -1,8 +1,10 @@
-// LINT_TAG 77E3B78FCBA8F64B66B64B92F6ADE43DBC1B0AB8FBED6D15B30553BD7C8B17F4
+// LINT_TAG 6FEC12133E891E9BEAB34B42089A5B997553661DF5257563F459526CBBD74467
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.LabelCheckOutToolNum;
+import com.tiptech.tipqadatamodel.domain.LabelGtCal;
 import com.tiptech.tipqadatamodel.domain.LabelIpInsp;
+import com.tiptech.tipqadatamodel.domain.LabelNcDfct;
 import com.tiptech.tipqadatamodel.domain.LabelRiInsp;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
@@ -12,6 +14,8 @@ public class SaveLabelDataResponseDTO extends BaseDTO {
     private LabelIpInsp labelIpInsp;
     private LabelRiInsp labelRiInsp;
     private List<LabelCheckOutToolNum> labelCheckOutToolNumList;
+    private LabelGtCal labelGtCal;
+    private LabelNcDfct labelNcDfct;
 
     public LabelIpInsp getLabelIpInsp() {
         return labelIpInsp;
@@ -43,5 +47,21 @@ public class SaveLabelDataResponseDTO extends BaseDTO {
 
     public void setLabelCheckOutToolNumList(List<LabelCheckOutToolNum> labelCheckOutToolNumList) {
         this.labelCheckOutToolNumList = labelCheckOutToolNumList;
+    }
+
+    public LabelGtCal getLabelGtCal() {
+        return labelGtCal;
+    }
+
+    public void setLabelGtCal(LabelGtCal labelGtCal) {
+        this.labelGtCal = labelGtCal;
+    }
+
+    public LabelNcDfct getLabelNcDfct() {
+        return labelNcDfct;
+    }
+
+    public void setLabelNcDfct(LabelNcDfct labelNcDfct) {
+        this.labelNcDfct = labelNcDfct;
     }
 }

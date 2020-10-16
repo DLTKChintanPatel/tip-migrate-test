@@ -9962,3 +9962,5 @@ RI_INSP_LABEL_RECORD_SAVED = RI Inspection label record is saved.
 SUPPRESS_SSO_AUTHENTICATION_FOR_OVER_THE_SHOULDER_APPROVALS=Suppress SSO Authentication for Over The Shoulder Approvals
 RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS = Risk Assessment cannot be completed as no Task Plan exists
 RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE = Risk Assessment cannot be completed  as one or more Task Plan items have not been marked as complete.
+GT_CAL_LABEL_RECORD_SAVED = GT Calibration label record is saved.
+NC_DFCT_LABEL_RECORD_SAVED = NC Defect Label record is saved.

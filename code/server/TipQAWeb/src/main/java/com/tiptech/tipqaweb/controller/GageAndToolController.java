@@ -1,4 +1,4 @@
-// LINT_TAG A8FD9E953289403C2F6ACA63EAAE1C2FA7E732CA6E1B705AC668AED51A99944C
+// LINT_TAG E78D79BE457223A567899DE700A394E2F42EB2162CB92E487DAB682EE77BBBD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCalCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
@@ -1476,6 +1477,32 @@ public class GageAndToolController {
             response = new GtMasterResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/downloadGtCalCSV", method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadGtCalCSV(@ModelAttribute("data") byte[] data) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            GtCalCSVGenerateRequestDTO request = new ObjectMapper().readValue(data, GtCalCSVGenerateRequestDTO.class);
+            String fileName = System.getProperty("user.home") + "/gt_cal.csv";
+            ReportResponseDTO attachment = gageAndToolService.generateGtCalCsv(fileName, request);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = attachment.getFilename();
+            headers.setContentDispositionFormData("attachment", filename);
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 83A384824478C55805E053A9CC199132C515DA5BFF8FA227CE214BA44069A5D0
+// LINT_TAG 295686835CA895DB9B217471EA176E47D373A3B921759CC342B1BBDB34028823
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -9,6 +9,8 @@ public class SaveLabelDataRequestDTO extends BaseRequestDTO {
     private IPInspectResultCSVGenerateRequestDTO ipInspectCSVData;
     private RiResultCSVGenerateRequestDTO riResultCSVData;
     private GtTransactionOutCvsDTO gtTransactionCSVData;
+    private GtCalCSVGenerateRequestDTO gtCalCSVData;
+    private NcDfctCSVGenerateRequestDTO ncDfctCSVData;
 
     public IPInspectResultCSVGenerateRequestDTO getIpInspectCSVData() {
         return ipInspectCSVData;
@@ -32,5 +34,21 @@ public class SaveLabelDataRequestDTO extends BaseRequestDTO {
 
     public void setGtTransactionCSVData(GtTransactionOutCvsDTO gtTransactionCSVData) {
         this.gtTransactionCSVData = gtTransactionCSVData;
+    }
+
+    public GtCalCSVGenerateRequestDTO getGtCalCSVData() {
+        return gtCalCSVData;
+    }
+
+    public void setGtCalCSVData(GtCalCSVGenerateRequestDTO gtCalCSVData) {
+        this.gtCalCSVData = gtCalCSVData;
+    }
+
+    public NcDfctCSVGenerateRequestDTO getNcDfctCSVData() {
+        return ncDfctCSVData;
+    }
+
+    public void setNcDfctCSVData(NcDfctCSVGenerateRequestDTO ncDfctCSVData) {
+        this.ncDfctCSVData = ncDfctCSVData;
     }
 }
