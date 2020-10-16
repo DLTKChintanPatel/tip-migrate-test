@@ -1,4 +1,4 @@
-// LINT_TAG 10CB8993288A0F92A64D7575DB3DFC8F91EBD02E8B6048289763D3DB871747BA
+// LINT_TAG 7DD298857A6BB9C7FD0FBB5617BFCD03EF9A2F6831A040E0159BDCA521B8EE5
 'use strict';
 
 class LetterDistributionListService {
@@ -45,7 +45,7 @@ class LetterDistributionListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'supplierType',
+                "dataField": 'supplierTypeDesc',
                 "caption":   lang.SUPPLIER_TYPE
             },
             {
