@@ -1,4 +1,4 @@
-// LINT_TAG B8521CC53EF80ADA8D393DFEBF0E4F83108750ADFAC9A47260FEF24A034EB18F
+// LINT_TAG 477A8D23222EB67AC6AF9353FD55CAC769FC063D48DC20C03E8E29231146544
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -26,6 +26,8 @@ class documentManagementController extends ComponentController {
         }
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
         this.currentState = $state.current.name;
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

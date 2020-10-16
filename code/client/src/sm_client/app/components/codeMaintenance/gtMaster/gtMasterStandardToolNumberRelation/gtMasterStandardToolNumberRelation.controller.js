@@ -1,4 +1,4 @@
-// LINT_TAG 1025B9FE7CF6B825E4C2F586FCEA62E6FCC5E9D84F4AB909F12536A19C9BC9F3
+// LINT_TAG 5DE6931332F13579076F5B712753D7835244042C4CFA5364DF36B1FEEB255D51
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -876,7 +876,10 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 case "tip:download":
                     doLogout = false;
                     break;
-                case "unloadHandler":
+                case "unloadHandler": {
+                    super.cleanup("unloadHandler");
+                    break;
+                }
                 case "tip:logout":
                     $log.info("unloadHandler");
                     super.cleanup();

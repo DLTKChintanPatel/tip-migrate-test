@@ -1,4 +1,4 @@
-// LINT_TAG 950E78FF3547A0C9736A1F6E7EA45C6E8D40A86E5633F100CFAFE0270E5E4A45
+// LINT_TAG 254DBF0A333D0047E4E75197C067B1541EA87E5EDFD38ADF0571D6E1E1F37822
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -298,6 +298,7 @@ class AmTypeCATypeRelationController extends AmTypeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

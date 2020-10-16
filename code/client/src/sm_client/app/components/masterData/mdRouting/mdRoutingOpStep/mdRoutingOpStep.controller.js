@@ -1,4 +1,4 @@
-// LINT_TAG 5EF89452A37CB518433B9CC4EEFBD8378E6DF5E3D72D75A7CFDB9ED299E68492
+// LINT_TAG F029A5736EF5EB457568202A1DA1A697122FE6DA768AF6E5CD999DC7F7243CCE
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -1079,7 +1079,10 @@ class mdRoutingOpStepController extends mdRoutingController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

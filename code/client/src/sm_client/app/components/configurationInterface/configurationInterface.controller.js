@@ -1,4 +1,4 @@
-// LINT_TAG 12AE74BAF3078EFA2E7971649CA4FD237AB27B993AAED22859E2DB136EE1BDA9
+// LINT_TAG 8B62F46142D73088E53127CED2B08E11893F6B5A5B3DFDB9AD7C985B28D845EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -195,8 +195,11 @@ class configurationInterfaceController extends ComponentController {
                 doLogout = false;
 
                 break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             default:
-                super.cleanup();
                 break;
         }
         return doLogout;

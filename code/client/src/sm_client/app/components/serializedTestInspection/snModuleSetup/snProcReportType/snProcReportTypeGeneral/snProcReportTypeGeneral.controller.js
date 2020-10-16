@@ -1,4 +1,4 @@
-// LINT_TAG E088C5440607E4DC82A39038F6F9001020D2F58AFDF93A4F3842618B5C109423
+// LINT_TAG 2C953ECF7B1DD489786232A22166C161E8BB3E1EECFE4D331188D25E31DA3D68
 'use strict';
 import $log from 'hlog';
 import SnProcReportTypeController from '../snProcReportType.controller';
@@ -14,7 +14,7 @@ class SnProcReportTypeGeneralController extends SnProcReportTypeController {
         this.snProcReportTypeGeneralService = snProcReportTypeGeneralService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         var self = this;
 
@@ -32,11 +32,9 @@ class SnProcReportTypeGeneralController extends SnProcReportTypeController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-
     }
 
     cleanup ( eventType, event ) {
@@ -46,13 +44,12 @@ class SnProcReportTypeGeneralController extends SnProcReportTypeController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.selectedListRow){
+                if (this.domain.selectedListRow) {
                     if (this.domain.dataChanged && ( super.getGoingToState().includes("snprocreporttypelist") || !super.getGoingToState().includes("snprocreporttype")) ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#snProcReportTypeGeneralWarningModal' ).modal( 'show' );
-                    }
-                    else if(this.domain.dataChanged && !this.domain.selectedListRow.snRptTypeOrder){
+                    } else if (this.domain.dataChanged && !this.domain.selectedListRow.snRptTypeOrder) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].PLEASE_ENTER_A_DISAPLAY_ORDER;
                         angular.element( '#snProcReportTypeGeneralWarningModal' ).modal( 'show' );
@@ -65,14 +62,15 @@ class SnProcReportTypeGeneralController extends SnProcReportTypeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
         return doLogout;
-     }
-  
+    }
 }
 
 export default SnProcReportTypeGeneralController;

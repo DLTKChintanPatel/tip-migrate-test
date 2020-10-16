@@ -1,4 +1,4 @@
-// LINT_TAG 26CDCE8DFE8154AF1DD75819B418EF770DA31D49DE25361495CD95621EC432D2
+// LINT_TAG 2E59B68C75C58415B041E97F9A35AF11C0C020F8F7AD59EA6724168BEA430B2E
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -784,6 +784,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     goToMfgSpecificCriteria() {
         this.scope.$broadcast('GO_TO_MFG_SPECIFIC_INSTRUCTION');
+    }
+
+    disableSpecificInstructionFunc() {
+        return !this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep") || this.objectIsEmpty(this.domain.currentSelectedRoutingOperationStep);
     }
 }
 

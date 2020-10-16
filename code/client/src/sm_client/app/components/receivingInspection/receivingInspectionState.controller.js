@@ -1,4 +1,4 @@
-// LINT_TAG 5B7AC907717C583C0D59D43E57A1B87D7C9494289C7C579D22410AFE4D7B7742
+// LINT_TAG D3913DC8AF9E8266ED2FEC0D667DFE5BBC2582D13D278B1869581F9E5565DB1F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -521,9 +521,16 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.skipUsingSourceInspection = false;
         this.skipUsingCertifiedSupPart = false;
         this.sourceInspectionUsed = null;
+
+        let serialList = angular.copy(this.domain.modifiedRiIdentRec.transactList);
+        serialList.forEach(item => {
+            item.dateTransact = this.dateToFrmtDate(item.dateTransact);
+            item.shelfLifeExpire = this.dateToFrmtDate(item.shelfLifeExpire);
+        });
+
         let params = {
             ...this.domain.initiationData,
-            "serialList":            this.domain.modifiedRiIdentRec.transactList,
+            "serialList":            serialList,
             "initialize":            true,
             "businessUnit":          this.domain.modifiedRiIdentRec.riRecord.businessUnit,
             "risn":                  this.domain.modifiedRiIdentRec.riRecord.risn,

@@ -1,4 +1,4 @@
-// LINT_TAG 40DCC0FD52DE65C69DC94577301145E234AFF554F5B5734B7EDFD0ACA238E50B
+// LINT_TAG C32F0A7E39D69E5DCCCBDBE8824FC6B2C73201A1AB13997B0031B1DB6DB4FD14
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -444,6 +444,8 @@ class ItemMasterControl extends ItemMasterController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;
@@ -467,7 +469,7 @@ class ItemMasterControl extends ItemMasterController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        
+
         editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
             "value":    'vm.reasonForHold',
@@ -481,7 +483,7 @@ class ItemMasterControl extends ItemMasterController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        
+
         editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
             "value":    'vm.reasonForHoldAudit',

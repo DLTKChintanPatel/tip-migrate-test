@@ -1,4 +1,4 @@
-// LINT_TAG 25A815CBB751A28BEBE7F6ADADAABFB5BB31F7FE8AE5C0444817A3F7C01B48DC
+// LINT_TAG C87913D9BBC194AB30CFD01B24124D2FFCDF383AE3003FF2F9D0D8B788D10D97
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -313,6 +313,8 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

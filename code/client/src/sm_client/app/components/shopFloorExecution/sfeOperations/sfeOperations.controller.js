@@ -1,4 +1,4 @@
-// LINT_TAG 5C76B778F8ACE42BE8E57415408FBA3FDD0FFE5E65F2DD5FCB99F30ABF8E68EA
+// LINT_TAG 294908DE808262E676E0CC054A4F90A6DF4D8100BB42054011E907D55427F8AF
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -57,6 +57,8 @@ class SfeListController extends ShopFloorExecutionController {
         //this.loadOperationsList();
         this.hideSideBar();
         this.domain.fullScreenDisable = true;
+
+        super.activate();
     }
 
     // loadOperationsList(){

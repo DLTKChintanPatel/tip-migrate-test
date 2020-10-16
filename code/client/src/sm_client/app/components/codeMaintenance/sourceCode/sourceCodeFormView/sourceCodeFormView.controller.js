@@ -1,4 +1,4 @@
-// LINT_TAG 96EC4BB87667D15CEB1DFBFF6223544EC813D0E0DC94CABE0F4CB0CB49AFBF1F
+// LINT_TAG 11456B083EA21C5F0D9377AD2F202F7596BD5E662BC3D7E3C6FA79DB8F1EAF86
 'use strict';
 import $log from 'hlog';
 import SourceCodeController from '../sourceCode.controller';
@@ -126,6 +126,8 @@ class SourceCodeFormViewController extends SourceCodeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

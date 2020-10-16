@@ -1,4 +1,4 @@
-// LINT_TAG 5964B0262569232B93BB8F8F18C2B0833E098EDC13A4EE2E2DA9FA765428CB90
+// LINT_TAG E5FCFC3D8FB32ECF896BD1136D0166BD0BF05CB4219BEB97C25463719E392B3B
 'use strict';
 import $log from 'hlog';
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';
@@ -176,8 +176,11 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
                 doLogout = false;
 
                 break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             default:
-                super.cleanup();
                 break;
         }
         return doLogout;

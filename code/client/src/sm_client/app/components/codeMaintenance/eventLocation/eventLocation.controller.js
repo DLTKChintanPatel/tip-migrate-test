@@ -1,4 +1,4 @@
-// LINT_TAG E90171932F2390F64264200AA5D266DE7910A7CE4FF05D40B8073F3E13542E04
+// LINT_TAG B283E599E871F65DB4B7861347757BAA56E394B2A20DE84A43D46DEB06CAB197
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -215,7 +215,10 @@ class EventLocationController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

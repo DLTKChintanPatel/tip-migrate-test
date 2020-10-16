@@ -1,4 +1,4 @@
-// LINT_TAG F1E3EA88500F17CFDF7380CBB3C8559967456485536D40B535AADD7D842A27F5
+// LINT_TAG 7F006858F6E01FBE010ADF75425FB8D0CCCACB6B1D794DF49BCEADD99F9164A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -29,6 +29,7 @@ class TraceableElementTransactionsController extends ComponentController {
         if ( self.domain.isShopFloorTransaction) {
             showFirstPane("ShopFloorSplitter");
         }
+        super.activate();
     }
 
     // activate () {

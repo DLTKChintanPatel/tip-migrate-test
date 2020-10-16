@@ -1,4 +1,4 @@
-// LINT_TAG 79ED8949AD9259B24D61CB7992D9F20CEA55FA4625CA701D149A02E62A79E448
+// LINT_TAG A15B57EB7E871A0968425C19382764C9F107CB55B85013F474EDCACD1479ED82
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -50,6 +50,8 @@ class AuditProcessController extends ComponentController {
         this.setPwadmin(self);
 
         $log.info("this.$state: ", this.$state);
+
+        super.activate();
     }
 
     drilldownAssignedTo() {

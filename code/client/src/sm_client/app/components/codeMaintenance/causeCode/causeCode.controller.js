@@ -1,4 +1,4 @@
-// LINT_TAG 19179E914F4B674208D885DC9960643A0C19A851CC7090DAB43EE7B4E2F958F6
+// LINT_TAG E708190EB6A62540CFFAFEE462FC84C3CA60A90FBD93D3AC901B5EC78BAD979
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -27,6 +27,8 @@ class CauseCodeController extends CodeMaintenanceController {
         }
         this.isDELTEKMrp = false;
         this.getMrpTypeListoforCurrentBU();
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6F3D419C73AFD7793ACD8B21BBC9A64582601FF1D444621CBE8E3AD0D6BDBF8
+// LINT_TAG D31BFA782CE25CDFF4A3D6A363C1425E3FB53BBEAB68DB6AB7381B023461571C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -44,6 +44,8 @@ class CaProcessReportTypeController extends ComponentController {
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
         };
+
+        super.activate();
     }
 
     setIsReadOnlyValue() {

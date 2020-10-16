@@ -1,4 +1,4 @@
-// LINT_TAG D8315EA9F9E9CE71E837FFD0CD614D8066B8BD7F6E1C96579C21FD3F0530B4C9
+// LINT_TAG 2D67A5F5A31FAEA805E996B85A5F257D04969E38A8948D7EBB9BF18A87D50DDC
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -58,6 +58,7 @@ class dmProcessController extends ComponentController {
         this.domain.userHasViewAccessDmType = this.getUserHasViewAccess(this);
         this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
 
+        super.activate();
         let self = this;
         //sets warning message
 
@@ -1847,7 +1848,7 @@ class dmProcessController extends ComponentController {
                             $('<div>')
                                 .appendTo(cellElement)
                                 .dxTextBox({
-                                    "value": options.data.loginId,
+                                    "value":     options.data.loginId,
                                     "inputAttr": {
                                         'style': "text-transform: lowercase"
                                     },
@@ -2036,7 +2037,6 @@ class dmProcessController extends ComponentController {
             let dataGrid = getGridInstance(this.dmSubscriptionGridContainer);
             dataGrid.selectRowsByIndexes(this.subIndex);
         }
-
     }
 
     saveSubRelationChanges(del) {

@@ -1,10 +1,10 @@
-// LINT_TAG 96ADB868DDEB31A8353A1058D58D6058F7A27579B083B66002FB18F88D925AE7
+// LINT_TAG F87707D8B49A4F7160F8319771010E5C4CFB77F7B6002F6C4A25368D3F01F36C
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
 
 class ncTypeSetupVoidRevReassignController extends ncTypeSetupController {
-    constructor(ncTypeSetupVoidRevReassignService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+    constructor(ncTypeSetupVoidRevReassignService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
         super('ncTypeSetupVoidRevReassign', dataService, nctypesetupdomain, ncTypeSetupVoidRevReassignService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -16,7 +16,7 @@ class ncTypeSetupVoidRevReassignController extends ncTypeSetupController {
         this.manageScreenAccess();
 
         let self = this;
-        
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -34,9 +34,9 @@ class ncTypeSetupVoidRevReassignController extends ncTypeSetupController {
         } );
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isNcTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isNcTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }
@@ -60,6 +60,8 @@ class ncTypeSetupVoidRevReassignController extends ncTypeSetupController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

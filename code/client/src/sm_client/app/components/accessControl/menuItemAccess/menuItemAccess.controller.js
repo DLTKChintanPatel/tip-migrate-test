@@ -1,4 +1,4 @@
-// LINT_TAG 2D91CDED6EAC0944B6276BE03A8E2B7BCBB1D67EF0DAACA4F2DDD4E609C363F2
+// LINT_TAG 7948EE029B3011D1FA43CAAABE77A78CAC4415A58753CF0813BFA9DDF5083B72
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -215,7 +215,10 @@ class MenuItemAccessController extends ComponentController {
                 $log.info("goingtostate=", super.getGoingToState());
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 // this.unlockDocument(true);

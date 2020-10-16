@@ -1,4 +1,4 @@
-// LINT_TAG 6690FDA35E3CB356897ADC76A92A1254D53E328C59C6771651EE1DC1E25A49B8
+// LINT_TAG 43D79DC8A8C8776F12423EC9FF120B528C22489197408F20992217BB7E0437D2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -56,6 +56,8 @@ class RiMaintenanceController extends ComponentController {
         } else {
             this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
+
+        super.activate();
     }
 
     riSetupData() {
@@ -130,7 +132,10 @@ class RiMaintenanceController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

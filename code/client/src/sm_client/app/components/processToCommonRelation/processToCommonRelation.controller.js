@@ -1,3 +1,4 @@
+// LINT_TAG 528299B8CFCD6AE78A331D2DFC74F54F8A938494700195D5918964F8B57AC9F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -20,6 +21,8 @@ class ProcessToCommonRelation extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        super.activate();
     }
 
     setRecord ( record, scope ) {

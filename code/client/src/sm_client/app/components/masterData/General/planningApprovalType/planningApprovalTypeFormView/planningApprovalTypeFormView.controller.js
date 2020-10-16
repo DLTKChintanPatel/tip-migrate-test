@@ -1,4 +1,4 @@
-// LINT_TAG 2FDE2C59A6D291566D18777D16060662215D1AA7E236EB64CEC379EEDB7BDDED
+// LINT_TAG E4CF976A13725E08523ABC2D2383ABB45F06618768DD2477C873EE15F9B9B564
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -780,6 +780,8 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

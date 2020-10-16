@@ -1,4 +1,4 @@
-// LINT_TAG F08478AD94A504C46611F07D48BA60C4ACCA0FA0463D1A31BD8AFA1F3BF23AB6
+// LINT_TAG 37401CFA50CF4F4AD5432B39CD317E5E92A085274BDB77A0B1E9D69B0C17D425
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3228,6 +3228,8 @@ class ncDiscrepancyController extends NonconformanceController {
             for ( let i = 0; i < this.serialAssignGridData.length ; i++ ) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
             }
+
+            quantity = this.roundDecimal(quantity);
             this.ncLineItem.lineQty = quantity;
             this.ncLineItem.defectQty = quantity;
             // this.updateViews();
@@ -3459,6 +3461,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                     break;
                 case "unloadHandler":
+                    super.cleanup("unloadHandler");
+                    break;
                 case "tip:logout":
                     //this.validateNclinesData( () => {
                     super.cleanup();

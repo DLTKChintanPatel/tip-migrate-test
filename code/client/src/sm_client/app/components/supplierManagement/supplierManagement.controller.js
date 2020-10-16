@@ -1,4 +1,4 @@
-// LINT_TAG C35007ECB30C63EE5FEAB72AEAB4BE0B4C2C13A501852D8636E930CD1FBFC1DA
+// LINT_TAG AB90C326B914A38573D9A0F32C5F5683A19DA9D1449F57807FA4AF14820CC6D8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -14,6 +14,7 @@ class SupplierManagementController extends ComponentController {
         }
         this.userData = this.dataService.getUser().getUserData();
         let self = this;
+        super.activate();
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });

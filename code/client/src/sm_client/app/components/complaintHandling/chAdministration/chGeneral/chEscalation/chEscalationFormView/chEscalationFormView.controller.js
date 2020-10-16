@@ -1,11 +1,11 @@
-// LINT_TAG DE68765F385F958B879CD23458BF0500BE7F737E0512148808F1A0EAA43831FC
+// LINT_TAG 15CD0481CEC6A46F4D9EDC9EE1CCF23B286AF8C55BC452DF7C2920E14799941F
 'use strict';
 import $log from 'hlog';
-import ChEscalationController from '../chEscalation.controller'
+import ChEscalationController from '../chEscalation.controller';
 
 class ChEscalationFormViewController extends ChEscalationController {
     constructor(chEscalationFormViewService, dataService, $state, chEscalationDomain, $stateParams, $q, $scope, $location, $timeout, chEscalationService, messageDialogBoxService) {
-        super("chEscalationFormView", chEscalationService, dataService, $state, chEscalationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chEscalationFormView", chEscalationService, dataService, $state, chEscalationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.chEscalationFormViewService = chEscalationFormViewService;
@@ -16,7 +16,7 @@ class ChEscalationFormViewController extends ChEscalationController {
         $scope.$on('CH_ESCALATION_RECORD_CHANGED', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
         });
-        
+
         $scope.$on('SAVE_CH_ESCALATION_CHANGES', (event) => {
             this.saveData();
         });
@@ -28,36 +28,36 @@ class ChEscalationFormViewController extends ChEscalationController {
         }, 0);
     }
 
-    saveData(){
+    saveData() {
         this.record.nextEscDate = this.record.nextEscDateObject.toLocaleDateString();
         let params = {
-            escalation: {
+            "escalation": {
                 ...this.record
             },
-            businessUnit: this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.chEscalationFormViewService.chEscalationUpdate(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.escalation){
+            } else if (data.escalation) {
                 this.domain.currentSelectedRecord = data.escalation;
                 this.domain.currentSelectedRecord.nextEscDateObject = this.domain.currentSelectedRecord.nextEscDate ? new Date(this.domain.currentSelectedRecord.nextEscDate) : null;
                 let index = this.domain.originalGridData.findIndex(item => item.chsn == this.domain.currentSelectedRecord.chsn);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 }
 
                 index = this.domain.originalGridDataResults.findIndex(item => item.chsn == this.domain.currentSelectedRecord.chsn);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 }
                 this.domain.createMapSource();
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
+        });
     }
 
     cleanup ( eventType, event ) {
@@ -67,7 +67,7 @@ class ChEscalationFormViewController extends ChEscalationController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                 if (this.domain.recordEdited) {
+                if (this.domain.recordEdited) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -79,6 +79,8 @@ class ChEscalationFormViewController extends ChEscalationController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

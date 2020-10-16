@@ -1,4 +1,4 @@
-// LINT_TAG FAF28C48FA5D3DBBA153A7BC6C05A3979EBE987BFA77E9EAD61FFA5CE34712F6
+// LINT_TAG F8917B8E3DD47AE78B35FD09E61B6F916B0A372A20C68228703EDA3D88803232
 'use strict';
 import DmHeaderPageController from '../dmHeaderPage.controller';
 import $log from 'hlog';
@@ -69,6 +69,10 @@ class DmHeaderPageBodyController extends DmHeaderPageController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 doLogout = false;
+                break;
+            }
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
                 break;
             }
         }

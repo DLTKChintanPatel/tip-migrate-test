@@ -1,4 +1,4 @@
-// LINT_TAG 83E5610DA5CA9EFA90FE1FD367C581EA148FA13F43DDF09B3559A7E50A00E5C4
+// LINT_TAG 8EEC98E5488CB07FA676523F1E83382976AA82CC8FA51269B6B6F632F315953B
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -75,6 +75,8 @@ class gtTypeEscalationController extends gtTypeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

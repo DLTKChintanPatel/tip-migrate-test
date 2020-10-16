@@ -1,4 +1,4 @@
-// LINT_TAG 850DD9485581BEF651D72EC191943F2ECC0EE68A9305AC72C735622917FBE729
+// LINT_TAG D82A75B6C4D241A6C233FB02A80A9F6CBD23CD8FBCB10DA4D6F5D2B27CD9BA47
 'use strict';
 import $log from 'hlog';
 import InventoryStatusController from '../inventoryStatus.controller';
@@ -172,8 +172,11 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                     super.cleanup();
                 }
                 break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             default:
-                super.cleanup();
                 break;
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG D8B050F4A2E40EFF90B8AAB10519AFD01E7761C4CA3C0A94C20F546E5B474577
+// LINT_TAG 3A2DA810126B287AD15525EE683760E94F05AEA478706C441F0D9E4CB02C8E9D
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -3205,6 +3205,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     }
                     break;
                 case "unloadHandler":
+                    super.cleanup("unloadHandler");
+                    break;
                 case "tip:logout":
                     //this.validateChProductComplaintData( () => {
                     super.cleanup();

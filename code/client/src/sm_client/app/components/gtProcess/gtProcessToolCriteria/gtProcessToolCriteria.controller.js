@@ -1,4 +1,4 @@
-// LINT_TAG C070B4A6A9AC22FE2C398F3770D2E2CFD2D2B74E7EA9F229A6CE40FE6179E6C2
+// LINT_TAG 8EC60F7D00F06E09A20EDB2F206B223EC0F5F071968DC17FC99C12790ABBEF9D
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1510,6 +1510,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 break;
             }
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {

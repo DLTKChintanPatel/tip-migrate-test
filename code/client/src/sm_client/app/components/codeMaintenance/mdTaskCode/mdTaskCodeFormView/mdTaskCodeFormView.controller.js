@@ -1,4 +1,4 @@
-// LINT_TAG D525C7C1CB9E0F633AE77649DC707412D5EDA1AEEC345FA48C3FB5E6CE1FEBA0
+// LINT_TAG 324B83E2FC3842B357319F00F6E0EA73D6F855D24524CAEC96F7035A735DF92A
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -39,15 +39,15 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
 
     setAttachmentConfig() {
         this.mdTaskCodeAttachSettings = {
-            "isViewOnly": this.domain.isScreenReadOnly,
-            "moduleType": this.domain.fromModule,
+            "isViewOnly":          this.domain.isScreenReadOnly,
+            "moduleType":          this.domain.fromModule,
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": true,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  true,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         this.mdTaskCodeAttachSettings.attachmentGrp = this.record.attachGrpTaskPlan;
         this.setupAttachBars(this.mdTaskCodeAttachSettings);
@@ -55,12 +55,12 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
 
     getNewTaskCodeRecord() {
         return {
-            "businessUnit": this.userData.businessUnit,
-            "appliesToDM": this.domain.fromModule == 'DM' ? 'T' : 'F',
-            "taskPlanCompletion": "P",
-            "revisedBy": this.userData.loginId,
-            "appliesToAPQ": this.domain.fromModule == 'APQ' ? 'T' : 'F',
-            "header": 'F',
+            "businessUnit":          this.userData.businessUnit,
+            "appliesToDM":           this.domain.fromModule == 'DM' ? 'T' : 'F',
+            "taskPlanCompletion":    "P",
+            "revisedBy":             this.userData.loginId,
+            "appliesToAPQ":          this.domain.fromModule == 'APQ' ? 'T' : 'F',
+            "header":                'F',
             "riskAssesmentRequired": 'F'
             // whoModified: this.userData.loginId,
             // dateModifiedValue: have to add
@@ -101,17 +101,17 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
         let params = {
             "gtaskCode": {
                 ...this.record,
-                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus,
-                "appliesToDM": this.record.appliesToDM == true ? 'T' : 'F',
-                "appliesToAPQ": this.record.appliesToAPQ == true ? 'T' : 'F',
-                "header": this.record.header == true ? 'T' : 'F',
+                "rstatus":               this.domain.newRecord ? 'A' : this.record.rstatus,
+                "appliesToDM":           this.record.appliesToDM == true ? 'T' : 'F',
+                "appliesToAPQ":          this.record.appliesToAPQ == true ? 'T' : 'F',
+                "header":                this.record.header == true ? 'T' : 'F',
                 "riskAssesmentRequired": this.record.riskAssesmentRequired == true ? 'T' : 'F',
-                "taskPlanCompletion":  this.record.taskPlanCompletion,
+                "taskPlanCompletion":    this.record.taskPlanCompletion,
             },
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit":    this.userData.businessUnit,
             "taskPlanUpdated": this.prevMemoText == this.memoText ? false : true,
-            "taskPlanText": this.memoText,
-            "isNew": this.domain.newRecord
+            "taskPlanText":    this.memoText,
+            "isNew":           this.domain.newRecord
         };
 
         this.mdTaskCodeService.updateSaveMdTaskCode(params).then(data => {
@@ -158,7 +158,10 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;
@@ -171,9 +174,9 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
         this.memoTextEdited = false;
         if (this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0) {
             let params = {
-                "rStatus": "A",
-                "mtsn": this.record.taskPlanMtsn,
-                "moduleType": "G",
+                "rStatus":      "A",
+                "mtsn":         this.record.taskPlanMtsn,
+                "moduleType":   "G",
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getMemo(params)
@@ -218,7 +221,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
         };
         editorConfig.readOnly = 'vm.isMemoReadOnly()';
         editorConfig.bindingOptions = {
-            "value": 'vm.memoText',
+            "value":    'vm.memoText',
             "readOnly": 'vm.isMemoReadOnly()',
             "disabled": 'false'
         };

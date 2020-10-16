@@ -1,4 +1,4 @@
-// LINT_TAG 591DB00E41A91C1AF5D00967BDE631DCAD61FA63B3181C3C7A6F15DC094F94E2
+// LINT_TAG C794358263E478C277822F2D0662580B833B61875F0DF8F703E450E25539E396
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -163,6 +163,8 @@ class AllocationStatusFormViewController extends AllocationStatusController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

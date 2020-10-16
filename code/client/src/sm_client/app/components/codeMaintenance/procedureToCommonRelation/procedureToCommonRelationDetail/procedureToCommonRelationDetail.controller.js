@@ -1,4 +1,4 @@
-// LINT_TAG E9D832944E590995C2FE2FD525628F23170134F7E98E67DAE0093E822A47445
+// LINT_TAG 66A143DB1D3B8F53FBA3C366391A0391BFB8A20AC27FA89DFB00D152613D68E0
 'use strict';
 import $log from 'hlog';
 import ProcedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -975,6 +975,8 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

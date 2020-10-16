@@ -1,3 +1,4 @@
+// LINT_TAG BBA3B2580C07024502FDA1A8FD6C283F1264CDC82319FAB203F8026B374175B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -20,6 +21,8 @@ class PartGroupToCommonRelation extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        super.activate();
     }
 
     setRecord ( record, scope ) {

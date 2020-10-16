@@ -1,4 +1,4 @@
-// LINT_TAG EAA03AEF99890FC5741BDEDEA72E40C95DA58B0454589B6D38757D17E04AF21D
+// LINT_TAG 858C7F414D8168ACADB26890F16EC3154EA4F496599185E41F46B144E6FCD0B9
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -243,7 +243,10 @@ class AuditIdentificationController extends AuditProcessController {
                     doLogout = false;
                 }
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 this.unlockAudit(true);

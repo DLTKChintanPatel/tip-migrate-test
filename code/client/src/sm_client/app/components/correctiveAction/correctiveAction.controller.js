@@ -1,4 +1,4 @@
-// LINT_TAG 4E664F04AB0E9490C8BC7A3B655C87EB16AD0D034C26D89FB772882D05B3FC68
+// LINT_TAG 3AFFA1436C528BB455AD16B8A05A6903FC3D3E21A3807BDE2E5DC787BEA67302
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -53,6 +53,8 @@ class CorrectiveActionController extends ComponentController {
         this.domain.pwadminLoaded = this.getPwadmin();
         this.domain.userHasViewAccessCaType = this.getUserHasViewAccess(this);
         this.setReassignButton();
+
+        super.activate();
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );

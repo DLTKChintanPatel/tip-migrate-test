@@ -1,4 +1,4 @@
-// LINT_TAG E9109BB1C512197223991848155C2E80D2F27E107F0790799D5C9A0CD2E26218
+// LINT_TAG D00D1E1A731F2E006DF6C838FECC8BD37EEAA608D11B951D546E76CED7D4D36B
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -33,6 +33,8 @@ class TraceableBOMUpperListController extends TraceableBOMController {
             "store":    this.domain.traceableBOMUpperListGridData.slice(),
             "paginate": false
         });
+
+        super.activate();
 
         // $('#ulCommentsMemo').attr('contenteditable', this.domain.newRecord);
 

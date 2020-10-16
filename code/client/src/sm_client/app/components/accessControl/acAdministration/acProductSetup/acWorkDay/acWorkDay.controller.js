@@ -1,4 +1,4 @@
-// LINT_TAG FE7A39248668F24F227AAB367D62D6CC12ACC0A0AC4B2122B6F1DE82FB14B5A4
+// LINT_TAG E7348CF6A1AECF4ECEF3B8046DA12ABBAD1B33D9B127B8635AED7B3A706A9CF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -22,6 +22,8 @@ class AcWorkDayController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        super.activate();
 
         this.domain.viewOnly = this.userData.menuAccessMap.ACfrmGWorkDays332.accessType == 'E' ? false : true;
 

@@ -1,4 +1,4 @@
-// LINT_TAG ABD77C3F3871A2397DFF28D790A0D74BA6F0FDE027ED191E259377C8AB8E7DB7
+// LINT_TAG C2E20D8D5CC3DE97A114ED8469B8FE40BF736F16AE4F165C5C7018C9776E6B4C
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -55,6 +55,8 @@ class TmPersonnelMasterController extends ComponentController {
         });
 
         this.getDepartmentList();
+
+        super.activate();
     }
 
     triggerSave() {

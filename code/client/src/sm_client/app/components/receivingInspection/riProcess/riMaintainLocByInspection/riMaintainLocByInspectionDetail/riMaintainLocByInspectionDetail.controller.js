@@ -1,4 +1,4 @@
-// LINT_TAG 2D05DDBB4760FE2F207001F8194E6241B3B74CDCFEEC187ED52D74BD57FED35F
+// LINT_TAG AF663496A58948D12D2D30C0972668638E34FB5D5A2A7A5C6D5A315F483EEEB4
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -138,6 +138,8 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 super.cleanup();

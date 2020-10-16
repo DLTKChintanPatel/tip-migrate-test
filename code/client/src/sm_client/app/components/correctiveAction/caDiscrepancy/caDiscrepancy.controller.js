@@ -1,4 +1,4 @@
-// LINT_TAG D989E39AB473E0787994B90B1DC2511A88F1AD54C120521C5DE35ACDCA93FBBC
+// LINT_TAG FEEB7AAEFC7BC48D197EC9AD53981D08032C6D3D6ED3B163DD90920AE100160F
 
 'use strict';
 import $log from 'hlog';
@@ -2179,6 +2179,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 }
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 if ( this.caRecord && this.caRecord.casn > 0 ) {

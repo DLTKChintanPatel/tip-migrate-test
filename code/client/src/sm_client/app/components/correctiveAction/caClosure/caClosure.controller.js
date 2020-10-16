@@ -1,4 +1,4 @@
-// LINT_TAG C60474E4E97B73FC6F9345B6B72CF6FF4BB65DFE37F532551F629056196C24B0
+// LINT_TAG D0FE03D9B5586ADD29354A884B6B2196F4CC18579B40DC73117E1EF4B1A93217
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -86,6 +86,10 @@ class CaClosureController extends CorrectiveActionController {
                 self.process();
             }
         } );
+
+        $scope.$on('CA_REASSIGNED', function () {
+            self.$state.go(self.stateName, {}, { "reload": self.stateName });
+        });
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CAClosureParentId", displayAdminPane);
@@ -1320,6 +1324,8 @@ class CaClosureController extends CorrectiveActionController {
                 }
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 super.cleanup();
                 if ( this.caRecord && this.caRecord.casn > 0 ) {

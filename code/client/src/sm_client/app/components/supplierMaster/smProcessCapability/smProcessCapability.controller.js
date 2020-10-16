@@ -1,4 +1,4 @@
-// LINT_TAG 57E245BF074BBB0A98D45C1FE8C746CFD2F6E7C782D1A534C987BB4606F44587
+// LINT_TAG F302A21BB94CE73238A4AF3FCB8FE00966948E963F4EB7B6FA77AC0ED2697E37
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -588,7 +588,10 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 $log.info("goingtostate=", super.getGoingToState());
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 doLogout = false;

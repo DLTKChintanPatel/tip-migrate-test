@@ -1,4 +1,4 @@
-// LINT_TAG 4E4B7DD2CAB454FE7D86CD378A7045DA98561E30584CADE03D42C6C06375CD76
+// LINT_TAG 670EB650F6C88BBBA2E64A279A1331FDB8245A4F737602C7A118617E433DD60C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -21,6 +21,7 @@ class SpcPastResultsController extends ComponentController {
         if (!this.dataService.getCaReturning() && !this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcpastresults")) {
             this.domain.clear();
         }
+        super.activate();
 
         setTimeout(() => {
             this.dataService.setCaReturning(false);

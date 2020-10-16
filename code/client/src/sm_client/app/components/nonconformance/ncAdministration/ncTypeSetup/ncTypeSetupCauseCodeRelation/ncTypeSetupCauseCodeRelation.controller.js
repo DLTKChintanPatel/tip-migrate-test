@@ -1,4 +1,4 @@
-// LINT_TAG 13B10DBEE9FC4E12D52AD3864DF3D8B12EB0A36EDDC58C955527A572689E93F3
+// LINT_TAG B1FC39B5E66C3A29D5286F99543AF1F915E83D79D64E24758114C7C9CEC3E225
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import { openCauseCodeFindForm } from '../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
 
 class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
-    constructor(ncTypeSetupCauseCodeRelationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile){
+    constructor(ncTypeSetupCauseCodeRelationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile) {
         super('ncTypeSetupCauseCodeRelation', dataService, nctypesetupdomain, ncTypeSetupCauseCodeRelationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -54,12 +54,11 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
             self.isGridDataModified = false;
             self.loadGridData();
         } );
-        
 
         this.loadGridData();
     }
 
-    loadGridData(){
+    loadGridData() {
         let self = this;
         this.dataLoading = true;
         this.manageScreenAccess();
@@ -70,39 +69,38 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
         }, 300 );
         if ( this.vari ) {
             this.ncTypeCauseCodeRelationListGridConfig = this.causeCodeToNcTypeGetGridConfig( this );
-        } 
-    }
-
-    manageScreenAccess(){
-        this.isScreenReadOnlyGrid = false;
-        this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.isNcTypeModuleViewOnly()){
-            this.isScreenReadOnlyGrid = true;
-            this.gridCanEdit = !this.isScreenReadOnlyGrid
         }
     }
 
-    getNcTypeToCauseCodeTypeListData(){
-        if(this.domain.ncType && this.domain.ncType.typeCode){
-            let params ={
-                typeCode:       this.domain.ncType.typeCode,
-                businessUnit:   this.domain.ncType.businessUnit
-            }
+    manageScreenAccess() {
+        this.isScreenReadOnlyGrid = false;
+        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        if (this.isNcTypeModuleViewOnly()) {
+            this.isScreenReadOnlyGrid = true;
+            this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        }
+    }
+
+    getNcTypeToCauseCodeTypeListData() {
+        if (this.domain.ncType && this.domain.ncType.typeCode) {
+            let params = {
+                "typeCode":     this.domain.ncType.typeCode,
+                "businessUnit": this.domain.ncType.businessUnit
+            };
             this.ncTypeSetupCauseCodeRelationService.getNcTypeToCauseCodeList(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
+                if (data.message) {
+                    this.warningMessage = data.message;
                     angular.element("#causeCodeWarningMess").modal("show");
-                }
-                else{
+                } else {
                     this.ncTypeCauseCodeRelationList = data.ncTypeToCauseCodeList ? data.ncTypeToCauseCodeList : [];
                     this.orignalGridData = [];
                     this.orignalGridData = angular.copy(this.ncTypeCauseCodeRelationList);
                 }
-            })
+            });
         }
     }
 
-    causeCodeToNcTypeGetGridConfig(self){
+    causeCodeToNcTypeGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getCauseCodeToNcTypeListColumn( this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -122,7 +120,7 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
             "dataSource": 'vm.results',
         };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": this.gridCanEdit,
             // "allowDeleting": this.gridCanEdit,
             // "allowAdding":   this.gridCanEdit,
@@ -130,7 +128,7 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance( self.ncTypeCauseCodeRelationListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && !this.newRecIndex) {
@@ -151,11 +149,11 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.domain.causeCodeList
+                                "store": self.domain.causeCodeList
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr": 'causeCode',
+                        "valueExpr":   'causeCode',
                         "displayExpr": 'causeCode'
                     };
                 }
@@ -164,11 +162,11 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-                if ( e.dataField == 'causeCode' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.maxLength = 3;
-                    self.columnValueChanged(e, "causeCode");
-                }
+            if ( e.dataField == 'causeCode' ) {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.maxLength = 3;
+                self.columnValueChanged(e, "causeCode");
+            }
             // }
         };
         gridConfig.onEditingStart = (e) => {
@@ -194,18 +192,15 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
                 e.cancel = true;
             }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (self.isGridDataModified == false) {
-                let data =  e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
-                if(data){
+                let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
+                if (data) {
                     self.selectedRelationIndex = self.ncTypeCauseCodeRelationList.indexOf(data);
-
-                }
-                else{
-                    self.selectedRelationIndex = self.ncTypeCauseCodeRelationList.length-1;
+                } else {
+                    self.selectedRelationIndex = self.ncTypeCauseCodeRelationList.length - 1;
                 }
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
@@ -221,9 +216,9 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
             // if ( this.itemMasterRecord.businessUnit != this.userData.businessUnit ) {
             //     e.cancel = true;
             // } else {
-                let defer = $.Deferred();
-                this.deleteRow( e.data, defer, e);
-                e.cancel = defer.promise();
+            let defer = $.Deferred();
+            this.deleteRow( e.data, defer, e);
+            e.cancel = defer.promise();
             // }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.ncTypeCauseCodeRelationListGridContainer, self.ncTypeCauseCodeRelationListGenericName );
@@ -235,48 +230,48 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
         return gridConfig;
     }
 
-    getCauseCodeToNcTypeListColumn(lang){
+    getCauseCodeToNcTypeListColumn(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'causeCode',
+                "alignment":    'center',
+                "dataField":    'causeCode',
                 "allowEditing": true,
-                caption: lang.CAUSE_CODE,
+                "caption":      lang.CAUSE_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'description',
+                "alignment":    'center',
+                "dataField":    'description',
                 "allowEditing": false,
-                caption: lang.DESCRIPTION,
-                cssClass: 'readonly'
+                "caption":      lang.DESCRIPTION,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
                 "allowEditing": false,
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                cssClass: 'readonly',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass":     'readonly',
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                "alignment":    'center',
+                "dataField":    'whoModified',
                 "allowEditing": false,
-                caption: lang.WHO_MODIFIED,
-                cssClass: 'readonly',
+                "caption":      lang.WHO_MODIFIED,
+                "cssClass":     'readonly',
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
+                "alignment":    'center',
+                "dataField":    'dateModified',
                 "allowEditing": false,
-                dataType: "date",
-                caption: lang.DATE_MODIFIED,
-                cssClass: 'readonly',
+                "dataType":     "date",
+                "caption":      lang.DATE_MODIFIED,
+                "cssClass":     'readonly',
             }
         ];
         return columns;
     }
 
-    columnValueChanged(e, fieldName){
+    columnValueChanged(e, fieldName) {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
             $log.info('onValueChanged', args);
@@ -292,48 +287,45 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
         }
     }
 
-    cancelChange(){
+    cancelChange() {
         this.ncTypeCauseCodeRelationList = angular.copy(this.orignalGridData);
         getGridInstance(this.ncTypeCauseCodeRelationListGridContainer).refresh();
         this.isGridDataModified = false;
     }
 
-    addRow(){
-        let row ={            
-            "ncTypeCcCdRelPk":          0,
-            "ncType":                   this.domain.ncType.typeCode,
-            "causeCode":                "",
-            "origBusinessUnit":         "",
-            "businessUnit":             this.domain.ncType.businessUnit,
-            "isNew":                    "T",
-            "isEdited":                 "F",
-            "isDelete":                 "F"
-        }
+    addRow() {
+        let row = {
+            "ncTypeCcCdRelPk":  0,
+            "ncType":           this.domain.ncType.typeCode,
+            "causeCode":        "",
+            "origBusinessUnit": "",
+            "businessUnit":     this.domain.ncType.businessUnit,
+            "isNew":            "T",
+            "isEdited":         "F",
+            "isDelete":         "F"
+        };
         this.ncTypeCauseCodeRelationList.push(row);
         this.selectedRelationIndex = this.ncTypeCauseCodeRelationList.length - 1;
         this.newRecIndex = this.selectedRelationIndex;
         let dataGrid = getGridInstance(this.ncTypeCauseCodeRelationListGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
         this.dataChangedInGrid();
-
     }
-
-
 
     saveData (ncTypeCauseCodeRelationList) {
         let error = false;
-        for(let i = 0;i<ncTypeCauseCodeRelationList.length;i++){
-            if(!this.ncTypeCauseCodeRelationList[i].causeCode){
-                this.warningMessage = this.vari[0].PLEASE_ENTER_CAUSE_CODE
+        for (let i = 0;i < ncTypeCauseCodeRelationList.length;i++) {
+            if (!this.ncTypeCauseCodeRelationList[i].causeCode) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_CAUSE_CODE;
                 angular.element( "#causeCodeWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
         }
-        if(!error){
-            for(let i = 0;i<ncTypeCauseCodeRelationList.length && !error;i++){
-                for(let j =0;j<this.orignalGridData.length && ncTypeCauseCodeRelationList[i].isEdited == "T" && !error;j++){
-                    if( this.orignalGridData[j].causeCode == ncTypeCauseCodeRelationList[i].causeCode){
+        if (!error) {
+            for (let i = 0;i < ncTypeCauseCodeRelationList.length && !error;i++) {
+                for (let j = 0;j < this.orignalGridData.length && ncTypeCauseCodeRelationList[i].isEdited == "T" && !error;j++) {
+                    if ( this.orignalGridData[j].causeCode == ncTypeCauseCodeRelationList[i].causeCode) {
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_CAUSE_CODE_EXIST;
                         angular.element( "#causeCodeWarningMess" ).modal( "show" );
                         error = true;
@@ -342,10 +334,10 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
                 }
             }
         }
-        if(!error){
+        if (!error) {
             let params = {
-                ncTypeToCauseCodeRelationList: ncTypeCauseCodeRelationList,
-                businessUnit: this.domain.ncType.businessUnit,
+                "ncTypeToCauseCodeRelationList": ncTypeCauseCodeRelationList,
+                "businessUnit":                  this.domain.ncType.businessUnit,
             };
             this.ncTypeSetupCauseCodeRelationService.createUpdateDeleteNcTypeToCauseCodeList( params ).then( data =>{
                 $log.info( 'Received: ', data );
@@ -354,8 +346,7 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_CAUSE_CODE_EXIST;
                     } else if ( data.message == "INVALID_CAUSE_CODE" ) {
                         this.warningMessage = this.vari[0].INVALID_CAUSE_CODE;
-                    }
-                    else{
+                    } else {
                         this.warningMessage = data.message;
                     }
                     angular.element( "#causeCodeWarningMess" ).modal( "show" );
@@ -388,8 +379,8 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
             row.isDelete = "T";
             ncTypeToCauseCodeArray.push(row);
             let params = {
-                ncTypeToCauseCodeRelationList: ncTypeToCauseCodeArray,
-                businessUnit: this.domain.ncType.businessUnit,
+                "ncTypeToCauseCodeRelationList": ncTypeToCauseCodeArray,
+                "businessUnit":                  this.domain.ncType.businessUnit,
             };
             this.ncTypeSetupCauseCodeRelationService.createUpdateDeleteNcTypeToCauseCodeList( params ).then( data =>{
                 if ( data.message ) {
@@ -408,49 +399,48 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
         }
     }
 
-    openMultiSelectCauseCodeFindForm(){
+    openMultiSelectCauseCodeFindForm() {
         angular.element("#causeCodeQuery").modal("show");
         openCauseCodeFindForm(this, "NC", true);
     }
 
-    causeCodeFindFormGridMutipleClickOK(selectedRowData){
-        if(selectedRowData && selectedRowData.length > 0){
-            for(let i = 0;i<selectedRowData.length;i++){
-                let row ={            
-                    "ncTypeCcCdRelPk":          0,
-                    "ncType":                   this.domain.ncType.typeCode,
-                    "causeCode":                selectedRowData[i].causeCode,
-                    "origBusinessUnit":         selectedRowData[i].businessUnit,
-                    "businessUnit":             this.domain.ncType.businessUnit,
-                    "isNew":                    "T",
-                    "isEdited":                 "F",
-                    "isDelete":                 "F"
-                }
+    causeCodeFindFormGridMutipleClickOK(selectedRowData) {
+        if (selectedRowData && selectedRowData.length > 0) {
+            for (let i = 0;i < selectedRowData.length;i++) {
+                let row = {
+                    "ncTypeCcCdRelPk":  0,
+                    "ncType":           this.domain.ncType.typeCode,
+                    "causeCode":        selectedRowData[i].causeCode,
+                    "origBusinessUnit": selectedRowData[i].businessUnit,
+                    "businessUnit":     this.domain.ncType.businessUnit,
+                    "isNew":            "T",
+                    "isEdited":         "F",
+                    "isDelete":         "F"
+                };
                 this.ncTypeCauseCodeRelationList.push(row);
             }
             this.selectedRelationIndex = this.ncTypeCauseCodeRelationList.length - 1;
             this.newRecIndex = this.selectedRelationIndex;
             let dataGrid = getGridInstance(this.ncTypeCauseCodeRelationListGridContainer);
             dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-            this.dataChangedInGrid()
+            this.dataChangedInGrid();
             this.saveData(this.ncTypeCauseCodeRelationList);
         }
     }
 
-    getCauseCodeList(){
-        if(this.domain.causeCodeList && this.domain.causeCodeList.length == 0){
-            let params ={
-                causeCode: "",
-                causeLongDesc: "",
-                moduleType: "NC",
-                businessUnit: this.userData.businessUnit
-            }
+    getCauseCodeList() {
+        if (this.domain.causeCodeList && this.domain.causeCodeList.length == 0) {
+            let params = {
+                "causeCode":     "",
+                "causeLongDesc": "",
+                "moduleType":    "NC",
+                "businessUnit":  this.userData.businessUnit
+            };
             this.dataService.findCauseCodeList(params).then(data =>{
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#causeCodeWarningMess').modal('show');
-                }
-                else{
+                } else {
                     this.domain.causeCodeList = data.data.causeCodeList;
                 }
             });
@@ -476,6 +466,8 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;
@@ -483,7 +475,6 @@ class ncTypeSetupCauseCodeRelationController extends ncTypeSetupController {
         }
         return doLogout;
     }
-
 }
 
 export default ncTypeSetupCauseCodeRelationController;

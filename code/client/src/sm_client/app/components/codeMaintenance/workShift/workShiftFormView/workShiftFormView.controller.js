@@ -1,4 +1,4 @@
-// LINT_TAG 573031B56193495643B7048E444E8EE178A430347DCE03617312FEF9072B3EEE
+// LINT_TAG 85B298E9B0C6F6F1E8E86A59CA1924157243829CA2F0AA5166B505A172D018CA
 'use strict';
 import $log from 'hlog';
 import WorkShiftController from '../workShift.controller';
@@ -139,7 +139,10 @@ class WorkShiftFormViewController extends WorkShiftController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

@@ -1,4 +1,4 @@
-// LINT_TAG 906A5B732714FBFA3947B6E563D9B41D61CDED79124640D1BE587B3380652E91
+// LINT_TAG 7D90B12C814D0375904686C575A71D44E092AAF76DE4DCD8218FAA9377F63421
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -16,6 +16,8 @@ class InspectionLevelToLotQtyController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

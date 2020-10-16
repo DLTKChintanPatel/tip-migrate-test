@@ -1,4 +1,4 @@
-// LINT_TAG 1D4205A546ABBCE36C8C7D98AFFD8CE9120FBBF583C475823C5CB68B98E7FF28
+// LINT_TAG D5842AC08895AABB76AD518D8C87E39F37A57D46B228FBC47D2BF62F239B875B
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -566,6 +566,8 @@ class dmCategoryController extends dmTypeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

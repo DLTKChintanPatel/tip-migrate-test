@@ -1,4 +1,4 @@
-// LINT_TAG 3F7787797382F5C6DF5F2009F505BB59DE9DF1B05FD8BEA77AB41795C21203FE
+// LINT_TAG 50C2F0CCB6431DB26419BD33D685C04AD76AF58CA2FA03AF7B90C6C4F7074435
 'use strict';
 
 import $log from 'hlog';
@@ -374,6 +374,10 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                 }
                 doLogout = false;
                 break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
         }
         return doLogout;
     }

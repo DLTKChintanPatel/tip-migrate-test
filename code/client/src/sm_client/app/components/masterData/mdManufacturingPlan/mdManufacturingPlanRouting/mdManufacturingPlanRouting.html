@@ -16,7 +16,7 @@
             <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].REMOVE_ROUTING}}" ng-disabled="!vm.canRemoveRouting()" ng-click="vm.removeRoutingClick()">
                 {{vm.vari[0].REMOVE_ROUTING}}
             </button>
-            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" ng-click="vm.goToMfgSpecificCriteria()">
+            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" ng-click="vm.goToMfgSpecificCriteria()" ng-disabled="vm.disableSpecificInstructionFunc()">
                 {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
             </button>
         </div>

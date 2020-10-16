@@ -1,4 +1,4 @@
-// LINT_TAG 8E0898F30CC833A7B42FBF4A78ABBE52F529E536EEDF18CDA91B93B4BC1A7DC6
+// LINT_TAG 9AA425308BDAFFB1EBB79A93F2736AAAE161BBB5B656C77AD1885F4237A7852A
 'use strict';
 import ComponentController from '../../components.controller';
 
@@ -223,7 +223,10 @@ class ImSetupController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 doLogout = false;
                 break;

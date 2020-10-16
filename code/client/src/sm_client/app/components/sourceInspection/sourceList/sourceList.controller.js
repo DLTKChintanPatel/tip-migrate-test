@@ -1,4 +1,4 @@
-// LINT_TAG 74798C03337B9112298D6BAFF6BB239442D1194094461CCAF5396CD1211A3669
+// LINT_TAG 3603C3FDDF4193BF7AD85DD74A64CB0E17751F16ED98CE42409A8A8BC71E033F
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -67,6 +67,8 @@ class SourceListController extends SourceInspectionController {
         $scope.$on('SI_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
+
+        super.activate();
     }
 
     listGridConfig() {

@@ -1,4 +1,4 @@
-// LINT_TAG 9A2D05B95EC58CBAFB3D2150E6750608EA95F684319E2838677ACCAFD5A16A0B
+// LINT_TAG A95F7F8FB4E0101B28FAE8C99B8ED5E7862373141D5E84A69988A1617F090AEA
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -48,6 +48,7 @@ class amToCaRelationReportController extends auditAdministrationController {
     }
 
     activate() {
+        super.activate();
         this.auditTypes = [];
         let params = {
             "businessUnit": this.userData.businessUnit

@@ -1,4 +1,4 @@
-// LINT_TAG 3D5B906B4C62937EB2BE12316E393F8AF8E629A2662183C9B67C01C6537AD989
+// LINT_TAG B54FDD77F19FABF231874C6FA3D3934D719EB697ED71CB0F9BDAAD344EBA4E12
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -38,15 +38,17 @@ class TmEscalationController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.tmescalation")){
+        if (!this.$state.previousState.name.includes("app.tmescalation")) {
             this.domain.clear();
         }
+
+        super.activate();
 
         this.setAccess();
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.TMfrmTmEscalation598 && this.userData.menuAccessMap.TMfrmTmEscalation598.accessType == 'E') {
+        if (this.userData.menuAccessMap.TMfrmTmEscalation598 && this.userData.menuAccessMap.TMfrmTmEscalation598.accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;

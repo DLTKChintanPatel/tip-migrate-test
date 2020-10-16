@@ -1,4 +1,4 @@
-// LINT_TAG 8A31334DDD520BA974FE02CE54FF743BAE3241744B0DDD14D696EB4816F506FF
+// LINT_TAG 7B10A7A554A913E82F8B6C09BB77BD379F632799A304EEA21CB36700B3B22E3B
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../gageRR.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class GageRRListController extends GageRRController {
     constructor(gageRRListService, dataService, $state, gagerrdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super('gageRRList', dataService, gagerrdomain,gageRRListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+        super('gageRRList', dataService, gagerrdomain, gageRRListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.scope = $scope;
         this.location =  $location;
@@ -16,11 +16,11 @@ class GageRRListController extends GageRRController {
         this.gageRRListService = gageRRListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         this.gageRRListGridContainer = this.enums.GAGE_R_R_LIST_GRID_CONTAINER;
         this.gageRRListGenericName = this.enums.GAGE_R_R_LIST_GENERIC_NAME;
-        this.gageRRList = []
+        this.gageRRList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -52,22 +52,22 @@ class GageRRListController extends GageRRController {
             } );
         }
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
 
-        this.loadListData()
+        this.loadListData();
     }
 
-    loadListData(){
-        this.gageRRList = this.domain.gageRRGridData? this.domain.gageRRGridData: [];
+    loadListData() {
+        this.gageRRList = this.domain.gageRRGridData ? this.domain.gageRRGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.gageRRList );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.gageRRList,
             "paginate": false
         } );
-        if(this.domain.newQueryExecuted){
+        if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
             this.domain.newQueryExecuted = false;
@@ -80,7 +80,7 @@ class GageRRListController extends GageRRController {
         gridConfig.columns = this.gageRRListService.getListGridColumns( this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { mode: 'single' };
+        gridConfig.selection = { "mode": 'single' };
         gridConfig.export = {
             "enabled": true
         };
@@ -101,7 +101,7 @@ class GageRRListController extends GageRRController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.domain.gageRRGridData && this.domain.gageRRGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
@@ -137,7 +137,7 @@ class GageRRListController extends GageRRController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true
+                                self_.domain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -161,16 +161,15 @@ class GageRRListController extends GageRRController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-                this.domain.currentGageRRRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentGageRRRecordIndex];
-                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                    
-                if (gridDoubleClick(e)) {
-                    this.navigateToDetailPage();
-                } else {
-                    this.changeSelectedRow()
-                }
+            this.domain.currentGageRRRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+            this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentGageRRRecordIndex];
+            this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
 
+            if (gridDoubleClick(e)) {
+                this.navigateToDetailPage();
+            } else {
+                this.changeSelectedRow();
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -203,9 +202,9 @@ class GageRRListController extends GageRRController {
             }
         }
     }
-    
-    navigateToDetailPage(){
-        this.$state.go( 'app.gagerr.gagerranalysis.gagerrappraiser' ); 
+
+    navigateToDetailPage() {
+        this.$state.go( 'app.gagerr.gagerranalysis.gagerrappraiser' );
     }
 
     cleanup ( eventType, event ) {
@@ -226,6 +225,8 @@ class GageRRListController extends GageRRController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;
@@ -233,7 +234,6 @@ class GageRRListController extends GageRRController {
         }
         return doLogout;
     }
-  
 }
 
 export default GageRRListController;

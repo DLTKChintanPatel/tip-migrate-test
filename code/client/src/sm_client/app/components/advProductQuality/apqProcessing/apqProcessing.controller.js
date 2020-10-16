@@ -1,4 +1,4 @@
-// LINT_TAG 85773BF3D53907F8E47693693502E879A802DCC43AFA5A79E3926F097C9B8B9F
+// LINT_TAG E2DA9A244233E70D284D60DA1E420D962F34331AA0F261209291D1212F65E465
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -486,6 +486,77 @@ class ApqProcessingController extends AdvProductQualityController {
         };
     }
 
+    setResetRiskAssessment () {
+        let shouldUpdateRiskCompletedFieldPromise = Promise.resolve(true);
+        if (this.apqRecord.riskCompleted == 'T') {
+            shouldUpdateRiskCompletedFieldPromise = this.isValidForRiskComplete();
+        }
+        shouldUpdateRiskCompletedFieldPromise
+            .then(updateAllowed => {
+                if (!updateAllowed) {
+                    this.apqRecord.riskCompleted = this.apqRecord.riskCompleted == "T" ? "F" : "T";
+                } else {
+                    this.apqRecord.riskCompletedBy = this.apqRecord.riskCompleted == 'T' ? this.userData.loginId : null;
+                    this.setDateRiskCompleted();
+                    this.dataModified();
+                }
+            });
+    }
+
+    getApqTaskPlanList() {
+        let params = {
+            "apqsn":        this.apqRecord.apqsn,
+            "businessUnit": this.apqRecord.businessUnit
+        };
+        return this.apqProcessingService.getApqTaskPlanList(params)
+            .then(data => {
+                return data.apqTaskPlanList ? data.apqTaskPlanList : [];
+            });
+    }
+
+    setDateRiskCompleted() {
+        if (this.apqRecord.riskCompleted == 'F') {
+            this.apqRecord.dateRiskCompleted = null;
+        } else {
+            this.dataService.getCurrentDBTime()
+                .then(result => result.data)
+                .then(data => {
+                    if (data.currentDate) {
+                        this.apqRecord.dateRiskCompleted = this.frmtDateToDate(data.currentDate);
+                    }
+                });
+        }
+    }
+
+    isValidForRiskComplete() {
+        return this.getApqTaskPlanList()
+            .then((apqTaskPlanList = []) => {
+                let valid = true;
+                let errorMessage = '';
+                if (this.isNotCompletedTaskPlanExist(apqTaskPlanList)) {
+                    errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS') + '\n';
+                    this.focusId = 'riskCompleted';
+                }
+                if (this.isNonHeaderTaskExist(apqTaskPlanList)) {
+                    errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE') + '\n';
+                    this.focusId = 'riskCompleted';
+                }
+                if (!this.isNullOrEmpty(errorMessage)) {
+                    this.showErrorMessageForInvalidFields(errorMessage);
+                    valid = false;
+                }
+                return valid;
+            });
+    }
+
+    isNotCompletedTaskPlanExist(apqTaskPlanList) {
+        return apqTaskPlanList.filter(item => item.taskComplete != 'T' && item.isHeader != 'T').length > 0;
+    }
+
+    isNonHeaderTaskExist(apqTaskPlanList) {
+        return apqTaskPlanList.filter(item => item.isHeader != 'T').length > 0;
+    }
+
     defaultUiFields() {
         this.adminDrawerView = [];
         this.standardView = [
@@ -689,7 +760,7 @@ class ApqProcessingController extends AdvProductQualityController {
             },
             {
                 "id":                      "dateRiskCompleted",
-                "elementType":             "datetime",
+                "elementType":             "date",
                 "displayLabelID":          "DATA_RISK_ASSESSMENT_COMPLETED",
                 "isVisible":               true,
                 "isReadOnly":              true, //WR-TWJ-783JMW0009.30
@@ -713,7 +784,7 @@ class ApqProcessingController extends AdvProductQualityController {
                 "isRequired":              this.isApqStatusWp(),
                 "dataSourceName":          "apqRecord",
                 "bindValue":               "riskCompleted",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEventName":       "setResetRiskAssessment",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,

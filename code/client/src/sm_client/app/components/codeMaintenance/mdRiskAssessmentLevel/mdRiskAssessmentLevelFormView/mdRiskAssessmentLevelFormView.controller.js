@@ -1,4 +1,4 @@
-// LINT_TAG 7166281F01B42ECE1D253303A698707B620B35EE053C4D80E797EF4ABF507D7D
+// LINT_TAG 25714B5D6EFC65EBF3D32213F28B2D56F5BAA4BC9FE77D4F27C18F5D55026411
 'use strict';
 import $log from 'hlog';
 import MDRiskAssessmentLevelController from '../mdRiskAssessmentLevel.controller';
@@ -198,6 +198,8 @@ class MDRiskAssessmentLevelFormViewController extends MDRiskAssessmentLevelContr
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 super.cleanup();

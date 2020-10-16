@@ -1,4 +1,4 @@
-// LINT_TAG 2F16DC6849D9F526ACD4E8592B0FAEED13458E952351B53C35D7CCC5DB3A0E6C
+// LINT_TAG DDF3FFC74F28378092F211510C0E4BA1199CAA5E0C11518628E137D3E453434B
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -2522,7 +2522,10 @@ class ItemMasterPartNumber extends ItemMasterController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

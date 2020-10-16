@@ -1,4 +1,4 @@
-// LINT_TAG 7A216677086E6B32B08CCFD853F3C94CFC5D3912C6AFD0E5FC789F8D5B155B11
+// LINT_TAG 54DED4A8B53D54D832E1F1AA83E9B061C89933D594D8407CCA9B70C686DAB866
 'use strict';
 import $log from 'hlog';
 import TmSetupController from '../tmSetup.controller';
@@ -65,6 +65,8 @@ class TmSetupValidationController extends TmSetupController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

@@ -1,4 +1,4 @@
-// LINT_TAG A8B90F7DB2E707EDFEB71A74CA9218C0304F82650B79DE63FD194786D424538A
+// LINT_TAG 6714C8DFAFB59226C5D70280A272D47AC12D25BDBFFCD4097D8D72F1E1EDCBC6
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -176,16 +176,16 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
     }
 
     validateLoginId(field) {
-        if(this.domain.ncType[field]) {
+        if (this.domain.ncType[field]) {
             let params = {
                 "loginId": this.domain.ncType[field],
             };
             this.dataService.validateAssignToData(params, true).then(result => {
-                    if (result.data.message) {
-                        this.warningMessage = this.getVariMessage(result.data.message);
-                        angular.element('#invalidLoginIdWarningMess').modal('show');
-                        this.domain.ncType[field] = angular.copy(this.domain.originalNcType[field]);
-                    }
+                if (result.data.message) {
+                    this.warningMessage = this.getVariMessage(result.data.message);
+                    angular.element('#invalidLoginIdWarningMess').modal('show');
+                    this.domain.ncType[field] = angular.copy(this.domain.originalNcType[field]);
+                }
             });
         }
     }
@@ -220,6 +220,8 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

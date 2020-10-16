@@ -1,4 +1,4 @@
-// LINT_TAG B92DC16FE31A0D593DEEFADF24F6F8CCA5458BD5011FB595C376E352655B9F4D
+// LINT_TAG D13AF225194122B573DE3C4AD9639B704DFF83952D0BB519B69F54BC8623D456
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -25,6 +25,8 @@ class BinLocationController extends CodeMaintenanceController {
         } else {
             this.domain.viewOnly = true;
         }
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

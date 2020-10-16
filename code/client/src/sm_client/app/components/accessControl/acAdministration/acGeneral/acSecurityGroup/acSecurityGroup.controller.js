@@ -1,4 +1,4 @@
-// LINT_TAG 4380FCD08B413F8C0ECB630180A8B90A231C3AB377E4D732C848B8BB0DEFEAB8
+// LINT_TAG F5C2B1B4C90FD4891865F824D46CFFDC33F2718E5C48BFD6BEACB45437D1E740
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22,6 +22,8 @@ class AcSecurityGroupController extends ComponentController {
         } else {
             this.domain.viewOnly = true;
         }
+
+        super.activate();
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();

@@ -1,4 +1,4 @@
-// LINT_TAG B16F0DB781AE0BD4AA736C86E94693A5178711F24245220057AC861B10CB6F6D
+// LINT_TAG 7CD478AFEAFD422873770445DBDF69CC4A2891FF5A4E2B4D9042C32C97B5248B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -38,7 +38,9 @@ class ChEscalationController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.chescalation")){
+        super.activate();
+
+        if (!this.$state.previousState.name.includes("app.chescalation")) {
             this.domain.clear();
             this.domain.toggleBtn = this.vari[0].ALL_OPEN;
         }
@@ -47,7 +49,7 @@ class ChEscalationController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.CHfrmChEscalation508 && this.userData.menuAccessMap.CHfrmChEscalation508.accessType == 'E') {
+        if (this.userData.menuAccessMap.CHfrmChEscalation508 && this.userData.menuAccessMap.CHfrmChEscalation508.accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;

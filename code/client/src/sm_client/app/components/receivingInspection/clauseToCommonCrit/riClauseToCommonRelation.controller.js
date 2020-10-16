@@ -1,4 +1,4 @@
-// LINT_TAG FA3EE7B81F6DE0A9B09B45E42EDD84B57E3365CB53D0528AFA6A8ACC8F132C8D
+// LINT_TAG 7EC08DAA53D6C810B9AC6B77FE52FDE6D25B3C75DAD54B69EC8C6060084A1790
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -21,6 +21,8 @@ class ClauseToCommonRelation extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        super.activate();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "riClauseToCommon tip:logout" );

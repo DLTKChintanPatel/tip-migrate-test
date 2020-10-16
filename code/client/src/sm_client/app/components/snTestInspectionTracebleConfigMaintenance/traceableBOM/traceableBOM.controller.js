@@ -1,4 +1,4 @@
-// LINT_TAG BC9BBBDF7B51907CFAFEF68C30DB8B8466A773BE9C0602AE118D0BBD0EE2A8DC
+// LINT_TAG 9A5D2D04A24FE23C1717D355E58683367154BFF87707DB53FFBB40AD207ABE25
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -97,6 +97,8 @@ class TraceableBOMController extends ComponentController {
         this.domain.isScreenReadOnly = this.domain.accessType != 'E';
 
         this.initAttachmentBars();
+
+        super.activate();
     }
 
     setRecord(record) {

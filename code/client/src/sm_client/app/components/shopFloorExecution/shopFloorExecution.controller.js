@@ -1,4 +1,4 @@
-// LINT_TAG 9C69B9C01F263B721F3A8B8DB5392293F4B4FC33690608A6FAF40758397A1146
+// LINT_TAG BDEC34289FE9F44EBA5AA61E6A8FCEAB5CB0CCF8E57244D688C154AFF782B01F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -175,6 +175,8 @@ class ShopFloorExecutionController extends ComponentController {
                 self.sfeOperationQuickGridConfig = self.OperationQuickGetGridConfig(self);
             });
         }
+
+        super.activate();
 
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
@@ -4055,15 +4057,17 @@ class ShopFloorExecutionController extends ComponentController {
                         woCloseVerificationMsgPromise = this.domain.messageDialogBoxService.show(data.data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     woCloseVerificationMsgPromise.then(modalCloseAction => {
-                        this.getClockState().then(() => {
-                            if (this.clockOnActive && data.data.isStepComplete == true) {
-                                if (this.userData.businessUnitObj.allowMultiTime != "T") {
-                                    this.clockOff();
-                                } else {
-                                    this.performMultiClock();
+                        if (this.ClockOffCompletingSFEOP) {
+                            this.getClockState().then(() => {
+                                if (this.clockOnActive && data.data.isStepComplete == true) {
+                                    if (this.userData.businessUnitObj.allowMultiTime != "T") {
+                                        this.clockOff();
+                                    } else {
+                                        this.performMultiClock();
+                                    }
                                 }
-                            }
-                        });
+                            });
+                        }
                     });
                 });
             }
@@ -8534,10 +8538,12 @@ class ShopFloorExecutionController extends ComponentController {
                 this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
                 this.defaultOperationCode = userPrefdata.defaultOperationCode;
                 this.promptWhenSNAssignTCCreateIsInited = userPrefdata.promptWhenSNAssignTCCreateIsInited;
+                this.ClockOffCompletingSFEOP = userPrefdata.ClockOffCompletingSFEOP;
             } else {
                 this.enableDefaultOperationCodeForNewTC = false;
                 this.defaultOperationCode = '';
                 this.promptWhenSNAssignTCCreateIsInited = false;
+                this.ClockOffCompletingSFEOP = false;
             }
         } );
     }

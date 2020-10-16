@@ -1,4 +1,4 @@
-// LINT_TAG 9B35842CC34E178EFCB6A986C1E68ADA194F6C056646E29FBD7AE38A10651EEE
+// LINT_TAG F099CC12576D519010C07FB83EC2ABF8984A4CB86AE5AC23A26F84488721457D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -209,7 +209,10 @@ class InspectionLevelController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;

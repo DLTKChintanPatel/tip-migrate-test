@@ -1,4 +1,4 @@
-// LINT_TAG D28992A0E68718B19CC06FD804A6AF195059CD1657921945701D370935271448
+// LINT_TAG 139BCEC9F7AB8553FB8798108F6893F763B0FBC0CB0BBB8485DAE4FE04630F23
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -639,8 +639,12 @@ class CheckOutTransactionController extends ComponentController {
                 }
                 doLogout = false;
                 break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             default:
-                super.cleanup();
+                break;
         }
         return doLogout;
     }

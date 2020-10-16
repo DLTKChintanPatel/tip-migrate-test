@@ -1,4 +1,4 @@
-// LINT_TAG CCE10036FEE5051083EA91A21067406250130B3B827F73CABAFA76E60C3ECCC4
+// LINT_TAG 414E4042DF53BF4F953BDED5EE01CDD492296580E2FE6A5D79C3583A8D1927C3
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -52,7 +52,10 @@ class OfflineAuditController extends AuditProcessController {
                 break;
             case "tip:download":
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 this.unlockAudit(true);

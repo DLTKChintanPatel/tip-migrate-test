@@ -1,4 +1,4 @@
-// LINT_TAG 6CCEA04D18A52EF6B151174C9D047252BB265754638D7384E14451F53922473C
+// LINT_TAG DE5EA1016E55C9D47843798D6973FBFE07CBF74ECE63F77F43BD204FCD3D6625
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -2404,7 +2404,10 @@ class ChIdentificationController extends ComplaintHandlingController {
                 case "tip:download":
                     doLogout = false;
                     break;
-                case "unloadHandler":
+                case "unloadHandler": {
+                    super.cleanup("unloadHandler");
+                    break;
+                }
                 case "tip:logout":
                     $log.info("unloadHandler");
                     super.cleanup();
@@ -2601,20 +2604,26 @@ class ChIdentificationController extends ComplaintHandlingController {
 
     loadCustomerDetails() {
         this.dataModified();
-        let params1 = {
-            "customerNumber": this.chRecord.customerNumber,
-            "businessUnit":   this.userData.businessUnit
-        };
-        this.chIdentificationService.getCustomerData(params1).then(data1 => {
-            if (data1.message) {
-                this.warningMessage = this.vari[0][data1.message] ? this.vari[0][data1.message] : data1.message;
-                angular.element('#warningMessChIdent').modal('show');
-            } else {
-                let customer = data1.customer ? data1.customer : {};
-                let customerSite = data1.customerSite ? data1.customerSite : {};
-                this.updateCustomerInfo(customer, customerSite);
-            }
-        });
+        if (this.chRecord.customerNumber) {
+            let params1 = {
+                "customerNumber": this.chRecord.customerNumber,
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.chIdentificationService.getCustomerData(params1).then(data1 => {
+                if (data1.message) {
+                    this.warningMessage = this.vari[0][data1.message] ? this.vari[0][data1.message] : data1.message;
+                    angular.element('#warningMessChIdent').modal('show');
+                } else {
+                    let customer = data1.customer ? data1.customer : {};
+                    let customerSite = data1.customerSite ? data1.customerSite : {};
+                    this.updateCustomerInfo(customer, customerSite);
+                }
+            });
+        } else {
+            let customer = {};
+            let customerSite = {};
+            this.updateCustomerInfo(customer, customerSite);
+        }
     }
 
     updateCustomerInfo( customer, customerSite ) {

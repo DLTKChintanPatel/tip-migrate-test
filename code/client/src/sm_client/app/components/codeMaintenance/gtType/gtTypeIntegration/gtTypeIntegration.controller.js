@@ -1,4 +1,4 @@
-// LINT_TAG 9522BD74A4D485A34F5CFDFDCA63CF789AC8C105BE7616CC906DA4BAC60AF172
+// LINT_TAG CD0F43C4614B6A6D2798CD3169672A016863E3322B4AF0ABDE406DDA2B852E0B
 'use strict';
 import $log from 'hlog';
 import GtTypeController from '../gtType.controller';
@@ -76,6 +76,8 @@ class GtTypeIntegrationController extends GtTypeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

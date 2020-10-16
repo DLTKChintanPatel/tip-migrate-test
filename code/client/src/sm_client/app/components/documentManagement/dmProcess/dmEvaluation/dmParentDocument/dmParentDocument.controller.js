@@ -1,4 +1,4 @@
-// LINT_TAG CEFE61BADA6AA74899E97138AE819E125DE33C5D7D569A81210E37CB470CA538
+// LINT_TAG C8AF68F7E3A57C8A93514C69247D8B325DA50A1F4D62B20C33B13426D6FBEE56
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -2975,7 +2975,10 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.notificationService.unsubscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 super.cleanup();
                 this.unlockDocument(true);

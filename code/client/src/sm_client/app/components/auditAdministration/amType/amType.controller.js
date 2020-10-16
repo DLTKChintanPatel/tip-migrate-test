@@ -1,4 +1,4 @@
-// LINT_TAG C262659FB501C8FF1E66D89F3FEC23C0506682559AC09CB4F6E82155C9F4911D
+// LINT_TAG E1A6DD70B7F54490438C0DB42874A69C51B5B52AF89A882F439DA5800B881446
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -42,6 +42,8 @@ class AmTypeController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        super.activate();
     }
 
     setRecord(record) {
@@ -343,6 +345,7 @@ class AmTypeController extends ComponentController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

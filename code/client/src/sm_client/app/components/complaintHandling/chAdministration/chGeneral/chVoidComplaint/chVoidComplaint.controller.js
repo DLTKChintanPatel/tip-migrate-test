@@ -1,4 +1,4 @@
-// LINT_TAG 21D1C4F3A2E742792E31F081C95B1ADEA26DB1CD91DE40EE90BD70E2C13CE3BA
+// LINT_TAG A0C26A6A9534DAB1D2951D60AF12EAE9051E1B28A244612EF5FB122352EA3A8A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -35,11 +35,12 @@ class ChVoidComplaintController extends ComponentController {
             }
         });
 
+        super.activate();
+
         this.domain.screenReadOnly = true;
         if (this.userData.menuAccessMap["CHfrmChVoid508"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -82,7 +83,6 @@ class ChVoidComplaintController extends ComponentController {
     allowPrev() {
         return this.domain.currentChVoidComplaintGridResults.length && this.domain.currentRecordIndex;
     }
-
 }
 
 export default ChVoidComplaintController;

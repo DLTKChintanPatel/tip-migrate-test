@@ -1,4 +1,4 @@
-// LINT_TAG 4C2219329FB6FABBBE2A096366347A471D32A51ED66C98E6F492298B9CA3E2C5
+// LINT_TAG D4519B66BB7BE4D7AC6D2257DDF7ADDBF74E75CDDBC8732A6B60D0E34ABC434D
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
@@ -28,10 +28,10 @@ class gtTypeValidationController extends gtTypeController {
         } ];
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE 
+            "name": this.vari[0].NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE 
+            "name": this.vari[0].NMP_MESSAGE
         }, {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
@@ -88,6 +88,8 @@ class gtTypeValidationController extends gtTypeController {
                 doLogout = false;
                 break;
             case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
             case "tip:logout":
                 $log.info( "unloadHandler" );
                 doLogout = false;

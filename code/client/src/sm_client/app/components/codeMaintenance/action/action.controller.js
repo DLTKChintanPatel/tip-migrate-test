@@ -1,4 +1,4 @@
-// LINT_TAG 6AB323D975BFA6A6D3E40F3DE96EA87352AFFA917C9291BF5B0D8A5C1E403B5D
+// LINT_TAG 18AC1DE3E001B4F87EE612EF1131A4B997E53837F76D5133B792955015F6D7F8
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -37,6 +37,8 @@ class ActionController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
+
+        super.activate();
 
         this.setAccess();
     }

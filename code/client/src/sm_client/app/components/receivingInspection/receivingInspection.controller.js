@@ -1,4 +1,4 @@
-// LINT_TAG 7B2C265A5945C72B9A3B880E97B5ADA785BCE6DE954AE47B75100B088B1221E8
+// LINT_TAG DBAD7E0B365F1E8B31AF32332BB05601C51401A5B52B5166C4123E222CF7FD0D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -72,6 +72,8 @@ class ReceivingInspectionController extends ComponentController {
         } else {
             this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
+
+        super.activate();
     }
 
     // checkAssignTraceCodesActive() {
@@ -750,7 +752,10 @@ class ReceivingInspectionController extends ComponentController {
             case "tip:download":
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;
@@ -1157,6 +1162,9 @@ class ReceivingInspectionController extends ComponentController {
 
     updateTransactList(data, deleteMissing) {
         this.transactList = angular.copy(data);
+        this.transactList.forEach(item => {
+            item.shelfLifeExpire = this.dateToFrmtDate(item.shelfLifeExpire);
+        });
         this.saveRITransactList(false, deleteMissing).then(res => {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';

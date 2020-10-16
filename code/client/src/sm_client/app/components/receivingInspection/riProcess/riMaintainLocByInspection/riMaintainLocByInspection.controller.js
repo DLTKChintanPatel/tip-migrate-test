@@ -1,4 +1,4 @@
-// LINT_TAG 3D8C119D0F01C344DE825AD553FC7E91F1D9189432331C105A72F2695F0B55C0
+// LINT_TAG 6BA9B456E9975420E6CDEFEB40C7ED26D50B39D3600119D75115D3B80BAA8A64
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components.controller';
@@ -21,6 +21,8 @@ class RiMaintainLocByInspectionController extends ComponentController {
         }
 
         this.updateReadOnly();
+
+        super.activate();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

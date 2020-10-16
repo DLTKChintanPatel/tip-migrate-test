@@ -1,4 +1,4 @@
-// LINT_TAG 1F8F33F3CDC73D6E574AED2530853E7CE649DC12EC2A51180E2001922E0CF735
+// LINT_TAG 9260D14825F4997BA44C335F23510E09DEF70E5FFF842E362292A74D48814B23
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -74,6 +74,8 @@ class ComplaintHandlingController extends ComponentController {
         }
 
         this.processParams = {};
+
+        super.activate();
 
         this.domain.isShopFloorCh = ($state.current.name.includes('shopfloorexecution'));
         // for standalone this should always be true, from external need to set according to their rules
@@ -156,7 +158,8 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     setReassignButton() {
-        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false && !this.domain.lockedByOther && this.domain.getSelectedListRow().chStatus != 'CLS');
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false && !this.domain.lockedByOther && this.domain.getSelectedListRow().chStatus != 'CLS'
+        && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T");
     }
 
     getPwadmin() {
