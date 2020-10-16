@@ -29,7 +29,7 @@
 		<band height="40" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement x="20" y="6" width="535" height="26" uuid="f99a8855-e9f7-4589-8eec-c566e7199409"/>
+				<reportElement stretchType="ElementGroupHeight" x="20" y="6" width="511" height="26" uuid="f99a8855-e9f7-4589-8eec-c566e7199409"/>
 				<dataSourceExpression><![CDATA[$P{headerFieldsData}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
 			</subreport>
@@ -84,7 +84,7 @@
 		<band height="40" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement x="19" y="12" width="535" height="26" uuid="20481ca6-42b9-46f1-9f63-784007d5374f"/>
+				<reportElement stretchType="ElementGroupHeight" x="19" y="12" width="511" height="26" uuid="20481ca6-42b9-46f1-9f63-784007d5374f"/>
 				<dataSourceExpression><![CDATA[$P{footerFieldsData}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
 			</subreport>
