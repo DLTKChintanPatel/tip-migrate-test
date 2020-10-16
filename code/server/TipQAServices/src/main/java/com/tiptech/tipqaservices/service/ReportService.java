@@ -1,4 +1,4 @@
-// LINT_TAG CDC26552952661DA2D29B97494E6E8C54748207964A8F1AC9E334C7E7E3970B2
+// LINT_TAG 7FBC446EB4BC91859663B1765E1D7937FC122BCAF9DC8D9340EFCA7B0EC11597
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.reflect.Field;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -932,16 +933,35 @@ public class ReportService {
     }
 
     private List<GanttChartDataDTO> handleNullValeusInTaskData(List<GanttChartDataDTO> taskData) {
-        Date minDate = taskData.stream().map(u -> u.getStart()).min(Date::compareTo).get();
-        return taskData.stream().map(task -> {
-            if (isNull(task.getStart()) || isNull(task.getEnd())) {
-                task.setStart(minDate);
-                task.setEnd(minDate);
+        Date minDate = null;
+        for(GanttChartDataDTO item: taskData) {
+            if(item.getStart() != null) {
+                if(minDate == null ) {
+                    minDate = item.getStart();
+                } else if(minDate.compareTo(item.getStart()) > 0) {
+                    minDate = item.getStart();
+                }
             }
-            if (StringHelper.isNullorEmpty(task.getSubTask())) {
-                task.setSubTask("");
+        }
+        if(minDate == null) {
+            minDate = new Date();
+        }
+        for(GanttChartDataDTO item: taskData) {
+            if(item.getStart() == null || item.getEnd() == null) {
+                item.setStart(minDate);
+                item.setEnd(minDate);
             }
-            return task;
-        }).collect(Collectors.toList());
+            if(item.getPercentage() == null) {
+                item.setPercentage(BigDecimal.ZERO);
+            }
+            if(StringHelper.isNullorEmpty(item.getTask())) {
+                item.setTask("");
+            }
+            if (StringHelper.isNullorEmpty(item.getSubTask())) {
+                item.setSubTask("");
+            }
+        }
+
+        return taskData;
     }
 }
