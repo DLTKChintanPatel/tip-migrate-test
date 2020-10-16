@@ -1,4 +1,4 @@
-// LINT_TAG E65EEA9B1CE4A51CB5B1B031E63B508CD9A45272513F24EDC3881FA79D678A6F
+// LINT_TAG 2E64EC7765FB7200A9DA6AF90FFE1E386F41829C713EDBA0DAA730287308E9E7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1574,67 +1574,71 @@ class ncDispositionController extends NonconformanceController {
     }
 
     saveDispositionData() {
-        let ncLineList = angular.copy(this.ncData.nclinesD);
-        for (var i = 0; i < ncLineList.length; i++) {
-            ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
-        }
-        let params = {
-            "ncLineDList":       ncLineList,
-            "ncsn":              this.ncRecord.ncsn,
-            "businessUnit":      this.userData.businessUnit,
-            "loginId":           this.userData.loginId,
-            "overWriteTaskPlan": this.domain.savedOvrWriteTaskPlan
-        };
-        let currentLineD = angular.copy(this.ncLineItem);
-        this.updateMemosTextForLetter();
-        this.ncDispositionService.saveNcDisposition(params).then(data => {
-            $log.info('Received: ', data);
-            let message = data.message;
-            if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                    //angular.element( '#warningMessNcDisp' ).modal( 'show' );
-                    this.displayErrorMessage(this.warningMessage);
-                } else {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage(this.warningMessage);
-                }
-            } else {
-                let self = this;
-                if (data.ncLineCls) {
-                    this.ncData.nclinesCls = data.ncLineCls;
-                    this.domain.lineItemUpdated = true;
-                }
-                this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
-                    this.ncData.nclinesD = data.ncLineDList;
-                    this.resetMemoTextFlags();
-                    super.ncDataWasSaved();
-                    self.dataLoading = true;
-                    if ((this.scope.currentNumber && this.scope.currentNumber != -1) || this.scope.currentNumber == 0) {
-                        this.ncLineItem = this.getNCLine(this.scope.currentNumber);
-                    }
-                    this.domain.setNcData(this.ncData);
-                    this.updateWithNcRecord(this.ncData.ncRecord);
-                    if (!this.processClick) {
-                        this.checkFromState();
-                    }
-                    this.textLoadedSet.clear();
-                    this.investTextLoadedSet.clear();
-                    this.forceProcessChildNc = false;
-                    if (message == "FORCE_TO_CREATE_CHILD_NC") {
-                        this.forceProcessChildNc = true;
-                    } else {
-                        this.checkModifyNclineD();
-                        this.updateViews();
-                        setTimeout(function () {
-                            self.dataLoading = false;
-                        }, 250);
-                    }
-                    if (currentLineD && !this.isNullOrEmpty(currentLineD.disposition) && this.checkForTaskPlan) {
-                        this.checkAddTaskTemplate();
-                    }
-                });
+        return this.$q((resolve, reject) => {
+            let ncLineList = angular.copy(this.ncData.nclinesD);
+            for (var i = 0; i < ncLineList.length; i++) {
+                ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
             }
+            let params = {
+                "ncLineDList":       ncLineList,
+                "ncsn":              this.ncRecord.ncsn,
+                "businessUnit":      this.userData.businessUnit,
+                "loginId":           this.userData.loginId,
+                "overWriteTaskPlan": this.domain.savedOvrWriteTaskPlan
+            };
+            let currentLineD = angular.copy(this.ncLineItem);
+            this.updateMemosTextForLetter();
+            this.ncDispositionService.saveNcDisposition(params).then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        this.displayErrorMessage(this.warningMessage);
+                    } else {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.displayErrorMessage(this.warningMessage);
+                    }
+                    resolve();
+                } else {
+                    let self = this;
+                    if (data.ncLineCls) {
+                        this.ncData.nclinesCls = data.ncLineCls;
+                        this.domain.lineItemUpdated = true;
+                    }
+                    this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
+                        this.ncData.nclinesD = data.ncLineDList;
+                        this.resetMemoTextFlags();
+                        super.ncDataWasSaved();
+                        self.dataLoading = true;
+                        if ((this.scope.currentNumber && this.scope.currentNumber != -1) || this.scope.currentNumber == 0) {
+                            this.ncLineItem = this.getNCLine(this.scope.currentNumber);
+                        }
+                        this.domain.setNcData(this.ncData);
+                        this.updateWithNcRecord(this.ncData.ncRecord);
+                        if (!this.processClick) {
+                            this.checkFromState();
+                        }
+                        this.textLoadedSet.clear();
+                        this.investTextLoadedSet.clear();
+                        this.forceProcessChildNc = false;
+                        if (message == "FORCE_TO_CREATE_CHILD_NC") {
+                            this.forceProcessChildNc = true;
+                        } else {
+                            this.checkModifyNclineD();
+                            this.updateViews();
+                            setTimeout(function () {
+                                self.dataLoading = false;
+                            }, 250);
+                        }
+                        if (currentLineD && !this.isNullOrEmpty(currentLineD.disposition) && this.checkForTaskPlan) {
+                            this.checkAddTaskTemplate();
+                        }
+                        resolve();
+                    });
+                }
+            });
         });
     }
 
@@ -1713,8 +1717,9 @@ class ncDispositionController extends NonconformanceController {
                                 this.processChildNc();
                                 resolve([]);
                             } else {
-                                this.saveDispositionData();
-                                resolve([]);
+                                this.saveDispositionData().then( () => {
+                                    resolve([]);
+                                });
                             }
                         });
                 }
