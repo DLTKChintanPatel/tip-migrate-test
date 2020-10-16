@@ -1446,6 +1446,15 @@ $screen-md-min: 992px !default;
   .page-content.gray {
     background-color: #e1e5ec !important; }
 
+.page-content-full-width {
+  width: 100%;
+}
+
+.apq-task-plan-footer {
+  right: 10px !important;
+  padding: 0 10px 0 10px;
+}
+
 //page-content-wrapper
 @media (min-width: 992px) {
   /* 992px */
@@ -1487,7 +1496,12 @@ $screen-md-min: 992px !default;
         margin-right: 0 !important; }
       .page-full-width .page-content-wrapper .page-content {
         margin-left: 0px !important; }
-
+  .page-content-full-width{
+    width: calc(100% - 235px - 40px);
+  }
+  .apq-task-plan-footer {
+    right: 30px !important;
+  }
 }
 
 //fade-in-up
@@ -4811,5 +4825,63 @@ a.title, a > span.title {
 .apq-schedule-status {
   option {
     background-color: white !important;
+  }
+}
+
+.tip-gantt-red-blue-theme {
+  $row-select-color : #e6e6e6;
+  $theme-red-color: $tipweb-red-clr;
+  $theme-blue-color: $tipweb-bg-clr;
+  .dx-gantt-tPrg {
+    position: absolute;
+    top: 0;
+    height: calc(100% - 10px);
+    z-index: 0;
+    margin: 5px 0 5px 0 !important;
+    border-radius: 0px !important;
+    background-color: $theme-red-color !important;
+    ::before, ::after {
+      border-left-color: rgba(255,255,255,0);
+      border-top-color: rgba(255,255,255,0);
+    }
+  }
+  .dx-selection.dx-row > td, .dx-selection.dx-row:hover > td {
+    background-color: $row-select-color !important;
+  }
+
+  .dx-selection.dx-row:not(.dx-row-focused):hover:not(.dx-row-lines) > td, .dx-selection.dx-row:not(.dx-row-focused):not(.dx-row-lines) > td {
+    border-bottom: 1px solid $row-select-color;
+    border-top: 1px solid $row-select-color;
+  }
+  .dx-gantt-sel{
+    background-color: $row-select-color !important;
+    border-top: 1px solid $row-select-color !important;
+    border-bottom: 1px solid $row-select-color !important;
+  }
+  .dx-gantt-parent {
+    height: 19px;
+    line-height: 19px;
+    background-color: $theme-blue-color !important;
+    border-left-color: $theme-blue-color !important;
+    border-right-color: $theme-blue-color !important;
+    border-top-color: $theme-blue-color !important;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .dx-gantt-task {
+    background-color: $theme-blue-color !important;
+    border-radius: 0px !important;
+  }
+}
+
+.tip-gantt-chart-read-only {
+  .dx-gantt-task-edit-progress, .dx-gantt-task-edit-start, .dx-gantt-task-edit-end{
+    display: none !important;
+  }
+}
+
+.tip-gantt-chart-restrict-tooltip {
+  .dx-gantt-task-edit-tooltip {
+    display: none !important;
   }
 }

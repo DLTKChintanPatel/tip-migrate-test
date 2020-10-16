@@ -1,4 +1,4 @@
-// LINT_TAG D5CA358F5B5776B59F22A8D71BE933689525AEE735275492D6E5331FFC3FC83F
+// LINT_TAG 72D3E4D7877F453B2ECC5E7BF9DF9EE6EFEC0FC685E27266D984537161BE0DC5
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -8,6 +8,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridGetSelectedRowsData, initGridStateStoring, getToolBarConfig, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridGetSelectedRowKeys } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openDmTaskCodeFindForm } from '../../common/dmTaskCodeFindForm/dmTaskCodeFindForm.controller';
+import { openApqStatusPresentationModal } from "./apqStatusPresentationModal/apqStatusPresentationModal.controller";
 
 class ApqTaskPlanController extends AdvProductQualityController {
     constructor(dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, $compile, $filter, messageDialogBoxService, notificationService, apqTaskPlanService) {
@@ -957,6 +958,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
             return false;
         }
         return true;
+    }
+
+    openPresentationModal() {
+        openApqStatusPresentationModal(this.apqTaskPlanGridData, this.apqRecord);
     }
 }
 

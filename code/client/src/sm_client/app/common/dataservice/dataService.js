@@ -1,5 +1,5 @@
 
-// LINT_TAG 6FE71BD368D13682D2A1FB5C9C10A4D0E9970400B07775AF902735BC2E726F52
+// LINT_TAG 1C2D48C81C65A65697BAD0F86B19E11A805C7B6B846E972404F00F13B19F0F14
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9345,6 +9345,10 @@ class DataService {
 
     saveLabelData(params) {
         return this.doPut('saveLabelData', params);
+    }
+
+    exportGanttChart(params) {
+        return this.doPut('apq/exportGanttChart', params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
