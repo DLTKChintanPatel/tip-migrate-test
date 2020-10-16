@@ -50,7 +50,7 @@ public class AgentLogDAO {
         return getAgentLog(businessUnit, serviceType, processType, agentType, null, null);
     }
     
-    public List<AgentLogDTO> getAgentLog(String businessUnit, String serviceType, String processType, String agentType,
+    public synchronized List<AgentLogDTO> getAgentLog(String businessUnit, String serviceType, String processType, String agentType,
             Long skipRows, Long takeRows) throws SQLException, IOException {
         List<AgentLogDTO> response = new ArrayList();
         
@@ -95,7 +95,7 @@ public class AgentLogDAO {
         return response;
     }
     
-    public Long getAgentLogCount(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
+    public synchronized Long getAgentLogCount(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
         Long response;
         
         StringBuilder sql = new StringBuilder(1024);
@@ -217,7 +217,7 @@ public class AgentLogDAO {
         session.save(logHeader);
     }
 
-    public List<AgentLogDTO> getAgentLogUpdates(String businessUnit, String serviceType, String processType, String agentType, long lastLogId) throws SQLException, IOException {
+    public synchronized List<AgentLogDTO> getAgentLogUpdates(String businessUnit, String serviceType, String processType, String agentType, long lastLogId) throws SQLException, IOException {
         List<AgentLogDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);

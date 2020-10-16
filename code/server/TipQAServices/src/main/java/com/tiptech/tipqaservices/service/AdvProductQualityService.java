@@ -1,4 +1,4 @@
-// LINT_TAG 94859FA420CBCC17175C0951349FDED2457377966AEF7284EE112340951BEA32
+// LINT_TAG 26C5F86C8FA114302E63E871F2AFFA881756664ABCFB51072DFBCEE2F8546235
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -595,14 +595,19 @@ public class AdvProductQualityService extends BaseDAO {
         //Get all elements regardless of screen name
         CustomElementGetResponseDTO customElementsForForOtherScreen = customDataCaptureService.getElementsByCustomRecord(session, customElementRequest);
         if (!customElementsForForOtherScreen.getElements().isEmpty()) {
+            Set <String> gUiElementKeySet = new HashSet<>();
             for (CustomElementDTO elementDTO: customElementsForForOtherScreen.getElements()) {
-                GUiElementsRevisions elementRev = new GUiElementsRevisions("APQ",
-                        apqRecord.getApqsn(),
-                        elementDTO.getElementId(),
-                        elementDTO.getGUiElementsPk(),
-                        elementDTO.getRevision(),
-                        apqRecord.getBusinessUnit());
-                session.saveOrUpdate(elementRev);
+                String key = String.valueOf(elementDTO.getElementId()) + '#' + String.valueOf(elementDTO.getGUiElementsPk()) + '#' + String.valueOf(elementDTO.getRevision());
+                if(!gUiElementKeySet.contains(key)) {
+                    gUiElementKeySet.add(key);
+                    GUiElementsRevisions elementRev = new GUiElementsRevisions("APQ",
+                            apqRecord.getApqsn(),
+                            elementDTO.getElementId(),
+                            elementDTO.getGUiElementsPk(),
+                            elementDTO.getRevision(),
+                            apqRecord.getBusinessUnit());
+                    session.saveOrUpdate(elementRev);
+                }
             }
         }
     }
