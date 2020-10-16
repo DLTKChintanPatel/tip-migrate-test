@@ -1,4 +1,4 @@
-// LINT_TAG C0A9FEC2752773662A5E7FEA5929FE874AA55284E2A27273387336CB3F3E294A
+// LINT_TAG C0DDA996882B4423587035F2622D0FFEEF67D2FB2D0CD7EEBFC296C043E4AFAC
 'use strict';
 
 class GtProcessCaliResultsService {
@@ -36,6 +36,10 @@ class GtProcessCaliResultsService {
 
     getCalRecord(request) {
         return this.dataService.getCalRecord(request).then(result => result.data);
+    }
+
+    saveLabelData(request) {
+        return this.dataService.saveLabelData(request).then(result => result.data);
     }
 
     static factory(dataService) {
