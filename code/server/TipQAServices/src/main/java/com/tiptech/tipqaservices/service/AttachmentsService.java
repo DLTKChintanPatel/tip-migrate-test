@@ -1,4 +1,4 @@
-// LINT_TAG FA4B95670E89E45D838533DC7B445FDBA5AA00FFDF6249B81C3D12D956314C78
+// LINT_TAG E0AE7B08CF217B5E937B20DA6F54C3907B4F905A59201DB261E2AE331DD41FB1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -188,6 +188,7 @@ public class AttachmentsService {
             updateRequest.setUpdateKind(UpdateKind.Insert);
             updateRequest.setModuleType(attachmentTo.getModuleType());
             updateRequest.setAttachmentGrp(0);
+            updateRequest.setBusinessUnit(request.getCopyToAttachmentDTO().getBusinessUnit());
             attachmentsDAO.updateAttachment(updateRequest, attachGrp);
         }
         
