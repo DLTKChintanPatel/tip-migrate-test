@@ -1,4 +1,4 @@
-// LINT_TAG B863792B95B13055A26249BB5C7E39A2E583E09E9FA662BB28775B737313CB59
+// LINT_TAG 20B613F3A04B51E294120FFE46B8E73A0CB6AF8CCDC4010BF9D8E1B3BCAB6E42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -164,6 +164,7 @@ import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCalCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalCritValidateDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
@@ -213,6 +214,7 @@ import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.time.DateFormatUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
@@ -5553,5 +5555,42 @@ public class GageAndToolService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
+    }
+
+    public ReportResponseDTO generateGtCalCsv(String fileName, GtCalCSVGenerateRequestDTO req){
+        ArrayList<CSVField> header = new ArrayList<>();
+        header.add(new CSVField("toolNum", "TOOL_NUMBER"));
+        header.add(new CSVField("toolDesc", "TOOL_DESC"));
+        header.add(new CSVField("partNumber", "PART_NUMBER"));
+        header.add(new CSVField("calCompleteDate", "CAL_COMPLETE_DATE"));
+        header.add(new CSVField("calDueDate", "CAL_DUE_DATE"));
+        header.add(new CSVField("passFail", "PASS_FAIL"));
+        header.add(new CSVField("certNumber", "CERT_NUMBER"));
+
+        List<Map<String, String>> entries = new ArrayList<>();
+        Map<String, String> entry = new HashMap<>();
+        if(req.getToolNum() != null) {
+            entry.put("toolNum", req.getToolNum());
+        }
+        if(req.getCalDueDate() != null) {
+            entry.put("toolDesc", req.getToolDesc());
+        }
+        if(req.getPartNumber() != null) {
+            entry.put("partNumber", req.getPartNumber());
+        }
+        if(req.getCalCompleteDate() != null) {
+            entry.put("calCompleteDate", DateFormatUtils.format(req.getCalCompleteDate(), "MM/dd/yyyy"));
+        }
+        if(req.getCalDueDate() != null) {
+            entry.put("calDueDate", DateFormatUtils.format(req.getCalDueDate(), "MM/dd/yyyy"));
+        }
+        if(req.getPassFail() != null) {
+            entry.put("passFail", req.getPassFail());
+        }
+        if(req.getCertNumber() != null) {
+            entry.put("certNumber", req.getCertNumber());
+        }
+        entries.add(entry);
+        return csvFileGenerateService.generateCSV(fileName, header, entries);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 29BF8AD38A80534B9DE9432CB5F6D38728165F51AADB4506031946E6212355A3
+// LINT_TAG 75A636E12F9C4D477C21B0A56B831F7856A0E2D68C349FB354CDFA80A2EA4FF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -66,6 +67,7 @@ import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcDfctCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcHoldOrReleaseRequestDTO;
 import com.tiptech.tipqaservices.dto.NcKeyDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcKeyDataGetResponseDTO;
@@ -2212,6 +2214,32 @@ public class NonconformanceController {
             response = new NcTraceableHistoryResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/nc/downloadCSV", method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadNcDfctCSV(@ModelAttribute("data") byte[] data) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            NcDfctCSVGenerateRequestDTO request = new ObjectMapper().readValue(data, NcDfctCSVGenerateRequestDTO.class);
+            String fileName = System.getProperty("user.home") + "/nc_dfct.csv";
+            ReportResponseDTO attachment = nonconformanceReportService.generateNcDfctCsv(fileName, request);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = attachment.getFilename();
+            headers.setContentDispositionFormData("attachment", filename);
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }

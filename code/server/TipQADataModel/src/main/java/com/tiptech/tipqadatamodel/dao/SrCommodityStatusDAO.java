@@ -1,4 +1,4 @@
-// LINT_TAG C9FA62EF5901FE9CAB05634B309EDAB2AA7BB320D6B75155B1028AB26904F574
+// LINT_TAG 78CD67E42C533AE65C610A75953E5D6CB2D086D264650014DB349C6F2CA507D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -252,7 +252,7 @@ public class SrCommodityStatusDAO extends BaseDAO {
         
         return response;
     }
-    
+
     private GHostVendorCommodityStatus getGHostVendorCommodityStatus(String businessUnit, String supplier, String site, String commRef) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GHostVendorCommodityStatus.class);
@@ -291,7 +291,11 @@ public class SrCommodityStatusDAO extends BaseDAO {
         return isSuccess;
     }
 
-    public Boolean updateGHostVendorCommodityStatus(String businessUnit, String supplier, String supStat, String site, String commRef) {
+    public Boolean updateGHostVendorCommodityStatus(String businessUnit, String supplier, String supStat, String site, String commRef){
+        return updateGHostVendorCommodityStatus(businessUnit, supplier, supStat, site, commRef, null);
+    }
+
+    public Boolean updateGHostVendorCommodityStatus(String businessUnit, String supplier, String supStat, String site, String commRef, String mrpType) {
         Boolean isSuccess = false;
 
         GHostVendorCommodityStatus gHost = getGHostVendorCommodityStatus(businessUnit, supplier, site, commRef);
@@ -314,6 +318,7 @@ public class SrCommodityStatusDAO extends BaseDAO {
         }
         gHost.setTranstat("R");
         gHost.setSupplierStatus(supStat);
+        gHost.setHostMrpType(mrpType);
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();

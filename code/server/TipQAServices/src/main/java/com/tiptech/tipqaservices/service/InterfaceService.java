@@ -1,4 +1,4 @@
-// LINT_TAG 4542A190291D52FB796BB51E0F7DAC2BEE2D330EC24D26819110F4C6CD947989
+// LINT_TAG 593BE2F47BB1A9B2C2ECCC8C48571DACF1A89FE356BCD6E43EDC847092D7A31C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3450,5 +3450,10 @@ public class InterfaceService {
             agentMaintenanceGridDataQueryDTO.setFilterOptions(request.getFilterOptions());
         }
         return agentMaintenanceGridDataQueryDTO;
+    }
+
+    public boolean interfaceExistsforBu(String mrpType, String businessUnit){
+        List<InterfaceProfileToBuDTO> interfaceProfilesforBu = interfaceDAO.getInterfaceProfiles(businessUnit);
+        return interfaceProfilesforBu.stream().filter(x -> mrpType.equals(x.getMrpType())).collect(Collectors.toList()).size() > 0;
     }
 }

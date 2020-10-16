@@ -1,4 +1,4 @@
-// LINT_TAG 9758890D564405C9A42F62879F2F1C155E535C457716DE001E3E883BFAB9E9A3
+// LINT_TAG 68E0D07CF70A283F75D57F242FEBBD5D42A602F243BF406C4EFB8AB4829F3AAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,9 +99,11 @@ import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcClosureReportDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.NcDfctCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcDispositionReportDTO;
 import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.util.CSVField;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -244,6 +246,9 @@ public class NonconformanceReportService {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    CSVFileGenerateService csvFileGenerateService;
     
     private <T> List<Triple<Long, ReportResponseDTO, T>> emailReport(Session session, List<Triple<Long, ReportResponseDTO, T>> reports, String busUnit, String reportType) {
         List<Triple<Long, ReportResponseDTO, T>> unsent = new ArrayList<>();
@@ -2577,6 +2582,47 @@ public class NonconformanceReportService {
             headerContent.setNcInspector(ncRecord.getNcInspector());
         }
         return headerContent;
+    }
+
+    public ReportResponseDTO generateNcDfctCsv(String fileName, NcDfctCSVGenerateRequestDTO req){
+        ArrayList<CSVField> header = new ArrayList<>();
+        header.add(new CSVField("ncnumber", "NCNUMBER"));
+        header.add(new CSVField("ncPn", "NC_PN"));
+        header.add(new CSVField("partDesc", "PART_DESC"));
+        header.add(new CSVField("ncPo", "NC_PO"));
+        header.add(new CSVField("ncQtyNc", "NC_QTY_NC"));
+        header.add(new CSVField("loginid", "LOGINID"));
+        header.add(new CSVField("ncSummary", "NC_SUMMARY"));
+        header.add(new CSVField("ncReferenceDoc", "NC_REFERENCE_DOC"));
+
+        List<Map<String, String>> entries = new ArrayList<>();
+        Map<String, String> entry = new HashMap<>();
+        if(req.getNcnumber() != null) {
+            entry.put("ncnumber", req.getNcnumber());
+        }
+        if(req.getNcPn() != null) {
+            entry.put("ncPn", req.getNcPn());
+        }
+        if(req.getPartDesc() != null) {
+            entry.put("partDesc", req.getPartDesc());
+        }
+        if(req.getNcPo() != null) {
+            entry.put("ncPo", req.getNcPo());
+        }
+        if(req.getNcQtyNc() != null) {
+            entry.put("ncQtyNc", String.valueOf(req.getNcQtyNc()));
+        }
+        if(req.getLoginid() != null) {
+            entry.put("loginid", req.getLoginid());
+        }
+        if(req.getNcSummary() != null) {
+            entry.put("ncSummary", req.getNcSummary());
+        }
+        if(req.getNcReferenceDoc() != null) {
+            entry.put("ncReferenceDoc", req.getNcReferenceDoc());
+        }
+        entries.add(entry);
+        return csvFileGenerateService.generateCSV(fileName, header, entries);
     }
 
 }

@@ -374,8 +374,6 @@ public class MainWindowController {
     private void populateMrpVersion(String interfaceType) {
         if (Enums.INTERFACE_TYPE.DELTEK.equals(interfaceType)) {
             String mrpVersions[] = {
-                    Enums.MRP_VERSION.V7p0.getValue(),
-                    Enums.MRP_VERSION.V7p1.getValue(),
                     Enums.MRP_VERSION.V7p1p1p42.getValue()
             };
             mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));

@@ -1,4 +1,4 @@
-// LINT_TAG 6CFF403A995D289FA11C6DDD4FBD757AB73753FBC2602D9989A485A0FDA66D00
+// LINT_TAG 4D3B3F2428DA8E7CB907B4B963A786EC87DCE4E93243F57A4997A7A9E70B4406
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -32,6 +32,7 @@ import com.tiptech.tipqaservices.dto.ApqApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportListResponseDTO;
@@ -47,6 +48,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityReportService;
 import com.tiptech.tipqaservices.service.AdvProductQualityService;
+import com.tiptech.tipqaservices.service.ReportService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -77,6 +79,9 @@ public class AdvProductQualityController {
 
     @Autowired
     ServletContext context;
+
+    @Autowired
+    ReportService reportService;
 
 
     @LoggableList
@@ -507,6 +512,30 @@ public class AdvProductQualityController {
             response = new ApqPwAdminResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/exportGanttChart", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> exportGanttChart(@RequestBody GanttChartExportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = reportService.exportGanttChart(req);
+            byte[] contents = attachment.getAttachment();
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }

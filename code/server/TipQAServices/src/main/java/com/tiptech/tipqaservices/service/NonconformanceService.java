@@ -4664,12 +4664,16 @@ public class NonconformanceService {
                         Set<String> approvalsWithoutDuplicates = new HashSet<>();
                         for (int i = 0; i < approvalGroups.size(); i++) {
                             if(!approvalsWithoutDuplicates.contains(approvalGroups.get(i).getApprovalGroup())) {
+                                GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(aNonconformance.getBusinessUnit());
+                                if((ncTypeHistObj.getUseEmailForNc() == null || ncTypeHistObj.getUseEmailForNc().isEmpty()) && gBusinessUnit != null) {
+                                    ncTypeHistObj.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+                                }
                                 //Reassign to fist approval group in list
                                 if (!found && isNullorEmpty(req.getNcWhoResp())) {
                                     reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, approvalGroups.get(i).getApprovalGroup(), null, true);
                                     found = true;
                                 }
-                                if ( i != 0 && ncTypeHistObj.getActivateParallelEmails().equals("T")) {
+                                if ( i != 0 && ncTypeHistObj.getActivateParallelEmails().equals("T") && "T".equals(ncTypeHistObj.getUseEmailForNc())) {
                                     notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncTypeHistObj.getNotiTempltAssigned(), null, false, approvalGroups.get(i).getApprovalGroup(), "", false,true);
                                 }
                                 NcAppr ncAppr = new NcAppr();

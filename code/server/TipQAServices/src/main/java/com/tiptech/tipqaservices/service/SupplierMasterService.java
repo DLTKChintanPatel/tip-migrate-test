@@ -1,4 +1,4 @@
-// LINT_TAG 6ACFAFAC564C6991FE748B7279FF106B55558E2DD3CF4F9A2EC25FB0EF44431E
+// LINT_TAG CFD67ACCC2B428DEA2C68F2641869EEA137529F255C50647E60E6E1A807DB3C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -346,6 +346,9 @@ public class SupplierMasterService {
 
     @Autowired
     private ValidationService validationService;
+
+    @Autowired
+    private InterfaceService interfaceService;
 
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
@@ -1652,6 +1655,10 @@ public class SupplierMasterService {
         BeanUtils.copyProperties( req, commodityStatus, "" );
 
         boolean success = srCommodityStatusDAO.saveCommodityStatus( commodityStatus );
+
+        if ( success ) {
+            insertIntoHostCommodityVendorTable(req);
+        }
         response.setIsSuccess( success );
         response.setSmRecord( commodityStatus );
         return response;
@@ -2602,5 +2609,13 @@ public class SupplierMasterService {
            response.setMessage("THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE");
        }
        return response;
+   }
+
+   private void insertIntoHostCommodityVendorTable(SrCommodityStatusSaveRequestDTO req){
+       if(interfaceService.interfaceExistsforBu(EnumTypes.MRP_TYPE.ORACLE.getValue(), req.getBusinessUnit())){
+           srCommodityStatusDAO.updateGHostVendorCommodityStatus( req.getBusinessUnit(), req.getSupplierNumber(), req.getSupplierStatus(), req.getSiteCode(), req.getCommRefNum(), "ORACLE");
+       }else if(interfaceService.interfaceExistsforBu(EnumTypes.MRP_TYPE.TIPQA.getValue(), req.getBusinessUnit())){
+           srCommodityStatusDAO.updateGHostVendorCommodityStatus( req.getBusinessUnit(), req.getSupplierNumber(), req.getSupplierStatus(), req.getSiteCode(), req.getCommRefNum(), null);
+       }
    }
 }
