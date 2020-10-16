@@ -1,4 +1,4 @@
-// LINT_TAG 594592D9F9F01208FFCA624169E178D4D49C3DB6F09C1E3BC1A59E80D197B032
+// LINT_TAG 4A84EA725BF474817F920BF6094E8E9EE994D8C8D079FC3EFB4C2063E7362C69
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -153,8 +153,8 @@ export function makeGanttTask(id, parentId, title, startTime, endTime, progress)
         id,
         parentId,
         title,
-        'start': new Date(startTime),
-        'end':   new Date(endTime),
+        'start': startTime ? new Date(startTime) : undefined,
+        'end':   endTime ? new Date(endTime) : undefined,
         progress
     };
 }
