@@ -63,7 +63,7 @@
                         ng-model='vm.record.appliesToDm' ng-change="vm.valueChanged()" class="dx-check-box-font-fix"
                         ng-focus="vm.helpModalListener(vm.vari[0].DM, 'Applies_to', '91d4440e2d76331338568da9ee2bb5d479b55615898418adc5f89982f26cc7a8:5')" >
                     </div>
-                    <label>{{ vm.vari[0].DM }}</label>
+                    <label ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}" >{{ vm.vari[0].DM }}</label>
                 </div>
         </fieldset>
     </div>

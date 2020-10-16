@@ -43,7 +43,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].CA}}</label>
+                                <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}" >{{vm.vari[0].CA}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.caTrace"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CA, 'Applies_to', 'bf5fd572737f2bfd2ca5e242585baa13656c58094424cfe92705e372dfb5799a:4')" />
                             </div>
@@ -52,7 +52,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].CH}}</label>
+                                <label  ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}">{{vm.vari[0].CH}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.chTrace"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CH, 'Applies_to', 'bf5fd572737f2bfd2ca5e242585baa13656c58094424cfe92705e372dfb5799a:5')"/>
                             </div>
@@ -61,7 +61,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].NC}}</label> 
+                                <label ng-attr-title="{{vm.vari[0].NC}}">{{vm.vari[0].NC}}</label> 
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.ncTrace"
                                 ng-focus="vm.helpModalListener(vm.vari[0].NC, 'Applies_to', 'bf5fd572737f2bfd2ca5e242585baa13656c58094424cfe92705e372dfb5799a:6')"/>
                             </div>

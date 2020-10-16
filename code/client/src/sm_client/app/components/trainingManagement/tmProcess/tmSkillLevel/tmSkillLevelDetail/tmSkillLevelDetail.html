@@ -33,34 +33,34 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToAm" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].AM_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:3')"> <label >{{vm.vari[0].AM_MODULE}} </label>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToAm" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].AM_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:3')"> <label ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}">{{vm.vari[0].AM_MODULE}} </label>
                             </div>
                             <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToNc" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].NC_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:4')"> <label >{{vm.vari[0].NC_MODULE}} </label>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToCa" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].CA_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:5')"> <label >{{vm.vari[0].CA_MODULE}} </label>
-                            </div>
-                            <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToRi" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].RI_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:6')"> <label >{{vm.vari[0].RI_MODULE}} </label>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToNc" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].NC_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:4')"> <label ng-attr-title="{{vm.vari[0].NC}}">{{vm.vari[0].NC_MODULE}} </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToGt" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].GT_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:7')"> <label >{{vm.vari[0].GT_MODULE}} </label>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToCa" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].CA_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:5')"> <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">{{vm.vari[0].CA_MODULE}} </label>
                             </div>
                             <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToSn" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].SN_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:8')"> <label >{{vm.vari[0].SN_MODULE}} </label>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToRi" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].RI_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:6')"> <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">{{vm.vari[0].RI_MODULE}} </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToIp" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:9')"> <label >{{vm.vari[0].IP_MODULE}} </label>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToGt" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].GT_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:7')"> <label ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vm.vari[0].GT_MODULE}} </label>
                             </div>
                             <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToTm" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].TM_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:10')"> <label >{{vm.vari[0].TM_MODULE}} </label>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToSn" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].SN_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:8')"> <label ng-attr-title="{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}">{{vm.vari[0].SN_MODULE}} </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToIp" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:9')"> <label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}" >{{vm.vari[0].IP_MODULE}} </label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToTm" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].TM_MODULE, 'Applies_to', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:10')"> <label ng-attr-title="{{vm.vari[0].TRAINING_MANAGEMENT}}">{{vm.vari[0].TM_MODULE}} </label>
                             </div>
                         </div>
                     </fieldset>
