@@ -1037,7 +1037,7 @@ public class CorrectiveActionService extends BaseDAO {
             if(priorTaskCompleted && "T".equals(caTypeHistObj.getSendTaskEmailPrior()) && "W".equals(caTypeHistObj.getStatusForTaskEmail())
                     && "WFL".equals(caRecord.getCaStatus()) && !isNullorEmpty(caTaskPlanDTO.getAssignTo())) {
                 notificationTemplateService.writeEmailRecordForCa(caRecord, caTypeHistObj.getNotiTempltAssigned(), null, false, caTaskPlanDTO.getAssignTo(), "", true, caTaskPlanDTO.getAssignTo(),
-                        false, caTaskPlanDTO.getCorrectCode(), caTaskPlanDTO.getCorrectLongDesc());
+                        false, caTaskPlanDTO.getCorrectCode(), caTaskPlanDTO.getCorrectLongDesc(), false);
             }
             if (canSave) {
                 caTaskPlan.setWhoModified(request.getLoginId());
@@ -1071,7 +1071,7 @@ public class CorrectiveActionService extends BaseDAO {
                 || (!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && isNullorEmpty(caTaskPlanOrig.getAssignTo())))
                 && "T".equals(caTypeHistObj.getSendTaskEmailAssigned())){
             notificationTemplateService.writeEmailRecordForCa(caRecord, caTypeHistObj.getNotiTempltAssigned(), "", false, caTaskPlanDTO.getAssignTo(), "", true,
-                    caTaskPlanDTO.getAssignTo(), false, caTaskPlanDTO.getCorrectCode(), caTaskPlanDTO.getCorrectLongDesc());
+                    caTaskPlanDTO.getAssignTo(), false, caTaskPlanDTO.getCorrectCode(), caTaskPlanDTO.getCorrectLongDesc(), false);
         }
         //Clear escalation fields on clear of assigned to field
         if (isNullorEmpty(caTaskPlanDTO.getAssignTo()) && !isNullorEmpty(caTaskPlanOrig.getAssignTo())) {
@@ -1996,7 +1996,7 @@ public class CorrectiveActionService extends BaseDAO {
                 } else {
                     //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
                     if("T".equals(caTypeObj.getUseEmailForCa())) {
-                        notificationTemplateService.writeEmailRecordForCa(correctObj, "", "", false, "", "", false, "", true);
+                        notificationTemplateService.writeEmailRecordForCa(correctObj, "", "", false, "", "", false, "", true, false);
                     }
                     
                 }
@@ -2050,9 +2050,9 @@ public class CorrectiveActionService extends BaseDAO {
                             correctiveActionDAO.saveCaAppr(caAppr);
                         } else if ("T".equals(caTypeObj.getActivateParallelEmails()) && "T".equals(caTypeObj.getUseEmailForCa())) {
                             if(i == 0) { //prevent sending subscription emails
-                                notificationTemplateService.writeEmailRecordForCa(correctObj, "", "", false, "", "", false, "", true);
+                                notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), "", false, "", "", false, "", true, true);
                             } else {
-                                notificationTemplateService.writeEmailRecordForCa(correctObj, "", "", false, "", "", false, "", false);
+                                notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), "", false,  approvalGroups.get(i).getGroupId(), "", false, "", false, true);
                             }
                         }
                         CaAppr caAppr = new CaAppr();
@@ -2207,7 +2207,7 @@ public class CorrectiveActionService extends BaseDAO {
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
                 if ("T".equals(caTypeObj.getUseEmailForCa())) {
-                    notificationTemplateService.writeEmailRecordForCa(correctObj, "", "", false, "", "", false, "", true);
+                    notificationTemplateService.writeEmailRecordForCa(correctObj, "", "", false, "", "", false, "", true, false);
                 }
                 break;
             default:
@@ -2228,7 +2228,7 @@ public class CorrectiveActionService extends BaseDAO {
                 for(CaTaskPlan caTaskPlan : caTaskPlansFromDb) {
                     if(!isNullorEmpty(caTaskPlan.getAssignTo())) {
                         notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltAssigned(), null, false, caTaskPlan.getAssignTo(), "", true, caTaskPlan.getAssignTo(),
-                                false, caTaskPlan.getCorrectCode(), caTaskPlan.getCorrectLongDesc());
+                                false, caTaskPlan.getCorrectCode(), caTaskPlan.getCorrectLongDesc(), false);
                     }
                 }
             }
@@ -2354,7 +2354,7 @@ public class CorrectiveActionService extends BaseDAO {
             caTypeObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
         }
         if("T".equals(caTypeObj.getUseEmailForCa())) {
-            notificationTemplateService.writeEmailRecordForCa(correctiveActionRecord, caTypeObj.getNotiTempltReassigned(), req.getReassignComntText(), false, "", req.getCcLoginId(), false, "", false);
+            notificationTemplateService.writeEmailRecordForCa(correctiveActionRecord, caTypeObj.getNotiTempltReassigned(), req.getReassignComntText(), false, "", req.getCcLoginId(), false, "", false, false);
         }
         
         return response;
@@ -2441,7 +2441,7 @@ public class CorrectiveActionService extends BaseDAO {
             caTypeObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
         }
         if(sendEmail && "T".equals(caTypeObj.getUseEmailForCa())) {
-            notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), "", false, assignedTo, ccLoginId, false, "", isProcessing);
+            notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), "", false, assignedTo, ccLoginId, false, "", isProcessing, false);
         }
     }
 
@@ -2579,7 +2579,7 @@ public class CorrectiveActionService extends BaseDAO {
             if (!isNullorEmpty(caTaskPlan.getAssignTo())) {
                 notificationTemplateService.writeEmailRecordForCa(carecord, caTypeHistObj.getNotiTempltAssigned(), "",
                         false, caTaskPlan.getAssignTo(), "", true, caTaskPlan.getAssignTo(), false,
-                        caTaskPlan.getCorrectCode(), caTaskPlan.getCorrectLongDesc());
+                        caTaskPlan.getCorrectCode(), caTaskPlan.getCorrectLongDesc(), false);
             }
         }
     }
@@ -3525,7 +3525,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
         //Update the subscriber of CAs
         if("T".equals(caType.getUseEmailForCa())) {
-            notificationTemplateService.writeEmailRecordForCa(fetched, "", req.getComments(), false, "", "", false, "", true);
+            notificationTemplateService.writeEmailRecordForCa(fetched, "", req.getComments(), false, "", "", false, "", true, false);
         }
         return response;
     }
