@@ -1,4 +1,4 @@
-// LINT_TAG 346EEB751E3D6F4C13459F4B5F81B3A8D8647010ED3932E4379C0E3ECD219C88
+// LINT_TAG CDC26552952661DA2D29B97494E6E8C54748207964A8F1AC9E334C7E7E3970B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.GanttChartDataDTO;
 import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
@@ -909,7 +910,9 @@ public class ReportService {
     public ReportResponseDTO exportGanttChart(GanttChartExportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
 
-        JRBeanCollectionDataSource ganttTaskDataSource = new JRBeanCollectionDataSource(request.getGanttChartTaskData());
+        handleNullValeusInTaskData(request.getGanttChartTaskData());
+
+        JRBeanCollectionDataSource ganttTaskDataSource = new JRBeanCollectionDataSource(handleNullValeusInTaskData(request.getGanttChartTaskData()));
         JRBeanCollectionDataSource headerFieldsData = new JRBeanCollectionDataSource(request.getHeaderFields());
         JRBeanCollectionDataSource footerFieldsData = new JRBeanCollectionDataSource(request.getFooterFields());
 
@@ -926,5 +929,19 @@ public class ReportService {
 
         exportToPdf(jasperPrint, response, "Gantt.pdf");
         return response;
+    }
+
+    private List<GanttChartDataDTO> handleNullValeusInTaskData(List<GanttChartDataDTO> taskData) {
+        Date minDate = taskData.stream().map(u -> u.getStart()).min(Date::compareTo).get();
+        return taskData.stream().map(task -> {
+            if (isNull(task.getStart()) || isNull(task.getEnd())) {
+                task.setStart(minDate);
+                task.setEnd(minDate);
+            }
+            if (StringHelper.isNullorEmpty(task.getSubTask())) {
+                task.setSubTask("");
+            }
+            return task;
+        }).collect(Collectors.toList());
     }
 }
