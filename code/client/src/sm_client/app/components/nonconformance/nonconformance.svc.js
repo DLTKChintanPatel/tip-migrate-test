@@ -1,4 +1,4 @@
-// LINT_TAG 7893F8C5AC940599807EC44BA730353F046527D721FA4D6B018FA52EA438E127
+// LINT_TAG FB6750D9C1332A440BE05C70D9CE13566EFF95AC47CA2564BB151C394FD26DA1
 'use strict';
 
 class NonconformanceService {
@@ -70,6 +70,10 @@ class NonconformanceService {
 
     saveNcDiscrepancy(request) {
         return this.dataService.saveNcDiscrepancy(request).then(result => result.data);
+    }
+
+    saveLabelData(request) {
+        return this.dataService.saveLabelData(request).then(result => result.data);
     }
 
     getNcSubscriptionGridColumns ( lang ) {

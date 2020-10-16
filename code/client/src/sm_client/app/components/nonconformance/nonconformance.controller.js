@@ -1,4 +1,4 @@
-// LINT_TAG 6F2CC6F95AB322F754C9A466F18BCCB21869E8B205B3C5C3CCBEE0896AA1889A
+// LINT_TAG C0EA5A3984FE0654A6D61FCD8E36592EA7E553BB7512116C2858E016CDE9CC5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -499,6 +499,79 @@ class NonconformanceController extends ComponentController {
             this.processReport.letters = this.domain.ncData.ncline.map(item => item.ncLetter);
         }
         angular.element('#processReport').modal('show');
+    }
+
+    handlePrintLabelOption() {
+        if (this.userData.businessUnitObj.printCsvLblFile == 'C') {
+            this.createCsv();
+        } else if (this.userData.businessUnitObj.printCsvLblFile == 'P') {
+            this.downloadReport('Label');
+        } else {
+            this.saveLabelData();
+        }
+    }
+
+    saveLabelData() {
+        if (!this.validateRequestData()) {
+            this.messageDialogBoxService.show(this.vari[0].INVALID_REQUEST, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        let ncDfctCSVData = this.prepParamsForCsv();
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "ncDfctCSVData": ncDfctCSVData
+        };
+
+        this.nonconformanceservice.saveLabelData(params).then(data => {
+            if ( data.message ) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.messageDialogBoxService.show(this.vari[0].NC_DFCT_LABEL_RECORD_SAVED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    prepParamsForCsv() {
+        return {
+            "ncnumber":       this.domain.ncData.ncRecord.ncnumber,
+            "ncPn":           this.domain.ncData.ncRecord.ncPn,
+            "partDesc":       this.domain.ncData.ncRecord.ncPnDesc,
+            "ncPo":           this.domain.ncData.ncRecord.ncPo,
+            "ncQtyNc":        this.domain.ncData.ncRecord.ncQtyNc,
+            "loginid":        this.domain.ncData.ncRecord.ncWhoResp,
+            "ncSummary":      this.domain.ncData.ncRecord.ncSummary,
+            "ncReferenceDoc": this.domain.ncData.ncRecord.ncReferenceDoc,
+        };
+    }
+
+    createCsv () {
+        let form = this.constructCsvDownloadForm();
+        form.submit();
+        document.body.removeChild( form );
+    }
+
+    constructCsvDownloadForm () {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'nc/downloadCSV';
+        var form = document.createElement( "form" );
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToCsvDownloadForm( form );
+
+        document.body.appendChild( form );
+        this.messageDialogBoxService.show(this.vari[0].CSV_CREATED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return form;
+    }
+
+    addFieldsToCsvDownloadForm ( form ) {
+        let data = JSON.stringify( this.prepParamsForCsv() );
+        let hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "data" );
+        hiddenField.setAttribute( "value", data );
+        form.appendChild( hiddenField );
     }
 
     downloadReport(reportType) {
