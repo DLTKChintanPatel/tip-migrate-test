@@ -9,7 +9,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class ApqGanttChartDTO {
+public class GanttChartDataDTO {
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date start;

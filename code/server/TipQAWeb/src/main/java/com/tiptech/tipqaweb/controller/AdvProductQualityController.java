@@ -1,4 +1,4 @@
-// LINT_TAG C12767DB28D1E5DFBCB95CF4CF5F853DDAB17BE66B74702928BC19EF2699F133
+// LINT_TAG 324A032C207A5021CE069652B006310CB55930A51870D3A208601D9A4BBAA851
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -32,7 +32,7 @@ import com.tiptech.tipqaservices.dto.ApqApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.ApqExportGanttRequestDTO;
+import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportListResponseDTO;
@@ -513,7 +513,7 @@ public class AdvProductQualityController {
     }
 
     @RequestMapping(value = "/apq/exportGanttChart", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> exportGanttChart(@RequestBody ApqExportGanttRequestDTO req) {
+    public ResponseEntity<byte[]> exportGanttChart(@RequestBody GanttChartExportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             ReportResponseDTO attachment = advProductQualityReportService.exportGanttChart(req);
