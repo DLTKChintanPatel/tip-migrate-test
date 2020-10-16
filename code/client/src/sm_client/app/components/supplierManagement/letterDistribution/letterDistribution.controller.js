@@ -1,4 +1,4 @@
-// LINT_TAG 6F39FC0AA81DD55A44CB4B883B7BFC15716E272D5FA1C032392A951DC1C7B4E0
+// LINT_TAG B2BA3656F8AB4ACEC78114147C4B6D3C27F177EE238EF5E0C2489D2578443F6E
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -66,7 +66,6 @@ class LetterDistributionController extends SupplierManagementController {
                 $log.info('RESULTS: ', this.domain.letterSetupTypeList);
                 this.domain.letterSetupTypeList.sort((a, b) => (a.configName > b.configName) ? 1 : -1);
             });
-        this.domain.letterSetupTypeList = [];
 
         this.letterDistributionService.getSupplierTypeList(params)
             .then(data => {
