@@ -1,4 +1,4 @@
-// LINT_TAG F714CD50F9D765E11A4423B285D3D112EE29D92BA528E19A75DAC438B36A5EAF
+// LINT_TAG E4091E0E63A64E39F98A3AED875E4F4A3A5E0C4F02FA36109308C3ACFCEB22EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2376,7 +2376,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         String businessUnit = agentInfo.getBusinessUnit();
 
         interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
-        if(!"T".equals(srLetterDistOptions.enableAutomateEmail)) {
+        if (!"T".equals(srLetterDistOptions.enableAutomateEmail)) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Automate Supplier Distributions is not enabled");
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sr Letter Distribution");
@@ -2386,10 +2386,10 @@ public class InterfaceCronsService extends InterfaceERPService {
         try {
             List<SrLetterDistribution> srLetterDistributionList = getSrLetterDistributionList(businessUnit);
 
-            for(SrLetterDistribution srLetterDistribution : srLetterDistributionList) {
-                if(!("T".equals(srLetterDistribution.getUseSupplier()) && "T".equals(srLetterDistribution.getAutomateDistribution()))) {
+            for (SrLetterDistribution srLetterDistribution : srLetterDistributionList) {
+                if (!("T".equals(srLetterDistribution.getUseSupplier()) && "T".equals(srLetterDistribution.getAutomateDistribution()))) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Use of Supplier Report Setup Destionation and/or Letter Distribution Automation is not checked for the Distribution Letter record: Description Name: "
+                            "Use of Supplier Report Setup Destination and/or Letter Distribution Automation is not checked for the Distribution Letter record: Description Name: "
                                     + srLetterDistribution.getDistributionName() , logs);
                     continue;
                 }
@@ -2400,7 +2400,11 @@ public class InterfaceCronsService extends InterfaceERPService {
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Supplier letter Distribution prepare letter to send: Description Name: " + srLetterDistribution.getDistributionName() , logs);
-
+                if (supplierLetterDistributionRequestDTO.getSupplierType() == null) {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Supplier letter Distribution : Description Name: " + srLetterDistribution.getDistributionName() + " : Missing Letter Setup Type", logs);
+                    continue;
+                }
                 BaseDTO letterSendResponse = supplierPerformanceReportService.prepareLetterToSend(supplierLetterDistributionRequestDTO);
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
