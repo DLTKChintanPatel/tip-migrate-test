@@ -1,4 +1,4 @@
-// LINT_TAG 3D90CCC04EA59508BE08BB95FCAEFF2EC65A5627E02704B65D29F0A222219C26
+// LINT_TAG 2CB37B5987F365ECE7452E75CD6E164080968D2FEF543B2AE17D6CBF5702BB16
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -35,7 +35,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ApqClosureReportDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetResponseDTO;
-import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveRequestDTO;
@@ -606,27 +605,5 @@ public class AdvProductQualityReportService extends BaseDAO {
 
     private String getTextForApqReport(Long mtsn, String businessUnit, boolean shouldPrint){
         return reportService.getTextForReport(mtsn, businessUnit, shouldPrint, "APQ", "A");
-    }
-
-    public ReportResponseDTO exportGanttChart(GanttChartExportRequestDTO request) throws Exception {
-        ReportResponseDTO response = new ReportResponseDTO();
-
-        JRBeanCollectionDataSource ganttTaskDataSource = new JRBeanCollectionDataSource(request.getGanttChartTaskData());
-        JRBeanCollectionDataSource headerFieldsData = new JRBeanCollectionDataSource(request.getHeaderFields());
-        JRBeanCollectionDataSource footerFieldsData = new JRBeanCollectionDataSource(request.getFooterFields());
-
-        Map<String, Object> parameters = new HashMap<>();
-
-        parameters.put("taskData", ganttTaskDataSource);
-        parameters.put("headerFieldsData", headerFieldsData);
-        parameters.put("footerFieldsData", footerFieldsData);
-
-        /* Using compiled version(.jasper) of Jasper report to generate PDF */
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "apqGanttChart" + File.separator + "apqGanttChart.jasper";
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-
-        reportService.exportToPdf(jasperPrint, response, "Gantt.pdf");
-        return response;
     }
 }

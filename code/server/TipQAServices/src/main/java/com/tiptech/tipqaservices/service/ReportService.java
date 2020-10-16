@@ -1,4 +1,4 @@
-// LINT_TAG B68C5D0992D9DC67E778D4DF837C4FB613B6B1D3D5A128C701FBF0D6F58F8FD
+// LINT_TAG 346EEB751E3D6F4C13459F4B5F81B3A8D8647010ED3932E4379C0E3ECD219C88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,12 +27,14 @@ import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
+import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -79,6 +81,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -901,5 +904,27 @@ public class ReportService {
                     !isNull(mtsn) ? mtsn : 0), businessUnit, false).getMemoHtml());
         }
         return !isNull(response) ? response : "";
+    }
+
+    public ReportResponseDTO exportGanttChart(GanttChartExportRequestDTO request) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+
+        JRBeanCollectionDataSource ganttTaskDataSource = new JRBeanCollectionDataSource(request.getGanttChartTaskData());
+        JRBeanCollectionDataSource headerFieldsData = new JRBeanCollectionDataSource(request.getHeaderFields());
+        JRBeanCollectionDataSource footerFieldsData = new JRBeanCollectionDataSource(request.getFooterFields());
+
+        Map<String, Object> parameters = new HashMap<>();
+
+        parameters.put("taskData", ganttTaskDataSource);
+        parameters.put("headerFieldsData", headerFieldsData);
+        parameters.put("footerFieldsData", footerFieldsData);
+
+        /* Using compiled version(.jasper) of Jasper report to generate PDF */
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "ganttChart" + File.separator + "ganttChart.jasper";
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+
+        exportToPdf(jasperPrint, response, "Gantt.pdf");
+        return response;
     }
 }

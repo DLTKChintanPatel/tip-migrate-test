@@ -1,4 +1,4 @@
-// LINT_TAG 324A032C207A5021CE069652B006310CB55930A51870D3A208601D9A4BBAA851
+// LINT_TAG 4D3B3F2428DA8E7CB907B4B963A786EC87DCE4E93243F57A4997A7A9E70B4406
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -48,6 +48,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.AdvProductQualityReportService;
 import com.tiptech.tipqaservices.service.AdvProductQualityService;
+import com.tiptech.tipqaservices.service.ReportService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -78,6 +79,9 @@ public class AdvProductQualityController {
 
     @Autowired
     ServletContext context;
+
+    @Autowired
+    ReportService reportService;
 
 
     @LoggableList
@@ -512,11 +516,11 @@ public class AdvProductQualityController {
         return response;
     }
 
-    @RequestMapping(value = "/apq/exportGanttChart", method = RequestMethod.PUT)
+    @RequestMapping(value = "/exportGanttChart", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> exportGanttChart(@RequestBody GanttChartExportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
-            ReportResponseDTO attachment = advProductQualityReportService.exportGanttChart(req);
+            ReportResponseDTO attachment = reportService.exportGanttChart(req);
             byte[] contents = attachment.getAttachment();
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
