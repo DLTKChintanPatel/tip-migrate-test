@@ -1,4 +1,4 @@
-// LINT_TAG 4CFC5D18266345DF8354B26DA01A4C976B7DC02E78CC2229E122BE74BE2C3C21
+// LINT_TAG 747951AEA4524CEA686AEF373B7FEC182B3700B2E6E2E3D5A9A7CE73FB7BE0C
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -16,6 +16,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
         this.timeout = $timeout;
+        this.$scope = $scope;
 
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
@@ -250,7 +251,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         params.supplierType = this.record.supplierType && this.record.supplierType.vendorType && this.record.supplierType.vendorType.trim() !== "" ? this.record.supplierType.vendorType : "";
         params.printGroup = this.record.printGroup;
         params.mrpStatus = this.record.mrpStatus && this.record.mrpStatus.trim() !== "" ? this.record.mrpStatus : "";
-        params.srCategory = this.record.srCategory ? this.record.srCategory.srCategory : "";
+        params.srCategory = (this.record.srCategory && (this.record.srCategory.constructor === Object && !jQuery.isEmptyObject(this.record.srCategory))) ? this.record.srCategory.srCategory : "";
 
         params.qualOneMonth = isNaN(parseInt(this.record.qualOneMonth)) ? this.record.qualOneMonth : '=' + this.record.qualOneMonth;
         params.delOneMonth = isNaN(parseInt(this.record.delOneMonth)) ? this.record.delOneMonth : '=' + this.record.delOneMonth;
@@ -364,6 +365,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
             } else if (data.srLetterDistributionRecord) {
                 if (!params.isNew) {
                     let srLetterDistributionRecord = angular.copy(data.srLetterDistributionRecord);
+
                     let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
                     if (index != -1) {
                         this.domain.originalGridData[index] = srLetterDistributionRecord;

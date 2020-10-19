@@ -1,4 +1,4 @@
-// LINT_TAG B2BA3656F8AB4ACEC78114147C4B6D3C27F177EE238EF5E0C2489D2578443F6E
+// LINT_TAG 8160409EB1A11889BD41D718DF35A70969156E9D8C6597718BE24CFB5AF1423F
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -34,7 +34,9 @@ class LetterDistributionController extends SupplierManagementController {
                 this.springlogout();
             }
         });
+
         this.getSetupData();
+
         this.applyMenuItemAccess();
     }
     //TODO: incorporate menutItemAccess centrally
@@ -66,7 +68,6 @@ class LetterDistributionController extends SupplierManagementController {
                 $log.info('RESULTS: ', this.domain.letterSetupTypeList);
                 this.domain.letterSetupTypeList.sort((a, b) => (a.configName > b.configName) ? 1 : -1);
             });
-
         this.letterDistributionService.getSupplierTypeList(params)
             .then(data => {
                 $log.info('Received: ', data);
