@@ -1,4 +1,4 @@
-// LINT_TAG BDEC34289FE9F44EBA5AA61E6A8FCEAB5CB0CCF8E57244D688C154AFF782B01F
+// LINT_TAG DBA8ED675B784D745EDC164CC1C6FC57D40896EAABC9284DD33D4AD90C78FCFC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2133,7 +2133,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     performMultiClock() {
         $log.info("performMultiClock");
-        runMultiClock(this);
+        return runMultiClock(this);
     }
 
     performClockOn() {
@@ -2166,7 +2166,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     clockOff() {
         let self = this;
-        runClockOff(this.userData.loginId, this.domain, this).then(result => {
+        return runClockOff(this.userData.loginId, this.domain, this).then(result => {
             $log.info("clockOff: ", result);
             if (result.clockedOff) {
                 if (result.userId == self.userData.loginId) {
@@ -4050,23 +4050,34 @@ class ShopFloorExecutionController extends ComponentController {
                     this.checkForGroupCompletionDeferResolve(groupManagementInfo, "completed");
                     return;
                 }
-                this.advanceOperation(groupManagementInfo);
-                this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false).then(() => {
-                    let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
-                    if (data.data && !this.isNullOrEmpty(data.data.woCloseVerificationMsg)) {
-                        woCloseVerificationMsgPromise = this.domain.messageDialogBoxService.show(data.data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                    woCloseVerificationMsgPromise.then(modalCloseAction => {
+                let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.data && !this.isNullOrEmpty(data.data.woCloseVerificationMsg)) {
+                    woCloseVerificationMsgPromise = this.domain.messageDialogBoxService.show(data.data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                woCloseVerificationMsgPromise.then(modalCloseAction => {
+                    this.getUserPreference().then(() => {
                         if (this.ClockOffCompletingSFEOP) {
                             this.getClockState().then(() => {
                                 if (this.clockOnActive && data.data.isStepComplete == true) {
                                     if (this.userData.businessUnitObj.allowMultiTime != "T") {
-                                        this.clockOff();
+                                        this.clockOff().then(() => {
+                                            this.advanceOperation(groupManagementInfo);
+                                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
+                                        });
                                     } else {
-                                        this.performMultiClock();
+                                        this.performMultiClock().then(() => {
+                                            this.advanceOperation(groupManagementInfo);
+                                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
+                                        });
                                     }
+                                } else {
+                                    this.advanceOperation(groupManagementInfo);
+                                    this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
                                 }
                             });
+                        } else {
+                            this.advanceOperation(groupManagementInfo);
+                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this, false, false);
                         }
                     });
                 });

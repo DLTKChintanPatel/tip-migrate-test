@@ -1,4 +1,4 @@
-// LINT_TAG 765DD0D2AC905582757891DFC6212E7C714C15F3DA1001A7D1C8538EEADF882A
+// LINT_TAG B3926E52929DEA8939CFEA1EFEFD90A113A022677E53437120FE7110297D404F
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -51,6 +51,12 @@ class LetterDistributionListController extends LetterDistributionController {
     loadData() {
         if (this.domain.originalGridData) {
             this.letterDistributionListData = this.domain.originalGridData;
+            this.letterDistributionListData.forEach(letterDistribution => {
+                let supplierTypeObj = this.domain.supplierTypeList.find(supplierTypeItem => {
+                    return letterDistribution.supplierType == supplierTypeItem.vendorType;
+                }) || {};
+                letterDistribution.supplierTypeDesc = supplierTypeObj.vendorTypeDesc || "";
+            });
         } else {
             this.letterDistributionListData = [];
         }

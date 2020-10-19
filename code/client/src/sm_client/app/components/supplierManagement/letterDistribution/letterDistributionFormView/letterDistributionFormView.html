@@ -80,7 +80,7 @@
                     <label for="setupType" >{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.record.setupType" ng-options="temp for temp in vm.domain.letterSetupTypeList"  ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-focus="vm.helpModalListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:6')"></select>
+                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.record.setupType" ng-options="temp as temp.configName for temp in vm.domain.letterSetupTypeList track by temp.srVendorLetterPk"  ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-focus="vm.helpModalListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:6')"></select>
                 </div>
             </div>
             <!-- Alway display graphic image if exist-->
@@ -152,7 +152,7 @@
                 <label for="supplierType" style="float:right" >{{vm.vari[0].SUPPLIER_TYPE}}</label>
             </div>
             <div class="col-sm-4">
-                <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.record.supplierType" ng-change="vm.valueChanged()" ng-options="item as item.vendorTypeDesc for item in vm.domain.supplierTypeList"  ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:15')"></select>
+                <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.record.supplierType"  ng-options="item as item.vendorTypeDesc for item in vm.domain.supplierTypeList track by item.srVendorTypePk" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:15')"></select>
             </div>
         </div>
         <div class="col-sm-12">
@@ -177,7 +177,7 @@
                 <label for="srCategory" style="float:right" >{{vm.vari[0].SM_SR_CATEGORY}}</label>
             </div>
             <div class="col-sm-4">
-                <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.record.srCategory" ng-options="item as item.srCategory for item in vm.domain.srCategoryList" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-focus="vm.helpModalListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:18')"></select>
+                <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.record.srCategory" ng-options="item as item.srCategory for item in vm.domain.srCategoryList track by item.srSetupPk" ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-focus="vm.helpModalListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:18')"></select>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 2E64EC7765FB7200A9DA6AF90FFE1E386F41829C713EDBA0DAA730287308E9E7
+// LINT_TAG 9D559E635B29B82EF1155A1F90456C8203FE9250FFB6DA70F618D556182EEBF3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -671,7 +671,7 @@ class ncDispositionController extends NonconformanceController {
     enableDisableTaskPlanButton () {
         if ( !super.objectIsEmpty( this.ncLineItem ) && this.ncLineItem.detailTaskPlanReq == 'T' ) {
             this.taskPlanEnable = true;
-            if ( this.ncLineItem.dispDescription != this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
+            if (this.isNullOrEmpty(this.ncLineItem.dispDescription)) {
                 if (!this.isStandardTextUsed) {
                     this.ncLineItem.dispDescription = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
                 }
@@ -1714,6 +1714,7 @@ class ncDispositionController extends NonconformanceController {
                         .then( data => {
                             if (data.data.message == "FORCE_TO_CREATE_CHILD_NC") {
                                 this.forceNavigate = true;
+                                this.setSavedDipositionData();
                                 this.processChildNc();
                                 resolve([]);
                             } else {
@@ -2005,7 +2006,6 @@ class ncDispositionController extends NonconformanceController {
                     "businessUnit": this.userData.businessUnit,
                     "typeRev":      0
                 };
-                this.setSavedDipositionData();
                 this.dataService.nonconformanceGetNcType(params)
                     .then( data => {
                         $log.info( 'Received: ', data.data );
@@ -2212,7 +2212,7 @@ class ncDispositionController extends NonconformanceController {
                 }
             });
         } else {
-            return $q.resolve([]);
+            return this.$q.resolve([]);
         }
     }
 

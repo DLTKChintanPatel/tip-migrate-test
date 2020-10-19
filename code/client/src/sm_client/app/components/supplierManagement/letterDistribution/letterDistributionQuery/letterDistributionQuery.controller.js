@@ -1,4 +1,4 @@
-// LINT_TAG FF44F6419F56AE7C9A90B90A6372EBF991849C23DD148D5717992C7E3CB09AFA
+// LINT_TAG 2C80E29E5F3254BC2D851B37DA7E14DC74559B58897FB57FFF1C767A4A394F7
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -51,7 +51,7 @@ class LetterDistributionQueryController extends LetterDistributionController {
 
     clearQuery() {
         $log.info( 'clearQuery' );
-        this.domain.queryData = {};
+        this.domain.queryData.active = true;
     }
 
     queryData() {
@@ -63,11 +63,14 @@ class LetterDistributionQueryController extends LetterDistributionController {
             "distributionName":     this.domain.queryData.distributionName,
             "description":          this.domain.queryData.description,
             "supplier":             this.domain.queryData.supplier,
-            "supplierType":         this.domain.queryData.supplierType,
-            "srCategory":           this.domain.queryData.srCategory,
+            "supplierType":         this.domain.queryData.supplierType.vendorType,
+            "srCategory":           this.domain.queryData.srCategory.srCategory,
             "printGroup":           this.domain.queryData.printGroup,
             "mrpStatus":            this.domain.queryData.mrpStatus,
-            "automateDistribution": (this.domain.queryData.automateDistribution == true || this.domain.queryData.automateDistribution == false) ? ((this.domain.queryData.automateDistribution == true) ? "T" : "F") : undefined,
+            "automateDistribution": (this.domain.queryData.automateDistribution == true
+                || this.domain.queryData.automateDistribution == false)
+                ? ((this.domain.queryData.automateDistribution == true) ? "T" : "F")
+                : undefined,
         };
         this.letterDistributionQueryService.getLetterDistributionList( params )
             .then( data => {
