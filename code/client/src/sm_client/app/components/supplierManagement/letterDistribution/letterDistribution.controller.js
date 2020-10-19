@@ -1,4 +1,4 @@
-// LINT_TAG E7FB946F4FA988F538940095E30F372F6CC4C00E3B0AA3B00FE0F7516EB06A3A
+// LINT_TAG 8160409EB1A11889BD41D718DF35A70969156E9D8C6597718BE24CFB5AF1423F
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -58,7 +58,16 @@ class LetterDistributionController extends SupplierManagementController {
 
     getSetupData() {
         let params = this.getParamBase();
-
+        this.letterDistributionService.getLetterSetupTypes(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                }
+                this.domain.letterSetupTypeList = data.letterSetupList;
+                $log.info('RESULTS: ', this.domain.letterSetupTypeList);
+                this.domain.letterSetupTypeList.sort((a, b) => (a.configName > b.configName) ? 1 : -1);
+            });
         this.letterDistributionService.getSupplierTypeList(params)
             .then(data => {
                 $log.info('Received: ', data);
