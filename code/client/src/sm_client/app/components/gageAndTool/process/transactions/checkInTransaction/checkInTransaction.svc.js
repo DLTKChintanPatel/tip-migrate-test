@@ -1,4 +1,4 @@
-// LINT_TAG 9B9C299F35C881886B327C91C056F66BD1F36CC55780563D61F93B3D577E88C0
+// LINT_TAG E36721F6CA4C5583A5B92BB5A9EA145EC1DAF28D67EF182EE0482D8A6BE566DD
 'use strict';
 
 class CheckInTransactionService {
@@ -9,7 +9,7 @@ class CheckInTransactionService {
     getGtType(params) {
         return this.dataService.getGtType(params).then(result => result.data);
     }
-    
+
     getLoginIdList(params) {
         return this.dataService.getLoginIdList(params).then(result => result.data);
     }
@@ -25,7 +25,7 @@ class CheckInTransactionService {
     getTransactionInByEmployeeList(params) {
         return this.dataService.getTransactionInByEmployeeList(params).then(result => result.data);
     }
-    
+
     getTransactionInFromCustomerList(params) {
         return this.dataService.getTransactionInFromCustomerList(params).then(result => result.data);
     }
@@ -53,42 +53,42 @@ class CheckInTransactionService {
     getPreventDefaultColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'intervalType',
-                caption: lang.INTERVAL_TYPE
+                "alignment": 'center',
+                "dataField": 'intervalType',
+                "caption":   lang.INTERVAL_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'intervalsQtyToDate',
-                caption: lang.CURRENT_INTERVAL
+                "alignment": 'center',
+                "dataField": 'intervalsQtyToDate',
+                "caption":   lang.CURRENT_INTERVAL
             },
             {
-                alignment: 'center',
-                dataField: 'commRefNum',
-                caption: lang.PROCEDURE_CODE
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   lang.PROCEDURE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'pmDueDate',
-                dataType : 'date',
-                caption: lang.DATE_NEXT_PM_DUE
+                "alignment": 'center',
+                "dataField": 'pmDueDate',
+                "dataType":  'date',
+                "caption":   lang.DATE_NEXT_PM_DUE
             },
             {
-                alignment: 'center',
-                dataField: 'pmLastIntervalCompleted',
-                caption: lang.LAST_INTERVAL_COMPLETED 
+                "alignment": 'center',
+                "dataField": 'pmLastIntervalCompleted',
+                "caption":   lang.LAST_INTERVAL_COMPLETED
             },
             {
-                alignment: 'center',
-                dataField: 'pmIntervalFrequency',
-                caption: lang.INTERVAL_FREQUENCY 
+                "alignment": 'center',
+                "dataField": 'pmIntervalFrequency',
+                "caption":   lang.INTERVAL_FREQUENCY
             },
             {
-                alignment: 'center',
-                dataField: 'pmIntervalsDue',
-                caption: lang.INTERVAL_DUE 
+                "alignment": 'center',
+                "dataField": 'pmIntervalsDue',
+                "caption":   lang.INTERVAL_DUE
             }
-        ]
+        ];
         return columns;
     }
 
@@ -103,7 +103,7 @@ class CheckInTransactionService {
     getCurrentDBTime() {
         return this.dataService.getCurrentDBTime().then(result => result.data);
     }
-    
+
     static factory ( dataService ) {
         return new CheckInTransactionService( dataService );
     }

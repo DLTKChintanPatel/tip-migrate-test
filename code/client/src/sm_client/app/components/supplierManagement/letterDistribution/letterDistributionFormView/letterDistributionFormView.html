@@ -80,7 +80,7 @@
                     <label for="setupType" >{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.record.setupType" ng-options="temp.configName for temp in vm.domain.letterSetupTypeList"  ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-focus="vm.helpModalListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:6')"></select>
+                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.record.setupType" ng-options="temp for temp in vm.domain.letterSetupTypeList"  ng-change="vm.valueChanged()" ng-disabled="vm.domain.readOnly || !vm.isScreenActive()" ng-focus="vm.helpModalListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', '51f54fc9143e90cc56031d8de768accf44110987dea1398b7983c486e31b9e52:6')"></select>
                 </div>
             </div>
             <!-- Alway display graphic image if exist-->

@@ -1,4 +1,4 @@
-// LINT_TAG 45B3B2150D479B11FBC3513BB446A54856A6C6C8F35BBDDEB687E2AA1788D18F
+// LINT_TAG 932389348A858E16803A2C264466DD24B482B2CA62DF0030291C68D238A653B
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -16,6 +16,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
         this.timeout = $timeout;
+        this.$scope = $scope;
 
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
@@ -61,9 +62,24 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     }
 
     changeRecordTo(record) {
-        this.timeout(()=>{
-            this.record = angular.copy(record);
-        }, 0);
+        let params = this.getParamBase();
+        this.domain.letterSetupTypeList = [];
+        this.letterDistributionService.getLetterSetupTypes(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                }
+                data.letterSetupList.sort((a, b) => (a.configName > b.configName) ? 1 : -1);
+                let letterList = [];
+                for (var i = 0; i < data.letterSetupList.length; i++) {
+                    letterList.push(data.letterSetupList[i].configName);
+                }
+                this.domain.letterSetupTypeList = letterList;
+                $log.info('RESULTS: ', this.domain.letterSetupTypeList);
+
+                this.record = angular.copy(record);
+            });
     }
 
     valueChanged() {
@@ -239,7 +255,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         params.limitRating = this.record.limitRating;
         params.includeMonth = this.record.includeMonth;
         params.useSupplier = this.record.useSupplier;
-        params.setupType = this.record.setupType ? this.record.setupType.configName : "";
+        params.setupType = this.record.setupType;
         // params.includeGraphic = this.record.includeGraphic;
         params.reportOption = this.record.reportOption;
         params.automateDistribution = this.record.automateDistribution;
