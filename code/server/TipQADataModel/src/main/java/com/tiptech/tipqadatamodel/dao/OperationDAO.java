@@ -1,4 +1,4 @@
-// LINT_TAG AAA57C0D21CC600F87A30A625C96D820BFF9556EA30AAB1611FAFA4FAAAA36EE
+// LINT_TAG 5C1FFB243A25D85ECE63B303ED219617870E1D0433B8A06C75D6D1134339FBD5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -569,20 +569,7 @@ public class OperationDAO extends BaseDAO {
         GOperationExt result = (GOperationExt) cr.uniqueResult();
         return result;
     }
-    
-    /**
-     * @author aef
-     * method to get gOperation web extension criteria for opCode queryBuilder
-     * 
-     * @param request query builder opCode Request
-     * @param businessUnitList
-     * @return list of extension criteria
-     */
-//    private List<GOperationExt> getOperationCodeExtensionList(List<String> businessUnitList){
-//        Session session = sessionFactory.getCurrentSession();
-//        return getOperationCodeExtensionList(session, businessUnitList);
-//    }
-    
+
     public List<GOperationExt> getOperationCodeExtensionList(List<String> businessUnitList, List<String> operationCodeIds) {
         Session session = sessionFactory.getCurrentSession();
         return getOperationCodeExtensionList(session, businessUnitList, operationCodeIds);
@@ -1002,13 +989,8 @@ public class OperationDAO extends BaseDAO {
                 session.update(operationRecord);
             }
             
-            GOperation newGOperation = getGOperationByPlanNumber(session,
-                    operationRecord.getOperationCode(),
-                    operationRecord.getPlanNumber(),
-                    operationRecord.getPlanRevision(),
-                    operationRecord.getBusinessUnit());
             
-            extensionProperties.setGOperationPk(newGOperation.getGOperationPk());
+            extensionProperties.setGOperationPk(operationRecord.getGOperationPk());
             BeanUtils.copyProperties(operationRecord, gOperationHist);
             if(OldExtProperties != null){
                 extensionProperties.setOperationExtId(OldExtProperties.getOperationExtId());
@@ -1019,16 +1001,16 @@ public class OperationDAO extends BaseDAO {
             }
 
             if (StringHelper.isNullorEmpty(extensionProperties.getAppliesToMfgPlan())) {
-                extensionProperties.setAppliesToMfgPlan("F");
+                extensionProperties.setAppliesToMfgPlan("T");
             }
 
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
             if(requiredToolList != null && requiredToolList.size() > 0) {
                 for(OpCritRequiredTools item : requiredToolList){
-                    item.setOperationCode(newGOperation.getOperationCode());
-                    item.setRevision(newGOperation.getRevision());
-                    item.setBusinessUnit(newGOperation.getBusinessUnit());
+                    item.setOperationCode(operationRecord.getOperationCode());
+                    item.setRevision(operationRecord.getRevision());
+                    item.setBusinessUnit(operationRecord.getBusinessUnit());
                     session.save(item);
                 }
             }
