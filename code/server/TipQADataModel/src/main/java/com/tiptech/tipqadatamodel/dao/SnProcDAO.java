@@ -1,4 +1,4 @@
-// LINT_TAG F95E583029855C2BA7C7B1A17EA7337663C32FC5FF086CA24F2E9D1F47609060
+// LINT_TAG A14C1709D1945F01DB9E9E14C38730ADAC778A093E91E601CC47E203E7231643
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2062,7 +2062,7 @@ public class SnProcDAO extends BaseDAO {
             }
             
             if (result.getOperationCode() == null && (operationSteps != null) && (woOperationStep != null)) {
-                Boolean checkOperation = (!"0".equals(aRequest.getDefectCode()));
+                Boolean checkOperation = !isNull(aRequest.getDefectCode()) && (!"0".equals(aRequest.getDefectCode()));
         
                 // Look for condition where the last operation was Assign, but Assign is not
                 // the first sn_routing record.  This will happen where the administrator
@@ -2095,8 +2095,8 @@ public class SnProcDAO extends BaseDAO {
                             } else {
                                 // Advance through the routing operation looking for the current operation
                                 getNext = Objects.equals(aRequest.getOperationCode(), nextOperationStep.getOperationCode()) &&
-                                        Objects.equals(aRequest.getStepOrder(), nextOperationStep.getStepOrder()) &&
-                                        Objects.equals(aRequest.getStepOrderSub(), nextOperationStep.getStepOrderSub());
+                                        (isNull(aRequest.getStepOrder()) || Objects.equals(aRequest.getStepOrder(), nextOperationStep.getStepOrder())) &&
+                                        (isNull(aRequest.getStepOrderSub()) || Objects.equals(aRequest.getStepOrderSub(), nextOperationStep.getStepOrderSub()));
 
                                 // We've found the last operation. If the "check pass fail"
                                 // is on for the last operation and the last operation failed then return

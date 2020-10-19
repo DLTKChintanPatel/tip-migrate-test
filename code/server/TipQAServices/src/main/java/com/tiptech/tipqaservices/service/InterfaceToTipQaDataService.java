@@ -1,4 +1,4 @@
-// LINT_TAG 9C469DCDB20FD74F5D573663823C97E2AC9D0E8E612327B5D89E109A650F3435
+// LINT_TAG B1A9E056E351DEAD8CDE679B4091A18E2EC5CB8E15969CCCFEA6C9EA35719AEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2060,7 +2060,11 @@ public class InterfaceToTipQaDataService {
                                        String[] propertiesToSkip) throws IOException, SQLException {
         //Nothing to do for new record
         if (newRecord == true) {
-            copyProperties(source, target, propertiesToSkip);
+            if (!isNull(propertiesToSkip)) {
+                copyProperties(source, target, propertiesToSkip);
+            } else {
+                copyProperties(source, target);
+            }
             return;
         }
         String propertyName = null;
@@ -2622,6 +2626,11 @@ public class InterfaceToTipQaDataService {
 
     public void populateGWorkOrderFromStage(GWorkOrders workOrder, StgWorkOrder stgWorkOrder, Boolean newRecord,
                                             long logId, AgentInfoDTO agentInfo) throws Exception {
+        StgWorkOrder stgWorkOrderCopy = new StgWorkOrder();
+        copyProperties(stgWorkOrder, stgWorkOrderCopy);
+        if (isNull(stgWorkOrderCopy.getWorkOrderNoteMtsn())) {
+            stgWorkOrderCopy.setWorkOrderNoteMtsn(0L);
+        }
         boolean isOracleERP = agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
         if (newRecord) {
             workOrder.setRoutingFromHost("F");
@@ -2634,10 +2643,10 @@ public class InterfaceToTipQaDataService {
             workOrder.setOrderQty(stgWorkOrder.getOrderQty());
             workOrder.setPlanApprovalStatus("APPROVED");
             workOrder.setRouteRev(1L);
-            workOrder.setWorkOrderNoteMtsn(!isNull(stgWorkOrder.getWorkOrderNoteMtsn()) ? stgWorkOrder.getWorkOrderNoteMtsn() : 0L);
+            workOrder.setWorkOrderNoteMtsn(stgWorkOrderCopy.getWorkOrderNoteMtsn());
         }
 
-        applyOverwriteSettings(logId, agentInfo, stgWorkOrder, workOrder, newRecord, new HashMap<>(), null);
+        applyOverwriteSettings(logId, agentInfo, stgWorkOrderCopy, workOrder, newRecord, new HashMap<>(), null);
         workOrder.setJobdate(stgWorkOrder.getJobDate());
         workOrder.setHostOrganization(isOracleERP ? stgWorkOrder.getWarehouse() : stgWorkOrder.getHostOrganization());
         workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
