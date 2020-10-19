@@ -7,6 +7,7 @@
   Version 7.10.13.153
 
   Description:
+  mwi 10/16/2020 #TWJ-1982: grant select to DELTEK.ITEM_UM for the TIPQA_RECEIVER_V view 
   mob 11/22/2017 #34888: Added select grant for PO_LN_DEL_SCH.
   mob 1/3/17 #34120: Rollback 31905.
   bsb 6/21/16 31905 Frank  ran into a problem that was an orphaned  users and found running this with the name changed to be correct
@@ -77,6 +78,7 @@ GRANT SELECT ON <TIPQAWEBTBL>.INVT_TRN TO <TIPQAWEBVIEW>;
 GRANT SELECT ON <TIPQAWEBTBL>.ITEM_VEND TO <TIPQAWEBVIEW>;
 GRANT SELECT ON <TIPQAWEBTBL>.PO_LN_DEL_SCH TO <TIPQAWEBVIEW>;
 GRANT SELECT ON <TIPQAWEBTBL>.RECPT_LN_DEL_SCH TO <TIPQAWEBVIEW>;
+GRANT SELECT ON <TIPQAWEBTBL>.ITEM_UM TO <TIPQAWEBVIEW>;
 
 SET ECHO OFF;
 SPOOL OFF;

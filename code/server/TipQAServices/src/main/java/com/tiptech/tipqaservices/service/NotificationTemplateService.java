@@ -922,8 +922,8 @@ public class NotificationTemplateService {
     }
 
     public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing) throws  Exception{
-        return writeEmailRecordForCa(caRecord, templateDescription,  comments, escalation, toId, ccLoginId, taskAssignee, taskAssignedTo, isProcessing, null, null);
+                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing, boolean doNotCcAssignee) throws  Exception{
+        return writeEmailRecordForCa(caRecord, templateDescription,  comments, escalation, toId, ccLoginId, taskAssignee, taskAssignedTo, isProcessing, null, null, doNotCcAssignee);
     }
 
     @Transactional
@@ -946,14 +946,14 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing, String taskCode, String taskDescription) throws Exception {
+                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing, String taskCode, String taskDescription, boolean doNotCcAssignee) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId, taskAssignee, taskAssignedTo, isProcessing, taskCode, taskDescription);
+            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId, taskAssignee, taskAssignedTo, isProcessing, taskCode, taskDescription, doNotCcAssignee);
 
             tx.commit();
         } catch (Exception e) {
@@ -1150,7 +1150,7 @@ public class NotificationTemplateService {
 
     public boolean writeEmailRecordForCa(org.hibernate.Session session, Correct caRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
-                                         String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing, String taskCode, String taskDescription) throws Exception {
+                                         String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing, String taskCode, String taskDescription, boolean doNotCcAssignee) throws Exception {
         boolean result = false;
         if (caRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -1202,7 +1202,7 @@ public class NotificationTemplateService {
                 }
             }
 
-            if (!toId.equals(caRecord.getCaWhoResp()) && !escalation && !taskAssignee) {
+            if (!toId.equals(caRecord.getCaWhoResp()) && !escalation && !taskAssignee && !doNotCcAssignee) {
                 toId = caRecord.getCaWhoResp();
                 if (TipUtils.isApprovalGroup(toId)) {
                     approvalGroupLogins(session, toId, caRecord.getBusinessUnit(), primaryLogins, ccLogins,
@@ -1957,7 +1957,7 @@ public class NotificationTemplateService {
             toId = isTaskNotification ? taskAssignee : caRecord.getCaWhoResp();
         }
         if (!StringHelper.isNullorEmpty(toId)) {
-            response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", isTaskNotification, taskAssignee, false, taskCode, taskCodeDesc);
+            response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", isTaskNotification, taskAssignee, false, taskCode, taskCodeDesc, false);
         } else {
             emailResponse.setSupervisorNotFound(
                     true); // 39589: if there is no AC_IDS_BUM.SUPERVISOR then the email and date next escalation

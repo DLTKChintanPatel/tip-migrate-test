@@ -1,4 +1,4 @@
-// LINT_TAG A8ECAB044B96CFD6FEAAC3BEBA40B4F2BC046A713FCF27F32290D9D36836E8E1
+// LINT_TAG C3A6E14831E515779F7587F65FDAE5F5CD585B2816EFB176E88E963CF7FAA723
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -238,8 +238,8 @@ public class SerialService {
             //
             RiTransact rt = riTransactDAO.getLastRiTransact( session, buList, partList, serialNum );
             if ( rt != null ) {
-                String rtMrp = it.getMrpStatus();
-                if ( "S".equals( rtMrp ) || "D".equals( rtMrp ) || "R".equals( rtMrp ) ) {
+                String rtAction = rt.getAction();
+                if ( "S".equals( rtAction ) || "D".equals( rtAction ) || "R".equals( rtAction ) ) {
                     response.add( serialNum );
                     continue;
                 }
