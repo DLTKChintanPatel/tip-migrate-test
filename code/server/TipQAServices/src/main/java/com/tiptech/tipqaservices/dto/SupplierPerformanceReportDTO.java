@@ -1,4 +1,4 @@
-// LINT_TAG 82F2AD69D54CE7BEA215AA9EDB35E4A084719F6F71611DDD39DA8B1A466EEA98
+// LINT_TAG 28FAEAF921641844D6678869E71B591D96A6D0FF62C410C5E73A4AA639606A7C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,8 @@ public class SupplierPerformanceReportDTO {
     private String showDeliveryDetail;
     private String showPoDelivery;
     private String showMonthDetail;
+    private String showDelvryChart;
+    private String showQualityChart;
 
     public byte[] getCompanyLogo() {
         return companyLogo;
@@ -243,5 +245,21 @@ public class SupplierPerformanceReportDTO {
 
     public void setShowMonthDetail(String showMonthDetail) {
         this.showMonthDetail = showMonthDetail;
+    }
+
+    public String getShowDelvryChart() {
+        return showDelvryChart;
+    }
+
+    public void setShowDelvryChart(String showDelvryChart) {
+        this.showDelvryChart = showDelvryChart;
+    }
+
+    public String getShowQualityChart() {
+        return showQualityChart;
+    }
+
+    public void setShowQualityChart(String showQualityChart) {
+        this.showQualityChart = showQualityChart;
     }
 }

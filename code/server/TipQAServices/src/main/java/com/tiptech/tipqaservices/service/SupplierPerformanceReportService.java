@@ -1,4 +1,4 @@
-// LINT_TAG 770095338E1E66DE64208A0A8A1C8D011FC8875C542E9F8295D5D4BE0985811C
+// LINT_TAG FADD501FDE58F977403B041C17C76B84B6822EEB8DD2FF861A42BE60FC5BDF3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -329,6 +329,8 @@ public class SupplierPerformanceReportService {
         parameters.put("showCaSummary", reportDto.getShowCaSummary());
         parameters.put("showNcSummary", reportDto.getShowNcSummary());
         parameters.put("showPoDelivery", reportDto.getShowPoDelivery());
+        parameters.put("showDelvryChart", reportDto.getShowDelvryChart());
+        parameters.put("showQualityChart", reportDto.getShowQualityChart());
         SupplierRatingDTO currentMonthRatings = new SupplierRatingDTO();
         if(!subReport1DataMonthlyRating.isEmpty()) {
             currentMonthRatings = subReport1DataMonthlyRating.get(subReport1DataMonthlyRating.size() - 1);
@@ -384,7 +386,10 @@ public class SupplierPerformanceReportService {
         logger.info("Compiled report path: "+compiledReportFilePath);
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         SrVendorLetter SrVendorLetter = supplierCommunicationDAO.getLetterSetup(request.getSetupType(), businessUnitList);
-        SrVendorLetterQm letterSetupQm = supplierCommunicationDAO.getLetterSetupQmDetail(SrVendorLetter.getSrVendorLetterPk());
+        SrVendorLetterQm letterSetupQm = new SrVendorLetterQm();
+        if(SrVendorLetter != null) {
+            letterSetupQm = supplierCommunicationDAO.getLetterSetupQmDetail(SrVendorLetter.getSrVendorLetterPk());
+        }
         if (letterSetupQm == null) {
             letterSetupQm = new SrVendorLetterQm();
         }
@@ -531,6 +536,8 @@ public class SupplierPerformanceReportService {
             reportDto.setShowDeliveryDetail(reportSetup.getShowDeliveryDtl());
             reportDto.setShowMonthDetail(reportSetup.getShowMonthDetail());
             reportDto.setShowPoDelivery(letterSetupQm.getShowPoDelivery());
+            reportDto.setShowDelvryChart(reportSetup.getShowDelvryChart());
+            reportDto.setShowQualityChart(reportSetup.getShowQualityChart());
             reportDtoList.add(reportDto);
         }
     }
