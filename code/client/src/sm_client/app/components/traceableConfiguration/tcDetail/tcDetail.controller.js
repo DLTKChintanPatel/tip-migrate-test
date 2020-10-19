@@ -1,4 +1,4 @@
-// LINT_TAG B8DD9DF5D42BA7DC2D959CFABFA8D26A2D3F5B0F5147A07352F1FE3C3E2B3899
+// LINT_TAG 8F31C72A5A2C69C95B850EBA94E9FE6840AF81E13F718EF1FCC50057096742DC
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -853,7 +853,7 @@ class TcDetailController extends TraceableConfigurationController {
             "mode": 'single'
         };
         gridConfig.editing = {
-            "mode":          'row',
+            "mode":          'cell',
             'allowUpdating': this.gridCanEdit
         };
         var self = this;
@@ -972,9 +972,17 @@ class TcDetailController extends TraceableConfigurationController {
                 superOnValueChanged(args);
             };
         };
-        gridConfig.onEditingStart = (e) => {
-            e.component.selectRows(e.key, false);
+        gridConfig.onCellClick = (e) => {
+            if (self.haveChangesBeenMade == false && !e.component.hasEditData()) {
+                self.newRec = self.tcLowerLevelList.indexOf(e.data);
+                e.component.selectRowsByIndexes(self.newRec, false);
+                self.customEditField = e.data;
+                self.oldDataForCancel = angular.copy(e.data);
+            } else {
+                e.cancel = true;
+            }
         };
+
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
@@ -1263,12 +1271,11 @@ class TcDetailController extends TraceableConfigurationController {
             //     this.removeRowConfirm(e.key);
             // }
         };
+
         gridConfig.onRowClick = ( e ) =>{
             $log.info( 'onRowClick', e );
-            this.tcDetailService.onRowClick( e );
-            this.customEditField = e.data;
-            this.oldDataForCancel = angular.copy(e.data);
         };
+
         gridConfig.onRowUpdated = ( e ) => {
             let rowdata = {};
             getGridInstance( this.tcLowerLevelGridContainer ).byKey( e.key ).then( result => {
