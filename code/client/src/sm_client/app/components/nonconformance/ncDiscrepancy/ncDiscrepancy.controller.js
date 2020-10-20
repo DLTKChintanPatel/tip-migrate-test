@@ -299,6 +299,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         }
                         return i.id;
                     } );
+                    this.receiving = false;
                 }
             }
         };
@@ -321,6 +322,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         }
                         return i.id;
                     } );
+                    this.receiving = false;
                 }
             }
         };
