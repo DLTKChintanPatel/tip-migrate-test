@@ -821,7 +821,9 @@ public class CustomDataCaptureService {
                     String clobString = clobObject.getSubString(1, (int) clobObject.length());
                     customElement.setAttributes(clobString);
                 }
-                customElement.setIsRequired(recordToElementRel.getIsRequired()); 
+                customElement.setIsRequired(recordToElementRel.getIsRequired());
+                customElement.setIsLocked(recordToElementRel.getIsLocked());
+                customElement.setCanFlowOver(recordToElementRel.getCanFlowOver());
                 customElement.setScreenName(recordToElementRel.getScreenName());
                 customElementsDto.add(customElement);
             }

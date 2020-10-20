@@ -32,7 +32,7 @@
             </column>
         </property>
         <property name="canFlowOver" type="string">
-            <column length="1" name="CAN_OVER_FLOW" not-null="true">
+            <column length="1" name="CAN_FLOW_OVER" not-null="true">
                 <comment>Value will be 'T' if segment is selcted as Flow Over.</comment>
             </column>
         </property>
