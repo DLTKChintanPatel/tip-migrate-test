@@ -340,11 +340,11 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="aggregateFunction" class="label-block"> {{ vm.vari[0].AGGREGATE_FUNCTION}} </label>
-                                        <select class="form-control" ng-disabled="vm.aggregateFunctionDisabled" ng-change="vm.onChangeOfAggregateFunction()" ng-model="vm.addDataSet.aggregateFunction" ng-options="option.value as option.displayLabel for option in vm.aggregateFunctions"></select>
+                                        <select class="form-control required-field" ng-disabled="vm.aggregateFunctionDisabled" ng-change="vm.onChangeOfAggregateFunction()" ng-model="vm.addDataSet.aggregateFunction" ng-options="option.value as option.displayLabel for option in vm.aggregateFunctions"></select>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="aggregate" class="label-block"> {{ vm.vari[0].AGGREGATE_COLUMN}} </label>
-                                        <select class="form-control" ng-disabled="!vm.aggregateColumnEnabled" ng-model="vm.addDataSet.aggregateColumn" ng-options="option.id as option.name for option in vm.addDataSet.aggregateColumns"></select>
+                                        <select class="form-control" ng-class="{'required-field': vm.addDataSet.aggregateFunction && vm.addDataSet.aggregateFunction != 'count'}" ng-disabled="!vm.aggregateColumnEnabled" ng-model="vm.addDataSet.aggregateColumn" ng-options="option.id as option.name for option in vm.addDataSet.aggregateColumns"></select>
                                     </div>
                                 </div>
                             </div>
