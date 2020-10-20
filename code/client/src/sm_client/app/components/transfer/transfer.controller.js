@@ -359,8 +359,7 @@ class TransferController extends ComponentController {
 
     reAuthAttemptYes() {
         this.$timeout(() => {
-            window.close();
-            window.open("../saml/login", '_blank');
+            window.open("../saml/login", '_self');
         }, 2000);
     }
 
