@@ -1,4 +1,4 @@
-// LINT_TAG 78FF12ECEDAD18E33BBBBB2D3373A998D1A4F90BF7ACE2173457DF25DF36B00F
+// LINT_TAG F52E53EA518CDF9AB29ABC70E6E67B4E7E9047B51906A2F051234431982DBA5C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1187,7 +1187,7 @@ class RIResultController extends ReceivingInspectionController {
             }
             for (let criterion of this.failedCriteriaListGridData) {
                 promiseList.push(new Promise((resolve, reject) => {
-                    this.getInstructionMemoText(criterion.instMtsn, criterion.critCode, criterion.critRev, criterion.critType, criterion.critSn).then(data => {
+                    this.getInstructionMemoText(criterion.instMtsn, criterion.critCode, criterion.critRev, criterion.critType, criterion.critSn, criterion.originatingBusinessUnit).then(data => {
                         criterion.instructionText = data;
                         resolve([]);
                     }).catch(err => {
