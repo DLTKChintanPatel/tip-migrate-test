@@ -1,4 +1,4 @@
-// LINT_TAG A14F39403DAE1A61E2620340EDF93625F6E7BEDBE986BA344578F49114295F93
+// LINT_TAG 1DDB33117C99FDD25A4F5B5810C30BFEF8BE2263B1E7DE6FDB358110B8C62072
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -411,11 +411,11 @@ class TransferController extends ComponentController {
             "approvalStatus": localStorage.getItem("approvalStatus"),
             "ncApprPk":       localStorage.getItem("ncApprPk"),
             "revision":       localStorage.getItem('revision'),
-            "markNoNaAppr":   localStorage.getItem('markNoNaAppr') ? localStorage.getItem('markNoNaAppr') : "",
-            "apprGroup":      localStorage.getItem('apprGroup') ? localStorage.getItem('apprGroup') : ""
+            "markNoNaAppr":   localStorage.getItem('markNoNaAppr') != 'null' ? localStorage.getItem('markNoNaAppr') : "",
+            "apprGroup":      localStorage.getItem('apprGroup') != 'null' ? localStorage.getItem('apprGroup') : ""
 
         };
-        if (localStorage.getItem('asmntOrder')) {
+        if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
         this.dataService.createOrUpdateNcApproval(params)
@@ -461,56 +461,56 @@ class TransferController extends ComponentController {
             "approvalStatus": localStorage.getItem('approvalStatus'),
             "isNew":          localStorage.getItem('isNew'),
         };
-        if (localStorage.getItem('asmntOrder')) {
+        if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
         this.dataService.saveOrUpdateDmAppr(params).then(data => {
-            if (data.data.message) {
-                //WIP THIS NEEDS TO BE ADDED BACK IN
-                // if (data.data.message === "APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN") {
-                //     params.byPassPntControl = true;
-                //     this.yesApprAction = () => {
-                //         angular.element('#warningMessYesNoDmAppr').modal('hide');
-                //         this.saveOrUpdateDmAppr(params);
-                //     };
-                //     this.noApprAction = () => {
-                //         angular.element('#warningMessYesNoDmAppr').modal('hide');
-                //     };
-                //     angular.element('#warningMessYesNoDmAppr').modal('show');
-                // } else if (data.data.message === "PROCESS_TO_NEXT_STATE") {
-                //     this.domain.dmData.approvals = data.data.dmApprGroup;
-                //     //reset domain copy
-                //     this.domain.makeDmCopy();
-                //     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
-                // } else {
-                //     this.warningMessage = data.data.message;
-                //     angular.element('#warningMessDmAppr').modal('show');
-                // }
-            } else {
-                this.domain.dmData.approvals = data.data.dmApprGroup;
-                if (data.data.dmDocument) {
-                    this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
-                }
-                //reset domain copy
-                this.domain.makeDmCopy();
-                let gridInstance = getGridInstance(this.dmApprovalsGridContainer);
-                gridInstance.selectRowsByIndexes([ gridInstance.selectRowsByIndexes(this.selectedRowIndex) ]);
-
-                window.localStorage.removeItem('dmApprPk');
-                window.localStorage.removeItem('moduleSn');
-                window.localStorage.removeItem('docRev');
-                window.localStorage.removeItem('approvedBy');
-                window.localStorage.removeItem('businessUnit');
-                window.localStorage.removeItem('presp');
-                window.localStorage.removeItem('asmntOrder');
-                window.localStorage.removeItem('approvalStatus');
-                window.localStorage.removeItem('isNew');
-                window.localStorage.removeItem('moduleName');
-                window.localStorage.removeItem('groupId');
-                this.$timeout(() => {
-                    window.close();
-                }, 2000);
-            }
+            //if (data.data.message) {
+            //WIP THIS NEEDS TO BE ADDED BACK IN
+            // if (data.data.message === "APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN") {
+            //     params.byPassPntControl = true;
+            //     this.yesApprAction = () => {
+            //         angular.element('#warningMessYesNoDmAppr').modal('hide');
+            //         this.saveOrUpdateDmAppr(params);
+            //     };
+            //     this.noApprAction = () => {
+            //         angular.element('#warningMessYesNoDmAppr').modal('hide');
+            //     };
+            //     angular.element('#warningMessYesNoDmAppr').modal('show');
+            // } else if (data.data.message === "PROCESS_TO_NEXT_STATE") {
+            //     this.domain.dmData.approvals = data.data.dmApprGroup;
+            //     //reset domain copy
+            //     this.domain.makeDmCopy();
+            //     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
+            // } else {
+            //     this.warningMessage = data.data.message;
+            //     angular.element('#warningMessDmAppr').modal('show');
+            // }
+            // } else {
+            // this.domain.dmData.approvals = data.data.dmApprGroup;
+            // if (data.data.dmDocument) {
+            //     this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
+            // }
+            // //reset domain copy
+            // this.domain.makeDmCopy();
+            // let gridInstance = getGridInstance(this.dmApprovalsGridContainer);
+            // gridInstance.selectRowsByIndexes([ gridInstance.selectRowsByIndexes(this.selectedRowIndex) ]);
+            //}
+            window.localStorage.removeItem('dmApprPk');
+            window.localStorage.removeItem('moduleSn');
+            window.localStorage.removeItem('docRev');
+            window.localStorage.removeItem('approvedBy');
+            window.localStorage.removeItem('businessUnit');
+            window.localStorage.removeItem('presp');
+            window.localStorage.removeItem('asmntOrder');
+            window.localStorage.removeItem('approvalStatus');
+            window.localStorage.removeItem('isNew');
+            window.localStorage.removeItem('moduleName');
+            window.localStorage.removeItem('groupId');
+            this.$timeout(() => {
+                window.close();
+                this.dataService.detectNewUserLogin();
+            }, 2000);
         });
     }
 
@@ -526,7 +526,7 @@ class TransferController extends ComponentController {
             "revision":       localStorage.getItem('revision'),
             "isInsert":       localStorage.getItem('isInsert'),
         };
-        if (localStorage.getItem('asmntOrder')) {
+        if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
         this.dataService.markNotApplicable( params )
@@ -574,9 +574,9 @@ class TransferController extends ComponentController {
             "approvalStatus": localStorage.getItem('approvalStatus'),
             "chApprPk":       localStorage.getItem('chApprPk'),
             "revision":       localStorage.getItem('revision'),
-            "markNoNaAppr":   localStorage.getItem('markNoNaAppr') ? localStorage.getItem('markNoNaAppr') : ""
+            "markNoNaAppr":   localStorage.getItem('markNoNaAppr') != 'null' ? localStorage.getItem('markNoNaAppr') : ""
         };
-        if (localStorage.getItem('asmntOrder')) {
+        if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
         this.dataService.createOrUpdateChApproval( params )
