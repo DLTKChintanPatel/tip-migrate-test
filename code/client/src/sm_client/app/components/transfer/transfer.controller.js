@@ -1,4 +1,4 @@
-// LINT_TAG FDC19E96814EB719CAF8DA12E77719E0705E71D8D4EE88B993E1F7668AF2572D
+// LINT_TAG A14F39403DAE1A61E2620340EDF93625F6E7BEDBE986BA344578F49114295F93
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -134,9 +134,9 @@ class TransferController extends ComponentController {
                             console.log("inside callback after state.go of validate approved group");
                             //alert('Admin as approver');
                             if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                                this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + data.data.loginId + " ?";
+                                this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + window.localStorage.getItem('groupId') + " ?";
                             } else if (window.localStorage.getItem("approvalStatus") == "REJ") {
-                                this.markAsApprovalMsg = "Do you want to mark as 'Reject' the line assigned to " + data.data.loginId + " ?";
+                                this.markAsApprovalMsg = "Do you want to mark as 'Reject' the line assigned to " + window.localStorage.getItem('groupId') + " ?";
                             }
 
                             angular.element( '#markAsApproval' ).modal( 'show' );
@@ -410,12 +410,14 @@ class TransferController extends ComponentController {
             "ncWhoResp":      localStorage.getItem('responsibleForAppr'),
             "approvalStatus": localStorage.getItem("approvalStatus"),
             "ncApprPk":       localStorage.getItem("ncApprPk"),
-            "asmntOrder":     localStorage.getItem('asmntOrder'),
             "revision":       localStorage.getItem('revision'),
-            "markNoNaAppr":   localStorage.getItem('markNoNaAppr'),
-            "apprGroup":      localStorage.getItem('apprGroup')
+            "markNoNaAppr":   localStorage.getItem('markNoNaAppr') ? localStorage.getItem('markNoNaAppr') : "",
+            "apprGroup":      localStorage.getItem('apprGroup') ? localStorage.getItem('apprGroup') : ""
 
         };
+        if (localStorage.getItem('asmntOrder')) {
+            params.asmntOrder = localStorage.getItem('asmntOrder');
+        }
         this.dataService.createOrUpdateNcApproval(params)
             .then( data => {
                 let message = data.data.message;
@@ -456,10 +458,12 @@ class TransferController extends ComponentController {
             "approvedBy":     localStorage.getItem('approvedBy'),
             "businessUnit":   localStorage.getItem('businessUnit'),
             "presp":          localStorage.getItem('presp'),
-            "asmntOrder":     localStorage.getItem('asmntOrder'),
             "approvalStatus": localStorage.getItem('approvalStatus'),
             "isNew":          localStorage.getItem('isNew'),
         };
+        if (localStorage.getItem('asmntOrder')) {
+            params.asmntOrder = localStorage.getItem('asmntOrder');
+        }
         this.dataService.saveOrUpdateDmAppr(params).then(data => {
             if (data.data.message) {
                 //WIP THIS NEEDS TO BE ADDED BACK IN
@@ -519,10 +523,12 @@ class TransferController extends ComponentController {
             "caWhoResp":      localStorage.getItem('caWhoResp'),
             "approvalStatus": localStorage.getItem('approvalStatus'),
             "caApprPk":       localStorage.getItem('caApprPk'),
-            "asmntOrder":     localStorage.getItem('asmntOrder'),
             "revision":       localStorage.getItem('revision'),
             "isInsert":       localStorage.getItem('isInsert'),
         };
+        if (localStorage.getItem('asmntOrder')) {
+            params.asmntOrder = localStorage.getItem('asmntOrder');
+        }
         this.dataService.markNotApplicable( params )
             .then( data => {
                 data = data.data;
@@ -567,10 +573,12 @@ class TransferController extends ComponentController {
             "chWhoResp":      localStorage.getItem('chWhoResp'),
             "approvalStatus": localStorage.getItem('approvalStatus'),
             "chApprPk":       localStorage.getItem('chApprPk'),
-            "asmntOrder":     localStorage.getItem('asmntOrder'),
             "revision":       localStorage.getItem('revision'),
-            "markNoNaAppr":   localStorage.getItem('markNoNaAppr')
+            "markNoNaAppr":   localStorage.getItem('markNoNaAppr') ? localStorage.getItem('markNoNaAppr') : ""
         };
+        if (localStorage.getItem('asmntOrder')) {
+            params.asmntOrder = localStorage.getItem('asmntOrder');
+        }
         this.dataService.createOrUpdateChApproval( params )
             .then( data => {
                 data = data.data;
