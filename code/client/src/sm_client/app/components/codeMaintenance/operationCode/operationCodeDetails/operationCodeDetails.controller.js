@@ -1,4 +1,4 @@
-// LINT_TAG 186347AC7EADB9CDE85B0572A0CE66E0B6493FBDB88AAF7A5451DD9A256BB481
+// LINT_TAG 52D8E240B9C6C458E66182932F824449591AB6113AAF941D50F1399608A253B
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -205,7 +205,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.appliesToNc = "F";
         this.operationRecord.appliesToSpc = "F";
         this.operationRecord.appliesToTc = "F";
-        this.operationRecord.appliesToMfgPlan = "F";
+        this.operationRecord.appliesToMfgPlan = "T";
         this.operationRecord.businessUnit = this.userData.businessUnit;
         this.operationRecord.useAsDevhistRec = "F";
         this.operationRecord.preventIfPriorIncomplete = "F";

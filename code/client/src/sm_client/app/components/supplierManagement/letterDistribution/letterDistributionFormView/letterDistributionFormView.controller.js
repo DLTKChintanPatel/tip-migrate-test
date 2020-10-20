@@ -1,4 +1,4 @@
-// LINT_TAG 932389348A858E16803A2C264466DD24B482B2CA62DF0030291C68D238A653B
+// LINT_TAG 747951AEA4524CEA686AEF373B7FEC182B3700B2E6E2E3D5A9A7CE73FB7BE0C
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -62,24 +62,8 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     }
 
     changeRecordTo(record) {
-        let params = this.getParamBase();
-        this.domain.letterSetupTypeList = [];
-        this.letterDistributionService.getLetterSetupTypes(params)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
-                }
-                data.letterSetupList.sort((a, b) => (a.configName > b.configName) ? 1 : -1);
-                let letterList = [];
-                for (var i = 0; i < data.letterSetupList.length; i++) {
-                    letterList.push(data.letterSetupList[i].configName);
-                }
-                this.domain.letterSetupTypeList = letterList;
-                $log.info('RESULTS: ', this.domain.letterSetupTypeList);
-
-                this.record = angular.copy(record);
-            });
+        this.record = angular.copy(record);
+        this.handleRecordDropdowns(this.record);
     }
 
     valueChanged() {
@@ -214,7 +198,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         this.record.month = (new Date()).getMonth() == 0 ?
             ((new Date()).getMonth() + 1).toString()
             : ((new Date()).getMonth()).toString();
-        this.record.year = "";
+        this.record.year = new Date().getFullYear();
         this.record.limitRating = "F";
         this.record.includeMonth = "F";
         this.record.useSupplier = "T";
@@ -255,7 +239,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         params.limitRating = this.record.limitRating;
         params.includeMonth = this.record.includeMonth;
         params.useSupplier = this.record.useSupplier;
-        params.setupType = this.record.setupType;
+        params.setupType = this.record.setupType ? this.record.setupType.configName : "";
         // params.includeGraphic = this.record.includeGraphic;
         params.reportOption = this.record.reportOption;
         params.automateDistribution = this.record.automateDistribution;
@@ -264,22 +248,22 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         params.siteCode = this.record.siteCode;
         params.useAllSiteCodes = this.record.siteCode == '<ALL>' ? "T" : "F";
         params.businessUnit = this.userData.businessUnit;
-        params.supplierType = this.record.supplierType && this.record.supplierType.vendorType.trim() !== "" ? this.record.supplierType.vendorType : "";
+        params.supplierType = this.record.supplierType && this.record.supplierType.vendorType && this.record.supplierType.vendorType.trim() !== "" ? this.record.supplierType.vendorType : "";
         params.printGroup = this.record.printGroup;
-        params.mrpStatus = this.record.mrpStatus && this.record.mrpStatus.trim() !== "" ? this.mrpStatus : "";
-        params.srCategory = this.record.srCategory ? this.record.srCategory.srCategory : "";
+        params.mrpStatus = this.record.mrpStatus && this.record.mrpStatus.trim() !== "" ? this.record.mrpStatus : "";
+        params.srCategory = (this.record.srCategory && (this.record.srCategory.constructor === Object && !jQuery.isEmptyObject(this.record.srCategory))) ? this.record.srCategory.srCategory : "";
 
-        params.qualOneMonth = isNaN(parseInt(this.record.qualOneMonth)) ? this.record.qualOneMonth : '=' + this.qualOneMonth;
-        params.delOneMonth = isNaN(parseInt(this.record.delOneMonth)) ? this.record.delOneMonth : '=' + this.delOneMonth;
-        params.overallOneMonth = isNaN(parseInt(this.record.overallOneMonth)) ? this.record.overallOneMonth : '=' + this.overallOneMonth;
-        params.qualThreeMonth = isNaN(parseInt(this.record.qualThreeMonth)) ? this.record.qualThreeMonth : '=' + this.qualThreeMonth;
-        params.delThreeMonth = isNaN(parseInt(this.record.delThreeMonth)) ? this.record.delThreeMonth : '=' + this.delThreeMonth;
-        params.overallThreeMonth = isNaN(parseInt(this.record.overallThreeMonth)) ? this.record.overallThreeMonth : '=' + this.overallThreeMonth;
-        params.qualSixMonth = isNaN(parseInt(this.record.qualSixMonth)) ? this.record.qualSixMonth : '=' + this.record.qualSixMonth;
-        params.delSixMonth = isNaN(parseInt(this.record.delSixMonth)) ? this.record.delSixMonth : '=' + this.record.delSixMonth;
-        params.overallSixMonth = isNaN(parseInt(this.record.overallSixMonth)) ? this.record.overallSixMonth : '=' + this.overallSixMonth;
-        params.qualTwelveMonth = isNaN(parseInt(this.record.qualTwelveMonth)) ? this.record.qualTwelveMonth : '=' + this.record.qualTwelveMonth;
-        params.delTwelveMonth = isNaN(parseInt(this.record.delTwelveMonth)) ? this.record.delTwelveMonth : '=' + this.record.delTwelveMonth;
+        params.qualOneMonth = isNaN(parseInt(this.record.qualOneMonth)) ? this.record.qualOneMonth : '=' + this.record.qualOneMonth;
+        params.delOneMonth = isNaN(parseInt(this.record.delOneMonth)) ? this.record.delOneMonth : '=' + this.record.delOneMonth;
+        params.overallOneMonth = isNaN(parseInt(this.record.overallOneMonth)) ? this.record.overallOneMonth : '=' + this.record.overallOneMonth;
+        params.qualThreeMonth = isNaN(parseInt(this.record.qualThreeMonth)) ? this.record.qualThreeMonth : '=' + this.record.qualThreeMonth;
+        params.delThreeMonth = isNaN(parseInt(this.record.delThreeMonth)) ? this.record.delThreeMonth : '=' + this.record.delThreeMonth;
+        params.overallThreeMonth = isNaN(parseInt(this.record.overallThreeMonth)) ? this.record.overallThreeMonth : '=' + this.record.overallThreeMonth;
+        params.qualSixMonth = isNaN(parseInt(this.record.qualSixMonth)) ? this.record.qualSixMonth : '=' + this.record.record.qualSixMonth;
+        params.delSixMonth = isNaN(parseInt(this.record.delSixMonth)) ? this.record.delSixMonth : '=' + this.record.record.delSixMonth;
+        params.overallSixMonth = isNaN(parseInt(this.record.overallSixMonth)) ? this.record.overallSixMonth : '=' + this.record.overallSixMonth;
+        params.qualTwelveMonth = isNaN(parseInt(this.record.qualTwelveMonth)) ? this.record.qualTwelveMonth : '=' + this.record.record.qualTwelveMonth;
+        params.delTwelveMonth = isNaN(parseInt(this.record.delTwelveMonth)) ? this.record.delTwelveMonth : '=' + this.record.record.delTwelveMonth;
         params.overallTwelveMonth = isNaN(parseInt(this.record.overallTwelveMonth)) ? this.record.overallTwelveMonth : '=' + this.record.overallTwelveMonth;
 
         return params;
@@ -329,6 +313,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     supplierFindFormGridClickOK(supplierRowData) {
         this.record.supplier = supplierRowData.supplierNumber;
         this.updateSiteCode();
+        this.valueChanged();
     }
 
     validateSupplierAndGetSiteCodes() {
@@ -390,12 +375,14 @@ class LetterDistributionFormViewController extends LetterDistributionController 
                     }
                     this.domain.currentSelectedRecord = srLetterDistributionRecord;
                     this.record = data.srLetterDistributionRecord;
+                    this.record = this.handleRecordDropdowns(this.record);
                 } else {
                     this.record = data.srLetterDistributionRecord;
                     this.domain.currentLetterDistributionGridResults.push(angular.copy(this.record));
                     this.domain.originalGridData.push(angular.copy(this.record));
                     this.domain.currentSelectedRecord = angular.copy(this.record);
                     this.domain.currentRecordIndex = this.domain.currentLetterDistributionGridResults.length - 1;
+                    this.record = this.handleRecordDropdowns(this.record);
                 }
                 this.clearDomainFlags();
             }
@@ -413,6 +400,43 @@ class LetterDistributionFormViewController extends LetterDistributionController 
             return true;
         }
         return false;
+    }
+
+    handleRecordDropdowns(record) {
+        if (!(record.setupType && record.setupType.configName)) {
+            record.setupType = this.handleSetupTypeDropdown(record.setupType);
+        }
+        if (!(record.supplierType && record.supplierType.vendorType)) {
+            record.supplierType = this.handleSupplierTypeDropdown(record.supplierType);
+        }
+        if (!(record.srCategory && record.srCategory.srCategory)) {
+            record.srCategory = this.handleSrCategoryDropdown(record.srCategory);
+        }
+        return record;
+    }
+
+    handleSetupTypeDropdown(configName) {
+        let setupType = this.domain.letterSetupTypeList.find(letterSetupType => {
+            return letterSetupType.configName == configName;
+        }) || {};
+
+        return setupType;
+    }
+
+    handleSupplierTypeDropdown(supplierType) {
+        let supplierTypeItem = this.domain.supplierTypeList.find(supplierTypeObj => {
+            return supplierTypeObj.vendorType == supplierType;
+        }) || {};
+
+        return supplierTypeItem;
+    }
+
+    handleSrCategoryDropdown(srCategory) {
+        let srCategoryItem = this.domain.srCategoryList.find(srCategoryObj => {
+            return srCategoryObj.srCategory == srCategory;
+        }) || {};
+
+        return srCategoryItem;
     }
 
     cleanup(eventType, event) {
