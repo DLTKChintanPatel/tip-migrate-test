@@ -411,11 +411,11 @@ class TransferController extends ComponentController {
             "approvalStatus": localStorage.getItem("approvalStatus"),
             "ncApprPk":       localStorage.getItem("ncApprPk"),
             "revision":       localStorage.getItem('revision'),
-            "markNoNaAppr":   localStorage.getItem('markNoNaAppr') ? localStorage.getItem('markNoNaAppr') : "",
-            "apprGroup":      localStorage.getItem('apprGroup') ? localStorage.getItem('apprGroup') : ""
+            "markNoNaAppr":   localStorage.getItem('markNoNaAppr') != 'null' ? localStorage.getItem('markNoNaAppr') : "",
+            "apprGroup":      localStorage.getItem('apprGroup') != 'null' ? localStorage.getItem('apprGroup') : ""
 
         };
-        if (localStorage.getItem('asmntOrder')) {
+        if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
         this.dataService.createOrUpdateNcApproval(params)
@@ -461,7 +461,7 @@ class TransferController extends ComponentController {
             "approvalStatus": localStorage.getItem('approvalStatus'),
             "isNew":          localStorage.getItem('isNew'),
         };
-        if (localStorage.getItem('asmntOrder')) {
+        if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
         this.dataService.saveOrUpdateDmAppr(params).then(data => {
@@ -526,7 +526,7 @@ class TransferController extends ComponentController {
             "revision":       localStorage.getItem('revision'),
             "isInsert":       localStorage.getItem('isInsert'),
         };
-        if (localStorage.getItem('asmntOrder')) {
+        if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
         this.dataService.markNotApplicable( params )
@@ -574,9 +574,9 @@ class TransferController extends ComponentController {
             "approvalStatus": localStorage.getItem('approvalStatus'),
             "chApprPk":       localStorage.getItem('chApprPk'),
             "revision":       localStorage.getItem('revision'),
-            "markNoNaAppr":   localStorage.getItem('markNoNaAppr') ? localStorage.getItem('markNoNaAppr') : ""
+            "markNoNaAppr":   localStorage.getItem('markNoNaAppr') != 'null' ? localStorage.getItem('markNoNaAppr') : ""
         };
-        if (localStorage.getItem('asmntOrder')) {
+        if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
         this.dataService.createOrUpdateChApproval( params )
