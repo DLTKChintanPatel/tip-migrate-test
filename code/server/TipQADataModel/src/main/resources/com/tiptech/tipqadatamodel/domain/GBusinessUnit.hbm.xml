@@ -689,7 +689,7 @@
             </column>
         </property>
         <property name="purgeDbRecordsOlderThan" type="java.lang.Long">
-            <column name="PURGE_DB_RECORDS_OLDER_THAN" precision="10" scale="0" not-null="true">
+            <column name="PURGE_DB_RECORDS_OLDER_THAN" precision="10" scale="0" default="0">
                 <comment>Purge db records older than days specified in this field</comment>
             </column>
         </property>
