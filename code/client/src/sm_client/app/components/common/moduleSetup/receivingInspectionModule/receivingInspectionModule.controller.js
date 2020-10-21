@@ -55,6 +55,7 @@ class ReceivingInspectionModuleController {
         data.riPwadmin.allowRiResultsImport = data.riPwadmin.allowRiResultsImport == 'T' ? true : false;
         data.riPwadmin.allowMassUpdateRi = data.riPwadmin.allowMassUpdateRi == 'T' ? true : false;
         data.riPwadmin.alwApproveInsp = data.riPwadmin.alwApproveInsp == 'T' ? true : false;
+        data.riPwadmin.alwUnapproveInsp = data.riPwadmin.alwUnapproveInsp == 'T' ? true : false;
 
         return data;
     }
@@ -86,6 +87,7 @@ class ReceivingInspectionModuleController {
         receivingInspection.allowRiResultsImport = receivingInspection.allowRiResultsImport == true ? 'T' : 'F';
         receivingInspection.allowMassUpdateRi = receivingInspection.allowMassUpdateRi == true ? 'T' : 'F';
         receivingInspection.alwApproveInsp = receivingInspection.alwApproveInsp == true ? 'T' : 'F';
+        receivingInspection.alwUnapproveInsp = receivingInspection.alwUnapproveInsp == true ? 'T' : 'F';
         if (!receivingInspection.securityGroup) receivingInspection.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!receivingInspection.businessUnit) receivingInspection.businessUnit = this.userData.businessUnit;
         return receivingInspection;

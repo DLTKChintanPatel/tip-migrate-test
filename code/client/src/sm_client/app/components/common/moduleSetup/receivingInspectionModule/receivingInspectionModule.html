@@ -161,6 +161,12 @@
                                 {{vm.vari[0].ALLOW_USER_TO_APPROVE_AN_INSPECTION}}
                             </label>
                         </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.alwUnapproveInsp"></div>
+                                {{vm.vari[0].ALLOW_USER_TO_UNAPPROVE_AN_INSPECTION}}
+                            </label>
+                        </div>
                     </div>
                 </fieldset>
 
