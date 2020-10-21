@@ -1,5 +1,5 @@
 
-// LINT_TAG B2CB18952AD35FACA10FECD106BBA0E395C6D21709DAA406EEC7AA18E12B46E9
+// LINT_TAG 9F6B366444D8FCF16A90738FD147C59C44CF20C513D598154B76163C23F43CC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2206,8 +2206,8 @@ class DataService {
         return this.doPut('ca/getCorrectHistList', params);
     }
 
-    getCaRecord(params) {
-        return this.doPut('ca/get', params);
+    getCaRecord(params, hideLoadPanel) {
+        return this.doPut('ca/get', params, hideLoadPanel);
     }
 
     getCorrectRecord(params, hideLoadPanel) {
@@ -2528,11 +2528,11 @@ class DataService {
         }
     }
 
-    unlockCa(params, cleanup) {
+    unlockCa(params, cleanup, hideLoadPanel) {
         if (cleanup) {
-            return this.doSyncPut('ca/unlock', params);
+            return this.doSyncPut('ca/unlock', params, hideLoadPanel);
         } else {
-            return this.doPut('ca/unlock', params);
+            return this.doPut('ca/unlock', params, hideLoadPanel);
         }
     }
 
