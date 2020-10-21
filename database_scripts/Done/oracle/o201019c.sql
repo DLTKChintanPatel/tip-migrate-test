@@ -27,7 +27,7 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-        EXECUTE IMMEDIATE 'ALTER TABLE G_OPERATION_EXT MODIFY (APPLIES_TO_MFG_PLAN VARCHAR2(1 CHAR) NOT NULL DEFAULT ''T'')';
+        EXECUTE IMMEDIATE 'ALTER TABLE G_OPERATION_EXT MODIFY (APPLIES_TO_MFG_PLAN VARCHAR2(1 CHAR) DEFAULT ''T'')';
 
         UPDATE G_OPERATION_EXT SET APPLIES_TO_MFG_PLAN = 'T';
 
