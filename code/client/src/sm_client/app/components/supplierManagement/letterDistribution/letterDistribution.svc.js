@@ -1,4 +1,4 @@
-// LINT_TAG A70D447F87A839B05786AD0148806C527D40C9944E8ABC3EB7AD18E512789686
+// LINT_TAG EC95E5C8A281397F594E37344A6B71BBB7F2B8DA0FE77DFB47013B3DFB1FC1F6
 'use strict';
 
 class LetterDistributionService {
@@ -17,7 +17,6 @@ class LetterDistributionService {
         return this.dataService.getSupplierType(params).then(result => result.data);
     }
     getsrCategoryList(params) {
-        //  params.supplierCategory = "DEFAULT";
         return this.dataService.getSupplierList(params).then(result => result.data);
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2C80E29E5F3254BC2D851B37DA7E14DC74559B58897FB57FFF1C767A4A394F7
+// LINT_TAG 4298121F8AB10F73F1D1BF89A53D5B29C10A3CD4DB7052803B0DD9CC439FB664
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -58,13 +58,17 @@ class LetterDistributionQueryController extends LetterDistributionController {
         $log.info( 'queryData' );
         //update params
         let params = {
-            "rStatus":              this.domain.queryData.active ? "A" : "I",
-            "businessUnit":         this.userData.businessUnit,
-            "distributionName":     this.domain.queryData.distributionName,
-            "description":          this.domain.queryData.description,
-            "supplier":             this.domain.queryData.supplier,
-            "supplierType":         this.domain.queryData.supplierType.vendorType,
-            "srCategory":           this.domain.queryData.srCategory.srCategory,
+            "rStatus":          this.domain.queryData.active ? "A" : "I",
+            "businessUnit":     this.userData.businessUnit,
+            "distributionName": this.domain.queryData.distributionName,
+            "description":      this.domain.queryData.description,
+            "supplier":         this.domain.queryData.supplier,
+            "supplierType":     this.domain.queryData.supplierType.vendorType
+                ? this.domain.queryData.supplierType.vendorType
+                : "",
+            "srCategory": this.domain.queryData.srCategory.srCategory
+                ? this.domain.queryData.srCategory.srCategory
+                : "",
             "printGroup":           this.domain.queryData.printGroup,
             "mrpStatus":            this.domain.queryData.mrpStatus,
             "automateDistribution": (this.domain.queryData.automateDistribution == true

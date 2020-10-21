@@ -42,7 +42,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].SUPPLIER_TYPE}}</label>
-                        <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.domain.queryData.supplierType" ng-options="item as item.vendorTypeDesc for item in vm.domain.supplierTypeList" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:3')"></select>
+                        <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.domain.queryData.supplierType" ng-options="item as item.vendorTypeDesc for item in vm.domain.supplierTypeList track by item.vendorType" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:3')"></select>
                     </div>
                 </div>
             </div>
@@ -50,7 +50,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="equal-margin has-feedback">
                         <label>{{vm.vari[0].SM_SR_CATEGORY}}</label>
-                        <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.domain.queryData.srCategory" ng-options="item as item.srCategory for item in vm.domain.srCategoryList"   ng-focus="vm.helpModalListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:4')"></select>
+                        <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.domain.queryData.srCategory" ng-options="item as item.srCategory for item in vm.domain.srCategoryList track by item.srSetupPk"   ng-focus="vm.helpModalListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', 'ceb41ec84c0a891f8b8fd08ee27ed1cdc25e52da4e0927d91cc68a09d93ca48e:4')"></select>
                     </div>
                 </div>
             </div>
