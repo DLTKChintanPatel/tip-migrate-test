@@ -1,4 +1,4 @@
-// LINT_TAG 25C81465985C109A3B855ACA40830B34F588E086CB7B1667E9025B1A97F1908D
+// LINT_TAG 214DEF91926487FA0882524EF06DBF48B6A0CCD29948E8309109FB41A946AADD
 'use strict';
 import $log from 'hlog';
 import APQVoidController from '../apqVoid.controller';
@@ -92,6 +92,7 @@ class APQVoidQueryController extends APQVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      10,
                 "bindValue":      "apqLn"
             }
         ];
