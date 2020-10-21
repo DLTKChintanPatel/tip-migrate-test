@@ -1,4 +1,4 @@
-// LINT_TAG A819CB2B93B435EB801F429888B96D07F4EC94F123029779614A4F94E76A7D3F
+// LINT_TAG 16F7A6E462C8E57C60361CA35720F0C1934E5185ACB02C102D74B108C68AEEAE
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -60,6 +60,7 @@ class dmTaskPlanTemplateQueryController extends dmTaskPlanTemplateController {
 
     clearTemplateName() {
         this.domain.queryData = {};
+        this.domain.active = true;
         this.setDefaultFieldValues();
     }
 }

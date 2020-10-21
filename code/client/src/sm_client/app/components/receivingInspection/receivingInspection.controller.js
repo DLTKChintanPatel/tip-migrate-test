@@ -1,4 +1,4 @@
-// LINT_TAG DBAD7E0B365F1E8B31AF32332BB05601C51401A5B52B5166C4123E222CF7FD0D
+// LINT_TAG 446C2BE1722EFABF6EF722D5C46F86B09C7BEFDB6F42E5F7D967617741DCD712
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1124,7 +1124,7 @@ class ReceivingInspectionController extends ComponentController {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
-    getInstructionMemoText(mtsn, critCode, critRev, critType, critSN) {
+    getInstructionMemoText(mtsn, critCode, critRev, critType, critSN, critBU) {
         if (!mtsn || mtsn == 0) {
             return new Promise((resolve, reject) => {
                 resolve('');
@@ -1137,13 +1137,13 @@ class ReceivingInspectionController extends ComponentController {
                     "critSN":          critSN,
                     "critCode":        critCode,
                     "critRev":         critRev,
-                    "businessUnit":    this.userData.businessUnit,
+                    "businessUnit":    critBU,
                     "reqCritApproval": this.domain.riSetup.reqCritApproval,
                     "memoRequestDTO":  {
                         "moduleType":   "RI",
                         "rStatus":      "A",
                         "mtsn":         mtsn,
-                        "businessUnit": this.userData.businessUnit
+                        "businessUnit": critBU
                     }
                 };
                 this.dataService.getRiInstructionMemoText(riMemoTextRequestDTO).then(data => {

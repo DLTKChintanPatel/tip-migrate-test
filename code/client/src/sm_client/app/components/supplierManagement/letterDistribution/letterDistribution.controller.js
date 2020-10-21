@@ -1,4 +1,4 @@
-// LINT_TAG 8160409EB1A11889BD41D718DF35A70969156E9D8C6597718BE24CFB5AF1423F
+// LINT_TAG AB2144E4A0251150DCB0E1A7E7691D1D2D6BBD15B96F164CAD4C0D31204B24B7
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -35,7 +35,9 @@ class LetterDistributionController extends SupplierManagementController {
             }
         });
 
-        this.getSetupData();
+        $scope.$on('LETTER_DISTRIBUTION_GET_SETUP_DATA', (event) => {
+            this.getSetupData();
+        });
 
         this.applyMenuItemAccess();
     }
@@ -68,6 +70,7 @@ class LetterDistributionController extends SupplierManagementController {
                 $log.info('RESULTS: ', this.domain.letterSetupTypeList);
                 this.domain.letterSetupTypeList.sort((a, b) => (a.configName > b.configName) ? 1 : -1);
             });
+
         this.letterDistributionService.getSupplierTypeList(params)
             .then(data => {
                 $log.info('Received: ', data);
@@ -76,7 +79,14 @@ class LetterDistributionController extends SupplierManagementController {
                 }
                 this.domain.supplierTypeList = data.srVendorTypeList;
                 $log.info('RESULTS: ', this.domain.supplierTypeList);
+
+                let blankSupplierType = this.domain.supplierTypeList.find(item => item.vendorType == "" && item.vendorTypeDesc == "");
+                if (this.objectIsEmpty(blankSupplierType)) {
+                    this.domain.supplierTypeList.push({ "vendorType": "", "vendorTypeDesc": "" });
+                }
+
                 this.domain.supplierTypeList.sort((a, b) => (a.vendorTypeDesc > b.vendorTypeDesc) ? 1 : -1);
+                this.domain.queryData.supplierType = this.domain.supplierTypeList[0];
             });
 
         this.letterDistributionService.getsrCategoryList(params)
@@ -87,6 +97,7 @@ class LetterDistributionController extends SupplierManagementController {
                 }
                 this.domain.srCategoryList = data.srCategoryList;
                 $log.info('RESULTS: ', this.domain.srCategoryList);
+                this.domain.srCategoryList.push({ "srCategory": "" });
                 this.domain.srCategoryList.sort((a, b) => (a.srCategory > b.srCategory) ? 1 : -1);
             });
     }

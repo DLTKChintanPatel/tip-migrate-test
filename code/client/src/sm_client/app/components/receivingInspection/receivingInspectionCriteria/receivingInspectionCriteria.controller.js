@@ -1,4 +1,4 @@
-// LINT_TAG B8A102C588589581EED6100E4DBD4622744F35595B7F5DEF383C54287D120D3D
+// LINT_TAG D10656B811E9A270E87AD4525DB7501D623530E2E920D36D4B7DFB1C73D364C3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -438,7 +438,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.businessUnit : "",
+            "businessUnit":        this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.originatingBusinessUnit : "",
             "attachmentGrp":       this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.instAttachmentGrp : 0,
             "viewingDoc":          false
         };
@@ -449,7 +449,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.businessUnit : "",
+            "businessUnit":        this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.originatingBusinessUnit : "",
             "attachmentGrp":       this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.resultAttachmentGrp : 0,
             "viewingDoc":          false
         };
@@ -1077,7 +1077,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     openInsertCriteria() {
         this.insertCriteriaObj = [];
         if (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X' && this.domain.currentSelectedRICriteria.instMtsn) {
-            this.getInstructionMemoText(this.domain.currentSelectedRICriteria.instMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn).then(data => {
+            this.getInstructionMemoText(this.domain.currentSelectedRICriteria.instMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn, this.domain.currentSelectedRICriteria.originatingBusinessUnit).then(data => {
                 this.actualInstructionsEditMemo = data;
                 this.instructionsEditMemo = data;
             }).catch(err => {
@@ -1946,7 +1946,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }).catch(err => {
                 this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
-            this.getInstructionMemoText(this.domain.currentSelectedRICriteria.instMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn).then(data => {
+            this.getInstructionMemoText(this.domain.currentSelectedRICriteria.instMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn, this.domain.currentSelectedRICriteria.originatingBusinessUnit).then(data => {
                 this.timeout(() => {
                     if (this.domain.currentSelectedRICriteria) {
                         this.domain.currentSelectedRICriteria.instructionsText = data;
@@ -2038,7 +2038,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             let params = {
                 "moduleType":    'RI',
                 "rStatus":       'A',
-                "businessUnit":  this.userData.businessUnit,
+                "businessUnit":  self.domain.currentSelectedRICriteria.originatingBusinessUnit,
                 "atSn":          0,
                 "atRev":         0,
                 "attachmentGrp": attachmentGrpSignature
