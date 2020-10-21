@@ -1012,10 +1012,10 @@
                     </div>
                     <div class = "col-md-2"></div>
                     <div class = "col-mid-4">
-                        <button class="btn" title="New" ng-click="vm.addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete"  ng-click="vm.clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" ng-disabled=" !vm.editCustomDataRow" ng-mousedown="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button class="btn" title="New" ng-disabled="vm.isScreenReadOnly" ng-click="vm.addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-disabled="vm.isScreenReadOnly" ng-click="vm.clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Save" ng-disabled="vm.isScreenReadOnly || !vm.editCustomDataRow" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-disabled="vm.isScreenReadOnly || !vm.editCustomDataRow" ng-mousedown="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                         <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
                     </div>
                 </div>
