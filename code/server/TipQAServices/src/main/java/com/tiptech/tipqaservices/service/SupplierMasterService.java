@@ -1,4 +1,4 @@
-// LINT_TAG CFD67ACCC2B428DEA2C68F2641869EEA137529F255C50647E60E6E1A807DB3C7
+// LINT_TAG A9A6C80C5E764EFFF9C927FCA4611763EFC2EC662E088602FD5EFDB03607A114
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1650,13 +1650,17 @@ public class SupplierMasterService {
 
     public SrCommodityStatusSaveResponseDTO saveSrCommodityStatus ( SrCommodityStatusSaveRequestDTO req ) throws Exception {
         SrCommodityStatusSaveResponseDTO response = new SrCommodityStatusSaveResponseDTO();
-
-        SrCommodityStatus commodityStatus = new SrCommodityStatus();
-        BeanUtils.copyProperties( req, commodityStatus, "" );
+        SrCommodityStatus commodityStatus = srCommodityStatusDAO.getCommodityStatus(req.getCommRefNum(), req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit());
+        if(isNull(commodityStatus)){
+            commodityStatus = new SrCommodityStatus();
+        }
+        String[] ignoreProperties = {"hostMrpType", "hostOrganization", "hostLastImportDate"};
+        BeanUtils.copyProperties( req, commodityStatus, ignoreProperties );
 
         boolean success = srCommodityStatusDAO.saveCommodityStatus( commodityStatus );
 
         if ( success ) {
+            BeanUtils.copyProperties( commodityStatus, req );
             insertIntoHostCommodityVendorTable(req);
         }
         response.setIsSuccess( success );
@@ -2613,9 +2617,11 @@ public class SupplierMasterService {
 
    private void insertIntoHostCommodityVendorTable(SrCommodityStatusSaveRequestDTO req){
        if(interfaceService.interfaceExistsforBu(EnumTypes.MRP_TYPE.ORACLE.getValue(), req.getBusinessUnit())){
-           srCommodityStatusDAO.updateGHostVendorCommodityStatus( req.getBusinessUnit(), req.getSupplierNumber(), req.getSupplierStatus(), req.getSiteCode(), req.getCommRefNum(), "ORACLE");
+           srCommodityStatusDAO.updateGHostVendorCommodityStatus( req.getBusinessUnit(), req.getSupplierNumber(),
+                   req.getSupplierStatus(), req.getSiteCode(), req.getCommRefNum(), "ORACLE", req.getHostOrganization());
        }else if(interfaceService.interfaceExistsforBu(EnumTypes.MRP_TYPE.TIPQA.getValue(), req.getBusinessUnit())){
-           srCommodityStatusDAO.updateGHostVendorCommodityStatus( req.getBusinessUnit(), req.getSupplierNumber(), req.getSupplierStatus(), req.getSiteCode(), req.getCommRefNum(), null);
+           srCommodityStatusDAO.updateGHostVendorCommodityStatus( req.getBusinessUnit(), req.getSupplierNumber(),
+                   req.getSupplierStatus(), req.getSiteCode(), req.getCommRefNum(), null, req.getHostOrganization());
        }
    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 78CD67E42C533AE65C610A75953E5D6CB2D086D264650014DB349C6F2CA507D0
+// LINT_TAG 6F52FAC7B8F390118B0D8DCEA1FDF89D56184C2956B19F94BDB06A610BDC48E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -292,10 +292,10 @@ public class SrCommodityStatusDAO extends BaseDAO {
     }
 
     public Boolean updateGHostVendorCommodityStatus(String businessUnit, String supplier, String supStat, String site, String commRef){
-        return updateGHostVendorCommodityStatus(businessUnit, supplier, supStat, site, commRef, null);
+        return updateGHostVendorCommodityStatus(businessUnit, supplier, supStat, site, commRef, null, "");
     }
 
-    public Boolean updateGHostVendorCommodityStatus(String businessUnit, String supplier, String supStat, String site, String commRef, String mrpType) {
+    public Boolean updateGHostVendorCommodityStatus(String businessUnit, String supplier, String supStat, String site, String commRef, String mrpType, String hostOrganization) {
         Boolean isSuccess = false;
 
         GHostVendorCommodityStatus gHost = getGHostVendorCommodityStatus(businessUnit, supplier, site, commRef);
@@ -318,6 +318,7 @@ public class SrCommodityStatusDAO extends BaseDAO {
         }
         gHost.setTranstat("R");
         gHost.setSupplierStatus(supStat);
+        gHost.setHostOrganizationVendor(hostOrganization);
         gHost.setHostMrpType(mrpType);
 
         Transaction tx = null;
