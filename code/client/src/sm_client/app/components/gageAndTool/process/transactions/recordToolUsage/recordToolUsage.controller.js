@@ -1,4 +1,4 @@
-// LINT_TAG ED17F64649C35EA98C0DAD477BBFC844480FB75E7F98DDE174B9DD725075E17
+// LINT_TAG 20AC1E5AB600EDA05675D81B7A2B89558AF02B9E09C8DB821BBDF2B487D3C38C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -200,19 +200,23 @@ class RecordToolUsageController extends ComponentController {
     }
 
     openGridAssetNumberFindForm(index) {
-        let datagrid = getGridInstance(this.gridContainer);
-        let record = datagrid.getKeyByRowIndex(index);
-        if (!(this.domain.recordToolEdited && record != this.selectedRecordTool)) {
-            angular.element('#assetNumberQuery').modal('show');
-            openAssetNumberFindForm(this, false);
+        if (!this.recordToolIsScreenReadOnly) {
+            let datagrid = getGridInstance(this.gridContainer);
+            let record = datagrid.getKeyByRowIndex(index);
+            if (!(this.domain.recordToolEdited && record != this.selectedRecordTool)) {
+                angular.element('#assetNumberQuery').modal('show');
+                openAssetNumberFindForm(this, false);
+            }
         }
     }
 
     openWorkOrderFindForm() {
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
-        if (this.domain.workOrder != this.domain.oldWorkOrder) {
-            this.domain.workOrderChanged();
+        if (!this.recordToolIsScreenReadOnly) {
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this);
+            if (this.domain.workOrder != this.domain.oldWorkOrder) {
+                this.domain.workOrderChanged();
+            }
         }
     }
 
@@ -330,11 +334,13 @@ class RecordToolUsageController extends ComponentController {
     }
 
     openWorkOrderOperationStepsFindForm() {
-        if (!this.domain.workOrder) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else {
-            this.openOperationFind();
+        if (!this.recordToolIsScreenReadOnly) {
+            if (!this.domain.workOrder) {
+                let warningMessage = this.vari[0].PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.openOperationFind();
+            }
         }
     }
 
@@ -349,21 +355,25 @@ class RecordToolUsageController extends ComponentController {
     }
 
     openStepSubStepFindForm() {
-        if (this.isNullOrEmpty(this.domain) || this.isNullOrEmpty(this.domain.workOrder)) {
-            let warningMessage = this.getVariMessage('INVALID_OPERATION_ROUTING_COMBINATION');
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else {
-            this.openStepOrderFindForm();
+        if (!this.recordToolIsScreenReadOnly) {
+            if (this.isNullOrEmpty(this.domain) || this.isNullOrEmpty(this.domain.workOrder)) {
+                let warningMessage = this.getVariMessage('INVALID_OPERATION_ROUTING_COMBINATION');
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.openStepOrderFindForm();
+            }
         }
     }
 
     openStepOrderFindForm() {
-        this.findFormLoaded.stepOrder = true;
-        let workOrder = this.domain.workOrder;
-        let operationCode = this.domain.operationCode;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openStepOrderFindForm(this, workOrder, operationCode);
-        }, 0);
+        if (!this.recordToolIsScreenReadOnly) {
+            this.findFormLoaded.stepOrder = true;
+            let workOrder = this.domain.workOrder;
+            let operationCode = this.domain.operationCode;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                openStepOrderFindForm(this, workOrder, operationCode);
+            }, 0);
+        }
     }
 
     stepOrderFindFormGridClickOK(selectedRow) {
