@@ -1,4 +1,4 @@
-// LINT_TAG 1DDB33117C99FDD25A4F5B5810C30BFEF8BE2263B1E7DE6FDB358110B8C62072
+// LINT_TAG 4110980F901367413E80185E04D9E05D0AD524B5EF9330BD2B599EBAADAAACF6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -429,9 +429,6 @@ class TransferController extends ComponentController {
                     }
                     angular.element( '#warningMessAppr' ).modal( 'show' );
                 } else {
-                    this.ncData.ncRecord = data.ncRecord;
-                    this.updateWithNcRecord( this.ncData.ncRecord );
-                    super.unlockNc(this.ncRecord.ncsn);
                     window.localStorage.removeItem('moduleSn');
                     window.localStorage.removeItem('ncType');
                     window.localStorage.removeItem('businessUnit');
@@ -444,8 +441,8 @@ class TransferController extends ComponentController {
                     window.localStorage.removeItem('apprGroup');
                     this.$timeout(() => {
                         window.close();
+                        $('#newuserDetectMessage').modal('show');
                     }, 2000);
-                // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                 }
             });
     }
@@ -465,37 +462,6 @@ class TransferController extends ComponentController {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
         this.dataService.saveOrUpdateDmAppr(params).then(data => {
-            //if (data.data.message) {
-            //WIP THIS NEEDS TO BE ADDED BACK IN
-            // if (data.data.message === "APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN") {
-            //     params.byPassPntControl = true;
-            //     this.yesApprAction = () => {
-            //         angular.element('#warningMessYesNoDmAppr').modal('hide');
-            //         this.saveOrUpdateDmAppr(params);
-            //     };
-            //     this.noApprAction = () => {
-            //         angular.element('#warningMessYesNoDmAppr').modal('hide');
-            //     };
-            //     angular.element('#warningMessYesNoDmAppr').modal('show');
-            // } else if (data.data.message === "PROCESS_TO_NEXT_STATE") {
-            //     this.domain.dmData.approvals = data.data.dmApprGroup;
-            //     //reset domain copy
-            //     this.domain.makeDmCopy();
-            //     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
-            // } else {
-            //     this.warningMessage = data.data.message;
-            //     angular.element('#warningMessDmAppr').modal('show');
-            // }
-            // } else {
-            // this.domain.dmData.approvals = data.data.dmApprGroup;
-            // if (data.data.dmDocument) {
-            //     this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
-            // }
-            // //reset domain copy
-            // this.domain.makeDmCopy();
-            // let gridInstance = getGridInstance(this.dmApprovalsGridContainer);
-            // gridInstance.selectRowsByIndexes([ gridInstance.selectRowsByIndexes(this.selectedRowIndex) ]);
-            //}
             window.localStorage.removeItem('dmApprPk');
             window.localStorage.removeItem('moduleSn');
             window.localStorage.removeItem('docRev');
@@ -509,7 +475,7 @@ class TransferController extends ComponentController {
             window.localStorage.removeItem('groupId');
             this.$timeout(() => {
                 window.close();
-                this.dataService.detectNewUserLogin();
+                $('#newuserDetectMessage').modal('show');
             }, 2000);
         });
     }
