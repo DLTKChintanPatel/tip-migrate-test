@@ -1071,6 +1071,7 @@ public class GageAndToolService {
                     names.add("gtMasterPk");
                     names.add("toolNum");
                     names.add("businessUnit");
+                    names.add("toolNumRev");
                     String[] propertiesToIgnore = names.toArray(new String[0]);
                     copyProperties(req, gtMaster, propertiesToIgnore);
                     gtMaster.setWhoModified(loginid);

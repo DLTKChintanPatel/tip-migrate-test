@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
+    IF OBJECT_ID('[DF__G_OPERATI__APPLI__3A8D6B76]', 'D') IS NOT NULL 
+    Begin
         ALTER TABLE G_OPERATION_EXT DROP CONSTRAINT DF__G_OPERATI__APPLI__3A8D6B76;
         go
 
@@ -35,7 +36,7 @@ Begin
 
 
         UPDATE G_OPERATION_EXT SET APPLIES_TO_MFG_PLAN = 'T';
-
+    END
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
