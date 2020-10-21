@@ -1,4 +1,4 @@
-// LINT_TAG 50F967BC1CD660ABBBBDE29E75C3D34223FFCA9D6B969C61D37EB75069EFD948
+// LINT_TAG 785FA999591A9CBE254724DB894D64FED54AB5649165A2163180C747F54B6211
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2846,6 +2846,13 @@ class AppController extends ComponentController {
                                         "url":        "app.specificcriteria.specificcriteriaquery",
                                         "parentName": "app.specificcriteria",
                                         "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('IPfrmIpSkipLot121'),
+                                        "name":       lang.SKIP_LOT,
+                                        "url":        "app.ipskiplot.ipskiplotquery",
+                                        "parentName": "app.ipskiplot",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpSkipLot121 ? this.userData.menuAccessMap.IPfrmIpSkipLot121.accessType : "N"
                                     },
                                 ]
                             }
