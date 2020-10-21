@@ -1,4 +1,4 @@
-// LINT_TAG 837987B62FEB8E7AD38A9DBCEC0018AE20F5B01D8A4A316987C0E43CF0E94C83
+// LINT_TAG CA46ADD88251E369FDE8C6D112E734782AE5DCD53A0536D9945CE1D10B3F8380
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -295,6 +295,10 @@ class SmCommodityController extends SupplierMasterController {
             $log.info('onRowInserted', e);
             this.saveCommodityStatus(e.data);
         };
+        gridConfig['onRowUpdated'] = (e) => {
+            $log.info('onRowUpdated', e);
+            this.saveCommodityStatus(e.data);
+        };
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smCommodityGridContainer, this.smCommodityGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smCommodityGridContainer, this.smCommodityGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;
@@ -498,6 +502,7 @@ class SmCommodityController extends SupplierMasterController {
                 rowData.VNumber = this.suppliermasterSelectedRow.supplier;
                 rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
                 let request = {
+                    "srCommodityStatusPk":      rowData.srCommodityStatusPk,
                     "supplierNumber":           this.suppliermasterSelectedRow.supplier,
                     "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
                     "businessUnit":             this.userData.businessUnit,
@@ -525,6 +530,7 @@ class SmCommodityController extends SupplierMasterController {
                                 this.domain.dataEdited = false;
                             }
                         } else {
+                            this.smCommodityGridData[this.currentIndex] = data.data.smRecord;
                             //this.smCommodityGridData = data.data.smRecord;
                             this.domain.dataEdited = false;
                         }
