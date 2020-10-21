@@ -73,7 +73,7 @@ let appModule = angular.module( 'app', [
                                 window.localStorage.removeItem('ssoapproverlogin');
                                 window.localStorage.removeItem('moduleSn');
                                 window.localStorage.removeItem('ncType');
-                                window.localStorage.removeItem('businessUnit');                                        
+                                window.localStorage.removeItem('businessUnit');
                                 window.localStorage.removeItem('groupId');
                                 window.localStorage.removeItem('responsibleForAppr');
                                 window.localStorage.removeItem('ncApprPk');
@@ -125,10 +125,13 @@ let appModule = angular.module( 'app', [
             "link":     function(scope, elm, attr, ngModel) {
                 function updateViewValue() {
                     if (this.contentEditable && this.contentEditable != 'false') {
-                        if (ngModel.$viewValue != null) {
+                        //console.log( "elm: ", elm );
+                        //console.log( "scope: ", scope );
+                        //console.log( "ngModel: ", ngModel );
+                        if (ngModel.$viewValue != null && ngModel.$viewValue != this.innerHTML ) {
                             ngModel.$setViewValue(this.innerHTML);
                         } else {
-                            if (this.innerHTML != "") {
+                            if (this.innerHTML != "" && ngModel.$viewValue != this.innerHTML) {
                                 ngModel.$setViewValue(this.innerHTML);
                             }
                         }

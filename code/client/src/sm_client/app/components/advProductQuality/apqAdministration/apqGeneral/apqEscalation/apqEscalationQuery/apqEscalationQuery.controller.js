@@ -1,4 +1,4 @@
-// LINT_TAG E9A1ABA1727B182C060B78D349EBC3723618F55702752401CF540E630B6E9276
+// LINT_TAG 68AE646B7E7CED30FC4B5F4651A52957D7FAA3D58764D1B7B1EC0C05444891CE
 'use strict';
 import $log from 'hlog';
 import apqEscalationController from '../apqEscalation.controller';
@@ -95,6 +95,8 @@ class apqEscalationQueryController extends apqEscalationController {
 
     clearQueryData() {
         this.queryData = [];
+        this.toggleBtn = this.vari[0].ALL_OPEN;
+        this.allOpenStatusSelected = false;
     }
 }
 

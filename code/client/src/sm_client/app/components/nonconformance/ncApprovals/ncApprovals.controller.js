@@ -1,4 +1,4 @@
-// LINT_TAG 561D16C2391AA23CA9A01BA55DA2CCD9001CEE0C61A80E5621C0C42B7860A91
+// LINT_TAG 54C3AA4E1C223D54370FE484E67E86ED3E6342D1D2AA81150290EA8A7BFB6C77
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -752,9 +752,6 @@ class NcApprovalsController extends NonconformanceController {
 
     markAsApprove ( clickedYes, approvalGroup ) {
         super.lockNc(this.ncRecord.ncsn);
-        if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
-            window.localStorage.setItem('ncType', this.ncType.type);
-        }
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
                 this.warningMessage = "This approval has already been marked.";
@@ -780,6 +777,7 @@ class NcApprovalsController extends NonconformanceController {
                                 this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.userData.loginId + " ?";
                                 angular.element( '#markAsApproval' ).modal( 'show' );
                             } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
+                                window.localStorage.setItem('ncType', this.ncType.typeCode);
                                 window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                 window.localStorage.setItem('groupId', this.selectedRowData.presp);
                                 window.localStorage.setItem('responsibleForAppr', this.userData.loginId);
@@ -964,9 +962,6 @@ class NcApprovalsController extends NonconformanceController {
     markAsReject( clickedYes, approvalGroup ) {
         //alert('Entering to Mark As Reject');
         super.lockNc(this.ncRecord.ncsn);
-        if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
-            window.localStorage.setItem('ncType', this.ncType.type);
-        }
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
                 this.warningMessage = "This approval has already been marked.";
@@ -991,6 +986,7 @@ class NcApprovalsController extends NonconformanceController {
                                 this.markAsApprovalMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
                                 angular.element( '#markAsReject' ).modal( 'show' );
                             } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
+                                window.localStorage.setItem('ncType', this.ncType.typeCode);
                                 window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                 window.localStorage.setItem('groupId', this.selectedRowData.presp);
                                 window.localStorage.setItem('responsibleForAppr', this.userData.loginId);
