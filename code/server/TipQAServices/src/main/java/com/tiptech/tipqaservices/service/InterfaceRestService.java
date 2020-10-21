@@ -1,4 +1,4 @@
-// LINT_TAG CBC794D45DFF1E60E3F8714F996CBE000AE89B654634E4EB0581D2A4BA5A3A21
+// LINT_TAG B108DA984BE52D164076DCCEBCFAD3F449F6A5E5C63ABA1E9BD3CAC5B2B19C59
 package com.tiptech.tipqaservices.service;
 
 import org.springframework.http.HttpEntity;
@@ -33,9 +33,9 @@ public class InterfaceRestService {
     }
 
     ResponseEntity<String> get(String url) {
-        String URL = httpServer + '/' + url + "$format=json";
+        String fullUrl = httpServer + '/' + url + "$format=json";
         HttpEntity<String> requestEntity = new HttpEntity<>("", httpHeaders);
-        return restTemplate.exchange(URL, HttpMethod.GET, requestEntity, String.class);
+        return restTemplate.exchange(fullUrl, HttpMethod.GET, requestEntity, String.class);
     }
 
     //add other HTTP methods if needed
