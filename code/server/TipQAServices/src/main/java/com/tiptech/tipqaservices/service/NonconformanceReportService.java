@@ -1,4 +1,4 @@
-// LINT_TAG 68E0D07CF70A283F75D57F242FEBBD5D42A602F243BF406C4EFB8AB4829F3AAD
+// LINT_TAG 85D1272A5FA44B5E935678CB4E2B082EFE1A795BEA845665601436671E7B01AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1421,7 +1421,7 @@ public class NonconformanceReportService {
                 letter.setAttachment(isNullorEmpty(closureAttachments) ? null: closureAttachments);
                 attachmentList.add(nclineCls.getAttachmentGrp());
             }
-            List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(ncRecord.getNcsn(), nclineCls.getNcLetter(), nclineCls.getBusinessUnit(), true, nclineCls.getLineNumber());
+            List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialCls(ncRecord.getNcsn(), nclineCls.getNcLetter(), nclineCls.getBusinessUnit(), true, nclineCls.getLineNumber());
             //Create list for traceable items
             StringBuilder traceableItems = new StringBuilder();
             for(NcSerialMaster searialItem : ncSerialMasterList){
