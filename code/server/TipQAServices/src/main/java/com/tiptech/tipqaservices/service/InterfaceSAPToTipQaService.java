@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceSAPToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
@@ -44,7 +45,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
-import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -96,6 +96,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
+
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceSAPToTipQaDAO.getEBSConnection(EnumTypes.MRP_TYPE.SAP);
         return super.processAgentOnce(request);
@@ -125,26 +126,23 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return urlPrefix + agentUrl;
     }
 
-    public List<JsonNode> sortJSONByDate(ArrayNode jsonArray, String dateField) {
+    public List<JsonNode> sortJSONByDate(ArrayNode jsonArray, String dateField1, String dateField2) {
         List<JsonNode> jsonNodeList = new ArrayList<>();
-        System.out.println("Before Sort : ");
         for(JsonNode jsonNode : jsonArray) {
+            Date date1 = isNullorEmpty(dateField1) ? null : parseDateFromJSON(jsonNode.get(dateField1).asText());
+            Date date2 = isNullorEmpty(dateField2) ? null : parseDateFromJSON(jsonNode.get(dateField2).asText());
+            Date maxDate = getMaxDate(date1, date2);
+            ((ObjectNode) jsonNode).put("hostLastModifiedDate", maxDate == null ? null : maxDate.getTime());
             jsonNodeList.add(jsonNode);
         }
 
         Collections.sort(jsonNodeList, new Comparator<JsonNode>() {
             @Override
             public int compare(JsonNode node1, JsonNode node2) {
-                Date date1 = parseDateFromJSON(node1.get(dateField).asText());
-                Date date2 = parseDateFromJSON(node2.get(dateField).asText());
-                if (date1 == null && date2 == null) {
-                    return 0;
-                } else if(date1 == null) {
-                    return 1;
-                } else if(date2 == null) {
-                    return -1;
-                }
-                return date1.after(date2) ? 1 : -1;
+                Date date1 = new Date(node1.get("hostLastModifiedDate").asLong());
+                Date date2 = new Date(node2.get("hostLastModifiedDate").asLong());
+                Date maxDate = getMaxDate(date1, date2);
+                return (maxDate == date1) ? 1 : -1;
             }
         });
         return jsonNodeList;
@@ -153,33 +151,36 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgItemMaster populateItemMasterFromJSON(JsonNode itemMasterObject, AgentInfoDTO agentInfo) throws Exception {
         StgItemMaster itemMaster = new StgItemMaster();
         populateDefaultValuesForItemMaster(itemMaster, agentInfo);
-        //TODO: some of the fields are currntly empty/null in JSON. If these fields are still null after final development in SAP side we need to populate these fields with default value
-        //TODO: populate fields in the same order as they exist in the database
         itemMaster.setPartNumber(itemMasterObject.get("Matnr").asText());
         itemMaster.setPartDesc(itemMasterObject.get("Maktx").asText());
-        itemMaster.setPartDesc2(itemMasterObject.get("Longtext").asText());
         itemMaster.setWarehouse(itemMasterObject.get("Werks").asText());
         itemMaster.setCommRefNum(itemMasterObject.get("Matkl").asText());
+        itemMaster.setPartDesc2(itemMasterObject.get("Longtext").asText());
         itemMaster.setPartStdCost(BigDecimal.valueOf(itemMasterObject.get("Vmstp").asDouble()));
         itemMaster.setPartBuyer(itemMasterObject.get("Ekgrp").asText());
         itemMaster.setPartPlanner(itemMasterObject.get("Dispo").asText());
+        itemMaster.setProdGroup(itemMasterObject.get("Prdha").asText());
         itemMaster.setShelfLife(itemMasterObject.get("Mhdhb").asLong());
         itemMaster.setFactoryCode(itemMasterObject.get("Werks").asText());
         itemMaster.setPartRevision(itemMasterObject.get("Revlv").asText());
-        itemMaster.setTraceBySerialNumber(itemMasterObject.get("Sernp").asText());
-        itemMaster.setTraceByLotCode(itemMasterObject.get("Xchpf").asText());
-        itemMaster.setItemMake(itemMasterObject.get("Bsekz").asText());
+        itemMaster.setTraceBySerialNumber("X".equalsIgnoreCase(itemMasterObject.get("Sernp").asText()) ? "T" : "F");
+        itemMaster.setTraceByLotCode("X".equalsIgnoreCase(itemMasterObject.get("Xchpf").asText()) ? "T" : "F");
+        itemMaster.setItemMake("T".equals(itemMasterObject.get("Bsekz").asText()) ? "T" : "F");
+        itemMaster.setItemBuy("F".equals(itemMasterObject.get("Bsekz").asText()) ? "T" : "F");
         itemMaster.setUnitOfMeasure(itemMasterObject.get("Meins").asText());
-        itemMaster.setInspRequired(itemMasterObject.get("Qinsmk").asText());
-        Date laeda = parseDateFromJSON(itemMasterObject.get("Laeda").asText());
-        Date ersda = parseDateFromJSON(itemMasterObject.get("Ersda").asText());
-        itemMaster.setHostLastImportDate(isNull(laeda) ? ersda : laeda);
+        itemMaster.setInspRequired("X".equals(itemMasterObject.get("Qinsmk").asText()) ? "T" : "F");
+        itemMaster.setDrawingNumber(itemMasterObject.get("Zeinr").asText());
+        itemMaster.setTraceByShelfLife(isNullorEmpty(itemMasterObject.get("Mhdhb").asText()) ? "F" : "T");
+        itemMaster.setTimeControlledItem("X".equals(itemMasterObject.get("Tempb").asText()) ? "T": "F");
+        itemMaster.setMsdsNumber(itemMasterObject.get("Normt").asText());
+        itemMaster.setProductSubgroup(itemMasterObject.get("Wrkst").asText());
+        itemMaster.setTransType(getTransType(itemMasterObject.get("Lvorm").asText()));
+        itemMaster.setHostLastModifiedDate(new Date(itemMasterObject.get("hostLastModifiedDate").asLong()));
         return itemMaster;
     }
 
-    private void populateDefaultValuesForItemMaster(StgItemMaster stgItemMaster, AgentInfoDTO agentInfo) throws SQLException {
+    private void populateDefaultValuesForItemMaster(StgItemMaster stgItemMaster, AgentInfoDTO agentInfo) throws Exception {
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
-        //
         stgItemMaster.setTraceBySerialNumber("F");
         stgItemMaster.setTraceByLotCode("F");
         stgItemMaster.setTraceByLotCode("F");
@@ -190,7 +191,6 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgItemMaster.setInspRequired("F");
         stgItemMaster.setRiPlanningRequired("F");
         stgItemMaster.setTraceByShelfLife("F");
-        //
         stgItemMaster.setTransType("A");
         stgItemMaster.setrStatus("A");
         stgItemMaster.setTraceByHeatCode("F");
@@ -271,31 +271,32 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER");
             Date lastRan = hostDateObj.getDateModified();
-            Date hostRecordDate = null;
-            Date currentDate = lastRan;
+            Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER);
-            url = url.replace("%lastRanDate%", dateFormatter.format(lastRan));
+            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER);
+            originalUrl = originalUrl.replace("%lastRanDate%", dateFormatter.format(lastRan));
             for(String plantCode : plantCodes) {
-                url = url.replace("%plantCode%", plantCode);
+                currentDate = lastRan;
+                String url = originalUrl.replace("%plantCode%", plantCode);
                 try {
-                   ArrayNode hostItemMaster = getHostRecords(restService, url, agentInfo, logId, logs);
-                    for (JsonNode itemMasterObject : hostItemMaster) {
+                    ArrayNode hostItemMasters = getHostRecords(restService, url, agentInfo, logId, logs);
+                    List<JsonNode> hostItemMasterList = sortJSONByDate(hostItemMasters, "Laeda", "Ersda");
+                    for (JsonNode itemMasterObject : hostItemMasterList) {
                         StgItemMaster stgItemMaster = populateItemMasterFromJSON(itemMasterObject, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "ItemMaster record: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse(), logs); //plant Code
+                                "ItemMaster record: " + stgItemMaster.getPartNumber() + "; Plant Code : " + plantCode, logs);
                         stgItemMaster.setHostOrganization(plantCode);
                         response = stgItemMasterDAO.saveItemMaster(stgItemMaster, true, logId, agentInfo, logs);
-                        hostRecordDate = stgItemMaster.getHostLastImportDate();
-                        if (hostRecordDate.after(currentDate)) {
-                            currentDate = hostRecordDate;
+                        Date hostRecordDate = stgItemMaster.getHostLastImportDate();
+                        if(hostRecordDate != null) {
+                            currentDate = hostRecordDate; // we will not check after condition because record is already sorted
                         }
+
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 }
             }
-
         } catch (Exception ex) {
             String stackTrace =  AgentUtil.getStackTraceMessage(ex);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -677,7 +678,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 for(String plantCode: plantCodes) {
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostPoLineItems = getHostRecords(restService, url, agentInfo, logId, logs);
-                    List<JsonNode> hostPoLines = sortJSONByDate(hostPoLineItems, "Eindt");
+                    List<JsonNode> hostPoLines = sortJSONByDate(hostPoLineItems, "Eindt", null);
                     for(JsonNode hostPoLineObject : hostPoLines) {
                         StgPoLineItem stgPoLineItem = populatePoLineItemFormJSON(hostPoLineObject, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -731,7 +732,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 for(String plantCode: plantCodes) {
                     String url = originalUrl.replace("%plantCode%", plantCode);
                     ArrayNode hostReceivers = getHostRecords(restService, url, agentInfo, logId, logs);
-                    List<JsonNode> hostReceiverList = sortJSONByDate(hostReceivers, ""); //@TODO
+                    List<JsonNode> hostReceiverList = sortJSONByDate(hostReceivers, null, null); //@TODO
                     for(JsonNode hostReceiver : hostReceiverList) {
                         StgReceiver stgReceiver = populateReceiverFromJSON(hostReceiver, agentInfo);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
