@@ -1,4 +1,4 @@
-// LINT_TAG 2F9C2DC16D6B314A47BADEF4E441F8E6C7201FD85E03E6AA4AB8750276032C41
+// LINT_TAG 2D73178FFA968D38A8BC02A590975B704EDAE3ACCE7C742967F481A54EAF45EC
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -110,7 +110,7 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
                 e.component.selectRowsByIndexes(0);
                 self.domain.selectedTemplateNameIndex = 0;
                 self.domain.selectedTemplateName = (self.domain.templateNameList && self.domain.templateNameList.length > 0) ? self.domain.templateNameList[0] : {};
-                self.getTemplateNameData(self.domain.selectedTemplateName, false);
+                //self.getTemplateNameData(self.domain.selectedTemplateName, false);
             } else {
                 // if (self.domain.templateNameList.length > 0) {
                 e.component.selectRowsByIndexes(self.domain.templateNameList.indexOf(self.domain.selectedTemplateName));

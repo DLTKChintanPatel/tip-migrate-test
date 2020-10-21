@@ -1,4 +1,4 @@
-// LINT_TAG C201B2486A4F0A6366DA0F99EFADFB7937B43A67D1407704D2229EE884051097
+// LINT_TAG 82BFEAFF5B4BE1825E97D006C09AEBE7CEB4CFC563926B498EA84449D499AB01
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -30,10 +30,15 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         if (!this.domain.templateNameList) {
             this.domain.templateNameList = [];
         }
-        if (this.domain.taskPlanTemplateNameData && this.domain.taskPlanTemplateNameData.length > 0) {
-            this.templateTaskCodeGridData = this.domain.taskPlanTemplateNameData;
-        } else if (this.domain.selectedTemplateName) {
+        // if (this.domain.taskPlanTemplateNameData && this.domain.taskPlanTemplateNameData.length > 0) {
+        //     this.templateTaskCodeGridData = this.domain.taskPlanTemplateNameData;
+        // } else if (this.domain.selectedTemplateName) {
+        //     this.loadTaskCodeTemplateData();
+        // }
+        if (this.domain.selectedTemplateName) {
             this.loadTaskCodeTemplateData();
+        } else {
+            this.templateTaskCodeGridData = [];
         }
         this.gridListContainer = this.enums.NC_TASK_PLAN_TEMPLATE_RESULT_LIST_CONTAINER;
         this.gridListGenericName = this.enums.NC_TASK_PLAN_TEMPLATE_RESULT_LIST_GENERIC_NAME;
