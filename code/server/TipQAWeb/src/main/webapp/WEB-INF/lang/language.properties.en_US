@@ -9975,3 +9975,4 @@ APQ_STATUS_GANTT = APQ Status Gantt
 RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE = Risk Assessment cannot be completed  as one or more Task Plan items have not been marked as complete.
 APPROVAL_UNSUCCESSFUL_ATTEMPT_TO_RE_AUTHO=Approval Unsuccessful: The User who attempted to approve the row is not authorized. Would you like to try again?
 ACTIVATE_PERSONNEL_MASTER_FOR_LOGIN_ID_SETUP = Activate Personnel Master for Login ID Setup
+ALLOW_USER_TO_UNAPPROVE_AN_INSPECTION = Allow User to Unapprove an Inspection

@@ -139,6 +139,9 @@
     <property name="alwApproveInsp" type="string">
       <column length="1" name="ALW_APPROVE_INSP" default="'F'"/>
     </property>
+    <property name="alwUnapproveInsp" type="string">
+      <column length="1" name="ALW_UNAPPROVE_INSP" default="'F'"/>
+    </property>
   </class>
 
   <database-object>
