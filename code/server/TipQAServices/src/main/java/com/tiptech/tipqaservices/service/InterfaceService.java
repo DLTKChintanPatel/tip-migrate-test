@@ -1,4 +1,4 @@
-// LINT_TAG 593BE2F47BB1A9B2C2ECCC8C48571DACF1A89FE356BCD6E43EDC847092D7A31C
+// LINT_TAG 9753657ACAC55CFDB626A7F371FDBDC54539E8ACBB71D58AF5D2B591A7ECB88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -719,9 +719,11 @@ public class InterfaceService {
                 break;
             case "POLine":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgPoLineItem.class,"poLineItem");
-                columnsSet2 = getAgentMaintenanceGridColumns(StgPoLineItemClause.class,"poLineItemClause");
                 classes.add(columnsSet1);
-                classes.add(columnsSet2);
+                if(!EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType)) {
+                    columnsSet2 = getAgentMaintenanceGridColumns(StgPoLineItemClause.class,"poLineItemClause");
+                    classes.add(columnsSet2);
+                }
                 break;
             case "Receiver":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgReceiver.class,"receiver");
@@ -2318,7 +2320,8 @@ public class InterfaceService {
                             response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(poLineGridDataQueryDTO));
                         }
                         gridResults.setStgPoLineItemData(stgPoLineItemData);
-                    } else if(!StringHelper.isNullorEmpty(request.getParentTable()) && "poLineItemClause".equals(request.getParentTable())) {
+                    } else if(!EnumTypes.MRP_TYPE.SAP.getValue().equals(hostMrpType) &&
+                            !StringHelper.isNullorEmpty(request.getParentTable()) && "poLineItemClause".equals(request.getParentTable())) {
                         List<StgPoLineItemClause> stgPoLineItemClauseData;
                         AgentMaintenanceGridDataQueryDTO<StgPoLineItemClause> poLineItemGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgPoLineItemClause.class, request, true);
                         stgPoLineItemClauseData = interfaceDAO.getStgGridDataByBuAndHostMrpType(poLineItemGridDataQueryDTO);
@@ -2773,7 +2776,9 @@ public class InterfaceService {
                     break;
                 case "POLine":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgPoLineItemData());
-                    objects.addAll(req.getSavedOrUpdatedObj().getStgPoLineItemClauseData());
+                    if(req.getSavedOrUpdatedObj().getStgPoLineItemClauseData() != null){
+                        objects.addAll(req.getSavedOrUpdatedObj().getStgPoLineItemClauseData());
+                    }
                     break;
                 case "Receiver":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverData());
