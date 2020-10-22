@@ -14,11 +14,10 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanListDTO;
@@ -30,17 +29,20 @@ import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveResponseDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Service(value = "NonconformanceTaskService")
 @Scope("singleton")
@@ -224,9 +226,9 @@ public class NonconformanceTaskService {
             }
             //NC Type - Send Email When Previous Task in Sequence is Completed
             if(priorTaskCompleted && sendEmailOnPriorTaskCompletion && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "P".equals(ncTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(ncRecord.getNcStatus())) {
-                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null, false, false);
+                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null, false, false, false);
             } else if (priorTaskCompleted && sendEmailOnPriorTaskCompletion && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "W".equals(ncTypeHistObj.getStatusForTaskEmail()) && "WCL".equals(ncRecord.getNcStatus())) {
-                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null, false, false);
+                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null, false, false, false);
             }
 
             if (canSave) {
@@ -472,7 +474,7 @@ public class NonconformanceTaskService {
     
     private void createNcTaskPlanEmail(Nonconform aNonconformance, NcTypeHistDTO ncType, NcTaskPlanDTO ncTaskPlanDTO) throws Exception{
         
-        notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncType.getNotiTempltAssigned(), "", false, ncTaskPlanDTO.getAssignTo(), ncTaskPlanDTO.getLastEscLoginid(), false, false);
+        notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncType.getNotiTempltAssigned(), "", false, ncTaskPlanDTO.getAssignTo(), ncTaskPlanDTO.getLastEscLoginid(), false, false, false);
         
     }
     

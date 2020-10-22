@@ -1,4 +1,4 @@
-// LINT_TAG F0A4CBEA24C9093B7E28700F20C13B3E0C60C0F44DA1A72B10A06EE9BB613FC8
+// LINT_TAG 41D12E0325C5E8A80AD653167C150AA0143C824177C6E8FF2C70F2A86FB4A0A1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -410,7 +410,7 @@ public class NotificationTemplateService {
         emailResponse.setSentSuccess(false);
         AcIds acIds = null;
         String toId = "";
-        if (sendToSupervisor) {
+            if (sendToSupervisor) {
             AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(ncRecord.getLastEscLoginid(), ncRecord.getBusinessUnit());
             if (acIdsBums != null) {
                 toId = acIdsBums.getSupervisor();
@@ -419,7 +419,7 @@ public class NotificationTemplateService {
             toId = ncRecord.getNcWhoResp();
         }
         if (!StringHelper.isNullorEmpty(toId)) {
-            response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false);
+            response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "", isProcessing, false, false);
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -470,8 +470,16 @@ public class NotificationTemplateService {
                                      Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
                                      Map<String, String> nameByLogin, int level, boolean forceCC,
                                      MODULE_NAME moduleName, boolean appliesApprovals) {
+        approvalGroupLogins(session, apprGroup, bu, primaryLogins, ccLogins, emailByLogin, nameByLogin, level, forceCC,
+                moduleName, appliesApprovals, false);
+    }
+
+    private void approvalGroupLogins(org.hibernate.Session session, String apprGroup, String bu,
+                                     Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
+                                     Map<String, String> nameByLogin, int level, boolean forceCC,
+                                     MODULE_NAME moduleName, boolean appliesApprovals, boolean useAsPrimary) {
         List<ApprovalGroupToLoginDTO> approvalGroupLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(session,
-                apprGroup, moduleName.toString(), bu, true, false, appliesApprovals);
+                apprGroup, moduleName.toString(), bu, true, useAsPrimary, appliesApprovals);
         String login = "";
         if (Objects.nonNull(approvalGroupLogins)) {
             for (ApprovalGroupToLoginDTO dto : approvalGroupLogins) {
@@ -480,7 +488,7 @@ public class NotificationTemplateService {
 
                 if (TipUtils.isApprovalGroup(login) && level < 15) {
                     approvalGroupLogins(session, login, bu, primaryLogins, ccLogins, emailByLogin, nameByLogin,
-                            level + 1, forceCC, moduleName, appliesApprovals);
+                            level + 1, forceCC, moduleName, appliesApprovals, useAsPrimary);
                 } else if (!TipUtils.isApprovalGroup(login)) {
                     emailByLogin.put(login, dto.getEmail());
                     fullName = StringHelper.getConcatenatedString(dto.getFirstName(), dto.getLastName());
@@ -550,14 +558,14 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean isProcessing, boolean doNotCcAssignee) throws Exception {
-        return writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, ccLoginId, null, isProcessing, doNotCcAssignee);
+                                         boolean escalation, String toId, String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
+        return writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, ccLoginId, null, isProcessing, doNotCcAssignee, forApprovalRow);
     }
 
     @Transactional
     public boolean writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments,
                                          boolean escalation, String toId, String ccLoginId,
-                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee) throws Exception {
+                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
@@ -565,7 +573,7 @@ public class NotificationTemplateService {
             tx.setTimeout(1000);
 
             res = writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId,
-                    ncTaskPlanAssignTo, isProcessing, doNotCcAssignee);
+                    ncTaskPlanAssignTo, isProcessing, doNotCcAssignee, forApprovalRow);
 
             tx.commit();
         } catch (Exception e) {
@@ -576,14 +584,14 @@ public class NotificationTemplateService {
 
     public boolean writeEmailRecordForNc(org.hibernate.Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
-                                         String ccLoginId, boolean isProcessing, boolean doNotCcAssignee) throws Exception {
+                                         String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         return writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId,
-                null, isProcessing, doNotCcAssignee);
+                null, isProcessing, doNotCcAssignee, forApprovalRow);
     }
 
     public boolean writeEmailRecordForNc(org.hibernate.Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId, String ccLoginId,
-                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee) throws Exception {
+                                         String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean result = false;
         if (ncRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -629,7 +637,7 @@ public class NotificationTemplateService {
             String rtype = "U";
             if (TipUtils.isApprovalGroup(toId)) {
                 approvalGroupLogins(session, toId, ncRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin,
-                        nameByLogin, 0, false);
+                        nameByLogin, 0, false, MODULE_NAME.NC, forApprovalRow);
             } else {
                 AcIds acIds = businessUnitDAO.getAcIds(session, toId);
                 if (acIds != null && "T".equals(acIds.getReceiveNcEmail()) && StringUtils.isNotEmpty(acIds.getEmail())) {
@@ -922,8 +930,8 @@ public class NotificationTemplateService {
     }
 
     public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing, boolean doNotCcAssignee) throws  Exception{
-        return writeEmailRecordForCa(caRecord, templateDescription,  comments, escalation, toId, ccLoginId, taskAssignee, taskAssignedTo, isProcessing, null, null, doNotCcAssignee);
+                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws  Exception{
+        return writeEmailRecordForCa(caRecord, templateDescription,  comments, escalation, toId, ccLoginId, taskAssignee, taskAssignedTo, isProcessing, null, null, doNotCcAssignee, forApprovalRow);
     }
 
     @Transactional
@@ -946,14 +954,15 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing, String taskCode, String taskDescription, boolean doNotCcAssignee) throws Exception {
+                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, String taskAssignedTo,
+                                         boolean isProcessing, String taskCode, String taskDescription, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId, taskAssignee, taskAssignedTo, isProcessing, taskCode, taskDescription, doNotCcAssignee);
+            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId, taskAssignee, taskAssignedTo, isProcessing, taskCode, taskDescription, doNotCcAssignee, forApprovalRow);
 
             tx.commit();
         } catch (Exception e) {
@@ -964,13 +973,13 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId) throws Exception {
+                                         boolean escalation, String toId, String ccLoginId, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            res = writeEmailRecordForDm(session, dmRecord, templateDescription, comments, escalation, toId, ccLoginId);
+            res = writeEmailRecordForDm(session, dmRecord, templateDescription, comments, escalation, toId, ccLoginId, forApprovalRow);
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
@@ -980,7 +989,7 @@ public class NotificationTemplateService {
 
     public boolean writeEmailRecordForDm(org.hibernate.Session session, DmDocument dmRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
-                                         String ccLoginId) throws Exception {
+                                         String ccLoginId, boolean forApprovalRow) throws Exception {
         boolean result = false;
         if (dmRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -1016,7 +1025,7 @@ public class NotificationTemplateService {
             String rtype = "U";
             if (TipUtils.isApprovalGroup(toId)) {
                 approvalGroupLogins(session, toId, dmRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin,
-                        nameByLogin, 0, false, MODULE_NAME.DM);
+                        nameByLogin, 0, false, MODULE_NAME.DM, false, forApprovalRow);
                 rtype = "G";
             } else {
                 AcIds acIds = businessUnitDAO.getAcIds(session, toId);
@@ -1150,7 +1159,8 @@ public class NotificationTemplateService {
 
     public boolean writeEmailRecordForCa(org.hibernate.Session session, Correct caRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
-                                         String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing, String taskCode, String taskDescription, boolean doNotCcAssignee) throws Exception {
+                                         String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing,
+                                         String taskCode, String taskDescription, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean result = false;
         if (caRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -1185,7 +1195,7 @@ public class NotificationTemplateService {
             String rtype = "U";
             if (TipUtils.isApprovalGroup(toId)) {
                 approvalGroupLogins(session, toId, caRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin,
-                        nameByLogin, 0, false, MODULE_NAME.CA);
+                        nameByLogin, 0, false, MODULE_NAME.CA, forApprovalRow);
                 rtype = "G";
             } else {
                 AcIds acIds = businessUnitDAO.getAcIds(session, toId);
@@ -1925,7 +1935,7 @@ public class NotificationTemplateService {
 
         if (!StringHelper.isNullorEmpty(toId) && !userLogin.equals(toId)) {
             response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "",
-                    ncTaskPlanAssignTo, false, false);
+                    ncTaskPlanAssignTo, false, false, false);
             if(toId != null && !TipUtils.isApprovalGroup(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);
             }
@@ -1957,7 +1967,7 @@ public class NotificationTemplateService {
             toId = isTaskNotification ? taskAssignee : caRecord.getCaWhoResp();
         }
         if (!StringHelper.isNullorEmpty(toId)) {
-            response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", isTaskNotification, taskAssignee, false, taskCode, taskCodeDesc, false);
+            response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", isTaskNotification, taskAssignee, false, taskCode, taskCodeDesc, false, false);
         } else {
             emailResponse.setSupervisorNotFound(
                     true); // 39589: if there is no AC_IDS_BUM.SUPERVISOR then the email and date next escalation
@@ -2036,7 +2046,7 @@ public class NotificationTemplateService {
             if(!TipUtils.isApprovalGroup(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);
             }
-            response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId);
+            response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId, false);
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -2054,7 +2064,7 @@ public class NotificationTemplateService {
                 for (GApprGroupsToLoginRel relRecord : approvalToLoginRel) {
                     acIds = businessUnitDAO.getAcIds(relRecord.getLoginid());
                     boolean sent = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId,
-                            acIds, ccLoginId);
+                            acIds, ccLoginId, false);
                     if (sent) {
                         emailResponse.setLastSuccessfulSentId(acIds);
                         emailResponse.setSentSuccess(sent);
@@ -2067,14 +2077,14 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForCh(ChIdentification chRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, AcIds acIds, String ccLoginId) throws Exception {
+                                         boolean escalation, String toId, AcIds acIds, String ccLoginId, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = writeEmailRecordForCh(session, chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId);
+            res = writeEmailRecordForCh(session, chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId, forApprovalRow);
 
             tx.commit();
         } catch (Exception e) {
@@ -2086,7 +2096,7 @@ public class NotificationTemplateService {
 
     public Boolean writeEmailRecordForCh(org.hibernate.Session session, ChIdentification chRecord,
                                          String templateDescription, String comments, boolean escalation, String toId,
-                                         AcIds acIds, String ccLoginId) throws Exception {
+                                         AcIds acIds, String ccLoginId, boolean forApprovalRow) throws Exception {
         Boolean response = false;
         if (chRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -2122,7 +2132,7 @@ public class NotificationTemplateService {
             String rtype = "U";
             if (TipUtils.isApprovalGroup(toId)) {
                 approvalGroupLogins(session, toId, chRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin,
-                        nameByLogin, 0, false, MODULE_NAME.CH);
+                        nameByLogin, 0, false, MODULE_NAME.CH, false, forApprovalRow);
                 rtype = "G";
             } else {
                 if (acIds != null && "T".equals(acIds.getReceiveChEmail()) && StringUtils.isNotEmpty(acIds.getEmail())) {
@@ -2241,7 +2251,7 @@ public class NotificationTemplateService {
                 if(!TipUtils.isApprovalGroup(toId)) {
                     acIds = businessUnitDAO.getAcIds(toId);
                 }
-                response = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation, toId, "");
+                response = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation, toId, "", false);
             } else {
                 emailResponse.setSupervisorNotFound(true);
                 emailResponse.setSentSuccess(true);
