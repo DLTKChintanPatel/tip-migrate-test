@@ -3,8 +3,9 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
+                <span class="required" ng-show="vm.domain.newRecord">*</span>
                 <input type="text" maxlength="5" id="category" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
-                class="form-control" ng-model="vm.record.category" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="category" autocomplete="off"
+                class="form-control" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.category" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="category" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', '0ac5a88b4ad105335e66ef58fa74b45dea03a3795615afdebe345be35051cc0a:0')" >
             </div>
         </div>

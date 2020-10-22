@@ -3,8 +3,9 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FEDERAL_SUPPLY_CLASSIFICATION}}">{{vm.vari[0].FEDERAL_SUPPLY_CLASSIFICATION}}</label>
-                <input type="text" maxlength="10" id="federalSupplyClassification" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
-                class="form-control" ng-model="vm.record.fedSupplyClass" ng-change="vm.domain.recordIsEdited()" capitalize="true" id="fedSupplyClass" name="fedSupplyClass" autocomplete="off"
+                <span class="required" ng-show="vm.domain.newRecord">*</span>
+		        <input type="text" maxlength="10" id="federalSupplyClassification" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
+                class="form-control" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.fedSupplyClass" ng-change="vm.domain.recordIsEdited()" capitalize="true" id="fedSupplyClass" name="fedSupplyClass" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].FEDERAL_SUPPLY_CLASSIFICATION, 'Federal_Supply_Classification', 'fafa8239363ce32d4dacd93c93a6f3e082a40e05373e58aa2a65f5841a7c2ec3:0')" >
             </div>
         </div>

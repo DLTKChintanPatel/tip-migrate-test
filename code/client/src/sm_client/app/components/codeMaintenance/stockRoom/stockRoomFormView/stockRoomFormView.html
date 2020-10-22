@@ -3,8 +3,8 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
-                <input type="text" maxlength="2" id="stockRoom" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
-                class="form-control" ng-model="vm.record.stockRoom" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="stockRoom" autocomplete="off"
+                <span class="required" ng-show="vm.domain.newRecord">*</span>
+		        <input type="text" maxlength="2" id="stockRoom" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.record.stockRoom" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="stockRoom" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', '9e5d3e9cb9ba37b2e2fbbabcc4162c0e657f4d32af019da25868688d5a18c84d:0')" >
             </div>
         </div>
