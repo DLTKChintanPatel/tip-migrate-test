@@ -2,7 +2,7 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated Mar 28, 2019 6:13:00 PM -->
 <hibernate-mapping>
-    <class name="com.tiptech.tipqadatamodel.domain.ipSkipLotAudit" optimistic-lock="version" table="IP_SKIP_LOT_AUDIT">
+    <class name="com.tiptech.tipqadatamodel.domain.IpSkipLotAudit" optimistic-lock="version" table="IP_SKIP_LOT_AUDIT">
         <comment>In-process Inspection Skip Lot Audit Table.</comment>
         <id name="ipSkipLotAuditPk" type="long">
             <column name="IP_SKIP_LOT_AUDIT_PK" precision="10" scale="0"/>

@@ -9976,3 +9976,5 @@ RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE = Risk
 APPROVAL_UNSUCCESSFUL_ATTEMPT_TO_RE_AUTHO=Approval Unsuccessful: The User who attempted to approve the row is not authorized. Would you like to try again?
 ACTIVATE_PERSONNEL_MASTER_FOR_LOGIN_ID_SETUP = Activate Personnel Master for Login ID Setup
 ALLOW_USER_TO_UNAPPROVE_AN_INSPECTION = Allow User to Unapprove an Inspection
+DUPLICATE_PART_NUMBER_OPERATION_CODE=A Duplicate Part Number/Operation combination already exists. Please re-enter
+IP_SKIP_LOT_NOT_FOUND = Ip Skip Lot Record not found.
