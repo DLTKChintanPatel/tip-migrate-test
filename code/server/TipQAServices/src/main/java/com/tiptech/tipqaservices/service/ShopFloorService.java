@@ -1,4 +1,4 @@
-// LINT_TAG 4E848FA992246354CB387B10414DF1249B32F5092269E368487D5AB15A13C640
+// LINT_TAG ABD41D82E1381EF6D71BEE37D3812EBE6706E9D8011E8648A419F13ACDEF4ECA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
+import com.tiptech.tipqadatamodel.dao.GProjectTaskDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -50,13 +51,17 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -96,6 +101,7 @@ import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GLotTransactMaterialGridDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
@@ -135,6 +141,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransactMaterialGridDataDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
@@ -145,6 +152,7 @@ import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WoPickListTransactMaterialGridDataDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
@@ -271,10 +279,12 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -445,6 +455,9 @@ public class ShopFloorService {
 
     @Autowired
     private TCMInventoryMasterService tcmInventoryMasterService;
+
+    @Autowired
+    private GProjectTaskDAO gProjectTaskDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -4284,11 +4297,149 @@ public class ShopFloorService {
         ImSetup imSetup = tcmInventoryMasterService.getImSetup(request);
         request.setMatlAllocProjectValidate(imSetup.getMatlAllocProjectValidate());
         String commonStockPlanningGroup = interfaceDAO.getCommonStockPlanningGroup(request.getBusinessUnit());
-        response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request, commonStockPlanningGroup));
-        response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request, commonStockPlanningGroup));
-        response.setgWorkOrdersPickLists(shopFloorDAO.getGWorkOrdersPickListRecords(request));
+
+        List <GSnTransactions> gSnTransactionsList = shopFloorDAO.getSnTransactionRecords(request, commonStockPlanningGroup);
+        List <GLotTransactions> gLotTransactionList = shopFloorDAO.getLotTransactionRecords(request, commonStockPlanningGroup);
+        List <GWorkOrdersPickList> gWorkOrdersPickLists = shopFloorDAO.getGWorkOrdersPickListRecords(request);
+
+        Map<Long, String> projectMap = getProjectName(request, gSnTransactionsList, gLotTransactionList, gWorkOrdersPickLists);
+        Map<Long, String> taskMap = getTaskName(request, gSnTransactionsList, gLotTransactionList, gWorkOrdersPickLists);
+
+        response.setSnTransactMaterialGridDataList(getSnTransactMaterialListGridDataDTO(gSnTransactionsList, projectMap, taskMap));
+        response.setgLotTransactMaterialGridDataList(getGLotTransactionsTransactMaterialListGridDataDTO(gLotTransactionList, projectMap, taskMap));
+        response.setWoPickListTransactMaterialGridDataList(getWoPickListTransactMaterialGridDataDTO(gWorkOrdersPickLists, projectMap, taskMap));
+
         return response;
-    } 
+    }
+
+    private Map<Long, String> getProjectName(SFELowerLevelTransactMaterialGridDataRequestDTO request, List <GSnTransactions> gSnTransactionsList, List <GLotTransactions> gLotTransactionList, List <GWorkOrdersPickList> gWorkOrdersPickLists) {
+        List<Long> projectIdList = prepareProjectIdListFromSFELowerLevelTransactMaterialGridData(gSnTransactionsList, gLotTransactionList, gWorkOrdersPickLists);
+        Map<Long, String> projectMap = getProjectNameMap(request, projectIdList);
+
+        return projectMap;
+    }
+
+    private Map<Long, String> getTaskName(SFELowerLevelTransactMaterialGridDataRequestDTO request, List <GSnTransactions> gSnTransactionsList, List <GLotTransactions> gLotTransactionList, List <GWorkOrdersPickList> gWorkOrdersPickLists) {
+        List<Long> taskIdList = prepareTaskIdListFromSFELowerLevelTransactMaterialGridData(gSnTransactionsList, gLotTransactionList, gWorkOrdersPickLists);
+        Map<Long, String> taskMap = getTaskNameMap(request, taskIdList);
+
+        return taskMap;
+    }
+
+    private List<Long> prepareProjectIdListFromSFELowerLevelTransactMaterialGridData(List <GSnTransactions> gSnTransactionsList, List <GLotTransactions> gLotTransactionList, List <GWorkOrdersPickList> gWorkOrdersPickLists) {
+        List<Long> projectIdList = new ArrayList<>();
+        Set<Long> projectIdSet = new HashSet<Long>();
+
+        for (GSnTransactions snTransactions : gSnTransactionsList) {
+            projectIdSet.add(snTransactions.getProjectId());
+        }
+        for (GLotTransactions gLotTransactions : gLotTransactionList) {
+            projectIdSet.add(gLotTransactions.getProjectId());
+        }
+        for (GWorkOrdersPickList gWorkOrdersPickList : gWorkOrdersPickLists) {
+            projectIdSet.add(gWorkOrdersPickList.getProjectId());
+        }
+
+        projectIdList.addAll(projectIdSet);
+        return projectIdList;
+    }
+
+    private List<Long> prepareTaskIdListFromSFELowerLevelTransactMaterialGridData(List <GSnTransactions> gSnTransactionsList, List <GLotTransactions> gLotTransactionList, List <GWorkOrdersPickList> gWorkOrdersPickLists) {
+        List<Long> taskIdList = new ArrayList<>();
+        Set<Long> taskIdSet = new HashSet<Long>();
+
+        for (GSnTransactions snTransactions : gSnTransactionsList) {
+            taskIdSet.add(snTransactions.getTaskId());
+        }
+        for (GLotTransactions gLotTransactions : gLotTransactionList) {
+            taskIdSet.add(gLotTransactions.getTaskId());
+        }
+        for (GWorkOrdersPickList gWorkOrdersPickList : gWorkOrdersPickLists) {
+            taskIdSet.add(gWorkOrdersPickList.getTaskId());
+        }
+
+        taskIdList.addAll(taskIdSet);
+        return taskIdList;
+    }
+
+    private Map<Long, String> getProjectNameMap(SFELowerLevelTransactMaterialGridDataRequestDTO request, List<Long> projectIdList) {
+        Map <Long, String> projectMap = new HashMap<Long, String>();
+        List<GProject> projectList = gProjectTaskDAO.getProjectList(request.getBusinessUnit(), projectIdList);
+
+        for (GProject project : projectList) {
+            projectMap.put(Long.valueOf(project.getHostProjectId()), project.getProject());
+        }
+
+        return projectMap;
+    }
+
+    private Map<Long, String> getTaskNameMap(SFELowerLevelTransactMaterialGridDataRequestDTO request, List<Long> taskIdList) {
+        Map <Long, String> taskMap = new HashMap<Long, String>();
+        List<GProjectTask> taskList = gProjectTaskDAO.getTaskList(request.getBusinessUnit(), taskIdList);
+
+        for (GProjectTask task : taskList) {
+            taskMap.put(Long.valueOf(task.getTaskId()), task.getTaskName());
+        }
+
+        return taskMap;
+    }
+
+    private List<SnTransactMaterialGridDataDTO> getSnTransactMaterialListGridDataDTO(List <GSnTransactions> gSnTransactionsList, Map<Long, String> projectMap, Map<Long, String> taskMap){
+        List <SnTransactMaterialGridDataDTO> snTransactMaterialGridDataDTOList = new ArrayList<>();
+
+        for (GSnTransactions gSnTransaction : gSnTransactionsList) {
+            SnTransactMaterialGridDataDTO snTransactMaterialGridDataDTO = new SnTransactMaterialGridDataDTO();
+            BeanUtils.copyProperties(gSnTransaction, snTransactMaterialGridDataDTO);
+
+            if (!isNull(gSnTransaction.getProjectId())) {
+                snTransactMaterialGridDataDTO.setProject(projectMap.get(gSnTransaction.getProjectId()));
+            }
+            if (!isNull(gSnTransaction.getTaskId())) {
+                snTransactMaterialGridDataDTO.setTask(taskMap.get(gSnTransaction.getTaskId()));
+            }
+
+            snTransactMaterialGridDataDTOList.add(snTransactMaterialGridDataDTO);
+        }
+        return snTransactMaterialGridDataDTOList;
+    }
+
+    private List<GLotTransactMaterialGridDataDTO> getGLotTransactionsTransactMaterialListGridDataDTO(List <GLotTransactions> gLotTransactionList , Map<Long, String> projectMap, Map<Long, String> taskMap){
+        List <GLotTransactMaterialGridDataDTO> gLotTransactionsTransactMaterialGridDataDTOList = new ArrayList<>();
+
+        for (GLotTransactions gLotTransaction : gLotTransactionList) {
+            GLotTransactMaterialGridDataDTO gLotTransactMaterialGridDataDTO = new GLotTransactMaterialGridDataDTO();
+            BeanUtils.copyProperties(gLotTransaction, gLotTransactMaterialGridDataDTO);
+
+            if (!isNull(gLotTransaction.getProjectId())) {
+                gLotTransactMaterialGridDataDTO.setProject(projectMap.get(gLotTransaction.getProjectId()));
+            }
+            if (!isNull(gLotTransaction.getTaskId())) {
+                gLotTransactMaterialGridDataDTO.setTask(taskMap.get(gLotTransaction.getTaskId()));
+            }
+
+            gLotTransactionsTransactMaterialGridDataDTOList.add(gLotTransactMaterialGridDataDTO);
+        }
+        return gLotTransactionsTransactMaterialGridDataDTOList;
+    }
+
+    private List<WoPickListTransactMaterialGridDataDTO> getWoPickListTransactMaterialGridDataDTO(List <GWorkOrdersPickList> gWorkOrdersPickLists, Map<Long, String> projectMap, Map<Long, String> taskMap){
+        List <WoPickListTransactMaterialGridDataDTO> woPickListTransactMaterialGridDataDTOList = new ArrayList<>();
+
+        for (GWorkOrdersPickList gWorkOrdersPickList : gWorkOrdersPickLists) {
+            WoPickListTransactMaterialGridDataDTO woPickListTransactMaterialGridDataDTO = new WoPickListTransactMaterialGridDataDTO();
+            BeanUtils.copyProperties(gWorkOrdersPickList, woPickListTransactMaterialGridDataDTO);
+
+            if (!isNull(gWorkOrdersPickList.getProjectId())) {
+                woPickListTransactMaterialGridDataDTO.setProject(projectMap.get(gWorkOrdersPickList.getProjectId()));
+            }
+            if (!isNull(gWorkOrdersPickList.getTaskId())) {
+                woPickListTransactMaterialGridDataDTO.setTask(taskMap.get(gWorkOrdersPickList.getTaskId()));
+            }
+
+            woPickListTransactMaterialGridDataDTOList.add(woPickListTransactMaterialGridDataDTO);
+        }
+        return woPickListTransactMaterialGridDataDTOList;
+    }
     
     public BaseDTO updateLotTransactionRecord(UpdateLotTransactionRecordRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
