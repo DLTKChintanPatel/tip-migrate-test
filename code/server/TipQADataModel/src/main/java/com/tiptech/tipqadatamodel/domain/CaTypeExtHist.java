@@ -1,4 +1,4 @@
-// LINT_TAG 7D2A1F61F66300D892B33B8A2F90E38EAD9CB145710206F1374588168861258E
+// LINT_TAG F7A62A7BA094CD05E0D91ED06D6AA380A7AE4F1C432ECE16AE742C625C5C154
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -28,6 +28,7 @@ public class CaTypeExtHist {
     private String useDateEffectivenessDue;
     private String reqApprRejectComment;
     private String reqApprRejectReason;
+    private String editOwnerWoReverse;
     @JsonIgnore
     private CaTypeHist caTypeHist;
 
@@ -195,5 +196,13 @@ public class CaTypeExtHist {
 
     public void setOwnerValidate(String ownerValidate) {
         this.ownerValidate = ownerValidate;
+    }
+
+    public String getEditOwnerWoReverse() {
+        return editOwnerWoReverse;
+    }
+
+    public void setEditOwnerWoReverse(String editOwnerWoReverse) {
+        this.editOwnerWoReverse = editOwnerWoReverse;
     }
 }
