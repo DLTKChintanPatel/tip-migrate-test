@@ -1,4 +1,4 @@
-// LINT_TAG 376DBF0D4058D22EA25C494D73287CBE216C92639BB248BF49047C1A46FF29D9
+// LINT_TAG 9376478DCCE02A5F42A8073219681264CB5EEB9F878AE24CC9C93E3452C4310E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7656,28 +7656,34 @@ class ShopFloorExecutionController extends ComponentController {
             let rowdata = {};
             e.component.byKey( e.key ).then( result => {
                 rowdata = result;
+                let promise1 = this.$q.resolve([]);
+                let promise2 = this.$q.resolve([]);
+                let promise3 = this.$q.resolve([]);
                 if (!this.skipDupRowValidation) {
                     if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
-                        this.tcDetailService.checkDoubles(rowdata).then(rtn => {
+                        promise1 = this.tcDetailService.checkDoubles(rowdata).then(rtn => {
                             this.tcDetailService.checkDupCount(rtn, rowdata, this);
                         });
                     }
                 }
                 if (this.llSerialNumberChanged) {
-                    this.tcDetailService.checkSnChars(rowdata, this.oldLlSerialNumber, this).then(() => {
+                    promise2 = this.tcDetailService.checkSnChars(rowdata, this.oldLlSerialNumber, this).then(() => {
                         e.component.refresh();
                         e.component.repaint();
                     });
                     this.llSerialNumberChanged = false;
                 }
                 if (this.llPartNumberChanged) {
-                    this.tcDetailService.updateTraceByFields(rowdata).then(() => {
+                    promise3 = this.tcDetailService.updateTraceByFields(rowdata).then(() => {
                         e.component.refresh();
                         e.component.repaint();
                     });
                     this.llPartNumberChanged = false;
                 }
-                this.traceabilityEdited = this.traceabilityEdited || rowdata.isModified;
+                Promise.all([ promise1, promise2, promise3 ]).then(() => {
+                    rowdata.isModified = true;
+                    this.traceabilityEdited = true;
+                });
             } );
         };
 
