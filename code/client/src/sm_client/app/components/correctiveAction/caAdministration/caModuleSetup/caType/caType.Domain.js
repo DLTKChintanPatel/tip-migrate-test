@@ -1,4 +1,4 @@
-// LINT_TAG BD656F847B20F63F4E43AFC16AB7BE67834CC761992C5F62447B8CCDC4BBE8E0
+// LINT_TAG F3B07638CA5ABDA3ADE10231B7F0B08BB178CDEE6015A7998FE1BA3B0E53A919
 'use strict';
 import $log from 'hlog';
 
@@ -32,6 +32,7 @@ class CaTypeDomain {
                 'sendTaskEmailApproved':   'F',
                 'sendTaskEmailPrior':      'F',
                 'ownerValidate':           'O',
+                "editOwnerWoReverseValue": false
             }
         };
         this.caTypeGridOriginalData = [];
@@ -210,6 +211,7 @@ class CaTypeDomain {
         item.editQtyEffOnFlwTabValue =  item.editQtyEffOnFlwTab == 'T' ? true : false;
         item.editUnitEffOnFlwTabValue =  item.editUnitEffOnFlwTab == 'T' ? true : false;
         item.editPopupWoReverseFlwValue =  item.editPopupWoReverseFlw == 'T' ? true : false;
+        item.caTypeExt.editOwnerWoReverseValue =  item.caTypeExt.editOwnerWoReverse == 'T' ? true : false;
 
         // item.forceCaSummary = item.forceCaSummary == 'T' ? true : false;
         // item.forceCaDateIdentified = item.forceCaDateIdentified == 'T' ? true : false;
@@ -316,6 +318,7 @@ class CaTypeDomain {
         item.editQtyEffOnFlwTab =  item.editQtyEffOnFlwTabValue == true ? 'T' : 'F';
         item.editUnitEffOnFlwTab =  item.editUnitEffOnFlwTabValue == true ? 'T' : 'F';
         item.editPopupWoReverseFlw =  item.editPopupWoReverseFlwValue == true ? 'T' : 'F';
+        item.caTypeExt.editOwnerWoReverse =  item.caTypeExt.editOwnerWoReverseValue == true ? 'T' : 'F';
 
         // item.forceCaDateIdentified = item.forceCaDateIdentified == true ? 'T' : 'F';
         // item.forceDateActionDue = item.forceDateActionDue == true ? 'T' : 'F';

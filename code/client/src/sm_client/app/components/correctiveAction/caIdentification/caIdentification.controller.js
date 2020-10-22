@@ -1,4 +1,4 @@
-// LINT_TAG C67035C456639ED81943C18BE97441E5D83B07A771E199637D796E2FC9524750
+// LINT_TAG A13EB16C5AD1BAAFB371D80BEAFF3274E9280D53B7B1CC2E6FD4A7D23E4B4A64
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1332,7 +1332,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "elementType":             "lowercasesearchableinput",
                 "displayLabelID":          "OWNER",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.isFieldReadOnly("editOwnerWoReverse"),
                 "dataSourceName":          "caRecord",
                 "bindValue":               "owner",
                 "ngChangeEventName":       "dataModified",
@@ -2164,6 +2164,9 @@ class CaIdentificationController extends CorrectiveActionController {
                     }
                 }
                 this.enableDisableFields();
+                if (!this.isFromCaUIConfig) {
+                    this.lookUpUIElementById['owner'].isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
+                }
                 if (this.caRecord && this.caRecord.casn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.caRecord.casn).then( data => {
@@ -4225,6 +4228,16 @@ class CaIdentificationController extends CorrectiveActionController {
             }
         ];
         return columns;
+    }
+
+    isFieldReadOnly(field) {
+        if (this.caRecord && this.caType && this.caPwadmin) {
+            let notAllowed = [ 'WA', 'WFL', 'WCL', 'CLS', 'VD' ];
+            let flag = this.caType[field] ? this.caType[field] : (this.caType.caTypeExt[field] ? this.caType.caTypeExt[field] : 'F');
+            return (!notAllowed.includes(this.caRecord.caStatus) && this.caPwadmin.alwEditWoRev == 'T' && flag == 'T') ? false : true;
+        } else {
+            return true;
+        }
     }
 }
 

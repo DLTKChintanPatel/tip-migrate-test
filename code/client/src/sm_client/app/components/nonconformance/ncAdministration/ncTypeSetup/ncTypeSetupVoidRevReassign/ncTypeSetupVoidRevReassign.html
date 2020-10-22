@@ -179,6 +179,11 @@
                                         ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Allow_Edit_of_these_fields', 'd38ac3122ef81109ab10c9257a46f4922a15312fd5047a968a2db647c94b6cbf:23')" />
                                         <label>{{vm.vari[0].CUSTOMER}}</label>
                                     </div>
+                                    <div>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editOwnerWoReverse"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].OWNER, 'Allow_Edit_of_these_fields', 'd38ac3122ef81109ab10c9257a46f4922a15312fd5047a968a2db647c94b6cbf:39')" />
+                                        <label>{{vm.vari[0].OWNER}}</label>
+                                    </div>
                                 </div>
                         </fieldset>
                     </div>             

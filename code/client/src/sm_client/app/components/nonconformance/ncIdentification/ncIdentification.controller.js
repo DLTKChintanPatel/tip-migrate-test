@@ -1,4 +1,4 @@
-// LINT_TAG 37BEF7FAB358FC44F7616F96057F61CEE29B44D6F73B924906EDF13269B0B56E
+// LINT_TAG F024902FD0747B1E3F690CAE8AB2A5A39FBA4177C639ABD43AE95856339E250E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2198,11 +2198,12 @@ class NcIdentificationController extends NonconformanceController {
                 this.enableDisableFields();
                 if (!this.isFromNcUIConfig) {
                     if (this.ncType.lockCustomerNumber != 'T') {
-                        this.lookUpUIElementById['customerNumber'].isReadOnly = this.isCustomerReadOnly();
+                        this.lookUpUIElementById['customerNumber'].isReadOnly = this.isFieldReadOnly('editCustomerWoReverse');
                     }
                     if (this.ncType.lockDueDate != 'T') {
                         this.lookUpUIElementById['dueDate'].isReadOnly = this.isDueDateReadOnly();
                     }
+                    this.lookUpUIElementById['owner'].isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
                 }
 
                 if (!this.canEditThisRecord(this.ncRecord)) {
@@ -3450,7 +3451,7 @@ class NcIdentificationController extends NonconformanceController {
             "displayLabelID":          "CUSTOMER",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              this.isCustomerReadOnly(),
+            "isReadOnly":              this.isFieldReadOnly('editCustomerWoReverse'),
             "dataSourceName":          "ncRecord",
             "bindValue":               "customerNumber",
             "ngClickEventName":        "openCustomerFindForm",
@@ -3907,7 +3908,7 @@ class NcIdentificationController extends NonconformanceController {
             "elementType":             "searchableinput",
             "displayLabelID":          "OWNER",
             "isVisible":               true,
-            "isReadOnly":              false,
+            "isReadOnly":              this.isFieldReadOnly('editOwnerWoReverse'),
             "dataSourceName":          "ncRecord",
             "bindValue":               "owner",
             "ngChangeEventName":       "dataModified",
@@ -7084,10 +7085,10 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    isCustomerReadOnly() {
+    isFieldReadOnly(field) {
         if (this.ncRecord && this.ncType) {
             let notAllowed = [ 'WA', 'WCL', 'CLS', 'VD' ];
-            return (!notAllowed.includes(this.ncRecord.ncStatus) && this.ncPwAdmin.alwEditWoRev == 'T' && this.ncType.editCustomerWoReverse == 'T') ? false : true;
+            return (!notAllowed.includes(this.ncRecord.ncStatus) && this.ncPwAdmin.alwEditWoRev == 'T' && this.ncType[field] == 'T') ? false : true;
         } else {
             return true;
         }
