@@ -11,7 +11,7 @@
             </goals>
             <properties>
                 <exec.args>-Xdebug -Xrunjdwp:transport=dt_socket,server=n,address=${jpda.address} -classpath %classpath
-                    com.tiptech.sqlviewUtilty.SQLViewUtilty</exec.args>
+                    com.tiptech.sqlviewUtility.SQLViewUtility</exec.args>
                 <exec.executable>java</exec.executable>
                 <jpda.listen>true</jpda.listen>
             </properties>
@@ -26,7 +26,7 @@
                 <goal>org.codehaus.mojo:exec-maven-plugin:1.2.1:exec</goal>
             </goals>
             <properties>
-                <exec.args>-classpath %classpath com.tiptech.sqlviewutilty.SQLViewUtilty</exec.args>
+                <exec.args>-classpath %classpath com.tiptech.sqlviewutility.SQLViewUtility</exec.args>
                 <exec.executable>java</exec.executable>
             </properties>
         </action>
