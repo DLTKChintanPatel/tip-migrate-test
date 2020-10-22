@@ -1,4 +1,4 @@
-// LINT_TAG CE4B60C6E09C4A8B20B432E426509745DC14D62E23067FFC59E43E8EB411E46F
+// LINT_TAG AC24543E096A32D4DF268F51B3F6E9D091B0D010BE2A89F21889822542364793
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -7,7 +7,7 @@ import java.util.Date;
 
 
 
-public class ipSkipLotAudit extends DomainBase {
+public class IpSkipLotAudit extends DomainBase {
   private String partNumber;
   private String partRevision;
   private String operationCode;
