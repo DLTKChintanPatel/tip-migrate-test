@@ -1,4 +1,4 @@
-// LINT_TAG 7DA944F8BA76300513AA09F6C8C62B54041F2ECA020DFAC1236F8BEFBD06F6D
+// LINT_TAG FA25A5CCA0EE0D3172392E2BE730F55D16A6BADA8E6C2DDD3F3683EEF2DA6619
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -126,7 +126,7 @@ class TmClassSchedulingController extends ComponentController {
             if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
                 for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
                     let row = record.tmSchedulingDTO[i];
-                    if (!row.dateTested) {
+                    if (!row.dateTested && row.attendance != 'A') {
                         let warningMessage = this.vari[0].DATE_TESTED_REQUIRED_PER_MEMBER;
                         msgList.push(warningMessage);
                         break;
