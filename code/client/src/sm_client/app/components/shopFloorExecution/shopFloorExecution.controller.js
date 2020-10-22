@@ -1,4 +1,4 @@
-// LINT_TAG 376DBF0D4058D22EA25C494D73287CBE216C92639BB248BF49047C1A46FF29D9
+// LINT_TAG 7D4D2B62FF42E62FB5795A503240439B3A7ADE0BF0164F686F2C58D549D3DCFA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2255,7 +2255,7 @@ class ShopFloorExecutionController extends ComponentController {
                             }
                             let found = false;
                             for (let row of rows) {
-                                if (lotCodeList.indexOf(row.lotCode) != -1) {
+                                if (row.lotCode == null || lotCodeList.indexOf(row.lotCode) != -1) {
                                     found = true;
                                     break;
                                 }
