@@ -1,4 +1,4 @@
-// LINT_TAG 68F90811644AD879A87B2E23AD4CB9844C76D5B675911234EFCD71F37D692282
+// LINT_TAG 2275D050067B5F63E4788FB51C4950B706DE1C065A880F31373FC9442628E920
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -65,8 +65,11 @@ class ByEmployeeController extends CheckInTransactionController {
 
         gridRow.gtStatusCode = this.currentSelectedRecord.gtStatusCode;
         gridRow.assetCriticalityCode = this.currentSelectedRecord.assetCriticalityCode;
+        gridRow.toolCriticalityCode = this.currentSelectedRecord.toolCriticalityCode;
         gridRow.priority = this.currentSelectedRecord.priority;
         gridRow.maintenanceDetailsUpdated = true;
+
+        treeList.refresh();
         super.cancelChanges();
     }
 
