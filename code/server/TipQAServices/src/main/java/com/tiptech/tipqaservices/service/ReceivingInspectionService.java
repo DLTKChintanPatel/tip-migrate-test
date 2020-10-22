@@ -1,4 +1,4 @@
-// LINT_TAG 44DF1B33F96040013719696A24C59C74C03FBF413E79CEF5830491EBFCDF1AE2
+// LINT_TAG E5AC76F578648A8E8007CC6E72FBC6CB9392EF0FD12822DF82556A473256D4F7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6174,8 +6174,11 @@ public class ReceivingInspectionService {
             // updateRelation riMaster
             if(riMaster != null) {
                 riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
-                riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
+                riMaster.setLastSkipDate(now);
                 riMaster.setLastSkipSn(riRecord.getRisn());
+                riMaster.setSkipDateMod(now);
+                riMaster.setSkipWhoMod(userInfo.getLoginId());
+                riMaster.setSkipRev(riMaster.getSkipRev() + 1);
                 riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
             }
         }
@@ -8439,9 +8442,13 @@ public class ReceivingInspectionService {
                 boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SKIP_LOT", isFromInterface);
 
                 if (receiverAutomated) {
+                    Date now = dateUtils.getCurrentDBDate();
                     riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
-                    riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
+                    riMaster.setLastSkipDate(now);
                     riMaster.setLastSkipSn(riRecord.getRisn());
+                    riMaster.setSkipDateMod(now);
+                    riMaster.setSkipWhoMod(userInfo.getLoginId());
+                    riMaster.setSkipRev(riMaster.getSkipRev() + 1);
                     riMasterDAO.saveRiMaster(riMaster, isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
                 }
             } else {
