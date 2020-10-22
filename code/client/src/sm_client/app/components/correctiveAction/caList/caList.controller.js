@@ -1,4 +1,4 @@
-// LINT_TAG D874AB2DE7CE2DACBF7B77667BCAE821D2FB596503F0257B70C26DD2F0B49CF1
+// LINT_TAG 2BB648223C34C0703852F057C3123D3DFBF60EC46D661E7BDD56B35F690E001D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -294,45 +294,63 @@ class CaListController extends CorrectiveActionController {
             //Unlock ca record unselected row
             if ( e.currentDeselectedRowKeys.length > 0 ) {
                 //Unlock ca record unselected row
-                super.unlockCa( e.currentDeselectedRowKeys[0].casn, true );
+                super.unlockCa( e.currentDeselectedRowKeys[0].casn, true, true );
             }
             this.domain.allSelectedListRows = e.selectedRowsData;
         };
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // the only difference is whether or not we navigate to the new page
-            if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
-                $log.info("rowIndex: ", e.rowIndex);
-                clearTimeout(self.clickTimer);
-                self.clickTimer = null;
-                self.lastRowCLickedId = e.rowIndex;
+            if (gridDoubleClick(e)) {
                 self.getDataAndGo(e.data);
             } else {
-                self.lastRowCLickedId = e.rowIndex;
-                $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
-                self.clickTimer = setTimeout(function () {
-                    //single click
-                    $log.info("single");
-                    if (e.data) {
-                        self.domain.setSelectedListRow(e.data);
-                        self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                        self.caRowData = e.data;
-                        self.caRowData.isCaViewOnly = true;
-                        let defer = self.getCA(self.caRowData, true);
-                        defer.then(data => {
-                            if (!data.message || data.messageType === 'INFO') {
-                                self.updateDomainData(data, self.parentScope);
-                            }
+            // // standard gridDoubleClick doesn't work, as we need both single & double click.
+            // // the only difference is whether or not we navigate to the new page
+            // if (self.clickTimer && e.data && self.lastRowCLickedId === e.data.casn) {
+            //     $log.info("casn: ", e.data.casn);
+            //     clearTimeout(self.clickTimer);
+            //     self.clickTimer = null;
+            //     self.lastRowCLickedId = e.data.casn;
+            //     self.getDataAndGo(e.data);
+            // } else {
+            //     if (e.data) {
+            //         self.lastRowCLickedId = e.data.casn;
+            //         $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
+            //         if (self.clickTimer) {
+            //             clearTimeout(self.clickTimer);
+            //         }
+            //         if (self.clearTimer) {
+            //             clearTimeout(self.clearTimer);
+            //             self.clearTimer = null;
+            //         }
+            //         self.clickTimer = setTimeout(function () {
+            //             //single click
+            //             $log.info("single");
+            //             self.clearTimer = setTimeout(() => {
+            //                 if (self.lastRowCLickedId == e.data.casn) {
+            //                     self.clickTimer = null;
+            //                 }
+            //             }, 500);
+                self.domain.setSelectedListRow(e.data);
+                self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                self.caRowData = e.data;
+                self.caRowData.isCaViewOnly = true;
+                setTimeout(() => {
+                    let defer = self.getCA(self.caRowData, true);
+                    defer.then(data => {
+                        if (!data.message || data.messageType === 'INFO') {
+                            self.updateDomainData(data, self.parentScope);
+                        }
 
-                            self.caRowData.isCaViewOnly = false;
-                        });
-                        self.changeSelectedRow(false);
-                    }
+                        self.caRowData.isCaViewOnly = false;
+                    });
                 }, 400);
+                self.changeSelectedRow(false);
+            //         }, 600);
+            //     }
+            // }
+            // self.lastRowCLickedId = e.data.casn;
             }
-            self.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
@@ -534,7 +552,7 @@ class CaListController extends CorrectiveActionController {
         } else {
             dataGrid.selectRows( this.domain.selectedListRow, preserve );
         }
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentCaRecordIndex);
+        // this.scrollToSelectedListRow(dataGrid, this.domain.currentCaRecordIndex);
         let caData = this.domain.getCaData();
         let caRecordRec = caData ? caData.caResults : {};
         super.setHeaderInfo(caRecordRec, this.parentScope);

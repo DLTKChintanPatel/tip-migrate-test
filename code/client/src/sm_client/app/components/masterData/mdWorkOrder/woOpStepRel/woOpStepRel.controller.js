@@ -1,4 +1,4 @@
-// LINT_TAG AB1A14AAD1BCE0DFBC78699094407521A525FB57FDD628A4C314B5825FF2D441
+// LINT_TAG 7AECAD0901F6EEA2C846730B7C48DBEE2DB08C3E7F4B4C4C82EB64A98344FD04
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -509,7 +509,7 @@ class WOOpStepRelController extends MasterDataController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly && !(self.domain.active == false || self.domain.screenIsViewOnly == true || self.domain.selectedListRow.planNumber != 0)) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
