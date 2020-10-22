@@ -1,4 +1,4 @@
-// LINT_TAG DBA8ED675B784D745EDC164CC1C6FC57D40896EAABC9284DD33D4AD90C78FCFC
+// LINT_TAG 376DBF0D4058D22EA25C494D73287CBE216C92639BB248BF49047C1A46FF29D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9987,29 +9987,23 @@ class ShopFloorExecutionController extends ComponentController {
                     this.currentLowerRecord = {};
                 }
                 this.currentLowerRecord.availableQuantity = 0;
-                if (this.currentLowerRecord.traceBySerialNumber && result.snTransactMaterialList && result.snTransactMaterialList.length > 0) {
-                    result.snTransactMaterialList.forEach(element => {
+                if (this.currentLowerRecord.traceBySerialNumber && result.snTransactMaterialGridDataList && result.snTransactMaterialGridDataList.length > 0) {
+                    result.snTransactMaterialGridDataList.forEach(element => {
                         element.isLotTransaction = false;
                         element.transactionType = "P";
-                        element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
-                        element.task = element.taskId ? this.domain.selectedWorkOrderData.task : null;
                         this.lowerLevelTransactMaterialGridData.push(element);
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
-                } else if (this.currentLowerRecord.traceByLotCode && result.lotTransactMaterialList && result.lotTransactMaterialList.length > 0) {
-                    result.lotTransactMaterialList.forEach(element => {
+                } else if (this.currentLowerRecord.traceByLotCode && result.gLotTransactMaterialGridDataList && result.gLotTransactMaterialGridDataList.length > 0) {
+                    result.gLotTransactMaterialGridDataList.forEach(element => {
                         element.isLotTransaction = true;
                         element.transactionType = "P";
-                        element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
-                        element.task = element.taskId ? this.domain.selectedWorkOrderData.task : null;
                         this.lowerLevelTransactMaterialGridData.push(element);
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
                 }
-                result.gWorkOrdersPickLists.forEach(element => {
+                result.woPickListTransactMaterialGridDataList.forEach(element => {
                     element.transactionType = "N";
-                    element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
-                    element.task = element.taskId ? this.domain.selectedWorkOrderData.task : null;
                     element.partNumber = element.component;
                     element.partDesc = element.componentDesc;
                     element.transactionQuantity = element.qtyIssued;
