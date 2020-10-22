@@ -1,4 +1,4 @@
-// LINT_TAG 98692CC2A2461D3BBB6BEB14CE41A2891B7940E393329795653805C0E0E14282
+// LINT_TAG E0C97AE91E22435B031748C8983E83F1BBBDAE657EEA0A24ACDA7AA55F4261A7
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -24,4 +24,4 @@ class IpSkipLotListController extends IpSkipLotController {
     }
 }
 
-export default IpSkipLotFormViewController;
+export default IpSkipLotListController;
