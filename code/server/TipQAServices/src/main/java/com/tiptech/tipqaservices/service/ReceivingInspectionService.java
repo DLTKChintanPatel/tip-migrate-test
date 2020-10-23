@@ -8927,7 +8927,7 @@ public class ReceivingInspectionService {
         List<SrPnCert> partCertifications = supplierPartCertificationsDAO.getPartCertification(riRecord.getSupplier(),
                 riRecord.getSiteCode(), riRecord.getBusinessUnit(), riRecord.getPartNumber(), riRecord.getHostOrganization(), manageBySite, useHostOrg);
         if(partCertifications.isEmpty()) {
-            partNonCertified = true;
+            partNonCertified = false;
         }
         for(SrPnCert srPnCert : partCertifications) {
             if("F".equals(srPnCert.getCertificationFlag())) {

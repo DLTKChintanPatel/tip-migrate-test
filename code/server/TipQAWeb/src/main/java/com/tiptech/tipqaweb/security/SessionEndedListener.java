@@ -73,9 +73,9 @@ public class SessionEndedListener implements ApplicationListener<SessionDestroye
                         notificationService.sendNotificationForSessionOut(user.getUsername(), user.getBusinessUnit());
                     }
                     LoggedInUsersRequestDTO deleteLoggedInUsersReq = new LoggedInUsersRequestDTO(user.getUsername(), user.getBusinessUnit());
-                    loggedInUsersService.deleteLoggedInUsers(deleteLoggedInUsersReq, session.getId());
+                    loggedInUsersService.deleteLoggedInUsers(deleteLoggedInUsersReq, user.getSessionId());
                     
-                    recordLockingService.unLockRecord(0, null, user.getUsername(), user.getBusinessUnit());
+                    recordLockingService.unLockRecord(0, null, user.getUsername(), user.getBusinessUnit(), user.getSessionId());
                     userService.logout(userLoginRequestDTO, user.getRemoteHost(), context.getRealPath(""), user.getModuleId(), user.isIsRestrictSupplier());
                 } catch (Exception e) {
                     System.out.println(userLoginRequestDTO.toString());

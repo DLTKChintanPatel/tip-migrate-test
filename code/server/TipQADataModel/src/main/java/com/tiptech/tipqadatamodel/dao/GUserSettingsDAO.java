@@ -245,8 +245,10 @@ public class GUserSettingsDAO extends BaseDAO{
         int deleteCount = 0;
         Date currentDate = utilDao.getDBCurrentDate();
         LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
-        localDateTime = localDateTime.minusDays(1);
-        Date currentDateMinusOneDay = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+//        localDateTime = localDateTime.minusDays(1);
+        localDateTime = localDateTime.minusHours(12);
+//        Date currentDateMinusOneDay = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+        Date currentDateMinusTwelveHours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
         try {
             StringBuilder sb = new StringBuilder(1024);
             sb.append("DELETE FROM G_LOCK_FILE \n");
@@ -255,7 +257,7 @@ public class GUserSettingsDAO extends BaseDAO{
             
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sb.toString());
-            query.setParameter("lastDayTime", currentDateMinusOneDay);
+            query.setParameter("lastDayTime", currentDateMinusTwelveHours);
             deleteCount = query.executeUpdate();
         } catch (Exception ex) {
             logger.error("Unable to delete stale GLockFile Records from the database.", ex);
