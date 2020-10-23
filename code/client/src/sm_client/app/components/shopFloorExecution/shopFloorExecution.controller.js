@@ -1,4 +1,4 @@
-// LINT_TAG 7D4D2B62FF42E62FB5795A503240439B3A7ADE0BF0164F686F2C58D549D3DCFA
+// LINT_TAG 433664E08076956B5D5FEEEA9C269EB7B96A1A63CC0979A205529A5711F6146B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10607,15 +10607,16 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     saveRecordTraceabilityGridChanges() {
-        if ((!this.isNullOrEmpty(this.currentLowerRecord.lotCode) || !this.isNullOrEmpty(this.currentLowerRecord.inventoryItemNumber))
-            && this.currentLowerRecord.issuedQuantity == null) {
-            this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_ISSUED_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                let grid = getGridInstance(this.tcLowerLevelGridContainer);
-                let rowIndex = grid.getRowIndexByKey(this.currentLowerRecord.id);
-                grid.editRow(rowIndex);
-                grid.focus(grid.getCellElement(rowIndex, "issuedQuantity"));
-            });
-            return;
+        for (let item of this.tcLowerLevelList) {
+            if ((!this.isNullOrEmpty(item.lotCode) || !this.isNullOrEmpty(item.inventoryItemNumber)) && item.issuedQuantity == null) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_ISSUED_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    let grid = getGridInstance(this.tcLowerLevelGridContainer);
+                    let rowIndex = grid.getRowIndexByKey(item.id);
+                    grid.editRow(rowIndex);
+                    grid.focus(grid.getCellElement(rowIndex, "issuedQuantity"));
+                });
+                return;
+            }
         }
         getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
             this.recordTraceabilityIsApplyClicked = true;
@@ -11669,7 +11670,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     okRecordTraceability() {
-        if (this.traceabilityEdited) {
+        if (getGridInstance(this.tcLowerLevelGridContainer).hasEditData() || this.traceabilityEdited || !this.disableRecordTraceabilityApply()) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
         } else {
