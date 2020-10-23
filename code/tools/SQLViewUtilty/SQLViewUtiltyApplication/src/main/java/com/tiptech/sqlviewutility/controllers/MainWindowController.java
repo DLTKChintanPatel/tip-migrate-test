@@ -8,9 +8,11 @@ import com.tiptech.sqlviewutility.utils.Log;
 import com.tiptech.sqlviewutility.utils.StringUtils;
 import com.tiptech.sqlviewutility.utils.Utils;
 import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -18,12 +20,15 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
 
-import java.io.File;
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public class MainWindowController {
@@ -33,12 +38,11 @@ public class MainWindowController {
     AnchorPane mainAnchorPane;
     AnchorPane logAnchorPane;
     Label aboutMenuLabel;
-    //TextField sourceDirectoryPathField;
     TextField targetDirectoryPathField;
-    TextField viewOwnerTextField;
-    TextField tableOwnerTextField;
-    TextField indexOwnerTextField;
-    TextField indexTableSpaceTextField;
+    public TextField viewOwnerTextField;
+    public TextField tableOwnerTextField;
+    public TextField indexOwnerTextField;
+    public TextField indexTableSpaceTextField;
     Label databaseTypeLabel;
     Label interfaceTypeLabel;
     Label mrpVersionLabel;
@@ -51,7 +55,6 @@ public class MainWindowController {
     ComboBox interfaceTypeComboBox;
     ComboBox mrpVersionComboBox;
     Button exportSqlButton;
-    //Button sourceDirectoryChooser;
     Button targetDirectoryChooser;
     TextArea logTextArea;
     ProgressBar progressBar;
@@ -89,23 +92,6 @@ public class MainWindowController {
         aboutMenu.setGraphic(aboutMenuLabel);
         aboutMenuLabel.setOnMouseClicked(mouseEvent -> aboutMenuClicked());
         aboutMenuBar.getMenus().add(aboutMenu);
-
-        //sourceDirectoryChooser = new Button();
-        //sourceDirectoryChooser.setAlignment(Pos.CENTER);
-        //sourceDirectoryChooser.setText("Source Directory");
-        //sourceDirectoryChooser.setTextAlignment(TextAlignment.CENTER);
-        //sourceDirectoryChooser.setPrefSize(150 * scaleValue, 35 * scaleValue);
-        //sourceDirectoryChooser.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
-        //sourceDirectoryChooser.setOnAction(event -> openSourceDirectoryChooser(primaryStage));
-        //AnchorPane.setTopAnchor(sourceDirectoryChooser, 70.0 * scaleValue);
-        //AnchorPane.setLeftAnchor(sourceDirectoryChooser, 50.0 * scaleValue);
-
-        //sourceDirectoryPathField = new TextField();
-        //sourceDirectoryPathField.setEditable(false);
-        //sourceDirectoryPathField.setPrefSize(300 * scaleValue, 35 * scaleValue);
-        //AnchorPane.setTopAnchor(sourceDirectoryPathField, 70.0 * scaleValue);
-        //AnchorPane.setRightAnchor(sourceDirectoryPathField, 50.0 * scaleValue);
-        //AnchorPane.setLeftAnchor(sourceDirectoryPathField, 250.0 * scaleValue);
 
         targetDirectoryChooser = new Button();
         targetDirectoryChooser.setAlignment(Pos.CENTER);
@@ -284,7 +270,7 @@ public class MainWindowController {
         exportSqlButton.setTextAlignment(TextAlignment.CENTER);
         exportSqlButton.setPrefSize(100.0 * scaleValue, 40.0 * scaleValue);
         exportSqlButton.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
-        exportSqlButton.setOnAction(event -> exportSqlClicked());
+        exportSqlButton.setOnAction(event -> exportSqlClicked(primaryStage));
         AnchorPane.setTopAnchor(exportSqlButton, 430.0 * scaleValue);
         AnchorPane.setLeftAnchor(exportSqlButton, 290.0 * scaleValue);
         AnchorPane.setRightAnchor(exportSqlButton, 290.0 * scaleValue);
@@ -324,8 +310,6 @@ public class MainWindowController {
         mainAnchorPane.getChildren().addAll(
                 mainMenuBar,
                 aboutMenuBar,
-                //sourceDirectoryChooser,
-                //sourceDirectoryPathField,
                 targetDirectoryChooser,
                 targetDirectoryPathField,
                 databaseTypeLabel,
@@ -366,17 +350,6 @@ public class MainWindowController {
         validateInputFields();
     }
 
-    //private void openSourceDirectoryChooser(Stage primaryStage) {
-    //    DirectoryChooser directoryChooser = new DirectoryChooser();
-    //    File selectedDirectory = directoryChooser.showDialog(primaryStage);
-
-//        if (selectedDirectory != null) {
-//            sourceDirectoryPathField.setText(selectedDirectory.getAbsolutePath());
-//            Utils.saveAppdata("sourceDirectory", selectedDirectory.getAbsolutePath());
-//        }
-//        validateInputFields();
-//    }
-
     private void databaseTypeChanged() {
         String databaseType = getDatabaseType();
         Utils.saveAppdata("databaseType", databaseType);
@@ -403,6 +376,9 @@ public class MainWindowController {
 
     private void viewOwnerChanged() {
         String viewOwner = getViewOwner();
+        if (StringUtils.isNullorEmpty(viewOwner)) {
+            viewOwnerTextField.setText("TIPQAVIEWPROFILE");
+        }
         if (viewOwner != null) {
             Utils.saveAppdata("viewOwner", viewOwner);
         }
@@ -410,6 +386,9 @@ public class MainWindowController {
 
     private void tableOwnerChanged() {
         String tableOwner = getTableOwner();
+        if (StringUtils.isNullorEmpty(tableOwner)) {
+            tableOwnerTextField.setText("TIPQATABLEPROFILE");
+        }
         if (tableOwner != null) {
             Utils.saveAppdata("tableOwner", tableOwner);
         }
@@ -417,6 +396,9 @@ public class MainWindowController {
 
     private void indexOwnerChanged() {
         String indexOwner = getIndexOwner();
+        if (StringUtils.isNullorEmpty(indexOwner)) {
+            indexOwnerTextField.setText("TIPQAINDEXPROFILE");
+        }
         if (indexOwner != null) {
             Utils.saveAppdata("indexOwner", indexOwner);
         }
@@ -424,6 +406,9 @@ public class MainWindowController {
 
     private void indexTableSpaceChanged() {
         String indexTableSpace = getIndexTableSpace();
+        if (StringUtils.isNullorEmpty(indexTableSpace)) {
+            indexTableSpaceTextField.setText("TIPQAINDEXTABLESPACE");
+        }
         if (indexTableSpace != null) {
             Utils.saveAppdata("indexTableSpace", indexTableSpace);
         }
@@ -434,7 +419,7 @@ public class MainWindowController {
                 (databaseType.equals("ORACLE") ? "ORACLE" : "SQL Server");
     }
 
-    public void exportSqlClicked() {
+    public void exportSqlClicked(Stage primaryStage) {
         enableDisableInputFields(true);
 
         try {
@@ -454,11 +439,22 @@ public class MainWindowController {
                         "You will be overwriting an existing TIPQAViews.sql file. Do you wish to continue?",
                         ButtonType.YES,
                         ButtonType.NO);
+                fileExists.initOwner(primaryStage);
+                fileExists.setResizable(true);
                 fileExists.setTitle("TIPQA_VIEW.sql File Already Exists");
+                DialogPane dialogPane = fileExists.getDialogPane();
+
+                Stage fileExistsStage = (Stage) dialogPane.getScene().getWindow();
+                fileExistsStage.getIcons().add(new Image("/images/TIPQA.png"));
+
                 Optional<ButtonType> result = fileExists.showAndWait();
                 if (result.get() == ButtonType.NO) {
                     return;
                 }
+            }
+            Boolean success = generateTipqaViewFile(sourcePath, primaryStage);
+            if (!success) {
+                return;
             }
             progressBar.setProgress(0);
             barPercent.setText("0%");
@@ -471,6 +467,113 @@ public class MainWindowController {
         } finally {
             enableDisableInputFields(false);
         }
+    }
+
+    private Boolean generateTipqaViewFile(String sourcePath, Stage primaryStage) {
+        try {
+            String tipqaViewFilePath = sourcePath + File.separator + "TIPQA_VIEW.sql";
+            File tipqaViewFile = new File(tipqaViewFilePath);
+            if (!tipqaViewFile.exists()) {
+                tipqaViewFile.createNewFile();
+            }
+            String viewDriverFilePath = sourcePath + File.separator + "Views" + File.separator + "driver.txt";
+            File viewDriverFile = new File(viewDriverFilePath);
+            if (!viewDriverFile.exists()) {
+                return false;
+            }
+            BufferedReader viewDriver = new BufferedReader(new FileReader(viewDriverFilePath));
+            String viewDriverLine;
+            List<String> viewList = new ArrayList<>();
+            while ((viewDriverLine = viewDriver.readLine()) != null) {
+                viewList.add(viewDriverLine);
+            }
+            String viewFilePath;
+            String viewName;
+            String viewSQLFileLine;
+            for (int i = 0; i < viewList.size(); i++) {
+                viewName = viewList.get(i).replace("_MULTIPLE", "");
+                if (viewList.get(i).contains("_MULTIPLE") && customizeViews.isSelected()) {
+                    String customView = getCustomView(viewName, sourcePath, primaryStage);
+                    if (StringUtils.isNullorEmpty(customView)) {
+                        return false;
+                    }
+                    Log.appendLog(viewName + " selection: " + customView);
+                    viewFilePath = sourcePath + File.separator + "Views" + File.separator + viewName + File.separator + customView + ".sql";
+                } else {
+                    viewFilePath = sourcePath + File.separator + "Views" + File.separator + viewName + ".sql";
+                }
+
+                BufferedWriter tipqaViewSQLFile = new BufferedWriter(new FileWriter(tipqaViewFilePath, i != 0));
+                BufferedReader viewSQLFile = new BufferedReader(new FileReader(viewFilePath));
+                tipqaViewSQLFile.newLine();
+                while ((viewSQLFileLine = viewSQLFile.readLine()) != null) {
+                    tipqaViewSQLFile.write("\n" + viewSQLFileLine);
+                }
+                tipqaViewSQLFile.close();
+                viewSQLFile.close();
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static String getCustomView(String viewType, String sourcePath, Stage primaryStage) {
+        Alert alert = new Alert(Alert.AlertType.NONE);
+        alert.initOwner(primaryStage);
+        alert.setResizable(true);
+
+        DialogPane dialogPane = alert.getDialogPane();
+
+        Stage alertStage = (Stage) dialogPane.getScene().getWindow();
+        alertStage.getIcons().add(new Image("/images/TIPQA.png"));
+
+        String customViewPath = sourcePath + File.separator + "Views" + File.separator + viewType;
+        File customViewFolder = new File(customViewPath);
+        File [] listOfCustomViews = customViewFolder.listFiles();
+
+        ListView listView = new ListView();
+        listView.getStyleClass().clear();
+        ObservableList items = listView.getItems();
+        String viewFileName;
+        int fileExtensionPeriodPos;
+        int itemSize = 0;
+        for (int i = 0; i < listOfCustomViews.length; i++) {
+            viewFileName = listOfCustomViews[i].getName();
+            fileExtensionPeriodPos = viewFileName.lastIndexOf('.');
+            if (fileExtensionPeriodPos > 0) {
+                viewFileName = viewFileName.substring(0, fileExtensionPeriodPos);
+            }
+            items.add(viewFileName);
+            if (viewFileName.length() > itemSize) {
+                itemSize = viewFileName.length();
+            }
+        }
+        listView.setEditable(false);
+        listView.prefHeightProperty().bind(Bindings.size(items).multiply(45));
+
+        dialogPane.setContent(listView);
+        listView.getSelectionModel().select(0);
+
+        alert.setTitle("Select View Options for " + viewType);
+        int titleSize = alert.getTitle().length();
+        int maxSize;
+        if (titleSize >= itemSize) {
+            maxSize = titleSize;
+        } else {
+            maxSize = itemSize;
+        }
+        dialogPane.setPrefWidth(maxSize * 10);
+        ButtonType selectButton = new ButtonType("Select", ButtonBar.ButtonData.APPLY);
+        alert.getButtonTypes().clear();
+        alert.getButtonTypes().addAll(selectButton);
+        alert.getButtonTypes().addAll(ButtonType.CANCEL);
+        ButtonType buttonType = alert.showAndWait().orElse(ButtonType.CANCEL);
+
+        Object selectedItem = listView.getSelectionModel().getSelectedItem();
+        return (buttonType == selectButton) ?
+                (String) selectedItem :
+                "";
     }
 
     private void validateInputFields() {
@@ -497,12 +600,17 @@ public class MainWindowController {
     }
 
     private void enableDisableInputFields(boolean value) {
-        //sourceDirectoryChooser.setDisable(value);
         targetDirectoryChooser.setDisable(value);
         databaseTypeComboBox.setDisable(value);
         interfaceTypeComboBox.setDisable(value);
         mrpVersionComboBox.setDisable(value);
         exportSqlButton.setDisable(value);
+        viewOwnerTextField.setDisable(value);
+        tableOwnerTextField.setDisable(value);
+        indexOwnerTextField.setDisable(value);
+        indexTableSpaceTextField.setDisable(value);
+        defaultViews.setDisable(value);
+        customizeViews.setDisable(value);
     }
 
     private String getSourceDirectory() {
@@ -568,9 +676,6 @@ public class MainWindowController {
     }
 
     private void populateInputFields() {
-        //String sourceDir = Utils.getAppdata("sourceDirectory");
-        //sourceDirectoryPathField.setText(sourceDir);
-
         String targetDir = Utils.getAppdata("targetDirectory");
         targetDirectoryPathField.setText(targetDir);
 
