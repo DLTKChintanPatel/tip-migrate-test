@@ -66,7 +66,7 @@ public class LoginController {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
                 //We do not need to worry about password because user is already authenticated by third party
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), grantedAuths);     
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);

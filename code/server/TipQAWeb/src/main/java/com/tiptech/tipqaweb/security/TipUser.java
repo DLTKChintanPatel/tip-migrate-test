@@ -11,13 +11,15 @@ public class TipUser extends User {
     private final String remoteHost;
     private final boolean isRestrictSupplier;
     private final String moduleId;
+    private final String sessionId;
 
-    public TipUser(String businessUnit, String remoteHost, String username, String password, boolean isRestrictSupplier, String moduleId, Collection<? extends GrantedAuthority> authorities) {
+    public TipUser(String businessUnit, String remoteHost, String username, String password, boolean isRestrictSupplier, String moduleId, String sessionId, Collection<? extends GrantedAuthority> authorities) {
         super(username, password, authorities);
         this.businessUnit = businessUnit;
         this.remoteHost = remoteHost;
         this.isRestrictSupplier = isRestrictSupplier;
         this.moduleId = moduleId;
+        this.sessionId = sessionId;
     }
 
     public String getBusinessUnit() {
@@ -35,5 +37,8 @@ public class TipUser extends User {
     public String getModuleId() {
         return moduleId;
     }
-    
+
+    public String getSessionId() {
+        return sessionId;
+    }
 }

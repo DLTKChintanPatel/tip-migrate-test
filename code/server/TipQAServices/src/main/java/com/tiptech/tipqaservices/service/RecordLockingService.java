@@ -260,47 +260,51 @@ public class RecordLockingService {
 
     public RecordLockingResponseDTO unLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
         String currentSessionID = session.getId();
+        return unLockRecord(lockSN, moduleCode, loginId, businessUnit, currentSessionID);
+    }
+
+    public RecordLockingResponseDTO unLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit, String currentSessionID) throws Exception{
         boolean success = recordLockingDAO.deleteLockRecord(lockSN, moduleCode, loginId, businessUnit, currentSessionID);
         RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
         recordLockingResponse.setSuccess(success);
         if (success){
             recordLockingResponse.setMessage("Lock has been removed");
-            
+
             //Update Time Tracking
-                TimeTrackingDTO timeTrackingDTO = new TimeTrackingDTO();
-                SimpleDateFormat localDateFormat = new SimpleDateFormat("HH:mm:ss");
-                String startTime = null;
-                String EndTime = localDateFormat.format(dateUtils.getCurrentDBDate());
-                if(("IP").equals(moduleCode)){
-                    IpTime ipTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, IpTime.class );
-                    if(!isNull(ipTime)){
-                        PropertyHelper.copyProperties(ipTime, timeTrackingDTO);
-                        timeTrackingDTO.setPk(ipTime.getIpTimePk());
-                        timeTrackingDTO.setSn(ipTime.getIpsn());
-                        startTime = localDateFormat.format(ipTime.getStartDateTime()); 
-                    }
-                }else if(("RI").equals(moduleCode)){
-                    RiTime riTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, RiTime.class );
-                    if(!isNull(riTime)){
-                        PropertyHelper.copyProperties(riTime, timeTrackingDTO);
-                        timeTrackingDTO.setPk(riTime.getRiTimePk());
-                        timeTrackingDTO.setSn(riTime.getRisn());
-                        startTime = localDateFormat.format(riTime.getStartDateTime());
-                    }
+            TimeTrackingDTO timeTrackingDTO = new TimeTrackingDTO();
+            SimpleDateFormat localDateFormat = new SimpleDateFormat("HH:mm:ss");
+            String startTime = null;
+            String EndTime = localDateFormat.format(dateUtils.getCurrentDBDate());
+            if(("IP").equals(moduleCode)){
+                IpTime ipTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, IpTime.class );
+                if(!isNull(ipTime)){
+                    PropertyHelper.copyProperties(ipTime, timeTrackingDTO);
+                    timeTrackingDTO.setPk(ipTime.getIpTimePk());
+                    timeTrackingDTO.setSn(ipTime.getIpsn());
+                    startTime = localDateFormat.format(ipTime.getStartDateTime());
                 }
-                //Allow to caculate and save time trace if Start date is not null
-                if(!isNull(startTime)){
-                    Date date1 = localDateFormat.parse(startTime);
-                    Date date2 = localDateFormat.parse(EndTime);
-                    Long difference = date2.getTime() - date1.getTime();
-                    timeTrackingDTO.setSn(lockSN);
-                    timeTrackingDTO.setEndDateTime(dateUtils.getCurrentDBDate());
-                    timeTrackingDTO.setDuration(difference);
-                    timeTrackingDTO.setModuleType(moduleCode);
-                    timeTrackingDTO.setIsSave(false);
-                    timeTrackingDAO.saveTimeTracking(timeTrackingDTO);                
+            }else if(("RI").equals(moduleCode)){
+                RiTime riTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, RiTime.class );
+                if(!isNull(riTime)){
+                    PropertyHelper.copyProperties(riTime, timeTrackingDTO);
+                    timeTrackingDTO.setPk(riTime.getRiTimePk());
+                    timeTrackingDTO.setSn(riTime.getRisn());
+                    startTime = localDateFormat.format(riTime.getStartDateTime());
                 }
- 
+            }
+            //Allow to caculate and save time trace if Start date is not null
+            if(!isNull(startTime)){
+                Date date1 = localDateFormat.parse(startTime);
+                Date date2 = localDateFormat.parse(EndTime);
+                Long difference = date2.getTime() - date1.getTime();
+                timeTrackingDTO.setSn(lockSN);
+                timeTrackingDTO.setEndDateTime(dateUtils.getCurrentDBDate());
+                timeTrackingDTO.setDuration(difference);
+                timeTrackingDTO.setModuleType(moduleCode);
+                timeTrackingDTO.setIsSave(false);
+                timeTrackingDAO.saveTimeTracking(timeTrackingDTO);
+            }
+
         } else {
             recordLockingResponse.setMessage("Lock failed to be removed");
         }
