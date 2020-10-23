@@ -1,4 +1,4 @@
-// LINT_TAG 244449BE5588875925AC1E10562D482D8D68A67771EFCCC9EFAA4DEF70A172EA
+// LINT_TAG EB065C972C0A35D4BA23E5C5925EEA9EACA2F2A3C86DFEB30537C0597ECE1815
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,7 @@ public class OperationCodeQueryRequestDTO {
     private String appliesToNc;
     private String appliesToSpc;
     private String appliesToTc;
-    private String appliesToMfgPlan;
+    private String appliesToMfg;
     private String businessUnit;
     private String useAsDevhistRec;
     private String routeCode;
@@ -132,12 +132,12 @@ public class OperationCodeQueryRequestDTO {
         this.appliesToTc = appliesToTc;
     }
 
-    public String getAppliesToMfgPlan() {
-        return appliesToMfgPlan;
+    public String getAppliesToMfg() {
+        return appliesToMfg;
     }
 
-    public void setAppliesToMfgPlan(String appliesToMfgPlan) {
-        this.appliesToMfgPlan = appliesToMfgPlan;
+    public void setAppliesToMfg(String appliesToMfg) {
+        this.appliesToMfg = appliesToMfg;
     }
 
     public String getBusinessUnit() {
