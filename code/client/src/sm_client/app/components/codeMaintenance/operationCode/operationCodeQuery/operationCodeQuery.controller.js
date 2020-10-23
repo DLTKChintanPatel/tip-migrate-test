@@ -1,4 +1,4 @@
-// LINT_TAG B60A9ABE23810DDC669782DA9825A9D3BCC9ED337B09DB81977CA5B4EC5C4392
+// LINT_TAG 7BC4BBFF606FFD708ECCA4FF5DB71B91545DFE2D81721E0DC84B2D4368BFF9FA
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -89,7 +89,7 @@ class OperationCodeQueryController extends OperationCodeController {
             "segmentName":               this.segmentName,
             "appliesToNc":               this.appliesToNc == true ? 'T' : (this.appliesToNc == false ? 'F' : this.appliesToNc),
             "appliesToTc":               this.appliesToTc == true ? 'T' : (this.appliesToTc == false ? 'F' : this.appliesToTc),
-            "appliesToMfgPlan":          this.appliesToMfgPlan == true ? 'T' : (this.appliesToMfgPlan == false ? 'F' : this.appliesToMfgPlan),
+            "appliesToMfg":              this.appliesToMfg == true ? 'T' : (this.appliesToMfg == false ? 'F' : this.appliesToMfg),
             "businessUnit":              this.userData.businessUnit,
             "useAsDevhistRec":           this.useAsDevhistRec == true ? 'T' : (this.useAsDevhistRec == false ? 'F' : this.useAsDevhistRec),
             "routeCode":                 this.routeCode,

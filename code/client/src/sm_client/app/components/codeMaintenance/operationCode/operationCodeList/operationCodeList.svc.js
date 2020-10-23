@@ -1,4 +1,4 @@
-// LINT_TAG 9B02D0793309189B4B248402519386D8A3A8772D5A6207B317BDB56833384BD0
+// LINT_TAG 93FB962B7DF3D7062EE799D50F28186EB96D5C9C0A3BAAFF642AD964EA3F3B3A
 'use strict';
 import $log from 'hlog';
 
@@ -136,11 +136,11 @@ class OperationCodeListService {
             },
             {
                 "alignment":          'center',
-                "dataField":          'appliesToMfgPlan',
-                "caption":            lang.APPLIES_TO_MANUFACTURING_PLAN,
+                "dataField":          'appliesToMfg',
+                "caption":            lang.APPLIES_TO_MFG,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
-                    let cellvalue = (data.appliesToMfgPlan == 'T' || data.appliesToMfgPlan == true) ? true : false;
+                    let cellvalue = (data.appliesToMfg == 'T' || data.appliesToMfg == true) ? true : false;
                     return cellvalue;
                 },
             },
