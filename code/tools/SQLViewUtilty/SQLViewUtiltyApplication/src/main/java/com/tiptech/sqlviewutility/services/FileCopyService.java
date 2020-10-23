@@ -9,6 +9,9 @@ import javafx.scene.text.Text;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.List;
 
 public class FileCopyService {
@@ -63,6 +66,7 @@ public class FileCopyService {
             List<List<File>> fileList = this.fileCopyUtils.copyDirectory(this.sourceLocation, this.targetLocation);
             this.totalFiles = fileList.size();
             copyFiles(swingWorker, fileList);
+            updateFileParameters(swingWorker, fileList);
         } catch (Exception e) {
             Log.appendLog("Failed collecting files: " + e.getMessage());
         }
@@ -81,6 +85,34 @@ public class FileCopyService {
             }
 
             swingWorker.publish(i++);
+        }
+    }
+
+    private void updateFileParameters(SwingWorker swingWorker, List<List<File>> fileList) {
+        Integer i = 0;
+        for (List<File> files :fileList) {
+            File targetFile = files.get(1);
+            if (targetFile.getName().contains("ORACLE_VIEW_PROCEDURE") ||
+                    targetFile.getName().contains("TIPQA_") ||
+                    targetFile.getName().contains("DeltekUser") ||
+                    targetFile.getName().contains("oDELTEK_INDEX") ||
+                    targetFile.getName().contains("ORACLE_SCHEMA_SETUP") ||
+                    targetFile.getName().contains("DELTEKUSER") ||
+                    targetFile.getName().contains("mDELTEK_INDEX") ||
+                    targetFile.getName().contains("MsSql_Schema_setup")) {
+                try {
+                    Log.appendLog("Updating: " + targetFile.getAbsolutePath());
+                    Charset charset = StandardCharsets.UTF_8;
+                    String fileContent = new String(Files.readAllBytes(targetFile.toPath()), charset);
+                    fileContent = fileContent.replaceAll("&TMP_INDEX", this.mainWindowController.indexTableSpaceTextField.getText());
+                    fileContent = fileContent.replaceAll("<INDEXOWNER>", this.mainWindowController.indexOwnerTextField.getText());
+                    fileContent = fileContent.replaceAll("<TIPQAWEBTBL>", this.mainWindowController.tableOwnerTextField.getText());
+                    fileContent = fileContent.replaceAll("<TIPQAWEBVIEW>", this.mainWindowController.viewOwnerTextField.getText());
+                    Files.write(targetFile.toPath(), fileContent.getBytes(charset));
+                } catch (Exception e) {
+                    Log.appendLog("Failed updating file: " + targetFile.getAbsolutePath() + " : " + e.getMessage());
+                }
+            }
         }
     }
 }

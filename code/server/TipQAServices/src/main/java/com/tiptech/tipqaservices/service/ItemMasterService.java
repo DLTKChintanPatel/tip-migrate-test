@@ -1,4 +1,4 @@
-// LINT_TAG E56161BF9A944B0F676CA527597564ED21E9BE4E3511272DEDB01E984AD168B2
+// LINT_TAG E53B0A36B397B152D8721A45B3F2FF73068CE49D5179135782336E86897D4EB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -259,11 +259,19 @@ public class ItemMasterService {
 
         return response;
     }
+
+    private GBusinessUnit getParentBuObject( GBusinessUnit buObj ) {
+        if(isNullorEmpty(buObj.getParentBu()) || buObj.getBusinessUnit().equals(buObj.getParentBu())) {
+            return buObj;
+        }
+        return businessUnitDAO.getGBusinessUnit(buObj.getParentBu());
+    }
     
     private void performItemMasterSynchronization(GItemMaster currentRecord){
         GBusinessUnit buObj = businessUnitDAO.getGBusinessUnit(currentRecord.getBusinessUnit());
-        if("F".equals(buObj.getBuIsMasterBu()) && (buObj.getParentBu() == null || !buObj.getParentBu().equals(buObj.getBusinessUnit())) && "T".equals(buObj.getAllowMassUpdateItemMaster())){
-            List<String> businessUnitList = businessUnitService.getChildBusinessUnits(userInfo.getBusinessUnit());
+        GBusinessUnit parentBuObj = getParentBuObject(buObj);
+        if("F".equals(buObj.getBuIsMasterBu()) && (buObj.getParentBu() == null || !buObj.getParentBu().equals(buObj.getBusinessUnit())) && "T".equals(parentBuObj.getAllowMassUpdateItemMaster())){
+            List<String> businessUnitList = businessUnitService.getChildBusinessUnits(parentBuObj.getBusinessUnit());
             List<GItemMaster> allItemMasterFromCBU = itemDAO.getItemMasterListFromAllCBUByPn(businessUnitList, currentRecord.getPartNumber());
             if(!isNull(allItemMasterFromCBU)){
                 for(GItemMaster itemMaster: allItemMasterFromCBU){
@@ -455,7 +463,7 @@ public class ItemMasterService {
             for(GItemMaster  itemMaster: reqData){
                 if(request.getClearRouteCode().equals("T") && isNullorEmpty(request.getRouteCode())){
                     itemMaster.setRouteCodeSn("");
-//                    itemMaster.setRouteNumber(null);
+                    itemMaster.setRouteNumber(null);
                 }
                 else if(request.getClearRouteCode().equals("F") && !isNullorEmpty(request.getRouteCode())){
                     itemMaster.setRouteCodeSn(request.getRouteCode());
@@ -464,6 +472,7 @@ public class ItemMasterService {
                 
                 if(request.getClearPartFamily().equals("T") && isNullorEmpty(request.getPartFamily())){
                     itemMaster.setPartFamily("");
+                    itemMaster.setPatternNumber("");
                 }
                 else if(request.getClearPartFamily().equals("F") && !isNullorEmpty(request.getPartFamily())){
                     itemMaster.setPartFamily(request.getPartFamily());

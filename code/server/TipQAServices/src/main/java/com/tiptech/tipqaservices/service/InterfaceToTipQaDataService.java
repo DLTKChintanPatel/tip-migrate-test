@@ -1,4 +1,4 @@
-// LINT_TAG B1A9E056E351DEAD8CDE679B4091A18E2EC5CB8E15969CCCFEA6C9EA35719AEE
+// LINT_TAG E75D03C73AD722CFD7319277A65B9DE3422C4CA9B7BDFB24F7AFBE771B803F5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6988,7 +6988,7 @@ public class InterfaceToTipQaDataService {
                             Boolean bumNewRecord = !(tmPersonnelBum.getTmPersonnelBumPk() > 0);
 
                             copyProperties(stgPersonnelBum, tmPersonnelBum);
-
+                            tmPersonnelBum.setSupervisor(stgPersonnelBum.getTmSupervisor());
                             tmPersonnelBum.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             tmPersonnelBum.setDateModified(dateUtils.getCurrentDBDate());
                             tmPersonnelBum.setPisn(tmPersonnel.getPisn());
@@ -7097,6 +7097,7 @@ public class InterfaceToTipQaDataService {
                                         Arrays.stream(properties)).toArray(String[]::new);
 
                                 copyProperties(stgPersonnelBum, acIdsBum, defaultAcIdsBumProperties);
+                                acIdsBum.setSupervisor(stgPersonnelBum.getAcSupervisor());
                                 acIdsBum.setAllowBuAccess(stgPersonnelBum.getAcAllowBuAccess());
                                 if ("D".equals(stgPersonnelBum.getTransType()) || stgPersonnelBum.getrStatus().equals(
                                         "I")) {

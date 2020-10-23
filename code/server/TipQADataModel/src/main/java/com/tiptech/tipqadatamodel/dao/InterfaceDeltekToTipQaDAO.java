@@ -1,4 +1,4 @@
-// LINT_TAG 1F6B94840443FE087186130618EBEBEFD97EF1C9EB69E23D7F0ED6BEBC97AC21
+// LINT_TAG 99BF7EED9150D5A63417CC528BF4FA9707C1E5E961BFC2810EE1EB12097FF90
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,7 +118,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public void addOrganizationIdFilter(DeltekToQAOptions agentOptions, StringBuilder str) {
-        if (!StringHelper.isNullorEmpty(agentOptions.organizationID)) {
+        if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
             str.append(" AND ORG_ID IN :orgIdFilter ");
         }
     }
@@ -141,7 +141,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private void setOrganizationIdFilterParameter(DeltekToQAOptions agentOptions, SQLQuery query) {
-        if (!agentOptions.organizations.isEmpty()) {
+        if (agentOptions.organizations != null && !agentOptions.organizations.isEmpty()) {
             List<String> orgList = new ArrayList<>();
             for(OrganizationFilterItem list : agentOptions.organizations) {
                 orgList.add(list.filterField);
@@ -279,7 +279,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
             setOrganizationIdFilterParameter(agentOptions, query);
-            departmentRecords =getQueryResultFromERP(query, lastRan, agentInfo);
+            departmentRecords = getQueryResultFromERP(query, lastRan, agentInfo);
         } finally {
             if(session != null) {
                 session.close();
@@ -324,17 +324,13 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append( " from ");
             sql.append(viewName);
             sql.append(" where HOST_ORGANIZATION IN (:companyIdFilter) ");
-            if ( (agentOptions.organizationID != null) && (!agentOptions.organizationID.isEmpty())) {
-                sql.append(" AND ORG_ID IN (:orgIdFilter) ");
-            }
+            addOrganizationIdFilter(agentOptions, sql);
             sql.append(" and (EMPL_TIME_STAMP > :lastRan)  ");
 
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
-            if ( (agentOptions.organizationID != null) && (!agentOptions.organizationID.isEmpty())) {
-                    query.setParameterList("orgIdFilter", agentOptions.organizationID.split(";"));
-            }
+            setOrganizationIdFilterParameter(agentOptions, query);
             personnelData = getQueryResultFromERP(query, lastRan, agentInfo);
             
         } finally {
