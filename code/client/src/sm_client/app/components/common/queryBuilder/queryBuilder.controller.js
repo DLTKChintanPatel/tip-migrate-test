@@ -1,4 +1,4 @@
-// LINT_TAG C1BC59B01CD8FBD5600485AC15EC2CF0954DC21ECF69A2555C5CCAF264D9A920
+// LINT_TAG F8032879FCEE4CB27F9CE97E1F028B6FE5612C471E770709AEC1E277A70CB322
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1277,7 +1277,7 @@ class QueryBuilderController extends ComponentController {
                 result.push(self.dateToFrmtDate(element.dataSource[element.bindValue]));
                 break;
             case "choicemulti":
-                result = element.dataSource[element.bindValue];
+                result = element.dataSource[element.bindValue] == "" ? [] : element.dataSource[element.bindValue];
                 break;
             default:
                 result.push(element.dataSource[element.bindValue]);

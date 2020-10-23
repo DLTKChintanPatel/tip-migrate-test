@@ -1,4 +1,4 @@
-// LINT_TAG DDF3FFC74F28378092F211510C0E4BA1199CAA5E0C11518628E137D3E453434B
+// LINT_TAG A9429F17950EC5C9075DD9DA4CD072235765355E5E2C708DDEE7F42B753CD9F2
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -350,7 +350,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.syncFieldEnabled = false;
         if (this.itemMasterRecord) {
             if (this.userData.businessUnit != this.itemMasterRecord.businessUnit && this.itemMasterRecord.RStatus == "A"
-                && this.userData.businessUnitObj.buIsMasterBu == "T" && this.itemmasterdomain.buObject.allowMassUpdateItemMaster == "T"
+                && this.userData.businessUnitObj.buIsMasterBu == "T" && this.itemmasterdomain.parentBuObject.allowMassUpdateItemMaster == "T"
                 && this.itemmasterdomain.accessType == "E") {
                 this.syncFieldEnabled = true;
             } else if (this.userData.businessUnit == this.itemMasterRecord.businessUnit && this.itemMasterRecord.RStatus == "A" && this.itemmasterdomain.accessType == "E") {

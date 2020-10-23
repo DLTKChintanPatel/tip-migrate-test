@@ -1,4 +1,4 @@
-// LINT_TAG 72D3E4D7877F453B2ECC5E7BF9DF9EE6EFEC0FC685E27266D984537161BE0DC5
+// LINT_TAG BA0A0328A5D383C489F3ECB53BE21A459E69E5FEA747307DF72DB80466DC6AB0
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -591,10 +591,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 "whoModified":           this.userData.loginId,
                 "isHeader":              selectedRows[i].header,
                 "taskSequence":          ++lastSequence,
-                "taskPlanMtsn":          0,
+                "taskPlanMtsn":          selectedRows[i].taskPlanMtsn,
                 "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
-                "isTaskPlanTextRevised": this.apqTaskCodeText ? "T" : "F",
-                "taskPlanText":          this.apqTaskCodeText,
+                "isTaskPlanTextRevised": this.isNullOrEmpty(selectedRows[i].taskPlanMtsn) ? "F" : "T",
+                "taskPlanText":          null,
                 "resultMtsn":            0,
                 "attachGrpResult":       0,
                 "isResultTextRevised":   "F",

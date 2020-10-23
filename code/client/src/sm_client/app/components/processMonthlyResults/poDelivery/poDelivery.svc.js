@@ -1,4 +1,4 @@
-// LINT_TAG 4BEA6268AB3DE3D4DC64B122A397B6C95DF789449EB89DAF0BBDDABFBD0AE2FE
+// LINT_TAG B7534D3B4FA1CF7BD7C951FE6284245E600799053EFC67B86F634901C2B829AE
 'use strict';
 import $log from 'hlog';
 
@@ -10,19 +10,17 @@ class PODeliveryService {
     getEarlyLateGridColumns(lang) {
         let columns = [
             {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'daysEarlyLate',
-                caption: lang.DAYS_EARLY_LATE,
-                width: 120
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "alignment":    'center',
+                "dataField":    'daysEarlyLate',
+                "caption":      lang.DAYS_EARLY_LATE
             }, {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'scaleFactor',
-                caption: lang.SCALE_FACTOR,
-                width: 90
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "alignment":    'center',
+                "dataField":    'scaleFactor',
+                "caption":      lang.SCALE_FACTOR
             }
         ];
         return columns;
@@ -152,7 +150,6 @@ class PODeliveryService {
     }
 }
 
-PODeliveryService.factory.$inject = ['dataService'];
+PODeliveryService.factory.$inject = [ 'dataService' ];
 export default PODeliveryService;
-
 

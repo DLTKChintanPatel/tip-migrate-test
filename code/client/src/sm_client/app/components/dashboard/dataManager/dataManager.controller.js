@@ -1,4 +1,4 @@
-// LINT_TAG 6484861E5B679BA8769F206DD5FDCA7BB16A6621CEAE6C75CB617457F9DE7E30
+// LINT_TAG 7D0D659BF0EEAFC9B79069632810D5EF0C701A98FECB15B7423AB95B3B49F0D0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1178,7 +1178,7 @@ class DataManagerController extends ComponentController {
                                     }
                                     break;
                                 case "choicemulti":
-                                    tempCondition[key] = element.dataSource[element.bindValue];
+                                    tempCondition[key] = element.dataSource[element.bindValue] == "" ? [] : element.dataSource[element.bindValue];
                                     break;
                                 default:
                                     tempCondition[key] = [ (element.dataSource[element.bindValue]) ];
