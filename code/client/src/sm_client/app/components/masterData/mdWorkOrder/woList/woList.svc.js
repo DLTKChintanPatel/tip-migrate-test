@@ -1,4 +1,4 @@
-// LINT_TAG A047EA715DE00854C52BA3317D638585E9B94E20204811DDB31BCEE5FDDE3659
+// LINT_TAG 9F363B9470DF39F16D9FB18CA76A054E2DC25EC41BBA1035413C6C1267C9D9F0
 'use strict';
 
 class woListService {
@@ -133,12 +133,12 @@ class woListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplate',
+                "dataField": 'templateRouteCodeUsed',
                 "caption":   lang.ROUTING_TEMPLATE_USED
             },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplateRev',
+                "dataField": 'templateRouteRevUsed',
                 "caption":   lang.ROUTE_TEMPLATE_REV
             },
             {
@@ -153,12 +153,12 @@ class woListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouteCodeUsed',
+                "dataField": 'woRoutingTemplate',
                 "caption":   lang.WORK_ORDER_TEMPLATE_USED
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouteRevUsed',
+                "dataField": 'woRoutingTemplateRev',
                 "caption":   lang.WO_TEMPLATE_REV
             },
             {
