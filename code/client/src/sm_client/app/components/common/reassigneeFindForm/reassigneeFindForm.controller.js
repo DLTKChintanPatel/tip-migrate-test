@@ -1,4 +1,4 @@
-// LINT_TAG 64320151CC22329DD0F9F2749F477A4B727AA8D2C297185BE5A6D66F42B48883
+// LINT_TAG 30480347E50172A0D826B4C17960B25D8D033510071D096BDDDF3B905D8A01BA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -178,6 +178,9 @@ class ReassigneeFindFormController {
         gridConfig.columns = this.getAssigneeListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
