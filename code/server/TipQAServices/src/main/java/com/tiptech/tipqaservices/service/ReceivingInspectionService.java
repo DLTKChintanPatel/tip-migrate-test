@@ -1,4 +1,4 @@
-// LINT_TAG E5AC76F578648A8E8007CC6E72FBC6CB9392EF0FD12822DF82556A473256D4F7
+// LINT_TAG 18EE402B60106B20EAD87667EB771AD5430B019368284F0BC465C17852E55698
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5089,7 +5089,7 @@ public class ReceivingInspectionService {
         if(!req.isShowLimitedRecord()) {
             ncFind.setNcStatus("CLS");
         }
-        response.setNonconform(nonconformanceDAO.getNonconformanceList(session, ncFind, buList));
+        response.setNonconform(nonconformanceDAO.getNonconformanceList(session, ncFind, buList, true));
 
         return response;
     }

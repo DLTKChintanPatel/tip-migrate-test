@@ -1,4 +1,4 @@
-// LINT_TAG 4FCE7E9DDC82AFCD331BCB2276192934AA75B8522E4483B338B0F74F449ADFD9
+// LINT_TAG 4EB25B1FE5A1865527F9C93921062665FB187596B94FBFFFD8BEDA1143F0262D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2228,6 +2228,10 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     public List<Nonconform> getNonconformanceList(Session session, FindFormNCRequestDTO req, List<String> businessUnits) {
+        return getNonconformanceList(session, req, businessUnits, false);
+    }
+    
+    public List<Nonconform> getNonconformanceList(Session session, FindFormNCRequestDTO req, List<String> businessUnits, boolean skipVoidedNC) {
         Criteria cr = session.createCriteria(Nonconform.class);
         if(!StringHelper.isNullorEmpty(req.getNcNumber())) {
             if(req.getNcNumber().contains("%") || req.getNcNumber().contains("_")) {
@@ -2359,6 +2363,10 @@ public class NonconformanceDAO extends BaseDAO {
             Date currentDate = dateUtils.getCurrentDBDate();
             Date filterDate = DateUtils.addOrSubtractMonths(currentDate, -12);
             cr.add(Restrictions.gt("ncDateCreat", filterDate));
+        }
+
+        if(skipVoidedNC) {
+            cr.add(Restrictions.ne("ncStatus", "VD"));
         }
 
         cr.add(Restrictions.in("businessUnit", businessUnits));
