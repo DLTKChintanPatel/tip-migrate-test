@@ -1,4 +1,4 @@
-// LINT_TAG F024902FD0747B1E3F690CAE8AB2A5A39FBA4177C639ABD43AE95856339E250E
+// LINT_TAG 86D48028FB7AF6272822D8B34C9FFD8EED6764051965EFF068694FA0EA92EA6E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3905,7 +3905,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "owner",
-            "elementType":             "searchableinput",
+            "elementType":             "lowercasesearchableinput",
             "displayLabelID":          "OWNER",
             "isVisible":               true,
             "isReadOnly":              this.isFieldReadOnly('editOwnerWoReverse'),
@@ -7086,9 +7086,9 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     isFieldReadOnly(field) {
-        if (this.ncRecord && this.ncType) {
-            let notAllowed = [ 'WA', 'WCL', 'CLS', 'VD' ];
-            return (!notAllowed.includes(this.ncRecord.ncStatus) && this.ncPwAdmin.alwEditWoRev == 'T' && this.ncType[field] == 'T') ? false : true;
+        if (this.ncRecord && this.ncType && this.ncPwAdmin) {
+            let pwadminFlag = this.ncRecord.ncStatus == 'CLS' ? this.ncPwAdmin.alwEditWoRevCls : this.ncPwAdmin.alwEditWoRev;
+            return this.domain.isNcCreating ? false : !(pwadminFlag == 'T' && this.ncType[field] == 'T');
         } else {
             return true;
         }
