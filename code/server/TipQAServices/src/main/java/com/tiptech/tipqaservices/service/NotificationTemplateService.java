@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
@@ -48,6 +49,7 @@ import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
@@ -66,6 +68,7 @@ import com.tiptech.tipqaservices.dto.TmNotificationTemplateFieldsDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
@@ -146,6 +149,9 @@ public class NotificationTemplateService {
 
     @Autowired
     private TrainingManagementDAO trainingManagementDAO;
+
+    @Autowired
+    private NcTypeDAO ncTypeDAO;
 
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
@@ -659,13 +665,7 @@ public class NotificationTemplateService {
                     approvalGroupLogins(session, toId, ncRecord.getBusinessUnit(), primaryLogins, ccLogins,
                             emailByLogin, nameByLogin, 0, false);
                 } else {
-                    AcIds acIds = businessUnitDAO.getAcIds(session, toId);
-                    if (acIds != null && "T".equals(acIds.getReceiveNcEmail()) && StringUtils.isNotEmpty(acIds.getEmail())) {
-                        primaryLogins.add(toId);
-                        emailByLogin.put(toId, acIds.getEmail());
-                        String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
-                        nameByLogin.put(toId, fullName);
-                    }
+                    addEmailFromAcIdForNc(session, toId, primaryLogins, emailByLogin, nameByLogin);
                 }
             }
 
@@ -674,13 +674,15 @@ public class NotificationTemplateService {
                     approvalGroupLogins(session, ccLoginId, ncRecord.getBusinessUnit(), primaryLogins, ccLogins,
                             emailByLogin, nameByLogin, 0, true);
                 } else {
-                    AcIds acIds = businessUnitDAO.getAcIds(session, ccLoginId);
-                    if (acIds != null && "T".equals(acIds.getReceiveNcEmail()) && StringUtils.isNotEmpty(acIds.getEmail())) {
-                        ccLogins.add(ccLoginId);
-                        emailByLogin.put(ccLoginId, acIds.getEmail());
-                        String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
-                        nameByLogin.put(ccLoginId, fullName);
-                    }
+                    addEmailFromAcIdForNc(session, ccLoginId, ccLogins, emailByLogin, nameByLogin);
+                }
+            }
+
+            if(!escalation && "CLS".equals(ncRecord.getNcStatus()) && StringUtils.isNotEmpty(ncRecord.getNcInspector())) {
+                NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+                String authorId = ncRecord.getNcInspector();
+                if("T".equals(ncTypeObj.getNotifyAuthorWhenCls()) && !primaryLogins.contains(authorId)) {
+                    addEmailFromAcIdForNc(session, authorId, primaryLogins, emailByLogin, nameByLogin);
                 }
             }
 
@@ -728,6 +730,16 @@ public class NotificationTemplateService {
             }
         }
         return result;
+    }
+
+    private void addEmailFromAcIdForNc(Session session, String loginId, Set<String> loginSet, Map<String, String> emailByLogin, Map<String, String> nameByLogin) {
+        AcIds acIds = businessUnitDAO.getAcIds(session, loginId);
+        if (acIds != null && "T".equals(acIds.getReceiveNcEmail()) && StringUtils.isNotEmpty(acIds.getEmail())) {
+            loginSet.add(loginId);
+            emailByLogin.put(loginId, acIds.getEmail());
+            String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+            nameByLogin.put(loginId, fullName);
+        }
     }
 
     private boolean sendNcEmail(org.hibernate.Session session, GNotificationTemplate notificationTemplate,
