@@ -296,6 +296,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -8433,7 +8434,52 @@ public class ReceivingInspectionService {
     public void processSkipLotReceiverAutomation(String receiverNumber, RiRecord riRecord, RiMaster riMaster, Map<String, String> automatedReceivers,
                                                  Map<String, String> notAutomatedReceivers, GBusinessUnit gBusinessUnit, boolean isFromInterface) throws Throwable {
         List<String> buList = getBusinessUnitList(gBusinessUnit);
+        boolean newRiMaster = false;
+        if(riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster == null && !StringHelper.isNullorEmpty(riRecord.getPartGroup())) {
+            if(!StringHelper.isNullorEmpty(riRecord.getPartGroup())) {
+                RiSkipLotTmpl template = riSkipLotTmplDAO.getRiSkipLotTmpl(riRecord.getBusinessUnit(), riRecord.getPartGroup());
+                //Create RI Master record from template if it does not exist
+                if(template != null) {
+                    riMaster = new RiMaster();
+                    riMaster.setAllowSkipLotTmpl("T");  //Allow Automatic Updates From Skip Lot Template
+                    riMaster.setForceFOnNextR("F");
+                    riMaster.setRStatus("A");
+                    riMaster.setPartNumber(riRecord.getPartNumber());
+                    riMaster.setBusinessUnit(riRecord.getBusinessUnit());
+                    riMaster.setPartRevision(!isNull(riRecord.getPartRevision()) ? riRecord.getPartRevision() : "N/A");
+                    riMaster.setPartFamily(!isNull(riRecord.getPartFamily()) ? riRecord.getPartFamily() : "N/A");
+                    riMaster.setManufacturer(!isNull(riRecord.getManufacturer()) ? riRecord.getManufacturer() : "N/A");
+                    riMaster.setSupplier(!isNull(riRecord.getSupplier()) ? riRecord.getSupplier() : "N/A");
+                    riMaster.setSiteCode(!isNull(riRecord.getSiteCode()) ? riRecord.getSiteCode() : "N/A");
+                    riMaster.setUseAsSkipLot("T");  //Record Used In Skip Lot Checking
+                    riMaster.setUseAsFirstRcpt("F");
+                    riMaster.setSkipFrequency(template.getSkipFrequency());
+                    riMaster.setOverrideDays(template.getOverrideDays());
+                    riMaster.setQualLotsReq(template.getQualLotsReq());
+                    riMasterDAO.saveRiMaster(riMaster, isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
+                    newRiMaster = true;
+                }
+            }
+        }
         if (riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster != null && "T".equals(riMaster.getUseAsSkipLot()) && riMaster.getQualLotsReq() != null && riMaster.getQualLotsReq() > -1) {
+            if(!newRiMaster) {
+                RiSkipLotTmpl template = riSkipLotTmplDAO.getRiSkipLotTmpl(riRecord.getBusinessUnit(), riRecord.getPartGroup());
+                if(template != null) {
+                    if(((template.getQualLotsReq() == null || template.getQualLotsReq().equals(0)) && (riMaster.getQualLotsReq() == null || riMaster.getQualLotsReq().equals(0))) &&
+                    ((template.getOverrideDays() == null || template.getOverrideDays().equals(0)) && (riMaster.getOverrideDays() == null || riMaster.getOverrideDays().equals(0))) &&
+                    ((template.getSkipFrequency() == null || template.getSkipFrequency().equals(0)) && (riMaster.getSkipFrequency() == null || riMaster.getSkipFrequency().equals(0)))
+                    ) {
+                        //Don't do anything
+                        //Handling a case here when template has null and RI Master has 0 or vice-versa (do not consider it as an update)
+                    } else if(!Objects.equals(template.getQualLotsReq(), riMaster.getQualLotsReq()) || !Objects.equals(template.getSkipFrequency(), riMaster.getSkipFrequency()) || !Objects.equals(template.getOverrideDays(), riMaster.getOverrideDays())) {
+                        //If template is changed than apply updates from Skiplot templates to RI Master relation
+                        riMaster.setSkipFrequency(template.getSkipFrequency());
+                        riMaster.setOverrideDays(template.getOverrideDays());
+                        riMaster.setQualLotsReq(template.getQualLotsReq());
+                        riMasterDAO.saveRiMaster(riMaster, isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
+                    }
+                }
+            }
             Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
             Long lotsSkipped = riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0;
             Long skipLots = riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0;
@@ -8447,7 +8493,7 @@ public class ReceivingInspectionService {
                     riMaster.setLastSkipDate(now);
                     riMaster.setLastSkipSn(riRecord.getRisn());
                     riMaster.setSkipDateMod(now);
-                    riMaster.setSkipWhoMod(userInfo.getLoginId());
+                    riMaster.setSkipWhoMod(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
                     riMaster.setSkipRev(riMaster.getSkipRev() + 1);
                     riMasterDAO.saveRiMaster(riMaster, isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
                 }
@@ -8872,7 +8918,7 @@ public class ReceivingInspectionService {
         List<SrPnCert> partCertifications = supplierPartCertificationsDAO.getPartCertification(riRecord.getSupplier(),
                 riRecord.getSiteCode(), riRecord.getBusinessUnit(), riRecord.getPartNumber(), riRecord.getHostOrganization(), manageBySite, useHostOrg);
         if(partCertifications.isEmpty()) {
-            partNonCertified = true;
+            partNonCertified = false;
         }
         for(SrPnCert srPnCert : partCertifications) {
             if("F".equals(srPnCert.getCertificationFlag())) {

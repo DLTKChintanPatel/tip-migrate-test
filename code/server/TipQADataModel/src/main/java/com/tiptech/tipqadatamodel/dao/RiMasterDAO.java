@@ -149,8 +149,6 @@ public class RiMasterDAO extends BaseDAO {
         boolean skipHist = false;
         Date now = dateUtils.getCurrentDBDate();
         if(riMaster != null && riMaster.getRiMasterPk() == 0) {
-            // new record
-            session.save(riMaster);
             if(riMaster.getFrstRcptDateMod() != null) {
                 firstHist = true;
                 
@@ -164,6 +162,8 @@ public class RiMasterDAO extends BaseDAO {
                 riMaster.setSkipRev(Long.valueOf(1L));
                 skipHist = true;
             }
+            // new record
+            session.save(riMaster);
         } else {
             
             RiMaster orig = getRiMaster(session, riMaster.getRiMasterPk());
