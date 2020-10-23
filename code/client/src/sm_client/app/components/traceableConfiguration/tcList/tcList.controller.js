@@ -1,4 +1,4 @@
-// LINT_TAG CDB1E38CD7A7ECD0269E2095A07B137DEC15DA17402137DF1893C697625CDE7A
+// LINT_TAG 34108A547F5C5F5893278CA03311FCA75745B42AF62040BF4A4506F69505FF53
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -100,6 +100,7 @@ class TcListController extends TraceableConfigurationController {
         this.activate();
         this.getSnSetup();
         this.getSnPwadmin();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
     }
 
     getReportTypeList() {
