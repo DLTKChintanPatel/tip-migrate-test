@@ -1,3 +1,4 @@
+// LINT_TAG 93761D8ECBB469FB8740BA1237027EC843CD63489C2D1A2FAAF2066A11EAD0F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +7,8 @@
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+
 import java.util.List;
 
 /**
@@ -16,6 +19,7 @@ import java.util.List;
 public class QueryCriteria {
     private String columnValue;
     private String operationValue;
+    @JsonDeserialize(using=JsonListSafeDeserializer.class)
     private List criteriaValue;
     
     public QueryCriteria() {
