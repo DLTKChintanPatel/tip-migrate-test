@@ -1,4 +1,4 @@
-// LINT_TAG 69B7318B21B72320BA8ABC772572830BA5EBF64C95A69CDF9AB33FE2D852CFC7
+// LINT_TAG 9379F3F90DF112681A7979353347D354EF373D60BDF0DE4635EA5D86DEA37B71
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,21 +13,22 @@ import routeCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindFo
 import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import countryCodeFindForm from '../../../common/countryCodeFindForm/countryCodeFindForm';
 import partGroupFindForm from '../../../common/partGroupFindForm/partGroupFindForm';
+import partFamilyFindForm  from '../../../common/partFamilyFindForm/partFamilyFindForm';
 
 let itemMasterList = angular.module('itemMasterList', [
-    'ui.router','dx','ngSanitize','app.common', 'grid', 'partnumberfindform',
-    'partgroupfindform','routecodefindform','countrycodefindform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'partnumberfindform',
+    'partgroupfindform', 'routecodefindform', 'countrycodefindform', partFamilyFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.itemmaster.itemmasterlist', {
-                url: '/itemmasterlist',
-                template: '<itemmasterlist></itemmasterlist>',
+                "url":      '/itemmasterlist',
+                "template": '<itemmasterlist></itemmasterlist>',
             });
     })
-.directive('itemmasterlist', itemMasterListComponent)
-.factory('itemMasterListService', itemMasterListService.factory);
+    .directive('itemmasterlist', itemMasterListComponent)
+    .factory('itemMasterListService', itemMasterListService.factory);
 
 export default itemMasterList;

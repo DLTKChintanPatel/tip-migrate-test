@@ -1,4 +1,4 @@
-// LINT_TAG D65503FC0032FEB435CDC1A9FDFA0917B0B1E1267D01FE28886D565C30ACE899
+// LINT_TAG 6AEFC7F266D3F6E90C3B6CCF1712D353211471130218DA67AAE29D0036903C63
 'use strict';
 import $log from 'hlog';
 
@@ -369,7 +369,13 @@ class ShopFloorExecutionService {
                 "dataField":    'ulQuantity',
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "caption":      lang.QUANTITY
+                "caption":      lang.UPPER_LEVEL_QUANTITY
+            }, {
+                "alignment":    'center',
+                "dataField":    'llQuantity',
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "caption":      lang.LOWER_LEVEL_QUANTITY
             },
             {
                 "alignment":    'center',
