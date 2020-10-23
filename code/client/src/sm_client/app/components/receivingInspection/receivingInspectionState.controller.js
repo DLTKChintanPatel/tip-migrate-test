@@ -422,9 +422,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.integrateInventory().then(() => {
                         // angular.element('#riinitiationmodal').modal('hide');
                         if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
-                            && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
-                            && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
-                            let qlotReq = this.domain.skipMaster.qualLotsReq;
+                            && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T") {
+                            let qlotReq = (this.domain.skipMaster.qualLotsReq ? this.domain.skipMaster.qualLotsReq : 0);
                             let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
                             let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
                             let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
