@@ -1,4 +1,4 @@
-// LINT_TAG 1A840FEE5E5FD2EC723A254C4CCB281257C49914BDD077FBF496480A15B8590C
+// LINT_TAG 8C12B3443D9AD27BF07D1D4ACF7B4510CD5FBB9E757A40C085AFBE89C34EE130
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -561,7 +561,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                                         };
                                         self.dataService.getOperation(params).then(result => result.data).then(data => {
                                             if (data && !data.message) {
-                                                if (data.appliesToMfgPlan == 'T') {
+                                                if (data.appliesToMfg == 'T') {
                                                     if (self.opRecordedEdited == false) {
                                                         self.selectedStepCopy = angular.copy(self.selectedStep);
                                                     }
@@ -948,7 +948,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             this.$timeout(() => {
                 let params = {
                     "appliesTo": [
-                        'APPLIES_TO_MFG_PLAN'
+                        'APPLIES_TO_MFG'
                     ],
                     "planNumber": null, // this.domain.currentSelectedRecord.planNumber
                     // nullPlanNumber: true
@@ -961,7 +961,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
     selectOperationFind (rows) {
         // this.findFormLoaded.operationFindForm = false;
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
-            if (rows[0].appliesToMfgPlan == 'T') {
+            if (rows[0].appliesToMfg == 'T') {
                 if (!this.opRecordedEdited) {
                     this.selectedStepCopy = angular.copy(this.selectedStep);
                 }

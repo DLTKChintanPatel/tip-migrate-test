@@ -1,4 +1,4 @@
-// LINT_TAG D3913DC8AF9E8266ED2FEC0D667DFE5BBC2582D13D278B1869581F9E5565DB1F
+// LINT_TAG E38FC1615CE7FB24BF48F41FCBD60C4B8FB46F4F269DA09571B04F8EB9E6F5E8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -422,9 +422,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.integrateInventory().then(() => {
                         // angular.element('#riinitiationmodal').modal('hide');
                         if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
-                            && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
-                            && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
-                            let qlotReq = this.domain.skipMaster.qualLotsReq;
+                            && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T") {
+                            let qlotReq = (this.domain.skipMaster.qualLotsReq ? this.domain.skipMaster.qualLotsReq : 0);
                             let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
                             let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
                             let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);

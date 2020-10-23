@@ -1,4 +1,4 @@
-// LINT_TAG 433664E08076956B5D5FEEEA9C269EB7B96A1A63CC0979A205529A5711F6146B
+// LINT_TAG 7E614DCDCFE1DF43DB089A9CD47DF3F030ED7C38607ABE2D29B905D666BB0041
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10236,9 +10236,10 @@ class ShopFloorExecutionController extends ComponentController {
 
     calculateTransaction(forIssuedQuantity) {
         let serialNumbers = this.getSelectedUlSerialNumbers();
-        this.transactMaterialPartQuantity =
-            serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
-                Math.floor(this.transactMaterialModalTransactionQuantity / serialNumbers.length);
+        //updating if user wants to transact decimals on serials let them. 41719
+        this.transactMaterialPartQuantity = this.transactMaterialModalTransactionQuantity;
+        // serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
+        //     Math.floor(this.transactMaterialModalTransactionQuantity / serialNumbers.length);
         for (let row of getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()) {
             this.actuallyCalculateTransaction(row, forIssuedQuantity);
         }
@@ -10297,6 +10298,14 @@ class ShopFloorExecutionController extends ComponentController {
                     lowerLevelToUpdate = angular.copy(lowerRecord);
                     lowerLevelToUpdate.issuedQuantity = 0;
                     lowerLevelToUpdate.isInserted = true;
+                    lowerLevelToUpdate.inventoryItemNumber = "";
+                    lowerLevelToUpdate.shelfLifeExpiration = null;
+                    lowerLevelToUpdate.lotCode = "";
+                    lowerLevelToUpdate.dateCode = "";
+                    lowerLevelToUpdate.heatCode = "";
+                    lowerLevelToUpdate.traceCode = "";
+                    lowerLevelToUpdate.shelfLifeWipExpiration = null;
+                    lowerLevelToUpdate.container = "";
                     this.tcLowerLevelList.push(lowerLevelToUpdate);
                 }
                 this.updateLowerRecordTransactionRelatedField(lowerLevelToUpdate, true);
@@ -10305,6 +10314,14 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.lotCode = null;
                 newRecord.llSerialNumber = null;
                 newRecord.issuedQuantity = null;
+                newRecord.inventoryItemNumber = "";
+                newRecord.shelfLifeExpiration = null;
+                newRecord.lotCode = "";
+                newRecord.dateCode = "";
+                newRecord.heatCode = "";
+                newRecord.traceCode = "";
+                newRecord.shelfLifeWipExpiration = null;
+                newRecord.container = "";
                 deleteBlankRowIfExists();
                 this.tcLowerLevelList.push(newRecord);
             } else {
@@ -10323,6 +10340,8 @@ class ShopFloorExecutionController extends ComponentController {
                 this.clickApplyChanges();
                 this.createTransactOutBoundRecord(lowerRecord);
             }
+            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+            dataGrid.selectRows(lowerRecord, false);
         }
     }
 
