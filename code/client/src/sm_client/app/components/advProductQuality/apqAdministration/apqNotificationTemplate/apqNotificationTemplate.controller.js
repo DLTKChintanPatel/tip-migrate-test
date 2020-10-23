@@ -1,5 +1,7 @@
-// LINT_TAG 3B0901862202A59C7A3992B5682CEFD8D482A3958D834D7758AECD1A4FCC278B
+// LINT_TAG 702CC0C1B0C8B69CFD591FA8ED8D01F16E2E125766C493A8B9E6B57ECE7D3BB4
 'use strict';
+
+import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 
 class ApqNotificationTemplateController extends ComponentController {
@@ -14,6 +16,22 @@ class ApqNotificationTemplateController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
         this.moduleType = 'APQ';
+        super.activate();
+        let self = this;
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "apqList tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
     }
 }
 export default ApqNotificationTemplateController;

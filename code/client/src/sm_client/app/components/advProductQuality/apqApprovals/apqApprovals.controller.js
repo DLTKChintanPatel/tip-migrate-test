@@ -1,4 +1,4 @@
-// LINT_TAG 11D0419FD3E0ACD5D17A48993C7BB97D8E174FA6E7504DA8E90D44E1A6C2879D
+// LINT_TAG 77A61AE7A3010922A7B028FE6EE84523758A0A50E612CFDBB116256921E67CF9
 'use strict';
 
 import $log from 'hlog';
@@ -15,6 +15,21 @@ class ApqApprovalsController extends AdvProductQualityController {
         this.apqApprovalsGridContainer = this.enums.APQ_APPROVALS_GRID_CONTAINER;
         this.apqApprovalsGridGenericName = this.enums.APQ_APPROVALS_GRID_GENERIC_NAME;
         let self = this;
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "apqList tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
+
         this.activate();
 
         this.scope.$on(this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
