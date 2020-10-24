@@ -1,4 +1,4 @@
-// LINT_TAG 5C1FFB243A25D85ECE63B303ED219617870E1D0433B8A06C75D6D1134339FBD5
+// LINT_TAG 200C95B0596478D803021957A8A52764E5A25F01771CA76D5A445BE523B3DC41
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -458,15 +458,15 @@ public class OperationDAO extends BaseDAO {
             cr.add(Restrictions.eq("appliesToTc", request.getAppliesToTc()));
         }
 
-        if(!StringHelper.isNullorEmpty(request.getAppliesToMfgPlan())){
-            cr.add(Restrictions.eq("appliesToMfgPlan", request.getAppliesToMfgPlan()));
+        if(!StringHelper.isNullorEmpty(request.getAppliesToMfg())){
+            cr.add(Restrictions.eq("appliesToMfg", request.getAppliesToMfg()));
         }
 
         List<GOperationExt> operationExts = cr.list();
         List<GOperation> filteredOperations = new ArrayList<>();
 
         for(GOperation operation : operations) {
-            if(StringHelper.isNullorEmpty(request.getAppliesToTc()) && StringHelper.isNullorEmpty(request.getAppliesToMfgPlan())) {
+            if(StringHelper.isNullorEmpty(request.getAppliesToTc()) && StringHelper.isNullorEmpty(request.getAppliesToMfg())) {
                 filteredOperations.add(operation);
             }
             for(GOperationExt operationExt : operationExts) {
@@ -474,7 +474,7 @@ public class OperationDAO extends BaseDAO {
                         operation.getGOperationPk() == operationExt.getGOperationPk() &&
                         operation.getRevision() == operationExt.getRevision()) {
                     copyProperties(operationExt, operation);
-                    if(!StringHelper.isNullorEmpty(request.getAppliesToTc()) || !StringHelper.isNullorEmpty(request.getAppliesToMfgPlan())) {
+                    if(!StringHelper.isNullorEmpty(request.getAppliesToTc()) || !StringHelper.isNullorEmpty(request.getAppliesToMfg())) {
                         filteredOperations.add(operation);
                     }
                 }
@@ -1000,8 +1000,8 @@ public class OperationDAO extends BaseDAO {
                 extensionProperties.setAppliesToTc("F");
             }
 
-            if (StringHelper.isNullorEmpty(extensionProperties.getAppliesToMfgPlan())) {
-                extensionProperties.setAppliesToMfgPlan("T");
+            if (StringHelper.isNullorEmpty(extensionProperties.getAppliesToMfg())) {
+                extensionProperties.setAppliesToMfg("T");
             }
 
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
@@ -1426,8 +1426,8 @@ public class OperationDAO extends BaseDAO {
                 if(isNull(ext.getAppliesToTc())) {
                     ext.setAppliesToTc("T");
                 }
-                if(isNull(ext.getAppliesToMfgPlan())) {
-                    ext.setAppliesToMfgPlan("T");
+                if(isNull(ext.getAppliesToMfg())) {
+                    ext.setAppliesToMfg("T");
                 }
                 session.saveOrUpdate(gOp);
                 

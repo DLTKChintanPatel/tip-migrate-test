@@ -1725,6 +1725,7 @@ public class ReceivingInspectionService {
 
         RiMaster riMaster = getRiMaster(session, newRiRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), use);
         if(riMaster != null) {
+            applySkipLotTemplateUpdatesIntoRiMaster(session, riMaster, newRiRecord.getPartGroup(), businessUnit, false);
             response.setRiMaster(riMaster);
             return response;
         }
@@ -1758,7 +1759,7 @@ public class ReceivingInspectionService {
             setMasterKeyRequest(newRiRecord, keyRel, riSetup.getIgnorePartRev(), busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), rimastRequest);
 
             riMaster = new RiMaster();
-            riMaster.setAllowSkipLotTmpl("F");
+            riMaster.setAllowSkipLotTmpl("T");
             riMaster.setForceFOnNextR("F");
             riMaster.setRStatus("A");
             riMaster.setPartNumber(rimastRequest.getPartNumber());
@@ -1813,6 +1814,37 @@ public class ReceivingInspectionService {
         RiMaster riMaster = riMasterDAO.getRiMaster(session, rimastRequest);
 
         return riMaster;
+    }
+
+    private void applySkipLotTemplateUpdatesIntoRiMaster(Session session, RiMaster riMaster, String partGroup, String businessUnit, boolean isFromInterface) throws Exception {
+        if(!StringHelper.isNullorEmpty(partGroup) && "T".equals(riMaster.getAllowSkipLotTmpl())) {
+            RiSkipLotTmpl template = null;
+            if(session == null) {
+                template = riSkipLotTmplDAO.getRiSkipLotTmpl(businessUnit, partGroup);
+            } else {
+                template = riSkipLotTmplDAO.getRiSkipLotTmpl(session, businessUnit, partGroup);
+            }
+            //If template available then check for any change
+            if(template != null) {
+                if(((template.getQualLotsReq() == null || template.getQualLotsReq().equals(0)) && (riMaster.getQualLotsReq() == null || riMaster.getQualLotsReq().equals(0))) &&
+                        ((template.getOverrideDays() == null || template.getOverrideDays().equals(0)) && (riMaster.getOverrideDays() == null || riMaster.getOverrideDays().equals(0))) &&
+                        ((template.getSkipFrequency() == null || template.getSkipFrequency().equals(0)) && (riMaster.getSkipFrequency() == null || riMaster.getSkipFrequency().equals(0)))
+                ) {
+                    //Don't do anything
+                    //Handling a case here when template has null and RI Master has 0 or vice-versa (do not consider it as an update)
+                } else if(!Objects.equals(template.getQualLotsReq(), riMaster.getQualLotsReq()) || !Objects.equals(template.getSkipFrequency(), riMaster.getSkipFrequency()) || !Objects.equals(template.getOverrideDays(), riMaster.getOverrideDays())) {
+                    //If template is changed than apply updates from Skiplot templates to RI Master relation
+                    riMaster.setSkipFrequency(template.getSkipFrequency());
+                    riMaster.setOverrideDays(template.getOverrideDays());
+                    riMaster.setQualLotsReq(template.getQualLotsReq());
+                    if(session == null) {
+                        riMasterDAO.saveRiMaster(riMaster, isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
+                    } else {
+                        riMasterDAO.saveRiMaster(session, riMaster, isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
+                    }
+                }
+            }
+        }
     }
 
     private String getVendorMrpErrorMessage(RiSetup riSetup) {
@@ -6058,19 +6090,11 @@ public class ReceivingInspectionService {
             }
 
             //  confirm we can skip
-            if(riMaster.getQualLotsReq() == null || riMaster.getQualLotsReq() <= 0) {
-                response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
-                return response;
-            }
-
-            if(riMaster.getQualLotsCompl() == null || riMaster.getQualLotsCompl() < riMaster.getQualLotsReq()) {
-                response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
-                return response;
-            }
-
+            Long qualLotsReq = (riMaster.getQualLotsReq() != null ? riMaster.getQualLotsReq() : 0);
+            Long qualLotsCompl = (riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0);
             Long lotsSkipped = (riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0);
             Long skipLots = (riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0);
-            if(lotsSkipped >= skipLots) {
+            if(qualLotsCompl < qualLotsReq || lotsSkipped >= skipLots) {
                 response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
                 return response;
             }
@@ -8462,23 +8486,8 @@ public class ReceivingInspectionService {
             }
         }
         if (riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster != null && "T".equals(riMaster.getUseAsSkipLot()) && riMaster.getQualLotsReq() != null && riMaster.getQualLotsReq() > -1) {
-            if(!newRiMaster) {
-                RiSkipLotTmpl template = riSkipLotTmplDAO.getRiSkipLotTmpl(riRecord.getBusinessUnit(), riRecord.getPartGroup());
-                if(template != null) {
-                    if(((template.getQualLotsReq() == null || template.getQualLotsReq().equals(0)) && (riMaster.getQualLotsReq() == null || riMaster.getQualLotsReq().equals(0))) &&
-                    ((template.getOverrideDays() == null || template.getOverrideDays().equals(0)) && (riMaster.getOverrideDays() == null || riMaster.getOverrideDays().equals(0))) &&
-                    ((template.getSkipFrequency() == null || template.getSkipFrequency().equals(0)) && (riMaster.getSkipFrequency() == null || riMaster.getSkipFrequency().equals(0)))
-                    ) {
-                        //Don't do anything
-                        //Handling a case here when template has null and RI Master has 0 or vice-versa (do not consider it as an update)
-                    } else if(!Objects.equals(template.getQualLotsReq(), riMaster.getQualLotsReq()) || !Objects.equals(template.getSkipFrequency(), riMaster.getSkipFrequency()) || !Objects.equals(template.getOverrideDays(), riMaster.getOverrideDays())) {
-                        //If template is changed than apply updates from Skiplot templates to RI Master relation
-                        riMaster.setSkipFrequency(template.getSkipFrequency());
-                        riMaster.setOverrideDays(template.getOverrideDays());
-                        riMaster.setQualLotsReq(template.getQualLotsReq());
-                        riMasterDAO.saveRiMaster(riMaster, isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
-                    }
-                }
+            if(!newRiMaster && !StringHelper.isNullorEmpty(riRecord.getPartGroup()) && "T".equals(riMaster.getAllowSkipLotTmpl())) {
+                applySkipLotTemplateUpdatesIntoRiMaster(null, riMaster, riRecord.getPartGroup(), riRecord.getBusinessUnit(), isFromInterface);
             }
             Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
             Long lotsSkipped = riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0;

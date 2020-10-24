@@ -1,4 +1,4 @@
-// LINT_TAG FF99A95B436603D9FF1BD545B21F23347F8E017E614D57BCED98136A7D10231E
+// LINT_TAG 6044A4C7A701A9E897A6AD58AE6446AA443DAC950EBE7FC4C98BEE5E8F630195
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -264,20 +264,10 @@ public class QIFService {
                                                                     if ( childNodeData.getElementsByTagName("MinValue").getLength() > 0 &&
                                                                             childNodeData.getElementsByTagName("MinValue").item(0).getTextContent() != null ) {
                                                                         qifCriteriaDataDTO.setNegativeTolerance(childNodeData.getElementsByTagName("MinValue").item(0).getTextContent());
-                                                                        if (qifCriteriaDataDTO.getCritDesc() == null) {
-                                                                            qifCriteriaDataDTO.setCritDesc(childNodeData.getElementsByTagName("MinValue").item(0).getTextContent());
-                                                                        }
                                                                     }
                                                                     if ( childNodeData.getElementsByTagName("MaxValue").getLength() > 0 &&
                                                                             childNodeData.getElementsByTagName("MaxValue").item(0).getTextContent() != null ) {
                                                                         qifCriteriaDataDTO.setPositiveTolerance(childNodeData.getElementsByTagName("MaxValue").item(0).getTextContent());
-                                                                        if (qifCriteriaDataDTO.getCritDesc() == null) {
-                                                                            qifCriteriaDataDTO.setCritDesc(childNodeData.getElementsByTagName("MaxValue").item(0).getTextContent());
-                                                                        } else {
-                                                                            if (!"Note".equals(qifCriteriaDataDTO.getCritDesc())) {
-                                                                                qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getCritDesc().concat(" ").concat(childNodeData.getElementsByTagName("MaxValue").item(0).getTextContent()));
-                                                                            }
-                                                                        }
                                                                     }
                                                                 }                            
                                                             }
@@ -334,6 +324,23 @@ public class QIFService {
 
                         if ( isNullorEmpty(qifCriteriaDataDTO.getToleranceType()) ){
                             qifCriteriaDataDTO.setToleranceType("T");
+                        }
+
+                        if ( isNullorEmpty(qifCriteriaDataDTO.getCritDesc())) {
+                            if ( !isNullorEmpty(qifCriteriaDataDTO.getTarget()) && (new BigDecimal(qifCriteriaDataDTO.getTarget()).compareTo(BigDecimal.ZERO) > 0) ) {
+                                qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getTarget());
+                            } else {
+                                if ( !isNullorEmpty(qifCriteriaDataDTO.getNegativeTolerance()) ) {
+                                    qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getNegativeTolerance());
+                                }
+                                if ( !isNullorEmpty(qifCriteriaDataDTO.getPositiveTolerance()) ) {
+                                    if ( isNullorEmpty(qifCriteriaDataDTO.getCritDesc()) ) {
+                                        qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getPositiveTolerance());
+                                    } else {
+                                        qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getCritDesc().concat(" ").concat(qifCriteriaDataDTO.getPositiveTolerance()));
+                                    }
+                                }
+                            }
                         }
 
                         qifCriteriaDataDTOList.add(qifCriteriaDataDTO);
