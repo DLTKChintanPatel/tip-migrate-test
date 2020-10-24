@@ -1121,7 +1121,7 @@ public class CorrectiveActionReportService {
 
             // Section 4 - "Preventive action section description section"
             sect = new ProcessRepSectDTO();
-            letter.setSectContent3(sect);
+            letter.setSectContent4(sect);
             letterContent = new ArrayList<>();
 
 //            if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
