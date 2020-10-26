@@ -1,4 +1,4 @@
-// LINT_TAG C0EA5A3984FE0654A6D61FCD8E36592EA7E553BB7512116C2858E016CDE9CC5
+// LINT_TAG B7E85CED2913139188B38DD4677B07FFF708C69EC50516858CDB5D0D1BEB7B53
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2046,7 +2046,7 @@ class NonconformanceController extends ComponentController {
                     this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
                     this.setHeaderInfo( this.domain.getNcData().ncRecord, this );
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
-                    let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };
+                    let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     //let stateToGo = 'app.nonconformance.ncidentification';
                     let stateToGo = 'app.nonconformance.ncdisposition';
                     this.$state.go(stateToGo, params, { "reload": stateToGo });
