@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
   duplicate_column EXCEPTION;
   PRAGMA EXCEPTION_INIT(duplicate_column, -957);
 BEGIN
@@ -30,21 +32,22 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
+      
       BEGIN
-        EXECUTE IMMEDIATE 'ALTER TABLE G_OPERATION_EXT RENAME COLUMN APPLIES_TO_MFG_PLAN TO APPLIES_TO_MFG';
+        EXECUTE IMMEDIATE 'ALTER TABLE G_OPERATION_EXT DROP COLUMN APPLIES_TO_MFG_PLAN';
       EXCEPTION
         WHEN column_not_exists THEN
-          NULL;
-        WHEN duplicate_column THEN
-          NULL;
+          dbms_output.put_line('skipped drop column not exists');
       END;
-      
-      EXECUTE IMMEDIATE 'ALTER TABLE G_OPERATION_EXT MODIFY APPLIES_TO_MFG VARCHAR2(1 CHAR) DEFAULT ''T'' NOT NULL';
-        
-      UPDATE G_OPERATION_EXT SET APPLIES_TO_MFG = 'T';
 
-
+      BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE G_OPERATION_EXT ADD APPLIES_TO_MFG VARCHAR2(1 CHAR) DEFAULT ''T'' NOT NULL';
+      EXCEPTION
+        WHEN column_exists THEN
+          dbms_output.put_line('skipped add column exists');
+        WHEN duplicate_column THEN
+          dbms_output.put_line('skipped add duplicate column');
+      END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
