@@ -1,4 +1,4 @@
-// LINT_TAG B62B53ECBC7985F8C8F9F3C7E2360B2760293043A0BD3167C441314AAFF3DEAC
+// LINT_TAG A1BA038F150A2D71B06CF254F2A4983CF10AB6AEB2F91A040AD30FA309CCBC74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -430,7 +430,7 @@ public class TCMInventoryMasterService {
         }
     }
     
-    public void performRiRelatedUpdates(TCMInventorySaveOrUpdateResponseDTO response, TcmInventory tcmInventory) throws Exception, Throwable{
+    public void performRiRelatedUpdates(TCMInventorySaveOrUpdateResponseDTO response, TcmInventory tcmInventory, boolean isNew) throws Exception, Throwable{
         if(!StringHelper.isNullorEmpty(tcmInventory.getReceiverNumber())){
 //            List<String> buList = businessUnitService.getBusinessUnitList(tcmInventory.getBusinessUnit());
             RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(tcmInventory.getReceiverNumber(), tcmInventory.getBusinessUnit(), "A");
@@ -442,7 +442,10 @@ public class TCMInventoryMasterService {
                 else{
                      RiTransact rTrans = riTransactDAO.getRiTransactRec(riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber());
                      if(isNull(rTrans)){
-                         this.insertRiTransactRecord(tcmInventory, riRecord);
+                         //42184 TCM: Edits to Receiver Associated Inventory Master Records Insert New Rows on Receiver. Should only happen on Insert of a new IM
+                         if(isNew) {
+                             this.insertRiTransactRecord(tcmInventory, riRecord);
+                         }
                      }
                      else{
                          int res = rTrans.getQtySn().compareTo(BigDecimal.ONE);

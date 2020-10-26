@@ -89,7 +89,7 @@ public class TCMInventoryMasterController {
                 response = tcmInventoryMasterService.saveOrUpdateInventory(req);
                 
                 if(response.getInventory() != null && StringUtils.isNotEmpty(response.getInventory().getReceiverNumber()) ) {
-                    tcmInventoryMasterService.performRiRelatedUpdates(response, response.getInventory());
+                    tcmInventoryMasterService.performRiRelatedUpdates(response, response.getInventory(), req.isIsNew());
                 }
             }
         } catch (Throwable e) {
