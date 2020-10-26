@@ -1,4 +1,4 @@
-// LINT_TAG 5D987AB19938CE3A1212A01549EAFCD731ECA280150E3055C8A1F19D1EFE909D
+// LINT_TAG 70F33F4F190EE47E9F6708B740BEF6A0D157E1A6172B9044ACDEDE021931C7DB
 'use strict';
 
 class RITraceabilityService {
@@ -72,6 +72,15 @@ class RITraceabilityService {
                 "dataField":    "traceCode",
                 "caption":      lang.TRACE_CODE,
                 "allowEditing": false
+            },
+            {
+                "alignment":     "center",
+                "dataField":     "inventoryItemNumber",
+                "caption":       lang.INVENTORY_ITEM_NUMBER,
+                "allowEditing":  true,
+                "customizeText": function (cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",

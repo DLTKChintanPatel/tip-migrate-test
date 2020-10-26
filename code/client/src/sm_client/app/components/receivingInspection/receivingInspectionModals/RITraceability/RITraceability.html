@@ -54,6 +54,15 @@
                                         ng-model="vm.shelfLifeExpire" />
                                 </div>
                             </div>
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input id="tShelfExpireDate" type="date" ng-disabled="vm.inventoryItemNumber || vm.isViewOnly" class="form-control input-sm uppercase"
+                                        ng-model="vm.shelfLifeExpire" />
+                                </div>
+                            </div>
                             <div class="row" ng-if="!vm.isSerialized()">
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].MANUFACTURER}}</label>
