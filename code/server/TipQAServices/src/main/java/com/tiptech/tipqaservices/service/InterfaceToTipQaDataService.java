@@ -6318,7 +6318,7 @@ public class InterfaceToTipQaDataService {
                             isNull(riRecord.getQtyMrb()) ? BigDecimal.ZERO : riRecord.getQtyMrb()).subtract(
                             isNull(riRecord.getQtyDestroyed()) ? BigDecimal.ZERO : riRecord.getQtyDestroyed());
 
-                    if (BigDecimal.ZERO.compareTo(qtyOpen) > 0) {
+                if (qtyOpen == null || (BigDecimal.ZERO.compareTo(qtyOpen) > 0)) {
                         qtyOpen = BigDecimal.ZERO;
                     }
 
