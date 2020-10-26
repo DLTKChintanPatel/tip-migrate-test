@@ -175,7 +175,7 @@ public class LoginController {
 
             if (addTipInfoToAuth) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", response.getIsSupplier(), response.getModuleId(), grantedAuths);     
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
                 authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 setSessionTimeout(response, request);
@@ -213,7 +213,7 @@ public class LoginController {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
                 //We do not need to worry about password because user is already authenticated by third party
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), grantedAuths);     
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
@@ -257,7 +257,7 @@ public class LoginController {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
                 //We do not need to worry about password because user is already authenticated by third party
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), grantedAuths);     
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
@@ -337,7 +337,7 @@ public class LoginController {
 
             if (addTipInfoToAuth) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", response.getIsSupplier(), response.getModuleId(), grantedAuths);     
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
                 authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 setSessionTimeout(response, request);
@@ -376,7 +376,7 @@ public class LoginController {
                 grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
 //                final UserDetails principal = new User(username, password, grantedAuths);
 //                final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", response.getIsSupplier(), response.getModuleId(), grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
@@ -416,7 +416,7 @@ public class LoginController {
             if (Objects.nonNull(response) && response.isIsAuthenticated()) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", response.getIsSupplier(), response.getModuleId(), grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);

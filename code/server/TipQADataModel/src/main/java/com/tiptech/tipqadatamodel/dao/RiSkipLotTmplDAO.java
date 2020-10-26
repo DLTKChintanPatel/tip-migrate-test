@@ -17,7 +17,10 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -25,6 +28,15 @@ import org.springframework.stereotype.Repository;
  */
 @Repository(value = "RiSkipLotTmplDAO")
 public class RiSkipLotTmplDAO {
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Transactional
+    public RiSkipLotTmpl getRiSkipLotTmpl(String businessUnit, String partGroup) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiSkipLotTmpl(session, businessUnit, partGroup);
+    }
     
     public RiSkipLotTmpl getRiSkipLotTmpl(Session session, String businessUnit, String partGroup) {
         CriteriaBuilder builder = session.getCriteriaBuilder();

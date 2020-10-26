@@ -24,7 +24,8 @@ public class StaleAuditRecordsCleanUpUtility {
         identifyStaleLoginRecordsAndPerformCleanup();
     }
 
-    @Scheduled(fixedDelay = 86400000)
+//    @Scheduled(fixedDelay = 86400000)
+    @Scheduled(fixedDelay = 21600000)
     public void onSchedule() {
         identifyStaleLoginRecordsAndPerformCleanup();
     }
