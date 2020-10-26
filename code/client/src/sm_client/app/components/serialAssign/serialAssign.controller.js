@@ -1,4 +1,4 @@
-// LINT_TAG A58067D16EA6C3F0AE6C6F4CE208269D579E96C4B2B0040A7FA7481A1F177FFA
+// LINT_TAG 6445E7774D66398C0896BC033EDE8F4C26FC8D21B636C54EDED6AF1D5D8F9317
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1690,8 +1690,8 @@ class SerialAssignController extends ComponentController {
             "quantity":       0, // let the serial range function determine the Qty being added
             "businessUnit":   this.userData.businessUnit,
             "moduleType":     "G",
-            "checkDupPnSn":   "P",
-            "snUniqueOrSnPn": this.itemMaster.serialNumberUniqueness,
+            "checkDupPnSn":   this.itemMaster.serialNumberUniqueness,
+            "snUniqueOrSnPn": this.snSetup.snUniqueOrSnPn,
             "partNumber":     this.workOrderData.partNumber
         };
 
