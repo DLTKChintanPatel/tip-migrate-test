@@ -138,7 +138,7 @@ class TmClassSchedulingController extends ComponentController {
             if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
                 for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
                     let row = record.tmSchedulingDTO[i];
-                    if (!row.testScore) {
+                    if (!row.testScore && row.attendance != 'A') {
                         let warningMessage = this.vari[0].TEST_SCORE_REQUIRED_PER_MEMBER;
                         msgList.push(warningMessage);
                         break;
