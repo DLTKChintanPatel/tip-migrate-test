@@ -279,6 +279,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
@@ -326,6 +327,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.StringJoiner;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -334,6 +336,7 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyName
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.nullSafeTrim;
 import static java.util.Objects.isNull;
+import static java.util.stream.Collectors.toMap;
 
 
 /**
@@ -6038,34 +6041,37 @@ public class InterfaceToTipQaDataService {
             }
             BigDecimal lotQty = (BigDecimal) queryResult[1];
             BigDecimal srReceiverPk = (BigDecimal) queryResult[10];
-            SrReceiver srReceiver = srReceiverDAO.getSrReceiverByPk(srReceiverPk.longValue());
-            BigDecimal lotToAdd = stgReceiver.getLotQty();
-            srReceiver.setLotQty(lotQty == null ? null : lotQty.add(lotToAdd));
-            if (BigDecimal.ZERO.compareTo(srReceiver.getLotQty()) == 0) {
-                srReceiver.setRStatus("I");
-            } else {
-                srReceiver.setRStatus(rStatus);
-            }
-            Boolean saveResult = true;
-            try {
-                stgReceiverDAO.updateOrSaveObject(srReceiver);
-            } catch (Exception e) {
-                saveResult = false;
-                logger.error(e);
-            }
-            if (saveResult) {
-                BigDecimal riRecordPk = (BigDecimal) queryResult[19];
-                BigDecimal riLotQty = (BigDecimal) queryResult[23];
-                RiRecord riRecord = riRecordDAO.getRiRecordByPk(riRecordPk.longValue());
-                lotToAdd = stgReceiver.getLotQty();
-                if (lotToAdd == null) {
-                    lotToAdd = BigDecimal.ZERO;
+            BigDecimal riRecordPk = (BigDecimal) queryResult[19];
+            BigDecimal riLotQty = (BigDecimal) queryResult[23];
+            RiRecord riRecord = riRecordDAO.getRiRecordByPk(riRecordPk.longValue());
+            if(riRecord != null && "W".equals(riRecord.getInspStatus())) {
+                SrReceiver srReceiver = srReceiverDAO.getSrReceiverByPk(srReceiverPk.longValue());
+                BigDecimal lotToAdd = stgReceiver.getLotQty();
+                srReceiver.setLotQty(lotQty == null ? null : lotQty.add(lotToAdd));
+                if (BigDecimal.ZERO.compareTo(srReceiver.getLotQty()) == 0) {
+                    srReceiver.setRStatus("I");
+                } else {
+                    srReceiver.setRStatus(rStatus);
                 }
-                riRecord.setLotQty(riLotQty == null ? null : riLotQty.add(lotToAdd));
-                riRecord.setQtyOpen(riRecord.getLotQty());
-                receivingDAO.saveRiRecord(riRecord);
+                Boolean saveResult = true;
+                try {
+                    stgReceiverDAO.updateOrSaveObject(srReceiver);
+                } catch (Exception e) {
+                    saveResult = false;
+                    logger.error(e);
+                }
+                if (saveResult) {
+
+                    lotToAdd = stgReceiver.getLotQty();
+                    if (lotToAdd == null) {
+                        lotToAdd = BigDecimal.ZERO;
+                    }
+                    riRecord.setLotQty(riLotQty == null ? null : riLotQty.add(lotToAdd));
+                    riRecord.setQtyOpen(riRecord.getLotQty());
+                    receivingDAO.saveRiRecord(riRecord);
+                }
+                tx.commit();
             }
-            tx.commit();
         } catch (Exception e) {
             logger.error(e);
             if (tx != null) {
@@ -6083,6 +6089,10 @@ public class InterfaceToTipQaDataService {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         try {
+            List<RiRecord> riRecords = riRecordDAO.getListByHostOrderNumber(stgReceiver.getParentTransactionId(),
+                    businessUnit, stgReceiver.getHostOrganization());
+            Map<String, RiRecord> riRecordsByReceiverNum = riRecords.stream().collect(toMap(RiRecord::getReceiverNum, Function.identity()));
+
             List<SrReceiver> srReceivers = srReceiverDAO.getSrReceiverByHostOrderNumber(
                     stgReceiver.getParentTransactionId(), businessUnit);
             if (srReceivers.isEmpty()) {
@@ -6095,41 +6105,49 @@ public class InterfaceToTipQaDataService {
             }
 
             for (SrReceiver srReceiver : srReceivers) {
-                if (!isNull(srReceiver.getLotQty()) && srReceiver.getLotQty().compareTo(stgReceiver.getLotQty()) != 0) {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            "TRANSFER request sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " + "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ", " + "partial quantity transfers are unsupported functionality",
-                            logs);
+                if(riRecordsByReceiverNum.get(srReceiver.getReceiverNum()) == null || (riRecordsByReceiverNum.get(srReceiver.getReceiverNum()) != null && "W".equals(riRecordsByReceiverNum.get(srReceiver.getReceiverNum()).getInspStatus()))) {
+                    if (!isNull(srReceiver.getLotQty()) && srReceiver.getLotQty().compareTo(stgReceiver.getLotQty()) != 0) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "TRANSFER request sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " + "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ", " + "partial quantity transfers are unsupported functionality",
+                                logs);
+                    }
+                    srReceiver.setHostOrderNumber(stgReceiver.getHostOrderNumber());
+                    session.update(srReceiver);
                 }
-                srReceiver.setHostOrderNumber(stgReceiver.getHostOrderNumber());
-                session.update(srReceiver);
             }
 
-            List<RiRecord> riRecords = riRecordDAO.getListByHostOrderNumber(stgReceiver.getParentTransactionId(),
-                    businessUnit, stgReceiver.getHostOrganization());
             for (RiRecord riRecord : riRecords) {
-                riRecord.setHostOrderNumber(stgReceiver.getHostOrderNumber());
-                session.update(riRecord);
+                if(riRecordsByReceiverNum.get(riRecord.getReceiverNum()) == null || (riRecordsByReceiverNum.get(riRecord.getReceiverNum()) != null && "W".equals(riRecordsByReceiverNum.get(riRecord.getReceiverNum()).getInspStatus()))) {
+                    riRecord.setHostOrderNumber(stgReceiver.getHostOrderNumber());
+                    session.update(riRecord);
+                }
             }
 
             List<GHostTrans> gHostTransList = stgReceiverDAO.getGHostTransList(stgReceiver.getParentTransactionId(),
                     businessUnit, stgReceiver.getHostOrganization(), "RI");
             for (GHostTrans gHostTrans : gHostTransList) {
-                gHostTrans.setHostOrderNumber(stgReceiver.getHostOrderNumber());
-                session.update(gHostTrans);
+                if(riRecordsByReceiverNum.get(gHostTrans.getQaOrderNumber()) == null || (riRecordsByReceiverNum.get(gHostTrans.getQaOrderNumber()) != null && "W".equals(riRecordsByReceiverNum.get(gHostTrans.getQaOrderNumber()).getInspStatus()))) {
+                    gHostTrans.setHostOrderNumber(stgReceiver.getHostOrderNumber());
+                    session.update(gHostTrans);
+                }
             }
             gHostTransList = stgReceiverDAO.getGHostTransList(stgReceiver.getParentTransactionId(), businessUnit,
                     stgReceiver.getHostOrganization(), "LRI");
 
             for (GHostTrans gHostTrans : gHostTransList) {
-                gHostTrans.setHostOrderNumber(stgReceiver.getHostOrderNumber());
-                session.delete(gHostTrans);
+                if(riRecordsByReceiverNum.get(gHostTrans.getQaOrderNumber()) == null || (riRecordsByReceiverNum.get(gHostTrans.getQaOrderNumber()) != null && "W".equals(riRecordsByReceiverNum.get(gHostTrans.getQaOrderNumber()).getInspStatus()))) {
+                    gHostTrans.setHostOrderNumber(stgReceiver.getHostOrderNumber());
+                    session.delete(gHostTrans);
+                }
             }
 
             List<GHostTransDisp> gHostTransDispList = stgReceiverDAO.getGHostTransDispList(
                     stgReceiver.getParentTransactionId(), businessUnit);
             for (GHostTransDisp gHostTransDisp : gHostTransDispList) {
-                gHostTransDisp.setHostOrderNumber(stgReceiver.getHostOrderNumber());
-                session.update(gHostTransDisp);
+                if(riRecordsByReceiverNum.get(gHostTransDisp.getQaOrderNumber()) == null || (riRecordsByReceiverNum.get(gHostTransDisp.getQaOrderNumber()) != null && "W".equals(riRecordsByReceiverNum.get(gHostTransDisp.getQaOrderNumber()).getInspStatus()))) {
+                    gHostTransDisp.setHostOrderNumber(stgReceiver.getHostOrderNumber());
+                    session.update(gHostTransDisp);
+                }
             }
 
             List<GHostTransDeliver> gHostTransDeliverList = stgReceiverDAO.getHostTransDeliverList(
@@ -6171,23 +6189,28 @@ public class InterfaceToTipQaDataService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "RETURN sent for "+ logTrace +" adjusting QTY_RETURNED by "+ stgReceiver.getLotQty(),
                     logs);
-            BigDecimal logQty = stgReceiver.getLotQty();
-            if(logQty != null) {
-                BigDecimal qtyReturned = riPoDistributions.getQtyReturned();
-                BigDecimal newValue = qtyReturned == null ? logQty : qtyReturned.add(logQty);
-                riPoDistributions.setQtyReturned(newValue);
-            }
 
-            try {
-                riPoDistributionsDAO.savePoDistribution(riPoDistributions);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "RETURN sent for "+ logTrace +"  adjusted QTY_RETURNED by "+ stgReceiver.getLotQty(),
-                        logs);
-            } catch (Exception e) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                        "RETURN adjustment failed for "+ logTrace +" QTY_RETURNED by "+ stgReceiver.getLotQty(),
-                        logs);
-                throw e;
+            RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(riPoDistributions.getReceiverNum(), riPoDistributions.getBusinessUnit());
+
+            if(riRecord == null || (riRecord != null && "W".equals(riRecord.getInspStatus()))) {
+                BigDecimal logQty = stgReceiver.getLotQty();
+                if(logQty != null) {
+                    BigDecimal qtyReturned = riPoDistributions.getQtyReturned();
+                    BigDecimal newValue = qtyReturned == null ? logQty : qtyReturned.add(logQty);
+                    riPoDistributions.setQtyReturned(newValue);
+                }
+
+                try {
+                    riPoDistributionsDAO.savePoDistribution(riPoDistributions);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "RETURN sent for "+ logTrace +"  adjusted QTY_RETURNED by "+ stgReceiver.getLotQty(),
+                            logs);
+                } catch (Exception e) {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                            "RETURN adjustment failed for "+ logTrace +" QTY_RETURNED by "+ stgReceiver.getLotQty(),
+                            logs);
+                    throw e;
+                }
             }
         }
     }
@@ -6221,251 +6244,255 @@ public class InterfaceToTipQaDataService {
                     stgReceiver.getHostOrderNumber());
         }
 
-        if (isNull(riRecord)) {
-            riRecord = new RiRecord();
-            riRecord.setRStatus("A");
-            riRecord.setBusinessUnit(businessUnit);
-            newRecord = true;
-        } else if("D".equals(stgReceiver.getTransType())) {
-            riRecord.setRStatus("I");
-            receivingDAO.saveRiRecord(riRecord);
-        }
+        if(riRecord == null || (riRecord != null && "W".equals(riRecord.getInspStatus()))) {
 
-        if ("A".equals(riRecord.getRStatus())) {
-            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
-            List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(businessUnit);
-            businessUnits.add(gBusinessUnit.getParentBu());
-
-
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "The Receipt is " + (isCombined ? "combined" : "not combined") + " with" + " INSP_REQUIRED : " + stgReceiver.getInspRequired() + " PO_NUMBER : " + stgReceiver.getPoNumber() + " LINE_NUMBER : " + stgReceiver.getLineNumber() + " HOST_ORGANIZATION : " + stgReceiver.getHostOrganization() + " LOCATION : " + stgReceiver.getLocation() + " PART_NUMBER : " + stgReceiver.getPartNumber() + " PART_REVISION : " + stgReceiver.getPartRevision(),
-                    logs);
-            BigDecimal totalLot = riRecord.getLotQty();
-            String[] propertiesToSkip = {"hostOrderNumber", "lotQty", "qtyOpen", "partNumber", "factoryCode",
-            "commRefNum", "partBuyer", "unitOfMeasure"};
-            String currentReceiverNum = null;
-            if(!newRecord) {
-                currentReceiverNum = riRecord.getReceiverNum();
-            }
-
-            applyOverwriteSettings(logId, agentInfo, stgReceiver, riRecord, newRecord, new HashMap<>(),
-                    propertiesToSkip);
-
-            if (newRecord) {
-                riRecord.setFromHost("T");
-                riRecord.setInspStatus("W");
-                riRecord.setStepOrder(BigDecimal.ONE.longValue());
-                riRecord.setDateCreated(dateUtils.getDateTime());
-                riRecord.setRevision(1);
-                riRecord.setLotQty(stgReceiver.getLotQty());
-                riRecord.setQtyOpen(stgReceiver.getLotQty());
-                riRecord.setSerializedDateCd("F");
-                riRecord.setReinspect("F");
-                riRecord.setUsedInZ14Samp("F");
-                riRecord.setUsedInAutoSamp("F");
-                riRecord.setAutoReceiver("F");
-                riRecord.setIsKeyDataModified("F");
-                riRecord.setHasInspectorAttach("F");
-                riRecord.setIsLotSerial("T");
-                riRecord.setPurchDetailViewed("F");
-                riRecord.setPurchAttachmentGrp(0);
-                riRecord.setIsLotControlled("F");
-                riRecord.setIsSerialized("F");
-                riRecord.setUsedIn1916Samp("F");
-                riRecord.setSupplier(stgReceiver.getSupplier());
-                riRecord.setSiteCode(stgReceiver.getSiteCode());
-                riRecord.setManufacturer(stgReceiver.getManufacturer());
-                riRecord.setPartNumber(stgReceiver.getPartNumber());
-                riRecord.setPartRevision(stgReceiver.getPartRevision());
-
-            } else {
-                BigDecimal lotQty = stgReceiver.getLotQty();
-                if (isCombined && lotQty != null && (!riRecord.getHostOrderNumber().equals(stgReceiver.getHostOrderNumber()))) {
-                    totalLot = totalLot.add(lotQty);
-                }
-
-                riRecord.setLotQty(totalLot);
-                BigDecimal qtyOpen = isNull(totalLot) ? null : totalLot.subtract(
-                        isNull(riRecord.getQtyAccepted()) ? BigDecimal.ZERO : riRecord.getQtyAccepted()).subtract(
-                        isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected()).subtract(
-                        isNull(riRecord.getQtyScrap()) ? BigDecimal.ZERO : riRecord.getQtyScrap()).subtract(
-                        isNull(riRecord.getQtyMrb()) ? BigDecimal.ZERO : riRecord.getQtyMrb()).subtract(
-                        isNull(riRecord.getQtyDestroyed()) ? BigDecimal.ZERO : riRecord.getQtyDestroyed());
-
-                if (BigDecimal.ZERO.compareTo(qtyOpen) > 0) {
-                    qtyOpen = BigDecimal.ZERO;
-                }
-
-                riRecord.setQtyOpen(qtyOpen);
-//                riRecord.setRevision(riRecord.getRevision()+1);  // revision is  setting in save method
-            }
-
-            if("D".equals(stgReceiver.getTransType())) {
+            if (isNull(riRecord)) {
+                riRecord = new RiRecord();
+                riRecord.setRStatus("A");
+                riRecord.setBusinessUnit(businessUnit);
+                newRecord = true;
+            } else if ("D".equals(stgReceiver.getTransType())) {
                 riRecord.setRStatus("I");
+                receivingDAO.saveRiRecord(riRecord);
             }
 
-            if (isCombined) {
-                riRecord.setHostOrderNumber("MULTIPLE");
-                if(currentReceiverNum != null && currentReceiverNum.compareTo(riRecord.getReceiverNum()) > 0) {
-                    riRecord.setReceiverNum(currentReceiverNum);
-                }
-            } else {
-                riRecord.setHostOrderNumber(stgReceiver.getHostOrderNumber());
-            }
-            List<GItemMaster> itemMasterList = stgItemMasterDAO.getItemMasterListFromAllCBUByPn(businessUnits,
-                    stgReceiver.getPartNumber());
-            int itemMasterListSize = itemMasterList.size();
-            if (isNull(stgReceiver.getPartNumber()) && itemMasterListSize > 0) {
-                riRecord.setPartNumber(itemMasterList.get(0).getPartNumber());
-            } else {
-                riRecord.setPartNumber(stgReceiver.getPartNumber());
-            }
-            if (isNull(stgReceiver.getFactoryCode()) && itemMasterListSize > 0) {
-                riRecord.setFactoryCode(itemMasterList.get(0).getFactoryCode());
-            } else {
-                riRecord.setFactoryCode(stgReceiver.getFactoryCode());
-            }
-            if (isNull(stgReceiver.getCommRefNum()) && itemMasterListSize > 0) {
-                riRecord.setCommRefNum(itemMasterList.get(0).getCommRefNum());
-            } else {
-                riRecord.setCommRefNum(stgReceiver.getCommRefNum());
-            }
+            if ("A".equals(riRecord.getRStatus())) {
+                GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+                List<String> businessUnits = new ArrayList<>();
+                businessUnits.add(businessUnit);
+                businessUnits.add(gBusinessUnit.getParentBu());
 
-            if (isNull(stgReceiver.getPartBuyer()) && itemMasterListSize > 0) {
-                riRecord.setPartBuyer(itemMasterList.get(0).getPartBuyer());
-            } else {
-                riRecord.setPartBuyer(stgReceiver.getPartBuyer());
-            }
 
-            if (isNull(stgReceiver.getUnitOfMeasure()) && itemMasterListSize > 0) {
-                riRecord.setUnitOfMeasure(itemMasterList.get(0).getUnitOfMeasure());
-            } else {
-                riRecord.setUnitOfMeasure(stgReceiver.getUnitOfMeasure());
-            }
-            if (itemMasterListSize > 0) {
-                riRecord.setDrawingNumber(itemMasterList.get(0).getDrawingNumber());
-                riRecord.setPartFamily(itemMasterList.get(0).getPartFamily());
-                riRecord.setPartCriticalityCode(itemMasterList.get(0).getPartCriticalityCode());
-            }
-            if (!isNull(stgReceiver.getCommRefNum())) {
-                GCommCode gCommCode = stgCommCodeDAO.getCommodityCode(businessUnit, stgReceiver.getCommRefNum());
-                if (gCommCode.getGCommCodePk() == 0) {
-                    gCommCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                    gCommCode.setDateRevised(dateUtils.getCurrentDBDate());
-                    gCommCode.setHostMrpType(agentInfo.getMrpType());
-                    gCommCode.setHostOrganization(stgReceiver.getHostOrganization());
-                    gCommCode.setHostLastImportDate(stgReceiver.getHostLastImportDate());
-                    gCommCodeDAO.updateSaveCommodityCode(gCommCode, true);
-                }
-            }
-
-            if (!StringUtils.isBlank(stgReceiver.getWarehouse())) {
-                List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
-                if (warehouseList.isEmpty()) {
-                    addWarehouse(stgReceiver.getBusinessUnit(), stgReceiver.getWarehouse(), stgReceiver.getLocation(),
-                            gBusinessUnit);
-                }
-            } else {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                        "InterfaceToTipQaDAO.processTransactionTypeReceive Warning: Warehouse does not exists for " +
-                         "receiver num :" + stgReceiver.getReceiverNum(),
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "The Receipt is " + (isCombined ? "combined" : "not combined") + " with" + " INSP_REQUIRED : " + stgReceiver.getInspRequired() + " PO_NUMBER : " + stgReceiver.getPoNumber() + " LINE_NUMBER : " + stgReceiver.getLineNumber() + " HOST_ORGANIZATION : " + stgReceiver.getHostOrganization() + " LOCATION : " + stgReceiver.getLocation() + " PART_NUMBER : " + stgReceiver.getPartNumber() + " PART_REVISION : " + stgReceiver.getPartRevision(),
                         logs);
-            }
-
-            if ("F".equals(stgReceiver.getInspRequired())) {
-                BigDecimal qtyAccepted = isNull(riRecord.getLotQty()) ? null : riRecord.getLotQty().subtract(
-                        isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected()).subtract(
-                        isNull(riRecord.getQtyDestroyed()) ? BigDecimal.ZERO : riRecord.getQtyDestroyed()).subtract(
-                        isNull(riRecord.getQtyMrb()) ? BigDecimal.ZERO : riRecord.getQtyMrb()).subtract(
-                        isNull(riRecord.getQtyScrap()) ? BigDecimal.ZERO : riRecord.getQtyScrap());
-                riRecord.setQtyAccepted(qtyAccepted);
-                riRecord.setQtyOpen(BigDecimal.ZERO);
-                riRecord.setInspStatus("C");
-                riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                riRecord.setDateInsp(dateUtils.getDateTime());
-                if (isNull(riRecord.getDateCompleted())) {
-                    riRecord.setDateCompleted(dateUtils.getDateTime());
+                BigDecimal totalLot = riRecord.getLotQty();
+                String[] propertiesToSkip = {"hostOrderNumber", "lotQty", "qtyOpen", "partNumber", "factoryCode",
+                        "commRefNum", "partBuyer", "unitOfMeasure"};
+                String currentReceiverNum = null;
+                if (!newRecord) {
+                    currentReceiverNum = riRecord.getReceiverNum();
                 }
-            }
-            riRecord.setInspOrigin(stgReceiver.getInspOrigin() == null ? "R" : stgReceiver.getInspOrigin());
-            riRecord.setInspRequired(stgReceiver.getInspRequired());
-            riRecord.setWdsProject(stgReceiver.getProject());
-            if(newRecord && riRecord.getInspPriority() == null) {
-                populateReceiverPriority(riRecord, businessUnits);
-            }
 
-            SrReceiver srReceiver = null;
-            Boolean isNewSrReceiberRecord = false;
-            if (!isCombined) {
-                srReceiver = srReceiverDAO.getSrReciverRecord(stgReceiver.getReceiverNum(),
-                        stgReceiver.getShipmentNum(), businessUnits);
-            }
+                applyOverwriteSettings(logId, agentInfo, stgReceiver, riRecord, newRecord, new HashMap<>(),
+                        propertiesToSkip);
 
-            if (srReceiver == null) {
-                srReceiver = new SrReceiver();
-                srReceiver.setRStatus("A");
-                srReceiver.setSrReceiverId(0);
-                srReceiver.setBusinessUnit(businessUnit);
-                isNewSrReceiberRecord = true;
-            }
+                if (newRecord) {
+                    riRecord.setFromHost("T");
+                    riRecord.setInspStatus("W");
+                    riRecord.setStepOrder(BigDecimal.ONE.longValue());
+                    riRecord.setDateCreated(dateUtils.getDateTime());
+                    riRecord.setRevision(1);
+                    riRecord.setLotQty(stgReceiver.getLotQty());
+                    riRecord.setQtyOpen(stgReceiver.getLotQty());
+                    riRecord.setSerializedDateCd("F");
+                    riRecord.setReinspect("F");
+                    riRecord.setUsedInZ14Samp("F");
+                    riRecord.setUsedInAutoSamp("F");
+                    riRecord.setAutoReceiver("F");
+                    riRecord.setIsKeyDataModified("F");
+                    riRecord.setHasInspectorAttach("F");
+                    riRecord.setIsLotSerial("T");
+                    riRecord.setPurchDetailViewed("F");
+                    riRecord.setPurchAttachmentGrp(0);
+                    riRecord.setIsLotControlled("F");
+                    riRecord.setIsSerialized("F");
+                    riRecord.setUsedIn1916Samp("F");
+                    riRecord.setSupplier(stgReceiver.getSupplier());
+                    riRecord.setSiteCode(stgReceiver.getSiteCode());
+                    riRecord.setManufacturer(stgReceiver.getManufacturer());
+                    riRecord.setPartNumber(stgReceiver.getPartNumber());
+                    riRecord.setPartRevision(stgReceiver.getPartRevision());
 
-            RiPoLineShipment riPoLineShipment = riPoLineShipmentDAO.getPoLineShipment(businessUnit,
-                    stgReceiver.getPoNumber(), stgReceiver.getLineNumber(), stgReceiver.getShipmentNum(),
-                    stgReceiver.getReleaseNum());
+                } else {
+                    BigDecimal lotQty = stgReceiver.getLotQty();
+                    if (isCombined && lotQty != null && (!riRecord.getHostOrderNumber().equals(stgReceiver.getHostOrderNumber()))) {
+                        totalLot = totalLot.add(lotQty);
+                    }
 
-            if (!isNull(riPoLineShipment)) {
-                srReceiver.setScheduleDate(riPoLineShipment.getScheduleDate());
-                srReceiver.setDateOrgPromised(riPoLineShipment.getDateOrgPromised());
-                if (riRecord.getDueDate() == null) {
-                    riRecord.setDueDate(riPoLineShipment.getDateMrpNeeded());
+                    riRecord.setLotQty(totalLot);
+                    BigDecimal qtyOpen = isNull(totalLot) ? null : totalLot.subtract(
+                            isNull(riRecord.getQtyAccepted()) ? BigDecimal.ZERO : riRecord.getQtyAccepted()).subtract(
+                            isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected()).subtract(
+                            isNull(riRecord.getQtyScrap()) ? BigDecimal.ZERO : riRecord.getQtyScrap()).subtract(
+                            isNull(riRecord.getQtyMrb()) ? BigDecimal.ZERO : riRecord.getQtyMrb()).subtract(
+                            isNull(riRecord.getQtyDestroyed()) ? BigDecimal.ZERO : riRecord.getQtyDestroyed());
+
+                    if (BigDecimal.ZERO.compareTo(qtyOpen) > 0) {
+                        qtyOpen = BigDecimal.ZERO;
+                    }
+
+                    riRecord.setQtyOpen(qtyOpen);
+//                riRecord.setRevision(riRecord.getRevision()+1);  // revision is  setting in save method
                 }
-            }
-            if(newRecord) {
-                updateRiRecordDefaults(riRecord);
-            }
-            srReceiver.setHostOrderNumber(stgReceiver.getHostOrderNumber());
-            srReceiver.setShipmentNum(stgReceiver.getShipmentNum());
-            srReceiver.setLotQty(stgReceiver.getLotQty());
-            srReceiver.setQtyOpen(riRecord.getQtyOpen());
-            srReceiver.setCommRefNum(riRecord.getCommRefNum());
-            srReceiver.setCombined(isCombined ? "T" : "F");
-            srReceiver.setReceiverNum(stgReceiver.getReceiverNum());
 
-            Session session = sessionFactory.openSession();
-            Transaction tx = session.beginTransaction();
-            try {
-                receivingDAO.saveRiRecord(session, riRecord);
-                tx.commit();
-            } catch (Exception e) {
-                logger.error(e);
-                tx.rollback();
-                String stackTrace = AgentUtil.getStackTraceMessage(e);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage(), logs,
-                        stackTrace);
-                throw e;
-            } finally {
-                session.close();
-            }
+                if ("D".equals(stgReceiver.getTransType())) {
+                    riRecord.setRStatus("I");
+                }
 
-            String receiptNumParam = stgReceiver.getReceiptNum();
-            if (prefixReceiver) {
-                receiptNumParam = stgReceiver.getWarehouse() + "-" + receiptNumParam;
-            }
-
-            boolean alreadyProcessedHostOrderNumber = isCombined && shouldSkipSrReceiver(stgReceiver.getHostOrderNumber(), receiptNumParam , businessUnits);
-
-            if (!EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !alreadyProcessedHostOrderNumber) {
-                srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
                 if (isCombined) {
-                    srReceiverDAO.updateSrReceiverRecordWithReceiptNum(receiptNumParam, riRecord.getReceiverNum(),
-                            businessUnit);
+                    riRecord.setHostOrderNumber("MULTIPLE");
+                    if (currentReceiverNum != null && currentReceiverNum.compareTo(riRecord.getReceiverNum()) > 0) {
+                        riRecord.setReceiverNum(currentReceiverNum);
+                    }
+                } else {
+                    riRecord.setHostOrderNumber(stgReceiver.getHostOrderNumber());
                 }
+                List<GItemMaster> itemMasterList = stgItemMasterDAO.getItemMasterListFromAllCBUByPn(businessUnits,
+                        stgReceiver.getPartNumber());
+                int itemMasterListSize = itemMasterList.size();
+                if (isNull(stgReceiver.getPartNumber()) && itemMasterListSize > 0) {
+                    riRecord.setPartNumber(itemMasterList.get(0).getPartNumber());
+                } else {
+                    riRecord.setPartNumber(stgReceiver.getPartNumber());
+                }
+                if (isNull(stgReceiver.getFactoryCode()) && itemMasterListSize > 0) {
+                    riRecord.setFactoryCode(itemMasterList.get(0).getFactoryCode());
+                } else {
+                    riRecord.setFactoryCode(stgReceiver.getFactoryCode());
+                }
+                if (isNull(stgReceiver.getCommRefNum()) && itemMasterListSize > 0) {
+                    riRecord.setCommRefNum(itemMasterList.get(0).getCommRefNum());
+                } else {
+                    riRecord.setCommRefNum(stgReceiver.getCommRefNum());
+                }
+
+                if (isNull(stgReceiver.getPartBuyer()) && itemMasterListSize > 0) {
+                    riRecord.setPartBuyer(itemMasterList.get(0).getPartBuyer());
+                } else {
+                    riRecord.setPartBuyer(stgReceiver.getPartBuyer());
+                }
+
+                if (isNull(stgReceiver.getUnitOfMeasure()) && itemMasterListSize > 0) {
+                    riRecord.setUnitOfMeasure(itemMasterList.get(0).getUnitOfMeasure());
+                } else {
+                    riRecord.setUnitOfMeasure(stgReceiver.getUnitOfMeasure());
+                }
+                if (itemMasterListSize > 0) {
+                    riRecord.setDrawingNumber(itemMasterList.get(0).getDrawingNumber());
+                    riRecord.setPartFamily(itemMasterList.get(0).getPartFamily());
+                    riRecord.setPartCriticalityCode(itemMasterList.get(0).getPartCriticalityCode());
+                }
+                if (!isNull(stgReceiver.getCommRefNum())) {
+                    GCommCode gCommCode = stgCommCodeDAO.getCommodityCode(businessUnit, stgReceiver.getCommRefNum());
+                    if (gCommCode.getGCommCodePk() == 0) {
+                        gCommCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        gCommCode.setDateRevised(dateUtils.getCurrentDBDate());
+                        gCommCode.setHostMrpType(agentInfo.getMrpType());
+                        gCommCode.setHostOrganization(stgReceiver.getHostOrganization());
+                        gCommCode.setHostLastImportDate(stgReceiver.getHostLastImportDate());
+                        gCommCodeDAO.updateSaveCommodityCode(gCommCode, true);
+                    }
+                }
+
+                if (!StringUtils.isBlank(stgReceiver.getWarehouse())) {
+                    List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
+                    if (warehouseList.isEmpty()) {
+                        addWarehouse(stgReceiver.getBusinessUnit(), stgReceiver.getWarehouse(), stgReceiver.getLocation(),
+                                gBusinessUnit);
+                    }
+                } else {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                            "InterfaceToTipQaDAO.processTransactionTypeReceive Warning: Warehouse does not exists for " +
+                                    "receiver num :" + stgReceiver.getReceiverNum(),
+                            logs);
+                }
+
+                if ("F".equals(stgReceiver.getInspRequired())) {
+                    BigDecimal qtyAccepted = isNull(riRecord.getLotQty()) ? null : riRecord.getLotQty().subtract(
+                            isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected()).subtract(
+                            isNull(riRecord.getQtyDestroyed()) ? BigDecimal.ZERO : riRecord.getQtyDestroyed()).subtract(
+                            isNull(riRecord.getQtyMrb()) ? BigDecimal.ZERO : riRecord.getQtyMrb()).subtract(
+                            isNull(riRecord.getQtyScrap()) ? BigDecimal.ZERO : riRecord.getQtyScrap());
+                    riRecord.setQtyAccepted(qtyAccepted);
+                    riRecord.setQtyOpen(BigDecimal.ZERO);
+                    riRecord.setInspStatus("C");
+                    riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    riRecord.setDateInsp(dateUtils.getDateTime());
+                    if (isNull(riRecord.getDateCompleted())) {
+                        riRecord.setDateCompleted(dateUtils.getDateTime());
+                    }
+                }
+                riRecord.setInspOrigin(stgReceiver.getInspOrigin() == null ? "R" : stgReceiver.getInspOrigin());
+                riRecord.setInspRequired(stgReceiver.getInspRequired());
+                riRecord.setWdsProject(stgReceiver.getProject());
+                if (newRecord && riRecord.getInspPriority() == null) {
+                    populateReceiverPriority(riRecord, businessUnits);
+                }
+
+                SrReceiver srReceiver = null;
+                Boolean isNewSrReceiberRecord = false;
+                if (!isCombined) {
+                    srReceiver = srReceiverDAO.getSrReciverRecord(stgReceiver.getReceiverNum(),
+                            stgReceiver.getShipmentNum(), businessUnits);
+                }
+
+                if (srReceiver == null) {
+                    srReceiver = new SrReceiver();
+                    srReceiver.setRStatus("A");
+                    srReceiver.setSrReceiverId(0);
+                    srReceiver.setBusinessUnit(businessUnit);
+                    isNewSrReceiberRecord = true;
+                }
+
+                RiPoLineShipment riPoLineShipment = riPoLineShipmentDAO.getPoLineShipment(businessUnit,
+                        stgReceiver.getPoNumber(), stgReceiver.getLineNumber(), stgReceiver.getShipmentNum(),
+                        stgReceiver.getReleaseNum());
+
+                if (!isNull(riPoLineShipment)) {
+                    srReceiver.setScheduleDate(riPoLineShipment.getScheduleDate());
+                    srReceiver.setDateOrgPromised(riPoLineShipment.getDateOrgPromised());
+                    if (riRecord.getDueDate() == null) {
+                        riRecord.setDueDate(riPoLineShipment.getDateMrpNeeded());
+                    }
+                }
+                if (newRecord) {
+                    updateRiRecordDefaults(riRecord);
+                }
+                srReceiver.setHostOrderNumber(stgReceiver.getHostOrderNumber());
+                srReceiver.setShipmentNum(stgReceiver.getShipmentNum());
+                srReceiver.setLotQty(stgReceiver.getLotQty());
+                srReceiver.setQtyOpen(riRecord.getQtyOpen());
+                srReceiver.setCommRefNum(riRecord.getCommRefNum());
+                srReceiver.setCombined(isCombined ? "T" : "F");
+                srReceiver.setReceiverNum(stgReceiver.getReceiverNum());
+
+                Session session = sessionFactory.openSession();
+                Transaction tx = session.beginTransaction();
+                try {
+                    receivingDAO.saveRiRecord(session, riRecord);
+                    tx.commit();
+                } catch (Exception e) {
+                    logger.error(e);
+                    tx.rollback();
+                    String stackTrace = AgentUtil.getStackTraceMessage(e);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage(), logs,
+                            stackTrace);
+                    throw e;
+                } finally {
+                    session.close();
+                }
+
+                String receiptNumParam = stgReceiver.getReceiptNum();
+                if (prefixReceiver) {
+                    receiptNumParam = stgReceiver.getWarehouse() + "-" + receiptNumParam;
+                }
+
+                boolean alreadyProcessedHostOrderNumber = isCombined && shouldSkipSrReceiver(stgReceiver.getHostOrderNumber(), receiptNumParam, businessUnits);
+
+                if (!EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !alreadyProcessedHostOrderNumber) {
+                    srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
+                    if (isCombined) {
+                        srReceiverDAO.updateSrReceiverRecordWithReceiptNum(receiptNumParam, riRecord.getReceiverNum(),
+                                businessUnit);
+                    }
+                }
+                response = true;
             }
-            response = true;
+            receiversToautomate.add(riRecord);
+
         }
-        receiversToautomate.add(riRecord);
         return response;
     }
 
