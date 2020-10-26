@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caProcessReport" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
@@ -275,6 +276,9 @@
 				<subreportParameter name="descriptionLabel1">
 					<subreportParameterExpression><![CDATA[""]]></subreportParameterExpression>
 				</subreportParameter>
+				<subreportParameter name="parentReport">
+					<subreportParameterExpression><![CDATA["CauseCorrectiveAction"]]></subreportParameterExpression>
+				</subreportParameter>
 				<subreportParameter name="descriptionLabel2">
 					<subreportParameterExpression><![CDATA["Cause Description/Root Cuase Analysis"]]></subreportParameterExpression>
 				</subreportParameter>
@@ -285,10 +289,10 @@
 					<subreportParameterExpression><![CDATA["Cause Attachment"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="descriptionLabel3">
-					<subreportParameterExpression><![CDATA["D5 Corrective Action Description"]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA["Corrective Action Description"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="descriptionLabel4">
-					<subreportParameterExpression><![CDATA["D7 Preventive Action Description"]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA["Preventive Action Description"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="attachmentLabel3">
 					<subreportParameterExpression><![CDATA["Corrective Action Attachment"]]></subreportParameterExpression>
@@ -297,10 +301,10 @@
 					<subreportParameterExpression><![CDATA["Preventive Action Attachment"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="sectionHeading2">
-					<subreportParameterExpression><![CDATA["D4 Root Cause Analysis"]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA["Root Cause Analysis"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="sectionHeading3">
-					<subreportParameterExpression><![CDATA["D5 Corrective Action"]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA["Corrective Action"]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{caCauseCorrectiveDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["caTabsSubreport.jasper"]]></subreportExpression>
