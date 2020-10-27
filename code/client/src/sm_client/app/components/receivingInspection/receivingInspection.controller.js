@@ -1226,7 +1226,7 @@ class ReceivingInspectionController extends ComponentController {
             return riTransactList;
         }
         return riTransactList.map( (data) => {
-            data.shelfLifeExpire = this.dateToFrmtDateDetailed(new Date( data.shelfLifeExpire));
+            data.shelfLifeExpire = this.dateToFrmtDateDetailedWithoutAmPm(data.shelfLifeExpire);
             return data;
         });
     }
