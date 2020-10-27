@@ -9979,3 +9979,6 @@ ALLOW_USER_TO_UNAPPROVE_AN_INSPECTION = Allow User to Unapprove an Inspection
 APPLIES_TO_MFG = Applies to Manufacturing
 UPPER_LEVEL_QUANTITY = Upper Level Quantity
 LOWER_LEVEL_QUANTITY = Lower Level Quantity
+APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE_NO_TEST = You are about to update Personnel to Skill Relation Records, for all Attendees who were Present for this class. Click Yes, to continue. Click No to Cancel and be returned to the screen.
+SKILL_LEVEL_REQUIRED = Skill Level is required.
+ATTENDEE_NO_DATE_TAKEN = Attendees do not have the "Date Class Taken" populated when they are marked Present.

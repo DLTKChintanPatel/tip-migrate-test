@@ -1,4 +1,4 @@
-// LINT_TAG 6F8CD32E1B1AD01B9B861606AC216B18D6A02BC92824C28298F4C24E04B9F485
+// LINT_TAG AAC4EBF47BFF7964C37E249AB4E4CCA313DA40FB8F6851F0AB1EF06C2439612E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1736,10 +1736,20 @@ public class TrainingManagementService {
         businessUnits.add(tmClassScheduleDTO.getBusinessUnit());
         Date today = dateUtils.getCurrentDBDate();
         GInspSkillLevel inspSkillLevel = inspSkillLevelDAO.checkSkillLevel(tmClassScheduleDTO.getSkillLevel(), businessUnits);
+        if (inspSkillLevel == null) {
+            throw new IllegalArgumentException("SKILL_LEVEL_REQUIRED");
+        }
         for(TmSchedulingDTO tmSchedulingDTO : tmClassScheduleDTO.getTmSchedulingDTO()) {
-            if( !("P").equals(tmSchedulingDTO.getAttendance())
-                || (!("P").equals(tmSchedulingDTO.getTestResults()) && !("N").equals(tmSchedulingDTO.getTestResults()))
-                || tmClassScheduleDTO.getDateCompleted() == null) {
+            if( !("P").equals(tmSchedulingDTO.getAttendance()) ) {
+                failedPersonnelIds.add(tmSchedulingDTO.getPersonnelId());
+                continue;
+            }
+            if ("T".equals(inspSkillLevel.getTestingReq()) &&
+                    ((!("P").equals(tmSchedulingDTO.getTestResults()) && !("N").equals(tmSchedulingDTO.getTestResults()))
+                    || tmClassScheduleDTO.getDateCompleted() == null) ) {
+                failedPersonnelIds.add(tmSchedulingDTO.getPersonnelId());
+                continue;
+            } else if (tmSchedulingDTO.getDateClassTaken() == null) {
                 failedPersonnelIds.add(tmSchedulingDTO.getPersonnelId());
                 continue;
             }
@@ -1752,12 +1762,12 @@ public class TrainingManagementService {
 //                As per requirement, Personnel to Skill Relation must include a pre-defined record for the Skill being obtained,
 //                via the scheduled class. So we are not inserting a new G skills to Emp record. If we need to insert then we can uncommnet out
 //                this changes.
-//                isNew = true;
-//                gSkillsToEmp = new GSkillsToEmp();
-//                gSkillsToEmp.setRevision(1);
-//                gSkillsToEmp.setRStatus("A");
-//                gSkillsToEmp.setSkillReq("F");
-//                gSkillsToEmp.setOrigBusinessUnit(inspSkillLevel.getBusinessUnit());
+                isNew = true;
+                gSkillsToEmp = new GSkillsToEmp();
+                gSkillsToEmp.setRevision(1);
+                gSkillsToEmp.setRStatus("A");
+                gSkillsToEmp.setSkillReq("F");
+                gSkillsToEmp.setOrigBusinessUnit(inspSkillLevel.getBusinessUnit());
                 continue;
             } else {
                 gSkillsToEmp.setRevision(gSkillsToEmp.getRevision() + 1);
@@ -1766,7 +1776,11 @@ public class TrainingManagementService {
             PropertyHelper.copyProperties(tmSchedulingDTO, gSkillsToEmp, excludeProperties);
             gSkillsToEmp.setSkillLevel(tmClassScheduleDTO.getSkillLevel());
             gSkillsToEmp.setPisn(personnel.getPisn());
-            gSkillsToEmp.setDateSkillObtained(tmClassScheduleDTO.getDateCompleted());
+            if ("T".equals(inspSkillLevel.getTestingReq())) {
+                gSkillsToEmp.setDateSkillObtained(tmClassScheduleDTO.getDateCompleted());
+            } else {
+                gSkillsToEmp.setDateSkillObtained(tmSchedulingDTO.getDateClassTaken());
+            }
             setSkillExpiryDate(inspSkillLevel, gSkillsToEmp, businessUnits, true);
             gSkillsToEmp.setReasonModified(req.getReasonModified());
             gSkillsToEmp.setTestResult(tmSchedulingDTO.getTestResults());
