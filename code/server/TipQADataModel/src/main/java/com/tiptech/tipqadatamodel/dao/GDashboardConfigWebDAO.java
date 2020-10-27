@@ -1,4 +1,4 @@
-// LINT_TAG D1E325779BBC3261A91E1E223E30F6B8F9CE329DA387EE3E4AD58AC8256A4520
+// LINT_TAG FBB896B7AEB0A3E33299D5406C02FD85528CFE11861A3188CB1F76268732311A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,14 +16,6 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GDashboardConfigListForCreateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
@@ -37,6 +29,14 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -359,7 +359,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     public List<GDashboardConfigWeb> getScheduledJobs() {
         Session session = sessionFactory.getCurrentSession();
         try {
-            Date curDate = utilDAO.getDBCurrentDate();
+            Date curDate = utilDAO.getDBCurrentDate(session);
             LOGGER.info("Getting jobs scheduled later than.. " + curDate);
             Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
                                 .add(Restrictions.or(Restrictions.lt("nextStartTime", curDate), Restrictions.isNull("nextStartTime"))) ///TODO BADRI

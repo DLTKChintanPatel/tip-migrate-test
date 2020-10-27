@@ -254,13 +254,13 @@
         <property name="storeAttachmentsToFile" type="string" not-null="true">
             <column length="1" name="STORE_ATTACHMENTS_TO_FILE" />
         </property>
+        <property name="fileStoragePath" type="string">
+            <column length="255" name="FILE_STORAGE_PATH" />
+        </property>
         <property name="allowFreeFormDataset" type="string">
             <column length="1" name="ALW_FREEFORM_DATASET" not-null="true" default="'F'">
                 <comment>Allow using freeForm dataset in data manager</comment>
             </column>
-        </property>
-        <property name="fileStoragePath" type="string">
-            <column length="255" name="FILE_STORAGE_PATH" />
         </property>
         <property name="suppressSsoApproval" type="string">
             <column length="1" name="SUPPRESS_SSO_APPROVAL">
