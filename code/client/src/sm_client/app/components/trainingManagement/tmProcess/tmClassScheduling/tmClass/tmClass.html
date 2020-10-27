@@ -297,7 +297,7 @@
                         <label>{{vm.vari[0].UPDATE_PERSONNEL_TO_SKILL_REL}}</label>
                         <!-- <div id="updatePersonnelToSkillRelChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                             ng-model="vm.record.updatePersonnelToSkillRel"></div> -->
-                        <input type="checkbox" ng-model="vm.record.updatePersonnelToSkillRel" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isUpdatePersonnelToSkillRelDisable()">
+                        <input type="checkbox" ng-model="vm.record.updatePersonnelToSkillRel" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isUpdatePersonnelToSkillRelDisable(vm)">
                     </div>
                     <div class="col-md-3 col-sm-4" style="margin-top: 19px;">
                         <button class="btn btn-primary form-control" ng-click="vm.applyClicked()" 
