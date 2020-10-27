@@ -21,7 +21,7 @@ public class ImMaterialAllocation {
     private String isCured;
     private String cureLoginId;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    //@JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateCured;
     private String ovenAutoclave;
     private Date coolerExpirationDate;

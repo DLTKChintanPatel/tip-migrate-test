@@ -2915,7 +2915,7 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO performCompletionUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request, WoOperationStepCompletionQtyUpdateResponseDTO response) throws SQLException, Exception{
         boolean success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep());
-        checkUpdateParentOperation(request);
+        boolean lastSubStep = checkUpdateParentOperation(request);
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false);
         boolean allOperationsComplete = true;
@@ -2942,7 +2942,7 @@ public class ShopFloorService {
 //                    && !operation.getOperationStatus().equals("C")){
 //                performMrbUpload = false;
 //            }
-            if(operation.getFromHost().equals("T") && operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder() && operation.getOperationStatus().equals("C") && ("N".equals(operation.getLaunchExternalType()) || "P".equals(operation.getLaunchExternalType())) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())){
+            if(operation.getFromHost().equals("T") && operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder() && lastSubStep && ("N".equals(operation.getLaunchExternalType()) || "P".equals(operation.getLaunchExternalType())) && ((request.isSerializedWorkOrder() && !request.getSerialNumbers().isEmpty()) || !request.isSerializedWorkOrder())){
                 mrpObject.setWorkOrder(operation.getWorkOrder());
                 mrpObject.setOperationCode(operation.getOperationCode());
                 mrpObject.setOperationStatus(operation.getOperationStatus());
@@ -2951,7 +2951,8 @@ public class ShopFloorService {
                 mrpObject.setStepOrderSub(operation.getStepOrderSub());
                 mrpObject.setBusinessUnit(operation.getBusinessUnit());
                 mrpObject.setRouteRev(operation.getRouteRev());
-                mrpObject.setMfgQty(operation.getQtyMfg().longValue());
+               // mrpObject.setMfgQty(operation.getQtyMfg().longValue());
+                mrpObject.setMfgQty(request.getWorkOrderOperationStep().getMfgQty() - request.getCurrentWoOperationStep().getQtyMfg().longValue() );
                 mrpObject.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
                 mrpObject.setPartRevision(request.getWorkOrderOperationStep().getPartRevision());
                 mrpObject.setDateCodeQuantity(request.getWorkOrderOperationStep().getDateCodeQuantity());
@@ -2966,9 +2967,9 @@ public class ShopFloorService {
                 mrpObject.setOverrideComment(request.getWorkOrderOperationStep().getOverrideComment());
                 mrpObject.setOverrideAttachmentGrp(request.getWorkOrderOperationStep().getOverrideAttachmentGrp());
             }
-            if(operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder() && !operation.getOperationStatus().equals("C")) {
-                performMrbUpload = false;
-            }
+//            if(operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder() && !operation.getOperationStatus().equals("C")) {
+//                performMrbUpload = false;
+//            }
 
         }
         if(success && performMrbUpload) {
@@ -2994,28 +2995,28 @@ public class ShopFloorService {
         return response;
     }
 
-    private void checkUpdateParentOperation(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
+    private boolean checkUpdateParentOperation(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, 0,0,request.getCurrentWoOperationStep().getStepOrder(), "F");
         boolean stepComplete = true;
         boolean parentOperation = false;
+        boolean lastSubStep = false;
         UpdateWorkOrderOperationStepsRequestDTO parentOperationObject = new UpdateWorkOrderOperationStepsRequestDTO();
         long scrapQty = 0;
-        long workOrderQty =0;
         for(WorkOrderOperationsResponseDTO op : operationList) {
             if(!op.getOperationStatus().equals("C") && !op.getLaunchExternalType().equals("P")){
                 stepComplete = false;
+                scrapQty += op.getQtyScrap().longValue();
             } else if (!op.getOperationStatus().equals("C") && op.getLaunchExternalType().equals("P")) {
                 BeanUtils.copyProperties(op, parentOperationObject);
                 parentOperation = true;
             } else {
                 scrapQty += op.getQtyScrap().longValue();
-                workOrderQty = op.getWorkOrderQty().longValue();
             }
         }
-        if(parentOperation) {
-            parentOperationObject.setMfgQty(workOrderQty-scrapQty);
-            parentOperationObject.setDateCodeQuantity(workOrderQty-scrapQty);
+        if(parentOperation && request.getWorkOrderOperationStep().getStepOrderSub() == operationList.get(operationList.size()-1).getStepOrderSub()) {
+            parentOperationObject.setMfgQty(request.getWorkOrderOperationStep().getMfgQty()-scrapQty);
+            parentOperationObject.setDateCodeQuantity(request.getWorkOrderOperationStep().getMfgQty()-scrapQty);
             if(stepComplete) {
                 parentOperationObject.setOperationStatus("C");
             } else {
@@ -3023,6 +3024,10 @@ public class ShopFloorService {
             }
             workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject);
         }
+        if(operationList.size() == 1 || request.getWorkOrderOperationStep().getStepOrderSub() == operationList.get(operationList.size()-1).getStepOrderSub()) {
+            lastSubStep = true;
+        }
+        return lastSubStep;
     }
     
     public WoOperationStepCompletionQtyUpdateResponseDTO performCompletionWorkOrderUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{

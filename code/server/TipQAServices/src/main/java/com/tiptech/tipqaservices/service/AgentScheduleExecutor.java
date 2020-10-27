@@ -84,19 +84,19 @@ public class AgentScheduleExecutor implements Runnable {
     @Override
     @Scheduled(fixedDelay = 60000)
     public void run() {
-        logger.log(Level.DEBUG, "MRAS : AgentScheduleExecutor heartbeat");
+        logger.log(Level.DEBUG, "AgentScheduleExecutor heartbeat");
         String serverName;
         List<AgentInfoDTO> agents = null;
         ScheduledExecutorService scheduler = ScheduledTaskExecutorService.getInstance();
 
         if (Objects.isNull(scheduler)) {
-            logger.log(Level.DEBUG, "MRAS : The Scheduler is NULL and hence returning.");
+            logger.log(Level.DEBUG, "The Scheduler is NULL and hence returning.");
             return;
         }
 
         try {
             serverName = InetAddress.getLocalHost().getHostName();
-            logger.log(Level.DEBUG, "MRAS : The Host/Server name is :"+serverName);
+            logger.log(Level.DEBUG, "The Host/Server name is :"+serverName);
             if (!StringHelper.isNullorEmpty(serverName)) {
                 agents = interfaceDAO.getAgentsInfoByServer(
                         null,
@@ -111,14 +111,14 @@ public class AgentScheduleExecutor implements Runnable {
         }
 
         if (Objects.isNull(agents) || agents.isEmpty()) {
-            logger.log(Level.DEBUG, "MRAS : The number of agents to run is 0 or NULL");
+            logger.log(Level.DEBUG, "The number of agents to run is 0 or NULL");
             return;
         }
         AgentScheduleDTO scheduleInfo = null;
         for (AgentInfoDTO agent : agents) {    
             try {
 
-                logger.log(Level.DEBUG, "MRAS : The agent that is about to be scheduled is : "+agent);
+                logger.log(Level.DEBUG, "The agent that is about to be scheduled is : "+agent);
 
                 //----------TODO temporary change for BAE and will be removed soon after BAE retires thick client completely
                 boolean isLegacyCron = false;
@@ -132,9 +132,9 @@ public class AgentScheduleExecutor implements Runnable {
                 }
                 //------------------
                 String scheduleType = AgentUtil.getScheduleType (agent);
-                logger.log(Level.DEBUG, "MRAS : The schedule Type for this agent is : "+scheduleType);
+                logger.log(Level.DEBUG, "The schedule Type for this agent is : "+scheduleType);
                 String scheduleInterval = AgentUtil.getScheduleInterval (agent);
-                logger.log(Level.DEBUG, "MRAS : The schedule Interval for this agent is : "+scheduleInterval);
+                logger.log(Level.DEBUG, "The schedule Interval for this agent is : "+scheduleInterval);
                 AgentProcessRequestDTO c = new AgentProcessRequestDTO(
                         agent.getBusinessUnit(),
                         agent.getMrpType(),
@@ -142,13 +142,13 @@ public class AgentScheduleExecutor implements Runnable {
                         agent.getInterfaceType()
                 );
                 String k = c.getKey();
-                logger.log(Level.DEBUG, "MRAS : The KEY for this agent is : "+k);
+                logger.log(Level.DEBUG, "The KEY for this agent is : "+k);
                 boolean shouldSkipProcessing = (EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agent.getAgentStatus()))
                         || (Strings.isBlank(scheduleType) || Strings.isBlank(scheduleInterval))
                         || (agent.getNextStartTime() == null);
 
                 if (shouldSkipProcessing) {
-                    logger.log(Level.DEBUG, "MRAS : It has been decided to skip processing this agent : "+agent);
+                    logger.log(Level.DEBUG, "It has been decided to skip processing this agent : "+agent);
                     if (threadMap.containsKey(k)) {
                         threadMap.get(k).cancel(true);
                         threadMap.remove(k);
@@ -157,7 +157,7 @@ public class AgentScheduleExecutor implements Runnable {
                 }
 
                 if (!EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agent.getAgentStatus())){
-                    logger.log(Level.DEBUG, "MRAS : The agent status is not active. Hence Skipping the scheduler and returning : "+agent);
+                    logger.log(Level.DEBUG, "The agent status is not active. Hence Skipping the scheduler and returning : "+agent);
                     continue;
                 }
 
@@ -188,8 +188,8 @@ public class AgentScheduleExecutor implements Runnable {
                 } else {
                     continue;
                 }
-                logger.log(Level.DEBUG, "MRAS : the process Agent for this agent schedule is  : "+processAgent);
-                logger.log(Level.DEBUG, "MRAS : the current DB date is : "+dateUtils.getCurrentDBDate());
+                logger.log(Level.DEBUG, "the process Agent for this agent schedule is  : "+processAgent);
+                logger.log(Level.DEBUG, "the current DB date is : "+dateUtils.getCurrentDBDate());
 
                 scheduleInfo = AgentUtil.calculateSchedule(
                         agent.getNextStartTime().getTime(),
@@ -198,7 +198,7 @@ public class AgentScheduleExecutor implements Runnable {
                         dateUtils.getCurrentDBDate()
                 );
 
-                logger.log(Level.DEBUG, "MRAS : The scheduleInfo is : "+scheduleInfo);
+                logger.log(Level.DEBUG, "The scheduleInfo is : "+scheduleInfo);
                 if (threadMap.containsKey(k)) {
                     ScheduledFuture task = (ScheduledFuture) threadMap.get(k);
                     long maxDelayAllowedInSeconds = 60L * 5L;
