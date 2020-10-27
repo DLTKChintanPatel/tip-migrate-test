@@ -1,4 +1,4 @@
-// LINT_TAG D8142C5C49EBD6F1B7EF76F0D1C24EAFFD2746011C863A0472DFEEF07763A1A
+// LINT_TAG 738708C38D3EC0A541E3CACCDACC52347506562570E727894A2B325456BA4A95
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -17,7 +17,7 @@ import ca6mPopUp from '../ca6mPopUp/ca6mPopUp';
 import caSupplierRecoveryPopUp from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp';
 
 let caCauseCorrectiveAction = angular.module('caCauseCorrectiveAction', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform', 'zoommemoform', 'infodrilldownform', 'datasegmentfindform', 
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform', 'zoommemoform', 'infodrilldownform', 'datasegmentfindform',
     ca6mPopUp.name, caSupplierRecoveryPopUp.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -26,7 +26,10 @@ let caCauseCorrectiveAction = angular.module('caCauseCorrectiveAction', [
         $stateProvider
             .state('app.correctiveaction.cacausecorrectiveaction', {
                 "url":      '/cacausecorrectiveaction',
-                "template": '<cacausecorrectiveaction></cacausecorrectiveaction>'
+                "template": '<cacausecorrectiveaction></cacausecorrectiveaction>',
+                "params":   {
+                    "caTaskPlanSaved": null
+                },
             });
     })
     .directive('cacausecorrectiveaction', caCauseCorrectiveActionComponent)

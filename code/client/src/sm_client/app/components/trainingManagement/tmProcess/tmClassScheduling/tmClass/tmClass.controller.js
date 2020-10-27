@@ -1,4 +1,4 @@
-// LINT_TAG 35011AD1C48E24A4C0FA82AE908A1CCE54065EAEBD6F7C8C29E64636012F524E
+// LINT_TAG 45F1F815837E32CAB53DFD24E82879F3368231A1E0FF194B47A1146CAE422DC9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -31,10 +31,13 @@ class TmClassController extends TmClassSchedulingController {
             this.loadAttachmentsAndMemoText();
         }
 
+        this.scheduleList = this.record.tmSchedulingDTO;
+
         this.getTrainingMethodList();
         this.getRoomSetupList();
         this.getFollowupFrequencyList();
         this.durationTypeList = [ "H", "D", "W", "M", "Y" ];
+        this.getSkillLevelList(this);
 
         let self = this;
 
@@ -103,6 +106,25 @@ class TmClassController extends TmClassSchedulingController {
         };
 
         this.setupAttachBars( this.instructorCommentsAttachSettings );
+    }
+
+    getSkillLevelList(self) {
+        if (!self.domain.skillLevelList || !self.domain.skillLevelList.length) {
+            self.domain.skillLevelList = [];
+
+            let params = {};
+            params.businessUnit = self.userData.businessUnit;
+
+            self.dataService.getInspectionSkillLevelList(params).then( (result) => {
+                $log.info("getSkillLevelList result: ", result);
+                let data = result.data;
+                if ( data.message ) {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.skillLevelList = data.gInspSkillLevel;
+                }
+            });
+        }
     }
 
     getTrainingMethodList() {
@@ -298,6 +320,7 @@ class TmClassController extends TmClassSchedulingController {
 
     skillLevelFindFormGridClickOK(selectedRowData) {
         if (selectedRowData) {
+            this.skillLevelData = selectedRowData;
             this.record.skillLevel = selectedRowData.skillLevel;
             this.valChanged();
         }
@@ -524,12 +547,37 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     applyClicked() {
-        this.showWarningMessage(this.getVariMessage("APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(res => {
-                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.showReasonForRevision();
+        let message = "APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE_NO_TEST";
+        if ( this.skillLevelData.testingReq == 'T' ) {
+            message = "APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE";
+        }
+        let self = this;
+        this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                if ( self.skillLevelData.testingReq != 'T' ) {
+                    // see if class members who were Present also have 
+                    let prob = false;
+                    for (let i = 0; i < self.scheduleList.length; i++) {
+                        let item = self.scheduleList[i];
+                        if (item.attendance == 'P' && !item.dateClassTaken) {
+                            prob = true;
+                            break;
+                        }
+                    }
+                    if (prob) {
+                        self.showWarningMessage("ATTENDEE_NO_DATE_TAKEN", self.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(res => {
+                            if (res == self.enums.MESSAGE_DIALOG_BOX.OK) {
+                                self.showReasonForRevision();
+                            }
+                        });
+                    } else {
+                        self.showReasonForRevision();
+                    }
+                } else {
+                    self.showReasonForRevision();
                 }
-            });
+            }
+        });
     }
 
     showReasonForRevision() {
@@ -575,19 +623,19 @@ class TmClassController extends TmClassSchedulingController {
         return (this.isScreenReadOnly()
             || this.record.updatePersonnelToSkillRel == 'F'
             || !this.domain.saveDataDisable
-            || this.record.testingReq == 'F'
-            || this.record.classesReq == 'F'
+            || (this.record.testingReq == 'F' && this.skillLevelData.testingReq == 'T')
         );
     }
 
-    isUpdatePersonnelToSkillRelDisable() {
-        let personnelToSkillRelScreenAccess = lodash.get(this.userData, 'menuAccessMap.TMfrmGEmpToInspSkills571');
-        return (this.isScreenReadOnly()
-            || this.isNullOrEmpty(personnelToSkillRelScreenAccess)
+    isUpdatePersonnelToSkillRelDisable(self) {
+        let personnelToSkillRelScreenAccess = lodash.get(self.userData, 'menuAccessMap.TMfrmGEmpToInspSkills571');
+        self.skillLevelData = self.domain.skillLevelList.find( item => {
+            return item.skillLevel == self.record.skillLevel;
+        });
+        return self.isScreenReadOnly()
+            || self.isNullOrEmpty(personnelToSkillRelScreenAccess)
             || personnelToSkillRelScreenAccess.accessType != 'E'
-            || this.record.testingReq == 'F'
-            || this.record.classesReq == 'F'
-        );
+            || (self.record.testingReq == 'F' && self.skillLevelData.testingReq == 'T');
     }
 
     uncheckAndShowWarningForUpdatePersonnelToSkillRel() {

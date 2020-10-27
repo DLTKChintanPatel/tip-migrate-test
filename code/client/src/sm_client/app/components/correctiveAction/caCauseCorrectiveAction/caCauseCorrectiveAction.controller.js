@@ -1,4 +1,4 @@
-// LINT_TAG 538F960F3777879C794BA764F192686E5E075CF21C627C4222F61777D020FE3F
+// LINT_TAG EC209A7244D7A28CB93EA813C7A707E72CB6DC57B41DC1172A9C4FD324F00251
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -115,6 +115,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CACauseParentId", displayAdminPane);
+
+        if ($stateParams.caTaskPlanSaved) {
+            this.saveData();
+        }
     }
 
     activate () {
@@ -1932,14 +1936,19 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     openTaskPlanning () {
-        this.saveData().then( () => {
-            let params = {
-                "currentLetter":  this.caLineItem.caLetter,
-                "fromState":      this.$state.current.name,
-                "screenReadOnly": !this.domain.userHasEditAccess
-            };
-            this.$state.go( 'app.correctiveaction.cataskplan', params );
-        } );
+        let params = {
+            "currentLetter":  this.caLineItem.caLetter,
+            "fromState":      this.$state.current.name,
+            "screenReadOnly": !this.domain.userHasEditAccess
+        };
+
+        if (this.isEditingRecord()) {
+            this.saveData().then(() => {
+                this.$state.go('app.correctiveaction.cataskplan', params);
+            });
+        } else {
+            this.$state.go('app.correctiveaction.cataskplan', params);
+        }
     }
 
     getDefaultContacts () {
