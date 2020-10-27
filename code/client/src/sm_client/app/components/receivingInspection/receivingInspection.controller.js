@@ -843,7 +843,7 @@ class ReceivingInspectionController extends ComponentController {
                 "serialOnly":           !!serialOnly,
                 "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
-                "transactList":         this.transactList,
+                "transactList":         angular.copy(this.convertDateForRiTransactRecord(this.transactList)),
                 "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
                 "deleteMissing":        deleteMissing
             };
