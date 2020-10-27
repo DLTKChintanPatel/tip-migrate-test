@@ -1,4 +1,4 @@
-// LINT_TAG 6D3EA78A97B6ECC1737186360A2E827432E53266A51682BEF517B22786378C4C
+// LINT_TAG 78E57F2476405265016DE44EB67DC370F3708C5483D7C3966C17AE7F835FD935
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,10 @@ const AP = new WeakMap();
 class LetterDistributionDomain {
     constructor () {
         this.clear();
+        this.mrpStatusList = [ '', 'A', 'U', 'D' ];
+        this.letterSetupTypeList = [];
+        this.supplierTypeList = [];
+        this.srCategoryList = [];
     }
 
     clear () {
@@ -22,7 +26,6 @@ class LetterDistributionDomain {
         this.currentLetterDistributionGridResults = [];
         this.accessType = "";
         this.readOnly = false;
-        this.mrpStatusList = [ '', 'A', 'U', 'D' ];
     }
 
     dumpToLog () {

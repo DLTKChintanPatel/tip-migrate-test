@@ -1,4 +1,4 @@
-// LINT_TAG 4298121F8AB10F73F1D1BF89A53D5B29C10A3CD4DB7052803B0DD9CC439FB664
+// LINT_TAG 8FDF559FE8FFA266EC80B1D516AB5F3E2E18475E444268F4D2557B18A11CF07C
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -41,7 +41,9 @@ class LetterDistributionQueryController extends LetterDistributionController {
             "distributionName":     "",
             "description":          "",
             "supplier":             "",
-            "supplierType":         "",
+            "supplierType":         this.domain.supplierTypeList.length > 0
+                                    ? this.domain.supplierTypeList[0]
+                                    : "",
             "srCategory":           "",
             "printGroup":           "",
             "mrpStatus":            "",
@@ -51,7 +53,7 @@ class LetterDistributionQueryController extends LetterDistributionController {
 
     clearQuery() {
         $log.info( 'clearQuery' );
-        this.domain.queryData.active = true;
+        this.setDefaultQueryData();
     }
 
     queryData() {
