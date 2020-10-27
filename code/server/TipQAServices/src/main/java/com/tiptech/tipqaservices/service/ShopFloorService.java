@@ -1,4 +1,4 @@
-// LINT_TAG 91D18811D551DB3826803E443158C085B21B6787DBA1AEEA56DD10DDE5C71D7E
+// LINT_TAG C3FB3BC534920794FF67B4E631AEB196B114776AC9D8491D5F1054D6C9169F3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3379,9 +3379,13 @@ public class ShopFloorService {
                 BeanUtils.copyProperties(gRouteOperationStepsOld, gRouteOperationStepsNew);
                 gRouteOperationStepsNew.setGRouteOperationStepsPk(0);
                 gRouteOperationStepsNew.setRouteRev(gRouteCodeNew.getRouteRev());
-                if (record.getOperationCode() != null && record.getOperationCode().equals(gRouteOperationStepsNew.getOperationCode())) {
-                   gRouteOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
-                } else if(request.getOperationRecord() != null && request.getOperationRecord().getOperationCode() != null && request.getOperationRecord().getOperationCode().equals(gRouteOperationStepsNew.getOperationCode())) {
+                if((record.getOperationCode() != null && record.getOperationCode().equals(gRouteOperationStepsNew.getOperationCode())) ||
+                        (request.getOperationRecord() != null && request.getOperationRecord().getOperationCode() != null && request.getOperationRecord().getOperationCode().equals(gRouteOperationStepsNew.getOperationCode()))) {
+                    gRouteOperationStepsNew.setOpControlManufacturing(request.getOperationRecord().getOpControlManufacturing());
+                    gRouteOperationStepsNew.setOpControlInspection(request.getOperationRecord().getOpControlInspection());
+                    gRouteOperationStepsNew.setOpControlOsp(request.getOperationRecord().getOpControlOsp());
+                    gRouteOperationStepsNew.setReworkStep(request.getOperationRecord().getReworkStep());
+                    gRouteOperationStepsNew.setLaunchExternalType(request.getOperationRecord().getLaunchExternalType());
                     gRouteOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
                 }
                 /*logger.debug("Old route operation steps is : "+gRouteOperationStepsOld);
