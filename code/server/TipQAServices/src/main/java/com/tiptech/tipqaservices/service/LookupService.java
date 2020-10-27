@@ -1,4 +1,4 @@
-// LINT_TAG E16565FB65B5E4C2718BA1E615B9576013A0F4082A320050C81DDB5C00283B25
+// LINT_TAG 318A01056353F63305F9F05EC28E9854D512F0D256EAC113F528BF577F218746
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,7 +51,6 @@ import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
-import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
@@ -99,7 +98,6 @@ import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.dto.AuditFindFormRequestDTO;
@@ -163,6 +161,7 @@ import com.tiptech.tipqadatamodel.dto.ListDMDocumentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListDMDocumentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskCodeDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
@@ -217,7 +216,6 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
@@ -353,8 +351,8 @@ public class LookupService {
     @Autowired
     private CriteriaDAO critieraDAO;
 
-    @Autowired
-    private RiSerialsDAO riSerialsDAO;
+//    @Autowired
+//    private RiSerialsDAO riSerialsDAO;
 
     @Autowired
     private RiTransactDAO riTransactDAO;
@@ -1077,14 +1075,15 @@ public class LookupService {
         List<ReceiverTracebilityDTO> tracebilityList = new ArrayList<>();
         response.setReceiverTraceabilityList(tracebilityList);
         //Serialized or Both Only
-        if ((request.isIsSerialized() && !request.isIsLotControlled()) || request.isIsLotAndSerialized()) {
-            List<RiSerial> riSerialList = riSerialsDAO.getSerialsByReceiver(request.getBusinessUnit(), request.getReceiverNum());
-            List<String> serialList = getListOfSerialsFromRiSerials(riSerialList);
-            for (String serialNumber : serialList) {
-                RiTransact riTransactRecord = riTransactDAO.getRiTransactByReceiverAndSerialNum(request.getBusinessUnit(), request.getReceiverNum(), serialNumber);
-                setTracebilityInResponse(response, riTransactRecord);
-            }
-        } else if (request.isIsLotControlled() && !request.isIsSerialized()) {// Lot Controlled Only
+//        if ((request.isIsSerialized() && !request.isIsLotControlled()) || request.isIsLotAndSerialized()) {
+//            List<RiSerial> riSerialList = riSerialsDAO.getSerialsByReceiver(request.getBusinessUnit(), request.getReceiverNum());
+//            List<String> serialList = getListOfSerialsFromRiSerials(riSerialList);
+//            for (String serialNumber : serialList) {
+//                RiTransact riTransactRecord = riTransactDAO.getRiTransactByReceiverAndSerialNum(request.getBusinessUnit(), request.getReceiverNum(), serialNumber);
+//                setTracebilityInResponse(response, riTransactRecord);
+//            }
+//        }
+        if (request.isIsLotControlled() || request.isIsSerialized() || request.isIsLotAndSerialized()) {// Lot Controlled Only
             List<RiTransact> riTransactRecordList = riTransactDAO.getRiTransactByReceiver(request.getBusinessUnit(), request.getReceiverNum());
             for (RiTransact riTransact : riTransactRecordList) {
                 setTracebilityInResponse(response, riTransact);
@@ -1107,13 +1106,13 @@ public class LookupService {
         response.getReceiverTraceabilityList().add(tracebilityData);
     }
 
-    private List<String> getListOfSerialsFromRiSerials(List<RiSerial> request) {
-        List<String> serialNumbers = new ArrayList<>();
-        for (RiSerial record : request) {
-            serialNumbers.add(record.getRiSerialSn());
-        }
-        return serialNumbers;
-    }
+//    private List<String> getListOfSerialsFromRiSerials(List<RiSerial> request) {
+//        List<String> serialNumbers = new ArrayList<>();
+//        for (RiSerial record : request) {
+//            serialNumbers.add(record.getRiSerialSn());
+//        }
+//        return serialNumbers;
+//    }
 
     public FindFormDepartmentListResponseDTO getDepartmentNumber(FindFormDepartmentListRequestDTO req) {
         FindFormDepartmentListResponseDTO response = new FindFormDepartmentListResponseDTO();

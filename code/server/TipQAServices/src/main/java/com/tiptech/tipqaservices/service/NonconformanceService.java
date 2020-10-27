@@ -1,4 +1,4 @@
-// LINT_TAG F652E4B4B6DE84AD33214B442D71F9DAAB2E6EBED8CEA1BCC667CF11513B67D0
+// LINT_TAG 5394D3EC30448118D2E8B94112C212F01A6603E39A555196B18AF73713D9227D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6640,10 +6640,10 @@ public class NonconformanceService {
         return response;
     }
 
-    public GetNcMultipleReceiverResponseDTO saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(SaveReceiverTracebilityForNcRequestDTO request) throws Exception{
+    public GetNcMultipleReceiverResponseDTO saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(SaveReceiverTracebilityForNcRequestDTO request) throws Exception {
         List<TraceableElementDTO> elements = new ArrayList<>();
         BigDecimal qtyToAdd = new BigDecimal(BigInteger.ZERO);
-        for(ReceiverTracebilityDTO receiverTracebility: request.getReceiverTraceabilityList()){
+        for (ReceiverTracebilityDTO receiverTracebility : request.getReceiverTraceabilityList()) {
             TraceableElementDTO tracebleRecord = new TraceableElementDTO();
             tracebleRecord.setBusinessUnit(receiverTracebility.getBusinessUnit());
             tracebleRecord.setDateCode(receiverTracebility.getDateCode());
@@ -6654,8 +6654,8 @@ public class NonconformanceService {
             tracebleRecord.setModLinkTransactSn(receiverTracebility.getModLinkTrasactSn());
             tracebleRecord.setModLinkFrom(request.getModLinkFrom());
             tracebleRecord.setSerialNumber(receiverTracebility.getSerialNumber());
-            if(!request.isIsAutoAllocate()){
-               qtyToAdd = qtyToAdd.add(tracebleRecord.getQuantity());
+            if (!request.isIsAutoAllocate()) {
+                qtyToAdd = qtyToAdd.add(tracebleRecord.getQuantity());
             }
             elements.add(tracebleRecord);
         }
@@ -6667,20 +6667,20 @@ public class NonconformanceService {
         saveReceivers.setNcsn(request.getNcsn());
         saveReceivers.setBusinessUnit(request.getBusinessUnit());
         saveReceivers.setNcRecord(request.getNcRecord());
-        GetNcMultipleReceiverResponseDTO  response = saveNcMultipleReceivers(saveReceivers);
-        if(request.isIsAutoAllocate()){
-            for(NcMultipleReceivers ncMultipleReceiver: request.getNcMultipleReceiverList()){
+        GetNcMultipleReceiverResponseDTO response = saveNcMultipleReceivers(saveReceivers);
+        if (request.isIsAutoAllocate()) {
+            for (NcMultipleReceivers ncMultipleReceiver : request.getNcMultipleReceiverList()) {
                 qtyToAdd = qtyToAdd.add(ncMultipleReceiver.getLotQty());
             }
         }
         response.setNcRecord(updateNcData(qtyToAdd, BigDecimal.ZERO, saveReceivers.getNcsn(), saveReceivers.getBusinessUnit(), request.getNcRecord()));
 
-        if(request.isIsAutoAllocate()){
+        if (request.isIsAutoAllocate()) {
             List<Ncline> ncLines = nonconformanceDAO.getNclines(request.getNcsn(), request.getBusinessUnit());
-            if(!isNull(ncLines) && !ncLines.isEmpty()){
-                for(Ncline ncLine: ncLines){
+            if (!isNull(ncLines) && !ncLines.isEmpty()) {
+                for (Ncline ncLine : ncLines) {
                     BigDecimal lineQtyToAdd = new BigDecimal(BigInteger.ZERO);
-                    for(TraceableElementDTO element: elements){
+                    for (TraceableElementDTO element : elements) {
                         NcSerialCreate ncSerialCreate = new NcSerialCreate();
                         ncSerialCreate.setBusinessUnit(ncLine.getBusinessUnit());
                         ncSerialCreate.setNcLetter(ncLine.getNcLetter());
@@ -6699,11 +6699,11 @@ public class NonconformanceService {
                 }
             }
         } else {
-            if(!isNull(request.getSelectedNcLetterLines()) && !request.getSelectedNcLetterLines().isEmpty()){
-                for(String ncLetter: request.getSelectedNcLetterLines()){
+            if (!isNull(request.getSelectedNcLetterLines()) && !request.getSelectedNcLetterLines().isEmpty()) {
+                for (String ncLetter : request.getSelectedNcLetterLines()) {
                     Ncline ncLine = nonconformanceDAO.getNcline(request.getNcsn(), ncLetter, request.getBusinessUnit());
                     BigDecimal lineQtyToAdd = new BigDecimal(BigInteger.ZERO);
-                    for(TraceableElementDTO element: elements){
+                    for (TraceableElementDTO element : elements) {
                         NcSerialCreate ncSerialCreate = new NcSerialCreate();
                         ncSerialCreate.setBusinessUnit(ncLine.getBusinessUnit());
                         ncSerialCreate.setNcLetter(ncLine.getNcLetter());
