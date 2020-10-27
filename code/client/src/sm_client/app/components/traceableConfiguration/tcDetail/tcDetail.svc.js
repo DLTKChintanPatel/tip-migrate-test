@@ -788,14 +788,14 @@ class tcDetailService {
             //TODO add datafield
             {
                 "alignment":    'center',
-                "dataType":     'datetime',
+                "dataType":     'date',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeExpiration',
                 "caption":      lang.SHELF_LIFE_EXPIRATION
             },
             {
                 "alignment":    'center',
-                "dataType":     'datetime',
+                "dataType":     'date',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION
@@ -2247,8 +2247,8 @@ class tcDetailService {
         qryParms.validateHeatCode = e.newData.validateHeatCode;
         qryParms.validateWorkOrder = e.newData.validateWorkOrder;
         qryParms.validateReceiverNumber = e.newData.validateReceiverNumber;
-        qryParms.shelfLifeExpiration = e.newData.shelfLifeExpiration != undefined ? e.newData.shelfLifeExpiration : e.oldData.shelfLifeExpiration;
-        qryParms.shelfLifeWipExpiration = e.newData.shelfLifeWipExpiration != undefined ? e.newData.shelfLifeWipExpiration : e.oldData.shelfLifeWipExpiration;
+        qryParms.shelfLifeExpiration = e.newData.shelfLifeExpiration != undefined ? this.dateToFrmtDate(e.newData.shelfLifeExpiration) : this.dateToFrmtDate(e.oldData.shelfLifeExpiration);
+        qryParms.shelfLifeWipExpiration = e.newData.shelfLifeWipExpiration != undefined ? this.dateToFrmtDate(e.newData.shelfLifeWipExpiration) : this.dateToFrmtDate(e.oldData.shelfLifeWipExpiration);
         // qryParms.software
         $log.warn( 'validateLowerLevelRowInputs:qryParms', qryParms );
         let rtn = this.checkLowerLevelRowInputs( qryParms )
