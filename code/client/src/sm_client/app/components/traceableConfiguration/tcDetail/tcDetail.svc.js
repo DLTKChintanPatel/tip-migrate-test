@@ -2717,6 +2717,29 @@ class tcDetailService {
         return this.dataService.findWorkOrderList(params).then(result => result.data);
     }
 
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            let frmtDate = (month + '/' + day + '/' + year);
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
+        } else {
+            return null;
+        }
+    }
+
     static factory ( dataService ) {
         return new tcDetailService( dataService );
     }
