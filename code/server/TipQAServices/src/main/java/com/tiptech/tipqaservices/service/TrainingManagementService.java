@@ -1,4 +1,4 @@
-// LINT_TAG A5C3ED1C29BDAA14BAEB5CC25A21B19BC4D0CDA063DB0ED67192D374B5DBE458
+// LINT_TAG 1392C2905C81F8E9273CEA20168D29CF6E50E4207816B92F664A6FFD3C437EE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -766,12 +766,17 @@ public class TrainingManagementService {
     public TmClassListResponseDTO saveOrUpdateClassScheduling(SaveClassSchedulingRequestDTO req) throws Exception {
         TmClassListResponseDTO response = new TmClassListResponseDTO();
         TmClassScheduleDTO tmClassScheduleDTO = req.getTmClassScheduleDTO();
-        
+
+        if (tmClassScheduleDTO.getTrainingClassSn() == 0) {
+            req.setIsNew(true);
+        } else {
+            req.setIsNew(false);
+        }
         if(req.isIsClassUpdated()){
             //Save Training Class Data
             TmTrainingClass tmTrainingClassOld = trainingManagementDAO.getTmTrainingClassRecord(tmClassScheduleDTO.getTrainingClassSn(),
                     tmClassScheduleDTO.getBusinessUnit());
-                if(!isValidDateComplete(tmClassScheduleDTO, tmTrainingClassOld)) {
+            if(!isValidDateComplete(tmClassScheduleDTO, tmTrainingClassOld)) {
                     response.setMessage("THE_CLASS_CANNOT_BE_CLOSED");
                     return response;
                 }
@@ -791,7 +796,7 @@ public class TrainingManagementService {
                 tmTrainingClass.setRevision(1);
                 tmTrainingClass.setRStatus("A");
             }else{
-                tmTrainingClass.setRevision(tmClassScheduleDTO.getRevision() + 1);
+                tmTrainingClass.setRevision(tmTrainingClassOld.getRevision() + 1);
             }
             if(!isNullorEmpty(req.getIsClassPurposeRevised()) && "T".equals(req.getIsClassPurposeRevised())){
                 long instMtsn = memoService.saveMemoHtml("TM", req.getBusinessUnit(), tmClassScheduleDTO.getClassPurpose(), tmTrainingClass.getTcMtsn());
@@ -1791,7 +1796,6 @@ public class TrainingManagementService {
                 gSkillsToEmp.setRStatus("A");
                 gSkillsToEmp.setSkillReq("F");
                 gSkillsToEmp.setOrigBusinessUnit(inspSkillLevel.getBusinessUnit());
-                continue;
             } else {
                 gSkillsToEmp.setRevision(gSkillsToEmp.getRevision() + 1);
             }

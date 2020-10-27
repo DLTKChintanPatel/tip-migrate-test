@@ -697,6 +697,11 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+                primaryLogins.addAll(ccLogins);
+                ccLogins.removeAll(ccLogins);
+            }
+
             result = sendNcEmail(session, notificationTemplate, templateDescription, escalation, ncRecord, emailOptions,
                     rtype, ncTaskPlanAssignTo, comments, primaryLogins, ccLogins, emailByLogin, nameByLogin);
 
@@ -1089,6 +1094,11 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+                primaryLogins.addAll(ccLogins);
+                ccLogins.removeAll(ccLogins);
+            }
+
             if (!primaryLogins.isEmpty()) {
                 populateTemplateFieldsForDM(notificationTemplate, dmRecord, comments, emailOptions);
 
@@ -1275,6 +1285,11 @@ public class NotificationTemplateService {
             }
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+                primaryLogins.addAll(ccLogins);
+                ccLogins.removeAll(ccLogins);
+            }
 
             String sep = System.lineSeparator();
 
@@ -2200,6 +2215,11 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+                primaryLogins.addAll(ccLogins);
+                ccLogins.removeAll(ccLogins);
+            }
+
             if (!primaryLogins.isEmpty()) {
                 populateTemplateFieldsForCH(notificationTemplate, chRecord, comments, emailOptions);
 
@@ -2743,6 +2763,11 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+                primaryLogins.addAll(ccLogins);
+                ccLogins.removeAll(ccLogins);
+            }
+
             if (!primaryLogins.isEmpty()) {
 
                 // String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
@@ -3003,6 +3028,11 @@ public class NotificationTemplateService {
             }
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+                primaryLogins.addAll(ccLogins);
+                ccLogins.removeAll(ccLogins);
+            }
 
             if (!primaryLogins.isEmpty()) {
 
@@ -3575,6 +3605,11 @@ public class NotificationTemplateService {
 
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+                primaryLogins.addAll(ccLogins);
+                ccLogins.removeAll(ccLogins);
+            }
 
             String sep = System.lineSeparator();
 
