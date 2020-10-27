@@ -60,12 +60,12 @@ public final class HostConnectionUtils {
 
         String sessionFactoryKey = interfaceProfile.getBusinessUnit() + interfaceProfile.getMrpType() + interfaceProfile.getMrpVersion();
         if (isNullorEmpty(sessionFactoryKey)) {
-            logger.log(Level.DEBUG, "MRAS : The sessionFactoryKey is NULL OR EMPTY");
+            logger.log(Level.DEBUG, "The sessionFactoryKey is NULL OR EMPTY");
         } else if (sessionFactories.containsKey(sessionFactoryKey) && !shouldUpdateConnection) {
             response = true;
         } else { 
             try {
-                logger.log(Level.DEBUG, "MRAS : The INTERFACE PROFILE IS :"+ interfaceProfile);
+                logger.log(Level.DEBUG, "The INTERFACE PROFILE IS :"+ interfaceProfile);
                 if (!isNullorEmpty(interfaceProfile.getDbConnUrl()) && !isNullorEmpty(interfaceProfile.getSchemaName()) && !isNullorEmpty(interfaceProfile.getSchemaPassword())) {
                     if(!interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
                         SessionFactory sessionFactoryHost = getSessionFactoryForConfiguration(interfaceProfile.getInterfaceDbType(),
@@ -132,7 +132,7 @@ public final class HostConnectionUtils {
                 .addPackage("com.tiptech.tipqadatamodel")
                 .addProperties(prop)
                 .buildSessionFactory();
-        logger.log(Level.DEBUG, "MRAS : SESSION FACTORY HOST IS :"+sessionFactoryHost);
+        logger.log(Level.DEBUG, "SESSION FACTORY HOST IS :"+sessionFactoryHost);
         return sessionFactoryHost;
     }
 

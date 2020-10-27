@@ -30,7 +30,7 @@ public class SweepService implements Runnable {
     @Override
     @Scheduled(cron = "0 */60 * * * *")
     public void run() {
-        logger.log(Level.DEBUG, "MRAS : SweepService heartbeat");
+        logger.log(Level.DEBUG, "SweepService heartbeat");
         List<ServiceRegistry> nodes;
         nodes = serviceRegistryDAO.getOrphanNodes(60);
 

@@ -37,7 +37,7 @@ public class MessageJobLookupService implements Runnable {
     @Override
     @Scheduled(cron = "10 * * * * *")
     public void run() {
-        logger.log(Level.DEBUG, "MRAS : MessageJobLookupService heartbeat");
+        logger.log(Level.DEBUG, "MessageJobLookupService heartbeat");
         List<MessageJob> jobs;
 
         jobs = messageJobDAO.getPendingJobs(NodeStatus.getNodeId());

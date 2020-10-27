@@ -440,7 +440,7 @@ public class InterfaceDAO {
 
             Session session = sessionFactory.getCurrentSession();
 
-            logger.log(Level.DEBUG, "MRAS : The query to update the agent status is : "+sql.toString());
+            logger.log(Level.DEBUG, "The query to update the agent status is : "+sql.toString());
             SQLQuery query = session.createSQLQuery(sql.toString());
 
             query.setParameter("RunOnce", EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
@@ -495,7 +495,7 @@ public class InterfaceDAO {
 		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 
         Session session = sessionFactory.getCurrentSession();
-        logger.log(Level.DEBUG, "MRAS : The getAgentsInfoByServer query is : "+sql.toString());
+        logger.log(Level.DEBUG, "The getAgentsInfoByServer query is : "+sql.toString());
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("agentServer", agentServer);
@@ -510,7 +510,7 @@ public class InterfaceDAO {
 
         List<Object[]> agentsInfo = query.list();
         if(agentsInfo != null && agentsInfo.size() > 0) {
-            logger.log(Level.DEBUG, "MRAS : The number of agents to run are : "+agentsInfo.size());
+            logger.log(Level.DEBUG, "The number of agents to run are : "+agentsInfo.size());
             for (Object[] queryResult : agentsInfo) {
 
                 try {
