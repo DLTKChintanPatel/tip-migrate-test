@@ -1,4 +1,4 @@
-// LINT_TAG F35D49895B414B67A367E41AE7EB2EFB8ADE7AB9CBEA0EFD995F58FD921EC98C
+// LINT_TAG 288865A3256DB8D69DE08E858C728C57EDDD39DC6FAAC629544273666C697E85
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -64,7 +64,7 @@ class CaTaskPlanController extends CorrectiveActionController {
             "ngChangeEvent": this.updateFollowupText
         };
 
-        this.caTaskPlanSaved = 'F';
+        this.caTaskPlanSaved = false;
     }
 
     activate () {
@@ -489,7 +489,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                             }, 400);
                             this.isModified = false;
 
-                            this.caTaskPlanSaved = 'T';
+                            this.caTaskPlanSaved = true;
                         }
                     } );
             }

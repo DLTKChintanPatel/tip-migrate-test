@@ -1,4 +1,4 @@
-// LINT_TAG 3483918D70E8BBE9742FA60C3806EB6F32583722ADAA37232AB20AAC240B4F3
+// LINT_TAG EC209A7244D7A28CB93EA813C7A707E72CB6DC57B41DC1172A9C4FD324F00251
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -116,7 +116,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("CACauseParentId", displayAdminPane);
 
-        if ($stateParams.caTaskPlanSaved && $stateParams.caTaskPlanSaved == 'T') {
+        if ($stateParams.caTaskPlanSaved) {
             this.saveData();
         }
     }
