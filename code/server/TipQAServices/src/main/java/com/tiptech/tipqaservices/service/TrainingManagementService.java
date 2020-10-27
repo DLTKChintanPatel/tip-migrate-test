@@ -1,4 +1,4 @@
-// LINT_TAG AAC4EBF47BFF7964C37E249AB4E4CCA313DA40FB8F6851F0AB1EF06C2439612E
+// LINT_TAG A5C3ED1C29BDAA14BAEB5CC25A21B19BC4D0CDA063DB0ED67192D374B5DBE458
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,6 +120,7 @@ import java.io.InputStream;
 import java.io.StringWriter;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -814,15 +815,22 @@ public class TrainingManagementService {
                 if(req.getIsDeleting() == null || !req.getIsDeleting()){
                   boolean sendAbsenceMail = false;
                   boolean sendMinAttnedanceMail = false;
+                  boolean sendClassScheduleConfirmationMail = false;
                   if(!isValidClassSchedule(tmClassSchedule, response)) {
                         return response;
                     }
-                  if("A".equals(tmClassSchedule.getAttendance())) {
+                  if("A".equals(tmClassSchedule.getAttendance()) || "T".equals(tmClassSchedule.getConfirmed())) {
                       TmClassSchedule prevTmClassSchedule = trainingManagementDAO.getTmClassSchedule(tmClassSchedule.getClassScheduleSn(), tmClassSchedule.getTrainingClassSn(),
                               tmClassSchedule.getPersonnelId(), tmClassSchedule.getBusinessUnit());
-                      if(prevTmClassSchedule == null ||
-                         (prevTmClassSchedule != null && !"A".equals(prevTmClassSchedule.getAttendance()))) {
+
+                      if("A".equals(tmClassSchedule.getAttendance()) && (prevTmClassSchedule == null ||
+                              (prevTmClassSchedule != null && !"A".equals(prevTmClassSchedule.getAttendance())))) {
                           sendAbsenceMail = true;
+                      }
+
+                      if("T".equals(tmClassSchedule.getConfirmed())
+                              && (prevTmClassSchedule == null || !"T".equals(prevTmClassSchedule.getConfirmed()))) {
+                          sendClassScheduleConfirmationMail = true;
                       }
                   }
 
@@ -835,7 +843,7 @@ public class TrainingManagementService {
                   tmClassSchedule.setWhoModified(userInfo.getLoginId());
                   tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
                   trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
-                  if(sendAbsenceMail || sendMinAttnedanceMail) {
+                  if(sendAbsenceMail || sendMinAttnedanceMail || sendClassScheduleConfirmationMail) {
                       TmNotificationTemplateFieldsDTO templateFieldsDTO  = new TmNotificationTemplateFieldsDTO();
                       templateFieldsDTO.setTrainingClassSn(req.getTmClassScheduleDTO().getTrainingClassSn());
                       templateFieldsDTO.setSkillLevel(req.getTmClassScheduleDTO().getSkillLevel());
@@ -877,6 +885,21 @@ public class TrainingManagementService {
                               templateFieldsDTO.setPersonnelId(user.getPersonnelId());
                               notificationTemplateService.writeEmailRecordForTm(templateFieldsDTO, templateDescription, toIds, subject, false);
                           }
+                      }
+                      if(sendClassScheduleConfirmationMail) {
+                          SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy");
+                          subject = "Confirmation for "+  tmClassScheduleDTO.getCourseDesc() + " Scheduled for "
+                                  + (tmClassScheduleDTO.getPlannedStartDate() != null ?
+                                  formatter.format(tmClassScheduleDTO.getPlannedStartDate()) : "<no date specified>");
+                          templateDescription = "This is to inform you that <FISRT NAME> <LAST NAME> has been confirmed for the <Course/Description> " +
+                                  "training which is scheduled to begin on <Planned Start Date>.";
+
+                          toIds.add(tmClassSchedule.getPersonnelId());
+                          templateFieldsDTO.setPersonnelFirstName(result.getFirstname());
+                          templateFieldsDTO.setPersonnelLastName(result.getLastname());
+                          templateFieldsDTO.setCourseDesc(tmClassScheduleDTO.getCourseDesc());
+                          templateFieldsDTO.setPlannedStartDate(tmClassScheduleDTO.getPlannedStartDate());
+                          notificationTemplateService.writeEmailRecordForTm(templateFieldsDTO, templateDescription, toIds, subject, false);
                       }
 
                   }

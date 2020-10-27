@@ -1,4 +1,4 @@
-// LINT_TAG 41D12E0325C5E8A80AD653167C150AA0143C824177C6E8FF2C70F2A86FB4A0A1
+// LINT_TAG EF16CCF72EBC5E827F4E4E478216935EBA9489E5C4A932AF3B0EE81CB640A311
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -937,6 +937,15 @@ public class NotificationTemplateService {
         return "";
     }
 
+    private String getDateStringWithoutTime(Date date) {
+        if (date != null) {
+            SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
+            String formattedDate = dateFormat.format(date);
+            return formattedDate;
+        }
+        return "";
+    }
+
     private String sanitizeString(String str) {
         return str == null ? "" : str;
     }
@@ -1556,6 +1565,11 @@ public class NotificationTemplateService {
 
         //Personnel to skill relation fields
         text = text.replace("<DATE SKILL EXPIRES>", templateFieldsDTO.getDateSkillExpires() != null ? String.valueOf(templateFieldsDTO.getDateSkillExpires()) : "");
+
+        //Training Class fields
+        text = text.replace("<Planned Start Date>", !isNull(templateFieldsDTO.getPlannedStartDate()) ?
+                getDateStringWithoutTime(templateFieldsDTO.getPlannedStartDate()) : "&lt;no date specified&gt;");
+        text = text.replace("<Course/Description>", StringHelper.isNullorEmpty(templateFieldsDTO.getCourseDesc()) ? templateFieldsDTO.getCourseDesc() : "");
 
         template.setContentText(text);
         // to handle default notifications
