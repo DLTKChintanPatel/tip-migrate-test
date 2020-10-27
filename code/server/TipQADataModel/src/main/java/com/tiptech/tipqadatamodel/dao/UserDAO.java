@@ -1,4 +1,4 @@
-// LINT_TAG 9797675D9F8C38657043BDCBECCA613A5BF9DF56C4D8E4CF6ABB693E71F690E9
+// LINT_TAG 82E55347C51E0DFE698C90400FC61D3343819281801E1D054E360D721C00871B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.chilkatsoft.CkGlobal;
@@ -18,21 +18,20 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import java.sql.SQLException;
-import java.util.ArrayList;
-
-import java.util.List;
-import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 @Repository(value = "UserDAO")
 @Transactional
@@ -85,7 +84,7 @@ public class UserDAO extends BaseDAO {
         
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GSkillsToEmp.class);
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
@@ -226,7 +225,7 @@ public class UserDAO extends BaseDAO {
         sql.append("AND AC_IDS_BUM.BUSINESS_UNIT = :businessUnit \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("loginId", loginId);
         query.setParameter("businessUnit", businessUnit);
@@ -255,7 +254,7 @@ public class UserDAO extends BaseDAO {
          StringBuilder sql = new StringBuilder(2048);
          sql.append("UPDATE AC_IDS SET DFLT_BUSINESS_UNIT = :defaultBU WHERE LOGINID = :loginId");
          Session session = sessionFactory.getCurrentSession();
-         SQLQuery query = session.createSQLQuery(sql.toString());
+         NativeQuery query = session.createNativeQuery(sql.toString());
          query.setParameter("loginId", loginId);
          query.setParameter("defaultBU", defaultBU);
          int result = query.executeUpdate();
@@ -339,7 +338,7 @@ public class UserDAO extends BaseDAO {
             sql.append("SET L_DATA = :ldata ");
             sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
             
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
             query.setParameter("ldata", prefDetails);
             query.executeUpdate();
@@ -404,7 +403,7 @@ public class UserDAO extends BaseDAO {
         sql.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION = :planRevision ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("operationCode", operationCode);
         query.setParameter("loginId", loginId);
@@ -542,7 +541,7 @@ public class UserDAO extends BaseDAO {
         }
         sql.append(" ORDER BY AC.LOGINID ASC \n");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameterList("businessUnits", businessUnitList);
         

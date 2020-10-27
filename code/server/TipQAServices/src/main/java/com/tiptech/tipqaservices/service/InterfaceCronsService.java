@@ -1,4 +1,4 @@
-// LINT_TAG E4091E0E63A64E39F98A3AED875E4F4A3A5E0C4F02FA36109308C3ACFCEB22EF
+// LINT_TAG A87A9185ACAEB8A109796EB14812EF03F709F295E35E23B61EB3B3B96364A471
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,6 +81,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.TmNotificationTemplateFieldsDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
@@ -2389,7 +2390,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             for (SrLetterDistribution srLetterDistribution : srLetterDistributionList) {
                 if (!("T".equals(srLetterDistribution.getUseSupplier()) && "T".equals(srLetterDistribution.getAutomateDistribution()))) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Use of Supplier Report Setup Destination and/or Letter Distribution Automation is not checked for the Distribution Letter record: Description Name: "
+                            "Use of Supplier Report Setup Destination and/or Automate Distribution is not checked for the Distribution Letter record: Description Name: "
                                     + srLetterDistribution.getDistributionName() , logs);
                     continue;
                 }
@@ -2400,7 +2401,7 @@ public class InterfaceCronsService extends InterfaceERPService {
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Supplier letter Distribution prepare letter to send: Description Name: " + srLetterDistribution.getDistributionName() , logs);
-                if (supplierLetterDistributionRequestDTO.getSupplierType() == null) {
+                if (supplierLetterDistributionRequestDTO.getSetupType() == null) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Supplier letter Distribution : Description Name: " + srLetterDistribution.getDistributionName() + " : Missing Letter Setup Type", logs);
                     continue;
@@ -2409,7 +2410,7 @@ public class InterfaceCronsService extends InterfaceERPService {
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Supplier letter Distribution complete letter to send: Description Name: " + srLetterDistribution.getDistributionName()
-                                + " Letter Send Response: " + (letterSendResponse.getMessage() != null ? letterSendResponse.getMessage() : "Success"), logs);
+                                + " Letter Send Response: " + (letterSendResponse.getMessage() != null ? PropertyUtil.getString(letterSendResponse.getMessage()) : "Success"), logs);
             }
             response = true;
         }
