@@ -26,17 +26,26 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
-        IF EXISTS(SELECT * FROM SYS.OBJECTS WHERE TYPE = 'D' AND NAME = 'DF__G_OPERATI__APPLI__3A8D6B76')
-		begin
-		  ALTER TABLE G_OPERATION_EXT DROP CONSTRAINT DF__G_OPERATI__APPLI__3A8D6B76;
-		end;
-		
-		IF EXISTS(SELECT * FROM SYS.OBJECTS WHERE TYPE = 'D' AND NAME = 'DF__G_OPERATI__APPLI__27A4B434')
-		begin
-		  ALTER TABLE G_OPERATION_EXT DROP CONSTRAINT DF__G_OPERATI__APPLI__27A4B434;
-		end;
-		
+        DECLARE @cname  NVARCHAR(128);
+        DECLARE constraint_cur CURSOR
+          FOR select o.name constraint_name
+          from sys.sysconstraints c 
+          join sys.objects o ON o.object_id = c.constid
+          where c.id = object_id('G_OPERATION_EXT')
+          and col_name(c.id, c.colid) = 'APPLIES_TO_MFG_PLAN'
+              
+        OPEN constraint_cur;
+        
+        FETCH NEXT FROM constraint_cur INTO @cname;
+        
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+          EXEC('ALTER TABLE G_OPERATION_EXT DROP CONSTRAINT ' + @cname);
+        
+          FETCH NEXT FROM constraint_cur INTO @cname;
+        END;
+        
+        CLOSE constraint_cur;
 
         set @ex = dbo.columnExists('G_OPERATION_EXT ', 'APPLIES_TO_MFG_PLAN');
         if @ex > 0
