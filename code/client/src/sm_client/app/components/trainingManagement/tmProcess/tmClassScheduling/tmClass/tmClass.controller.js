@@ -1,4 +1,4 @@
-// LINT_TAG 397B385633ED799779BEB01C6E9C58F61D68B52D36AC8B7A4F828AFF2B7F011A
+// LINT_TAG 45F1F815837E32CAB53DFD24E82879F3368231A1E0FF194B47A1146CAE422DC9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -551,29 +551,30 @@ class TmClassController extends TmClassSchedulingController {
         if ( this.skillLevelData.testingReq == 'T' ) {
             message = "APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE";
         }
+        let self = this;
         this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                if ( this.skillLevelData.testingReq != 'T' ) {
+            if (res == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                if ( self.skillLevelData.testingReq != 'T' ) {
                     // see if class members who were Present also have 
                     let prob = false;
-                    for (let i = 0; i < this.scheduleList.size; i++) {
-                        let item = this.scheduleList[i];
+                    for (let i = 0; i < self.scheduleList.length; i++) {
+                        let item = self.scheduleList[i];
                         if (item.attendance == 'P' && !item.dateClassTaken) {
                             prob = true;
                             break;
                         }
                     }
                     if (prob) {
-                        this.showWarningMessage("ATTENDEE_NO_DATE_TAKEN", this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(res => {
-                            if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                                this.showReasonForRevision();
+                        self.showWarningMessage("ATTENDEE_NO_DATE_TAKEN", self.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(res => {
+                            if (res == self.enums.MESSAGE_DIALOG_BOX.OK) {
+                                self.showReasonForRevision();
                             }
                         });
                     } else {
-                        this.showReasonForRevision();
+                        self.showReasonForRevision();
                     }
                 } else {
-                    this.showReasonForRevision();
+                    self.showReasonForRevision();
                 }
             }
         });
