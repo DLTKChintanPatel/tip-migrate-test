@@ -2,6 +2,13 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.util.Date;
 
 public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseDTO {
@@ -25,7 +32,13 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     private boolean validateSerialNumber;
     private boolean validatePartNumber;
     private Integer id;
+
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date shelfLifeExpiration;
+
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date shelfLifeWipExpiration;
     private boolean shelfLifeExpireValidate;
     private boolean shelfLifeWipExpireValidate;
