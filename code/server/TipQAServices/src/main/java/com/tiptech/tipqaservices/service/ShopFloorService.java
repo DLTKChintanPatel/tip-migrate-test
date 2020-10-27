@@ -3013,10 +3013,14 @@ public class ShopFloorService {
                 workOrderQty = op.getWorkOrderQty().longValue();
             }
         }
-        if(stepComplete && parentOperation) {
-            parentOperationObject.setOperationStatus("C");
+        if(parentOperation) {
             parentOperationObject.setMfgQty(workOrderQty-scrapQty);
             parentOperationObject.setDateCodeQuantity(workOrderQty-scrapQty);
+            if(stepComplete) {
+                parentOperationObject.setOperationStatus("C");
+            } else {
+                parentOperationObject.setOperationStatus("S");
+            }
             workOrderDAO.updateMfgQtyForWOCompletion(parentOperationObject);
         }
     }
