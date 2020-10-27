@@ -1,10 +1,6 @@
-// LINT_TAG 8FC18C9CDCEB2A8A6439B3B0ABF998E35C0C8A83F37E7A25D5960F53F278E8C5
+// LINT_TAG 5D38665C4106FBB56722187C38D5592508B96E016BA0284F9FAF821044DDB6C6
 
 package com.tiptech.tipqadatamodel.domain;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
 
@@ -23,8 +19,6 @@ public class SrLetterDistribution extends DomainBase {
     private String reportOption;
     private String automateDistribution;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
     private String supplier;
     private String siteCode;
