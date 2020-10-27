@@ -442,34 +442,39 @@ public class TCMInventoryMasterService {
                 else{
                      RiTransact rTrans = riTransactDAO.getRiTransactRec(riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber());
                      if(isNull(rTrans)){
-                         //42184 TCM: Edits to Receiver Associated Inventory Master Records Insert New Rows on Receiver. Should only happen on Insert of a new IM
-                         if(isNew) {
-                             this.insertRiTransactRecord(tcmInventory, riRecord);
-                         }
+                         this.insertRiTransactRecord(tcmInventory, riRecord);
                      }
                      else{
-                         int res = rTrans.getQtySn().compareTo(BigDecimal.ONE);
-                         if(res == 0){
+                         //42184 TCM: Edits to Receiver Associated Inventory Master Records Insert New Rows on Receiver. Should only happen on Insert of a new IM
+                         if(isNew) {
+                             int res = rTrans.getQtySn().compareTo(BigDecimal.ONE);
+                             if (res == 0) {
+                                 rTrans.setRevision(rTrans.getRevision() + 1);
+                                 rTrans.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+                                 riTransactDAO.saveRiTransactRec(rTrans);
+                                 this.updateTcmInventoryRecDis(tcmInventory, rTrans);
+                             } else if (res == 1) {
+                                 RiTransact rTransNew = new RiTransact();
+                                 String[] excludedProperties = {"riTransactPk", "qtySn", "riTransactSn", "dateTransact"};
+                                 BeanUtils.copyProperties(rTrans, rTransNew, excludedProperties);
+                                 rTransNew.setRiTransactPk(0);
+                                 rTransNew.setRiTransactSn(0);
+                                 rTransNew.setQtySn(BigDecimal.ONE);
+                                 rTransNew.setDateTransact(dateUtils.getCurrentDBDate());
+                                 rTransNew.setRevision(1);
+                                 rTransNew.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+                                 rTransNew = riTransactDAO.saveRiTransactRec(rTransNew);
+                                 BigDecimal newQty = rTrans.getQtySn().subtract(BigDecimal.ONE);
+                                 rTrans.setQtySn(newQty);
+                                 riTransactDAO.saveRiTransactRec(rTrans);
+                                 this.updateTcmInventoryRecDis(tcmInventory, rTrans);
+                             }
+                         } else {
                              rTrans.setRevision(rTrans.getRevision() + 1);
                              rTrans.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+                             rTrans.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
                              riTransactDAO.saveRiTransactRec(rTrans);
-                            this.updateTcmInventoryRecDis(tcmInventory, rTrans);
-                         }
-                         else if(res == 1){
-                            RiTransact rTransNew = new RiTransact();
-                            String[] excludedProperties = {"riTransactPk", "qtySn", "riTransactSn", "dateTransact"};
-                            BeanUtils.copyProperties(rTrans, rTransNew, excludedProperties);
-                            rTransNew.setRiTransactPk(0);
-                            rTransNew.setRiTransactSn(0);
-                            rTransNew.setQtySn(BigDecimal.ONE);
-                            rTransNew.setDateTransact(dateUtils.getCurrentDBDate());
-                            rTransNew.setRevision(1);
-                            rTransNew.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
-                            rTransNew = riTransactDAO.saveRiTransactRec(rTransNew);
-                            BigDecimal newQty =  rTrans.getQtySn().subtract(BigDecimal.ONE);
-                            rTrans.setQtySn(newQty);
-                            riTransactDAO.saveRiTransactRec(rTrans);
-                            this.updateTcmInventoryRecDis(tcmInventory, rTrans);
+                             this.updateTcmInventoryRecDis(tcmInventory, rTrans);
                          }
                      }
                 }
