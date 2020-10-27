@@ -1,4 +1,4 @@
-// LINT_TAG CCA7DC6AB745783DF12400F65556AC066FCFBDB4B699AF6B659AAB65247B7732
+// LINT_TAG 62C55641CA7BCF95C6BCD98F329B3CDCAADECE5EF6CD2965498AFDCA0A708F1A
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -397,6 +397,10 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     validationCheck() {
         if ( !this.record.distributionName ) {
             let warningMessage = this.vari[0].ENTER_DISTRIBUTION_NAME;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        } else if (this.domain.letterSetupTypeList.length == 0) {
+            let warningMessage = this.vari[0].MISSING_LETTER_SETUP_TYPE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }

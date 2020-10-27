@@ -1213,7 +1213,11 @@ class ComponentController {
             str = "" + date.getFullYear();
             let year = pad.substring(0, pad.length - str.length) + str;
             let frmtDate = (month + '/' + day + '/' + year);
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }
@@ -1235,7 +1239,11 @@ class ComponentController {
             str = "" + date.getFullYear();
             let year = pad.substring(0, pad.length - str.length) + str;
             let frmtDate = (year + '-' + month + '-' + day);
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }
@@ -1263,7 +1271,11 @@ class ComponentController {
             let amOrPm = hours >= 12 ? ' pm' : ' am';
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }
@@ -1293,7 +1305,11 @@ class ComponentController {
             let amOrPm = initHours >= 12 ? ' pm' : ' am';
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }
@@ -1320,7 +1336,11 @@ class ComponentController {
             let seconds = pad.substring(0, pad.length - str.length) + str;
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds );
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }
@@ -1351,7 +1371,11 @@ class ComponentController {
             if (!ignoreMilliSeconds) {
                 frmtDate = frmtDate.concat("." + milliseconds);
             }
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }

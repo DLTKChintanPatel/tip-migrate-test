@@ -1,4 +1,4 @@
-// LINT_TAG B7E85CED2913139188B38DD4677B07FFF708C69EC50516858CDB5D0D1BEB7B53
+// LINT_TAG B9D4B2E2509997FEE00A32C0DC213316344A72D4345FD25CAAA55F9E0FA8B580
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -91,6 +91,10 @@ class NonconformanceController extends ComponentController {
         let self = this;
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('CUSTOM_DATE_TIME_MODIFIED', function () {
+            self.dataModified();
         });
 
         if (this.objectIsEmpty(this.userData.menuAccessMap.NCfrmNcProcess65) || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'N') {
@@ -2728,6 +2732,9 @@ class NonconformanceController extends ComponentController {
         elementToView.canDelete = false;
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
         }
         //Convert String to JSON object
         if (elementToView.attributes) {
@@ -2873,6 +2880,7 @@ class NonconformanceController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             this.customElementData[elementIdList[i]] = "";
                             break;
                         case 'timeControlled':
@@ -2930,6 +2938,7 @@ class NonconformanceController extends ComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
+                            case 'datetimewithstamp':
                                 customElementData[dataFromDb[i].elementId] = this.frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
                             case 'timeControlled':
@@ -3131,6 +3140,7 @@ class NonconformanceController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
+                        case 'datetimewithstamp':
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate(this.customElementData[key], true) : null;
                             break;
                         case 'timeControlled'://TODO
@@ -4348,6 +4358,22 @@ class NonconformanceController extends ComponentController {
         let setup = this.domain.ncData.ncTypeObject;
         let currentLoginId = this.userData.loginId;
         return !(record && setup && currentLoginId && record.ncStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.ncWhoResp);
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+            }
+        }
     }
 }
 
