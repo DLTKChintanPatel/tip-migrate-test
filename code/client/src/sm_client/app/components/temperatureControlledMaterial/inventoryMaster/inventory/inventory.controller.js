@@ -1190,22 +1190,24 @@ class inventoryController extends InventoryMasterController {
     updateExpirationDate() {
         if (this.record.shelfLife) {
             if (this.record.manufactureDate) {
-                var d = new Date();
-                d.setDate((this.record.manufactureDate.getDate() + this.record.shelfLife));
-
-                this.record.shelfLifeExpirationDate = new Date();
-                this.record.shelfLifeExpirationDate.setDate(d.getDate());
+                let d = new Date(this.dateToFrmtDate(this.record.manufactureDate));
+                d.setDate((d.getDate() + this.record.shelfLife));
+                this.record.shelfLifeExpirationDate = new Date(d);
             } else {
-                this.record.shelfLifeExpirationDate = angular.copy(this.record.dateOfInventory);
-                this.record.shelfLifeExpirationDate.setDate(this.record.shelfLifeExpirationDate.getDate() + this.record.shelfLife);
+                let d = new Date(this.dateToFrmtDate(this.record.dateOfInventory));
+                d.setDate((d.getDate() + this.record.shelfLife));
+                this.record.shelfLifeExpirationDate = new Date(d);
             }
         }
         if (this.record.lifeLimitDays) {
-            this.record.lifeLimitExpDate = new Date();
             if (this.record.manufactureDate) {
-                this.record.lifeLimitExpDate.setDate(this.record.manufactureDate.getDate() + this.record.lifeLimitDays);
+                let d = new Date(this.dateToFrmtDate(this.record.manufactureDate));
+                d.setDate((d.getDate() + this.record.lifeLimitDays));
+                this.record.lifeLimitExpDate = new Date(d);
             } else {
-                this.record.lifeLimitExpDate.setDate(this.record.lifeLimitExpDate.getDate() + this.record.lifeLimitDays);
+                let d = new Date(this.dateToFrmtDate(this.record.lifeLimitExpDate));
+                d.setDate((d.getDate() + this.record.lifeLimitDays));
+                this.record.lifeLimitExpDate = new Date(d);
             }
         } else {
             this.record.lifeLimitExpDate = null;
