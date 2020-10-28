@@ -1,4 +1,4 @@
-// LINT_TAG 26608B6B9BD36A8A870F479F133B9AB634EB05369F6EB605068D3BB128900352
+// LINT_TAG 9905EF44DF787612E80924D5080D4767596F17DD6AE8AFC2B3C93A083B647122
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -102,6 +102,7 @@ class CustomerMasterAddressController extends CustomerMasterController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.addressDataObj = data.data.gCustomerSites;
+                        this.domain.selectedCustomerSiteData = angular.copy(this.addressDataObj);
                         //this.domain.selectedCustomerSiteData = data.data.gCustomerSites;
                         if (this.addressNewRecord == true) {
                             //this.addressDataObj.push( data.data.gCustomerSites );

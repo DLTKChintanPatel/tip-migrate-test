@@ -1,4 +1,4 @@
-// LINT_TAG DA12AE5BA575F8EBC0FF3F3FFE175C8284936E6AC2A51C94AD2C2C6338F1A67F
+// LINT_TAG 288865A3256DB8D69DE08E858C728C57EDDD39DC6FAAC629544273666C697E85
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -63,6 +63,8 @@ class CaTaskPlanController extends CorrectiveActionController {
             "bindValue":     "followupText",
             "ngChangeEvent": this.updateFollowupText
         };
+
+        this.caTaskPlanSaved = false;
     }
 
     activate () {
@@ -379,7 +381,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     changeStateOnSaveOrCancel () {
         if ( this.state.previousState.name == "app.correctiveaction.cacausecorrectiveaction" ) {
-            this.$state.go( 'app.correctiveaction.cacausecorrectiveaction', {} );
+            this.$state.go( 'app.correctiveaction.cacausecorrectiveaction', { "caTaskPlanSaved": this.caTaskPlanSaved } );
         } else if ( this.state.previousState.name == "app.correctiveaction.cafollowup" ) {
             this.$state.go( 'app.correctiveaction.cafollowup', {} );
         }
@@ -486,6 +488,8 @@ class CaTaskPlanController extends CorrectiveActionController {
                                 self.fillMemoText();
                             }, 400);
                             this.isModified = false;
+
+                            this.caTaskPlanSaved = true;
                         }
                     } );
             }

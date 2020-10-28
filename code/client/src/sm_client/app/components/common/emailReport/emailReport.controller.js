@@ -1,9 +1,10 @@
-// LINT_TAG 18BD62534055DEA7B2034CB0BFD3E9A5768A21D7A7C2C08DE5E697C81EDAADF0
+// LINT_TAG 1D6176BC309D18087CB68C3182A635F9B75EA3EF3B19DF5DC7D672732285D0FF
 'use strict';
 import $log from 'hlog';
 var parentScope = {};
 var emailParams = {};
 var controller = {};
+import Enums from "../enums";
 
 class EmailReportController {
     constructor($stateParams, $state, $q, $scope, $timeout, dataService, messageDialogBoxService) {
@@ -23,6 +24,7 @@ class EmailReportController {
                 'max-height': '100%'
             });
         });
+        this.enums = new Enums();
     }
 
     initialize() {
@@ -40,6 +42,9 @@ class EmailReportController {
         if (this.validateInfo()) {
             let params = this.prepParamsForReport();
             this.dataService.emailReport(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
                 if (data.data) {
                     return data.data;
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 747951AEA4524CEA686AEF373B7FEC182B3700B2E6E2E3D5A9A7CE73FB7BE0C
+// LINT_TAG 62C55641CA7BCF95C6BCD98F329B3CDCAADECE5EF6CD2965498AFDCA0A708F1A
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -239,7 +239,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         params.limitRating = this.record.limitRating;
         params.includeMonth = this.record.includeMonth;
         params.useSupplier = this.record.useSupplier;
-        params.setupType = this.record.setupType ? this.record.setupType.configName : "";
+        params.setupType = this.record.setupType && this.record.setupType.configName ? this.record.setupType.configName : "";
         // params.includeGraphic = this.record.includeGraphic;
         params.reportOption = this.record.reportOption;
         params.automateDistribution = this.record.automateDistribution;
@@ -365,16 +365,17 @@ class LetterDistributionFormViewController extends LetterDistributionController 
             } else if (data.srLetterDistributionRecord) {
                 if (!params.isNew) {
                     let srLetterDistributionRecord = angular.copy(data.srLetterDistributionRecord);
-
                     let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
+
                     if (index != -1) {
                         this.domain.originalGridData[index] = srLetterDistributionRecord;
                     }
                     if (angular.equals(this.domain.currentLetterDistributionGridResults[this.domain.currentRecordIndex], this.domain.currentSelectedRecord)) {
                         this.domain.currentLetterDistributionGridResults[this.domain.currentRecordIndex] = srLetterDistributionRecord;
                     }
+
                     this.domain.currentSelectedRecord = srLetterDistributionRecord;
-                    this.record = data.srLetterDistributionRecord;
+                    this.record = srLetterDistributionRecord;
                     this.record = this.handleRecordDropdowns(this.record);
                 } else {
                     this.record = data.srLetterDistributionRecord;
@@ -396,6 +397,10 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     validationCheck() {
         if ( !this.record.distributionName ) {
             let warningMessage = this.vari[0].ENTER_DISTRIBUTION_NAME;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        } else if (this.domain.letterSetupTypeList.length == 0) {
+            let warningMessage = this.vari[0].MISSING_LETTER_SETUP_TYPE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
