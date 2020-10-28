@@ -1190,8 +1190,11 @@ class inventoryController extends InventoryMasterController {
     updateExpirationDate() {
         if (this.record.shelfLife) {
             if (this.record.manufactureDate) {
+                var d = new Date();
+                d.setDate((this.record.manufactureDate.getDate() + this.record.shelfLife));
+
                 this.record.shelfLifeExpirationDate = new Date();
-                this.record.shelfLifeExpirationDate.setDate(this.record.manufactureDate.getDate() + this.record.shelfLife);
+                this.record.shelfLifeExpirationDate.setDate(d.getDate());
             } else {
                 this.record.shelfLifeExpirationDate = angular.copy(this.record.dateOfInventory);
                 this.record.shelfLifeExpirationDate.setDate(this.record.shelfLifeExpirationDate.getDate() + this.record.shelfLife);

@@ -1,4 +1,4 @@
-// LINT_TAG 51985AB3AC5BC3F1944397D37A10E5EE5D03C46DE7257D9AB1BC9F78FA2B1667
+// LINT_TAG AFDF0F296C8F405FF12D7857DCECE0584D58BF8A5839E348E81A53D6CAB37978
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5839,7 +5839,12 @@ class NcIdentificationController extends NonconformanceController {
         if (moveData) {
             for (let i = 0; i < moveData.length; i++) {
                 toGridData.push(moveData[i]);
-                fromGridData.splice(moveData[i], 1);
+                for (let j = 0; j < fromGridData.length; j++) {
+                    if (moveData[i] == fromGridData[j]) {
+                        fromGridData.splice(j, 1);
+                        break;
+                    }
+                }
             }
         }
     }

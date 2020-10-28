@@ -1,4 +1,4 @@
-// LINT_TAG 37401CFA50CF4F4AD5432B39CD317E5E92A085274BDB77A0B1E9D69B0C17D425
+// LINT_TAG 8E85046B0F889C271599ACF62664BFBCD51A4C17294447820CAF2F513BBA5ADF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2252,7 +2252,13 @@ class ncDiscrepancyController extends NonconformanceController {
                 } else {
                     let dispositionDataListGridData = data.dispositionRecordList;
                     return this.getStandardDispoMemoText(dispositionDataListGridData[0])
-                        .then(() => this.actuallyAppendStandardDispo('R'));
+                        .then(() => {
+                            this.actuallyAppendStandardDispo('R').then(()=>{
+                                if (this.autoAssignSerial) {
+                                    this.closeAllocateDeallocate();
+                                }
+                            });
+                        });
                 }
             });
     }
@@ -3189,7 +3195,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 } else {
                     this.getAllocatedBasedOnLetter(  );
                     this.moveData = [];
-                    if (this.autoAssignSerial) {
+                    if (this.autoAssignSerial && !this.shouldLoadDefaultDiscrepancyText()) {
                         this.closeAllocateDeallocate();
                     }
                 }
