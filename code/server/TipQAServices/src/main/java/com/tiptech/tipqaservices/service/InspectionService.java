@@ -1,4 +1,4 @@
-// LINT_TAG 9C92CE20899F19ED8634C882C1CE3340E7839AE06726568636B0099F877A3F02
+// LINT_TAG C119D8F9FEAA70851FCF89119439787E5AA53F3108DCDCCFA5A52F113026CA1F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4435,7 +4435,7 @@ public class InspectionService {
             }
 
             ipCriteria.setCritDate(now);
-            if(fromGenericIntf) {
+            if(fromGenericIntf || request.isFromQIF()) {
                 ipCriteria.setWhoModified("system");
             } else {
                 ipCriteria.setWhoModified(userInfo.getLoginId());
@@ -5455,7 +5455,7 @@ public class InspectionService {
             ipCriteria.setAccountability("C");
             ipCriteria.setCritRev(1L);
             ipCriteria.setCritDate(now);
-            
+
             if ( !isNullorEmpty(unitOfMeasure)) {
                 ipCriteria.setUnits2(unitOfMeasure);
             }        
@@ -5507,6 +5507,7 @@ public class InspectionService {
             saveIpCriteriaRequest.setBusinessUnit(request.getBusinessUnit());
             saveIpCriteriaRequest.setIsCreating(true);
             saveIpCriteriaRequest.setIsUpdating(false);
+            saveIpCriteriaRequest.setFromQIF(true);
         
             saveCriteriaResult = saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest, false);
             savedCriteriaList.add(saveCriteriaResult);
