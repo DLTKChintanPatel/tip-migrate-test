@@ -1,11 +1,12 @@
 // LINT_TAG 3A3A122E35ECCAA491C5EE45BE5F34F0A931858F4A5E10F932A9EC27323DE232
 package com.tiptech.tipqadatamodel.dao;
 
-import java.io.ByteArrayOutputStream;
-import java.util.Date;
-import java.util.List;
-import javax.mail.Session;
-import java.util.Properties;
+import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRExporterParameter;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.export.JRPdfExporter;
+
 import javax.activation.DataHandler;
 import javax.mail.Authenticator;
 import javax.mail.Message;
@@ -13,16 +14,16 @@ import javax.mail.MessagingException;
 import javax.mail.Multipart;
 import javax.mail.PasswordAuthentication;
 import javax.mail.SendFailedException;
+import javax.mail.Session;
 import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
-import com.tiptech.tipqadatamodel.domain.TEmailOptions;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JRExporterParameter;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.export.JRPdfExporter;
+import java.io.ByteArrayOutputStream;
+import java.util.Date;
+import java.util.List;
+import java.util.Properties;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
@@ -146,10 +147,12 @@ public class InterfaceReportsMailDAO {
             //msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(emailRecipients, false));
             //msg.setRecipients((Message.RecipientType.CC, emailRecipients);
             Transport.send(msg);
-        } catch (SendFailedException ex) {
+        } catch (Exception ex) {
+            ex.printStackTrace();
             if (ex.getClass() == SendFailedException.class) {
-                if (ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
-                    System.out.println(ex.getInvalidAddresses()[0].toString());
+                SendFailedException sendFailedException = (SendFailedException) ex;
+                if (sendFailedException.getInvalidAddresses() != null && sendFailedException.getInvalidAddresses().length > 0) {
+                    System.out.println(sendFailedException.getInvalidAddresses()[0].toString());
                 }
                 return false;
             }
