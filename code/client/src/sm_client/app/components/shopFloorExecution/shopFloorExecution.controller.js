@@ -1,4 +1,4 @@
-// LINT_TAG 6340EBE015C7570D0D8D723FF756E7F9C28E9EF63F7885748C1038A1A01C75CA
+// LINT_TAG 7BAEB63A9D7A91D1E6AEC282980C186507D019C93C113CFE2CA4C8EA3D9A341
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9466,7 +9466,6 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
-                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
                 if (e.dataField == "measure") {
                     if (e.row.data.retrievalMethod == "Formula" || this.objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber) {
                         e.editorOptions.readOnly = true;
