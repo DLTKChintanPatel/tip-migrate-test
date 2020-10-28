@@ -343,7 +343,7 @@
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="!vm.allowShelfLifeExpirationDate() || vm.disableEditRecord()" type="date" ng-model="vm.record.shelfLifeExpirationDate"
-                       ng-change="vm.dataChanged()" style="width:80%" ng-focus="vm.helpModalListener(vm.vari[0].SHELF_LIFE_EXPIRATION_DATE, 'SHELF_LIFE_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:27')">
+                id="shelfLifeExpirationDate" ng-change="vm.dataChanged()" style="width:80%" ng-focus="vm.helpModalListener(vm.vari[0].SHELF_LIFE_EXPIRATION_DATE, 'SHELF_LIFE_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:27')">
             </div>
         </div>
         <div class="col-xs-4">
@@ -353,7 +353,7 @@
             <div class="row">
                 <!-- DDD: 38939 : Made this field read-only -->
                 <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.shelfLifeWipExpirationDate"
-                ng-change="vm.dataChanged()" style="width:80%"
+                id="shelfLifeWIPExpirationDate" ng-change="vm.dataChanged()" style="width:80%"
                 ng-focus="vm.helpModalListener(vm.vari[0].SHELF_LIFE_WIP_EXPIRATION_DATE, 'SHELF_LIFE_WIP_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:28')">
             </div>
         </div>
@@ -363,7 +363,7 @@
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="!vm.allowEditRemainingRoomMins() || vm.disableEditRecord()" type="text" validate-number ng-model="vm.record.remainingRoomMinutes"
-                max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
+                id="remainingRoomMinutes" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                 ng-change="vm.dataChanged()" style="width:80%"
                 ng-focus="vm.helpModalListener(vm.vari[0].REMAINING_ROOM_MINUTES, 'REMAINING_ROOM_MINUTES', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:29')">
             </div>
