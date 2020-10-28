@@ -1,4 +1,4 @@
-// LINT_TAG C3FB3BC534920794FF67B4E631AEB196B114776AC9D8491D5F1054D6C9169F3C
+// LINT_TAG 16A4B4BB99A3732FA6808366812CDB518E5A7F35B3CB8C0C0890E33430C381BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2195,6 +2195,8 @@ public class ShopFloorService {
         rangeDTO.setStartingSerial(startingSerial);
         rangeDTO.setSnUniqueOrSnPn(snUniqueOrSnPn);
         rangeDTO.setPartNumber(request.getPartNumber());
+        rangeDTO.setBusinessUnit(request.getBusinessUnit());
+        rangeDTO.setRemoveStarting(removeStarting);
 
         if (removeStarting) {
             rangeDTO.setQuantity(request.getLotQuantity().intValue() + 1);
@@ -2204,9 +2206,6 @@ public class ShopFloorService {
 
         SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange(session, rangeDTO);
         if ((response.getSerialNumbers() !=null) && response.getSerialNumbers().size() > 0) {
-            if (removeStarting ) {
-                response.getSerialNumbers().remove(0);
-            }
 
             List<GSerialAssignDTO> serialList = new ArrayList<>();
             //String lastSn = null;
@@ -2228,6 +2227,9 @@ public class ShopFloorService {
 
             //gItemMaster.setLastSerialNumberUsed(lastSn);
             //itemDAO.updateItemMaster(gItemMaster);
+        } else {
+            result.setMessage(response.getMessage());
+            result.setMessageType(response.getMessageType());
         }
 
         return result;

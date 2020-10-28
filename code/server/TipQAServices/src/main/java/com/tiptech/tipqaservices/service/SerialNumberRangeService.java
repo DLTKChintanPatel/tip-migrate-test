@@ -1,4 +1,4 @@
-// LINT_TAG EE7EEA821CBC3C89C13533F826F0AF83A853C2DE54EAE307A96B3983D37F24D1
+// LINT_TAG 1F61EB0EE97EE661575BF9AB1407328EDAD260782DCBCFA92394D9849E2092D9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -319,6 +319,10 @@ public class SerialNumberRangeService {
                         serials.remove( s );
                     }
                 }
+            }
+
+            if (serials.size() > 1 && requestDTO.isRemoveStarting()) {
+                serials.remove(0);
             }
 
             if ( isSuccessful && !"N".equals( requestDTO.getCheckDupPnSn() ) && !isNullorEmpty( requestDTO.getModuleType() ) ) {

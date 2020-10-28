@@ -1,3 +1,4 @@
+// LINT_TAG CBC4693BC56FB7DB8363BD3002D19D8D19C902581E9485794C86C7D59F33DDB
 package com.tiptech.tipqaservices.dto;
 
 /**
@@ -14,6 +15,7 @@ public class SerialNumberRangeRequestDTO {
     private String checkDupPnSn;
     private String snUniqueOrSnPn;
     private String partNumber;
+    private boolean removeStarting;
 
     public String getStartingSerial() {
         return startingSerial;
@@ -69,6 +71,14 @@ public class SerialNumberRangeRequestDTO {
 
     public void setCheckDupPnSn(String checkDupPnSn) {
         this.checkDupPnSn = checkDupPnSn;
+    }
+
+    public boolean isRemoveStarting() {
+        return removeStarting;
+    }
+
+    public void setRemoveStarting(boolean removeStarting) {
+        this.removeStarting = removeStarting;
     }
 
     public boolean validate() throws Exception {
