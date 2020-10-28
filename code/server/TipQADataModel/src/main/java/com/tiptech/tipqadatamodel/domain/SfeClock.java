@@ -7,6 +7,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -67,7 +69,30 @@ public class SfeClock  extends DomainBase {
        this.deptNum = deptNum;
        this.workShift = workShift;
     }
-   
+
+    public SfeClock(Object[] element) {
+        this.clockSn = ((BigDecimal)element[0]).longValue();;
+        this.loginid = (String) element[1];
+        this.transactType = (String) element[2];
+        this.workOrder = (String) element[3];
+        this.operationCode = (String) element[4];
+        if (element[5] != null) {
+            this.stepOrder = ((BigDecimal) element[5]).longValueExact();
+        }
+        this.workCenter = (String) element[6];
+        this.clockInOutTime = (Date) element[7];
+        this.businessUnit = (String) element[8];
+        if (element[9] != null) {
+            this.stepOrderSub = ((BigDecimal) element[9]).longValueExact();
+        }
+        this.laborType = (String) element[10];
+        this.rejectDocument = (String) element[11];
+        this.deptNum = (String) element[12];
+        this.sfeClockPk = ((BigDecimal) element[13]).longValueExact();
+        this.workShift = (String) element[14];
+        this.clockFromMachine = (String) element[15];
+    }
+
     public long getSfeClockPk() {
         return this.sfeClockPk;
     }
