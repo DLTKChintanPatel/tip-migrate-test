@@ -1,4 +1,4 @@
-// LINT_TAG 6445E7774D66398C0896BC033EDE8F4C26FC8D21B636C54EDED6AF1D5D8F9317
+// LINT_TAG 50E2F825E1A9E28110BB8048365B0EF0B87CE21F19B5EE606BA75CCB6E491034
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1614,8 +1614,8 @@ class SerialAssignController extends ComponentController {
                     "serialPattern":         this.rangePattern,
                     "moduleType":            'G',
                     "partNumber":            this.workOrderData.partNumber,
-                    "checkDupPnSn":          'P',
-                    "snUniqueOrSnPn":        this.itemMaster.serialNumberUniqueness,
+                    "checkDupPnSn":          this.itemMaster.serialNumberUniqueness,
+                    "snUniqueOrSnPn":        this.snSetup.snUniqueOrSnPn,
                     "businessUnit":          this.userData.businessUnit
                 };
                 this.dataService.validateSerialNumbers(params).then(data => {
