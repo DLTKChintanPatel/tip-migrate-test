@@ -8,13 +8,22 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import com.tiptech.tipqadatamodel.dto.SFEClockAPIRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -51,6 +60,61 @@ public class SfeClockDAO extends BaseDAO {
         }
         cr.addOrder( Order.asc( "clockInOutTime" ) );
         List<SfeClock> sfeClockList = cr.list();
+        return sfeClockList;
+    }
+
+    public List<SfeClockApiDTO> getSfeClockApiData (SFEClockAPIRequestDTO req) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, SFE_CLOCK.OPERATION_CODE, SFE_CLOCK.STEP_ORDER, SFE_CLOCK.WORK_CENTER, SFE_CLOCK.CLOCK_IN_OUT_TIME, SFE_CLOCK.BUSINESS_UNIT, SFE_CLOCK.STEP_ORDER_SUB, SFE_CLOCK.LABOR_TYPE, SFE_CLOCK.REJECT_DOCUMENT, SFE_CLOCK.DEPT_NUM, SFE_CLOCK.SFE_CLOCK_PK, SFE_CLOCK.WORK_SHIFT, SFE_CLOCK.CLOCK_FROM_MACHINE\n" +
+                ", TM_PERSONNEL.PERSONNEL_ID\n" +
+                ", G_WORK_ORDER_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE\n" +
+                "  FROM SFE_CLOCK \n" +
+                "    LEFT JOIN TM_PERSONNEL on TM_PERSONNEL.LOGINID = SFE_CLOCK.LOGINID and TM_PERSONNEL.PISN in (SELECT MAX(PISN) from TM_PERSONNEL GROUP BY LOGINID)\n" +
+                " LEFT JOIN G_WORK_ORDERS on G_WORK_ORDERS.WORK_ORDER = SFE_CLOCK.WORK_ORDER and G_WORK_ORDERS.BUSINESS_UNIT = SFE_CLOCK.BUSINESS_UNIT\n" +
+                " LEFT JOIN G_WORK_ORDER_OPERATION_STEPS on " +
+                " G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = SFE_CLOCK.WORK_ORDER " +
+                " and G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = SFE_CLOCK.STEP_ORDER " +
+                " and G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = SFE_CLOCK.STEP_ORDER_SUB " +
+                " and G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV = G_WORK_ORDERS.ROUTE_REV " +
+                " and G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = SFE_CLOCK.BUSINESS_UNIT ");
+        sql.append(" where SFE_CLOCK.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" and SFE_CLOCK.WORK_ORDER = :workOrder ");
+
+        sql.append(" and SFE_CLOCK.CLOCK_IN_OUT_TIME >= :startDate ");
+
+        if(req.getEndDate() != null) {
+            sql.append(" and SFE_CLOCK.CLOCK_IN_OUT_TIME < :endDate ");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        query.setParameter("workOrder", req.getWorkOrder());
+
+        if(req.getStartDate() != null) {
+            query.setParameter("startDate", req.getStartDate());
+        } else {
+            Date currentDate = utilDAO.getDBCurrentDate();
+            LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+            localDateTime = localDateTime.minusHours(24);
+            Date currentDateMinus24Hours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+            query.setParameter("startDate", currentDateMinus24Hours);
+        }
+
+        if(req.getEndDate() != null) {
+            query.setParameter("endDate", dateUtils.addDay(req.getEndDate(), 1));
+        }
+
+        List<SfeClockApiDTO> sfeClockList = new ArrayList<>();
+
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            SfeClockApiDTO record = new SfeClockApiDTO(element);
+            sfeClockList.add(record);
+        }
+
         return sfeClockList;
     }
     

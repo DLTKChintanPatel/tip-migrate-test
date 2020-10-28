@@ -116,6 +116,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockAPIRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
@@ -136,6 +137,7 @@ import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
+import com.tiptech.tipqadatamodel.dto.SfeClockApiDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
@@ -197,6 +199,7 @@ import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEClockAPIResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
@@ -1385,6 +1388,18 @@ public class ShopFloorService {
         SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
         List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime() );
         SFEClockResponseDTO response = new SFEClockResponseDTO();
+        response.setSfeClockList( sfeClockList );
+        return response;
+    }
+
+    public SFEClockAPIResponseDTO getViewTimeForAPI (SFEClockAPIRequestDTO req ) throws Exception {
+        SFEClockAPIResponseDTO response = new SFEClockAPIResponseDTO();
+        if(StringHelper.isNullorEmpty(req.getWorkOrder()) ) {
+            response.setMessage( "Work Order is Required" );
+        } else if(StringHelper.isNullorEmpty(req.getBusinessUnit()) ) {
+            response.setMessage( "Business Unit is Required" );
+        }
+        List<SfeClockApiDTO> sfeClockList = sfeClockDAO.getSfeClockApiData(req);
         response.setSfeClockList( sfeClockList );
         return response;
     }

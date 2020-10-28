@@ -2708,6 +2708,10 @@ public class ComplaintHandlingService {
 //                finalStatus = getNextConfiguredStatus(null, chType, finalStatus, ncPwadmin);
 //            }
 //        }
+        ChProcessToNextStatusResponseDTO approvalGroupCheck = new ChProcessToNextStatusResponseDTO();
+        if(finalStatus == ComplaintHandlingStatus.WA){
+            approvalGroupCheck = checkForApprovalGrp(chRecordObj, approvalGroupCheck, req);
+        }
 
         String approvalGroup = "";
         switch (finalStatus) {
@@ -2719,6 +2723,14 @@ public class ComplaintHandlingService {
                 break;
             case WA:
                 approvalGroup = getConditionalAssignTo(chRecordObj, chType.getAutoAssignAuthorWa(), null);
+                if (isNullorEmpty(approvalGroup)) {
+                    approvalGroup = "";
+                    if(approvalGroupCheck != null
+                            && approvalGroupCheck.getApprovalGroups() != null
+                            && approvalGroupCheck.getApprovalGroups().size() > 0) {
+                        approvalGroup = approvalGroupCheck.getApprovalGroups().get(0).getGroupId();
+                    }
+                }
                 break;
             case WCL:
                 approvalGroup = getConditionalAssignTo(chRecordObj, chType.getAutoAssignAuthorWcl(), chType.getDfltApprGrpWcl());
