@@ -9983,3 +9983,4 @@ APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE_NO_TEST = You are 
 SKILL_LEVEL_REQUIRED = Skill Level is required.
 ATTENDEE_NO_DATE_TAKEN = Attendees do not have the "Date Class Taken" populated when they are marked Present.
 MISSING_LETTER_SETUP_TYPE = No Letter Setup Type found. Please set up a Supplier Letter Type before continuing.
+FIRST_CREATE_ADDRESS_BFR_CNT = Please first create an Address before adding a Contact

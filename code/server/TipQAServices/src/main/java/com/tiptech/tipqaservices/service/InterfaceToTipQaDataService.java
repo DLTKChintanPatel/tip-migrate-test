@@ -1,4 +1,4 @@
-// LINT_TAG E75D03C73AD722CFD7319277A65B9DE3422C4CA9B7BDFB24F7AFBE771B803F5B
+// LINT_TAG C0A77469B66BD19BD604AE0E64E313B354CCEBB1402EC4FFB7BB34F6D27A4B79
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1125,6 +1125,7 @@ public class InterfaceToTipQaDataService {
         Boolean lowerBomResponse = false;
         Boolean lowerBomExtResponse = false;
         SnBomLower snBomLower = null;
+        SnBomLowerExt snBomLowerExt = null;
         SnBomUpper templateBomUpper = null;
 
         Map<String, SnBomLower> snBomLowerObjectMap = new HashMap<>();
@@ -1185,6 +1186,8 @@ public class InterfaceToTipQaDataService {
                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                     refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
 
+            snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
+
             if("D".equals(stgBomlower.getTransType()) && isWOSubAgent) {
                 List<SnBomLower> snBomLowersToDelete = itemDAO.getSnBomLowersWithSameLLPart(
                         snBomUpper.getUlsn(), previousUlRev, stgBomlower.getLlPartNumber(),
@@ -1219,11 +1222,20 @@ public class InterfaceToTipQaDataService {
             String[] lowerPropertiesToSkip = {"traceByDateCode", "traceByHeatCode", "traceByLotCode", "traceByReceiverNumber",
                     "traceBySerialNumber", "traceByUid", "traceByWorkOrder", "traceByTraceCode"};
 
+            if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType())){
+                String[] tempArray = lowerPropertiesToSkip;
+                lowerPropertiesToSkip = new String[tempArray.length + 1];
+                System.arraycopy(tempArray, 0, lowerPropertiesToSkip, 0 ,tempArray.length);
+                copyProperties(tempArray, lowerPropertiesToSkip);
+                lowerPropertiesToSkip[tempArray.length] = "traceByShelfLife";
+            }
+
             Boolean shouldProcessSnLower = !"D".equals(stgBomlower.getTransType()) || (!isNullorEmpty(stgBomlower.getLlRefDesignator()) && !isWOSubAgent);
 
             if (shouldProcessSnLower) {
 
                 snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
+                snBomLowerExt = stgBomDAO.setBomLowerExtFromItemMasterExt(snBomLowerExt, stgBomlower.getBusinessUnit(), stgBomlower.getLlPartNumber());
                 snBomLower.setLlUlsn(snBomUpper.getUlsn());
                 snBomLower.setUlRev(snBomUpper.getUlRev());
                 snBomLower.setWorkOrder(snBomUpper.getWorkOrder());
@@ -1261,6 +1273,8 @@ public class InterfaceToTipQaDataService {
                 }
 
                 try {
+                    snBomLower.setSnBomLowerExt(snBomLowerExt);
+                    snBomLowerExt.setSnBomLower(snBomLower);
                     lowerBomResponse = stgBomDAO.saveOrUpdate(snBomLower);
                     if(isWOSubAgent && shouldProcessLowerExt) {
                         if (templateBomUpper.getSnBomUpperPk() > 0) {
