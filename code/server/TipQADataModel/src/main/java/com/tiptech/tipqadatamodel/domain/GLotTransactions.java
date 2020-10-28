@@ -1,6 +1,11 @@
-// LINT_TAG 82A454B6A5F443B98787B76BB6D944BFEC237791B9D199029F4A98AD7717925B
+// LINT_TAG 9F9981A077EB16E314F5F44EB70D3668AED2643DDC18D943050ADDBDBE7C2C09
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -26,6 +31,8 @@ public class GLotTransactions {
     private String delimiter;
     private String locator;
     private String lotNumber;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date expirationDate;
     private String planningGroup;
     private BigDecimal transactionQuantity;

@@ -1,4 +1,4 @@
-// LINT_TAG 1A758C0614CE91328E34E7AE5D7EF878774A6A5EF2155ED20F11A0BED551A9F0
+// LINT_TAG DA480461AF9B0D40AC2078E254BAFBC926547309A21CE06EB2CA2DE409F7DD47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
@@ -63,7 +66,14 @@ public class StgBomDAO {
 
     @Autowired
     private MemosDAO memosDAO;
-    
+
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
+
     public List<StgBomUpper> getBomUppers(String businessUnit){
 
         Session session = sessionFactory.getCurrentSession();
@@ -455,5 +465,18 @@ public class StgBomDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<SnBomLower> result = session.createQuery(criteria).getResultList();
         return !result.isEmpty();
+    }
+
+    public SnBomLowerExt setBomLowerExtFromItemMasterExt(SnBomLowerExt snBomLowerExt, String businessUnit, String llPartNumber){
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        List<String> buList = new ArrayList();
+        buList.add(businessUnit);
+        buList.add(gBusinessUnit.getParentBu());
+        List<GItemMasterExt> itemMasterExtList = itemDAO.getItemMasterExtList(llPartNumber, buList);
+        if(itemMasterExtList != null && itemMasterExtList.size() >= 1) {
+            GItemMasterExt itemMasterExt = itemMasterExtList.get(0);
+            snBomLowerExt.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber());
+        }
+        return snBomLowerExt;
     }
 }

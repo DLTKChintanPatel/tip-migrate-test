@@ -1,4 +1,4 @@
-// LINT_TAG 6044A4C7A701A9E897A6AD58AE6446AA443DAC950EBE7FC4C98BEE5E8F630195
+// LINT_TAG BA4B3B4DFB852474AC8B51A99EED2419CC349D95C8378EEE75D56FBE7126BFC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,8 +70,8 @@ public class QIFService {
             }
         }
         
-        response.setPartNumber(partNumber);
-        response.setPartRevision(partRevision);
+        response.setPartNumber(partNumber.toUpperCase());
+        response.setPartRevision(partRevision.toUpperCase());
         
         return response;
     }
@@ -101,7 +101,7 @@ public class QIFService {
                                         if (actualComponentData.getElementsByTagName("SerialNumber").getLength() > 0 &&
                                                 actualComponentData.getElementsByTagName("SerialNumber").item(0).getTextContent() != null ) {
                                             SerialDTO serialData = new SerialDTO();
-                                            serialData.setSerialNum(actualComponentData.getElementsByTagName("SerialNumber").item(0).getTextContent());
+                                            serialData.setSerialNum(actualComponentData.getElementsByTagName("SerialNumber").item(0).getTextContent().toUpperCase());
                                             serialDTOList.add(serialData);
                                         }
                                     }
@@ -154,7 +154,7 @@ public class QIFService {
                                                 Element customerOrganization = (Element) customerOrganizationNode;
                                                 if (customerOrganization.getElementsByTagName("CustomerNumber").getLength() > 0 &&
                                                         customerOrganization.getElementsByTagName("CustomerNumber").item(0).getTextContent() != null ) {
-                                                    statisticalData.setCustomerNumber(customerOrganization.getElementsByTagName("CustomerNumber").item(0).getTextContent());
+                                                    statisticalData.setCustomerNumber(customerOrganization.getElementsByTagName("CustomerNumber").item(0).getTextContent().toUpperCase());
                                                 }
                                             }
                                         }                                            
@@ -214,7 +214,7 @@ public class QIFService {
                     if ( itemChildNodeData.getElementsByTagName("Name").getLength() > 0 &&
                             itemChildNodeData.getElementsByTagName("Name").item(0).getTextContent() != null ) {
                         qifCriteriaDataDTO = new QIFCriteriaDataDTO();
-                        qifCriteriaDataDTO.setCritCode(itemChildNodeData.getElementsByTagName("Name").item(0).getTextContent());
+                        qifCriteriaDataDTO.setCritCode(itemChildNodeData.getElementsByTagName("Name").item(0).getTextContent().toUpperCase());
                     }
                     if ( qifCriteriaDataDTO != null ) {
                         if ( itemChildNodeData.getElementsByTagName("Description").getLength() > 0 &&
@@ -329,7 +329,8 @@ public class QIFService {
                         if ( isNullorEmpty(qifCriteriaDataDTO.getCritDesc())) {
                             if ( !isNullorEmpty(qifCriteriaDataDTO.getTarget()) && (new BigDecimal(qifCriteriaDataDTO.getTarget()).compareTo(BigDecimal.ZERO) > 0) ) {
                                 qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getTarget());
-                            } else {
+                            } else if ( !isNullorEmpty(qifCriteriaDataDTO.getNegativeTolerance()) ||
+                                    !isNullorEmpty(qifCriteriaDataDTO.getPositiveTolerance()) ) {
                                 if ( !isNullorEmpty(qifCriteriaDataDTO.getNegativeTolerance()) ) {
                                     qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getNegativeTolerance());
                                 }
@@ -340,7 +341,26 @@ public class QIFService {
                                         qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getCritDesc().concat(" ").concat(qifCriteriaDataDTO.getPositiveTolerance()));
                                     }
                                 }
+                            } else if ( "M".equals(qifCriteriaDataDTO.getToleranceType()) ) {
+                                if ( qifCriteriaDataDTO.getSpecMin() != null ) {
+                                    qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getSpecMin().toString());
+                                }
+                                if ( qifCriteriaDataDTO.getSpecMax() != null ) {
+                                    if ( isNullorEmpty(qifCriteriaDataDTO.getCritDesc()) ) {
+                                        qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getSpecMax().toString());
+                                    } else {
+                                        qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getCritDesc().concat(" ").concat(qifCriteriaDataDTO.getSpecMax().toString()));
+                                    }
+                                }
+                            } else if ( "N".equals(qifCriteriaDataDTO.getToleranceType()) && qifCriteriaDataDTO.getSpecMin() != null ) {
+                                qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getSpecMin().toString());
+                            } else if ( "X".equals(qifCriteriaDataDTO.getToleranceType()) && qifCriteriaDataDTO.getSpecMax() != null ) {
+                                qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getSpecMax().toString());
                             }
+                        }
+
+                        if ( !isNullorEmpty(qifCriteriaDataDTO.getCritDesc()) && qifCriteriaDataDTO.getCritDesc().length() > 30 ) {
+                            qifCriteriaDataDTO.setCritDesc(qifCriteriaDataDTO.getCritDesc().substring(0, 29));
                         }
 
                         qifCriteriaDataDTOList.add(qifCriteriaDataDTO);
@@ -523,7 +543,7 @@ public class QIFService {
                                                                 Element characteristicStatusData = (Element) statusChildNode;
                                                                 if (characteristicStatusData.getElementsByTagName("CharacteristicStatusEnum").getLength() > 0 &&
                                                                         characteristicStatusData.getElementsByTagName("CharacteristicStatusEnum").item(0).getTextContent() != null) {
-                                                                    qifMeasurementDataDTO.setAttribute(characteristicStatusData.getElementsByTagName("CharacteristicStatusEnum").item(0).getTextContent());
+                                                                    qifMeasurementDataDTO.setAttribute(characteristicStatusData.getElementsByTagName("CharacteristicStatusEnum").item(0).getTextContent().toUpperCase());
                                                                 }
                                                             }
                                                         }
@@ -531,7 +551,7 @@ public class QIFService {
                                                 }
                                             }
                                             if ( !isNullorEmpty(serialNumber) ) {
-                                                qifMeasurementDataDTO.setSerialNumber(serialNumber);
+                                                qifMeasurementDataDTO.setSerialNumber(serialNumber.toUpperCase());
                                                 if ("PASS".equals(qifMeasurementDataDTO.getAttribute())) {
                                                     qifMeasurementDataDTO.setPassQty(1L);
                                                 }
@@ -558,7 +578,7 @@ public class QIFService {
                                                 }                      
                                             }
                                             if ( !isNullorEmpty(criteriaName) ) {
-                                                qifMeasurementDataDTO.setCritCode(criteriaName);
+                                                qifMeasurementDataDTO.setCritCode(criteriaName.toUpperCase());
                                                 qifMeasurementDataDTOList.add(qifMeasurementDataDTO);
                                             }
                                             criteriaName = null;
@@ -672,9 +692,9 @@ public class QIFService {
             }
         }      
         
-        response.setCustomerNumber(customerNumber);
-        response.setSupplierNumber(supplierNumber);
-        response.setPoNumber(poNumber);
+        response.setCustomerNumber(customerNumber.toUpperCase());
+        response.setSupplierNumber(supplierNumber.toUpperCase());
+        response.setPoNumber(poNumber.toUpperCase());
         
         return response;
     }
