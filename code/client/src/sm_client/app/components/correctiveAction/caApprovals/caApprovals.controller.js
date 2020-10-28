@@ -1,4 +1,4 @@
-// LINT_TAG EFE42AAC25AF4DC583E5E4B56390AFEC4D66FCDB845B2CB0338D927997309F8E
+// LINT_TAG F9C9E0BF76F15CD8F32B1BAA74789AB9EDD1ED087E065B8A20DAD0585282F0CD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -155,12 +155,12 @@ class CaApprovalsController extends CorrectiveActionController {
     getApprRejectReasons () {
         let params = {
             "apprRejectQuery": {
-                "apprReject":     null,
-                "apprRejectDesc": null,
-                "appliesToCa":    'T',
-                "appliesToCh":    null,
-                "appliesToDm":    null,
-                "appliesToNc":    null
+                "apprRejectReason": null,
+                "apprRejectDesc":   null,
+                "appliesToCa":      'T',
+                "appliesToCh":      null,
+                "appliesToDm":      null,
+                "appliesToNc":      null
             },
             "rStatus":      "A",
             "businessUnit": this.userData.businessUnit
@@ -172,15 +172,27 @@ class CaApprovalsController extends CorrectiveActionController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.apprRejectReasons = data.data.apprRejectList;
+                    for (let reason of this.apprRejectReasons) {
+                        if (reason.apprRejectDesc) {
+                            reason.apprRejectText = `${reason.apprRejectReason} - ${reason.apprRejectDesc}`;
+                        } else {
+                            reason.apprRejectText = reason.apprRejectReason;
+                        }
+                    }
+                    this.apprRejectReasons.sort((first, second) => {
+                        return first.apprRejectText.localeCompare(second.apprRejectText);
+                    });
                 }
             } );
     }
 
     requestApprReject () {
-        this.apprRejectReason = this.apprRejectReasons ? (this.apprRejectReasons.length > 0 ? this.apprRejectReasons[0].apprRejectReason : null) : null;
+        this.apprRejectReason = null;
         this.apprRejectComment = "";
         this.apprRejectReasonConfirmed = false;
         this.apprRejectCommentConfirmed = false;
+        this.reqApprRejectReason = this.caType.caTypeExt.reqApprRejectReason == 'P';
+        this.reqApprRejectComment = this.caType.caTypeExt.reqApprRejectComment == 'P';
         angular.element('#apprRejectReason').modal('show');
     }
 

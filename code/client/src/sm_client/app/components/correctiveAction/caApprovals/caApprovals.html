@@ -5,7 +5,7 @@
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.caPwadmin.alwApprGroupAdd =='F'" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.caPwadmin.apprOverride == 'F'" ng-click="vm.markNotAppli()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.requestApprReject()">{{vm.vari[0].MARK_AS_REJECT}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsReject()">{{vm.vari[0].MARK_AS_REJECT}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.commentsReadOnly" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>
             </div>
         </div>
@@ -136,13 +136,13 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label ng-attr-title="{{vm.vari[0].APPROVAL_REJECTION_REASON}}">{{vm.vari[0].APPROVAL_REJECTION_REASON}}</label><span ng-show="vm.caType.caTypeExt.reqApprRejectReason == 'P'" class="required">*</span>
-                        <select id="apprRejectReasonField" class="form-control" ng-options="item.apprRejectReason as item.apprRejectReason + ' - ' + item.apprRejectDesc for item in vm.apprRejectReasons" ng-model="vm.apprRejectReason" ng-class="{'required-field': vm.caType.caTypeExt.reqApprRejectReason == 'P'}"></select>
+                        <select id="apprRejectReasonField" class="form-control" ng-options="item.apprRejectReason as item.apprRejectText for item in vm.apprRejectReasons" ng-model="vm.apprRejectReason" ng-class="{'required-field': vm.reqApprRejectReason}"></select>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
                         <label ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label><span ng-show="vm.caType.caTypeExt.reqApprRejectComment == 'P'" class="required">*</span>
-                        <div id="apprRejectCommentField" dx-html-editor="vm.getEditorConfigApprRejectComment()" ng-class="{'required-field': vm.caType.caTypeExt.reqApprRejectComment == 'P'}"></div>
+                        <div id="apprRejectCommentField" dx-html-editor="vm.getEditorConfigApprRejectComment()" ng-class="{'required-field': vm.reqApprRejectComment}"></div>
                     </div>
                 </div>
             </div>

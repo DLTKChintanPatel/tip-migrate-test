@@ -1,4 +1,4 @@
-// LINT_TAG D1AE77F5C7607BF4386E6B93EEEB9828AD14922184E9F610119E9AAAAF798B15
+// LINT_TAG 1E918C59EDC3FD9811B277FC404DC4FF0637FCB4AC107AD08149109B3C7A5331
 'use strict';
 import $log from 'hlog';
 import ApprRejectController from '../apprReject.controller';
@@ -37,7 +37,11 @@ class ApprRejectFormViewController extends ApprRejectController {
             if (self.record.apprRejectReason && self.record.apprRejectReason != "") {
                 self.saveData(self.record);
             } else {
-                self.messageDialogBoxService.show(self.vari[0].PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING, self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.messageDialogBoxService.show(self.vari[0].PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    setTimeout(() => {
+                        $('#apprRejectReason').focus();
+                    }, 0);
+                });
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
