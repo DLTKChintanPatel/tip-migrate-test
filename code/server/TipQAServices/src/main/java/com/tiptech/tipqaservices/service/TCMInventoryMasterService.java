@@ -422,7 +422,7 @@ public class TCMInventoryMasterService {
                 for(RiTransact trans : transList) {
                     transQty = transQty.add(trans.getQtySn());
                 }
-                RiTransact rTrans = riTransactDAO.getRiTransactRec(riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber());
+                RiTransact rTrans = riTransactDAO.getRiTransactRec(riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), "");
                 if((riRecord.getLotQty().compareTo(transQty) == -1 || riRecord.getLotQty().compareTo(transQty) == 0) && isNull(rTrans)) {
                     response.setMessage("RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT");
                 }
@@ -440,7 +440,8 @@ public class TCMInventoryMasterService {
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
                 else{
-                     RiTransact rTrans = riTransactDAO.getRiTransactRec(riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber());
+                    RiTransact rTrans = riTransactDAO.getRiTransactRec(riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), isNew ? "" : tcmInventory.getInventoryItemNumber());
+
                      if(isNull(rTrans)){
                          this.insertRiTransactRecord(tcmInventory, riRecord);
                      }

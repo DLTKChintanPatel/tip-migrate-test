@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
+<!-- 2020-10-28T10:43:46 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="NCLabelReport" pageWidth="216" pageHeight="360" columnWidth="216" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="4bce79e6-f8d1-4770-828f-475b51cc8992">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -45,7 +46,7 @@
 				</textElement>
 				<text><![CDATA[NC Number:]]></text>
 			</staticText>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement style="Detail" x="62" y="7" width="153" height="12" uuid="2ce88534-0d19-489f-a532-0dfc4564f1b0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -73,7 +74,7 @@
 				</textElement>
 				<text><![CDATA[NC Qty:]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement style="Detail" x="46" y="78" width="28" height="12" uuid="76679f6e-d241-49e7-ad36-46b71b99996f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -92,7 +93,7 @@
 				</textElement>
 				<text><![CDATA[Date Created:]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement style="Detail" x="142" y="78" width="73" height="12" uuid="f0866330-349e-4874-9bf0-48af1f2130b1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -110,7 +111,7 @@
 				</textElement>
 				<text><![CDATA[Location Code:]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement style="Detail" x="78" y="92" width="137" height="12" uuid="76679f6e-d241-49e7-ad36-46b71b99996f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -152,7 +153,7 @@
 					<jr:codeExpression><![CDATA[$F{partNumber}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement style="Detail" x="65" y="106" width="150" height="12" uuid="64c8c1fb-cf1b-4e1c-af90-55fc4ac1a6b7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -200,7 +201,7 @@
 				</textElement>
 				<text><![CDATA[BAR CODE TO LONG]]></text>
 			</staticText>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement style="Detail" x="60" y="42" width="155" height="12" uuid="dfe3af7e-bda9-41e8-8c51-7ab9370540aa">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -209,7 +210,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{woNumber}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement style="Detail" x="53" y="145" width="162" height="12" uuid="76679f6e-d241-49e7-ad36-46b71b99996f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -227,7 +228,7 @@
 				</textElement>
 				<text><![CDATA[Author:]]></text>
 			</staticText>
-			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement style="Detail" x="45" y="160" width="147" height="12" uuid="419a505c-c8cf-4d7c-a3ac-760c8d857294">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -246,7 +247,7 @@
 				</textElement>
 				<text><![CDATA[Description:]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement style="Detail" stretchType="ElementGroupHeight" x="4" y="190" width="205" height="107" uuid="394348f9-1810-48eb-97c2-e63ea669d8d6">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
