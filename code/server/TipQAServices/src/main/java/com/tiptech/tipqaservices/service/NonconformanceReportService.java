@@ -1,4 +1,4 @@
-// LINT_TAG 85D1272A5FA44B5E935678CB4E2B082EFE1A795BEA845665601436671E7B01AE
+// LINT_TAG 80889316E44DCB4732EB82404BB1F66DD92E1B3E910CF7C194E90880CC3092BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2135,6 +2135,12 @@ public class NonconformanceReportService {
         ncLabel.setRevision(ncRecord.getNcPnRev());
         ncLabel.setDefectLocation(ncRecord.getNcLocation());
         ncLabel.setDescription(ncRecord.getNcSummary());
+        if(isNullorEmpty(ncLabel.getWoNumber())){
+            ncLabel.setWoNumber("&&BLANK&&");
+        }
+        if(isNullorEmpty(ncLabel.getPartNumber())){
+            ncLabel.setPartNumber("&&BLANK&&");
+        }
         labelContents.add(ncLabel);
 
         JRBeanCollectionDataSource ncLabelDataSource = new JRBeanCollectionDataSource(labelContents);

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2020-10-28T10:43:46 -->
+<!-- 2020-10-28T13:45:34 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="NCLabelReport" pageWidth="216" pageHeight="360" columnWidth="216" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="4bce79e6-f8d1-4770-828f-475b51cc8992">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -130,7 +130,8 @@
 			</componentElement>
 			<componentElement>
 				<reportElement positionType="Float" x="3" y="55" width="212" height="20" isRemoveLineWhenBlank="true" uuid="0648eba4-09e7-425e-a111-18fd798e2744">
-					<printWhenExpression><![CDATA[$F{woNumber}.length() <= 17]]></printWhenExpression>
+					<property name="com.jaspersoft.studio.unit.barWidth" value="pixel"/>
+					<printWhenExpression><![CDATA[$F{woNumber} != "&&BLANK&&" && $F{woNumber}.length() <= 17]]></printWhenExpression>
 				</reportElement>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{woNumber}]]></jr:codeExpression>
@@ -147,7 +148,7 @@
 			</staticText>
 			<componentElement>
 				<reportElement positionType="Float" x="2" y="121" width="213" height="20" isRemoveLineWhenBlank="true" uuid="4017a45a-3cad-4f55-971b-19d3832376b3">
-					<printWhenExpression><![CDATA[$F{partNumber}.length() <= 17]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$F{partNumber}.length() <= 17 && $F{partNumber} != "&&BLANK&&"]]></printWhenExpression>
 				</reportElement>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{partNumber}]]></jr:codeExpression>
@@ -160,7 +161,7 @@
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{partNumber} != "&&BLANK&&" ? $F{partNumber} : ""]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement style="Column header" x="4" y="145" width="49" height="12" forecolor="#000000" uuid="bdb270ee-3b2a-47b5-80f0-8d792f618a0f">
@@ -208,7 +209,7 @@
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{woNumber}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{woNumber} != "&&BLANK&&" ? $F{woNumber} : ""]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement style="Detail" x="53" y="145" width="162" height="12" uuid="76679f6e-d241-49e7-ad36-46b71b99996f">
