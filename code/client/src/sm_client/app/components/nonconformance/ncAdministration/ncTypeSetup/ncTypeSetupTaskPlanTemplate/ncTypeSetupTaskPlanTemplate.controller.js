@@ -1,4 +1,4 @@
-// LINT_TAG CCA0D7A561D27AFCD75612A0E2D092D7D6C7566E4CEA0365D0BEF4324290B3FC
+// LINT_TAG 89CFFCFD02659D921D37D90B21BAC238048D25EA679A1B52EC5B9DF20D884CC1
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -695,6 +695,18 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = true;
+        editorConfig.bindingOptions = {
+            "value":    'vm.ncTaskTemplateCodeText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 
