@@ -16,7 +16,7 @@ public class SfeClockApiDTO extends SfeClock {
     public SfeClockApiDTO(Object[] element) {
         super(element);
         this.personnelId = (String) element[16];
-        this.personnelId = (String) element[17];
+        this.operationMethod = (String) element[17];
     }
 
     public String getPersonnelId() {
