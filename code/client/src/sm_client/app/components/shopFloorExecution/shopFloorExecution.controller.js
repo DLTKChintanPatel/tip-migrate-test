@@ -1,4 +1,4 @@
-// LINT_TAG 7BAEB63A9D7A91D1E6AEC282980C186507D019C93C113CFE2CA4C8EA3D9A341
+// LINT_TAG 3DADD4ACF151D6A3BA6079C6986BBA53FDD1D1AE4037BCB221CA13021297BBCE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10319,7 +10319,9 @@ class ShopFloorExecutionController extends ComponentController {
                 this.updateLowerRecordTransactionRelatedField(lowerLevelToUpdate, true);
 
                 let newRecord = angular.copy(lowerRecord);
+                newRecord.isModified = false;
                 newRecord.isInserted = true;
+                newRecord.snLowerLevelPk = 0;
                 newRecord.llSerialNumber = null;
                 newRecord.issuedQuantity = null;
                 newRecord.inventoryItemNumber = "";
@@ -10330,11 +10332,13 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.heatCode = "";
                 newRecord.traceCode = "";
                 newRecord.container = "";
-                this.tcLowerLevelList.push(newRecord);
                 deleteBlankRowIfExists();
+                this.tcLowerLevelList.push(newRecord);
             } else if (totalIssuedQuantity >= lowerRecord.totalRequiredQuantity) {
                 let newRecord = angular.copy(lowerRecord);
+                newRecord.isModified = false;
                 newRecord.isInserted = true;
+                newRecord.snLowerLevelPk = 0;
                 // newRecord.llSerialNumber = null;
                 // newRecord.issuedQuantity = null;
                 // newRecord.inventoryItemNumber = "";
@@ -10346,8 +10350,8 @@ class ShopFloorExecutionController extends ComponentController {
                 // newRecord.traceCode = "";
                 // newRecord.container = "";
                 newRecord.issuedQuantity = this.transactMaterialPartQuantity;
-                this.tcLowerLevelList.push(newRecord);
                 this.updateLowerRecordTransactionRelatedField(newRecord, false);
+                this.tcLowerLevelList.push(newRecord);
             } else {
                 this.updateLowerRecordTransactionRelatedField(lowerRecord, true);
             }
@@ -10388,20 +10392,6 @@ class ShopFloorExecutionController extends ComponentController {
                 lowerRecord.shelfLifeExpiration = this.currentSelectedTransactionModalRecord.expirationDate ? this.currentSelectedTransactionModalRecord.expirationDate : lowerRecord.shelfLifeExpiration;
             }
         }
-        // let totalIssuedQuantity = 0;
-        // for (let row of this.tcLowerLevelList) {
-        //     if (row.llUlsn == lowerRecord.llUlsn) {
-        //         totalIssuedQuantity = totalIssuedQuantity + (row.issuedQuantity ? row.issuedQuantity : 0);
-        //     }
-        // }
-        // for (let row of this.tcLowerLevelList) {
-        //     if (row.llUlsn == lowerRecord.llUlsn) {
-        //         row.totalIssuedQuantity = totalIssuedQuantity;
-        //         if (!row.isInserted) {
-        //             row.isModified = true;
-        //         }
-        //     }
-        // }
         if (!lowerRecord.isInserted) {
             lowerRecord.isModified = true;
         }
