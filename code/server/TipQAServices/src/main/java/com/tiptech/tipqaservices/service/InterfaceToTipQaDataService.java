@@ -5905,7 +5905,7 @@ public class InterfaceToTipQaDataService {
             }
             for (StgReceiver stgReceiver : stgReceivers) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Receiver record: Receiver Num : " + stgReceiver.getReceiverNum() + "Transaction Type : " + stgReceiver.getTransactionType(),
+                        "Receiver record:- Receiver Num : " + stgReceiver.getReceiverNum() + ", Transaction Type : " + stgReceiver.getTransactionType(),
                         logs);
                 Boolean saveResult = true;
                 String errorMessage = null;
@@ -6048,8 +6048,7 @@ public class InterfaceToTipQaDataService {
             if (!Objects.equals("W", inspStatus)) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Correction sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
- "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ", " + "cannot process, " +
-                         "Receiving Inspection has been started",
+ "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process since the receiving inspection has already been started.",
                         logs);
                 return;
             }
@@ -6225,6 +6224,11 @@ public class InterfaceToTipQaDataService {
                             logs);
                     throw e;
                 }
+            } else {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "RETURN sent for "+ logTrace +". Unable to process since the receiving inspection has already been started.",
+                        logs);
+                return;
             }
         }
     }
@@ -6506,6 +6510,12 @@ public class InterfaceToTipQaDataService {
             }
             receiversToautomate.add(riRecord);
 
+        } else {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Receipt sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
+                            "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process since the receiving inspection has already been started.",
+                    logs);
+            response = false;
         }
         return response;
     }
