@@ -248,19 +248,19 @@ public class EmailService {
         
         if (canSendPrimaryEmail || canSendCCEmail) {
             //  Don't send emails to ourselves, we already know we processed the record
-            if (!whoResp.equals(loginId) || "SPC".equalsIgnoreCase(module)) {   //NOPMD
+            if (!whoResp.equals(loginId) && !"SPC".equalsIgnoreCase(module) && loginRecord != null && loginRecord.getEmail() != null) {   //NOPMD
                 writeEmailRecord(session, whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn,
-                        mtsn, canActivateParallelEmails, "", null, false, null, null,
+                        mtsn, canActivateParallelEmails, "", loginRecord.getEmail(), false, null, null,
                         "", false);
             }
         }
         
-        if(!extraRecipients.isEmpty()) {
+        if(!extraRecipients.isEmpty() && loginRecord != null && loginRecord.getEmail() != null) {
             String subscriptionMessage = this.generateSubscriptionEmailText(module, docSn, docSummary, previousStatus, status, loginId, whoByFormattedName, whoByEmail, whoResp, whoRespFormattedName, whoRespEmail, businessUnit, memoText, notificationType);
             for(String recipient : extraRecipients) {
                 if(!StringHelper.isNullorEmpty(subscriptionMessage)) {
                     writeEmailRecord(session, recipient, "U", module, subscriptionMessage, recipient, "", businessUnit, "", docSn,
-                            mtsn, true, "", null, false, null, null,
+                            mtsn, true, "", loginRecord.getEmail(), false, null, null,
                             "", false);
                 }
             } 
