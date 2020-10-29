@@ -1,4 +1,4 @@
-// LINT_TAG DD8A199943C442A996A4A4551D3FD4D33315DBB62ABCE39DC8126F0054D44170
+// LINT_TAG 14F7890E2821AA790AEA348F7289E1F76C83DCCCA38BA6CCCD32845BA06A1CED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10495,6 +10495,13 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element("#transactMaterialModal").modal("hide");
             this.calculateTransaction(this.issuedQuantityValidation);
         } else {
+            if (this.currentSelectedTransactionModalRecord.transactionQuantity < this.transactMaterialModalTransactionQuantity) {
+                let message = this.getVariMessage("AVAILABLE_QUANTITY_LESS_THAN_QUANTITY_TO_ALLOCATE");
+                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    angular.element('#transactMaterialModalTransactionQuantity').focus();
+                });
+                return;
+            }
             let currentRows = angular.copy(rows);
             this.sendTransactionEmailNotification = false;
             let testRow = () => {
