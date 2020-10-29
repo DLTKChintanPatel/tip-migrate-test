@@ -5398,6 +5398,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append(mainViewName);
             sql.append(" WHERE ");
             sql.append(" SUBINVENTORY_CODE IN :SUBINVETORIES ");
+            sql.append(" AND TRANSACTION_QUANTITY > 0 "); // 42241: as per JMW, not pulling record with 0 or negative quantity
             sql.append(" AND ORGANIZATION_ID IN :ORGIDS ");
             sql.append(" and (LAST_UPDATE_DATE > :lastRan)");
 
