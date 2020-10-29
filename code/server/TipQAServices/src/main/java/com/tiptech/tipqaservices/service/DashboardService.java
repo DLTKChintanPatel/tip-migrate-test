@@ -1,4 +1,4 @@
-// LINT_TAG F6643CCEB3FC3F334B4785B1515381DE2E4C0FEA67E627B1A326B7F1A1D59730
+// LINT_TAG 1F18E916B5D2F947140EE6553A628556CE7D3926E17D6A40F2FA497F56FD65A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,12 +29,12 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
+import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
+import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
-import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
-import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
@@ -51,8 +51,6 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SaveChartOrdersInGDashboardUserWebRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import com.tiptech.tipqaservices.dto.DefaultDashboardNotificationTemplateDTO;
-import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DrillDownData;
@@ -69,11 +67,24 @@ import com.tiptech.tipqaservices.dto.DashboardSummaryBySupplierDTO;
 import com.tiptech.tipqaservices.dto.DashboardTrendDataListResponseDTO;
 import com.tiptech.tipqaservices.dto.DashboardUserTrendDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DashboardUserTrendInsertRequestDTO;
+import com.tiptech.tipqaservices.dto.DefaultDashboardNotificationTemplateDTO;
 import com.tiptech.tipqaservices.dto.GDashboardConfigListForCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.RefreshDataRequestDTO;
+import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
-import static com.tiptech.tipqaservices.service.QueryService.logger;
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.time.DateUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.NonUniqueResultException;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Clob;
 import java.sql.SQLException;
@@ -90,18 +101,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.lang3.time.DateUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.hibernate.NonUniqueResultException;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+
+import static com.tiptech.tipqaservices.service.QueryService.logger;
 
 /**
  *
@@ -796,6 +797,9 @@ public class DashboardService {
     public DashboardCountResponseDTO getActionCountsForApporvalGroup(DashboardCountRequestDTO req) {
         DashboardCountResponseDTO response = new DashboardCountResponseDTO();
 
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
+
         Session session = sessionFactory.getCurrentSession();
 
         List<String> logins = new ArrayList<>();
@@ -841,7 +845,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardDAO.getNcCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                mapMap = gDashboardDAO.getNcCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), ncTypesToView, true);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         // ...
@@ -1036,7 +1040,10 @@ public class DashboardService {
     public DashboardCountResponseDTO getActionCounts(DashboardCountRequestDTO req) {
         DashboardCountResponseDTO response = new DashboardCountResponseDTO();
         String currentBu = req.getBusinessUnit();
-        
+
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
+
         Session session = sessionFactory.getCurrentSession();
         
         //build login list
@@ -1093,7 +1100,7 @@ public class DashboardService {
                 }
             }
             
-            mapMap = gDashboardDAO.getNcCounts(session, logins);
+            mapMap = gDashboardDAO.getNcCounts(session, logins, ncTypesToView);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     // ...
