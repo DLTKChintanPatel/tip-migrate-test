@@ -1,4 +1,4 @@
-// LINT_TAG 7D3A9489E874C47408322B795D9CEEF0DABE63CFDC35A60A1DFCB6C1B04E2272
+// LINT_TAG 109A29C675213466FF5CC5589952C149ED79008AF01CEA8D720E0B24DD304F86
 'use strict';
 import $log from 'hlog';
 
@@ -11,8 +11,8 @@ class ShopFloorExecutionService {
         return this.dataService.saveOrUpdateSpcSession(request).then(result => result.data);
     }
 
-    registerSpcNumResult(request) {
-        return this.dataService.registerSpcNumResult(request).then(result => result.data);
+    registerSpcNumResults(request) {
+        return this.dataService.registerSpcNumResults(request).then(result => result.data);
     }
 
     listSpcSetups(request) {
