@@ -1,4 +1,4 @@
-// LINT_TAG A3900D289678B9C980DAF16AF20D8C591643846B7A8FB7B1C9EC09C95E3D7D94
+// LINT_TAG 66E2254C0BD5DE8F38CCE14046BE83A0D74C7A45D3EA650C3BC5D39922F249
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,33 +6,35 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
-import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcPointListRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcSetupListResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcSetupSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcMachineListResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcMachineUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcMachineUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SpcSessionListRequestDTO;
-import com.tiptech.tipqaservices.dto.SpcSessionListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcMachineListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcMachineUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcMachineUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcNumResultListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcNumResultListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcNumResultRegisterRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcNumResultRegisterResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcNumResultsRegisterRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcNumResultsRegisterResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSetupListRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSetupListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSetupSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
 import com.tiptech.tipqaservices.service.SpcService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -260,6 +262,22 @@ public class SpcController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new SpcNumResultRegisterResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/spc/registerNumResults", method = RequestMethod.PUT)
+    public SpcNumResultsRegisterResponseDTO registerNumResults(@RequestBody SpcNumResultsRegisterRequestDTO req) {
+        SpcNumResultsRegisterResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = spcService.registerNumResults(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SpcNumResultsRegisterResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
