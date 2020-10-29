@@ -661,6 +661,17 @@ public class CorrectiveActionReportService {
             CaAppr showBlankAppr = new CaAppr();
             approvalRows.add(showBlankAppr);
         }
+        for( CaAppr appr: approvalRows) {
+            if(appr.getApprRejectReason() == null) {
+                appr.setApprRejectReason("");
+            }
+            if(appr.getApprRejectCommentMtsn() == null) {
+                appr.setApprRejectCommentMtsn(0L);
+            }
+            if(appr.getLinkedApprGroup() == null) {
+                appr.setLinkedApprGroup("");
+            }
+        }
         JRBeanCollectionDataSource caApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
         List<String> caApprovalAttachments = approvalData.getSectContent1().getAttachmentNames();
 
