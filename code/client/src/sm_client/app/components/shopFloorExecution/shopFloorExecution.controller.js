@@ -1,4 +1,4 @@
-// LINT_TAG E4A5627DDA4626EF1B991256FEAB73F56F89C249A711009A945991220CCD0565
+// LINT_TAG E2DAEE1F7A0BF479439ADF14EAF973A3B780F36FF08C63901ABA8B8A1DFEC22D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10277,18 +10277,19 @@ class ShopFloorExecutionController extends ComponentController {
                 this.createTransactOutBoundRecord(lowerRecord);
             }
         } else {
-            if (this.currentSelectedTransactionModalRecord != null && (!this.isNullOrEmpty(lowerRecord.lotCode))
-                 && (!this.isNullOrEmpty(this.currentSelectedTransactionModalRecord.lotNumber))
-                && (lowerRecord.lotCode != this.currentSelectedTransactionModalRecord.lotNumber)) {
-                let originallowerRecord = angular.copy(lowerRecord);
-                originallowerRecord.issuedQuantity = this.transactMaterialPartQuantity;
-                originallowerRecord.isInserted = true;
-                this.tcLowerLevelList.push(originallowerRecord);
-                this.updateLowerRecordTransactionRelatedField(originallowerRecord);
-                if (this.transactMaterialPartQuantity + totalIssuedQuantity >= lowerRecord.totalRequiredQuantity) {
-                    deleteBlankRowIfExists(); // we donot need empty row anymore
-                }
-            } else if ((this.transactMaterialPartQuantity + totalIssuedQuantity) < lowerRecord.totalRequiredQuantity) {
+            // if (this.currentSelectedTransactionModalRecord != null && (!this.isNullOrEmpty(lowerRecord.lotCode))
+            //      && (!this.isNullOrEmpty(this.currentSelectedTransactionModalRecord.lotNumber))
+            //     && (lowerRecord.lotCode != this.currentSelectedTransactionModalRecord.lotNumber)) {
+            //     let originallowerRecord = angular.copy(lowerRecord);
+            //     originallowerRecord.issuedQuantity = this.transactMaterialPartQuantity;
+            //     originallowerRecord.isInserted = true;
+            //     this.tcLowerLevelList.push(originallowerRecord);
+            //     this.updateLowerRecordTransactionRelatedField(originallowerRecord);
+            //     if (this.transactMaterialPartQuantity + totalIssuedQuantity >= lowerRecord.totalRequiredQuantity) {
+            //         deleteBlankRowIfExists(); // we donot need empty row anymore
+            //     }
+            // } else
+            if ((this.transactMaterialPartQuantity + totalIssuedQuantity) < lowerRecord.totalRequiredQuantity) {
                 let lowerLevelToUpdate = this.tcLowerLevelList.find(x => x.stepOrder == lowerRecord.stepOrder
                     && x.stepOrderSub == lowerRecord.stepOrderSub
                     && x.llPartNumber == lowerRecord.llPartNumber
