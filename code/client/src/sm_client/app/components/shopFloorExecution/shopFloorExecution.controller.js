@@ -1,4 +1,4 @@
-// LINT_TAG 14F7890E2821AA790AEA348F7289E1F76C83DCCCA38BA6CCCD32845BA06A1CED
+// LINT_TAG A336370BF4F9F6357B2C088EE7DF1626609BF0F7EDD4DD094FC7CBAA255A7D1B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -837,9 +837,11 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            let selectedRow = e.data;
-            this.setCurrentOperation(selectedRow, this);
-            this.changeSelectedOpRow(selectedRow);
+            if (e.rowType == 'data') {
+                let selectedRow = e.data;
+                this.setCurrentOperation(selectedRow, this);
+                this.changeSelectedOpRow(selectedRow);
+            }
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
@@ -3020,7 +3022,7 @@ class ShopFloorExecutionController extends ComponentController {
                 e.component.selectRowsByIndexes(this.domain.opResIndex);
                 let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
                 this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
+            } else if (e.rowType == 'data') {
                 $log.info('onRowClick', e);
                 let selectedRow = e.data;
                 this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
