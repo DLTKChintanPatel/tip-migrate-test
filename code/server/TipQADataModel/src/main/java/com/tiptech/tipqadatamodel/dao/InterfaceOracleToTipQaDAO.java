@@ -1,4 +1,4 @@
-// LINT_TAG 435A6ACBEFAFBA0AD5091D7F0FC2F3F04F8B4F2F4D22F32B9D8DB25993524521
+// LINT_TAG 9CB5E400073064B1B8B06A5B60B01710F4E31023F43D3D598372B2A9EF243BEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5398,6 +5398,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append(mainViewName);
             sql.append(" WHERE ");
             sql.append(" SUBINVENTORY_CODE IN :SUBINVETORIES ");
+            sql.append(" AND TRANSACTION_QUANTITY > 0 "); // 42241: as per JMW, not pulling record with 0 or negative quantity
             sql.append(" AND ORGANIZATION_ID IN :ORGIDS ");
             sql.append(" and (LAST_UPDATE_DATE > :lastRan)");
 
