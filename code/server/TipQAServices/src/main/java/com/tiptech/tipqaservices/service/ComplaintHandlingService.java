@@ -3117,7 +3117,7 @@ public class ComplaintHandlingService {
         ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();
         if(chTypeExtObj != null && !isNullorEmpty(chTypeExtObj.getNotiTempltReassigned())) {
             notificationTemplateService.writeEmailRecordForCh(chRecord, chTypeExtObj.getNotiTempltReassigned(),
-                    comments,true, false, ccLoginId);
+                    comments,false, false, ccLoginId);
         }
 
 //        notificationTemplateService.writeEmailRecordForCh(chRecord, "", );

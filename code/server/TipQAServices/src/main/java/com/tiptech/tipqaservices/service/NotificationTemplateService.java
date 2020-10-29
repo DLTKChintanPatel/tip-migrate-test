@@ -2159,7 +2159,13 @@ public class NotificationTemplateService {
             if (notificationTemplateDb != null) {
                 BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
             } else {
-                notificationTemplate = null;
+                notificationTemplate.setBusinessUnit(chRecord.getBusinessUnit());
+                notificationTemplate.setContent("");
+                notificationTemplate.setContentText("");
+                notificationTemplate.setFromEmail("SMTP_USERNAME");
+                notificationTemplate.setModuleType("CH");
+                notificationTemplate.setSubject(escalation ? "CH Escalation" : "CH Notification");
+                notificationTemplate.setDescription("Template Not Found");
             }
 
             Map<String, String> emailByLogin = new HashMap<>();
