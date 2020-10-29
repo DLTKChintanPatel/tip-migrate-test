@@ -8670,9 +8670,13 @@ public class ReceivingInspectionService {
         boolean shouldProcessAutomation = false;
         if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
             if(supplierCertified || !partNonCertified) {
-                if("T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified) {
+                if("T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified ) {
                     //Do not automate
-                    return false;
+                    if(!partNonCertified) {
+                        shouldProcessAutomation = true;
+                    } else {
+                        return false;
+                    }
                 } else if("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())){
                     //vaidate RI_PARAMETER
                     //requirement AG-40186-0015.14 - AG-40186-0015.23
