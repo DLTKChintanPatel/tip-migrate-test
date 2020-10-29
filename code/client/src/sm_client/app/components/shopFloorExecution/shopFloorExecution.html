@@ -2214,13 +2214,28 @@
                     <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
                     <input id ="deviceId" type="text" ng-model="vm.deviceId" ng-disabled="" class="form-control"/>
                 </div>
+                <div ng-if="vm.currentMachineElement.elementType == 'customDataCalculation'">
+                    <label class="wrap-lablel">{{ vm.vari[0].VARIABLE_ACTUAL }}</label>
+                    <input id ="machineVariableActual" type="number" ng-model="vm.machineVariableActual" class="form-control" readonly/>
+                </div>
+                <div ng-if="vm.currentMachineElement.elementType == 'customDataCalculation'">
+                    <div class="col-md-4">
+                    </div>
+                    <div class="col-md-4">
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OBTAIN}}" ng-click="vm.initiateMachineFunction(vm.currentMachineElement)"
+                        ng-disabled="(vm.deviceId == null || vm.deviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OBTAIN }}</div></button>
+                    </div>
+                    <div class="col-md-4">
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <div class = "row">
                     <div class="col-md-3">
                     </div>
                     <div class="col-md-2">
-                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.machineDataPromptClickOk(vm.currentMachineElement)" ng-disabled = "vm.disableMachineDataPromptOk(vm.deviceId)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.machineDataPromptClickOk(vm.currentMachineElement)" 
+                        ng-disabled = "vm.disableMachineDataPromptOk(vm.deviceId)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
                     </div>
                     <div class="col-md-2"></div>
                     <div class="col-md-2">

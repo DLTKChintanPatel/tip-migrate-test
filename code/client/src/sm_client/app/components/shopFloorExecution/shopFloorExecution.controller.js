@@ -1,4 +1,4 @@
-// LINT_TAG 3DADD4ACF151D6A3BA6079C6986BBA53FDD1D1AE4037BCB221CA13021297BBCE
+// LINT_TAG DD8A199943C442A996A4A4551D3FD4D33315DBB62ABCE39DC8126F0054D44170
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9776,6 +9776,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
                 this.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
             }
+            this.machineVariableActual = null;
         }
     }
 
@@ -10562,6 +10563,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     hideMachineModal() {
+        this.currentMachineElement.isInPollingMode = false;
         angular.element("#sfeMachineModal").modal("hide");
     }
 
@@ -10613,27 +10615,23 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     disableMachineDataPromptOk(deviceId) {
-        return !(deviceId != null && deviceId.length > 0);
+        return !(deviceId != null && deviceId.length > 0) || (this.currentMachineElement.elementType == 'customDataCalculation' && !this.machineVariableActual);
     }
 
     machineDataPromptClickOk(element) {
         angular.element("#sfeMachineModal").modal('hide');
-
-        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
-            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
-            let params = this.getMachineDataParams(element);
-            if (params.machineDataRetrievalMethod == 'S') {
-                this.machineFunction(element, url, params, element.selectedRowIndex);
-            } else if (params.machineDataRetrievalMethod == 'P') {
-                element.isInPollingMode = true;
-                if (element.isInPollingMode) {
-                    this.machineFunction(element, url, params, element.selectedRowIndex);
-                }
-            }
+        if (element.elementType == 'customDataCalculation') {
+            this.customDataCalcGridData[element.id][element.selectedRowIndex].measure = this.machineVariableActual;
+            getGridInstance(this.customDataCalcGridContainer + element.id).saveEditData().then(() => {
+                this.evaluateFormula(element.id);
+            });
+            this.editCustomDataRow[element.id] = true;
+            element.isInPollingMode = false;
         } else {
-            return;
+            this.initiateMachineFunction(element);
         }
     }
+
     machineFunction(element, url, params, index) {
         this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
             if (data.message) {
@@ -10654,13 +10652,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customeElementDataUpdated();
                             }
                         } else {
-                            this.customDataCalcGridData[element.id][index].measure = data.value ? data.value : data[params.testName];
-                            getGridInstance(this.customDataCalcGridContainer + element.id).saveEditData().then(() => {
-                                this.evaluateFormula(element.id);
-                            });
-                            if (!element.isInPollingMode)  {
-                                this.editCustomDataRow[element.id] = true;
-                            }
+                            this.machineVariableActual = data.value ? data.value : data[params.testName];
                         }
                     }
                     if (element.isInPollingMode) {
@@ -13886,6 +13878,21 @@ class ShopFloorExecutionController extends ComponentController {
     completePartialModalClickCancel() {
         if (this.domain.fromSfeInstruction) {
             this.scope.$broadcast('OPERATION_CHANGED');
+        }
+    }
+
+    initiateMachineFunction(element) {
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let params = this.getMachineDataParams(element);
+            if (params.machineDataRetrievalMethod == 'S') {
+                this.machineFunction(element, url, params, element.selectedRowIndex);
+            } else if (params.machineDataRetrievalMethod == 'P') {
+                element.isInPollingMode = true;
+                this.machineFunction(element, url, params, element.selectedRowIndex);
+            }
+        } else {
+            return;
         }
     }
 }
