@@ -58,7 +58,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     }
 
     isScreenActive() {
-        return this.record.businessUnit == this.userData.businessUnit || this.domain.newRecord;
+        return ((this.record && this.record.businessUnit == this.userData.businessUnit) || this.domain.newRecord);
     }
 
     changeRecordTo(record) {
@@ -202,7 +202,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         this.record.limitRating = "F";
         this.record.includeMonth = "F";
         this.record.useSupplier = "T";
-        this.record.setupType = this.domain.letterSetupTypeList.length > 0
+        this.record.setupType = this.domain && this.domain.letterSetupTypeList && this.domain.letterSetupTypeList.length > 0
             ? this.domain.letterSetupTypeList[0]
             : "";
         this.record.siteCode = '<ALL>';
@@ -322,7 +322,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
 
     updateSiteCode() {
         this.siteCodeList = [ '<ALL>' ];
-        if (this.record.supplier) {
+        if (this.record && this.record.supplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.record.supplier
@@ -399,7 +399,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
             let warningMessage = this.vari[0].ENTER_DISTRIBUTION_NAME;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
-        } else if (this.domain.letterSetupTypeList.length == 0) {
+        } else if (this.domain && (!this.domain.letterSetupTypeList || this.domain.letterSetupTypeList.length == 0)) {
             let warningMessage = this.vari[0].MISSING_LETTER_SETUP_TYPE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
@@ -408,14 +408,16 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     }
 
     handleRecordDropdowns(record) {
-        if (!(record.setupType && record.setupType.configName)) {
-            record.setupType = this.handleSetupTypeDropdown(record.setupType);
-        }
-        if (!(record.supplierType && record.supplierType.vendorType)) {
-            record.supplierType = this.handleSupplierTypeDropdown(record.supplierType);
-        }
-        if (!(record.srCategory && record.srCategory.srCategory)) {
-            record.srCategory = this.handleSrCategoryDropdown(record.srCategory);
+        if (record) {
+            if (!(record.setupType && record.setupType.configName)) {
+                record.setupType = this.handleSetupTypeDropdown(record.setupType);
+            }
+            if (!(record.supplierType && record.supplierType.vendorType)) {
+                record.supplierType = this.handleSupplierTypeDropdown(record.supplierType);
+            }
+            if (!(record.srCategory && record.srCategory.srCategory)) {
+                record.srCategory = this.handleSrCategoryDropdown(record.srCategory);
+            }
         }
         return record;
     }

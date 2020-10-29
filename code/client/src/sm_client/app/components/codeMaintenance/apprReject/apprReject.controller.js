@@ -1,4 +1,4 @@
-// LINT_TAG A599878CE07B5D718FDD45F0AA1AC38AF2035149DAE4F8F62F664B2E96EE3CB4
+// LINT_TAG C3ED4F31EF0655035124E03BF929BE5BCD217C17A6D6902F3239B49DD1EA05F3
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -125,7 +125,7 @@ class ApprRejectController extends CodeMaintenanceController {
                 if ( data.data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currenSelectedRecord);
+                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                     if (index > -1) {
                         this.domain.originalGridData.splice(index, 1);
                     }
@@ -167,7 +167,7 @@ class ApprRejectController extends CodeMaintenanceController {
                             if ( data.data.message ) {
                                 this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
-                                let index = this.domain.originalGridData.indexOf(this.domain.currenSelectedRecord);
+                                let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                                 if (index > -1) {
                                     this.domain.originalGridData.splice(index, 1);
                                 }

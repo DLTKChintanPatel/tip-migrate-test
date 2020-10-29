@@ -1,4 +1,4 @@
-// LINT_TAG 7BAEB63A9D7A91D1E6AEC282980C186507D019C93C113CFE2CA4C8EA3D9A341
+// LINT_TAG 14F7890E2821AA790AEA348F7289E1F76C83DCCCA38BA6CCCD32845BA06A1CED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9776,6 +9776,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
                 this.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
             }
+            this.machineVariableActual = null;
         }
     }
 
@@ -10319,7 +10320,9 @@ class ShopFloorExecutionController extends ComponentController {
                 this.updateLowerRecordTransactionRelatedField(lowerLevelToUpdate, true);
 
                 let newRecord = angular.copy(lowerRecord);
+                newRecord.isModified = false;
                 newRecord.isInserted = true;
+                newRecord.snLowerLevelPk = 0;
                 newRecord.llSerialNumber = null;
                 newRecord.issuedQuantity = null;
                 newRecord.inventoryItemNumber = "";
@@ -10330,11 +10333,13 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.heatCode = "";
                 newRecord.traceCode = "";
                 newRecord.container = "";
-                this.tcLowerLevelList.push(newRecord);
                 deleteBlankRowIfExists();
+                this.tcLowerLevelList.push(newRecord);
             } else if (totalIssuedQuantity >= lowerRecord.totalRequiredQuantity) {
                 let newRecord = angular.copy(lowerRecord);
+                newRecord.isModified = false;
                 newRecord.isInserted = true;
+                newRecord.snLowerLevelPk = 0;
                 // newRecord.llSerialNumber = null;
                 // newRecord.issuedQuantity = null;
                 // newRecord.inventoryItemNumber = "";
@@ -10346,8 +10351,8 @@ class ShopFloorExecutionController extends ComponentController {
                 // newRecord.traceCode = "";
                 // newRecord.container = "";
                 newRecord.issuedQuantity = this.transactMaterialPartQuantity;
-                this.tcLowerLevelList.push(newRecord);
                 this.updateLowerRecordTransactionRelatedField(newRecord, false);
+                this.tcLowerLevelList.push(newRecord);
             } else {
                 this.updateLowerRecordTransactionRelatedField(lowerRecord, true);
             }
@@ -10388,20 +10393,6 @@ class ShopFloorExecutionController extends ComponentController {
                 lowerRecord.shelfLifeExpiration = this.currentSelectedTransactionModalRecord.expirationDate ? this.currentSelectedTransactionModalRecord.expirationDate : lowerRecord.shelfLifeExpiration;
             }
         }
-        // let totalIssuedQuantity = 0;
-        // for (let row of this.tcLowerLevelList) {
-        //     if (row.llUlsn == lowerRecord.llUlsn) {
-        //         totalIssuedQuantity = totalIssuedQuantity + (row.issuedQuantity ? row.issuedQuantity : 0);
-        //     }
-        // }
-        // for (let row of this.tcLowerLevelList) {
-        //     if (row.llUlsn == lowerRecord.llUlsn) {
-        //         row.totalIssuedQuantity = totalIssuedQuantity;
-        //         if (!row.isInserted) {
-        //             row.isModified = true;
-        //         }
-        //     }
-        // }
         if (!lowerRecord.isInserted) {
             lowerRecord.isModified = true;
         }
@@ -10504,6 +10495,13 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element("#transactMaterialModal").modal("hide");
             this.calculateTransaction(this.issuedQuantityValidation);
         } else {
+            if (this.currentSelectedTransactionModalRecord.transactionQuantity < this.transactMaterialModalTransactionQuantity) {
+                let message = this.getVariMessage("AVAILABLE_QUANTITY_LESS_THAN_QUANTITY_TO_ALLOCATE");
+                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    angular.element('#transactMaterialModalTransactionQuantity').focus();
+                });
+                return;
+            }
             let currentRows = angular.copy(rows);
             this.sendTransactionEmailNotification = false;
             let testRow = () => {
@@ -10572,6 +10570,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     hideMachineModal() {
+        this.currentMachineElement.isInPollingMode = false;
         angular.element("#sfeMachineModal").modal("hide");
     }
 
@@ -10623,27 +10622,23 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     disableMachineDataPromptOk(deviceId) {
-        return !(deviceId != null && deviceId.length > 0);
+        return !(deviceId != null && deviceId.length > 0) || (this.currentMachineElement.elementType == 'customDataCalculation' && !this.machineVariableActual);
     }
 
     machineDataPromptClickOk(element) {
         angular.element("#sfeMachineModal").modal('hide');
-
-        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
-            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
-            let params = this.getMachineDataParams(element);
-            if (params.machineDataRetrievalMethod == 'S') {
-                this.machineFunction(element, url, params, element.selectedRowIndex);
-            } else if (params.machineDataRetrievalMethod == 'P') {
-                element.isInPollingMode = true;
-                if (element.isInPollingMode) {
-                    this.machineFunction(element, url, params, element.selectedRowIndex);
-                }
-            }
+        if (element.elementType == 'customDataCalculation') {
+            this.customDataCalcGridData[element.id][element.selectedRowIndex].measure = this.machineVariableActual;
+            getGridInstance(this.customDataCalcGridContainer + element.id).saveEditData().then(() => {
+                this.evaluateFormula(element.id);
+            });
+            this.editCustomDataRow[element.id] = true;
+            element.isInPollingMode = false;
         } else {
-            return;
+            this.initiateMachineFunction(element);
         }
     }
+
     machineFunction(element, url, params, index) {
         this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
             if (data.message) {
@@ -10664,13 +10659,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customeElementDataUpdated();
                             }
                         } else {
-                            this.customDataCalcGridData[element.id][index].measure = data.value ? data.value : data[params.testName];
-                            getGridInstance(this.customDataCalcGridContainer + element.id).saveEditData().then(() => {
-                                this.evaluateFormula(element.id);
-                            });
-                            if (!element.isInPollingMode)  {
-                                this.editCustomDataRow[element.id] = true;
-                            }
+                            this.machineVariableActual = data.value ? data.value : data[params.testName];
                         }
                     }
                     if (element.isInPollingMode) {
@@ -13896,6 +13885,21 @@ class ShopFloorExecutionController extends ComponentController {
     completePartialModalClickCancel() {
         if (this.domain.fromSfeInstruction) {
             this.scope.$broadcast('OPERATION_CHANGED');
+        }
+    }
+
+    initiateMachineFunction(element) {
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let params = this.getMachineDataParams(element);
+            if (params.machineDataRetrievalMethod == 'S') {
+                this.machineFunction(element, url, params, element.selectedRowIndex);
+            } else if (params.machineDataRetrievalMethod == 'P') {
+                element.isInPollingMode = true;
+                this.machineFunction(element, url, params, element.selectedRowIndex);
+            }
+        } else {
+            return;
         }
     }
 }
