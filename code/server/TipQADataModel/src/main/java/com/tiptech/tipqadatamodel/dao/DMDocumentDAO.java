@@ -1,4 +1,4 @@
-// LINT_TAG 1F40E93B3655F07F21319F512A4EDD07D373E402E40C6FFE059DBF419540926F
+// LINT_TAG FED72977AE4083C11F5D788EF3B5EA4BCB8E39531D7A411B1DB2EED3AD7F8071
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -330,7 +330,7 @@ public class DMDocumentDAO extends BaseDAO {
 
     public List<DmDocumentResultDTO> getDmDocumentQueryList ( DMDocumentQueryRequestDTO req, List<String> businessUnits, List<String> allowedTypes, DmPwadmin dmPwAdmin, boolean limitedTypes ) {
         StringBuilder sql = new StringBuilder( 512 );
-        sql.append( "SELECT d.dmsn, \n" );
+        sql.append( "SELECT DISTINCT d.dmsn, \n" );
         sql.append( " d.doc_title, \n" );
         sql.append( " d.document_revision, \n" );
         sql.append( " d.date_create, \n" );

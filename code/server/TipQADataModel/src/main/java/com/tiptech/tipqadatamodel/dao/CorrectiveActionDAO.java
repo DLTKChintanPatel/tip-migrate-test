@@ -1,4 +1,4 @@
-// LINT_TAG E0CF839034A66F09B5097B9F0EC2E0EA1A580A141FCEAB12E8303409D1BFCCB
+// LINT_TAG 66D2DC3AD11C3D2461394ECB7F9F4E3AAC3BAC6A03E896E8ED718DA8DC70E2B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -591,7 +591,7 @@ public class CorrectiveActionDAO extends BaseDAO {
       
         if (businessUnit != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, \n");
+            sql.append("SELECT DISTINCT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, \n");
             sql.append("CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, \n");
             sql.append("CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, \n");
             sql.append("CORRECT.CASN, CORRECT.TYPE_REV, CORRECT.CA_PN, CORRECT.CA_PO, \n");
