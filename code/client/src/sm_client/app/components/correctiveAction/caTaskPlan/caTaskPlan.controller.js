@@ -1,4 +1,4 @@
-// LINT_TAG C6135B27F1FCAB32EDAF21629EF29CFCCF0CF4DAA68D68FAA122CB9DE70DDFC2
+// LINT_TAG 3378C66D9B0336F498B67E2864E845D64A4A8EF80BA4A2BC34EE2118E1F0C6AF
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -217,19 +217,13 @@ class CaTaskPlanController extends CorrectiveActionController {
                 this.fillMemoText(e.currentDeselectedRowKeys[0]);
             }
             //On grid data update this event is getting fired with null selected data
-            if ( e.selectedRowsData.length > 0 ) {
+            if ( e.selectedRowsData && e.selectedRowsData.length > 0 ) {
                 let currentRow = gridGetRowIndexByKey( this.caTaskPlanGridContainer, e.selectedRowsData[0] );
-                if ( ( this.selectedRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
-                    gridSaveEditData( this.caTaskPlanGridContainer ).then( () => {
-                        // if ( this.isModified ) {
-                        //     this.saveTaskPlans().then( () => {
-                        //         this.updateViews();
-                        //     } );
-                        // } else {
-                        this.updateViews();
-                        // }
-                    } );
-                }
+                gridSaveEditData( this.caTaskPlanGridContainer ).then( () => {
+                    this.updateViews();
+                });
+            } else {
+                this.updateViews();
             }
         };
         gridConfig.onRowRemoved = ( e ) => {
@@ -388,7 +382,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     changeStateOnSaveOrCancel () {
         if ( this.state.previousState.name == "app.correctiveaction.cacausecorrectiveaction" ) {
-            this.$state.go( 'app.correctiveaction.cacausecorrectiveaction', { "caTaskPlanSaved": this.caTaskPlanSaved } );
+            this.$state.go( 'app.correctiveaction.cacausecorrectiveaction', { "caTaskPlanSaved": false } );
         } else if ( this.state.previousState.name == "app.correctiveaction.cafollowup" ) {
             this.$state.go( 'app.correctiveaction.cafollowup', {} );
         }
@@ -397,7 +391,7 @@ class CaTaskPlanController extends CorrectiveActionController {
     updateMemoText ( rowData ) {
         $log.info( "updateMemoText" );
         if ( rowData ) {
-            if (rowData.isTaskPlanTextRevised == 'T') {
+            if (rowData.isTaskPlanTextRevised != 'T') {
                 let taskPlanTextReqDto = {
                     "moduleType":   "CA",
                     "rStatus":      "A",
@@ -416,7 +410,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                 this.taskPlanText = rowData.taskPlanText;
             }
 
-            if (!rowData.isFollowupTextRevised == 'T') {
+            if (!rowData.isFollowupTextRevised != 'T') {
                 let followupTextReqDto = {
                     "moduleType":   "CA",
                     "rStatus":      "A",
