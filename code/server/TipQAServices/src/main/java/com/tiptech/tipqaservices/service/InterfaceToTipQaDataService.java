@@ -6465,7 +6465,11 @@ public class InterfaceToTipQaDataService {
                     }
                 }
                 if (newRecord) {
-                    updateRiRecordDefaults(riRecord);
+                    if(itemMasterListSize > 0) {
+                        updateRiRecordDefaults(riRecord, itemMasterList.get(0));
+                    } else {
+                        updateRiRecordDefaults(riRecord, null);
+                    }
                 }
                 srReceiver.setHostOrderNumber(stgReceiver.getHostOrderNumber());
                 srReceiver.setShipmentNum(stgReceiver.getShipmentNum());
@@ -6520,7 +6524,7 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    private void updateRiRecordDefaults(RiRecord riRecord) {
+    private void updateRiRecordDefaults(RiRecord riRecord, GItemMaster itemMaster) {
         RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
         String dfltKeyValue = riSetup.getDfltKeyRelVal();
         if(!isNullorEmpty(dfltKeyValue)) {
@@ -6540,6 +6544,11 @@ public class InterfaceToTipQaDataService {
                 riRecord.setPartFamily(dfltKeyValue);
             }
         }
+
+        if(StringHelper.isNullorEmpty(riRecord.getPartGroup()) && itemMaster != null && "T".equals(riSetup.getUseItemMasterPartGroup())) {
+            riRecord.setPartGroup(itemMaster.getPartGroup());
+        }
+
         if("T".equals(riSetup.getIgnorePartRev()) && isNullorEmpty(riRecord.getPartRevision())) {
             riRecord.setPartRevision(riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"N/A");
         }
