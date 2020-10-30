@@ -1,4 +1,4 @@
-// LINT_TAG 94C892A45D93B8E3A199411D1005AEBA3E76FF1EB9E7334E04865E3A7C497919
+// LINT_TAG 3C64C4F2951364717BB42C0C609B3EA5A1A62F4610BA1DF8A3204CEFCDA73DAB
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -43,6 +43,7 @@ import {
 import {
     showModelNumberInfoForm
 } from '../../common/modelNumberInfoForm/modelNumberInfoForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 import { openRISerialNumberModal } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../receivingInspectionModals/RITraceability/RITraceability.controller';
@@ -1869,6 +1870,12 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.domain.modifiedRiIdentRec.riRecord.location = rowData[0].locateCode;
         this.valueChanged();
         angular.element('#locationQuery').modal('hide');
+    }
+
+    openZoomMemoForm ( element ) {
+        this.zoomElement = element;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
 
     // Info Drill Down / Spy Glass
