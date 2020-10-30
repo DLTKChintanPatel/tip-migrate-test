@@ -668,8 +668,9 @@ public class MainWindowController {
         } else if (Enums.INTERFACE_TYPE.ORACLE.equals(interfaceType)) {
             String mrpVersions[] = {
                     Enums.MRP_VERSION.R12.getValue(),
-                    Enums.MRP_VERSION.R12p2p5.getValue(),
-                    Enums.MRP_VERSION.V11p5p10.getValue()
+                    Enums.MRP_VERSION.R12p2p5.getValue()
+                    //,
+                    //Enums.MRP_VERSION.V11p5p10.getValue()
             };
             mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));
         }

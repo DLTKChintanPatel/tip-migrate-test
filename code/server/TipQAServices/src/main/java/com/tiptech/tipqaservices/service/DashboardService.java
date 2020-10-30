@@ -1,4 +1,4 @@
-// LINT_TAG 1F18E916B5D2F947140EE6553A628556CE7D3926E17D6A40F2FA497F56FD65A8
+// LINT_TAG 86E8A9640B233A8721A3F6071CDEEBE46C77E05D50BDFCEE68A20426DD5F0C34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -799,6 +799,9 @@ public class DashboardService {
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
+        List<String> caTypesToView = allowDenyMap.get("CATypesView");
+        List<String> chTypesToView = allowDenyMap.get("CHTypesView");
+        List<String> dmTypesToView = allowDenyMap.get("DMTypesView");
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -869,7 +872,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardDAO.getCaCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                mapMap = gDashboardDAO.getCaCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), caTypesToView, true);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         // ...
@@ -893,7 +896,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardDAO.getChCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                mapMap = gDashboardDAO.getChCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), chTypesToView, true);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         // ...
@@ -917,7 +920,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardDAO.getDmCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                mapMap = gDashboardDAO.getDmCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), dmTypesToView, true);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         // ...
@@ -1043,6 +1046,9 @@ public class DashboardService {
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
+        List<String> caTypesToView = allowDenyMap.get("CATypesView");
+        List<String> chTypesToView = allowDenyMap.get("CHTypesView");
+        List<String> dmTypesToView = allowDenyMap.get("DMTypesView");
 
         Session session = sessionFactory.getCurrentSession();
         
@@ -1124,7 +1130,7 @@ public class DashboardService {
                 }
             }
             
-            mapMap = gDashboardDAO.getCaCounts(session, logins);
+            mapMap = gDashboardDAO.getCaCounts(session, logins, caTypesToView);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     // ...
@@ -1148,7 +1154,7 @@ public class DashboardService {
                 }
             }
             
-            mapMap = gDashboardDAO.getChCounts(session, logins);
+            mapMap = gDashboardDAO.getChCounts(session, logins, chTypesToView);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     // ...
@@ -1172,7 +1178,7 @@ public class DashboardService {
                 }
             }
             
-            mapMap = gDashboardDAO.getDmCounts(session, logins);
+            mapMap = gDashboardDAO.getDmCounts(session, logins, dmTypesToView);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     // ...
