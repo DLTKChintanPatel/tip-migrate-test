@@ -1644,7 +1644,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                         "Started to send email for ChRecord : " + chIdentRecord.getChsn() +".",
                                         logs);
-                                emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, true, null);
+                                emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, true, null, false);
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
                                         clearEscFieldsForCH(chIdentRecord);
@@ -1687,7 +1687,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                             "Started to send email for ChRecord : " + record.getChsn() +".",
                                             logs);
-                                emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, false, null);
+                                emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, false, null, false);
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.getLastSuccessfulSentId() != null) {
                                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), chIdentRecord.getBusinessUnit());

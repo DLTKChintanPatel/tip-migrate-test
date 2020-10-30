@@ -293,7 +293,9 @@ public class ReportService {
                         fieldValueObject = dateFormat.format(fieldValueObject);
                     }
                     if (fieldValueObject != null) {
-                        objectToFill.add(new LabelValuePairDTO(identMap.get(fkey), fieldValueObject.toString()));
+                        if(!field.getName().equals("caSummary")) {
+                            objectToFill.add(new LabelValuePairDTO(identMap.get(fkey), fieldValueObject.toString()));
+                        }
                     }
                     field.setAccessible(false);
                 }

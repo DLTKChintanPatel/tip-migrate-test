@@ -819,6 +819,59 @@ public class NotificationTemplateService {
         }
     }
 
+    private boolean sendCHEmail(org.hibernate.Session session, GNotificationTemplate notificationTemplate,
+                                String templateDescription, boolean escalation, ChIdentification chRecord,
+                                TEmailOptions emailOptions, String rtype, String comments,
+                                Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
+                                Map<String, String> nameByLogin) throws SQLException {
+        logger.debug(nameByLogin);
+        if (!primaryLogins.isEmpty()) {
+            populateTemplateFieldsForCH(notificationTemplate, chRecord, comments, emailOptions);
+
+            String sep = System.lineSeparator();
+            String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
+            if (primlog.length() > 200) {
+                primlog = primlog.substring(0, 197) + "...";
+            }
+            String cclog = StringHelper.getConcatenatedString(new ArrayList<String>(ccLogins), sep);
+            if (cclog.length() > 1000) {
+                cclog = cclog.substring(0, 997) + "...";
+            }
+
+            List<String> toEmails = primaryLogins.stream().map(e -> emailByLogin.get(e)).collect(
+                    Collectors.toList());
+            List<String> ccEmails = ccLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
+            final int limit = 255;
+            StringBuilder sb1 = new StringBuilder(limit);
+            StringBuilder sb2 = new StringBuilder(limit);
+            boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+
+            String toEmails1 = sb1.toString();
+            String toEmails2 = sb2.toString();
+
+            sb1.setLength(0);
+            sb2.setLength(0);
+            boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+
+            String ccEmails1 = sb1.toString();
+            String ccEmails2 = sb2.toString();
+
+            Date today = dateUtils.getCurrentDBDate();
+
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, chRecord.getChWhoResp(), rtype, primlog,
+                    cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
+
+            sendEmailAndInsertLogEmail(emailMsg, today,
+                    getEmailErrorTextHeader(templateDescription, "Complaint Handling", chRecord.getChnumber(),
+                            chRecord.getChWhoResp()),
+                    getEmailSuccessfulMessage(templateDescription, "Complaint Handling", chRecord.getChnumber(),
+                            chRecord.getChWhoResp()), emailOptions);
+            return allFit && allFitCc;
+        } else {
+            return true;
+        }
+    }
+
     private void populateTemplateFieldsForNC(GNotificationTemplate template, Nonconform ncRecord, String comments,
                                              TEmailOptions emailOptions, String whoRespFormatted) {
         if (template != null) {
@@ -2069,7 +2122,7 @@ public class NotificationTemplateService {
 
     public EmailResponseDTO writeEmailRecordForCh(ChIdentification chRecord, String templateDescription,
                                                   String comments, boolean escalation,
-                                                  boolean sendToSupervisor, String ccLoginId) throws Exception {
+                                                  boolean sendToSupervisor, String ccLoginId, boolean isProcessing) throws Exception {
         Boolean response = false;
         EmailResponseDTO emailResponse = new EmailResponseDTO();
         emailResponse.setSentSuccess(false);
@@ -2087,7 +2140,7 @@ public class NotificationTemplateService {
             if(!TipUtils.isApprovalGroup(toId)) {
                 acIds = businessUnitDAO.getAcIds(toId);
             }
-            response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId, false);
+            response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId, false, isProcessing);
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -2096,7 +2149,7 @@ public class NotificationTemplateService {
             emailResponse.setLastSuccessfulSentId(acIds);
             emailResponse.setSentSuccess(response);
         }
-        List<String> buList = new ArrayList();
+        /*List<String> buList = new ArrayList();
         buList.add(chRecord.getBusinessUnit());
         if (!escalation) {
             List<GApprGroupsToLoginRel> approvalToLoginRel = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(
@@ -2112,20 +2165,20 @@ public class NotificationTemplateService {
                     }
                 }
             }
-        }
+        }*/
         return emailResponse;
     }
 
     @Transactional
     public boolean writeEmailRecordForCh(ChIdentification chRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, AcIds acIds, String ccLoginId, boolean forApprovalRow) throws Exception {
+                                         boolean escalation, String toId, AcIds acIds, String ccLoginId, boolean forApprovalRow, boolean isProcessing) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = writeEmailRecordForCh(session, chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId, forApprovalRow);
+            res = writeEmailRecordForCh(session, chRecord, templateDescription, comments, escalation, toId, acIds, ccLoginId, forApprovalRow, isProcessing);
 
             tx.commit();
         } catch (Exception e) {
@@ -2137,7 +2190,7 @@ public class NotificationTemplateService {
 
     public Boolean writeEmailRecordForCh(org.hibernate.Session session, ChIdentification chRecord,
                                          String templateDescription, String comments, boolean escalation, String toId,
-                                         AcIds acIds, String ccLoginId, boolean forApprovalRow) throws Exception {
+                                         AcIds acIds, String ccLoginId, boolean forApprovalRow, boolean isProcessing) throws Exception {
         Boolean response = false;
         if (chRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -2225,49 +2278,36 @@ public class NotificationTemplateService {
                 primaryLogins.addAll(ccLogins);
                 ccLogins.removeAll(ccLogins);
             }
+            response &= sendCHEmail(session, notificationTemplate, templateDescription, escalation, chRecord, emailOptions,
+                    rtype, comments, primaryLogins, ccLogins, emailByLogin, nameByLogin);
 
-            if (!primaryLogins.isEmpty()) {
-                populateTemplateFieldsForCH(notificationTemplate, chRecord, comments, emailOptions);
-
+            if (!escalation && isProcessing) {
+                GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
+                if (notificationTemplateDb != null) {
+                    BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
+                } else {
+                    subscriberNotificationTemplate.setBusinessUnit(chRecord.getBusinessUnit());
+                    subscriberNotificationTemplate.setContent("");
+                    subscriberNotificationTemplate.setContentText("");
+                    subscriberNotificationTemplate.setFromEmail("SMTP_USERNAME");
+                    subscriberNotificationTemplate.setModuleType("CH");
+                    subscriberNotificationTemplate.setSubject(escalation ? "CH Escalation" : "CH Notification");
+                    subscriberNotificationTemplate.setDescription("Template Not Found");
+                }
                 String sep = System.lineSeparator();
-                String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
-                if (primlog.length() > 200) {
-                    primlog = primlog.substring(0, 197) + "...";
-                }
-                String cclog = StringHelper.getConcatenatedString(new ArrayList<String>(ccLogins), sep);
-                if (cclog.length() > 1000) {
-                    cclog = cclog.substring(0, 997) + "...";
-                }
-
-                List<String> toEmails = primaryLogins.stream().map(e -> emailByLogin.get(e)).collect(
-                        Collectors.toList());
-                List<String> ccEmails = ccLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
-                final int limit = 255;
-                StringBuilder sb1 = new StringBuilder(limit);
-                StringBuilder sb2 = new StringBuilder(limit);
-                boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
-
-                String toEmails1 = sb1.toString();
-                String toEmails2 = sb2.toString();
-
-                sb1.setLength(0);
-                sb2.setLength(0);
-                boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
-
-                String ccEmails1 = sb1.toString();
-                String ccEmails2 = sb2.toString();
-
-                Date today = dateUtils.getCurrentDBDate();
-
-                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, chRecord.getChWhoResp(), rtype, primlog,
-                        cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
-
-                sendEmailAndInsertLogEmail(emailMsg, today,
-                        getEmailErrorTextHeader(templateDescription, "Complaint Handling", chRecord.getChnumber(),
-                                chRecord.getChWhoResp()),
-                        getEmailSuccessfulMessage(templateDescription, "Complaint Handling", chRecord.getChnumber(),
-                                chRecord.getChWhoResp()), emailOptions);
-                response = allFit && allFitCc;
+                subscriberNotificationTemplate.setContentText(
+                        subscriberNotificationTemplate.getContentText() + sep + sep + "Note: You are receiving this " +
+                                "message as part of the subscription.");
+                Set<String> subscriberLogins = new HashSet<>();
+                Map<String, String> subscriberEmailByLogin = new HashMap<>();
+                Map<String, String> subscriberNameByLogin = new HashMap<>();
+                getNcSubscriptions(chRecord.getChsn(), chRecord.getBusinessUnit(), subscriberLogins,
+                        subscriberEmailByLogin, subscriberNameByLogin);
+                subscriberLogins.removeAll(primaryLogins);
+                subscriberLogins.remove(userLogin);
+                response &= sendCHEmail(session, subscriberNotificationTemplate, templateDescription, escalation,
+                        chRecord, emailOptions, rtype, comments, subscriberLogins, new HashSet<>(),
+                        subscriberEmailByLogin, subscriberNameByLogin);
             }
         }
         session.flush();
