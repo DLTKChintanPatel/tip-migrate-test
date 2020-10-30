@@ -147,6 +147,7 @@ class DmEvaluationController extends dmProcessController {
         }
         elementToView.dataSourceName = 'customElementData';
         elementToView.ngChangeEventName = "dataUpdated";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
