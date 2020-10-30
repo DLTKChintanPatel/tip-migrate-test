@@ -711,6 +711,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 angular.element('#riinitiationmodal').modal('hide');
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                this.domain.recordIsEdited = false;
                 if (this.state.current.name == "app.receivinginspection.receivinginspectionidentification") {
                     this.$state.go("app.receivinginspection.receivinginspectionidentification", {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' });
                 }

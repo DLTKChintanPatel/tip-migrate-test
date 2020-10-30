@@ -298,7 +298,8 @@ class RISkipLotController extends ReceivingInspectionController {
 
     clickSkip() {
         let params = {};
-        params.inspectorMemoText = this.resultText ? this.resultText.trim() : "";
+        params.inspectorMemoText = this.resultText ? this.resultText.trim() : ""; //TODO - Remove in future if not used at other place
+        params.lotResultText = this.resultText ? this.resultText.trim() : "";
         params.inspectorMemoChanged = false;
 
         if (this.resultText != this.domain.riIdentRec.riRecord.resultText) {
