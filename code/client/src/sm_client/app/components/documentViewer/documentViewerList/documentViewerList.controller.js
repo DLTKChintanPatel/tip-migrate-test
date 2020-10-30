@@ -171,6 +171,8 @@ class DocumentViewerListController extends DocumentViewerController {
                 } else if ((e.data.dmStatus == "REL")) {
                     let rptHeader = dmType.rptHeader;
                     this.showDocument(dmDocumentDownloadRequestDTO, rptHeader);
+                } else if ((e.data.docSuperseded == "T") || (e.data.dmStatus == "OBS")) {
+                    this.modalContinue();
                 }
             }
         });
