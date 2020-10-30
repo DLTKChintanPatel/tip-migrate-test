@@ -1,4 +1,4 @@
-// LINT_TAG 446C2BE1722EFABF6EF722D5C46F86B09C7BEFDB6F42E5F7D967617741DCD712
+// LINT_TAG 47A7A60803A02C6C1A062332BB05D0E151D0656E02FFD33AA51DEA45953B7BCE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -207,6 +207,7 @@ class ReceivingInspectionController extends ComponentController {
         }
         elementToView.dataSourceName = 'domain.customElementData';
         elementToView.ngChangeEventName = "valueChanged";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';

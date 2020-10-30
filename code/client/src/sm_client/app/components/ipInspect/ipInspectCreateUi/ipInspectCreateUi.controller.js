@@ -1,8 +1,9 @@
-// LINT_TAG 8C15075C27B893A99B18405769FAD878ECDEE9B82D250DAFD3BBEA2E09A33276
+// LINT_TAG 17AF38249503D7AD140988B4D6789EB77079D5321541615302C068EBADC88F45
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class IpInspectCreateUiController extends IpInspectController {
     constructor ( ipInspectCreateUiService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, iptypeparamsdomain, messageDialogBoxService, notificationService) {
@@ -150,6 +151,12 @@ class IpInspectCreateUiController extends IpInspectController {
                 } );
             });
         }
+    }
+
+    openZoomMemoForm ( element ) {
+        this.zoomElement = element;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
 
     assignViewDataSources ( criticalView, adminDrawerView ) {
