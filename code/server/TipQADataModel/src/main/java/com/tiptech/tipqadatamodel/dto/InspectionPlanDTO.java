@@ -80,48 +80,47 @@ public class InspectionPlanDTO extends BaseDTO {
     }
 
     public InspectionPlanDTO(Object[] item) {
-        this.critCode = (String)item[0];
-        this.critDesc = (String)item[1];
-        this.critType = item[2].toString();
+        this.critCode = !isNull(item[0]) ? item[0].toString() : "";
+        this.critDesc = !isNull(item[1]) ? item[1].toString() : null;
+        this.critType = !isNull(item[2]) ? item[2].toString() : null;
         if(!isNull(item[3])) {
             this.critRev = ((BigDecimal)item[3]).longValue();
         }
-        this.skillLevel = (String)item[4];
-        this.planCode = (String)item[5];
+        this.skillLevel = !isNull(item[4]) ? item[4].toString() : null;
+        this.planCode = !isNull(item[5]) ? item[5].toString() : null;
         this.aql = (BigDecimal)item[6];
         if(!isNull(item[7])) {
             this.sampleSize = ((BigDecimal)item[7]);
         }
-        this.measurementReq = (String)item[8];
-        if(!isNull(item[9])) {
-            this.manufacturer = (String)item[9];
-        }
+        this.measurementReq = !isNull(item[8]) ? item[8].toString() : null;
+
+        this.manufacturer = !isNull(item[9]) ? item[9].toString() : null;
+
         if(!isNull(item[10])) {
             long mtsn = ((BigDecimal)item[10]).longValue();
             this.instMtsn = mtsn;
         }
-        if(!isNull(item[11])) {
-            this.receiverNum = (String)item[11];
-        }
+
+        this.receiverNum = !isNull(item[11]) ? item[11].toString() : null;
         if(!isNull(item[12])) {
             this.critCodeOrder = ((BigDecimal)item[12]).longValue();
         }
-        this.inspectionLevel = (String)item[13];
-        this.defectLocation = (String)item[14];
-        this.classification = (String)item[15];
-        this.critStatus = (String)item[16];
-        this.componentPartNumber = (String)item[17];
-        this.componentPartDesc = (String)item[18];
-        this.referenceLocation = (String)item[19];
-        this.whoModified = (String)item[20];
+        this.inspectionLevel = !isNull(item[13]) ? item[13].toString() : null;
+        this.defectLocation = !isNull(item[14]) ? item[14].toString() : null;
+        this.classification = !isNull(item[15]) ? item[15].toString() : null;
+        this.critStatus = !isNull(item[16]) ? item[16].toString() : null;
+        this.componentPartNumber = !isNull(item[17]) ? item[17].toString() : null;
+        this.componentPartDesc = !isNull(item[18]) ? item[18].toString() : null;
+        this.referenceLocation = !isNull(item[19]) ? item[19].toString() : null;
+        this.whoModified = !isNull(item[20]) ? item[20].toString() : null;
         if(!isNull(item[21])) {
             this.critDate = (Date)item[21];
         }
-        this.businessUnit = (String)item[22];
+        this.businessUnit = !isNull(item[22]) ? item[22].toString() : null;
         this.attachmentGrp = ((Number)item[23]).longValue();
         this.attachmentGrpTemplate = ((Number)item[24]).longValue();
         this.attachmentGrpViewable = ((Number)item[25]).longValue();
-        this.preloadQtyType = (String)item[26];
+        this.preloadQtyType = !isNull(item[26]) ? item[26].toString() : null;
         if(!isNull(item[27])) {
             this.critSn = ((Number)item[27]).longValue();
         }
