@@ -3653,6 +3653,10 @@ public class ComplaintHandlingService {
         updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
         
         ChIdentification chRecordResp = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
+        if(req.getNewChWhoResp() != null && req.getNewChWhoResp().length() > 0) {
+            chRecordResp.setChWhoResp(req.getNewChWhoResp());
+            chRecord.setChWhoResp(req.getNewChWhoResp());
+        }
         response.setChRecord(chRecordResp);
         
         ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();
