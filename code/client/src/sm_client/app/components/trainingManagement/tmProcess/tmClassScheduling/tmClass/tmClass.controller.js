@@ -1,4 +1,4 @@
-// LINT_TAG 45F1F815837E32CAB53DFD24E82879F3368231A1E0FF194B47A1146CAE422DC9
+// LINT_TAG 4D2ABF7CC319985C690073D6C7712D642CC8C5450990F4518967E57D86B59C9B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -381,6 +381,7 @@ class TmClassController extends TmClassSchedulingController {
                 if (res == self.enums.MESSAGE_DIALOG_BOX.YES) {
                     self.record.trainingClassDesc = self.domain.currentSelectedRecord.trainingClassDesc;
                     self.record.courseId = self.courseTemplateData.courseId;
+                    self.record.courseDesc = self.courseTemplateData.courseDesc;
                     self.record.skillLevel = self.courseTemplateData.skillLevel;
                     self.record.courseDurationType = self.courseTemplateData.courseDurationType;
                     self.record.courseDuration = self.courseTemplateData.courseDuration;
@@ -555,7 +556,7 @@ class TmClassController extends TmClassSchedulingController {
         this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == self.enums.MESSAGE_DIALOG_BOX.YES) {
                 if ( self.skillLevelData.testingReq != 'T' ) {
-                    // see if class members who were Present also have 
+                    // see if class members who were Present also have
                     let prob = false;
                     for (let i = 0; i < self.scheduleList.length; i++) {
                         let item = self.scheduleList[i];
