@@ -77,7 +77,8 @@ class TmClassSchedulingController extends ComponentController {
                 "businessUnit":          this.userData.businessUnit,
                 "isClassUpdated":        true,
                 "isClassPurposeRevised": record.isClassPurposeRevised,
-                "isInstCommentsRevised": record.isInstCommentsRevised
+                "isInstCommentsRevised": record.isInstCommentsRevised,
+                "userAcceptedWarnings":  this.userAcceptedAllWarnings
             };
 
             this.saveUpdateClassScheduling( params )
@@ -119,7 +120,7 @@ class TmClassSchedulingController extends ComponentController {
             msgList.push(warningMessage);
         }
         if ((this.domain.tmSetup && this.domain.tmSetup.surveyFreqValidate == 'V' ) && !record.surveyFreq) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_SURVEY_FREQUENCY;
+            let warningMessage = this.vari[0].PLEASE_ENTER_SURVEY_FREQUENCY;
             msgList.push(warningMessage);
         }
         if (record.testingReq == 'T' && record.dateCompleted) {
@@ -207,7 +208,7 @@ class TmClassSchedulingController extends ComponentController {
         return {};
     }
 
-    showNextWarningMessage(savedDataWarningMsgs) {
+    showNextWarningMessage(savedDataWarningMsgs, record) {
         if (savedDataWarningMsgs.length) {
             let fieldName = savedDataWarningMsgs.pop();
             let errorMsg = this.vari[0].YES_NO_VARIABLE;

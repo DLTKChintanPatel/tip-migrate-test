@@ -549,13 +549,13 @@ class TmClassController extends TmClassSchedulingController {
 
     applyClicked() {
         let message = "APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE_NO_TEST";
-        if ( this.skillLevelData.testingReq == 'T' ) {
+        if ( this.skillLevelData && this.skillLevelData.testingReq == 'T' ) {
             message = "APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE";
         }
         let self = this;
         this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                if ( self.skillLevelData.testingReq != 'T' ) {
+                if ( self.skillLevelData && self.skillLevelData.testingReq != 'T' ) {
                     // see if class members who were Present also have
                     let prob = false;
                     for (let i = 0; i < self.scheduleList.length; i++) {
@@ -624,7 +624,7 @@ class TmClassController extends TmClassSchedulingController {
         return (this.isScreenReadOnly()
             || this.record.updatePersonnelToSkillRel == 'F'
             || !this.domain.saveDataDisable
-            || (this.record.testingReq == 'F' && this.skillLevelData.testingReq == 'T')
+            || (this.record.testingReq == 'F' && this.skillLevelData && this.skillLevelData.testingReq == 'T')
         );
     }
 
@@ -636,7 +636,7 @@ class TmClassController extends TmClassSchedulingController {
         return self.isScreenReadOnly()
             || self.isNullOrEmpty(personnelToSkillRelScreenAccess)
             || personnelToSkillRelScreenAccess.accessType != 'E'
-            || (self.record.testingReq == 'F' && self.skillLevelData.testingReq == 'T');
+            || (self.record.testingReq == 'F' && self.skillLevelData && self.skillLevelData.testingReq == 'T');
     }
 
     uncheckAndShowWarningForUpdatePersonnelToSkillRel() {
