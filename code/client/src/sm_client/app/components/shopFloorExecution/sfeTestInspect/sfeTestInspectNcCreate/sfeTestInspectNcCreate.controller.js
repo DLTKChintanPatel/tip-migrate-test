@@ -1,4 +1,4 @@
-// LINT_TAG 7731DB925635974D49AAB6E8D44BC74984A1578583ABE772BC867E6F6E50D9A6
+// LINT_TAG 369920454D15B03A9E2FD56E8EF3CCEAAD5C51013F4B7825F68EE7B6F6E9FBC
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -172,8 +172,13 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                 if (data.message) {
                     this.$state.go('error', { "data": data.message });
                 } else {
+                    let self = this;
                     this.ncTypeListGridData = data.ncTypeList.filter(function(obj) {
-                        if (obj.appliesToSfeSn == 'T') {
+                        if (self.$state.previousState.name.includes('app.testinspect')) {
+                            if (obj.appliesToSn == 'T') {
+                                return obj;
+                            }
+                        } else if (obj.appliesToSfeSn == 'T') {
                             return obj;
                         }
                     });
