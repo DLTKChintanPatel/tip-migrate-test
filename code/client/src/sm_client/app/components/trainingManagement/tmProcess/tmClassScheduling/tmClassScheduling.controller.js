@@ -382,7 +382,7 @@ class TmClassSchedulingController extends ComponentController {
         record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
         record.dateModified = this.frmtDateToDate( record.dateModified );
         this.domain.currentSelectedRecord = record;
-        this.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
         this.segmentScope.$broadcast('RECORD_CHANGED');
     }
 
