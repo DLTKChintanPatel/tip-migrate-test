@@ -25,8 +25,11 @@ import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
+import org.apache.commons.io.FileUtils;
 
 import java.io.*;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -419,6 +422,22 @@ public class MainWindowController {
                 (databaseType.equals("ORACLE") ? "ORACLE" : "SQL Server");
     }
 
+    public void copyViewsFromResource() throws IOException, URISyntaxException {
+        String viewDirectoryPath = getSourceDirectory();
+        File viewDirectory = new File(viewDirectoryPath);
+        if (!viewDirectory.exists()) {
+            boolean created = viewDirectory.mkdir();
+            if (!created) {
+                Log.appendLog("Couldn't create view folder");
+            }
+        }
+
+        URL viewResourceURL = getClass().getResource("/interface_setup");
+        File viewResourceDirectory = new File(viewResourceURL.getPath());
+        FileUtils.copyDirectory(viewResourceDirectory, viewDirectory);
+
+    }
+
     public void exportSqlClicked(Stage primaryStage) {
         enableDisableInputFields(true);
 
@@ -426,6 +445,8 @@ public class MainWindowController {
             String databaseType = getDatabaseType();
             String interfaceType = getInterfaceType();
             String mrpVersion = getMrpVersion();
+
+            copyViewsFromResource();
 
             String sourcePath = makeSourceDirectory(interfaceType, mrpVersion, databaseType);
             String targetPath = getTargetDirectory();
@@ -669,8 +690,6 @@ public class MainWindowController {
             String mrpVersions[] = {
                     Enums.MRP_VERSION.R12.getValue(),
                     Enums.MRP_VERSION.R12p2p5.getValue()
-                    //,
-                    //Enums.MRP_VERSION.V11p5p10.getValue()
             };
             mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));
         }

@@ -71,10 +71,6 @@ public class Utils {
         String viewDataFolderPath;
         viewDataFolderPath = System.getProperty("user.dir") + File.separator + "interface_setup";
         File viewDataFolder = new File(viewDataFolderPath);
-        if(viewDataFolder == null || !viewDataFolder.exists()) {
-            viewDataFolderPath = System.getProperty("user.dir") + File.separator + "TipQAWeb"
-                    + File.separator + "WEB-INF" + File.separator + "interface_setup";
-        }
         return viewDataFolderPath;
     }
 }
