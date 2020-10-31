@@ -31,8 +31,11 @@ import java.io.*;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Enumeration;
 import java.util.List;
 import java.util.Optional;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 
 public class MainWindowController {
     MenuBar mainMenuBar;
@@ -418,19 +421,57 @@ public class MainWindowController {
     }
 
     private String makeSourceDirectory(String interfaceType, String mrpVersion, String databaseType){
-        return getSourceDirectory() + File.separator + interfaceType + File.separator + mrpVersion + File.separator +
+        return getSourceDirectory() + File.separator + "interface_setup" + File.separator + interfaceType + File.separator + mrpVersion + File.separator +
                 (databaseType.equals("ORACLE") ? "ORACLE" : "SQL Server");
     }
 
     public void copyViewsFromResource() throws IOException, URISyntaxException {
         String viewDirectoryPath = getSourceDirectory();
         File viewDirectory = new File(viewDirectoryPath);
-        URL viewResourceURL = getClass().getResource("/interface_setup");
-        File viewResourceDirectory = new File(viewResourceURL.getPath());
+        //URL viewResourceURL = getClass().getResource("/interface_setup");
+        //File viewResourceDirectory = new File(viewResourceURL.getPath());
 
-        Log.appendLog("Copying files from " + viewResourceURL.getPath() + " to " + viewDirectoryPath);
+        Log.appendLog("Getting interface setup files");
 
-        FileUtils.copyDirectory(viewResourceDirectory, viewDirectory);
+        boolean successfullyCreatedDir = viewDirectory.mkdirs();
+        if(!successfullyCreatedDir) {
+            Log.appendLog("Error creating view directory");
+        }
+        String jarFileLocation = System.getProperty("user.dir") + File.separator + "SQLViewUtility.jar";
+        File jarFile = new File(jarFileLocation);
+
+        final JarFile jar = new JarFile(jarFile);
+        final Enumeration<JarEntry> entries = jar.entries();
+
+        while (entries.hasMoreElements()) {
+            JarEntry entry = entries.nextElement();
+            final String name = entry.getName();
+            if (name.contains("interface_setup")) {
+                final String pathName = name.replaceAll("/", "\\\\");
+                final String fileName = pathName.substring(pathName.lastIndexOf("\\") + 1);
+                String viewFilePath = viewDirectoryPath + File.separator + pathName;
+                if (Settings.os.contains("linux")) {
+                    viewFilePath = viewFilePath.replaceAll("\\\\", "/");
+                }
+                if (StringUtils.isNullorEmpty(fileName)) {
+                    File viewFileDir = new File(viewFilePath);
+                    viewFileDir.mkdirs();
+                } else try (InputStream inputStream = jar.getInputStream(entry);
+                  FileOutputStream outputStream = new FileOutputStream(viewFilePath);) {
+                    int fileData = inputStream.read();
+                    while (fileData != -1) {
+                        outputStream.write(fileData);
+                        fileData = inputStream.read();
+                    }
+                } catch (Exception ex) {
+                    Log.appendLog("Cannot read/write file: " + fileName + " " + ex);
+                    ex.printStackTrace();
+                }
+            }
+        }
+        jar.close();
+
+        //FileUtils.copyDirectory(viewResourceDirectory, viewDirectory);
 
     }
 
