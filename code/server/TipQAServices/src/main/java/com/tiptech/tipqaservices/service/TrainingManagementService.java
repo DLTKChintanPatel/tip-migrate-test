@@ -458,13 +458,13 @@ public class TrainingManagementService {
 
         TmSetup tmSetup = tmCodeMaintDAO.getTmSetupRecord(req.getBusinessUnit());
 
-        if(!isNullorEmpty(req.getTrainingMethod())) {
+        //if(!isNullorEmpty(req.getTrainingMethod())) {
             validation = ValidationType.fromString(tmSetup.getTrainingMethodValidate());
             resultPair = validationService.validateTrainingMethod(req.getTrainingMethod(), req.getBusinessUnit(), validation);
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
                 fails.add(new ValidationResponse("trainingMethod", validation.getText(), null));
             }
-        }
+        //}
 
         validation = ValidationType.fromString(tmSetup.getRoomSetupValidate());
         resultPair = validationService.validateRoomSetup(req.getRoomSetup(), req.getBusinessUnit(), validation);
@@ -472,13 +472,13 @@ public class TrainingManagementService {
             fails.add(new ValidationResponse("roomSetup", validation.getText(), null));
         }
 
-        if(!isNullorEmpty(req.getSurveyFollowUpFrequency())) {
+        //if(!isNullorEmpty(req.getSurveyFollowUpFrequency())) {
             validation = ValidationType.fromString(tmSetup.getSurveyFreqValidate());
             resultPair = validationService.validateSurveyFreq(req.getSurveyFollowUpFrequency(), req.getBusinessUnit(), validation);
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
                 fails.add(new ValidationResponse("surveyFreq", validation.getText(), null));
             }
-        }
+        //}
 
         if(!fails.isEmpty()) {
             validMessage = new ObjectMapper().writeValueAsString(fails);
