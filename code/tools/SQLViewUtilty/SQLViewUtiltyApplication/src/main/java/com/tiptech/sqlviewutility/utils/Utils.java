@@ -69,7 +69,7 @@ public class Utils {
 
     public static String getViewDataDirectory () {
         String viewDataFolderPath;
-        viewDataFolderPath = System.getProperty("user.dir") + File.separator + "interface_setup";
+        viewDataFolderPath = System.getProperty("user.dir") + File.separator + "TipQAWeb" + File.separator + "interface_setup";
         File viewDataFolder = new File(viewDataFolderPath);
         return viewDataFolderPath;
     }

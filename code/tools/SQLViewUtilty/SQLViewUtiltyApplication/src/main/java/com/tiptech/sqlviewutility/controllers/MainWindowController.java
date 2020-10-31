@@ -425,15 +425,11 @@ public class MainWindowController {
     public void copyViewsFromResource() throws IOException, URISyntaxException {
         String viewDirectoryPath = getSourceDirectory();
         File viewDirectory = new File(viewDirectoryPath);
-        if (!viewDirectory.exists()) {
-            boolean created = viewDirectory.mkdir();
-            if (!created) {
-                Log.appendLog("Couldn't create view folder");
-            }
-        }
-
         URL viewResourceURL = getClass().getResource("/interface_setup");
         File viewResourceDirectory = new File(viewResourceURL.getPath());
+
+        Log.appendLog("Copying files from " + viewResourceURL.getPath() + " to " + viewDirectoryPath);
+
         FileUtils.copyDirectory(viewResourceDirectory, viewDirectory);
 
     }
