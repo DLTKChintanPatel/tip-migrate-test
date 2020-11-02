@@ -1,4 +1,4 @@
-// LINT_TAG 2F6172EBBC576ECA69A3A8F47A725CC0EE9E9DEEAC925078DC654352661F6111
+// LINT_TAG BE1D3645D266A5A1E72FC9F0AF2A901D1E5FB9E665053A8158367571AFA811AF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2321,6 +2321,11 @@ class IpInspectController extends ComponentController {
             this.newRec.factoryCode = woInfo.factoryCode;
             this.newRec.warehouse = woInfo.warehouse;
             this.newRec.project = woInfo.project;
+            // if (woInfo.businessUnit) {
+            //     this.newRec.businessUnit = woInfo.businessUnit;
+            // } else {
+            this.newRec.businessUnit = this.userData.businessUnit;
+            // }
             this.newRec.lotQty = 0;
             this.newRec.reinspect = 'F';
             this.newRec.qtyAccepted = 0;
