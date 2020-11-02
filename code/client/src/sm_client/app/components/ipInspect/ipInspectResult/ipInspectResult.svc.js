@@ -1,4 +1,4 @@
-// LINT_TAG 55C7BF35037520FDEA90AE0547710D4F38BA6E0624D8D032DEDD731530C3C1D9
+// LINT_TAG 93D3B3411A8A7E21F8C63D3F01AE5897B3B7AAE58291F5A24E47CD7C7D408167
 'use strict';
 import $log from 'hlog';
 
@@ -58,8 +58,8 @@ class ipInspectResultService {
         return this.dataService.saveOrUpdateSpcSession(request).then(result => result.data);
     }
 
-    registerSpcNumResult(request) {
-        return this.dataService.registerSpcNumResult(request).then(result => result.data);
+    registerSpcNumResults(request) {
+        return this.dataService.registerSpcNumResults(request).then(result => result.data);
     }
 
     listSpcSetups(request) {

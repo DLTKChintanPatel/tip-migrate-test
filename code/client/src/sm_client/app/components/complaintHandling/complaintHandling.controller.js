@@ -2339,6 +2339,7 @@ class ComplaintHandlingController extends ComponentController {
         }
         elementToView.dataSourceName = 'customElementData';
         elementToView.ngChangeEventName = "dataModified";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';

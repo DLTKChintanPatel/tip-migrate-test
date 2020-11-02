@@ -1,4 +1,4 @@
-// LINT_TAG 94EF061035E8A52B7EB45D7ADADCDB2CE9FA00FE46B77AFBDBD74CE62F242CB4
+// LINT_TAG 2F6172EBBC576ECA69A3A8F47A725CC0EE9E9DEEAC925078DC654352661F6111
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -503,6 +503,7 @@ class IpInspectController extends ComponentController {
                 elementToView[key] = lData[key];
             }
         }
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.dataSourceName = 'customElementData';
         elementToView.ngChangeEventName = "dataModified";
         elementToView.bindValue = elementToView.elementId;
