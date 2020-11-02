@@ -1,4 +1,4 @@
-// LINT_TAG 4110980F901367413E80185E04D9E05D0AD524B5EF9330BD2B599EBAADAAACF6
+// LINT_TAG 6512F3794BB5BB77B7A15F52F28A381F2D097F3B44B22FA70A56597D9F48CDF9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -441,7 +441,6 @@ class TransferController extends ComponentController {
                     window.localStorage.removeItem('apprGroup');
                     this.$timeout(() => {
                         window.close();
-                        $('#newuserDetectMessage').modal('show');
                     }, 2000);
                 }
             });
@@ -475,7 +474,6 @@ class TransferController extends ComponentController {
             window.localStorage.removeItem('groupId');
             this.$timeout(() => {
                 window.close();
-                $('#newuserDetectMessage').modal('show');
             }, 2000);
         });
     }
@@ -507,14 +505,7 @@ class TransferController extends ComponentController {
                         this.warningMessage = data.message;
                         angular.element( '#warningMessAppr' ).modal( 'show' );
                     }
-                } else {
-                    this.caData.caResults = data.caRecord;
-                    this.apprModelClear();
-                    super.setHeaderInfo( this.caData.caResults, this.parentScope );
-                    super.unlockCa( this.caRecord.casn );
-                    //this.$state.go( 'app.correctiveaction.caapprovals', { 'canAutoProcess': true }, { "reload": 'app.correctiveaction.caapprovals' } );
                 }
-
                 window.localStorage.removeItem('moduleSn');
                 window.localStorage.removeItem('caType');
                 window.localStorage.removeItem('businessUnit');
@@ -527,6 +518,9 @@ class TransferController extends ComponentController {
                 window.localStorage.removeItem('isInsert');
                 window.localStorage.removeItem('groupId');
                 window.localStorage.removeItem('moduleName');
+                this.$timeout(() => {
+                    window.close();
+                }, 2000);
             } );
     }
 
@@ -552,11 +546,6 @@ class TransferController extends ComponentController {
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     angular.element( '#warningMessAppr' ).modal( 'show' );
-                } else {
-                    this.apprModelClear();
-                    this.chData.chRecord = data.chRecord;
-                    super.setHeaderInfo( this.chData.chRecord, this.parentScope );
-                    //super.navigateToPage( 'chapprovals', {}, true );
                 }
                 window.localStorage.removeItem('chsn');
                 window.localStorage.removeItem('chType');
