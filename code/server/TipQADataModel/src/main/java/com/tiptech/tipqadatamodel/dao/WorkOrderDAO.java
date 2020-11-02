@@ -1,4 +1,4 @@
-// LINT_TAG 1D3B729C2CDDD99AC6955DE22F2B4559CB6B1B91C18A033516BE0A23DD85D858
+// LINT_TAG 5FD606618D8F2A29485FC490359F4A71A495EBC2F2065EB8576B332F7F45944B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -73,13 +73,17 @@ public class WorkOrderDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public GWorkOrders getGWorkOrder(String workOrder, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
+    public GWorkOrders getGWorkOrder(Session session, String workOrder, String businessUnit) {
         Criteria cr = session.createCriteria(GWorkOrders.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         GWorkOrders gWorkOrders = (GWorkOrders) cr.uniqueResult();
         return gWorkOrders;
+    }
+
+    public GWorkOrders getGWorkOrder(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGWorkOrder(session, workOrder, businessUnit);
     }
 
     public List<GWorkOrdersAudit> getGWorkOrderAuditChangeList(String workOrder, String businessUnit, long changeEventNum) {
