@@ -1,4 +1,4 @@
-// LINT_TAG 7BB7E7B4C0EC862CE336CF5586F2DD343A19C868377601585819087F0BE3CD3A
+// LINT_TAG B637B7BAF11A035E3DBCC7FFE78F5769320A7A5A576C5F3E91694A76F6DDB9E7
 /**
  * Base controller class
  */
@@ -64,7 +64,6 @@ class ComponentController {
             self.buChanged = true;
             var api = fromState.name !== "" ? "" : "login";
             this.dataService.updateLoggedInUsers(api);
-            this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
         });
 
@@ -452,7 +451,8 @@ class ComponentController {
         switch (eventType) {
             case "tip:download":
                 break;
-            default:
+            case "tip:logout":    
+            case "unloadHandler":
                 this.removeOrAddListeners(false);
                 break;
         }
@@ -1213,7 +1213,11 @@ class ComponentController {
             str = "" + date.getFullYear();
             let year = pad.substring(0, pad.length - str.length) + str;
             let frmtDate = (month + '/' + day + '/' + year);
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }
@@ -1235,7 +1239,11 @@ class ComponentController {
             str = "" + date.getFullYear();
             let year = pad.substring(0, pad.length - str.length) + str;
             let frmtDate = (year + '-' + month + '-' + day);
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }
@@ -1263,7 +1271,11 @@ class ComponentController {
             let amOrPm = hours >= 12 ? ' pm' : ' am';
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }
@@ -1293,7 +1305,11 @@ class ComponentController {
             let amOrPm = initHours >= 12 ? ' pm' : ' am';
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }
@@ -1320,7 +1336,11 @@ class ComponentController {
             let seconds = pad.substring(0, pad.length - str.length) + str;
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds );
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }
@@ -1351,7 +1371,11 @@ class ComponentController {
             if (!ignoreMilliSeconds) {
                 frmtDate = frmtDate.concat("." + milliseconds);
             }
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG A15B57EB7E871A0968425C19382764C9F107CB55B85013F474EDCACD1479ED82
+// LINT_TAG FFC13B2C97BCAF458E485B4FE14A7F47A3644E4F79DE97914D4DE2A7BFBD8F20
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -975,6 +975,7 @@ class AuditProcessController extends ComponentController {
         }
         elementToView.dataSourceName = 'customElementData';
         elementToView.ngChangeEventName = "dataModified";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';

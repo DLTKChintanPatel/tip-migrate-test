@@ -1,4 +1,4 @@
-// LINT_TAG D6DD9EB0BB4E7E60D55DF616BE89B41DF875D9B078FFD9802644CB1B88E0FDC0
+// LINT_TAG B49C768BBC8D593F2F82D49523077119D5FC92900270A75029E35B12211589A8
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -469,7 +469,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "alignment": 'center',
                 "dataField": 'dateCured',
                 "caption":   lang.DATE_CURED,
-                "dataType":  'date'
+                "dataType":  'datetime'
             },
             {
                 "alignment": 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 94AB5B9B6056E67F6767CAC7F2A4C8D5CCE2C777D449D2F6FF2E07149EA620B8
+// LINT_TAG 4E09400C425BB1ECD2D8FDF92E7C207FAF6B8714BF69A85C027808D9A246E6D7
 'use strict';
 
 class TraceableResultService {
@@ -261,7 +261,11 @@ class TraceableResultService {
             let amOrPm = hours >= 12 ? ' pm' : ' am';
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
-            return frmtDate;
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
         } else {
             return null;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG D0F868305F57919A48C4B1EB2D31AE3BF340CCAB63490FE778478085E7B77253
+// LINT_TAG F8A0DC637FE448C20AB75EAF7BF1D9C36ED9D4AA38860BD2E684867E0271ECE2
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -11,6 +11,7 @@ class ApqClosureController extends AdvProductQualityController {
         this.apqClosureService = apqClosureService;
         this.isFromUIConfig = false;
         this.defaultContacts = [];
+        let self = this;
         if (this.stateName.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
@@ -18,6 +19,20 @@ class ApqClosureController extends AdvProductQualityController {
             this.apqTypeDomain = apqTypeDomain;
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
         }
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "apqList tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
 
         $scope.$on(this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
             this.subscribeForRecordLockNotification();

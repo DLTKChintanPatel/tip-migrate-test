@@ -1,4 +1,4 @@
-// LINT_TAG 1483317CCB6BDBD498D51680E5711364BCA365BE17D911E742E94EF1080EC205
+// LINT_TAG E565FD85E51847F14EDE0B333F10BDAC0BD35F83783466639A21FD2BC5A8FC97
 
 'use strict';
 import $log from 'hlog';
@@ -1080,7 +1080,7 @@ class ItemMasterController extends ComponentController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'coutryCode',
+                "dataField": 'countryCode',
                 "caption":   lang.COUNTRY_CODE
             },
             {

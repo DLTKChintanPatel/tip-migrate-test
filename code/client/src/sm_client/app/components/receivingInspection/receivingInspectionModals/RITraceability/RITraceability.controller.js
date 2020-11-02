@@ -1,4 +1,4 @@
-// LINT_TAG DEB97209947B94B178C7CB26C10840D7E4B2042B0BE660414558D667F9A04DA7
+// LINT_TAG 626E51C7EB24E10E7EE5EB2DF90BF8993CE643F4C02364F3BB6A2C6064E03E81
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -84,6 +84,7 @@ class RITraceabilityController extends ReceivingInspectionController {
                 }
                 dataGrid.columnOption("dateCode", "allowEditing", !self.hostDate);
                 dataGrid.columnOption("heatCode", "allowEditing", !self.hostHeat);
+                dataGrid.columnOption("inventoryItemNumber", "allowEditing", !self.hostInventoryItemNumber);
                 dataGrid.columnOption("lotCode", "allowEditing", !self.hostLot);
                 dataGrid.columnOption("traceCode", "allowEditing", !self.hostTrace);
                 dataGrid.columnOption("systemLot", "allowEditing", !self.hostSystem);
@@ -104,6 +105,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.hostTrace = false;
         this.hostSerial = false;
         this.hostSystem = false;
+        this.hostInventoryItemNumber = false;
         if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.traceFromHost) {
             let tfh = this.domain.modifiedRiIdentRec.riRecord.traceFromHost.split(',');
             if ( tfh.find( item => {
@@ -135,6 +137,11 @@ class RITraceabilityController extends ReceivingInspectionController {
                 return item.trim() === 'SYSTEM';
             })) {
                 this.hostSystem = true;
+            }
+            if ( tfh.find( item => {
+                return item.trim() === 'INVENTORY';
+            })) {
+                this.hostInventoryItemNumber = true;
             }
         }
     }
@@ -199,6 +206,9 @@ class RITraceabilityController extends ReceivingInspectionController {
                 }
                 if (!this.hostHeat) {
                     row.heatCode = this.heatCode ? this.heatCode.toUpperCase() : row.heatCode;
+                }
+                if (!this.hostInventoryItemNumber) {
+                    row.inventoryItemNumber = this.inventoryItemNumber ? inventoryItemNumber.toUpperCase() : row.inventoryItemNumber;
                 }
                 if (this.domain.riSetup.editExpirDate == 'T') {
                     row.shelfLifeExpire = this.shelfLifeExpire ? this.shelfLifeExpire : row.shelfLifeExpire;

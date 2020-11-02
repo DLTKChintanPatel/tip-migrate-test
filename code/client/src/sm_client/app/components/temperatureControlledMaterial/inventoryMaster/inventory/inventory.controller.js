@@ -1,4 +1,4 @@
-// LINT_TAG 5C96E64C89B3D8254ACD7F6B9DCA6B20D74D7C3050850ED9B9EB659913AC8EBC
+// LINT_TAG C23DDC055A8A9B7186347A9AC421F34FCAF46222682709A1869A8F1BAE307099
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -1190,19 +1190,24 @@ class inventoryController extends InventoryMasterController {
     updateExpirationDate() {
         if (this.record.shelfLife) {
             if (this.record.manufactureDate) {
-                this.record.shelfLifeExpirationDate = new Date();
-                this.record.shelfLifeExpirationDate.setDate(this.record.manufactureDate.getDate() + this.record.shelfLife);
+                let d = new Date(this.dateToFrmtDate(this.record.manufactureDate));
+                d.setDate((d.getDate() + this.record.shelfLife));
+                this.record.shelfLifeExpirationDate = new Date(d);
             } else {
-                this.record.shelfLifeExpirationDate = angular.copy(this.record.dateOfInventory);
-                this.record.shelfLifeExpirationDate.setDate(this.record.shelfLifeExpirationDate.getDate() + this.record.shelfLife);
+                let d = new Date(this.dateToFrmtDate(this.record.dateOfInventory));
+                d.setDate((d.getDate() + this.record.shelfLife));
+                this.record.shelfLifeExpirationDate = new Date(d);
             }
         }
         if (this.record.lifeLimitDays) {
-            this.record.lifeLimitExpDate = new Date();
             if (this.record.manufactureDate) {
-                this.record.lifeLimitExpDate.setDate(this.record.manufactureDate.getDate() + this.record.lifeLimitDays);
+                let d = new Date(this.dateToFrmtDate(this.record.manufactureDate));
+                d.setDate((d.getDate() + this.record.lifeLimitDays));
+                this.record.lifeLimitExpDate = new Date(d);
             } else {
-                this.record.lifeLimitExpDate.setDate(this.record.lifeLimitExpDate.getDate() + this.record.lifeLimitDays);
+                let d = new Date(this.dateToFrmtDate(this.record.lifeLimitExpDate));
+                d.setDate((d.getDate() + this.record.lifeLimitDays));
+                this.record.lifeLimitExpDate = new Date(d);
             }
         } else {
             this.record.lifeLimitExpDate = null;

@@ -197,7 +197,7 @@ class CaListController extends CorrectiveActionController {
             "pageSize": 8
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -294,48 +294,32 @@ class CaListController extends CorrectiveActionController {
             //Unlock ca record unselected row
             if ( e.currentDeselectedRowKeys.length > 0 ) {
                 //Unlock ca record unselected row
-                super.unlockCa( e.currentDeselectedRowKeys[0].casn, true, true );
+                super.unlockCa( e.currentDeselectedRowKeys[0].casn, true);
             }
             this.domain.allSelectedListRows = e.selectedRowsData;
         };
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
+            // standard gridDoubleClick doesn't work, as we need both single & double click.
+            // the only difference is whether or not we navigate to the new page
+            if (( self.clickTimer && self.lastRowCLickedId === e.rowIndex )) {
+                $log.info("rowIndex: ", e.rowIndex);
+                clearTimeout(self.clickTimer);
+                self.clickTimer = null;
+                self.lastRowCLickedId = e.rowIndex;
                 self.getDataAndGo(e.data);
             } else {
-            // // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // // the only difference is whether or not we navigate to the new page
-            // if (self.clickTimer && e.data && self.lastRowCLickedId === e.data.casn) {
-            //     $log.info("casn: ", e.data.casn);
-            //     clearTimeout(self.clickTimer);
-            //     self.clickTimer = null;
-            //     self.lastRowCLickedId = e.data.casn;
-            //     self.getDataAndGo(e.data);
-            // } else {
-            //     if (e.data) {
-            //         self.lastRowCLickedId = e.data.casn;
-            //         $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
-            //         if (self.clickTimer) {
-            //             clearTimeout(self.clickTimer);
-            //         }
-            //         if (self.clearTimer) {
-            //             clearTimeout(self.clearTimer);
-            //             self.clearTimer = null;
-            //         }
-            //         self.clickTimer = setTimeout(function () {
-            //             //single click
-            //             $log.info("single");
-            //             self.clearTimer = setTimeout(() => {
-            //                 if (self.lastRowCLickedId == e.data.casn) {
-            //                     self.clickTimer = null;
-            //                 }
-            //             }, 500);
+                self.lastRowCLickedId = e.rowIndex;
+                $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
+                self.clickTimer = setTimeout(function () {
+                    //single click
+                    $log.info("single");
+                    if (e.data) {
                 self.domain.setSelectedListRow(e.data);
                 self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
                 self.caRowData = e.data;
                 self.caRowData.isCaViewOnly = true;
-                setTimeout(() => {
                     let defer = self.getCA(self.caRowData, true);
                     defer.then(data => {
                         if (!data.message || data.messageType === 'INFO') {
@@ -344,13 +328,11 @@ class CaListController extends CorrectiveActionController {
 
                         self.caRowData.isCaViewOnly = false;
                     });
+                        self.changeSelectedRow(false);
+                    }
                 }, 400);
-                self.changeSelectedRow(false);
-            //         }, 600);
-            //     }
-            // }
-            // self.lastRowCLickedId = e.data.casn;
             }
+            self.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
@@ -552,7 +534,7 @@ class CaListController extends CorrectiveActionController {
         } else {
             dataGrid.selectRows( this.domain.selectedListRow, preserve );
         }
-        // this.scrollToSelectedListRow(dataGrid, this.domain.currentCaRecordIndex);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentCaRecordIndex);
         let caData = this.domain.getCaData();
         let caRecordRec = caData ? caData.caResults : {};
         super.setHeaderInfo(caRecordRec, this.parentScope);

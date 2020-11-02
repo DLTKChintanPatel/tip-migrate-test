@@ -1,4 +1,4 @@
-// LINT_TAG E2DA9A244233E70D284D60DA1E420D962F34331AA0F261209291D1212F65E465
+// LINT_TAG 5C1DB3CC2C91ACFF6BF44C4CC24924B441396DFCA97429E3BE7B2BE19F84AE3D
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -19,6 +19,7 @@ class ApqProcessingController extends AdvProductQualityController {
         this.findFormLoaded = {};
         this.stateName = $state.current.name;
         this.isFromUIConfig = false;
+        let self = this;
         if (this.stateName.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
@@ -26,6 +27,20 @@ class ApqProcessingController extends AdvProductQualityController {
             this.apqTypeDomain = apqTypeDomain;
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
         }
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "apqList tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
 
         $scope.$on('APQ_TYPE_RECORD_CHANGED', (event, recordSaved) => {
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);

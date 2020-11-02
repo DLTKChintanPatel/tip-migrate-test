@@ -1,4 +1,4 @@
-// LINT_TAG 5AF13906F0FD9337C299154E3C431902051462E945BA520C56C255AD154061A9
+// LINT_TAG F2671DB9403D63B93CE982F421A185CA3A041C85EAAFC64F84A7F63441784555
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1285,12 +1285,7 @@ class DashboardController extends ComponentController {
     getApprovalGroupAssginedGridConfig() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.dashboardService.getActionCountGridColumns(self);
-        let firstTwoColumns = this.dashboardService.getApprovalGroupAndApprovalDescColumns(self);
-        gridConfig.columns.splice(0, 2);
-        firstTwoColumns.forEach(item => {
-            gridConfig.columns.unshift(item);
-        });
+        gridConfig.columns = this.dashboardService.getActionCountGridColumnsAppr(self);
         gridConfig.height = 200;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',

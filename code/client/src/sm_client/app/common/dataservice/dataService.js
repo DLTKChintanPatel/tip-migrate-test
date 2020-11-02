@@ -1,5 +1,5 @@
 
-// LINT_TAG EC78381B1A9FFF67E2F81D49040BCC08B8C77A3A7E2D36B1F809005F29910790
+// LINT_TAG 16234B56B6642AAB1DD8082A0654C3FBEECEF607DFAB95BA2F8145A5D56F040
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6836,6 +6836,10 @@ class DataService {
 
     registerSpcNumResult(params) {
         return this.doPut('spc/registerNumResult', params);
+    }
+
+    registerSpcNumResults(params) {
+        return this.doPut('spc/registerNumResults', params);
     }
 
     getRiInspectAuxData(params) {

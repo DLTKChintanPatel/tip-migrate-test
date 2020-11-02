@@ -1,4 +1,4 @@
-// LINT_TAG E360BA21515B25B9D8789E5FBB3B80C017467029C8E1C9DC66777B64D062E6E0
+// LINT_TAG 6262B233C54721291B5687A23F69189E54596676E114D39727A175B2BA60380B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,14 +8,14 @@ import dmParentDocumentService from '../../../../documentManagement/dmProcess/dm
 import controller from '../../../../documentManagement/dmProcess/dmEvaluation/dmParentDocument/dmParentDocument.controller';
 import template from '../../../../documentManagement/dmProcess/dmEvaluation/dmParentDocument/dmParentDocument.html!text';
 
-let dmTypeUiConfigParentDocumentComponent = function(){
+let dmTypeUiConfigParentDocumentComponent = function() {
     return {
         template,
         controller,
-        restrict: 'E',
-        controllerAs: 'vm',
-        scope: {},
-        bindToController: true
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
     };
 };
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8F31C72A5A2C69C95B850EBA94E9FE6840AF81E13F718EF1FCC50057096742DC
+// LINT_TAG 1DAF01569A41B69D056F497FA0BD56B8D71553FC082D2BA6628606FE628C9C5F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2508,6 +2508,9 @@ class TcDetailController extends TraceableConfigurationController {
                             angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                         } else {
                             self.tcLowerLevelList = data.lowerConfigurationList;
+                            self.tcLowerLevelList.forEach( row => {
+                                row.id = self.nextId++;
+                            });
                             self.mapSource = new DevExpress.data.DataSource( {
                                 "store":    self.tcLowerLevelList,
                                 "paginate": false

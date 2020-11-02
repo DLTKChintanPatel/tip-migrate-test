@@ -1,4 +1,4 @@
-// LINT_TAG E4CD27DE75D7356A910F9054AEC7D3742C0DF296FAB2B5981543BB6BD4B6CDE1
+// LINT_TAG A3235FA4499C579002D8DF1396A10EA4CB5C3AD9855620BCB6057456078D193F
 'use strict';
 
 class DmEvaluationService {
@@ -16,6 +16,10 @@ class DmEvaluationService {
 
     static factory(dataService) {
         return new DmEvaluationService(dataService);
+    }
+
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 594592D9F9F01208FFCA624169E178D4D49C3DB6F09C1E3BC1A59E80D197B032
+// LINT_TAG 2CBD1FD66D8C1589D93AC1AF1CA05D9FBC99848CB0A62E2C98B8D4BFB4C701A7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -496,6 +496,13 @@ class GridController {
             "onExporting": (e) => {
                 console.info( 'onExporting super' );
                 let gridData = lodash.get(e, 'component._options.dataSource', []);
+                try {
+                    if (gridData.length <= 0) {
+                        gridData = e.component.getDataSource()._items;
+                    }
+                } catch (ex) {
+                    gridData = [];
+                }
 
                 for ( let idx = 0; idx < gridData.length; idx++) {
                     let columnList = Object.keys(gridData[idx]);

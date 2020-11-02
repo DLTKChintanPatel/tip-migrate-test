@@ -1,4 +1,4 @@
-// LINT_TAG 2C940DB27EBD80A7D2AEFB73CC0AD4F9622BA9F62514EFC5FD3DCB3A358E7455
+// LINT_TAG 3787FB09E955AE937B6ECC3D75A4E4892BC754A0AFA65E1CB0B65DE73BD5FB2E
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -788,14 +788,14 @@ class tcDetailService {
             //TODO add datafield
             {
                 "alignment":    'center',
-                "dataType":     'datetime',
+                "dataType":     'date',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeExpiration',
                 "caption":      lang.SHELF_LIFE_EXPIRATION
             },
             {
                 "alignment":    'center',
-                "dataType":     'datetime',
+                "dataType":     'date',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION
@@ -2247,8 +2247,8 @@ class tcDetailService {
         qryParms.validateHeatCode = e.newData.validateHeatCode;
         qryParms.validateWorkOrder = e.newData.validateWorkOrder;
         qryParms.validateReceiverNumber = e.newData.validateReceiverNumber;
-        qryParms.shelfLifeExpiration = e.newData.shelfLifeExpiration != undefined ? e.newData.shelfLifeExpiration : e.oldData.shelfLifeExpiration;
-        qryParms.shelfLifeWipExpiration = e.newData.shelfLifeWipExpiration != undefined ? e.newData.shelfLifeWipExpiration : e.oldData.shelfLifeWipExpiration;
+        qryParms.shelfLifeExpiration = e.newData.shelfLifeExpiration != undefined ? this.dateToFrmtDate(e.newData.shelfLifeExpiration) : this.dateToFrmtDate(e.oldData.shelfLifeExpiration);
+        qryParms.shelfLifeWipExpiration = e.newData.shelfLifeWipExpiration != undefined ? this.dateToFrmtDate(e.newData.shelfLifeWipExpiration) : this.dateToFrmtDate(e.oldData.shelfLifeWipExpiration);
         // qryParms.software
         $log.warn( 'validateLowerLevelRowInputs:qryParms', qryParms );
         let rtn = this.checkLowerLevelRowInputs( qryParms )
@@ -2715,6 +2715,29 @@ class tcDetailService {
 
     getWorkOrderForPNSN(params) {
         return this.dataService.findWorkOrderList(params).then(result => result.data);
+    }
+
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            let frmtDate = (month + '/' + day + '/' + year);
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
+        } else {
+            return null;
+        }
     }
 
     static factory ( dataService ) {

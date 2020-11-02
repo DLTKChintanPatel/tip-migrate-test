@@ -1,4 +1,4 @@
-// LINT_TAG 1C9A69ABC9649159D4B63B335BBD56F48AF94C4950D04DA521AFD65060E0B833
+// LINT_TAG BF6299F9A4B037F32FE38823FB195062066962FB2EC1B6D8CEED8313460F2156
 'use strict';
 import $log from 'hlog';
 import StockRoomLocationController from '../stockRoomLocation.controller';
@@ -49,7 +49,9 @@ class StockRoomLocationListController extends StockRoomLocationController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e);
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {

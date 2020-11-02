@@ -1,4 +1,4 @@
-// LINT_TAG 824539B536BDE8643F5CB4A639D9A127125741355A59AC83E948E77732013D8D
+// LINT_TAG D9114A0920CD8051198AB93C6B35CC78BB94B6A99A87EC94844F9CE9CF2EA55B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -114,7 +114,7 @@ class DataSegmentFindFormController {
             "appliesToAPQ":           self.appliesToAPQ == true ? "T" : (self.appliesToAPQ == false ? 'F' : self.appliesToAPQ),
             "dataCaptureLevel":       self.dataCaptureLevel,
             "isFromDataSegmentQuery": true,
-            "machineCapable":         self.isFromSpecificInstruction ? "F" : null
+            "machineCapable":         null // self.isFromSpecificInstruction ? "F" : null
         };
         self.dataService.findCustomElement(params).then(data =>{
             if (data.data.message) {

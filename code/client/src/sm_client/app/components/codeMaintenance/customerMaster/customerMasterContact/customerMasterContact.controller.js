@@ -1,4 +1,4 @@
-// LINT_TAG 19653332FD9B1B7ED5DE0C0B4D74DBC4F3504A34151A7EA90E12C8834A9ADC2B
+// LINT_TAG FDCCA2B1F7D9EFDAC60F5EC3371F15E4E085EEE66C0DC84EAACA49EE51CED07F
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -125,27 +125,31 @@ class CustomerMasterContactController extends CustomerMasterController {
 
     saveContact() {
         if (this.selectedContact.lastName != null) {
-            let params = {
-                "gCustomerSiteContacts": this.selectedContact
-            };
-
-            this.dataService.saveUpdateCustomerContact(params)
-                .then(data => {
-                    $log.info('saveUpdateCustomerContact: ', data);
-                    if (data.data.message) {
-                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        let tlist = data.data.customerSiteContactsData;
-                        if (this.contactNewRecord == true) {
-                            this.contactList.push( tlist[0] );
-                            this.selectedContactIndex = (this.contactList.length - 1);
-                            this.selectedContact = this.contactList[this.selectedContactIndex];
+            let customerSites = this.domain.selectedCustomerSiteData ;
+            if (customerSites && customerSites.length > 0) {
+                let params = {
+                    "gCustomerSiteContacts": this.selectedContact
+                };
+                this.dataService.saveUpdateCustomerContact(params)
+                    .then(data => {
+                        $log.info('saveUpdateCustomerContact: ', data);
+                        if (data.data.message) {
+                            this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            let tlist = data.data.customerSiteContactsData;
+                            if (this.contactNewRecord == true) {
+                                this.contactList.push( tlist[0] );
+                                this.selectedContactIndex = (this.contactList.length - 1);
+                                this.selectedContact = this.contactList[this.selectedContactIndex];
+                            }
+                            this.selectedContactOrig = angular.copy(this.selectedContact);
+                            this.contactNewRecord = false;
+                            this.contactDataEdited = false;
                         }
-                        this.selectedContactOrig = angular.copy(this.selectedContact);
-                        this.contactNewRecord = false;
-                        this.contactDataEdited = false;
-                    }
-                });
+                    });
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage("FIRST_CREATE_ADDRESS_BFR_CNT"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         } else {
             this.messageDialogBoxService.show("WARRING_ENTER_LAST_NAME", this.enums.MESSAGE_DIALOG_BOX.OK);
         }

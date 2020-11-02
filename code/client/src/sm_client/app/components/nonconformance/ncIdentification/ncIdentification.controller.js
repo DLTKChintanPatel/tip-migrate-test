@@ -1,4 +1,4 @@
-// LINT_TAG 37BEF7FAB358FC44F7616F96057F61CEE29B44D6F73B924906EDF13269B0B56E
+// LINT_TAG 48DF474973157ABE2BF96BF74483A27A91AF846C81392B53CF923FC9C6235006
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2198,11 +2198,12 @@ class NcIdentificationController extends NonconformanceController {
                 this.enableDisableFields();
                 if (!this.isFromNcUIConfig) {
                     if (this.ncType.lockCustomerNumber != 'T') {
-                        this.lookUpUIElementById['customerNumber'].isReadOnly = this.isCustomerReadOnly();
+                        this.lookUpUIElementById['customerNumber'].isReadOnly = this.isFieldReadOnly('editCustomerWoReverse');
                     }
                     if (this.ncType.lockDueDate != 'T') {
                         this.lookUpUIElementById['dueDate'].isReadOnly = this.isDueDateReadOnly();
                     }
+                    this.lookUpUIElementById['owner'].isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
                 }
 
                 if (!this.canEditThisRecord(this.ncRecord)) {
@@ -2263,9 +2264,9 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
             }
-            let canEditThisStatus = userCanEdit && (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse) ;
-            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
-                this.setScreenViewOnly(canEditThisStatus);
+            this.canEditThisStatus = userCanEdit && (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD");
+            if (!userCanEdit || (!this.canEditThisStatus && !this.canEditWithoutReverse) || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
+                this.setScreenViewOnly(this.canEditThisStatus);
             }
         }
     }
@@ -2275,7 +2276,7 @@ class NcIdentificationController extends NonconformanceController {
         if (readOnlyValue == 'T' || (this.getIsStatusViewOnly())) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T'));
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
@@ -2326,8 +2327,8 @@ class NcIdentificationController extends NonconformanceController {
         let statusList = [ "WA", "WCL", "CLS" ];
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
         this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F");
-        this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F");
-        this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F");
+        this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editCustomerWoReverse, statusList));
+        this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditiableOnWaWclCls(this.ncType.editDateDueWoReverse, statusList));
         this.setElementState("dmDocRev", "T", "O", "F");
         this.setElementState("fracasIdentifier", "F", this.ncType.validateFracasIdentifier, "F");
         this.setElementState("manufacturer", this.ncType.lockMfgFld, this.ncType.mfgValidate, "F");
@@ -2353,7 +2354,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
         this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary);
         // $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
-        this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.ncType.editSupplierWoReverse);
+        this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editSupplierWoReverse, statusList));
         this.setElementState("ncSupPn", "F", this.domain.isNcCreating && !this.isFromNcUIConfig ? "D" : this.ncType.supplierPartValidate, "F");
         this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
         this.setElementState("partFamily", this.ncType.lockPartFam, this.ncType.partFamilyValidate, "F");
@@ -2402,7 +2403,7 @@ class NcIdentificationController extends NonconformanceController {
         //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
         //  siteCode validate is "O" (because it's not D)
         let siteValidate = (this.ncType.siteCodeValidate == 'D' || this.userData.businessUnitObj.activateSupplierBySiteCode == 'F') ? this.ncType.siteCodeValidate : this.ncType.snValidate;
-        this.setElementState("siteCode", this.ncType.lockSiteCode, siteValidate, "F", this.ncType.editSupplierWoReverse);
+        this.setElementState("siteCode", this.ncType.lockSiteCode, siteValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editSupplierWoReverse, statusList));
 
         // FailChain related fields use the same Validate rule
         this.setElementState("ncFailChain", "F", this.ncType.failureChainValidate, "F");
@@ -2413,7 +2414,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncLn", this.ncType.lockPoLineFld, this.ncType.poNumberValidate, "F");
 
         // Owner related fields
-        this.setElementState("owner", this.ncType.ownerValidate, this.ncType.ownerValidate, "F");
+        this.setElementState("owner", this.ncType.ownerValidate, this.ncType.ownerValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editOwnerWoReverse, statusList));
 
         // Part number related fields use the same Validate rule, only ncPn can be edited
         this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
@@ -2435,7 +2436,7 @@ class NcIdentificationController extends NonconformanceController {
 
     checkEditiableOnWaWclCls(editAccess, statusList) {
         let access = "F";
-        if (editAccess == "T" && this.ncRecord && statusList.includes(this.ncRecord.ncStatus)) {
+        if ((editAccess == "T" && this.canEditWithoutReverse) || (this.ncRecord && statusList.includes(this.ncRecord.ncStatus))) {
             access = "T";
         }
         return access;
@@ -3446,11 +3447,11 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "customerNumber",
-            "elementType":             "searchableinput",
+            "elementType":             "lowercasesearchableinput",
             "displayLabelID":          "CUSTOMER",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              this.isCustomerReadOnly(),
+            "isReadOnly":              this.isFieldReadOnly('editCustomerWoReverse'),
             "dataSourceName":          "ncRecord",
             "bindValue":               "customerNumber",
             "ngClickEventName":        "openCustomerFindForm",
@@ -3904,10 +3905,10 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "owner",
-            "elementType":             "searchableinput",
+            "elementType":             "lowercasesearchableinput",
             "displayLabelID":          "OWNER",
             "isVisible":               true,
-            "isReadOnly":              false,
+            "isReadOnly":              this.isFieldReadOnly('editOwnerWoReverse'),
             "dataSourceName":          "ncRecord",
             "bindValue":               "owner",
             "ngChangeEventName":       "dataModified",
@@ -5838,7 +5839,12 @@ class NcIdentificationController extends NonconformanceController {
         if (moveData) {
             for (let i = 0; i < moveData.length; i++) {
                 toGridData.push(moveData[i]);
-                fromGridData.splice(moveData[i], 1);
+                for (let j = 0; j < fromGridData.length; j++) {
+                    if (moveData[i] == fromGridData[j]) {
+                        fromGridData.splice(j, 1);
+                        break;
+                    }
+                }
             }
         }
     }
@@ -7084,10 +7090,10 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    isCustomerReadOnly() {
-        if (this.ncRecord && this.ncType) {
-            let notAllowed = [ 'WA', 'WCL', 'CLS', 'VD' ];
-            return (!notAllowed.includes(this.ncRecord.ncStatus) && this.ncPwAdmin.alwEditWoRev == 'T' && this.ncType.editCustomerWoReverse == 'T') ? false : true;
+    isFieldReadOnly(field) {
+        if (this.ncRecord && this.ncType && this.ncPwAdmin) {
+            let pwadminFlag = this.ncRecord.ncStatus == 'CLS' ? this.ncPwAdmin.alwEditWoRevCls : this.ncPwAdmin.alwEditWoRev;
+            return this.domain.isNcCreating ? false : !(pwadminFlag == 'T' && this.ncType[field] == 'T');
         } else {
             return true;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 988DCE1AE362C7BDBDB9ABFC1F99C0F48C7247625F50B477C1F5484F54F9EFCB
+// LINT_TAG 6EC2B48A238FFFCCC61D2DD5833C861929EDBD04A3D48F605605E231FECD5C3
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -171,6 +171,8 @@ class DocumentViewerListController extends DocumentViewerController {
                 } else if ((e.data.dmStatus == "REL")) {
                     let rptHeader = dmType.rptHeader;
                     this.showDocument(dmDocumentDownloadRequestDTO, rptHeader);
+                } else if ((e.data.docSuperseded == "T") || (e.data.dmStatus == "OBS")) {
+                    this.modalContinue();
                 }
             }
         });

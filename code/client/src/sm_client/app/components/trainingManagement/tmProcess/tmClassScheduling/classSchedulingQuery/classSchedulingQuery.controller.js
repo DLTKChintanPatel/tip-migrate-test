@@ -1,4 +1,4 @@
-// LINT_TAG 5C16BCED78140D50BFA17908E7348963C175C6301B0EED0DB7F1CB7DADE0CA0B
+// LINT_TAG 9DC05D76FA141916E100552C56D4364CCB6910DBA9BECB6CB9FE3FDCEA24A37C
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -31,26 +31,24 @@ class ClassSchedulingQueryController extends TmClassSchedulingController {
         //let params = angular.copy(this.domain.queryData);
         params.RStatus =  this.domain.active == true ? "A" : "I";
         params.businessUnit = this.userData.businessUnit;
-        this.listClassSchedule( params )
-            .then( data => {
-                $log.info( 'listLocationCodes: ', data );
-                if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessLocationCodeQuery').modal('show');
-                } else {
-                    this.domain.originalGridData = data.tmClassScheduleDTO;
-                    if (this.domain.originalGridData) {
-                        for (var i = 0; i < this.domain.originalGridData.size; i++) {
-                            this.domain.originalGridData[i].plannedStartDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedStartDate );
-                            this.domain.originalGridData[i].plannedEndDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedEndDate );
-                            this.domain.originalGridData[i].dateModified = this.frmtDateToDate( this.domain.originalGridData[i].dateModified );
-                        }
+        this.listClassSchedule( params ).then( data => {
+            $log.info( 'listLocationCodes: ', data );
+            if ( data.message ) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data.tmClassScheduleDTO;
+                if (this.domain.originalGridData) {
+                    for (var i = 0; i < this.domain.originalGridData.size; i++) {
+                        this.domain.originalGridData[i].plannedStartDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedStartDate );
+                        this.domain.originalGridData[i].plannedEndDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedEndDate );
+                        this.domain.originalGridData[i].dateModified = this.frmtDateToDate( this.domain.originalGridData[i].dateModified );
                     }
-                    this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
-                    this.navToListTab();
                 }
-            } );
+                this.domain.currentRecordIndex = null;
+                this.domain.currentSelectedRecord = null;
+                this.navToListTab();
+            }
+        } );
     }
 
     listClassSchedule( params ) {

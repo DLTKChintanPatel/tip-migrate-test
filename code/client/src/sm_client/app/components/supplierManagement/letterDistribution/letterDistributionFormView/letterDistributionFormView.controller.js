@@ -1,4 +1,4 @@
-// LINT_TAG 747951AEA4524CEA686AEF373B7FEC182B3700B2E6E2E3D5A9A7CE73FB7BE0C
+// LINT_TAG B61DC9C389DE40528BB13915958620ED9AAB7A4B70BDE63EBF6479066757A496
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -58,7 +58,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
     }
 
     isScreenActive() {
-        return this.record.businessUnit == this.userData.businessUnit || this.domain.newRecord;
+        return ((this.record && this.record.businessUnit == this.userData.businessUnit) || this.domain.newRecord);
     }
 
     changeRecordTo(record) {
@@ -202,7 +202,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         this.record.limitRating = "F";
         this.record.includeMonth = "F";
         this.record.useSupplier = "T";
-        this.record.setupType = this.domain.letterSetupTypeList.length > 0
+        this.record.setupType = this.domain && this.domain.letterSetupTypeList && this.domain.letterSetupTypeList.length > 0
             ? this.domain.letterSetupTypeList[0]
             : "";
         this.record.siteCode = '<ALL>';
@@ -239,7 +239,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
         params.limitRating = this.record.limitRating;
         params.includeMonth = this.record.includeMonth;
         params.useSupplier = this.record.useSupplier;
-        params.setupType = this.record.setupType ? this.record.setupType.configName : "";
+        params.setupType = this.record.setupType && this.record.setupType.configName ? this.record.setupType.configName : "";
         // params.includeGraphic = this.record.includeGraphic;
         params.reportOption = this.record.reportOption;
         params.automateDistribution = this.record.automateDistribution;
@@ -322,7 +322,7 @@ class LetterDistributionFormViewController extends LetterDistributionController 
 
     updateSiteCode() {
         this.siteCodeList = [ '<ALL>' ];
-        if (this.record.supplier) {
+        if (this.record && this.record.supplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.record.supplier
@@ -365,16 +365,17 @@ class LetterDistributionFormViewController extends LetterDistributionController 
             } else if (data.srLetterDistributionRecord) {
                 if (!params.isNew) {
                     let srLetterDistributionRecord = angular.copy(data.srLetterDistributionRecord);
-
                     let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
+
                     if (index != -1) {
                         this.domain.originalGridData[index] = srLetterDistributionRecord;
                     }
                     if (angular.equals(this.domain.currentLetterDistributionGridResults[this.domain.currentRecordIndex], this.domain.currentSelectedRecord)) {
                         this.domain.currentLetterDistributionGridResults[this.domain.currentRecordIndex] = srLetterDistributionRecord;
                     }
+
                     this.domain.currentSelectedRecord = srLetterDistributionRecord;
-                    this.record = data.srLetterDistributionRecord;
+                    this.record = srLetterDistributionRecord;
                     this.record = this.handleRecordDropdowns(this.record);
                 } else {
                     this.record = data.srLetterDistributionRecord;
@@ -398,19 +399,25 @@ class LetterDistributionFormViewController extends LetterDistributionController 
             let warningMessage = this.vari[0].ENTER_DISTRIBUTION_NAME;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
+        } else if (this.domain && (!this.domain.letterSetupTypeList || this.domain.letterSetupTypeList.length == 0)) {
+            let warningMessage = this.vari[0].MISSING_LETTER_SETUP_TYPE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
         }
         return false;
     }
 
     handleRecordDropdowns(record) {
-        if (!(record.setupType && record.setupType.configName)) {
-            record.setupType = this.handleSetupTypeDropdown(record.setupType);
-        }
-        if (!(record.supplierType && record.supplierType.vendorType)) {
-            record.supplierType = this.handleSupplierTypeDropdown(record.supplierType);
-        }
-        if (!(record.srCategory && record.srCategory.srCategory)) {
-            record.srCategory = this.handleSrCategoryDropdown(record.srCategory);
+        if (record) {
+            if (!(record.setupType && record.setupType.configName)) {
+                record.setupType = this.handleSetupTypeDropdown(record.setupType);
+            }
+            if (!(record.supplierType && record.supplierType.vendorType)) {
+                record.supplierType = this.handleSupplierTypeDropdown(record.supplierType);
+            }
+            if (!(record.srCategory && record.srCategory.srCategory)) {
+                record.srCategory = this.handleSrCategoryDropdown(record.srCategory);
+            }
         }
         return record;
     }

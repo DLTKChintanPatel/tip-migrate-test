@@ -1,4 +1,4 @@
-// LINT_TAG DEDC8B135668328897B0C0595C9FBF5D165A6AE2253D323359293BDAD332458A
+// LINT_TAG FC2D1863D9D6ABD89CBFD08D0F9E4955D0153F231C8EDEC352B76684960B8D48
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -147,6 +147,7 @@ class DmEvaluationController extends dmProcessController {
         }
         elementToView.dataSourceName = 'customElementData';
         elementToView.ngChangeEventName = "dataUpdated";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';

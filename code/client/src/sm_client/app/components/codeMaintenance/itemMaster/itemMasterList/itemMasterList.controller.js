@@ -1,4 +1,4 @@
-// LINT_TAG B184BB92E8E7A89AE1C4E5451D869A2F6B7B9374330BD51F9B2604D3609D90C8
+// LINT_TAG 8939DC80EEA5FB0E6CA57A371339CF3BD4E5BA7B0F50F1C8DA2D222D0780F8D6
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -8,6 +8,7 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
 import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
+import { openPartFamilyFindForm } from '../../../common/partFamilyFindForm/partFamilyFindForm.controller';
 
 class ItemMasterListController extends ItemMasterController {
     constructor(itemMasterListService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -253,6 +254,24 @@ class ItemMasterListController extends ItemMasterController {
         this.$state.go( 'app.itemmaster.itemmasterpartnumber' );
     }
 
+    loadParentBuObject(record) {
+        if (!record.parentBu || record.parentBu == record.businessUnit || record.parentBu == "") {
+            this.itemmasterdomain.parentBuObject = record;
+            return;
+        }
+        let params = {
+            "businessUnit": record.parentBu
+        };
+        this.itemMasterListService.getBUObject(params).then(data =>{
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#itemMasterListWarningModal").modal("show");
+            } else {
+                this.itemmasterdomain.parentBuObject = data;
+            }
+        });
+    }
+
     storeCurrentBuDataInDomain(record) {
         if (record && record.businessUnit) {
             let params = {
@@ -264,6 +283,7 @@ class ItemMasterListController extends ItemMasterController {
                     angular.element("#itemMasterListWarningModal").modal("show");
                 } else {
                     this.itemmasterdomain.buObject = data;
+                    this.loadParentBuObject(data);
                 }
             });
         }
@@ -308,7 +328,13 @@ class ItemMasterListController extends ItemMasterController {
     }
 
     routeNumberClickOk() {
-        angular.element("#massUpdateModal").modal("show");
+        if (this.routeNumber > 0) {
+            angular.element("#massUpdateModal").modal("show");
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                angular.element("#routeNumberModal").modal("show");
+            });
+        }
     }
 
     convertToDataToSaveForMassUpdate(itemMaster) {
@@ -371,12 +397,32 @@ class ItemMasterListController extends ItemMasterController {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (rowData && rowData[0].partNumber) {
             this.partFamily = rowData[0].partNumber;
-            this.serialPattern = rowData[0].snPatternNumber;
+            this.serialPattern = rowData[0].patternNumber;
         }
     }
 
     partNumberFindFormClickCancel() {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
+    }
+
+    openPartFamilyFind () {
+        $('#partFamilyQuery').attr('style', 'z-index: 1070');
+        if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == "T" || this.clearPartFamily == "F") {
+            angular.element('#partFamilyQuery').modal('show');
+            openPartFamilyFindForm(this);
+        }
+    }
+
+    partFamilyFindFormGridClickOK ( rowData ) {
+        angular.element( '#partFamilyQuery' ).modal( 'hide' );
+        if (rowData && rowData[0].partNumber) {
+            this.partFamily = rowData[0].partNumber;
+            this.serialPattern = rowData[0].patternNumber;
+        }
+    }
+
+    partFamilyFindFormClickCancel() {
+        angular.element( '#partFamilyQuery' ).modal( 'hide' );
     }
 
     openPartGroupForm() {

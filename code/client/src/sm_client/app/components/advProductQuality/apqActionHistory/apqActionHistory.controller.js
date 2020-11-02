@@ -1,6 +1,7 @@
-// LINT_TAG C691A935E8482E500331B16DDC2223082AD78BD1251AF2E750326360E6A9D065
+// LINT_TAG 72DE8CBC025D7C8002F2C6021BC3B6747CA369188BF96ACE861218D4C0BC3C4D
 'use strict';
 
+import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import AdvProductQualityController from '../advProductQuality.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../grid/grid.controller';
@@ -14,8 +15,23 @@ class ApqActionHistoryController extends AdvProductQualityController {
         this.apqActionHistoryData = [];
         this.$compile = $compile;
         this.departmentMap = new Map();
-        this.activate();
         let self = this;
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "apqList tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
+
+        this.activate();
 
         this.scope.$on(this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
             self.activate();

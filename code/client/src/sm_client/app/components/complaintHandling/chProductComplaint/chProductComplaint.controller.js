@@ -1,4 +1,4 @@
-// LINT_TAG 3A2DA810126B287AD15525EE683760E94F05AEA478706C441F0D9E4CB02C8E9D
+// LINT_TAG 71B9EA4E35195B2D6CC1EC1251474C0310FA58D0341890E02D17E11DCD0929F2
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2808,6 +2808,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.chProductComplaintService.getTraceGridColumns( this.vari[0] );
         gridConfig.height = 200;
+        gridConfig.width = "100%";
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
@@ -2836,6 +2837,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.chProductComplaintService.getAssignGridColumns( this.vari[0] );
         gridConfig.height = 200;
+        gridConfig.width = "100%";
         gridConfig.scrolling = {
             "mode": 'infinite'
         };

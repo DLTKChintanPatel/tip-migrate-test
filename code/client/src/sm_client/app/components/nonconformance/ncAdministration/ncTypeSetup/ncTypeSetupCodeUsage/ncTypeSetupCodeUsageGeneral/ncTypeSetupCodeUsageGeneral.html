@@ -246,7 +246,7 @@
                         <div class="col-xs-12 col-md-4">
                             <label>{{vm.vari[0].DISCREPANCY_DESCRIPTION}}</label>
                             <input type="text" ng-disabled="vm.screenIsViewOnly" maxlength = "30" class="form-control" ng-model="vm.domain.ncType.discrepancyDesc" name="discrepancyDesc" ng-change="vm.dataModified();" autocomplete="off"
-                            ng-blur="vm.validateDiscrepancyDescOnBlur()";>
+                            ng-blur="vm.validateDiscrepancyDescOnBlur()">
                             <span ng-disabled="vm.screenIsViewOnly" class="form-control-feedback" style="pointer-events: auto; cursor:pointer; top: 23px; left: calc(100% - 46px);"
                                 ng-click="vm.openDiscrepancyDescFindForm()"><i class="fa fa-ellipsis-v"/></span>
                         </div>

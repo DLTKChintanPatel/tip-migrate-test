@@ -1,4 +1,4 @@
-// LINT_TAG C9883F27AFA9D5A89DC3EEB3145F8B8E3A330F6D014D875FA9AEF748ACF52B44
+// LINT_TAG 224675785E667AC161B227971AE8E951250D52EF43D68E52DEC83ECF2B083487
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -21,6 +21,8 @@ import { openFracasIdentifierFindForm } from '../../common/fracasIdentifierFindF
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
 import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+
 import GridController from '../../grid/grid.controller';
 
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../grid/grid.controller';
@@ -1743,6 +1745,12 @@ class IpInspectIdentController extends IpInspectController {
             this.domain.inspectDetails.ipRec.warehouse = rowData.warehouse;
             this.valChanged();
         }
+    }
+
+    openZoomMemoForm ( element ) {
+        this.zoomElement = element;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
 
     saveIpIdent () {

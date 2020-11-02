@@ -1,4 +1,4 @@
-// LINT_TAG D3913DC8AF9E8266ED2FEC0D667DFE5BBC2582D13D278B1869581F9E5565DB1F
+// LINT_TAG 880168796995EB4974D4C77610F9A9F0E3AC2070BE6B6D148802690EDAD60AF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -422,9 +422,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.integrateInventory().then(() => {
                         // angular.element('#riinitiationmodal').modal('hide');
                         if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
-                            && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
-                            && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
-                            let qlotReq = this.domain.skipMaster.qualLotsReq;
+                            && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T") {
+                            let qlotReq = (this.domain.skipMaster.qualLotsReq ? this.domain.skipMaster.qualLotsReq : 0);
                             let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
                             let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
                             let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
@@ -712,6 +711,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 angular.element('#riinitiationmodal').modal('hide');
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                this.domain.recordIsEdited = false;
                 if (this.state.current.name == "app.receivinginspection.receivinginspectionidentification") {
                     this.$state.go("app.receivinginspection.receivinginspectionidentification", {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' });
                 }

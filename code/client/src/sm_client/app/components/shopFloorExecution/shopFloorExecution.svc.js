@@ -1,4 +1,4 @@
-// LINT_TAG D65503FC0032FEB435CDC1A9FDFA0917B0B1E1267D01FE28886D565C30ACE899
+// LINT_TAG 6C6746A2AE6BC9C402571590E21172C026D0116FCC6A9D4062C845B162CB4DFA
 'use strict';
 import $log from 'hlog';
 
@@ -11,8 +11,8 @@ class ShopFloorExecutionService {
         return this.dataService.saveOrUpdateSpcSession(request).then(result => result.data);
     }
 
-    registerSpcNumResult(request) {
-        return this.dataService.registerSpcNumResult(request).then(result => result.data);
+    registerSpcNumResults(request) {
+        return this.dataService.registerSpcNumResults(request).then(result => result.data);
     }
 
     listSpcSetups(request) {
@@ -369,7 +369,13 @@ class ShopFloorExecutionService {
                 "dataField":    'ulQuantity',
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "caption":      lang.QUANTITY
+                "caption":      lang.UPPER_LEVEL_QUANTITY
+            }, {
+                "alignment":    'center',
+                "dataField":    'llQuantity',
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "caption":      lang.LOWER_LEVEL_QUANTITY
             },
             {
                 "alignment":    'center',

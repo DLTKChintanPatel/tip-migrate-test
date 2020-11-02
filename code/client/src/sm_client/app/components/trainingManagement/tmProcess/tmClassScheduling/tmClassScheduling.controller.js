@@ -1,4 +1,4 @@
-// LINT_TAG 7DA944F8BA76300513AA09F6C8C62B54041F2ECA020DFAC1236F8BEFBD06F6D
+// LINT_TAG B079BE191CDD54A01D2AA21138D62E998DE067B5154F7B163FF5A3FDBFB650E3
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -77,7 +77,8 @@ class TmClassSchedulingController extends ComponentController {
                 "businessUnit":          this.userData.businessUnit,
                 "isClassUpdated":        true,
                 "isClassPurposeRevised": record.isClassPurposeRevised,
-                "isInstCommentsRevised": record.isInstCommentsRevised
+                "isInstCommentsRevised": record.isInstCommentsRevised,
+                "userAcceptedWarnings":  this.userAcceptedAllWarnings
             };
 
             this.saveUpdateClassScheduling( params )
@@ -119,14 +120,14 @@ class TmClassSchedulingController extends ComponentController {
             msgList.push(warningMessage);
         }
         if ((this.domain.tmSetup && this.domain.tmSetup.surveyFreqValidate == 'V' ) && !record.surveyFreq) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_SURVEY_FREQUENCY;
+            let warningMessage = this.vari[0].PLEASE_ENTER_SURVEY_FREQUENCY;
             msgList.push(warningMessage);
         }
         if (record.testingReq == 'T' && record.dateCompleted) {
             if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
                 for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
                     let row = record.tmSchedulingDTO[i];
-                    if (!row.dateTested) {
+                    if (!row.dateTested && row.attendance != 'A') {
                         let warningMessage = this.vari[0].DATE_TESTED_REQUIRED_PER_MEMBER;
                         msgList.push(warningMessage);
                         break;
@@ -138,7 +139,7 @@ class TmClassSchedulingController extends ComponentController {
             if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
                 for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
                     let row = record.tmSchedulingDTO[i];
-                    if (!row.testScore) {
+                    if (!row.testScore && row.attendance != 'A') {
                         let warningMessage = this.vari[0].TEST_SCORE_REQUIRED_PER_MEMBER;
                         msgList.push(warningMessage);
                         break;
@@ -207,7 +208,7 @@ class TmClassSchedulingController extends ComponentController {
         return {};
     }
 
-    showNextWarningMessage(savedDataWarningMsgs) {
+    showNextWarningMessage(savedDataWarningMsgs, record) {
         if (savedDataWarningMsgs.length) {
             let fieldName = savedDataWarningMsgs.pop();
             let errorMsg = this.vari[0].YES_NO_VARIABLE;
@@ -382,7 +383,7 @@ class TmClassSchedulingController extends ComponentController {
         record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
         record.dateModified = this.frmtDateToDate( record.dateModified );
         this.domain.currentSelectedRecord = record;
-        this.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
         this.segmentScope.$broadcast('RECORD_CHANGED');
     }
 

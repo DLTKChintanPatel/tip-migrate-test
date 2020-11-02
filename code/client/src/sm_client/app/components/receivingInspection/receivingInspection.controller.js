@@ -1,4 +1,4 @@
-// LINT_TAG 446C2BE1722EFABF6EF722D5C46F86B09C7BEFDB6F42E5F7D967617741DCD712
+// LINT_TAG 1BAB871910AC955C85DA5D45AAA2B2BFF44BA4C4A571B945DE767556DEE26191
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -207,6 +207,7 @@ class ReceivingInspectionController extends ComponentController {
         }
         elementToView.dataSourceName = 'domain.customElementData';
         elementToView.ngChangeEventName = "valueChanged";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -843,7 +844,7 @@ class ReceivingInspectionController extends ComponentController {
                 "serialOnly":           !!serialOnly,
                 "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
-                "transactList":         this.transactList,
+                "transactList":         angular.copy(this.convertDateForRiTransactRecord(this.transactList)),
                 "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
                 "deleteMissing":        deleteMissing
             };
@@ -1226,7 +1227,7 @@ class ReceivingInspectionController extends ComponentController {
             return riTransactList;
         }
         return riTransactList.map( (data) => {
-            data.shelfLifeExpire = this.dateToFrmtDateDetailed(new Date( data.shelfLifeExpire));
+            data.shelfLifeExpire = this.dateToFrmtDateDetailedWithoutAmPm(data.shelfLifeExpire);
             return data;
         });
     }

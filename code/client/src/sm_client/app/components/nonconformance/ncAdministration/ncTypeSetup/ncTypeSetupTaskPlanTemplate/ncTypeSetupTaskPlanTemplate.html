@@ -66,7 +66,7 @@
 
 <!-- Task plan templates model -->
 <div class="modal" id="taskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+    <div class="modal-dialog" role="document" style="margin-top: 10px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
@@ -86,7 +86,9 @@
                                 <tipgrid gridcontainer="vm.taskPlanTemplateLowerGridContainer" gridconfig="vm.taskPlanTemplateLowerGridConfig" results="vm.taskPlanTemplateLower"></tipgrid>
                             </div>
                             <div class="col-sm-12">
-                                <textarea id="" class="form-control" rows="5" ng-model="vm.ncTaskTemplateCodeText" readonly ></textarea>
+                                <div id="taskCodeNotesContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                            </div>
+                            <div class="col-sm-12">
                                 <attachmentbar class="dropdown" settings="vm.ncTaskTemplateCodeAttachSettings"></attachmentbar>
                             </div>
                         </div>

@@ -1,6 +1,7 @@
-// LINT_TAG 33B71D35EB96C831470CCD3ABC7441DF71D10E691E79ED6C402924026A4CF24F
+// LINT_TAG FEB69818C926FA9A58F72A631BC8278E502CDB76D578EDE1862AEBE133606FA0
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import { openSupplierFindForm } from '../common/supplierFindForm/supplierFindForm.controller';
 import { openCommodityFindForm } from '../common/commodityFindForm/commodityFindForm.controller';
@@ -149,39 +150,43 @@ class ProcessMonthlyResultsController extends ComponentController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.domain.receivingDeliveryGridData = data.riDeliveries;
-                        this.domain.riDelivery = data.spRatingResult.riDelivery;
-                        this.domain.riDelivery.activeAbbr = data.spRatingResult.riDelivery.activity[0];
-                        this.domain.receivingQualityData = data.riQualities;
-                        this.domain.riQuality = data.spRatingResult.riQuality;
-                        this.domain.riQuality.activeAbbr = data.spRatingResult.riQuality.activity[0];
                         this.domain.poDeliveriesData = data.poDeliveries;
-                        this.domain.poDelivery = data.spRatingResult.poDelivery;
-                        this.domain.poDelivery.activeAbbr = data.spRatingResult.poDelivery.activity[0];
-                        //Ontime pieces are all delivered pieces not early or late.
-                        this.domain.poDelivery.deliveryPieces.qtyOnTime = data.spRatingResult.poDelivery.deliveryPieces.qtyOrdered -
-                                        (data.spRatingResult.poDelivery.deliveryPieces.qtyEarly + data.spRatingResult.poDelivery.deliveryPieces.qtyLate);
-                        this.domain.caTransactionsData = data.caTransactions;
-                        this.domain.caRate = data.spRatingResult.caRate;
+                        this.domain.receivingQualityData = data.riQualities;
                         this.domain.ncLineRecordsData = data.ncLineRecords;
-                        this.domain.ncRate = data.spRatingResult.ncRate;
-                        this.domain.ncRate.activeAbbr = data.spRatingResult.ncRate.activity == 'NC' ? 'A' : data.spRatingResult.ncRate.activity[0];
+                        this.domain.caTransactionsData = data.caTransactions;
                         this.domain.supplierQualitativeRecords = data.supplierQualitativeRecords;
+
+                        let spRatingResult = this.getValuesUsingLodash(data, 'spRatingResult');
+                        this.domain.riDelivery =  this.getValuesUsingLodash(spRatingResult, 'riDelivery');
+                        this.domain.riQuality = this.getValuesUsingLodash(spRatingResult, 'riQuality');
+                        this.domain.poDelivery = this.getValuesUsingLodash(spRatingResult, 'poDelivery');
+                        this.domain.caRate = this.getValuesUsingLodash(spRatingResult, 'caRate');
+                        this.domain.ncRate = this.getValuesUsingLodash(spRatingResult, 'ncRate');
+
+                        this.domain.riDelivery.activeAbbr = lodash.get(spRatingResult, 'riDelivery.activity[0]', null);
+                        this.domain.riQuality.activeAbbr = lodash.get(spRatingResult, 'riQuality.activity[0]', null);
+                        this.domain.poDelivery.activeAbbr = lodash.get(spRatingResult, 'poDelivery.activity[0]', null);
+                        //Ontime pieces are all delivered pieces not early or late.
+                        let deliveryPieces = this.getValuesUsingLodash(spRatingResult, 'poDelivery.deliveryPieces');
+                        this.setQtyOnTime(deliveryPieces);
+
+                        let ncRate = this.getValuesUsingLodash(spRatingResult, 'ncRate');
+                        this.domain.ncRate.activeAbbr = ncRate.activity ? (ncRate.activity == 'NC' ? 'A' : ncRate.activity[0]) : null;
                         // qicScore comes from Server
                         // for(var i=0; i < this.domain.supplierQualitativeRecords.length; i++ ){
                         // this.domain.supplierQualitativeRecords[i].qicScore = ((100 * this.domain.supplierQualitativeRecords[i].qicWeight) / this.domain.supplierQualitativeRecords[i].qicRank);
                         //                            this.domain.supplierQualitativeRecords[i].qicScore = ((this.domain.supplierQualitativeRecords[i].qicWeight * this.domain.supplierQualitativeRecords[i].qicRank)/100);
                         // }
-                        this.domain.qualitativeRate = data.spRatingResult.qualitativeRate;
-                        this.domain.settings = data.spRatingResult.spSettings;
-
-                        this.domain.month1Matrix = data.spRatingResult.blendMonth1Matrix;
-                        this.domain.month1Matrix.summary = data.spRatingResult.blendMonth1Summary;
-                        this.domain.month3Matrix = data.spRatingResult.blendMonth3Matrix;
-                        this.domain.month3Matrix.summary = data.spRatingResult.blendMonth3Summary;
-                        this.domain.month6Matrix = data.spRatingResult.blendMonth6Matrix;
-                        this.domain.month6Matrix.summary = data.spRatingResult.blendMonth6Summary;
-                        this.domain.month12Matrix = data.spRatingResult.blendMonth12Matrix;
-                        this.domain.month12Matrix.summary = data.spRatingResult.blendMonth12Summary;
+                        this.domain.qualitativeRate = spRatingResult.qualitativeRate;
+                        this.domain.settings = spRatingResult.spSettings;
+                        this.domain.month1Matrix = this.getValuesUsingLodash(spRatingResult, 'blendMonth1Matrix');
+                        this.domain.month1Matrix.summary = spRatingResult.blendMonth1Summary;
+                        this.domain.month3Matrix = this.getValuesUsingLodash(spRatingResult, 'blendMonth3Matrix');
+                        this.domain.month3Matrix.summary = spRatingResult.blendMonth3Summary;
+                        this.domain.month6Matrix = this.getValuesUsingLodash(spRatingResult, 'blendMonth6Matrix');
+                        this.domain.month6Matrix.summary = spRatingResult.blendMonth6Summary;
+                        this.domain.month12Matrix = this.getValuesUsingLodash(spRatingResult, 'blendMonth12Matrix');
+                        this.domain.month12Matrix.summary = spRatingResult.blendMonth12Summary;
 
                         if (params.supplier == "%") {
                             this.warningMessage = this.vari[0].CALC_MASS_SUPPLIER_PERFORM;
@@ -190,6 +195,22 @@ class ProcessMonthlyResultsController extends ComponentController {
                     }
                 });
         }
+    }
+
+    setQtyOnTime(deliveryPieces) {
+        if (this.isNullOrUndefined(this.domain.poDelivery.deliveryPieces)) {
+            this.domain.poDelivery.deliveryPieces = {
+                'qtyOnTime': null
+            };
+        } else {
+            this.domain.poDelivery.deliveryPieces.qtyOnTime = deliveryPieces.qtyOrdered - (deliveryPieces.qtyEarly + deliveryPieces.qtyLate);
+        }
+    }
+
+    getValuesUsingLodash(srouce, chain) {
+        let response = lodash.get(srouce, chain, null);
+        response = response ? response : {};
+        return response;
     }
 
     validateRequestData(fromRatingHistory) {

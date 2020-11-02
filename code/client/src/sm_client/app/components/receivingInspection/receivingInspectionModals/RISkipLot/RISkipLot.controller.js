@@ -1,4 +1,4 @@
-// LINT_TAG 5192723ACD917A8575F2D8332131303CA217154F675E74AED3252F0982719BE9
+// LINT_TAG A8475939BC137FD325CA27BEAB95EC5EEF58F272E53640560B57EFD9E190FF49
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -298,7 +298,8 @@ class RISkipLotController extends ReceivingInspectionController {
 
     clickSkip() {
         let params = {};
-        params.inspectorMemoText = this.resultText ? this.resultText.trim() : "";
+        params.inspectorMemoText = this.resultText ? this.resultText.trim() : ""; //TODO - Remove in future if not used at other place
+        params.lotResultText = this.resultText ? this.resultText.trim() : "";
         params.inspectorMemoChanged = false;
 
         if (this.resultText != this.domain.riIdentRec.riRecord.resultText) {

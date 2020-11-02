@@ -1,4 +1,4 @@
-// LINT_TAG 3F8706394D2A4CCFBD6719E8EF433FC96E3EA669952DF1B8D57FA34CB2DFAFE0
+// LINT_TAG CA9A175A7BC0382C5158B606DB15E4021B641FD748BE46A71FE557FEA93FA59E
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -8,13 +8,14 @@ import GridController from '../../../grid/grid.controller';
 import { gridSelectAll, gridSelectRows, gridGetSelectedRowKeys, getToolBarConfig, getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 
 class SourceNcCriteriaSelectController extends SfeTestInspectController {
-    constructor(sfeTestInspectNcCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, ncListService) {
+    constructor(sfeTestInspectNcCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, ncListService, messageDialogBoxService) {
         super('sfeTestinspectnccreate', dataService, shopfloorexecutiondomain, sfeTestInspectNcCreateService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.domain = shopfloorexecutiondomain;
         this.entryStateParams = $stateParams.data;
         this.sfeTestInspectNcCreateService = sfeTestInspectNcCreateService;
         this.ncListService = ncListService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.siRecordData = $stateParams.data.nonconformanceListDto;
         this.userData = this.dataService.getUser().getUserData();
         this.serialNums = $stateParams.data.nonconformanceListDto.defects[0].serials;
@@ -171,8 +172,13 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                 if (data.message) {
                     this.$state.go('error', { "data": data.message });
                 } else {
+                    let self = this;
                     this.ncTypeListGridData = data.ncTypeList.filter(function(obj) {
-                        if (obj.appliesToSfeSn == 'T') {
+                        if (self.$state.previousState.name.includes('app.testinspect')) {
+                            if (obj.appliesToSn == 'T') {
+                                return obj;
+                            }
+                        } else if (obj.appliesToSfeSn == 'T') {
                             return obj;
                         }
                     });
@@ -247,7 +253,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         }
     }
 
-    saveNcDataToDb() {
+    saveNcDataToDb(accepted) {
         this.ncRecord.ncPn = this.entryStateParams.nonconformanceListDto.partNumber;
         this.ncRecord.workOrder = this.entryStateParams.nonconformanceListDto.workOrder;
         this.ncRecord.ncLn = this.entryStateParams.nonconformanceListDto.lineNumber;
@@ -301,6 +307,8 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
             this.serialCreateList(i);
             this.createNcDefects(i);
         }
+        this.ncRecordParams.userAcceptedWarnings = accepted;
+
         // if(cleanup){
         //     if(!ncRecordParams.isNcCreating){
         //         super.saveAndCleanup(ncRecordParams, cleanup);
@@ -311,12 +319,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                 $log.info('Received: ', data);
                 let message = data.message;
                 if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
-                    } else {
-                        this.warningMessage = this.getVariMessage(message);
-                    }
-                    angular.element('#warningMess').modal('show');
+                    this.handleValidationErrors(message);
                 } else {
                     let reqParams = {
                         "ncnumber":       data.nonconformance.ncnumber,
@@ -344,6 +347,125 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                         });
                 }
             });
+    }
+
+    handleValidationErrors ( message ) {
+        let errors;
+        let isJson = true;
+        var self = this;
+        try {
+            errors = JSON.parse( message );
+        } catch ( e ) {
+            isJson = false;
+        }
+        if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.warningMessage = '' ;
+            this.domain.focusId = "";
+            this.validData = true;
+            this.domain.savedDataWarningMsgs = [];
+            this.domain.userAcceptedWarnings = [];
+
+            let str = "";
+            let errorMsg = "";
+            let ekey = "";
+            let dkey = "";
+
+            Object.keys( errors ).forEach( key => {
+                let valType = errors[key][0];
+                if ( valType == 'V' || valType == 'N' ) {
+                    self.validData = false;
+                    //
+                    ekey = errors[key][1];
+                    str = self.vari[0][ekey];
+                    dkey = self.lookupObj[key];
+                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ) + '\n' );
+                } else {
+                    ekey = errors[key][1];
+                    let pair = [ key, ekey ];
+                    self.domain.savedDataWarningMsgs.push( pair );
+                }
+            } );
+
+            if ( !this.validData ) {
+                // If there are Errors, user cannot continue.
+                this.domain.savedDataWarningMsgs = [];
+                this.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if ( this.domain.savedDataWarningMsgs.length ) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    showNextWarningMessage () {
+        if ( this.domain.savedDataWarningMsgs.length ) {
+            let key = this.domain.savedDataWarningMsgs[0][0];
+            let ekey = this.domain.savedDataWarningMsgs[0][1];
+            let dkey = this.lookupObj[key];
+
+            this.domain.focusId = key;
+            let createWarningMessage = this.vari[0][ekey];
+            this.warningYesNoMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let self = this;
+                    let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
+                        return element[0] == self.domain.focusId;
+                    } );
+
+                    if ( index > -1 ) {
+                        this.domain.savedDataWarningMsgs.splice( index, 1 );
+                        this.domain.userAcceptedWarnings.push( this.domain.focusId );
+                    }
+                    this.showNextWarningMessage();
+                } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    this.doFocus();
+                }
+            });
+            return false;
+        } else {
+            this.saveNcDataToDb(true);
+            return true;
+        }
+    }
+
+    softWarningMessageClickYes () {
+        switch ( this.warningYesNoMessage ) {
+            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+                this.saveDataToDb();
+                break;
+            case this.vari[0].DELETE_RECORD_CONFIRM:
+                this.deleteDataFromDb();
+                break;
+            default:
+            {
+                let self = this;
+                let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
+                    return element[0] == self.domain.focusId;
+                } );
+
+                if ( index > -1 ) {
+                    this.domain.savedDataWarningMsgs.splice( index, 1 );
+                    this.domain.userAcceptedWarnings.push( this.domain.focusId );
+                }
+                this.showNextWarningMessage();
+                break;
+            }
+        }
+    }
+
+    softWarningMessageClickNo () {
+        switch ( this.warningMessage ) {
+            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+                break;
+            default:
+                this.doFocus();
+                break;
+        }
     }
 
     getCurrentDate() {

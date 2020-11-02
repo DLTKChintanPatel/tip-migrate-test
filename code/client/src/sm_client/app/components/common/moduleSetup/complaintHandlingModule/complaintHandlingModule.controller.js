@@ -1,3 +1,4 @@
+// LINT_TAG 2848A72DAF2E14F079E862208FF6855C3C6D2C806E3581D755AEAAEEAA8F6BAC
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -11,7 +12,7 @@ class ComplaintHandlingModuleController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         currentScope = this;
-        
+
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -20,7 +21,6 @@ class ComplaintHandlingModuleController {
     }
 
     processDataFromResponse(data) {
-        
         data.chPwadmin.modSpecificMotd = data.chPwadmin.modSpecificMotd == 'T' ? true : false;
         data.chPwadmin.alwReassign = data.chPwadmin.alwReassign == 'T' ? true : false;
         data.chPwadmin.alwRvrsRvsOther = data.chPwadmin.alwRvrsRvsOther == 'T' ? true : false;
@@ -69,11 +69,10 @@ class ComplaintHandlingModuleController {
     initializeData() {
         this.complaintHandling = {};
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            moduleType: parentScope.domain.currentSelectedModule
-        }
-
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    parentScope.domain.currentSelectedModule
+        };
 
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
@@ -90,9 +89,8 @@ class ComplaintHandlingModuleController {
     performUpdate() {
         let requestcomplaintHandling = this.processRequestForSave(lodash.cloneDeep(this.complaintHandling));
         let params = {
-            chPwadmin: requestcomplaintHandling
-        }
-
+            "chPwadmin": requestcomplaintHandling
+        };
 
         this.dataService.saveOrUpdateComplaintHandlingModule(params).then(result => {
             let data = result.data;
@@ -100,6 +98,20 @@ class ComplaintHandlingModuleController {
                 angular.element('#complaintHandlingModule').modal('hide');
             }
         });
+    }
+
+    allowSubscribeAllLoginUpdated() {
+        if (currentScope.complaintHandling) {
+            currentScope.complaintHandling.allowSubscribeOwnLogin = currentScope.complaintHandling.allowSubscribeAllLogin ? false
+                : currentScope.complaintHandling.allowSubscribeOwnLogin;
+        }
+    }
+
+    allowSubscribeOwnLoginUpdated() {
+        if (currentScope.complaintHandling) {
+            currentScope.complaintHandling.allowSubscribeAllLogin = currentScope.complaintHandling.allowSubscribeOwnLogin ? false
+                : currentScope.complaintHandling.allowSubscribeAllLogin;
+        }
     }
 }
 
