@@ -1,4 +1,4 @@
-// LINT_TAG 564218472C0FD8DB1C0DBC52BA65ACE757734BBB5F818F872DCFC47A457B853C
+// LINT_TAG 5F59841CE4583A5E6D7FFBEB8B1A19D638E101A60488BB58394AA82F2E8A8ED2
 package com.tiptech.tipqaservices.dto;
 
 import java.util.Date;
@@ -21,6 +21,10 @@ public class TmNotificationTemplateFieldsDTO {
     private String loginId;
     private String personnelId;
     private long pisn;
+
+    //Training Class fields
+    private Date plannedStartDate;
+    private String courseDesc;
 
     public long getTrainingClassSn() {
         return trainingClassSn;
@@ -133,4 +137,19 @@ public class TmNotificationTemplateFieldsDTO {
         this.pisn = pisn;
     }
 
+    public Date getPlannedStartDate() {
+        return plannedStartDate;
+    }
+
+    public void setPlannedStartDate(Date plannedStartDate) {
+        this.plannedStartDate = plannedStartDate;
+    }
+
+    public String getCourseDesc() {
+        return courseDesc;
+    }
+
+    public void setCourseDesc(String courseDesc) {
+        this.courseDesc = courseDesc;
+    }
 }

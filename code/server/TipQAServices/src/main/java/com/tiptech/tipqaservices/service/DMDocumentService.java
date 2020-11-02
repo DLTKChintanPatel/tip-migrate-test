@@ -1,4 +1,4 @@
-// LINT_TAG 3FF4029B98171BD8AD348A887AD989F9C23C0832252D4F55D4AD88F7A1A7E7DD
+// LINT_TAG 9D414A2937046679EB71765CB9C5E3A14A638C9286E4497DC5E9CFED131313B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1721,6 +1721,10 @@ public class DMDocumentService {
         
         return response;
     }
+
+    public boolean isParallelEmailAllowed(DmType dmTypeObj) {
+        return "T".equals(dmTypeObj.getActivateParallelEmails()) && dmTypeObj.getDmTypeExt() != null && "T".equals(dmTypeObj.getDmTypeExt().getUseEmailForDm());
+    }
       
      public DmDocumentNextStatusResponseDTO documentProcessToNextStatus(DmDocumentRequestDTO req) throws Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
@@ -1793,12 +1797,19 @@ public class DMDocumentService {
                             }
                         }
                     }
+                    boolean sendEmailAllowed = false;
 
                     for(DmAppr tempGrp : approvalList){
                         DmAppr existAppr = dmApprDAO.getDmAppr(tempGrp.getDmsn(), tempGrp.getPresp(),
                                 tempGrp.getDocRev(), businessUnits);
                         if(isNull(existAppr)){
-                           dmApprDAO.saveOrUpdate(tempGrp);  
+                           dmApprDAO.saveOrUpdate(tempGrp);
+                           if(isParallelEmailAllowed(dmType) && sendEmailAllowed) { // skipping sending email for first record since code already existed to send email to the first record
+                               notificationTemplateService.writeEmailRecordForDm(dmDocument,
+                                       dmType.getDmTypeExt().getNotiTempltReassigned(),
+                                       "", false, tempGrp.getPresp(), "", true);
+                           }
+                           sendEmailAllowed = true;
                         }
                           
                     }
@@ -1812,7 +1823,7 @@ public class DMDocumentService {
                     //Email
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             ((dmType != null && dmType.getDmTypeExt() != null)  ? dmType.getDmTypeExt().getNotiTempltReassigned():null),
-                            "", false, approvalResponse.get(0).getPresp(), "");
+                            "", false, approvalResponse.get(0).getPresp(), "", false);
                     response.setDmApprGroup(approvalResponse);
                 }
                 
@@ -1938,14 +1949,14 @@ public class DMDocumentService {
                 for(DmNotifications dmNotification: dmNotoficationsList){
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
-                            dmNotification.getApprovalGroup(), "");
+                            dmNotification.getApprovalGroup(), "", false);
                     notifiedLogins.add(dmNotification.getApprovalGroup());
                 }
                 //Notify the owner if not notified already
                 if(!isNullorEmpty(dmDocument.getOwner()) && !notifiedLogins.contains(dmDocument.getOwner())) {
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
-                            dmDocument.getOwner(), "");
+                            dmDocument.getOwner(), "", false);
                 }
 
                 break;
@@ -2459,7 +2470,7 @@ public class DMDocumentService {
 //            notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned()
             //            , req.getComments(), false);
             notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned(),
-                    req.getComments(), false, req.getNewDmWhoResp(), req.getEmailResp());
+                    req.getComments(), false, req.getNewDmWhoResp(), req.getEmailResp(), false);
         }
         
         return response;

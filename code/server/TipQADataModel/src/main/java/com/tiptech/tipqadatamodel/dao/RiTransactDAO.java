@@ -35,6 +35,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 /**
@@ -156,13 +157,18 @@ public class RiTransactDAO extends BaseDAO {
     }
     
     @Transactional
-    public RiTransact getRiTransactRec(String busUnit, String lotCode, String receiverNum) {
+    public RiTransact getRiTransactRec(String busUnit, String lotCode, String receiverNum, String inventoryItemNumber) {
        StringBuilder sb = new StringBuilder(1048);
         sb.append("Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :busUnit \n"
                 + " AND RI_TRANSACT.R_STATUS = 'A' \n"
                 + " AND RI_TRANSACT.LOT_CODE = :lotCode \n"
-                + " AND RI_TRANSACT.RECEIVER_NUM = :receiverNum \n"
-                + " AND RI_TRANSACT.INVENTORY_ITEM_NUMBER IS NULL \n");
+                + " AND RI_TRANSACT.RECEIVER_NUM = :receiverNum \n");
+        if(isNullorEmpty(inventoryItemNumber)) {
+            sb.append( " AND RI_TRANSACT.INVENTORY_ITEM_NUMBER IS NULL \n");
+        } else {
+            sb.append( " AND RI_TRANSACT.INVENTORY_ITEM_NUMBER = :inventoryItemNumber \n");
+        }
+
 
 
         // Session session = sessionFactory.openSession();
@@ -172,6 +178,9 @@ public class RiTransactDAO extends BaseDAO {
         query.setParameter("busUnit", busUnit);
         query.setParameter("lotCode", lotCode);
         query.setParameter("receiverNum", receiverNum);
+        if(!isNullorEmpty(inventoryItemNumber)) {
+            query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        }
 
         RiTransact result = (RiTransact)query.uniqueResult();
         return result;

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
+<!-- 2020-10-28T14:53:15 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caProcessReport" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
@@ -105,11 +107,11 @@
 		</groupHeader>
 	</group>
 	<pageHeader>
-		<band height="97" splitType="Stretch">
+		<band height="116" splitType="Stretch">
 			<frame>
-				<reportElement positionType="Float" mode="Transparent" x="1" y="61" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="aa9b7b94-ae73-425c-8ea3-036c522f2f4e"/>
+				<reportElement positionType="Float" mode="Transparent" x="0" y="75" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="aa9b7b94-ae73-425c-8ea3-036c522f2f4e"/>
 				<subreport>
-					<reportElement positionType="Float" mode="Transparent" x="0" y="1" width="554" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
+					<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="554" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
 					</reportElement>
@@ -121,14 +123,14 @@
 				</subreport>
 			</frame>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="1" y="86" width="554" height="4" isRemoveLineWhenBlank="true" uuid="8d1a04f9-e691-40a9-89d4-7e4912b85cdd">
+				<reportElement positionType="Float" x="0" y="100" width="554" height="4" isRemoveLineWhenBlank="true" uuid="8d1a04f9-e691-40a9-89d4-7e4912b85cdd">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{introduction}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="1" y="46" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="977e9ab2-7a85-49d9-b6c2-67aa6257dbf1">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="60" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="977e9ab2-7a85-49d9-b6c2-67aa6257dbf1">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -151,7 +153,7 @@
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="1" y="94" width="552" height="3" isRemoveLineWhenBlank="true" uuid="17bba818-e31e-48b1-8916-896424f5df1e">
+				<reportElement positionType="Float" x="0" y="108" width="552" height="3" isRemoveLineWhenBlank="true" uuid="17bba818-e31e-48b1-8916-896424f5df1e">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<subreportParameter name="caIdentificationDataSource">
@@ -186,6 +188,15 @@
 					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{supplierState}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="50" width="374" height="2" isRemoveLineWhenBlank="true" uuid="a53d154b-eb1f-43fc-9796-e205148f9612">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{introductionAttention}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageHeader>
@@ -275,6 +286,9 @@
 				<subreportParameter name="descriptionLabel1">
 					<subreportParameterExpression><![CDATA[""]]></subreportParameterExpression>
 				</subreportParameter>
+				<subreportParameter name="parentReport">
+					<subreportParameterExpression><![CDATA["CauseCorrectiveAction"]]></subreportParameterExpression>
+				</subreportParameter>
 				<subreportParameter name="descriptionLabel2">
 					<subreportParameterExpression><![CDATA["Cause Description/Root Cuase Analysis"]]></subreportParameterExpression>
 				</subreportParameter>
@@ -285,10 +299,10 @@
 					<subreportParameterExpression><![CDATA["Cause Attachment"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="descriptionLabel3">
-					<subreportParameterExpression><![CDATA["D5 Corrective Action Description"]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA["Corrective Action Description"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="descriptionLabel4">
-					<subreportParameterExpression><![CDATA["D7 Preventive Action Description"]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA["Preventive Action Description"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="attachmentLabel3">
 					<subreportParameterExpression><![CDATA["Corrective Action Attachment"]]></subreportParameterExpression>
@@ -297,10 +311,10 @@
 					<subreportParameterExpression><![CDATA["Preventive Action Attachment"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="sectionHeading2">
-					<subreportParameterExpression><![CDATA["D4 Root Cause Analysis"]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA["Root Cause Analysis"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="sectionHeading3">
-					<subreportParameterExpression><![CDATA["D5 Corrective Action"]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA["Corrective Action"]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{caCauseCorrectiveDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["caTabsSubreport.jasper"]]></subreportExpression>

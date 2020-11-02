@@ -1,4 +1,4 @@
-// LINT_TAG 6F8CD32E1B1AD01B9B861606AC216B18D6A02BC92824C28298F4C24E04B9F485
+// LINT_TAG 1392C2905C81F8E9273CEA20168D29CF6E50E4207816B92F664A6FFD3C437EE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,6 +120,7 @@ import java.io.InputStream;
 import java.io.StringWriter;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -765,12 +766,17 @@ public class TrainingManagementService {
     public TmClassListResponseDTO saveOrUpdateClassScheduling(SaveClassSchedulingRequestDTO req) throws Exception {
         TmClassListResponseDTO response = new TmClassListResponseDTO();
         TmClassScheduleDTO tmClassScheduleDTO = req.getTmClassScheduleDTO();
-        
+
+        if (tmClassScheduleDTO.getTrainingClassSn() == 0) {
+            req.setIsNew(true);
+        } else {
+            req.setIsNew(false);
+        }
         if(req.isIsClassUpdated()){
             //Save Training Class Data
             TmTrainingClass tmTrainingClassOld = trainingManagementDAO.getTmTrainingClassRecord(tmClassScheduleDTO.getTrainingClassSn(),
                     tmClassScheduleDTO.getBusinessUnit());
-                if(!isValidDateComplete(tmClassScheduleDTO, tmTrainingClassOld)) {
+            if(!isValidDateComplete(tmClassScheduleDTO, tmTrainingClassOld)) {
                     response.setMessage("THE_CLASS_CANNOT_BE_CLOSED");
                     return response;
                 }
@@ -790,7 +796,7 @@ public class TrainingManagementService {
                 tmTrainingClass.setRevision(1);
                 tmTrainingClass.setRStatus("A");
             }else{
-                tmTrainingClass.setRevision(tmClassScheduleDTO.getRevision() + 1);
+                tmTrainingClass.setRevision(tmTrainingClassOld.getRevision() + 1);
             }
             if(!isNullorEmpty(req.getIsClassPurposeRevised()) && "T".equals(req.getIsClassPurposeRevised())){
                 long instMtsn = memoService.saveMemoHtml("TM", req.getBusinessUnit(), tmClassScheduleDTO.getClassPurpose(), tmTrainingClass.getTcMtsn());
@@ -814,15 +820,22 @@ public class TrainingManagementService {
                 if(req.getIsDeleting() == null || !req.getIsDeleting()){
                   boolean sendAbsenceMail = false;
                   boolean sendMinAttnedanceMail = false;
+                  boolean sendClassScheduleConfirmationMail = false;
                   if(!isValidClassSchedule(tmClassSchedule, response)) {
                         return response;
                     }
-                  if("A".equals(tmClassSchedule.getAttendance())) {
+                  if("A".equals(tmClassSchedule.getAttendance()) || "T".equals(tmClassSchedule.getConfirmed())) {
                       TmClassSchedule prevTmClassSchedule = trainingManagementDAO.getTmClassSchedule(tmClassSchedule.getClassScheduleSn(), tmClassSchedule.getTrainingClassSn(),
                               tmClassSchedule.getPersonnelId(), tmClassSchedule.getBusinessUnit());
-                      if(prevTmClassSchedule == null ||
-                         (prevTmClassSchedule != null && !"A".equals(prevTmClassSchedule.getAttendance()))) {
+
+                      if("A".equals(tmClassSchedule.getAttendance()) && (prevTmClassSchedule == null ||
+                              (prevTmClassSchedule != null && !"A".equals(prevTmClassSchedule.getAttendance())))) {
                           sendAbsenceMail = true;
+                      }
+
+                      if("T".equals(tmClassSchedule.getConfirmed())
+                              && (prevTmClassSchedule == null || !"T".equals(prevTmClassSchedule.getConfirmed()))) {
+                          sendClassScheduleConfirmationMail = true;
                       }
                   }
 
@@ -835,7 +848,7 @@ public class TrainingManagementService {
                   tmClassSchedule.setWhoModified(userInfo.getLoginId());
                   tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
                   trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
-                  if(sendAbsenceMail || sendMinAttnedanceMail) {
+                  if(sendAbsenceMail || sendMinAttnedanceMail || sendClassScheduleConfirmationMail) {
                       TmNotificationTemplateFieldsDTO templateFieldsDTO  = new TmNotificationTemplateFieldsDTO();
                       templateFieldsDTO.setTrainingClassSn(req.getTmClassScheduleDTO().getTrainingClassSn());
                       templateFieldsDTO.setSkillLevel(req.getTmClassScheduleDTO().getSkillLevel());
@@ -877,6 +890,21 @@ public class TrainingManagementService {
                               templateFieldsDTO.setPersonnelId(user.getPersonnelId());
                               notificationTemplateService.writeEmailRecordForTm(templateFieldsDTO, templateDescription, toIds, subject, false);
                           }
+                      }
+                      if(sendClassScheduleConfirmationMail) {
+                          SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy");
+                          subject = "Confirmation for "+  tmClassScheduleDTO.getCourseDesc() + " Scheduled for "
+                                  + (tmClassScheduleDTO.getPlannedStartDate() != null ?
+                                  formatter.format(tmClassScheduleDTO.getPlannedStartDate()) : "<no date specified>");
+                          templateDescription = "This is to inform you that <FISRT NAME> <LAST NAME> has been confirmed for the <Course/Description> " +
+                                  "training which is scheduled to begin on <Planned Start Date>.";
+
+                          toIds.add(tmClassSchedule.getPersonnelId());
+                          templateFieldsDTO.setPersonnelFirstName(result.getFirstname());
+                          templateFieldsDTO.setPersonnelLastName(result.getLastname());
+                          templateFieldsDTO.setCourseDesc(tmClassScheduleDTO.getCourseDesc());
+                          templateFieldsDTO.setPlannedStartDate(tmClassScheduleDTO.getPlannedStartDate());
+                          notificationTemplateService.writeEmailRecordForTm(templateFieldsDTO, templateDescription, toIds, subject, false);
                       }
 
                   }
@@ -1736,10 +1764,20 @@ public class TrainingManagementService {
         businessUnits.add(tmClassScheduleDTO.getBusinessUnit());
         Date today = dateUtils.getCurrentDBDate();
         GInspSkillLevel inspSkillLevel = inspSkillLevelDAO.checkSkillLevel(tmClassScheduleDTO.getSkillLevel(), businessUnits);
+        if (inspSkillLevel == null) {
+            throw new IllegalArgumentException("SKILL_LEVEL_REQUIRED");
+        }
         for(TmSchedulingDTO tmSchedulingDTO : tmClassScheduleDTO.getTmSchedulingDTO()) {
-            if( !("P").equals(tmSchedulingDTO.getAttendance())
-                || (!("P").equals(tmSchedulingDTO.getTestResults()) && !("N").equals(tmSchedulingDTO.getTestResults()))
-                || tmClassScheduleDTO.getDateCompleted() == null) {
+            if( !("P").equals(tmSchedulingDTO.getAttendance()) ) {
+                failedPersonnelIds.add(tmSchedulingDTO.getPersonnelId());
+                continue;
+            }
+            if ("T".equals(inspSkillLevel.getTestingReq()) &&
+                    ((!("P").equals(tmSchedulingDTO.getTestResults()) && !("N").equals(tmSchedulingDTO.getTestResults()))
+                    || tmClassScheduleDTO.getDateCompleted() == null) ) {
+                failedPersonnelIds.add(tmSchedulingDTO.getPersonnelId());
+                continue;
+            } else if (tmSchedulingDTO.getDateClassTaken() == null) {
                 failedPersonnelIds.add(tmSchedulingDTO.getPersonnelId());
                 continue;
             }
@@ -1752,13 +1790,12 @@ public class TrainingManagementService {
 //                As per requirement, Personnel to Skill Relation must include a pre-defined record for the Skill being obtained,
 //                via the scheduled class. So we are not inserting a new G skills to Emp record. If we need to insert then we can uncommnet out
 //                this changes.
-//                isNew = true;
-//                gSkillsToEmp = new GSkillsToEmp();
-//                gSkillsToEmp.setRevision(1);
-//                gSkillsToEmp.setRStatus("A");
-//                gSkillsToEmp.setSkillReq("F");
-//                gSkillsToEmp.setOrigBusinessUnit(inspSkillLevel.getBusinessUnit());
-                continue;
+                isNew = true;
+                gSkillsToEmp = new GSkillsToEmp();
+                gSkillsToEmp.setRevision(1);
+                gSkillsToEmp.setRStatus("A");
+                gSkillsToEmp.setSkillReq("F");
+                gSkillsToEmp.setOrigBusinessUnit(inspSkillLevel.getBusinessUnit());
             } else {
                 gSkillsToEmp.setRevision(gSkillsToEmp.getRevision() + 1);
             }
@@ -1766,7 +1803,11 @@ public class TrainingManagementService {
             PropertyHelper.copyProperties(tmSchedulingDTO, gSkillsToEmp, excludeProperties);
             gSkillsToEmp.setSkillLevel(tmClassScheduleDTO.getSkillLevel());
             gSkillsToEmp.setPisn(personnel.getPisn());
-            gSkillsToEmp.setDateSkillObtained(tmClassScheduleDTO.getDateCompleted());
+            if ("T".equals(inspSkillLevel.getTestingReq())) {
+                gSkillsToEmp.setDateSkillObtained(tmClassScheduleDTO.getDateCompleted());
+            } else {
+                gSkillsToEmp.setDateSkillObtained(tmSchedulingDTO.getDateClassTaken());
+            }
             setSkillExpiryDate(inspSkillLevel, gSkillsToEmp, businessUnits, true);
             gSkillsToEmp.setReasonModified(req.getReasonModified());
             gSkillsToEmp.setTestResult(tmSchedulingDTO.getTestResults());

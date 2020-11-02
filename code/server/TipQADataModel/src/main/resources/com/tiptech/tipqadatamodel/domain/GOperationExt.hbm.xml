@@ -66,8 +66,8 @@
         <property name="appliesToTc" type="string">
             <column length="1" name="APPLIES_TO_TC" not-null="true" default="'F'"/>
         </property>
-        <property name="appliesToMfgPlan" type="string">
-            <column length="1" name="APPLIES_TO_MFG_PLAN" not-null="true" default="'T'"/>
+        <property name="appliesToMfg" type="string">
+            <column length="1" name="APPLIES_TO_MFG" not-null="true" default="'T'"/>
         </property>
     </class>
 

@@ -1,4 +1,4 @@
-// LINT_TAG CADBD384CFD7D97D843623C92A85196D6CFA2DD3143AC19B669F93C4F84594E2
+// LINT_TAG 822551227D389C0473A9661329DF3F306EA3D8D1C5E0F7093551FACB1E487CCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
@@ -26,6 +27,11 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 
 /**
  *
@@ -120,6 +126,50 @@ public class GProjectTaskDAO {
         }
         
         return response;
+    }
+
+    public List<GProject> getProjectList(String businessUnit, List<Long> projectIdList){
+        List<GProject> projectList = new ArrayList<>();
+        if(projectIdList.size() == 0) {
+            return projectList;
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GProject> criteria = builder.createQuery(GProject.class);
+        Root<GProject> root = criteria.from(GProject.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("rStatus"), "A"));
+        predicates.add(builder.in(root.get("hostProjectId")).value(projectIdList));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        projectList = session.createQuery(criteria).getResultList();
+
+        return projectList;
+    }
+
+    public List<GProjectTask> getTaskList(String businessUnit, List<Long> taskIdList){
+        List<GProjectTask> taskList = new ArrayList<>();
+        if(taskIdList.size() == 0) {
+            return taskList;
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GProjectTask> criteria = builder.createQuery(GProjectTask.class);
+        Root<GProjectTask> root = criteria.from(GProjectTask.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("rStatus"), "A"));
+        predicates.add(builder.in(root.get("taskId")).value(taskIdList));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        taskList = session.createQuery(criteria).getResultList();
+
+        return taskList;
     }
     
 }

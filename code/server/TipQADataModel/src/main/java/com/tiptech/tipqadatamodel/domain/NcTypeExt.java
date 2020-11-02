@@ -1,4 +1,4 @@
-// LINT_TAG 3645245918EA0EE847C67BE782743D4260F77105D011E99473BC0FB1F118EBCA
+// LINT_TAG 8FDAB9BE994B44C0FA0CE40C7A6113C746B5926A266CF296AF7341D0059D1289
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -45,6 +45,7 @@ public class NcTypeExt {
     private String ownerValidate;
     private String discrepancyDesc;
     private String dispositionDesc;
+    private String editOwnerWoReverse;
             
     @JsonIgnore
     private NcType ncType;
@@ -349,5 +350,13 @@ public class NcTypeExt {
 
     public void setDispositionDesc(String dispositionDesc) {
         this.dispositionDesc = dispositionDesc;
+    }
+
+    public String getEditOwnerWoReverse() {
+        return editOwnerWoReverse;
+    }
+
+    public void setEditOwnerWoReverse(String editOwnerWoReverse) {
+        this.editOwnerWoReverse = editOwnerWoReverse;
     }
 }

@@ -642,7 +642,13 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             snLowerLevel.setWhoModified(requestDTO.getLoginId());
                             snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
                             snLowerLevel.setQaConfirmed("F");
-                            snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
+                            if (snLowerLevel.getLlQuantity() != null && snUpperLevel.getUlQuantity() != null) {
+                                snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
+                            } else if(snLowerLevel.getLlQuantity() != null){
+                                snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity());
+                            } else {
+                                snLowerLevel.setTotalQuantity(BigDecimal.ZERO);
+                            }
                             snLowerLevel.setWorkOrder(null);
                             SnLowerLevelExt snLowerLevelExt = new SnLowerLevelExt();
                             snBomLowerExt = bomLower.getSnBomLowerExt();

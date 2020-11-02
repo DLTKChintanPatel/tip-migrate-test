@@ -1,4 +1,4 @@
-// LINT_TAG 3D4800B710A3037EF8CD19E52EEBD9DFE1F1776CE6004837A52FCA1BEEBC48C9
+// LINT_TAG E764EBAD80D6744D5B4ED818E63B69C3C8C924C42E822E0C6104F4FF644E422F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2708,6 +2708,10 @@ public class ComplaintHandlingService {
 //                finalStatus = getNextConfiguredStatus(null, chType, finalStatus, ncPwadmin);
 //            }
 //        }
+        ChProcessToNextStatusResponseDTO approvalGroupCheck = new ChProcessToNextStatusResponseDTO();
+        if(finalStatus == ComplaintHandlingStatus.WA){
+            approvalGroupCheck = checkForApprovalGrp(chRecordObj, approvalGroupCheck, req);
+        }
 
         String approvalGroup = "";
         switch (finalStatus) {
@@ -2719,6 +2723,14 @@ public class ComplaintHandlingService {
                 break;
             case WA:
                 approvalGroup = getConditionalAssignTo(chRecordObj, chType.getAutoAssignAuthorWa(), null);
+                if (isNullorEmpty(approvalGroup)) {
+                    approvalGroup = "";
+                    if(approvalGroupCheck != null
+                            && approvalGroupCheck.getApprovalGroups() != null
+                            && approvalGroupCheck.getApprovalGroups().size() > 0) {
+                        approvalGroup = approvalGroupCheck.getApprovalGroups().get(0).getGroupId();
+                    }
+                }
                 break;
             case WCL:
                 approvalGroup = getConditionalAssignTo(chRecordObj, chType.getAutoAssignAuthorWcl(), chType.getDfltApprGrpWcl());
@@ -3031,6 +3043,11 @@ public class ComplaintHandlingService {
                             lastAsmntOrder = approvalGroups.get(i).getAsmntOrder();
                         }
                         complaintHandlingDAO.saveChAppr(chAppr);
+                        if(isParallelEmailAllowed(chTypeObj)) {
+                            String template = chTypeObj.getChTypeExt().getNotiTempltReassigned();
+                            notificationTemplateService.writeEmailRecordForCh(chRecord, template, "", false,
+                                    chAppr.getPresp(), businessUnitDAO.getAcIds(chAppr.getPresp()), "", true);
+                        }
                     }
                 }
             } else {
@@ -3076,6 +3093,10 @@ public class ComplaintHandlingService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
         return chRecord;
+    }
+
+    public boolean isParallelEmailAllowed(ChType chTypeObj) {
+        return "T".equals(chTypeObj.getActivateParallelEmails()) && chTypeObj.getChTypeExt() != null && "T".equals(chTypeObj.getChTypeExt().getUseEmailForCh());
     }
 
     public void reassignCh(Session session, ChIdentification chRecord, String businessUnit,

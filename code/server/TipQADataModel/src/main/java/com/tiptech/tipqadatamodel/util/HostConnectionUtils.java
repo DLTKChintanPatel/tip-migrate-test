@@ -60,12 +60,12 @@ public final class HostConnectionUtils {
 
         String sessionFactoryKey = interfaceProfile.getBusinessUnit() + interfaceProfile.getMrpType() + interfaceProfile.getMrpVersion();
         if (isNullorEmpty(sessionFactoryKey)) {
-            logger.log(Level.DEBUG, "MRAS : The sessionFactoryKey is NULL OR EMPTY");
+            logger.log(Level.DEBUG, "The sessionFactoryKey is NULL OR EMPTY");
         } else if (sessionFactories.containsKey(sessionFactoryKey) && !shouldUpdateConnection) {
             response = true;
         } else { 
             try {
-                logger.log(Level.DEBUG, "MRAS : The INTERFACE PROFILE IS :"+ interfaceProfile);
+                logger.log(Level.DEBUG, "The INTERFACE PROFILE IS :"+ interfaceProfile);
                 if (!isNullorEmpty(interfaceProfile.getDbConnUrl()) && !isNullorEmpty(interfaceProfile.getSchemaName()) && !isNullorEmpty(interfaceProfile.getSchemaPassword())) {
                     if(!interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
                         SessionFactory sessionFactoryHost = getSessionFactoryForConfiguration(interfaceProfile.getInterfaceDbType(),
@@ -110,9 +110,11 @@ public final class HostConnectionUtils {
         prop.setProperty("hibernate.connection.url", connectionUrl);
         prop.setProperty("hibernate.connection.username", userName);
         prop.setProperty("hibernate.connection.password", password);
-        prop.setProperty("hibernate.connection.provider_class", "org.hibernate.service.jdbc.connections.internal.C3P0ConnectionProvider");
+        //prop.setProperty("hibernate.connection.provider_class", "org.hibernate.service.jdbc.connections.internal.C3P0ConnectionProvider");
+        prop.setProperty("hibernate.connection.provider_class", "org.hibernate.hikaricp.internal.HikariCPConnectionProvider");
         prop.setProperty("hibernate.connection.driver_class", driverClass);
-        prop.setProperty("hibernate.c3p0.jdbcUrl", connectionUrl);
+
+        //prop.setProperty("hibernate.c3p0.jdbcUrl", connectionUrl);
 
         final Properties systemProperties = System.getProperties();
         final Set<String> properties = systemProperties.stringPropertyNames();
@@ -121,18 +123,22 @@ public final class HostConnectionUtils {
             if(property.startsWith("hibernate.c3p0")) {
                 prop.setProperty(property, propertyValue);
             }
+            if(property.startsWith("hibernate.hikari")) {
+                prop.setProperty(property, propertyValue);
+            }
         }
-        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
-            prop.setProperty("hibernate.c3p0.preferredTestQuery", "SELECT 1 FROM DUAL");
-        } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
-            prop.setProperty("hibernate.c3p0.preferredTestQuery", "SELECT 1");
-        }
+
+//        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
+//            prop.setProperty("hibernate.c3p0.preferredTestQuery", "SELECT 1 FROM DUAL");
+//        } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+//            prop.setProperty("hibernate.c3p0.preferredTestQuery", "SELECT 1");
+//        }
 
         SessionFactory sessionFactoryHost = new Configuration()
                 .addPackage("com.tiptech.tipqadatamodel")
                 .addProperties(prop)
                 .buildSessionFactory();
-        logger.log(Level.DEBUG, "MRAS : SESSION FACTORY HOST IS :"+sessionFactoryHost);
+        logger.log(Level.DEBUG, "SESSION FACTORY HOST IS :"+sessionFactoryHost);
         return sessionFactoryHost;
     }
 

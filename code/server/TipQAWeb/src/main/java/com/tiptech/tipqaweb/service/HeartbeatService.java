@@ -34,7 +34,7 @@ public class HeartbeatService implements Runnable {
     @Override
     @Scheduled(cron = "0 */10 * * * *")
     public void run() {
-        logger.log(Level.DEBUG, "MRAS : HeartbeatService");
+        logger.log(Level.DEBUG, "HeartbeatService");
         Date updatedAt;
 
         updatedAt = serviceRegistryDAO.renewNode(generatedId);

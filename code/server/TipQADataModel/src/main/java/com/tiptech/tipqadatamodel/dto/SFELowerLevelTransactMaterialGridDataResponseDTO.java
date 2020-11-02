@@ -1,44 +1,39 @@
-// LINT_TAG 2A56D0C6E14EA7C19F1EA3214BF70EA38C7423711DAAF85C4F4B68AA54CF611F
+// LINT_TAG 801D40BD683A56DF6B783D5BE52B172729D359A23BC2B10F3FF469F3690A0D58
 
 package com.tiptech.tipqadatamodel.dto;
-
-import com.tiptech.tipqadatamodel.domain.GLotTransactions;
-import com.tiptech.tipqadatamodel.domain.GSnTransactions;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 
 import java.util.List;
 
 
 public class SFELowerLevelTransactMaterialGridDataResponseDTO extends BaseDTO {
-    private List<GSnTransactions> snTransactMaterialList;
-    private List<GLotTransactions> lotTransactMaterialList;
-    private List<GWorkOrdersPickList> gWorkOrdersPickLists;
-
+    List<SnTransactMaterialGridDataDTO> snTransactMaterialGridDataList;
+    List<GLotTransactMaterialGridDataDTO> gLotTransactMaterialGridDataList;
+    List<WoPickListTransactMaterialGridDataDTO> woPickListTransactMaterialGridDataList;
     
     public SFELowerLevelTransactMaterialGridDataResponseDTO() {
     }
 
-    public List<GSnTransactions> getSnTransactMaterialList() {
-        return snTransactMaterialList;
+    public List<SnTransactMaterialGridDataDTO> getSnTransactMaterialGridDataList() {
+        return snTransactMaterialGridDataList;
     }
 
-    public List<GLotTransactions> getLotTransactMaterialList() {
-        return lotTransactMaterialList;
+    public void setSnTransactMaterialGridDataList(List<SnTransactMaterialGridDataDTO> snTransactMaterialGridDataList) {
+        this.snTransactMaterialGridDataList = snTransactMaterialGridDataList;
     }
 
-    public void setSnTransactMaterialList(List<GSnTransactions> snTransactMaterialList) {
-        this.snTransactMaterialList = snTransactMaterialList;
+    public List<GLotTransactMaterialGridDataDTO> getgLotTransactMaterialGridDataList() {
+        return gLotTransactMaterialGridDataList;
     }
 
-    public void setLotTransactMaterialList(List<GLotTransactions> lotTransactMaterialList) {
-        this.lotTransactMaterialList = lotTransactMaterialList;
+    public void setgLotTransactMaterialGridDataList(List<GLotTransactMaterialGridDataDTO> gLotTransactMaterialGridDataList) {
+        this.gLotTransactMaterialGridDataList = gLotTransactMaterialGridDataList;
     }
 
-    public List<GWorkOrdersPickList> getgWorkOrdersPickLists() {
-        return gWorkOrdersPickLists;
+    public List<WoPickListTransactMaterialGridDataDTO> getWoPickListTransactMaterialGridDataList() {
+        return woPickListTransactMaterialGridDataList;
     }
 
-    public void setgWorkOrdersPickLists(List<GWorkOrdersPickList> gWorkOrdersPickLists) {
-        this.gWorkOrdersPickLists = gWorkOrdersPickLists;
+    public void setWoPickListTransactMaterialGridDataList(List<WoPickListTransactMaterialGridDataDTO> woPickListTransactMaterialGridDataList) {
+        this.woPickListTransactMaterialGridDataList = woPickListTransactMaterialGridDataList;
     }
 }

@@ -53,7 +53,7 @@ public class AgentLogPurgeExecutor implements Runnable {
     @Override
     @Scheduled(fixedDelay = DAY_IN_MS)
     public void run() {
-        logger.log(Level.DEBUG, "MRAS : AgentLogPurgeExecutor heartbeat");
+        logger.log(Level.DEBUG, "AgentLogPurgeExecutor heartbeat");
         String serverName;
         List<AgentInfoDTO> agents = null;
         ScheduledExecutorService scheduler = ScheduledTaskExecutorService.getInstance();

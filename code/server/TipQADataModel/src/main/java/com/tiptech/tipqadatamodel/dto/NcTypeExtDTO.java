@@ -1,4 +1,4 @@
-// LINT_TAG 4D3F2AF4A0B413FE0CD9F5CC0F5C60B1B3B2C74688929F34C6B763A90193367D
+// LINT_TAG 64396CDB2C74B545111D844400684B273BBC6814D5DFFB8C149DBF787A194985
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -411,6 +411,7 @@ public class NcTypeExtDTO {
     private String editCustomerWoReverse;
     private String discrepancyDesc;
     private String dispositionDesc;
+    private String editOwnerWoReverse;
     
     //Non DB Field
     private String isCommentRevised;
@@ -3606,5 +3607,13 @@ public class NcTypeExtDTO {
 
     public void setDispositionDesc(String dispositionDesc) {
         this.dispositionDesc = dispositionDesc;
+    }
+
+    public String getEditOwnerWoReverse() {
+        return editOwnerWoReverse;
+    }
+
+    public void setEditOwnerWoReverse(String editOwnerWoReverse) {
+        this.editOwnerWoReverse = editOwnerWoReverse;
     }
 }

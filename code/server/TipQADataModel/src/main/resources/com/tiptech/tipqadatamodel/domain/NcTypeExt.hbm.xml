@@ -115,6 +115,11 @@
                 <comment>Default Standard Disposition Description for Dispositon Tab.</comment>
             </column>
         </property>
+        <property name="editOwnerWoReverse" type="string">
+            <column length="1" name="EDIT_OWNER_WO_REVERSE" not-null="true" default="'F'">
+                <comment>A flag to determine when to allow editing of Owner field without reversing.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

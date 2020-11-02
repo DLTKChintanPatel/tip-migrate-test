@@ -1,4 +1,4 @@
-// LINT_TAG CFD7D6D499801C975143A9FAB84167DBD6EBA2AB587AF82FDDE5077215135905
+// LINT_TAG 4EB25B1FE5A1865527F9C93921062665FB187596B94FBFFFD8BEDA1143F0262D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2228,6 +2228,10 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     public List<Nonconform> getNonconformanceList(Session session, FindFormNCRequestDTO req, List<String> businessUnits) {
+        return getNonconformanceList(session, req, businessUnits, false);
+    }
+    
+    public List<Nonconform> getNonconformanceList(Session session, FindFormNCRequestDTO req, List<String> businessUnits, boolean skipVoidedNC) {
         Criteria cr = session.createCriteria(Nonconform.class);
         if(!StringHelper.isNullorEmpty(req.getNcNumber())) {
             if(req.getNcNumber().contains("%") || req.getNcNumber().contains("_")) {
@@ -2359,6 +2363,10 @@ public class NonconformanceDAO extends BaseDAO {
             Date currentDate = dateUtils.getCurrentDBDate();
             Date filterDate = DateUtils.addOrSubtractMonths(currentDate, -12);
             cr.add(Restrictions.gt("ncDateCreat", filterDate));
+        }
+
+        if(skipVoidedNC) {
+            cr.add(Restrictions.ne("ncStatus", "VD"));
         }
 
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -5720,21 +5728,28 @@ public class NonconformanceDAO extends BaseDAO {
                 + " AND (NC_SERIAL_DISP.BUSINESS_UNIT = \n"
                 + " NC_SERIAL_MASTER.BUSINESS_UNIT) \n"
                 + " WHERE     (NONCONFORM.NC_PN = :partNumber) \n"
-                + " AND (NONCONFORM.BUSINESS_UNIT = :businessUnit) \n"
-                + " AND (NC_SERIAL_MASTER.SN IN (:sn)) \n"
+                + " AND (NONCONFORM.BUSINESS_UNIT = :businessUnit) \n");
+        if(sn != null && !sn.isEmpty()) {
+            sql.append(" AND (NC_SERIAL_MASTER.SN IN (:sn)) \n");
+        } else {
+            sql.append(" AND (NC_SERIAL_MASTER.SN IS NULL) \n");
+        }
 //                + " AND (   (NC_SERIAL_MASTER.SN IN (:sn)) \n"
 //                + " OR (NC_SERIAL_MASTER.LOT_CODE IN (:lotCode)) \n"
 //                + " OR (NC_SERIAL_MASTER.DATE_CODE IN (:dateCode)) \n"
 //                + " OR (NC_SERIAL_MASTER.HEAT_CODE IN (:heatCode)) \n"
 //                + " OR (NC_SERIAL_MASTER.TRACE_CODE IN (:traceCode))) \n"
-                + " ORDER BY NONCONFORM.NCSN, \n"
-                + " NCLINE.NC_LETTER, \n"
-                + " NCLINE_D.LINE_NUMBER, \n"
-                + " NC_SERIAL_MASTER.SN ");
+        sql.append(" ORDER BY NONCONFORM.NCSN, \n"
+            + " NCLINE.NC_LETTER, \n"
+            + " NCLINE_D.LINE_NUMBER, \n"
+            + " NC_SERIAL_MASTER.SN ");
 
         query = session.createSQLQuery(sql.toString());
         query.setParameter("partNumber", partNumber);
-        query.setParameterList("sn", sn);
+
+        if(sn != null && !sn.isEmpty()) {
+            query.setParameterList("sn", sn);
+        }
 //        query.setParameterList("lotCode", lotCode);
 //        query.setParameterList("dateCode", dateCode);
 //        query.setParameterList("heatCode", heatCode);

@@ -1,4 +1,4 @@
-// LINT_TAG 4E3BF20B8500387833D9D8E0D51C37D5AA718EC7CA450999363E6D81C2A3AC4F
+// LINT_TAG D866AA4A22FAA99CEFCBBA9F3EFE9AA3B366B0D892CC95A08EE56DAC366D7FED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -692,7 +692,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
-            if(fromGenericIntf) {
+            if(fromGenericIntf || request.isFromQIF()) {
                 riCriteria.setWhoModified("system");
             } else {
                 riCriteria.setWhoModified(userInfo.getLoginId());
@@ -2237,7 +2237,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             riCriteria.setSourceInsp("F");
             riCriteria.setAppliesToCertify("F");
             riCriteria.setInstMtsn(0L);
-            
+
             if ( !isNullorEmpty(unitOfMeasure)) {
                 riCriteria.setUnits2(unitOfMeasure);
             }        
@@ -2292,6 +2292,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             saveRiCriteriaRequest.setBusinessUnit(request.getBusinessUnit());
             saveRiCriteriaRequest.setIsCreating(true);
             saveRiCriteriaRequest.setIsUpdating(false);
+            saveRiCriteriaRequest.setFromQIF(true);
         
             saveCriteriaResult = saveUpdateDeleteRiSpecCriteria(saveRiCriteriaRequest, false);
             savedCriteriaList.add(saveCriteriaResult);
