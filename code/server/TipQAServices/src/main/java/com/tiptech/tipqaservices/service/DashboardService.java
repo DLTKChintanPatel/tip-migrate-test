@@ -1,4 +1,4 @@
-// LINT_TAG 86E8A9640B233A8721A3F6071CDEEBE46C77E05D50BDFCEE68A20426DD5F0C34
+// LINT_TAG C6CC7E9A9393E4518739D664CC2872A6D0EA427F90C9715A34634D56F3C30BF5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
@@ -455,7 +456,7 @@ public class DashboardService {
         return fields;
     }
 
-    public DashboardResponseDTO getQuery(long dashboardConfigWebPk) {
+    public DashboardResponseDTO getQuery(long dashboardConfigWebPk) throws IOException, SQLException {
         return gDashboardConfigWebDAO.getQueryWithNotificationTemplate(dashboardConfigWebPk);
     }
 

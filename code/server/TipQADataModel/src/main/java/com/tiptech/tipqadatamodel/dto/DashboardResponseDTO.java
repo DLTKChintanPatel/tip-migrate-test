@@ -1,4 +1,4 @@
-// LINT_TAG 4C0ECD8DEFCC4FC5E73B5F8F6BD2A13BE66C707DE7F238739F6F53E48BC6B3F6
+// LINT_TAG 5DD2EC31EEC9EE6560971EDD1DBE0B235CAD69A4D142113B82602EB1C5C06EB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,16 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 
+import java.io.IOException;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -77,7 +81,7 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     public DashboardResponseDTO() {
     }
 
-    public DashboardResponseDTO(Object[] queryResult) {
+    public DashboardResponseDTO(Object[] queryResult) throws IOException, SQLException {
         int index = 0;
         this.setItemId(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0);
         index++;
@@ -94,7 +98,12 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.setDrillDownTable((String) queryResult[index++]);
         this.setgDashboardConfigWebPk(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0);
         index++;
-        String queryString = (String) queryResult[index++];
+        String queryString = null;
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            queryString = TipUtils.clobToString(queryResult[index++]);
+        } else {
+            queryString = (String)queryResult[index++];
+        }
         this.setWhoModified((String) queryResult[index++]);
         this.setDateModified((Date)  queryResult[index++]);
         this.setScheduleType((String) queryResult[index++]);
