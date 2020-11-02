@@ -1,4 +1,4 @@
-// LINT_TAG 7BB7E7B4C0EC862CE336CF5586F2DD343A19C868377601585819087F0BE3CD3A
+// LINT_TAG 4C82839E27671D15DDC1436B6D25AD4EFE5F5C64CEA3B341606F8BA7AD5B4970
 /**
  * Base controller class
  */
@@ -64,7 +64,6 @@ class ComponentController {
             self.buChanged = true;
             var api = fromState.name !== "" ? "" : "login";
             this.dataService.updateLoggedInUsers(api);
-            this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
         });
 
@@ -452,7 +451,8 @@ class ComponentController {
         switch (eventType) {
             case "tip:download":
                 break;
-            default:
+            case "tip:logout":    
+            case "unloadHandler":
                 this.removeOrAddListeners(false);
                 break;
         }
