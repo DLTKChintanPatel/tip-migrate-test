@@ -1,4 +1,4 @@
-// LINT_TAG BB0909C5F7130739500E4D25AF271834E20DDB97D4700911EF26335377D7008C
+// LINT_TAG 38FFC69D7BAE9A69329DE528E6B915B9EF18B7B730B3F2D420847D30325C7016
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,6 +38,55 @@ class IpSkipLotController extends ComponentController {
         });
 
         super.activate();
+    }
+
+    allowPrev() {
+        return !this.domain.recordEdited && this.domain.originalGridData && this.domain.currentRecordIndex > 0;
+    }
+
+    allowNext() {
+        return !this.domain.recordEdited && this.domain.originalGridData && this.domain.currentRecordIndex < (this.domain.originalGridData.length - 1);
+    }
+
+    prevRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.visibleItems[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.visibleItems[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.visibleItems[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
+            this.setRecord(this.domain.visibleItems[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.scope.$broadcast('RECORD_CHANGED');
+    }
+
+    navToListTab() {
+        this.$state.go('app.ipskiplot.ipskiplotlist');
+    }
+
+    navToFormViewTab() {
+        this.$state.go('app.ipskiplot.ipskiplotformview');
     }
 }
 

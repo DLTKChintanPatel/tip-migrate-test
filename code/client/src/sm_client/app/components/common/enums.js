@@ -1,5 +1,5 @@
 
-// LINT_TAG D2141D995D304E58DA9C74C42194F43BAC4531F6B621830441627150D85791F3
+// LINT_TAG 7452171046ECF9E39C582B2DC0F1FB7195B257D2EE24C1153E519578CF406469
 'use strict';
 
 class Enums {
@@ -1450,6 +1450,10 @@ class Enums {
         // APQ Action History
         this.APQ_ACTION_HISTORY_GRID_CONTAINER = "apqActionHistoryGridContainer";
         this.APQ_ACTION_HISTORY_GENERIC_NAME = "apqActionHistoryGenericName";
+
+        // IP Skip Lot
+        this.IP_SKIP_LOT_LIST_GRID_CONTAINER = 'ipSkipLotListGridContainer';
+        this.IP_SKIP_LOT_LIST_GENERIC_NAME = 'ipSkipLotListGenericName';
 
         this.TIP_GANTT_THEME = {
             "RED_AND_BLUE": "tip-red-blue"

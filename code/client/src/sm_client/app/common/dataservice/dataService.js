@@ -1,5 +1,5 @@
 
-// LINT_TAG 9F6B366444D8FCF16A90738FD147C59C44CF20C513D598154B76163C23F43CC
+// LINT_TAG EC78381B1A9FFF67E2F81D49040BCC08B8C77A3A7E2D36B1F809005F29910790
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9349,6 +9349,10 @@ class DataService {
 
     exportGanttChart(params) {
         return this.doPut('exportGanttChart', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getIpSkipLotList(params) {
+        return this.doPut('ip/getIpSkipLotList', params);
     }
 
     static factory($q, $http, restService) {

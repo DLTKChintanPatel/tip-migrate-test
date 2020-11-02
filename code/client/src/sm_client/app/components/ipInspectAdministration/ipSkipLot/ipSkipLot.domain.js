@@ -1,4 +1,4 @@
-// LINT_TAG 9C685519D1AF0CB6F3C94957B007EEBF19EF32184D365BF16975DA7F534F15D2
+// LINT_TAG C9EF658710FFD69F06437C35CE19BBB189D5306F4EFB0B95297F1803B704D741
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,11 @@ const AP = new WeakMap();
 class IpSkipLotDomain {
     constructor () {
         this.clear();
+        this.recordEdited = false;
+        this.visibleItems = [];
+        this.originalGridData = [];
+        this.currentRecordIndex = {};
+        this.queryData = {};
     }
 
     clear () {

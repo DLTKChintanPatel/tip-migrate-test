@@ -1,4 +1,4 @@
-// LINT_TAG 5518BD5B55B583BE73B18CBC11FB43FE54CAF84B33BD8B580B5C1FFF23EBEB6E
+// LINT_TAG 1E67568AE0DA3B5C5BEA4587D9B5D2D2E6059D55E530D5AC39E5A4E7D0239997
 'use strict';
 
 class IpSkipLotQueryService {
@@ -8,6 +8,10 @@ class IpSkipLotQueryService {
 
     static factory ( dataService ) {
         return new IpSkipLotQueryService( dataService );
+    }
+
+    getIpSkipLotList(params) {
+        return this.dataService.getIpSkipLotList(params).then(result => result.data);
     }
 }
 
