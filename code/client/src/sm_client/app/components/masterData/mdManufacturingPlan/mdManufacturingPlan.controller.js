@@ -1,4 +1,4 @@
-// LINT_TAG 55EEB3C420FD6702233B8C5F22936ECF1C20744D104B7898ADA0B430D5F1579B
+// LINT_TAG C5BEDD3F76A135C405E5F630F739A8E5AF4CD7F235EBAF7E996C1027E4ED64C6
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -517,6 +517,10 @@ class MdManufacturingPlanController extends masterDataController {
             'businessUnit': this.userData.businessUnit
         };
         return params;
+    }
+
+    isPlanTabActive() {
+        return this.$state.current.name === "app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview";
     }
 }
 
