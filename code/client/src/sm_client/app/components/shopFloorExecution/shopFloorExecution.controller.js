@@ -1,4 +1,4 @@
-// LINT_TAG E2DAEE1F7A0BF479439ADF14EAF973A3B780F36FF08C63901ABA8B8A1DFEC22D
+// LINT_TAG 5DE94D04830C3E63BB61C7EC7DE05CEEEBE022B8253BAE30B1D19DD712DD94B3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9492,45 +9492,49 @@ class ShopFloorExecutionController extends ComponentController {
         this.editCustomDataRow[customCalcElement.id] = false;
     }
 
-    saveCustomDataChanges(customCalcElement, groupManagementInfo) {
-        let index = 0;
-        for (; index < this.customDataCalcGridData[customCalcElement.id].length ; index++) {
+    showWarnForToleranceOutOfRange(customCalcElement) {
+        for (let index = 0; index < this.customDataCalcGridData[customCalcElement.id].length; index++) {
             let row = this.customDataCalcGridData[customCalcElement.id][index];
             if (row.measure && row.toleranceMin && row.toleranceMax) {
                 if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
                     let message = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
-                    this.warningMessage = message.replace("%1%", customCalcElement.label);
-                    angular.element('#sfeWarningMess').modal('show');
-                    return;
+                    message = message.replace("%1%", customCalcElement.label);
+                    return this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         }
+        return Promise.resolve(true);
+    }
 
-        if (!this.doBatchValidation(groupManagementInfo)) {
-            return;
-        }
+    saveCustomDataChanges(customCalcElement, groupManagementInfo) {
+        this.showWarnForToleranceOutOfRange(customCalcElement).then(continueSaving => {
+            if (!continueSaving || !this.doBatchValidation(groupManagementInfo)) {
+                return;
+            }
 
-        if (!this.objectIsEmpty(groupManagementInfo)) {
-            let params = {
-                "snsn":         groupManagementInfo.minStepSn,
-                "businessUnit": this.userData.businessUnit,
-                "elementId":    customCalcElement.id,
-                "batchNumber":  groupManagementInfo.batchNumber
-            };
-            this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
-                if (data.data.message) {
-                    let msg = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    this.domain.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.data.customData) {
-                        groupManagementInfo.snCustomDataCalc = data.data.customData;
+            if (!this.objectIsEmpty(groupManagementInfo)) {
+                let params = {
+                    "snsn":         groupManagementInfo.minStepSn,
+                    "businessUnit": this.userData.businessUnit,
+                    "elementId":    customCalcElement.id,
+                    "batchNumber":  groupManagementInfo.batchNumber
+                };
+                this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
+                    if (data.data.message) {
+                        let msg = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        this.domain.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.data.customData) {
+                            groupManagementInfo.snCustomDataCalc = data.data.customData;
+                        }
+                        this.saveCustomDataToDb(customCalcElement, groupManagementInfo);
                     }
-                    this.saveCustomDataToDb(customCalcElement, groupManagementInfo);
-                }
-            });
-        } else {
-            this.saveCustomDataToDb(customCalcElement, groupManagementInfo);
-        }
+                });
+            } else {
+                this.saveCustomDataToDb(customCalcElement, groupManagementInfo);
+            }
+        });
     }
 
     saveCustomDataToDb(customCalcElement, groupManagementInfo) {
