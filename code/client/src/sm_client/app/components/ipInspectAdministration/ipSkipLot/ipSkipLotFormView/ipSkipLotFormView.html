@@ -1,3 +1,145 @@
 <div id="reporting" class="white-bk" style="padding:20px">
-    Hello World!!
+    <div class="row">
+        <div class="col-md-8">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].KEY_FIELDS}}">{{vm.vari[0].KEY_FIELDS}}</legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control uppercase" ng-model="vm.record.partNumber" ng-change="vm.clearPartGroup()" name="none" autocomplete="off">
+                        <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
+                        <input type="text" class="form-control uppercase" ng-model="vm.record.operationCode" ng-change="vm.clearPartGroup()" name="none" autocomplete="off">
+                        <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
+                        <input type="text" class="form-control uppercase" ng-model="vm.record.partRevision" ng-change="vm.clearPartGroup()" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div style="text-align: center; border-top: 1px solid black">
+                            <div style="display: inline-block; position: relative; top: -10px; background-color: white; padding: 0px 10px">or</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
+                        <input type="text" class="form-control uppercase" ng-model="vm.record.partGroup" ng-change="vm.partGroupChanged()" name="none" autocomplete="off">
+                        <span ng-click="vm.openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOTS_SKIPPED}}">{{vm.vari[0].LOTS_SKIPPED}}</label>
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.lotsSkipped" readonly name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUALIFICATION_LOTS}}">{{vm.vari[0].QUALIFICATION_LOTS}}</label>
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.opCode" readonly name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LAST_SKIPPED}}">{{vm.vari[0].DATE_LAST_SKIPPED}}</label>
+                                <input type="date" class="form-control uppercase" ng-model="vm.record.lastSkipDate" readonly name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LAST_INSPECTED}}">{{vm.vari[0].DATE_LAST_INSPECTED}}</label>
+                                <input type="date" class="form-control uppercase" ng-model="vm.record.lastInspection" readonly name="none" autocomplete="off">
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-6">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SKIP_PARAMETERS}}">{{vm.vari[0].SKIP_PARAMETERS}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NUMBER_OF_LOTS_TO_SKIP}}">{{vm.vari[0].NUMBER_OF_LOTS_TO_SKIP}}</label>
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.opCode" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.qualLotsReq" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.overrideDays" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
+                        <div class="row">
+                            <div class="col-md-7">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
+                                <input type="number" class="form-control" ng-model="vm.record.revision" readonly name="none" autocomplete="off">
+                            </div>
+                            <div class="col-md-5">
+                                <button class="btn btn-md btn-primary" ng-click="vm.auditTrail()" style="margin-top:19px;">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                                <input type="date" class="form-control" ng-model="vm.record.dateModified" readonly name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                                <input type="text" class="form-control uppercase" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off">
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tippartgroupfindform lang='vm.vari[0]' pagescope='vm'></tippartgroupfindform>

@@ -1,4 +1,4 @@
-// LINT_TAG A270E77B9E02A2ECC8B58450168A51F05C6D0CBA3E2E29B3C193981A01C9BD14
+// LINT_TAG 93E5E378672DCECA160D141837C824306311368E740AB1B63D87D4B06BD40141
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -27,7 +27,8 @@ class IpSkipLotQueryController extends IpSkipLotController {
     }
 
     clearQuery() {
-        this.domain.queryData = [];
+        this.domain.active = true;
+        this.domain.queryData = {};
     }
 
     querySkipLotList() {
@@ -41,7 +42,7 @@ class IpSkipLotQueryController extends IpSkipLotController {
             "lastInspection": this.dateToFrmtDate(this.domain.queryData.lastInspection),
             "qualLotsReq":    this.domain.queryData.qualLotsReq ? this.domain.queryData.qualLotsReq : null,
             "overrideDays":   this.domain.queryData.overrideDays ? this.domain.queryData.overrideDays : null,
-            "RStatus":        this.domain.active == true ? "A" : "I",
+            "rStatus":        this.domain.active == true ? "A" : "I",
             "businessUnit":   this.userData.businessUnit,
         };
         this.ipSkipLotQueryService.getIpSkipLotList(params).then(data => {
@@ -70,7 +71,7 @@ class IpSkipLotQueryController extends IpSkipLotController {
     openOperationFindForm() {
         let findFormParams = {};
         findFormParams.appliesTo = [];
-        findFormParams.disableAllAppliesToFields = "F";
+        findFormParams.unsetAll = true;
         openOperationFindForm(this, findFormParams);
         setTimeout(() => {
             angular.element("#OperationFind").modal("show");
@@ -94,6 +95,16 @@ class IpSkipLotQueryController extends IpSkipLotController {
         if (selectedRow && selectedRow[0].partGroup) {
             this.domain.queryData.partGroup = selectedRow[0].partGroup;
         }
+    }
+
+    clearPartGroup() {
+        this.domain.queryData.partGroup = "";
+    }
+
+    partGroupChanged() {
+        this.domain.queryData.partNumber = "";
+        this.domain.queryData.operationCode = "";
+        this.domain.queryData.partRevision = "";
     }
 }
 

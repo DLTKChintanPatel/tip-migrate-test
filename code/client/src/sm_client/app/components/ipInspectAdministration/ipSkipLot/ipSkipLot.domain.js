@@ -1,4 +1,4 @@
-// LINT_TAG C9EF658710FFD69F06437C35CE19BBB189D5306F4EFB0B95297F1803B704D741
+// LINT_TAG 31D2996EEA63D9770DE7FE0D6759A65BC1A611B4889CF45F8BBD925930816E0B
 'use strict';
 import $log from 'hlog';
 
@@ -11,6 +11,22 @@ class IpSkipLotDomain {
         this.originalGridData = [];
         this.currentRecordIndex = {};
         this.queryData = {};
+        this.active = true;
+        this.newRecord = false;
+    }
+
+    createRecord() {
+        this.newRecord = true;
+        this.recordEdited = true;
+    }
+
+    recordIsEdited() {
+        this.recordEdited = true;
+    }
+
+    saveCancel() {
+        this.newRecord = false;
+        this.recordEdited = false;
     }
 
     clear () {
