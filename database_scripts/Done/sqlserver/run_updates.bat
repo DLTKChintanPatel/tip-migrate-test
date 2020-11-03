@@ -1461,6 +1461,10 @@ sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m201029a.sql  -b -r 1 
 IF %ERRORLEVEL% NEQ 0 GOTO ERROR
 sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m201029b.sql  -b -r 1 >> %logname%
 IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m201102a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m201103a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
 REM --------------------------------------------
 REM Set the date/time of the upgrade
 REM --------------------------------------------

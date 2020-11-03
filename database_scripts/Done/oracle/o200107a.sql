@@ -26,11 +26,21 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO Q_FIELD VALUES(884, ''SUPPRESS_MAT_ALLOC_TO_HOST'', ''IM_VIEW_ALLOC_INFO_GROUP'', ''trueFalse'', ''IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST'',''F'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO Q_TYPE_FIELDS(Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME) VALUES(''IM_VIEW_ALLOC'', 884, 29, ''IM_VIEW_ALLOC_INFO_GROUP'', ''trueFalse'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
