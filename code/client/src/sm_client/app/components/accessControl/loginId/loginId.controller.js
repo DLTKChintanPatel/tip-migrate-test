@@ -1,4 +1,4 @@
-// LINT_TAG E4E0941D9AA9E72B15A8F391C8A6CBFE2D94958DC4936D4612BDBAD4E615F4F5
+// LINT_TAG BDF7E94D8A65103837B4239821C8BBCDFDF7CC521B58E45884DA0A4DBECF2D6A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -83,6 +83,7 @@ class LoginIdController extends ComponentController {
             this.domain.deletedCountryCodeList = [];
             this.domain.addedAssociationList = [];
             this.domain.deletedAssociationList = [];
+            this.domain.securityGroupGridData = [];
             let params = {
                 "loginid": this.domain.currentSelectedLoginIdRecord.loginid
             };
@@ -110,9 +111,29 @@ class LoginIdController extends ComponentController {
                     self.loadLoginIdCommentText(self);
                     self.loadCurrentBusinessUnitCommentText(self);
                     self.getDigitalSignatureImage(self);
+                    self.loadSecurityGroupList();
                 }
             });
         }
+    }
+
+    loadSecurityGroupList() {
+        let params = {
+            "loginId": this.domain.currentSelectedLoginIdRecord.loginid
+        };
+        this.dataService.getSecurityGroupListDataForLoginId(params).then(data => {
+            data = data.data;
+            if (data.securityGroupList) {
+                data.securityGroupList = data.securityGroupList.map(row => {
+                    row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
+                    row.allowMaintainPublicGrids = (row.allowMaintainPublicGrids == 'T') ? true : false;
+                    return row;
+                });
+                this.domain.securityGroupGridData = data.securityGroupList;
+            } else {
+                this.domain.securityGroupGridData = [];
+            }
+        });
     }
 
     getDigitalSignatureImage(self) {
