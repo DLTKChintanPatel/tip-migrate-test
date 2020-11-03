@@ -50,7 +50,7 @@
 	<field name="showAuthTitle" class="java.lang.String"/>
 	<field name="showAttention" class="java.lang.String"/>
 	<columnHeader>
-		<band height="60" splitType="Stretch">
+		<band height="47" splitType="Stretch">
 			<image>
 				<reportElement positionType="Float" x="0" y="0" width="130" height="30" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -59,11 +59,6 @@
 				</reportElement>
 				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
 			</image>
-			<subreport isUsingCache="false" runToBottom="false">
-				<reportElement positionType="Float" mode="Transparent" x="0" y="47" width="554" height="12" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56"/>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{headerDataSource})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["apqProcessReportHeaderSubreport.jasper"]]></subreportExpression>
-			</subreport>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="0" y="30" width="555" height="17" backcolor="#A1A1A1" uuid="407cfbe5-6bb6-4f7f-9abc-9bdc7fb2256a">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showReportTitle}))]]></printWhenExpression>
@@ -83,9 +78,16 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="48" splitType="Stretch">
+		<band height="13">
+			<subreport isUsingCache="false" runToBottom="false">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="0" width="554" height="12" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{headerDataSource})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["apqProcessReportHeaderSubreport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="46" splitType="Stretch">
 			<subreport isUsingCache="true">
-				<reportElement positionType="Float" x="-1" y="27" width="555" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
+				<reportElement positionType="Float" x="0" y="27" width="555" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<subreportParameter name="identificationDataSegmentList">
@@ -95,7 +97,7 @@
 				<subreportExpression><![CDATA["apqIdentificationFullSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="-1" y="14" width="555" height="13" isRemoveLineWhenBlank="true" uuid="c1b96400-ec83-444d-944c-bf2cb5ffb4ea">
+				<reportElement x="0" y="14" width="555" height="13" isRemoveLineWhenBlank="true" uuid="c1b96400-ec83-444d-944c-bf2cb5ffb4ea">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIntroMtsn}))]]></printWhenExpression>
 				</reportElement>
@@ -103,7 +105,7 @@
 				<textFieldExpression><![CDATA[$P{introText}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="-1" y="0" width="555" height="14" isRemoveLineWhenBlank="true" uuid="6b82ec75-8245-4003-b0db-a45088c97881">
+				<reportElement x="0" y="0" width="555" height="14" isRemoveLineWhenBlank="true" uuid="6b82ec75-8245-4003-b0db-a45088c97881">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAttention}))]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html"/>
