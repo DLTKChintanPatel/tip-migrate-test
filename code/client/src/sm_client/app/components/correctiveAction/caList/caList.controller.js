@@ -1,4 +1,4 @@
-// LINT_TAG 2BB648223C34C0703852F057C3123D3DFBF60EC46D661E7BDD56B35F690E001D
+// LINT_TAG 180ED31AAD9D4C063AD81C470847F05650E44C9214F94B0FD4B8D44078C03466
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -316,18 +316,18 @@ class CaListController extends CorrectiveActionController {
                     //single click
                     $log.info("single");
                     if (e.data) {
-                self.domain.setSelectedListRow(e.data);
-                self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-                self.caRowData = e.data;
-                self.caRowData.isCaViewOnly = true;
-                    let defer = self.getCA(self.caRowData, true);
-                    defer.then(data => {
-                        if (!data.message || data.messageType === 'INFO') {
-                            self.updateDomainData(data, self.parentScope);
-                        }
+                        self.domain.setSelectedListRow(e.data);
+                        self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                        self.caRowData = e.data;
+                        self.caRowData.isCaViewOnly = true;
+                        let defer = self.getCA(self.caRowData, true);
+                        defer.then(data => {
+                            if (!data.message || data.messageType === 'INFO') {
+                                self.updateDomainData(data, self.parentScope);
+                            }
 
-                        self.caRowData.isCaViewOnly = false;
-                    });
+                            self.caRowData.isCaViewOnly = false;
+                        });
                         self.changeSelectedRow(false);
                     }
                 }, 400);

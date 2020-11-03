@@ -328,6 +328,12 @@
 			<select ng-model="vm.element.dataSource[vm.element.bindValue]" multiple class="form-control" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"></select>
 		</div>
 	</div>
+	<div ng-hide='!vm.element.showCheckbox' class="row">
+		<div class="col-xs-12">
+			<div id="{{vm.element.id}}" dx-check-box="{value: 'T', onValueChanged: vm.checkBoxToggled, bindingOptions: { readOnly: 'vm.element.isReadOnly', disabled: 'vm.element.isReadOnly' } }" ng-change="vm.element.ngChangeCheckboxEvent(vm.element.bindCheckboxValue)" ng-model="vm.element.bindCheckboxValue" ng-true-value="'T'" ng-false-value="'F'"></div>
+			<label>{{vm.lang[vm.element.displayCheckBoxLabelID]}}</label>
+		</div>
+	</div>
 </div>
 <div ng-if="vm.element.elementType == 'number' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
