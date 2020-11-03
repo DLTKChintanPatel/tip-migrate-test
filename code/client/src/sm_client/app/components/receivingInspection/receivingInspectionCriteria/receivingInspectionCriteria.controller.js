@@ -1,4 +1,4 @@
-// LINT_TAG D10656B811E9A270E87AD4525DB7501D623530E2E920D36D4B7DFB1C73D364C3
+// LINT_TAG 376E9ADF1C7C1E77BEBB364FBC0C774B939AAAB9B31AA5B4D9D56E399E38F18E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1260,7 +1260,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         if (!rowData || rowData.length == 0) {
             deferred.resolve([]);
-            return deferred;
+            return deferred.promise;
         }
 
         //rowData = angular.copy(rowData);

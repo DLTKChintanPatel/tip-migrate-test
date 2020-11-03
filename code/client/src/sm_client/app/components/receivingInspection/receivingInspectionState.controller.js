@@ -1,4 +1,4 @@
-// LINT_TAG 880168796995EB4974D4C77610F9A9F0E3AC2070BE6B6D148802690EDAD60AF
+// LINT_TAG 91515897FF5F09C96A3D5E6805CD926D67B3C137AF70849ED250C243F0CEA847
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -583,11 +583,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.unlockRecord(this.domain.currentSelectedRI.risn);
                     // this.domain.actualCriteriaGridData = data.riCriteriaRecords;
                     // this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
-                    if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
-                        this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
-                    } else {
-                        this.$state.go('app.receivinginspection.receivinginspectioncriteria');
-                    }
+                    // if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
+                    //     this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
+                    // } else {
+                    this.$state.go('app.receivinginspection.receivinginspectioncriteria', {}, { 'reload': 'app.receivinginspection.receivinginspectioncriteria' });
+                    // }
                 });
             }
         });

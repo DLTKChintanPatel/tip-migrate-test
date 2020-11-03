@@ -1,4 +1,4 @@
-// LINT_TAG 89F1894792C5034126B5091BD1EE0E6CE6674DB84E61C83C9B8CC7868A62FA2B
+// LINT_TAG 2771A3F3E69A04578B5F3DC0BC8A3C7EDA18F01863CC1265732AB48FB74F7A67
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10933,7 +10933,15 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.currentSelectedBatch = {};
         this.setCurrentBatchSerialNumbers();
         this.domain.isNewBatch = false;
-        return this.getMinStepSn(groupManagementInfo).then(minStepSn => {
+        if (!this.waitingBatchInfo) {
+            this.waitingBatchInfo = [];
+        }
+        for (let [ item, promise1 ] of this.waitingBatchInfo) {
+            if (item == groupManagementInfo) {
+                return promise1;
+            }
+        }
+        let promise = this.getMinStepSn(groupManagementInfo).then(minStepSn => {
             if (minStepSn) {
                 let batchParams = {
                     "snsn":         minStepSn,
@@ -10989,9 +10997,13 @@ class ShopFloorExecutionController extends ComponentController {
                             this.recordIsViewOnly = this.recordIsViewOnly || this.domain.currentSelectedBatch.status == 'C';
                         }
                     }
+                    let index = this.waitingBatchInfo.findIndex(([ item, promise2 ]) => item == groupManagementInfo);
+                    this.waitingBatchInfo.splice(index, 1);
                 });
             }
         });
+        this.waitingBatchInfo.push([ groupManagementInfo, promise ]);
+        return promise;
     }
 
     doBatchValidation(groupManagementInfo) {
