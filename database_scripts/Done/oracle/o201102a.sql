@@ -28,17 +28,37 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-	INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
-	VALUES (956, 'APPROVED_BY', 'RI_INFO_GROUP', 'text', 'RI_RECORD.APPROVED_BY', 'F');
+      BEGIN
+        INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
+        VALUES (956, 'APPROVED_BY', 'RI_INFO_GROUP', 'text', 'RI_RECORD.APPROVED_BY', 'F');
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
+      
+      BEGIN
+        INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER , GROUPING_KEY , Q_OP_GROUP_NAME, MODAL_NAME )
+        VALUES ('RI', 956, 11, 'RI_INFO_GROUP', 'textfind', 'approvalFindForm');
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
-	INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER , GROUPING_KEY , Q_OP_GROUP_NAME )
-	VALUES ('RI', 956, 11, 'RI_INFO_GROUP', 'text');
-
-	INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
-	VALUES (957, 'DATE_APPROVED', 'RI_INFO_GROUP', 'date', 'RI_RECORD.DATE_APPROVED', 'F');
-
-	INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER , GROUPING_KEY , Q_OP_GROUP_NAME )
-	VALUES ('RI', 957, 73, 'RI_INFO_GROUP', 'date');
+      BEGIN
+        INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
+        VALUES (957, 'DATE_APPROVED', 'RI_INFO_GROUP', 'date', 'RI_RECORD.DATE_APPROVED', 'F');
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
+      
+      BEGIN
+        INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER , GROUPING_KEY , Q_OP_GROUP_NAME )
+        VALUES ('RI', 957, 73, 'RI_INFO_GROUP', 'date');
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
           -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

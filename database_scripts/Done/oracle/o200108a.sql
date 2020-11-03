@@ -32,26 +32,51 @@ BEGIN
 		SET VALUE_TYPE = ''text''
 		WHERE ID IN (32, 33, 34)';
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
 		  VALUES (''37'', ''TEXT_NOT_STARTS_WITH'', ''textfind'', ''col not like ''''snip%'''''', ''text'', ''T'')';
-		  
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
+
+      BEGIN
 		Execute Immediate
 		'INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
 		  VALUES (''38'', ''TEXT_NOT_CONTAIN'', ''textfind'', ''col not like ''''%snip%'''''', ''text'', ''T'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
 		  VALUES (''39'', ''TEXT_NOT_ENDS_WITH'', ''textfind'', ''col not like ''''%snip'''''', ''text'', ''T'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
 		  VALUES (''40'', ''TEXT_CONTAINED_IN_LIST'', ''textfind'', ''col in (snip)'', ''listtextfind'', ''T'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
+      BEGIN
 		-- add location code to CA Quickfind
 		Execute Immediate
 		'INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
 		VALUES (''CA'', 62, 15, ''textfind'', ''locationFindForm'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
 		-- Location Code
 		Execute Immediate

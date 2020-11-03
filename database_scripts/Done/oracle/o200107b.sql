@@ -26,29 +26,69 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (245,''GT'',41,238,''S'',NULL,''ASSET'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (342,''GT'',42,245,''F'',''frmGtInactiveToolsRpt'',''INACTIVE_ASSETS'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES(241, ''GT'', 43, 245, ''F'', ''frmGtOverdueToolsRpt'', ''OVERDUE_TOOLS'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (242,''GT'',34,239,''F'',''frmGtCalibHistRpt'',''CALIBRATION_HISTORY'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (280,''GT'',46,245,''F'',''frmGtCurrInUseRpt'',''ASSETS_CURRENTLY_IN_USE'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (459,''GT'',44,245,''F'',''frmReprintRpt'',''REPRINT_RECEIPTS'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (677,''GT'',36,239,''F'',''frmGtPmHistRpt'',''PM History'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
+      BEGIN
 		Execute Immediate
 		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (337,''GT'',45,245,''F'',''frmGtHistInUseRpt'',''ASSET_HISTORY'')';
+      EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+          NULL;
+      END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
