@@ -1,5 +1,5 @@
 
-// LINT_TAG 16234B56B6642AAB1DD8082A0654C3FBEECEF607DFAB95BA2F8145A5D56F040
+// LINT_TAG 73668473C3FCDBAB76EDE78FFC8A5DFE251CC1110B6D00D58A5E3651F88F5D49
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9357,6 +9357,10 @@ class DataService {
 
     getIpSkipLotList(params) {
         return this.doPut('ip/getIpSkipLotList', params);
+    }
+
+    ipCheckSkipLotRecord(params) {
+        return this.doPut('ip/ipCheckSkipLotRecord', params);
     }
 
     static factory($q, $http, restService) {

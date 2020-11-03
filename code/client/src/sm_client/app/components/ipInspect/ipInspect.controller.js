@@ -1,4 +1,4 @@
-// LINT_TAG F100465638209411A110C3B9175677A9C946947F6F1B8C4219075B851CC124B4
+// LINT_TAG B1B94557CBC90C9AA2D2E380B2DDD8A4BD1919EDB6596C13D5EDC82954C03154
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4921,6 +4921,26 @@ class IpInspectController extends ComponentController {
                 } else if (data.data.recordLock) {
                     this.updateLockStatus(data.data.recordLock.lockSn, false);
                 }
+            }
+        });
+    }
+
+    doSkipLot() {
+        this.ipSkipLotRecord = {};
+        let params = {
+            "partGroup":     this.domain.ipDto.ipRec.partGroup,
+            "partNumber":    this.domain.ipDto.ipRec.partNumber,
+            "partRevision":  this.domain.ipDto.ipRec.partRevision,
+            "operationCode": this.domain.ipDto.ipRec.operationCode,
+            "businessUnit":  this.userData.businessUnit
+        };
+        this.ipInspectService.ipCheckSkipLotRecord(params).then(data => {
+            if (data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.ipSkipLotRecord = data.ipSkipLotRecord;
+                angular.element('#ipSkipLotModal').modal('show');
             }
         });
     }
