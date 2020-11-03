@@ -1,4 +1,4 @@
-// LINT_TAG 60F1D9D8EF31A6C4C103315207616BE8DC375AA1C647A7BF1EE6CEFC43792ED7
+// LINT_TAG 3D918D9A8E463CDE373D1630B4711ADA518DC0BAD8EBC6CE567D5C3A86046932
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -952,6 +952,10 @@ public class InspectionService {
         if ( isNullorEmpty(reqRec.getIsKeyDataModified()) ) {
             reqRec.setIsKeyDataModified( "F" );
         }
+        if(!isNullorEmpty(ipType.getCountry())) {
+            reqRec.setCountry(ipType.getCountry());
+        }
+
         List<SerialDTO> serialList = req.getSerialList();
         SerialDTO firstTraceableObject = (serialList != null && !serialList.isEmpty()) ? serialList.get(0) : null;
 
