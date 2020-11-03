@@ -9992,3 +9992,6 @@ IP_SKIP_LOT_NOT_FOUND = Ip Skip Lot Record not found.
 SKIP_LOT_CONTROL_INFORMATION = Skip Lot Control Information
 BASED_ON_SKIPLOT_CRITERIA_INSPECTION_MAY_BE_SKIPPED = Based on Skip Lot Criteria Established for this Part Number, Part Revision and Operation Sequence Combination, Inspection for This Lot may be Skipped
 CURRENT_NUMBER_OF_LOTS_SKIPPED = Current Number of Lots Skipped
+NUMBER_OF_LOTS_TO_SKIP = Number of Lots to Skip
+LAST_SN_SKIPPED = Last SN Skipped
+DELETE_SELECTED_SKIP_LOT_RECORD = Delete selected Skip Lot record?
