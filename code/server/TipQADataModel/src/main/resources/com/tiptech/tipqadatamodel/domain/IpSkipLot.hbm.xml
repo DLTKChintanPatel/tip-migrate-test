@@ -29,12 +29,12 @@
       <comment>part Group: A user-defined grouping for multiple part numbers to facilitate inspection planning and/or reporting.</comment>
   </column>
 </property>
-<property name="lotsSkipped" type="java.lang.Long">
+<property name="lotsSkipped" type="long">
   <column name="LOTS_SKIPPED" precision="10" scale="0">
       <comment>Lots Skipped: Number of lots to be skipped.</comment>
   </column>
 </property>
-<property name="currentSkipped" type="java.lang.Long">
+<property name="currentSkipped" type="long">
   <column name="CURRENT_SKIPPED" precision="10" scale="0">
       <comment>Current Skipped: Number of lots currently skipped.</comment>
   </column>
@@ -54,23 +54,23 @@
       <comment>Date Last Inspection: The date of the last inspection.</comment>
   </column>
 </property>
-<property name="overrideDays" type="java.lang.Long">
+<property name="overrideDays" type="long">
   <column name="OVERRIDE_DAYS" precision="10" scale="0">
       <comment>Override Number of Days: The number of days to override the skip lot inspection for a part number/supplier combination.NOTE: Force inspection if the last
           inspection data is greater than or equal to the override option is inactive.</comment>
   </column>
 </property>
-<property name="qualLotsReq" type="java.lang.Long">
+<property name="qualLotsReq" type="long">
   <column name="QUAL_LOTS_REQ" precision="10" scale="0">
       <comment>Qualifying Lots Requested: Good lots required before skipping becomes active.</comment>
   </column>
 </property>
-<property name="qualLotsCompl" type="java.lang.Long">
+<property name="qualLotsCompl" type="long">
   <column name="QUAL_LOTS_COMPL" precision="10" scale="0">
       <comment>Qualification Lots: Number of qualification period.</comment>
   </column>
 </property>
-<property name="qualDays" type="java.lang.Long">
+<property name="qualDays" type="long">
   <column name="QUAL_DAYS" precision="10" scale="0">
       <comment>Qualification Days.</comment>
   </column>

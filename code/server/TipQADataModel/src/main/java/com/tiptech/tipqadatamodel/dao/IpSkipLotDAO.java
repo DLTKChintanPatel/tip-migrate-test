@@ -1,4 +1,4 @@
-// LINT_TAG 8139E120446A25E1F1462B21AA4335BDA1E9E0C455A6D871460A6D1426DE6436
+// LINT_TAG C21D54DE789D214D3DC69024354056327B424102D9D93E5D02AD6C0ED33E1C4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSkipLot;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.IpSkipLotListRequestDTO;
 import org.hibernate.Session;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +16,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;;
 
 @Repository(value = "IpSkipLotDAO")
+@Transactional
 public class IpSkipLotDAO extends BaseDAO{
 
     public List<IpSkipLot> getIpSkipLotList(IpSkipLotListRequestDTO request, List<String> businessUnits) {
@@ -70,7 +72,8 @@ public class IpSkipLotDAO extends BaseDAO{
     }
 
     public IpSkipLot getIpSkipLotRecord(String partGroup, String partNumber, String operationCode, String partRevision,
-                                        String rStatus, String businessUnit) {
+                                        String rStatus, String businessUnit, boolean isForSkipping) {
+        Session session = sessionFactory.getCurrentSession();
         List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "rStatus", rStatus));
@@ -78,9 +81,15 @@ public class IpSkipLotDAO extends BaseDAO{
             conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partGroup", partGroup));
         } else {
             conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partNumber", partNumber));
-            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "operationCode", operationCode));
-            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partRevision", partRevision));
+
+            if (!isForSkipping || !(isNullorEmpty(operationCode) || "N/A".equals(operationCode))) {
+                conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "operationCode", operationCode));
+            }
+
+            if (!isForSkipping || !(isNullorEmpty(partRevision) || "N/A".equals(partRevision))) {
+                conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partRevision", partRevision));
+            }
         }
-        return querySingle(IpSkipLot.class, conditions);
+        return querySingle(session, IpSkipLot.class, conditions);
     }
 }

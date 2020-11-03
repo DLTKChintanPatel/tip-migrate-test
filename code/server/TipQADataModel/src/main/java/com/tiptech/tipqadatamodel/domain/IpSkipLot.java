@@ -1,4 +1,4 @@
-// LINT_TAG 1A528DB19E483D68797868C74B5BEB5D1679BE9F75D5243DCBE72D3148509229
+// LINT_TAG BEF4A9851F6C03D3E667FD65301C1DE52F7F12DE9FE7F70584AC2A29661586AB
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -14,8 +14,8 @@ public class IpSkipLot extends DomainBase {
   private String partRevision;
   private String operationCode;
   private String partGroup;
-  private Long lotsSkipped;
-  private Long currentSkipped;
+  private long lotsSkipped;
+  private long currentSkipped;
   @JsonSerialize(using= JsonDateDetailedSerializer.class)
   @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
   private Date lastSkipDate;
@@ -23,10 +23,10 @@ public class IpSkipLot extends DomainBase {
   @JsonSerialize(using= JsonDateDetailedSerializer.class)
   @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
   private Date lastInspection;
-  private Long overrideDays;
-  private Long qualLotsReq;
-  private Long qualLotsCompl;
-  private Long qualDays;
+  private long overrideDays;
+  private long qualLotsReq;
+  private long qualLotsCompl;
+  private long qualDays;
   private String rStatus;
   private String businessUnit;
   private long revision;
@@ -68,19 +68,19 @@ public class IpSkipLot extends DomainBase {
     this.partGroup = partGroup;
   }
 
-  public Long getLotsSkipped() {
+  public long getLotsSkipped() {
     return lotsSkipped;
   }
 
-  public void setLotsSkipped(Long lotsSkipped) {
+  public void setLotsSkipped(long lotsSkipped) {
     this.lotsSkipped = lotsSkipped;
   }
 
-  public Long getCurrentSkipped() {
+  public long getCurrentSkipped() {
     return currentSkipped;
   }
 
-  public void setCurrentSkipped(Long currentSkipped) {
+  public void setCurrentSkipped(long currentSkipped) {
     this.currentSkipped = currentSkipped;
   }
 
@@ -108,35 +108,35 @@ public class IpSkipLot extends DomainBase {
     this.lastInspection = lastInspection;
   }
 
-  public Long getOverrideDays() {
+  public long getOverrideDays() {
     return overrideDays;
   }
 
-  public void setOverrideDays(Long overrideDays) {
+  public void setOverrideDays(long overrideDays) {
     this.overrideDays = overrideDays;
   }
 
-  public Long getQualLotsReq() {
+  public long getQualLotsReq() {
     return qualLotsReq;
   }
 
-  public void setQualLotsReq(Long qualLotsReq) {
+  public void setQualLotsReq(long qualLotsReq) {
     this.qualLotsReq = qualLotsReq;
   }
 
-  public Long getQualLotsCompl() {
+  public long getQualLotsCompl() {
     return qualLotsCompl;
   }
 
-  public void setQualLotsCompl(Long qualLotsCompl) {
+  public void setQualLotsCompl(long qualLotsCompl) {
     this.qualLotsCompl = qualLotsCompl;
   }
 
-  public Long getQualDays() {
+  public long getQualDays() {
     return qualDays;
   }
 
-  public void setQualDays(Long qualDays) {
+  public void setQualDays(long qualDays) {
     this.qualDays = qualDays;
   }
 

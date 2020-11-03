@@ -1,4 +1,4 @@
-// LINT_TAG C119D8F9FEAA70851FCF89119439787E5AA53F3108DCDCCFA5A52F113026CA1F
+// LINT_TAG 1F19A382C7DA0F87093C59941DD8853FEE47E3EECB1158E65E33E27CA9D2790
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -146,6 +146,7 @@ import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSaveCritDTO;
+import com.tiptech.tipqaservices.dto.IpCheckSkipLotRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
@@ -6069,7 +6070,7 @@ public class InspectionService {
         IpSkipLot ipSkipLotRecord = request.getIpSkipLotRecord();
         IpSkipLot existingRecord = ipSkipLotDAO.getIpSkipLotRecord(ipSkipLotRecord.getPartGroup(),
                 ipSkipLotRecord.getPartNumber(), ipSkipLotRecord.getOperationCode(), ipSkipLotRecord.getPartRevision(),
-                "A", ipSkipLotRecord.getBusinessUnit());
+                "A", ipSkipLotRecord.getBusinessUnit(), false);
         if (request.isNewRecord()) {
             if (!isNull(existingRecord)) {
                 if (!isNullorEmpty(existingRecord.getPartGroup())) {
@@ -6092,7 +6093,45 @@ public class InspectionService {
         ipSkipLotDAO.saveOrUpdateIpSkipLot(request.getIpSkipLotRecord(), request.isNewRecord());
         response.setIpSkipLotRecord(ipSkipLotDAO.getIpSkipLotRecord(ipSkipLotRecord.getPartGroup(),
                 ipSkipLotRecord.getPartNumber(), ipSkipLotRecord.getOperationCode(), ipSkipLotRecord.getPartRevision(),
-                "A", ipSkipLotRecord.getBusinessUnit()));
+                "A", ipSkipLotRecord.getBusinessUnit(), false));
+        return response;
+    }
+
+    public IpSkipLotSaveUpdateRequestResponseDTO ipCheckSkipLotRecord(IpCheckSkipLotRecordRequestDTO request) {
+        IpSkipLotSaveUpdateRequestResponseDTO response = new IpSkipLotSaveUpdateRequestResponseDTO();
+        IpSkipLot ipSkipLotRecord = ipSkipLotDAO.getIpSkipLotRecord(request.getPartGroup(),
+                request.getPartNumber(), request.getOperationCode(), request.getPartRevision(),
+                "A", request.getBusinessUnit(), true);
+        if (isNull(ipSkipLotRecord)) {
+            return response;
+        } else {
+            if (!isNullorEmpty(ipSkipLotRecord.getPartGroup())) {
+                IpSkipLot newIpSkipLot = new IpSkipLot();
+                String [] excludeList = {"ipSkipLotPk"};
+                copyProperties(ipSkipLotRecord, newIpSkipLot, excludeList);
+                newIpSkipLot.setRevision(1);
+                newIpSkipLot.setWhoModified(userInfo.getLoginId());
+                newIpSkipLot.setDateModified(dateUtils.getCurrentDBDate());
+                ipSkipLotDAO.saveOrUpdateIpSkipLot(newIpSkipLot, true);
+                ipSkipLotRecord = ipSkipLotDAO.getIpSkipLotRecord(newIpSkipLot.getPartGroup(),
+                        newIpSkipLot.getPartNumber(), newIpSkipLot.getOperationCode(), newIpSkipLot.getPartRevision(),
+                        "A", newIpSkipLot.getBusinessUnit(), false);
+            }
+
+            if (ipSkipLotRecord.getQualLotsCompl().longValue() < ipSkipLotRecord.getQualLotsReq().longValue()) {
+                ipSkipLotRecord.setQualLotsCompl(ipSkipLotRecord.getQualLotsCompl() + 1);
+                ipSkipLotRecord.setRevision(ipSkipLotRecord.getRevision() + 1);
+                ipSkipLotRecord.setWhoModified(userInfo.getLoginId());
+                ipSkipLotRecord.setDateModified(dateUtils.getCurrentDBDate());
+                ipSkipLotDAO.saveOrUpdateIpSkipLot(ipSkipLotRecord, false);
+                return response;
+            }
+            if (ipSkipLotRecord.getLotsSkipped().equals(ipSkipLotRecord.getCurrentSkipped())) {
+                return response;
+            }
+
+            response.setIpSkipLotRecord(ipSkipLotRecord);
+        }
         return response;
     }
 }

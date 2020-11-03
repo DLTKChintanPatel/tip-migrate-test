@@ -1,4 +1,4 @@
-// LINT_TAG DC00650311B7CC5ADC1E66F302A3FDAAAC48C1DC7F49FFDEC2C05B29171964D
+// LINT_TAG 33A4D1128A27656278E91CE122A500710ADCE38700828217459F1ABA069992ED
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -48,6 +48,7 @@ import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
+import com.tiptech.tipqaservices.dto.IpCheckSkipLotRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
@@ -1228,6 +1229,22 @@ public class IPInspectionController {
         try {
             if (request != null && request.validate()) {
                 response = inspectionService.saveOrUpdateIpSkipLot(request);
+            }
+        } catch (Throwable th) {
+            System.out.println(request.toString());
+            logger.error("Exception Occured : " + th.getMessage(), th);
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ip/ipCheckSkipLotRecord", method = RequestMethod.PUT)
+    public IpSkipLotSaveUpdateRequestResponseDTO ipCheckSkipLotRecord(@RequestBody IpCheckSkipLotRecordRequestDTO request) {
+        IpSkipLotSaveUpdateRequestResponseDTO response = new IpSkipLotSaveUpdateRequestResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.ipCheckSkipLotRecord(request);
             }
         } catch (Throwable th) {
             System.out.println(request.toString());
