@@ -1,4 +1,4 @@
-// LINT_TAG CF2A5CF8E99B70A92A90FBABDC76D063667C271B0ACA0B2FA7A7FC2604E69A67
+// LINT_TAG 9AD9D02F922944B1A06637172BFA0230DB39D3E1325112AC6AF4C899DF961C61
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2144,6 +2144,7 @@ class ncDispositionController extends NonconformanceController {
                                 }
                                 this.loadPartNumberDetails(this.ncData.ncRecord).then(() => {
                                     this.domain.setNcData(this.ncData);
+                                    this.ncData.ncTypeObject = data.data.ncType;
                                     this.ncType = data.data.ncType;
                                     this.ncTypeExt = data.data.ncTypeExt;
                                     this.domain.setNcType(  this.ncType );
@@ -2284,6 +2285,7 @@ class ncDispositionController extends NonconformanceController {
                 this.onlySaveDispositionData().then(() => {
                     this.domain.setNcType( ncType );
                     this.domain.ncTypeObject = ncType;
+                    this.ncData.ncTypeObject = ncType;
                     this.ncData.serialMaster = [];
                     this.ncData.ncsn = this.ncRecord.ncsn;
                     this.ncData.ncNumber = this.ncRecord.ncnumber;
