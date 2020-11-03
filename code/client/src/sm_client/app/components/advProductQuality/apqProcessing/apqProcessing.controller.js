@@ -1,4 +1,4 @@
-// LINT_TAG 71B5C786970893BDBEBBAA346BAA0A00B6C404301053782D57A87E133136EE9
+// LINT_TAG BE96E61DC5AD93231E89FAAEFAA13ADCBBC6378ACE20DB99599B7CDFD75EC0CC
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -549,11 +549,11 @@ class ApqProcessingController extends AdvProductQualityController {
                 let valid = true;
                 let errorMessage = '';
                 if (this.isNotCompletedTaskPlanExist(apqTaskPlanList)) {
-                    errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS') + '\n';
+                    errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE') + '\n';
                     this.focusId = 'riskCompleted';
                 }
-                if (this.isNonHeaderTaskExist(apqTaskPlanList)) {
-                    errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE') + '\n';
+                if (!this.isNonHeaderTaskExist(apqTaskPlanList)) {
+                    errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS') + '\n';
                     this.focusId = 'riskCompleted';
                 }
                 if (!this.isNullOrEmpty(errorMessage)) {
