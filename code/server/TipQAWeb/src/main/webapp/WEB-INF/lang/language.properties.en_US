@@ -9987,3 +9987,4 @@ FIRST_CREATE_ADDRESS_BFR_CNT = Please first create an Address before adding a Co
 NC_DISP_TASK_PLAN_OVERWRITE = The provided disposition code has a different task plan template than the current one. Do you wish to overwrite the current task plan with the newer task plan template?
 OBTAIN = Obtain
 AVAILABLE_QUANTITY_LESS_THAN_QUANTITY_TO_ALLOCATE=The available quantity for the selected record is less than the Quantity to Allocate
+PASSWORD_CHANCE_UNSUCESSFUL_TRY_AGAIN=Password Change Unsucessful, would you like to try again?
