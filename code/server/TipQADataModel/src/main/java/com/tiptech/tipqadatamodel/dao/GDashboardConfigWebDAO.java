@@ -1,4 +1,4 @@
-// LINT_TAG FBB896B7AEB0A3E33299D5406C02FD85528CFE11861A3188CB1F76268732311A
+// LINT_TAG 2FDAA02502971082D4641B08456A842024ABDCD5E6618394BCE2779674A68971
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -410,7 +412,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         return gDashboardValueWebList;
     }
 
-    public DashboardResponseDTO getQueryWithNotificationTemplate(long dashboardConfigWebPk) {
+    public DashboardResponseDTO getQueryWithNotificationTemplate(long dashboardConfigWebPk) throws IOException, SQLException {
         DashboardResponseDTO dashboardResponseDTO = new DashboardResponseDTO();
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);

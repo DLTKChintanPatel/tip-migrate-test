@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.1000000000000039"/>
@@ -368,7 +369,7 @@
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="121" y="54" width="100" height="20" uuid="1b58451a-90a5-4f99-9a93-0de5589d2aa4"/>
+				<reportElement x="121" y="54" width="154" height="20" uuid="1b58451a-90a5-4f99-9a93-0de5589d2aa4"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -451,7 +452,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{wdsProject}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
 				<reportElement x="121" y="325" width="100" height="20" uuid="27ba93c1-b3dd-4689-a126-0886cb2db5b9"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
@@ -500,7 +501,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{inspOrigin}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="389" y="300" width="164" height="20" uuid="e9ebb961-65cb-461f-b760-280ddc652cc0"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
@@ -1020,7 +1021,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{salesOrderLineNumber}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
 				<reportElement x="121" y="3" width="100" height="20" uuid="101fef1f-5c7f-4578-9f96-a0e1c152582b"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>

@@ -1,4 +1,4 @@
-// LINT_TAG 1392C2905C81F8E9273CEA20168D29CF6E50E4207816B92F664A6FFD3C437EE6
+// LINT_TAG FF4668FA8819232A38B64CCB16BB64B1217F76C925B51B3472F031C04EFDB5D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -458,13 +458,13 @@ public class TrainingManagementService {
 
         TmSetup tmSetup = tmCodeMaintDAO.getTmSetupRecord(req.getBusinessUnit());
 
-        if(!isNullorEmpty(req.getTrainingMethod())) {
+        //if(!isNullorEmpty(req.getTrainingMethod())) {
             validation = ValidationType.fromString(tmSetup.getTrainingMethodValidate());
             resultPair = validationService.validateTrainingMethod(req.getTrainingMethod(), req.getBusinessUnit(), validation);
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
                 fails.add(new ValidationResponse("trainingMethod", validation.getText(), null));
             }
-        }
+        //}
 
         validation = ValidationType.fromString(tmSetup.getRoomSetupValidate());
         resultPair = validationService.validateRoomSetup(req.getRoomSetup(), req.getBusinessUnit(), validation);
@@ -472,13 +472,13 @@ public class TrainingManagementService {
             fails.add(new ValidationResponse("roomSetup", validation.getText(), null));
         }
 
-        if(!isNullorEmpty(req.getSurveyFollowUpFrequency())) {
+        //if(!isNullorEmpty(req.getSurveyFollowUpFrequency())) {
             validation = ValidationType.fromString(tmSetup.getSurveyFreqValidate());
             resultPair = validationService.validateSurveyFreq(req.getSurveyFollowUpFrequency(), req.getBusinessUnit(), validation);
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
                 fails.add(new ValidationResponse("surveyFreq", validation.getText(), null));
             }
-        }
+        //}
 
         if(!fails.isEmpty()) {
             validMessage = new ObjectMapper().writeValueAsString(fails);

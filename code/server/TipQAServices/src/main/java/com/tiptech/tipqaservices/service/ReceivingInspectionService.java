@@ -1817,7 +1817,7 @@ public class ReceivingInspectionService {
     }
 
     private void applySkipLotTemplateUpdatesIntoRiMaster(Session session, RiMaster riMaster, String partGroup, String businessUnit, boolean isFromInterface) throws Exception {
-        if(!StringHelper.isNullorEmpty(partGroup) && "T".equals(riMaster.getAllowSkipLotTmpl())) {
+        if(!isNullorEmpty(partGroup) && "T".equals(riMaster.getAllowSkipLotTmpl())) {
             RiSkipLotTmpl template = null;
             if(session == null) {
                 template = riSkipLotTmplDAO.getRiSkipLotTmpl(businessUnit, partGroup);
@@ -8459,8 +8459,8 @@ public class ReceivingInspectionService {
                                                  Map<String, String> notAutomatedReceivers, GBusinessUnit gBusinessUnit, boolean isFromInterface) throws Throwable {
         List<String> buList = getBusinessUnitList(gBusinessUnit);
         boolean newRiMaster = false;
-        if(riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster == null && !StringHelper.isNullorEmpty(riRecord.getPartGroup())) {
-            if(!StringHelper.isNullorEmpty(riRecord.getPartGroup())) {
+        if(riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster == null && !isNullorEmpty(riRecord.getPartGroup())) {
+            if(!isNullorEmpty(riRecord.getPartGroup())) {
                 RiSkipLotTmpl template = riSkipLotTmplDAO.getRiSkipLotTmpl(riRecord.getBusinessUnit(), riRecord.getPartGroup());
                 //Create RI Master record from template if it does not exist
                 if(template != null) {
@@ -8486,7 +8486,7 @@ public class ReceivingInspectionService {
             }
         }
         if (riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster != null && "T".equals(riMaster.getUseAsSkipLot()) && riMaster.getQualLotsReq() != null && riMaster.getQualLotsReq() > -1) {
-            if(!newRiMaster && !StringHelper.isNullorEmpty(riRecord.getPartGroup()) && "T".equals(riMaster.getAllowSkipLotTmpl())) {
+            if(!newRiMaster && !isNullorEmpty(riRecord.getPartGroup()) && "T".equals(riMaster.getAllowSkipLotTmpl())) {
                 applySkipLotTemplateUpdatesIntoRiMaster(null, riMaster, riRecord.getPartGroup(), riRecord.getBusinessUnit(), isFromInterface);
             }
             Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
@@ -8670,9 +8670,13 @@ public class ReceivingInspectionService {
         boolean shouldProcessAutomation = false;
         if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
             if(supplierCertified || !partNonCertified) {
-                if("T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified) {
+                if("T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified ) {
                     //Do not automate
-                    return false;
+                    if(!partNonCertified) {
+                        shouldProcessAutomation = true;
+                    } else {
+                        return false;
+                    }
                 } else if("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())){
                     //vaidate RI_PARAMETER
                     //requirement AG-40186-0015.14 - AG-40186-0015.23
@@ -8753,9 +8757,11 @@ public class ReceivingInspectionService {
         riRecord.setDateCompleted(now);
         riRecord.setDateInsp(now);
         riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-        riRecord.setApprovedBy("system");
-        riRecord.setRiApproved("T");
-        riRecord.setDateApproved(now);
+        if("T".equals(riSetup.getReqApprPriorComplete())) {
+            riRecord.setApprovedBy("system");
+            riRecord.setRiApproved("T");
+            riRecord.setDateApproved(now);
+        }
         receivingDAO.saveRiRecord(session, riRecord);
         this.peformOpearionsToSkipRI(riRecord, riRecord.getBusinessUnit(), oldRiRecord);
         return true;

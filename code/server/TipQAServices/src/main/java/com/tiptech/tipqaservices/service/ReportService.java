@@ -1,4 +1,4 @@
-// LINT_TAG 7FBC446EB4BC91859663B1765E1D7937FC122BCAF9DC8D9340EFCA7B0EC11597
+// LINT_TAG FC2A3C61F619EAB6C32E4C83EC22CA3283420A05F91B89D732444C1C07ECD626
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -293,7 +293,12 @@ public class ReportService {
                         fieldValueObject = dateFormat.format(fieldValueObject);
                     }
                     if (fieldValueObject != null) {
-                        objectToFill.add(new LabelValuePairDTO(identMap.get(fkey), fieldValueObject.toString()));
+                        if (fieldValueObject instanceof BigDecimal) {
+                            fieldValueObject = ((BigDecimal) fieldValueObject).stripTrailingZeros();
+                        }
+                        if(!field.getName().equals("caSummary") && !fieldValueObject.toString().isEmpty() && identMap.get(fkey) != null) {
+                            objectToFill.add(new LabelValuePairDTO(identMap.get(fkey), fieldValueObject.toString()));
+                        }
                     }
                     field.setAccessible(false);
                 }
@@ -315,7 +320,12 @@ public class ReportService {
                     fieldValueObject = dateFormat.format(fieldValueObject);
                 }
                 if (fieldValueObject != null) {
-                   objectToFill.add(new LabelValuePairDTO(lablesToPrint.get(key), fieldValueObject.toString()));
+                    if (fieldValueObject instanceof BigDecimal) {
+                        fieldValueObject = ((BigDecimal) fieldValueObject).stripTrailingZeros();
+                    }
+                    if(!key.equals("identification.caSummary") && !fieldValueObject.toString().isEmpty() && lablesToPrint.get(key) != null) {
+                        objectToFill.add(new LabelValuePairDTO(lablesToPrint.get(key), fieldValueObject.toString()));
+                    }
                 }
                 field.setAccessible(false);
             }

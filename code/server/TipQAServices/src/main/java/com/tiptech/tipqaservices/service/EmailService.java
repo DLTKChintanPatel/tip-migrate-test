@@ -1,4 +1,4 @@
-// LINT_TAG 40F0DA2C55DE2B0D77AF0A4AC3DCE2EA9280588B11669435586641894F2FAB5B
+// LINT_TAG E28B62EA61638213F3E70839D1982B3CD1997838340F3DDCE98320508D097930
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,19 +248,19 @@ public class EmailService {
         
         if (canSendPrimaryEmail || canSendCCEmail) {
             //  Don't send emails to ourselves, we already know we processed the record
-            if (!whoResp.equals(loginId) || "SPC".equalsIgnoreCase(module)) {   //NOPMD
+            if (!whoResp.equals(loginId) && !"SPC".equalsIgnoreCase(module) && loginRecord != null && loginRecord.getEmail() != null) {   //NOPMD
                 writeEmailRecord(session, whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn,
-                        mtsn, canActivateParallelEmails, "", null, false, null, null,
+                        mtsn, canActivateParallelEmails, "", loginRecord.getEmail(), false, null, null,
                         "", false);
             }
         }
         
-        if(!extraRecipients.isEmpty()) {
+        if(!extraRecipients.isEmpty() && loginRecord != null && loginRecord.getEmail() != null) {
             String subscriptionMessage = this.generateSubscriptionEmailText(module, docSn, docSummary, previousStatus, status, loginId, whoByFormattedName, whoByEmail, whoResp, whoRespFormattedName, whoRespEmail, businessUnit, memoText, notificationType);
             for(String recipient : extraRecipients) {
                 if(!StringHelper.isNullorEmpty(subscriptionMessage)) {
                     writeEmailRecord(session, recipient, "U", module, subscriptionMessage, recipient, "", businessUnit, "", docSn,
-                            mtsn, true, "", null, false, null, null,
+                            mtsn, true, "", loginRecord.getEmail(), false, null, null,
                             "", false);
                 }
             } 

@@ -2932,9 +2932,9 @@ public class ComplaintHandlingService {
                                     agingMemo, userInfo.getLoginId(), fetched.getBusinessUnit());
         }
 
-        if (!"CLS".equals(fetched.getChStatus()) /*&& !previousResp.equals(fetched.getChWhoResp())*/) {
+        /*if (!"CLS".equals(fetched.getChStatus()) /*&& !previousResp.equals(fetched.getChWhoResp())*) {
             this.createChEmail(fetched, previousStatus, subscriptionNotificationType);
-        }
+        }*/
         return fetched;
     }
     
@@ -3046,7 +3046,7 @@ public class ComplaintHandlingService {
                         if(isParallelEmailAllowed(chTypeObj)) {
                             String template = chTypeObj.getChTypeExt().getNotiTempltReassigned();
                             notificationTemplateService.writeEmailRecordForCh(chRecord, template, "", false,
-                                    chAppr.getPresp(), businessUnitDAO.getAcIds(chAppr.getPresp()), "", true);
+                                    chAppr.getPresp(), businessUnitDAO.getAcIds(chAppr.getPresp()), "", true, true);
                         }
                     }
                 }
@@ -3117,7 +3117,7 @@ public class ComplaintHandlingService {
         ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();
         if(chTypeExtObj != null && !isNullorEmpty(chTypeExtObj.getNotiTempltReassigned())) {
             notificationTemplateService.writeEmailRecordForCh(chRecord, chTypeExtObj.getNotiTempltReassigned(),
-                    comments,true, false, ccLoginId);
+                    comments,false, false, ccLoginId, false);
         }
 
 //        notificationTemplateService.writeEmailRecordForCh(chRecord, "", );
@@ -3648,11 +3648,15 @@ public class ComplaintHandlingService {
         ChIdentification chRecord = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
         List<String> businessUnitList = businessUnitService.getChildBusinessUnits(req.getBusinessUnit());
         ChType chTypeObj = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
-        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getNewChWhoResp(),
-                req.getReassignComntText(), req.getCcLoginId());
+        /*reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getNewChWhoResp(),
+                req.getReassignComntText(), req.getCcLoginId());*/
         updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
         
         ChIdentification chRecordResp = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
+        if(req.getNewChWhoResp() != null && req.getNewChWhoResp().length() > 0) {
+            chRecordResp.setChWhoResp(req.getNewChWhoResp());
+            chRecord.setChWhoResp(req.getNewChWhoResp());
+        }
         response.setChRecord(chRecordResp);
         
         ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();
@@ -3667,7 +3671,7 @@ public class ComplaintHandlingService {
         }
         if("T".equals(chTypeExtObj.getUseEmailForCh())) {
             notificationTemplateService.writeEmailRecordForCh(chRecord, chTypeExtObj.getNotiTempltReassigned(),
-                    req.getReassignComntText(),false, false, req.getCcLoginId());
+                    req.getReassignComntText(),false, false, req.getCcLoginId(), false);
         }
         
         return response;

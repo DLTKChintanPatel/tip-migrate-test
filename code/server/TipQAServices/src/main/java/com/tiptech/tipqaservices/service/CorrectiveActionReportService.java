@@ -1,4 +1,4 @@
-// LINT_TAG D0450A6380940CE8A996B39D198EA6F14A5C4B3C5FCB5C90EE9AEFDCDA0716F8
+// LINT_TAG 7235BAB92375C81A1F55BA19CAC82E3F6BE61F0014064ED8B14302006B8D44CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -660,6 +660,17 @@ public class CorrectiveActionReportService {
         if ("T".equals(reportType.getShowBlankWa()) && (isNull(approvalRows) || approvalRows.size() == 0)) {
             CaAppr showBlankAppr = new CaAppr();
             approvalRows.add(showBlankAppr);
+        }
+        for( CaAppr appr: approvalRows) {
+            if(appr.getApprRejectReason() == null) {
+                appr.setApprRejectReason("");
+            }
+            if(appr.getApprRejectCommentMtsn() == null) {
+                appr.setApprRejectCommentMtsn(0L);
+            }
+            if(appr.getLinkedApprGroup() == null) {
+                appr.setLinkedApprGroup("");
+            }
         }
         JRBeanCollectionDataSource caApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
         List<String> caApprovalAttachments = approvalData.getSectContent1().getAttachmentNames();

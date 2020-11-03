@@ -1,4 +1,4 @@
-// LINT_TAG 865F457D88D1125D065B1E40691A1470C73171B9B86BD42BC2A5F949B945F8D9
+// LINT_TAG 72C9682C0E947F989DED1CBE0FB2A093B8A154C5F6C75A4491910963FC1771B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +6,15 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -42,35 +43,48 @@ public class GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getNcCounts(Session session, List<String> whoResp) {
-        return getNcCounts(session, whoResp, null, false);
+    public Map<String,Map<String,Integer>> getNcCounts(Session session, List<String> whoResp, List<String> ncTypes) {
+        return getNcCounts(session, whoResp, null, ncTypes, false);
     }
 
-    public Map<String,Map<String,Integer>> getNcCounts(Session session, List<String> whoResp, String businessUnit, boolean isApprovalGroup) {
+    public Map<String,Map<String,Integer>> getNcCounts(Session session, List<String> approvers, String businessUnit, List<String> ncTypes, boolean isApprovalGroup) {
         
         StringBuilder sql = new StringBuilder(1024);
-        
-        sql.append("SELECT BUSINESS_UNIT, NC_WHO_RESP, COUNT(1) AS TOTCNT \n");
-        sql.append("FROM NONCONFORM \n");
-        sql.append("WHERE NC_WHO_RESP IN ( :logs ) \n");
-        if(!isApprovalGroup) {
-            sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = NC_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
-        } else {
-            sql.append("AND BUSINESS_UNIT = (:bu) \n");
+
+        sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM NONCONFORM N \n");
+        sql.append("INNER JOIN NC_APPR APPR ON APPR.NCSN = N.NCSN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
+        sql.append("WHERE APPR.PRESP IN ( :approvers ) \n");
+
+        if (ncTypes != null) {
+            sql.append("AND N.NC_TYPE IN ( :typeList ) \n");
         }
-        sql.append("AND (NC_STATUS <> 'VD') \n");
-        sql.append("AND (NC_STATUS <> 'CLS') \n");
-        sql.append("GROUP BY BUSINESS_UNIT, NC_WHO_RESP ");
+        sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
+
+        if(!isApprovalGroup) {
+            sql.append("AND (N.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID IN ( :approvers ) AND ALLOW_BU_ACCESS = 'T') ) \n");
+        } else {
+            sql.append("AND N.BUSINESS_UNIT = (:bu) \n");
+        }
+
+        sql.append("AND N.NC_STATUS = 'WA' \n");
+        sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM NC_APPR APPR2 WHERE APPR2.NCSN = APPR.NCSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+        sql.append("GROUP BY N.BUSINESS_UNIT, APPR.PRESP ");
         
         LOGGER.debug("getNcCounts: " + sql.toString());
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("logs", whoResp);
+        query.setParameterList("approvers", approvers);
         if(isApprovalGroup) {
             query.setParameter("bu", businessUnit);
         }
+        if (ncTypes != null) {
+            query.setParameterList("typeList", ncTypes);
+        }
         List<Object[]> queryResult = query.list();
+
         Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+
         return result;
     }
 
@@ -108,30 +122,41 @@ public class GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getCaCounts(Session session, List<String> whoResp) {
-        return  getCaCounts(session, whoResp, null,false);
+    public Map<String,Map<String,Integer>> getCaCounts(Session session, List<String> whoResp, List<String> caTypesToView) {
+        return  getCaCounts(session, whoResp, null, caTypesToView, false);
     }
 
-    public Map<String,Map<String,Integer>> getCaCounts(Session session, List<String> whoResp, String businessUnit, boolean isApprovalGroup) {
+    public Map<String,Map<String,Integer>> getCaCounts(Session session, List<String> approvers, String businessUnit, List<String> caTypes, boolean isApprovalGroup) {
         
         StringBuilder sql = new StringBuilder(1024);
-        
-        sql.append("SELECT BUSINESS_UNIT, CA_WHO_RESP, COUNT(1) AS TOTCNT \n");
-        sql.append("FROM CORRECT \n");
-        sql.append("WHERE CA_WHO_RESP IN ( :logs ) \n");
-        if(!isApprovalGroup) {
-            sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CA_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
-        } else {
-            sql.append("AND BUSINESS_UNIT = (:bu) \n");
+
+        sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM CORRECT N \n");
+        sql.append("INNER JOIN CA_APPR APPR ON APPR.CASN = N.CASN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
+        sql.append("WHERE APPR.PRESP IN ( :approvers ) \n");
+
+        if (caTypes != null) {
+            sql.append("AND N.CA_TYPE IN ( :typeList ) \n");
         }
-        sql.append("AND (CA_STATUS <> 'VD') \n");
-        sql.append("AND (CA_STATUS <> 'CLS') \n");
-        sql.append("GROUP BY BUSINESS_UNIT, CA_WHO_RESP ");
+        sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
+
+        if(!isApprovalGroup) {
+            sql.append("AND (N.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID IN ( :approvers ) AND ALLOW_BU_ACCESS = 'T') ) \n");
+        } else {
+            sql.append("AND N.BUSINESS_UNIT = (:bu) \n");
+        }
+
+        sql.append("AND N.CA_STATUS = 'WA' \n");
+        sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM CA_APPR APPR2 WHERE APPR2.CASN = APPR.CASN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+        sql.append("GROUP BY N.BUSINESS_UNIT, APPR.PRESP ");
         
         LOGGER.debug("getCaCounts: " + sql.toString());
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("logs", whoResp);
+        query.setParameterList("approvers", approvers);
+        if (caTypes != null) {
+            query.setParameterList("typeList", caTypes);
+        }
         if(isApprovalGroup) {
             query.setParameter("bu", businessUnit);
         }
@@ -175,32 +200,43 @@ public class GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getChCounts(Session session, List<String> whoResp) {
-        return getChCounts(session, whoResp, null, false);
+    public Map<String,Map<String,Integer>> getChCounts(Session session, List<String> whoResp, List<String> chTypes) {
+        return getChCounts(session, whoResp, null, chTypes, false);
     }
 
-    public Map<String,Map<String,Integer>> getChCounts(Session session, List<String> whoResp, String businessUnit, boolean isApprovalGroup) {
+    public Map<String,Map<String,Integer>> getChCounts(Session session, List<String> approvers, String businessUnit, List<String> chTypes, boolean isApprovalGroup) {
         
         StringBuilder sql = new StringBuilder(1024);
         
-        sql.append("SELECT BUSINESS_UNIT, CH_WHO_RESP, COUNT(1) AS TOTCNT \n");
-        sql.append("FROM CH_IDENTIFICATION \n");
-        sql.append("WHERE CH_WHO_RESP IN ( :logs ) \n");
-        if(!isApprovalGroup) {
-            sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CH_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
-        } else {
-            sql.append("AND (BUSINESS_UNIT = (:bu)) \n");
+        sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM CH_IDENTIFICATION N \n");
+        sql.append("INNER JOIN CH_APPR APPR ON APPR.CHSN = N.CHSN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
+        sql.append("WHERE APPR.PRESP IN ( :approvers ) \n");
+
+        if (chTypes != null) {
+            sql.append("AND N.CH_TYPE IN ( :typeList ) \n");
         }
-        sql.append("AND (CH_STATUS <> 'VD') \n");
-        sql.append("AND (CH_STATUS <> 'CLS') \n");
-        sql.append("GROUP BY BUSINESS_UNIT, CH_WHO_RESP ");
-        
+        sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
+
+        if(!isApprovalGroup) {
+            sql.append("AND (N.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID IN ( :approvers ) AND ALLOW_BU_ACCESS = 'T') ) \n");
+        } else {
+            sql.append("AND N.BUSINESS_UNIT = (:bu) \n");
+        }
+
+        sql.append("AND N.CH_STATUS = 'WA' \n");
+        sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM CH_APPR APPR2 WHERE APPR2.CHSN = APPR.CHSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+        sql.append("GROUP BY N.BUSINESS_UNIT, APPR.PRESP ");
+
         LOGGER.debug("getChCounts: " + sql.toString());
-        
+
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("logs", whoResp);
+        query.setParameterList("approvers", approvers);
         if(isApprovalGroup) {
             query.setParameter("bu", businessUnit);
+        }
+        if (chTypes != null) {
+            query.setParameterList("typeList", chTypes);
         }
         List<Object[]> queryResult = query.list();
         Map<String,Map<String,Integer>> result = objListToMap(queryResult);
@@ -239,31 +275,42 @@ public class GDashboardDAO {
         return result;
     }
 
-    public Map<String,Map<String,Integer>> getDmCounts(Session session, List<String> whoResp) {
-        return getDmCounts(session, whoResp, null, false);
+    public Map<String,Map<String,Integer>> getDmCounts(Session session, List<String> whoResp, List<String> dmTypes) {
+        return getDmCounts(session, whoResp, null, dmTypes, false);
     }
 
-    public Map<String,Map<String,Integer>> getDmCounts(Session session, List<String> whoResp, String businessUnit, boolean isApprovalGroup) {
+    public Map<String,Map<String,Integer>> getDmCounts(Session session, List<String> approvers, String businessUnit, List<String> dmTypes, boolean isApprovalGroup) {
         
         StringBuilder sql = new StringBuilder(1024);
-        
-        sql.append("SELECT BUSINESS_UNIT, WHO_RESP, COUNT(1) AS TOTCNT \n");
-        sql.append("FROM DM_DOCUMENT \n");
-        sql.append("WHERE WHO_RESP IN ( :logs ) \n");
-        if(!isApprovalGroup) {
-            sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
-        } else {
-            sql.append("AND (BUSINESS_UNIT = (:bu) ) \n");
+
+        sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM DM_DOCUMENT N \n");
+        sql.append("INNER JOIN DM_APPR APPR ON APPR.DMSN = N.DMSN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT AND APPR.DOC_REV = N.DOC_REV \n");
+        sql.append("WHERE APPR.PRESP IN ( :approvers ) \n");
+
+        if (dmTypes != null) {
+            sql.append("AND N.DM_TYPE_CODE IN ( :typeList ) \n");
         }
-        sql.append("AND (DM_STATUS IN ('WE', 'WA', 'WR') ) \n");
-        sql.append("GROUP BY BUSINESS_UNIT, WHO_RESP ");
+        sql.append("AND (APPR.APPROVED_BY IS NULL OR APPR.APPROVED_BY = '') \n");
+
+        if(!isApprovalGroup) {
+            sql.append("AND (N.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID IN ( :approvers ) AND ALLOW_BU_ACCESS = 'T') ) \n");
+        } else {
+            sql.append("AND N.BUSINESS_UNIT = (:bu) \n");
+        }
+
+        sql.append("AND N.DM_STATUS = 'WA' \n");
+        sql.append("GROUP BY N.BUSINESS_UNIT, APPR.PRESP ");
         
         LOGGER.debug("getDmCounts: " + sql.toString());
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("logs", whoResp);
+        query.setParameterList("approvers", approvers);
         if(isApprovalGroup) {
             query.setParameter("bu", businessUnit);
+        }
+        if (dmTypes != null) {
+            query.setParameterList("typeList", dmTypes);
         }
         List<Object[]> queryResult = query.list();
         Map<String,Map<String,Integer>> result = objListToMap(queryResult);

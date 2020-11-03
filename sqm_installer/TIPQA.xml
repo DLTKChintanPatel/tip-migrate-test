@@ -211,14 +211,14 @@
                 </shortcut>
                 <shortcut>
                     <comment></comment>
-                    <exec>${installdir}/SQLViewUtilty.jar</exec>
+                    <exec>${installdir}/SQLViewUtility.jar</exec>
                     <icon></icon>
-                    <name>SQLViewUtilty</name>
+                    <name>SQLViewUtility</name>
                     <path>${installdir}</path>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <windowsExec>${installdir}/SQLViewUtilty.jar</windowsExec>
+                    <windowsExec>${installdir}/SQLViewUtility.jar</windowsExec>
                     <windowsExecArgs></windowsExecArgs>
                     <windowsIcon></windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
@@ -301,7 +301,7 @@
                             <origin>sm_installation_root/DB-Updater.jar</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/SQLViewUtilty.jar</origin>
+                            <origin>sm_installation_root/SQLViewUtility.jar</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/CleanDB-Tool.jar</origin>
@@ -328,13 +328,13 @@
                     </actionList>
                 </folder>
                 <folder>
-                    <destination>${installdir}/sqlviewutilty/</destination>
-                    <name>sqlviewutilty</name>
+                    <destination>${installdir}/sqlviewutility/</destination>
+                    <name>sqlviewutility</name>
                     <platforms>all</platforms>
                     <actionList>
                         <setWindowsACL>
                             <action>allow</action>
-                            <files>${installdir}/*;${installdir}/sqlviewutilty/*</files>
+                            <files>${installdir}/*;${installdir}/sqlviewutility/*</files>
                             <permissions>file_read_data file_write_data file_execute</permissions>
                         </setWindowsACL>
                         <changePermissions files="${installdir}/sqlviewutilty/*" permissions="0777"/>
