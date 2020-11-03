@@ -1260,7 +1260,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         if (!rowData || rowData.length == 0) {
             deferred.resolve([]);
-            return deferred;
+            return deferred.promise;
         }
 
         //rowData = angular.copy(rowData);

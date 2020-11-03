@@ -583,11 +583,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.unlockRecord(this.domain.currentSelectedRI.risn);
                     // this.domain.actualCriteriaGridData = data.riCriteriaRecords;
                     // this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
-                    if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
-                        this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
-                    } else {
-                        this.$state.go('app.receivinginspection.receivinginspectioncriteria');
-                    }
+                    // if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
+                    //     this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
+                    // } else {
+                    this.$state.go('app.receivinginspection.receivinginspectioncriteria', {}, { 'reload': 'app.receivinginspection.receivinginspectioncriteria' });
+                    // }
                 });
             }
         });
