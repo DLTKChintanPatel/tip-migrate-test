@@ -1,4 +1,4 @@
-// LINT_TAG 18EE402B60106B20EAD87667EB771AD5430B019368284F0BC465C17852E55698
+// LINT_TAG A97E3097485D95C05308E0C7BC30DBB64D44D7B53BB059B2C5F7EA697706D81B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -592,7 +592,13 @@ public class ReceivingInspectionService {
         RiNumResult nr;
         long sampSize = 0;
         if(riResult.getSampleSize() != null) {
-            sampSize = riResult.getSampleSize().longValue();
+            if (!"1".equals(dto.getPreloadQtyType())) {
+                BigDecimal sampleSize = riResult.getSampleSize();
+                sampleSize.setScale(0, RoundingMode.CEILING);
+                sampSize = sampleSize.longValue();
+            } else {
+                sampSize = riResult.getSampleSize().longValue();
+            }
         }
         if(sampSize < 1) {
             sampSize = 1;
@@ -880,7 +886,7 @@ public class ReceivingInspectionService {
                 if(pq.equals(BigDecimal.valueOf(100))){
                     sampleSize = lotQty;
                 } else {
-                    sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
+                    sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100));
                 }
 
                 break;
@@ -897,7 +903,7 @@ public class ReceivingInspectionService {
                 switch(autoLevel.getPlanCode()) {
                     case "%":
                         pq = new BigDecimal(autoLevel.getPercentQty());
-                        sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
+                        sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100));
                         break;
                     case "F":
                         sampleSize = new BigDecimal(autoLevel.getPercentQty());

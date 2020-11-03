@@ -1,4 +1,4 @@
-// LINT_TAG DD890D2EF8B30D064A486CF8F653566AE618BC9369372F93889FC9544CA983B2
+// LINT_TAG D1E7862EC905E9851E42A79FBE6716DD88A41DD4E975A2DFC83327433EA81524
 package com.tiptech.tipqaservices.dto.helper;
 
 import com.tiptech.tipqadatamodel.domain.IpResult;
@@ -36,7 +36,7 @@ public class DTOHelper {
         ipResult.setResultMtsn(inspectionCriteriaDTO.getResultMtsn());
         ipResult.setRevision(inspectionCriteriaDTO.getRevision());
         ipResult.setRevisionDate(inspectionCriteriaDTO.getRevisionDate());
-        ipResult.setSampleSize(new BigDecimal(inspectionCriteriaDTO.getSampleSize()));
+        ipResult.setSampleSize(inspectionCriteriaDTO.getSampleSize());
         ipResult.setSkillLevel(inspectionCriteriaDTO.getSkillLevel());
         return ipResult;
     }

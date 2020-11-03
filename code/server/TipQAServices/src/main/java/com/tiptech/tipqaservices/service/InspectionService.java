@@ -1,4 +1,4 @@
-// LINT_TAG C119D8F9FEAA70851FCF89119439787E5AA53F3108DCDCCFA5A52F113026CA1F
+// LINT_TAG 3D918D9A8E463CDE373D1630B4711ADA518DC0BAD8EBC6CE567D5C3A86046932
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -952,6 +952,10 @@ public class InspectionService {
         if ( isNullorEmpty(reqRec.getIsKeyDataModified()) ) {
             reqRec.setIsKeyDataModified( "F" );
         }
+        if(!isNullorEmpty(ipType.getCountry())) {
+            reqRec.setCountry(ipType.getCountry());
+        }
+
         List<SerialDTO> serialList = req.getSerialList();
         SerialDTO firstTraceableObject = (serialList != null && !serialList.isEmpty()) ? serialList.get(0) : null;
 
@@ -1055,7 +1059,7 @@ public class InspectionService {
                         inspectionCriteriaDTO.setInspectionLevel("%");
                         inspectionCriteriaDTO.setPercentQty(100L);
                         BigDecimal sampleSize = ipRec.getLotQty();
-                        inspectionCriteriaDTO.setSampleSize(sampleSize .longValue());
+                        inspectionCriteriaDTO.setSampleSize(sampleSize);
                     }
                 }
             }
@@ -1472,7 +1476,7 @@ public class InspectionService {
              3)	If the w/o is non-serialized, then we load the criteria based on the “Preload Data Capture Grid” settings from the Criteria.    
              4)     IF the w/o is non-serialized, then when the criteria Preload Type is 1, do not populate the piece field. 
              */
-            long sampleSize = dto.getSampleSize() == 0 ? 1 : dto.getSampleSize();
+            long sampleSize = getSampleSizeRoundedValue(dto);
             List<String> serials = new ArrayList();
             if ( "T".equalsIgnoreCase( ipType.getRequireSerialMeasurements() )
                     && ( serialNos.length == 1
@@ -1708,7 +1712,7 @@ public class InspectionService {
                  3)	If the w/o is non-serialized, then we load the criteria based on the “Preload Data Capture Grid” settings from the Criteria.    
                  4)     IF the w/o is non-serialized, then when the criteria Preload Type is 1, do not populate the piece field. 
                  */
-                long sampleSize = dto.getSampleSize() == 0 ? 1 : dto.getSampleSize();
+                long sampleSize = getSampleSizeRoundedValue(dto);
                 List<String> serials = new ArrayList();
                 if ( "T".equalsIgnoreCase( ipType.getRequireSerialMeasurements() )
                         && ( inspectionListingRequestDTO.getSerials().length == 1
@@ -1744,7 +1748,7 @@ public class InspectionService {
          4) IF the w/o is non-serialized, then when the criteria Preload Type is 1, do not populate the piece field. 
          */
         long numRows = 1;
-        long sampleSize = ( ( inputInspectionCriteriaDTO.getSampleSize() == 0 ) ? 1 : inputInspectionCriteriaDTO.getSampleSize() );
+        long sampleSize =  getSampleSizeRoundedValue(inputInspectionCriteriaDTO);
         
         boolean fillSerialNumber = ( ( serialsList != null && serialsList.size() > 0 ) );
         String serialnum = "";
@@ -2157,7 +2161,7 @@ public class InspectionService {
             }
             if ( !measurementWasFound ) {
                 inspectionCriteriaDTO.setRowOrder( rowOrder++ );
-                long sampleSize = inspectionCriteriaDTO.getSampleSize() == 0 ? 1 : inspectionCriteriaDTO.getSampleSize();
+                long sampleSize = getSampleSizeRoundedValue(inspectionCriteriaDTO);
                 List<String> serials = new ArrayList();
                 if ( "T".equalsIgnoreCase( ipType.getRequireSerialMeasurements() )
                         && ( serialList.size() == 1
@@ -2606,7 +2610,7 @@ public class InspectionService {
         inspectionCriteriaDTO.setInspectionLevel(inspectLevel);
 
         BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
-        inspectionCriteriaDTO.setSampleSize(sampleSize .longValue() );
+        inspectionCriteriaDTO.setSampleSize(sampleSize);
         
 //        inspectionCriteriaDTO.setSampleSize( CalculationHelper.calculateSamplingValues( ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), lotQty.longValue() ).longValue() );
         inspectionCriteriaDTO.setInstructionsMTSN( ipCriteria.getInstMtsn() );
@@ -2654,7 +2658,7 @@ public class InspectionService {
 //            inspectionCriteriaDTO.set(inspectLevel);
             
             BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
-            inspectionCriteriaDTO.setSampleSize(sampleSize .longValue() );
+            inspectionCriteriaDTO.setSampleSize(sampleSize);
             
             inspectionCriteriaDTO.setInstructionsMTSN( ipCommCritIntfc.getInstMtsn() );
             inspectionCriteriaDTO.setResultMtsn( 0L );
@@ -2702,7 +2706,7 @@ public class InspectionService {
 //            inspectionCriteriaDTO.set(inspectLevel);
             
             BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
-            inspectionCriteriaDTO.setSampleSize(sampleSize .longValue() );
+            inspectionCriteriaDTO.setSampleSize(sampleSize);
             
 //            inspectionCriteriaDTO.setSampleSize( CalculationHelper.calculateSamplingValues( ipCriteriaIntfc.getPlanCode(), ipCriteriaIntfc.getPercentQty(), lotQty.longValue() ).longValue() );
             
@@ -3368,7 +3372,7 @@ public class InspectionService {
         dto.setCritType( ipResult.getCritType() );
         dto.setOriginatingBusinessUnit(ipResult.getOriginatingBusinessUnit());
         
-        dto.setSampleSize(sampleSize.longValue());
+        dto.setSampleSize(sampleSize);
         
         List<InspectionSaveCritDTO> list = generateRequiredMeasurementRows( dto, serials, ipRec.getIpsn() );
         response.setIpCrit( list );
@@ -3407,7 +3411,7 @@ public class InspectionService {
          3)	If the w/o is non-serialized, then we load the criteria based on the “Preload Data Capture Grid” settings from the Criteria.            
          4) IF the w/o is non-serialized, then when the criteria Preload Type is 1, do not populate the piece field. 
          */
-        long sampleSize = inspectionSaveCritDTO.getSampleSize() == 0 ? 1 : inspectionSaveCritDTO.getSampleSize();
+        long sampleSize = getSampleSizeRoundedValue(inspectionSaveCritDTO);
         List<String> serials = new ArrayList();
         if ( "T".equalsIgnoreCase( insertCommonCriteriaRequestDTO.getRequireSerialMeasurements() ) && ( insertCommonCriteriaRequestDTO.getSerialNumbers().size() == 1
                 || ( ( insertCommonCriteriaRequestDTO.getSerialNumbers().size() > 1 ) && ( insertCommonCriteriaRequestDTO.getLotQty().compareTo( BigDecimal.valueOf( sampleSize ) ) == 0 ) ) ) ) {
@@ -5114,7 +5118,7 @@ public class InspectionService {
         if(sampleSize.compareTo(BigDecimal.ZERO) < 0) {
             sampleSize = BigDecimal.ZERO;
         }
-        return sampleSize.setScale(0, RoundingMode.CEILING);
+        return sampleSize;
     }
     
     private String getCurrentLevel(Session session, String planCode, String busUnit, IpMaster ipMaster, IpSetup ipSetup) {
@@ -5660,7 +5664,7 @@ public class InspectionService {
                 BigDecimal sampleSize = this.getSampleSizeByCalulation(null, specificCriteriaData.getPlanCode(), currentLevel, inspectLevel, 
                         specificCriteriaData.getAql(), request.getBusinessUnit(), specificCriteriaData.getPercentQty(), 
                         specificCriteriaData.getMeasurementType(), ipRecord.getLotQty());
-                ipCriteriaData.setSampleSize(sampleSize.longValue());
+                ipCriteriaData.setSampleSize(sampleSize);
                 ipCriteriaData.setOriginatingBusinessUnit(request.getBusinessUnit());
                 ipCriteriaData.setCritType("S");
                 ipCriteriaData.setCritSN(critSn);
@@ -6049,4 +6053,11 @@ public class InspectionService {
         return warning;
     }
 
+    Long getSampleSizeRoundedValue(InspectionCriteriaDTO dto) {
+        BigDecimal sampleSize = dto.getSampleSize();
+        if (!"1".equals(dto.getPreloadQtyType())) {
+            sampleSize.setScale(0, RoundingMode.CEILING);
+        }
+        return sampleSize.longValue() == 0 ? 1 : sampleSize.longValue();
+    }
 }
