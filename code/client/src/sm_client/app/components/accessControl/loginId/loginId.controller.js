@@ -1,4 +1,4 @@
-// LINT_TAG BDF7E94D8A65103837B4239821C8BBCDFDF7CC521B58E45884DA0A4DBECF2D6A
+// LINT_TAG E624ACFA0E7ED998178F863AA1443406374974A3D23AE8600B98D7869CD4007C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -764,21 +764,34 @@ class LoginIdController extends ComponentController {
         let self = this;
         if (this.modifyPassword.password && this.modifyPassword.newpassword && this.modifyPassword.confirmpassword && this.modifyPassword.newpassword == this.modifyPassword.confirmpassword) {
             this.modifyPassword.chgPwNextLogin = this.modifyPassword.chgPwNextLogin == true ? 'T' : 'F';
-            this.dataService.changeOtherPassword(this.modifyPassword).then(result => {
-                let message = result.data.message;
-                console.log(message);
-                if (message == "SUCCESS") {
-                    angular.element('#modifyPassword').modal('hide');
-                    angular.element('#successUpdate').modal('show');
-                    this.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
-                } else {
-                    if (message) {
-                        self.error = self.vari[0][message];
+            if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
+                window.localStorage.setItem('moduleName', 'CHANGE_PASSWORD');
+                window.localStorage.setItem('loginId', modifyPassword.loginId);
+                window.localStorage.setItem('password', modifyPassword.password);
+                window.localStorage.setItem('newpassword', modifyPassword.newpassword);
+                window.localStorage.setItem('confirmpassword', modifyPassword.confirmpassword);
+                window.localStorage.setItem('chgPwNextLogin', modifyPassword.chgPwNextLogin);
+                window.localStorage.setItem('loginIdToChangePassword', modifyPassword.loginIdToChangePassword);
+                angular.element("#modifyPassword").modal("hide");
+                window.open("../saml/login", '_blank');
+                $('#newuserDetectMessage').modal('show');
+            } else {
+                this.dataService.changeOtherPassword(this.modifyPassword).then(result => {
+                    let message = result.data.message;
+                    console.log(message);
+                    if (message == "SUCCESS") {
+                        angular.element('#modifyPassword').modal('hide');
+                        angular.element('#successUpdate').modal('show');
+                        this.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
+                    } else {
+                        if (message) {
+                            self.error = self.vari[0][message];
+                        }
+                        //angular.element('#modifyPassword').modal('hide');
+                        angular.element('#pwChangeFailed').modal('show');
                     }
-                    //angular.element('#modifyPassword').modal('hide');
-                    angular.element('#pwChangeFailed').modal('show');
-                }
-            });
+                });
+            }
         } else {
             if (!this.modifyPassword.newpassword || !this.modifyPassword.confirmpassword || this.modifyPassword.newpassword != this.modifyPassword.confirmpassword) {
                 self.error = this.vari[0].PASSWORDS_DO_NOT_MATCH;
