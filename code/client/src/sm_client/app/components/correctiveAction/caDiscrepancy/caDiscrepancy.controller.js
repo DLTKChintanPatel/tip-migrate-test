@@ -1,4 +1,4 @@
-// LINT_TAG 846B34ADE777284A3BC18E38982409FC1D5CAA014A08E29DA50AA4D1431FD569
+// LINT_TAG FEEB7AAEFC7BC48D197EC9AD53981D08032C6D3D6ED3B163DD90920AE100160F
 
 'use strict';
 import $log from 'hlog';
@@ -1502,10 +1502,10 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     setIsStatusViewOnly ( disabled ) {
+        this.isStatusViewOnly = disabled;
         if (this.caRecord && this.caRecord.caStatus != "NEW" || this.domain.getCaPwadmin().allowProcNew !== "T") {
             disabled = true;
         }
-        this.isStatusViewOnly = disabled;
         this.domain.setProcessEnabled( !disabled );
     }
 
