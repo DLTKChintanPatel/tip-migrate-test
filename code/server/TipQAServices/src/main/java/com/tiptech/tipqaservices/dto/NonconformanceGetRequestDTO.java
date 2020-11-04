@@ -1,4 +1,4 @@
-// LINT_TAG 63B6F47FC029E6AA0818CD13FD1BE877B5A5FEF51CBFAD6C9AAED00C2401C74A
+// LINT_TAG E4ACBD1265512A65C0D2841296FD0AA6E3A161E6D45251FF784F4A317024DF39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+
 import java.util.List;
 
 /**
@@ -18,6 +18,7 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
 
     private long ncsn;
     private String ncnumber;
+    private String ncType;
     private Long ncTypeRev;
     private String loginId;
     private String businessUnit;
@@ -56,6 +57,14 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
 
     public void setncnumber(String ncnumber) {
         this.ncnumber = ncnumber;
+    }
+
+    public String getNcType() {
+        return ncType;
+    }
+
+    public void setNcType(String ncType) {
+        this.ncType = ncType;
     }
 
     public Long getNcTypeRev() {
@@ -101,9 +110,8 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null || this.getLoginId() == null || (this.getNcsn() == 0 && StringHelper.isNullorEmpty(this.getncnumber())) ) {
+        if (this.getBusinessUnit() == null || this.getLoginId() == null) {
             String message = "Nonconformance Get request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
-                    + ":\nNcsn : " + getNcsn() + " or "+"Nc Number : "+this.getncnumber()
                     + ":\nLogin ID : " + getLoginId();
             throw new IllegalArgumentException(message);
         }
