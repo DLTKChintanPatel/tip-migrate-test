@@ -1,4 +1,4 @@
-// LINT_TAG 5394D3EC30448118D2E8B94112C212F01A6603E39A555196B18AF73713D9227D
+// LINT_TAG F730C2B663ADA07D6E2042BE609EF9E68015AEEF678AEAF73B2F96331AC1F797
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2780,7 +2780,25 @@ public class NonconformanceService {
         //Get NC_SERIAL_MASTER rows for serial
         Long serialWithOpenNc = Long.valueOf(0);
         if(!serials.isEmpty()) {
-            List<NcSerialMaster> serialMarsterRecords = nonconformanceDAO.getNcPerSerials(serials, ncRecord.getBusinessUnit());
+            List<String> serialForQuery = new ArrayList<>();
+            List<NcSerialMaster> serialMarsterRecords = new ArrayList<>();
+            for (String serial : serials) {
+                serialForQuery.add(serial);
+                // Query cannot handle more than 2100 parameters
+                if (serialForQuery.size() == 1500) {
+                    List<NcSerialMaster> res = nonconformanceDAO.getNcPerSerials(serialForQuery, ncRecord.getBusinessUnit());
+                    if (res != null) {
+                        serialMarsterRecords.addAll(res);
+                    }
+                    serialForQuery.clear();
+                }
+            }
+            if (!serialForQuery.isEmpty()) {
+                List<NcSerialMaster> res = nonconformanceDAO.getNcPerSerials(serialForQuery, ncRecord.getBusinessUnit());
+                if (res != null) {
+                    serialMarsterRecords.addAll(res);
+                }
+            }
             //Get NCs by serial
             Map<String, List<Long>> ncsBySerial = new HashMap<>();
             for(int i = 0 ; i<serialMarsterRecords.size(); i++) {
@@ -3463,10 +3481,19 @@ public class NonconformanceService {
                     }
                 }
             }
+
+            Map<Long, NcSerialMaster> ncSerialObjects = new HashMap<>();
+            List<NcSerialMaster> ncSerials = nonconformanceDAO.getNcSerialMaster(userInfo.getBusinessUnit());
+            for (NcSerialMaster item : ncSerials) {
+                ncSerialObjects.put(item.getNcTransactSn(), item);
+            }
+
+            List<NcSerialMaster> saveList = new ArrayList<>();
+            List<NcSerialMaster> saveOrUpdateList = new ArrayList<>();
             for (TraceableElementDTO element: elements) {
                 if(!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())){
                     boolean isNew = false;
-                    NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
+                    NcSerialMaster serialRecord = ncSerialObjects.get(element.getTransactSn());
 
                     if (isNull(serialRecord)) {
                         serialRecord = new NcSerialMaster();
@@ -3483,15 +3510,24 @@ public class NonconformanceService {
                     serialRecord.setQuantity(element.getQuantity());
                     
                     if (isNew) {
-                        nonconformanceDAO.saveNcSerialMaster(serialRecord);
-                    } else {                        
-                        nonconformanceDAO.updateNcSerialMaster(serialRecord);
+                        saveList.add(serialRecord);
+                    } else {
+                        saveOrUpdateList.add(serialRecord);
                     }
-
-                    BeanUtils.copyProperties(serialRecord, element, getNullPropertyNames(serialRecord));
-                    element.setTransactSn(serialRecord.getNcTransactSn());
                 }
             }
+
+            // TWJ-1739
+            // We are getting the zNextId here by incrementing with amount of new Serials.
+            // This is being done to speed up the create process when the serial quanity is very large.
+            ZNextId transactNext = nonconformanceDAO.getNext("NC_SERIAL_MASTER", userInfo.getBusinessUnit(), "NC_TRANSACT_SN", saveList.size());
+            long zId = transactNext.getNextId();
+            for (NcSerialMaster serial : saveList) {
+                serial.setNcTransactSn(zId);
+                zId--;
+            }
+            saveOrUpdateList.addAll(saveList);
+            nonconformanceDAO.saveOrUpdateObjects(saveOrUpdateList);
         }   
     }
 
@@ -3561,24 +3597,20 @@ public class NonconformanceService {
     }
 
     public BaseDTO saveNcSerialCreatePerLetterPerTracebility(NcSerialCreateListDTO req) throws IllegalAccessException, InvocationTargetException{
+        List<NcSerialCreate> saveOrUpdateList = new ArrayList<>();
         for(NcSerialCreateDTO tempObj: req.getNcSerailCreateList()){
             NcSerialCreate record = nonconformanceDAO.getNcSerialCreate(tempObj.getNcsn(), tempObj.getNcLetter(), tempObj.getNcTransactSn(), tempObj.getBusinessUnit());
-            boolean isNew = false;
             if (isNull(record)) {
                 record = new NcSerialCreate();
-                isNew = true;
             }
             record.setBusinessUnit(tempObj.getBusinessUnit());
             record.setNcLetter(tempObj.getNcLetter());
             record.setNcsn(tempObj.getNcsn());
             record.setNcTransactSn(tempObj.getNcTransactSn());
             record.setQuantity(tempObj.getQuantity());
-            if(isNew){
-                nonconformanceDAO.saveNcSerialCreate(record);
-            }else{
-                nonconformanceDAO.updateNcSerialCreate(record);
-            }
+            saveOrUpdateList.add(record);
         }
+        nonconformanceDAO.saveOrUpdateObjects(saveOrUpdateList);
 
         BaseDTO response = new BaseDTO();
         return response;
