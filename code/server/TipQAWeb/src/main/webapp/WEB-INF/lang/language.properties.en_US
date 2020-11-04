@@ -9988,3 +9988,5 @@ AVAILABLE_QUANTITY_LESS_THAN_QUANTITY_TO_ALLOCATE=The available quantity for the
 PASSWORD_CHANCE_UNSUCESSFUL_TRY_AGAIN=Password Change Unsucessful, would you like to try again?
 PROCESS_RI_TRACEABILITY=Process RI Traceability
 ALLOW_FRACAS_RECORD_IDENTIFICATION_AND_REPORTING=Allow FRACAS Record Identification and Reporting
+LICENSED_NUM_CUSTOMERS=Licensed Number of Customers
+LICENSED_NUM_VIEWONLY_USERS=Licensed Number of View Only Users
