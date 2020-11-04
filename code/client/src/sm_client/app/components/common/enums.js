@@ -139,6 +139,9 @@ class Enums {
         this.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer';
         this.SFE_TRANSACTION_MATERIAL_GRID_CONTAINER = 'sfeTransactMaterialGridContainer';
 
+        this.MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid';
+        this.MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid';
+
         // GT grids
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
         this.GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList';
