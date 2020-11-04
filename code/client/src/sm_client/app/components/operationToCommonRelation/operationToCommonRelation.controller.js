@@ -1,4 +1,4 @@
-// LINT_TAG 51E7D9375F3900A096CEE1AA8C091B85F043754DE840A82A15C49D283CEB7A13
+// LINT_TAG A67AEC55EE5ADDEE4F7664C6067CD4A07A28BD6E2825BAF66A952C325BA520B8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -32,6 +32,14 @@ class OperationToCommonRelationController extends ComponentController {
     }
 
     // Navigation
+    isPrevEnabled () {
+        return this.domain.currentOperationToCommonGridResults && this.domain.currentOperationToCommonGridResults.length > 1 && this.domain.currentRecordIndex > 0;
+    }
+
+    isNextEnabled () {
+        return this.domain.currentOperationToCommonGridResults && this.domain.currentOperationToCommonGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentOperationToCommonGridResults.length - 1;
+    }
+
     prevRecord () {
         if ( this.domain.currentOperationToCommonGridResults && this.domain.currentOperationToCommonGridResults.length > 1 && this.domain.currentRecordIndex > 0 ) {
             this.domain.currentRecordIndex--;
