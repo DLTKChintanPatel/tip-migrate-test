@@ -1,4 +1,4 @@
-// LINT_TAG 88ACC9A81F52C65309C1D22C57F6DC2E74DA3A1F4B85CE9B24621AAE794C9B30
+// LINT_TAG 9B496E11B8FFDB763D48759DF1C1D28A4815985F89E836F50EABDF5A4CD69D99
 'use strict';
 import ComponentController from '../../components.controller';
 import { cloneDeep, merge } from 'lodash';
@@ -22,6 +22,17 @@ class genericNotificationTemplateController extends ComponentController {
         this.$onInit = () => {
             this.activate();
         };
+        this.scope.$on('tip:logout', () => {
+            let doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     clickOnTemplate(template) {
