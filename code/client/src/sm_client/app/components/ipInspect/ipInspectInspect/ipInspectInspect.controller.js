@@ -1,4 +1,4 @@
-// LINT_TAG 1B6702016F3F8705D85B7680F311370924EA2C17B3779CA1F4C7A5AB0FA3A875
+// LINT_TAG 9FE6B8B57FAF2802D069DFB57B4D466E9979DB1784E9BDE2922ABCAE57BA2A44
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2729,25 +2729,29 @@ class IpInspectInspectController extends IpInspectController {
         this.editCustomDataRow = false;
     }
 
-    saveCustomDataChanges() {
-        let index = 0;
+    showWarnForToleranceOutOfRange() {
         let rows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
-        for (; index < this.customDataCalcGridData.length ; index++) {
+        for (let index = 0; index < this.customDataCalcGridData.length ; index++) {
             let row = this.customDataCalcGridData[index];
             if (row.measure && row.toleranceMin && row.toleranceMax) {
                 if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
                     let warningMessage = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
                     warningMessage = warningMessage.replace("%1%", rows[0].critCode);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(response => {
-
-                        });
-                    return;
+                    return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         }
-        getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
-            this.saveCustomDataToDb();
+        return Promise.resolve(true);
+    }
+
+    saveCustomDataChanges() {
+        this.showWarnForToleranceOutOfRange().then(continueSaving => {
+            if (continueSaving) {
+                getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
+                    this.saveCustomDataToDb();
+                });
+            }
         });
     }
 
