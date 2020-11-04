@@ -1,4 +1,4 @@
-// LINT_TAG 18E001C4B8FD4D6621C7BFCC3A0E19A2D62E6B6C3CABF204FA1EF71DBCC85050
+// LINT_TAG B689198D827A9DFEA7D084A53326CDEB43E0E66E5CBD80428A7FCC41ECFB2A6E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -25,6 +25,11 @@ let testInspectCreateModule = angular.module('testinspectcreate', [
             .state('app.testinspect.testinspectcreate', {
                 'url':      '/testinspectcreate',
                 'template': '<testinspectcreate></testinspectcreate>',
+                'params':   {
+                    'ncsn':     null,
+                    'ncNumber': null,
+                    'ncStatus': null
+                },
             });
     })
     .directive('testinspectcreate', TestInspectCreateComponent)
