@@ -1,4 +1,4 @@
-// LINT_TAG 8E85046B0F889C271599ACF62664BFBCD51A4C17294447820CAF2F513BBA5ADF
+// LINT_TAG 398EC9704F274AA184926B83F4CF4D3012D8AC8E7187B12557199A6DD1C0FDEF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -87,7 +87,9 @@ class ncDiscrepancyController extends NonconformanceController {
         } else if ( this.$state.previousState.name == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" || this.$state.previousState.name == "app.ipinspect.ipinspectresult") {
             this.domain.setNcData( this.$stateParams.ncData );
             this.domain.setSelectedListRow( this.domain.getNcData().ncRecord );
-            this.domain.selectedListRow.isNcViewOnly = false;
+            if (this.domain.selectedListRow) {
+                this.domain.selectedListRow.isNcViewOnly = false;
+            }
         }
 
         this.setIsStatusViewOnly( false );
@@ -4894,7 +4896,7 @@ class ncDiscrepancyController extends NonconformanceController {
             return true;
         }
         let states = [ "NEW", "SPR", "WCA", "WPD" ];
-        if (states.includes(this.ncRecord.ncStatus)) {
+        if (this.ncRecord && states.includes(this.ncRecord.ncStatus)) {
             return true;
         }
 

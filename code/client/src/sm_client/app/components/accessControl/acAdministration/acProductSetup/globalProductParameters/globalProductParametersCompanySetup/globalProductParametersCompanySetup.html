@@ -134,6 +134,28 @@
                             ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LICENSED_NUM_SUPPLIERS, 'LICENSED_NUM_SUPPLIERS', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:11')">
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5 col-md-5 text-right">
+                        <label class="wrap-lablel" style="width:170px;"
+                            ng-attr-title="{{vm.vari[0].LICENSED_NUM_CUSTOMERS}}">{{vm.vari[0].LICENSED_NUM_CUSTOMERS}}</label>
+                    </div>
+                    <div class="col-sm-7 col-md-7" style="padding-left: 0;">
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.apqCustomers"
+                            ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LICENSED_NUM_CUSTOMERS, 'LICENSED_NUM_CUSTOMERS', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:12')">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5 col-md-5 text-right">
+                        <label class="wrap-lablel" style="width:170px;"
+                            ng-attr-title="{{vm.vari[0].LICENSED_NUM_CUSTOMERS}}">{{vm.vari[0].LICENSED_NUM_VIEWONLY_USERS}}</label>
+                    </div>
+                    <div class="col-sm-7 col-md-7" style="padding-left: 0;">
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.apqViewOnlyUsers"
+                            ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LICENSED_NUM_VIEWONLY_USERS, 'LICENSED_NUM_VIEWONLY_USERS', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:13')">
+                    </div>
+                </div>
+
+
             </fieldset>
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{ vm.vari[0].REGISTERED_MODULE_AND_INTERFACE}}</legend>

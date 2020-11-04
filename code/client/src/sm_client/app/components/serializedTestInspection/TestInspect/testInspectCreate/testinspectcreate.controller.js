@@ -1537,7 +1537,8 @@ class TetsInspectionCreateController extends TestInspectController {
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = validation.message;
+                let str = this.getVariMessage(validation.message);
+                this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
                     this.warningMessOkEvent = this.saveToolNumEntered;
                     angular.element('#warningMessYesNo').modal('show');
@@ -1803,7 +1804,7 @@ class TetsInspectionCreateController extends TestInspectController {
     defaultWarningOkEvent() { }
 
     warningMessOkClick() {
-        this.warningMessOkEvent();
+        this.warningMessOkEvent(this.toolNumEntry, this.shopToolsGridData);
         this.warningMessOkEvent = this.defaultWarningOkEvent;
     }
 
