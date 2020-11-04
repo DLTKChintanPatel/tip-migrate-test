@@ -1,4 +1,4 @@
-// LINT_TAG D10656B811E9A270E87AD4525DB7501D623530E2E920D36D4B7DFB1C73D364C3
+// LINT_TAG E4D1FE9557E47227E7CE59826B60B53700E9EFF9C1F85C497085DC3A8063DC86
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2947,24 +2947,28 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.editCustomDataRow = false;
     }
 
-    saveCustomDataChanges() {
-        let index = 0;
+    showWarnForToleranceOutOfRange() {
         let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
-        for (; index < this.customDataCalcGridData.length ; index++) {
+        for (let index = 0; index < this.customDataCalcGridData.length ; index++) {
             let row = this.customDataCalcGridData[index];
             if (row.measure && row.toleranceMin && row.toleranceMax) {
                 if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
                     let warningMessage = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
                     warningMessage = warningMessage.replace("%1%", rows[0].critCode);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(response => {
-
-                        });
-                    return;
+                    return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then( res => res == this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         }
-        this.saveCustomDataToDb();
+        return Promise.resolve(true);
+    }
+
+    saveCustomDataChanges() {
+        this.showWarnForToleranceOutOfRange().then(continueSaving => {
+            if (continueSaving) {
+                this.saveCustomDataToDb();
+            }
+        });
     }
 
     saveCustomDataToDb() {
