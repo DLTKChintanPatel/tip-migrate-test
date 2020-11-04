@@ -1,4 +1,4 @@
-// LINT_TAG 8322172B259CE0A200870BE2DF3D7D2926A298BCF2494D96D4F48B106955E237
+// LINT_TAG E455EF3E0F153185F3CAE671D9E14B0637EA76FFD1BF1DF2D57614D5DB7358D5
 'use strict';
 import $log from 'hlog';
 import AssetCategoryController from '../assetCategory.controller';
@@ -51,11 +51,16 @@ class AssetCategoryListController extends AssetCategoryController {
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 let filter = e.component.getCombinedFilter();
@@ -81,8 +86,10 @@ class AssetCategoryListController extends AssetCategoryController {
                 }
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
         };
