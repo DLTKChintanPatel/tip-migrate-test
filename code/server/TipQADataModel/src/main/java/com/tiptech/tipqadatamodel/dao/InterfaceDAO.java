@@ -1,4 +1,4 @@
-// LINT_TAG B9BCFA92C5E288472667A413E6CFDB0603834201731178924351CDA76053AB2C
+// LINT_TAG CFD2FFCAF58939EAC93C545591CBE7D466737F532F230AFFC2B2E9CFF356A696
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -867,6 +867,24 @@ public class InterfaceDAO {
                 break;
             case "Inventory":
                 tableName = "LOT_TRANSACTION";
+                break;
+            case "Department":
+                tableName = "DEPARTMENT";
+                break;
+            case "Operation":
+                tableName = "OPERATION";
+                break;
+            case "Personnel":
+                tableName = "PERSONNEL";
+                break;
+            case "WorkCenter":
+                tableName = "WORK_CENTER";
+                break;
+            case "POClause":
+                tableName = "QUALITY_CLAUSE";
+                break;
+            case "SNAssign":
+                tableName = "SNAssign";
                 break;
             default:
                 break;
