@@ -1,4 +1,4 @@
-// LINT_TAG 65562F4F8508154A153B2F94E3DFF72B0FBDCBA4D5032BD3F0F056FCC1207010
+// LINT_TAG C95793CF651AAC1B9BFC412F51A880B453F0D9BEC27A62D311CCFBCB45DAF9C4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -249,7 +249,7 @@ class MaterialAllocationController extends ComponentController {
                 if (result.allocationStatusList) {
                     result.allocationStatusList.forEach(element => {
                         this.allocationStatusList.push(element);
-                        if (element.defaultForNewAlloc === 'T') {
+                        if (element.defaultForNewAllocation === 'T') {
                             this.submitData.allocationStatus = element.allocStatus;
                         }
                     });
