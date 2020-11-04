@@ -1,4 +1,4 @@
-// LINT_TAG F8032879FCEE4CB27F9CE97E1F028B6FE5612C471E770709AEC1E277A70CB322
+// LINT_TAG 887AC897C450FCEFA4A8A132A2772BC78070732DB34C19596A5D142FF5A0F486
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -486,6 +486,11 @@ class QueryBuilderController extends ComponentController {
                                 newSelect.name = this.getVariMessage(choice.name);
                             } else {
                                 newSelect.name = choice.id;
+                            }
+                            if (choice.val2 && choice.val2.length > 0) {
+                                newSelect.val2 = choice.val2;
+                            } else {
+                                newSelect.val2 = null;
                             }
                             choices.push(newSelect);
                         }
@@ -1168,6 +1173,19 @@ class QueryBuilderController extends ComponentController {
                         element.elementType = "QBchoicemulti";
                         element.dropdownselection = "op" + oid;
                         element.dataSource[element.bindValue] = this.valsrc["op" + oid].map(x => x.id);
+                        if (this.valsrc["op" + oid].filter(x => x.val2 != null).length > 0) {
+                            element.selectList = angular.copy(this.valsrc["op" + oid]);
+                            let list = this.valsrc["op" + oid].filter(x => x.val2 == 'T');
+                            element.dataSource[element.dropdownselection] = list;
+                            element.dataSource[element.bindValue] = list.map(x => x.id);
+                            element.showCheckbox = true;
+                            element.displayCheckBoxLabelID = 'ACTIVE';
+                            element.bindCheckboxValue = true;
+                            element.ngChangeCheckboxEvent = this.checkBoxToggle;
+                        } else {
+                            element.showCheckbox = false;
+                        }
+
                         break;
                     case "textfind":
                     case "listtextfind":
@@ -1205,6 +1223,23 @@ class QueryBuilderController extends ComponentController {
                         break;
                 }
             }
+        }
+    }
+
+    checkBoxToggle(bindValue) {
+        if (bindValue == true) {
+            let list = this.selectList.filter(x => x.val2 == 'T');
+            this.dataSource[this.dropdownselection] = list;
+            this.dataSource[this.bindValue] = list.map(x => x.id);
+        }
+        if (bindValue == false) {
+            let list = this.selectList.filter(x => x.val2 == 'F');
+            this.dataSource[this.dropdownselection] = list;
+            this.dataSource[this.bindValue] = list.map(x => x.id);
+        }
+        if (bindValue == undefined) {
+            this.dataSource[this.dropdownselection] = this.selectList;
+            this.dataSource[this.bindValue] = this.selectList.map(x => x.id);
         }
     }
 

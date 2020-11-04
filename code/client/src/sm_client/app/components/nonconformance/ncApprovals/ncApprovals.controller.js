@@ -1,4 +1,4 @@
-// LINT_TAG 54C3AA4E1C223D54370FE484E67E86ED3E6342D1D2AA81150290EA8A7BFB6C77
+// LINT_TAG C2C807D126B988870F73AC9A4C8A5E9CB625F585BA1EA23A3E3AA1011E9009EF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -792,6 +792,7 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
 
                                 window.open("../saml/login", '_blank');
+                                $('#newuserDetectMessage').modal('show');
                             } else {
                                 //alert('Tip Authentication Approval');
                                 angular.element( '#changeApprovalModel' ).modal( 'show' );
