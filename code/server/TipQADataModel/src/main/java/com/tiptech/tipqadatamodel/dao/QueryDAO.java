@@ -365,7 +365,11 @@ public class QueryDAO extends BaseDAO {
                     for ( Object[] line : queryResponse ) {
                         QueryChoiceDTO tmp = new QueryChoiceDTO();
                         tmp.setId( (String) line[0] );
-                        tmp.setVal2( (String) line[1]);
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            tmp.setVal2(String.valueOf(line[1]));
+                        } else {
+                            tmp.setVal2((String) line[1]);
+                        }
                         choices.add( tmp );
                     }
                 } else {
