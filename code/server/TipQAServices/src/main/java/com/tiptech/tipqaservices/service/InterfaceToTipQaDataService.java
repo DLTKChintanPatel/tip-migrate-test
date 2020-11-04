@@ -1,4 +1,4 @@
-// LINT_TAG C0A77469B66BD19BD604AE0E64E313B354CCEBB1402EC4FFB7BB34F6D27A4B79
+// LINT_TAG 60905D65487C2CEBDA3E72BD5672E6B288F7A3F75EBC3C61697FB4C01C93FB22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -279,7 +279,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
@@ -5370,11 +5369,14 @@ public class InterfaceToTipQaDataService {
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Routing record: " + stgRouting.getOperationCode(), logs);
-                GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(),
-                        stgRouting.getRoutingSequenceId(), 1L, businessUnit, stgRouting.getMrpRouteRev(),
+                GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(),
+                        EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType()) ? stgRouting.getRouteNumber() : 1L,
+                        businessUnit, stgRouting.getMrpRouteRev(),
                         stgRouting.getAlternate());
                 List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(
-                        stgRouting.getRouteCode(), 1L, stgRouting.getStepOrder(), stgRouting.getStepOrderSub(), 0L,
+                        stgRouting.getRouteCode(),
+                        EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType()) ? stgRouting.getRouteNumber() : 1L,
+                        stgRouting.getStepOrder(), stgRouting.getStepOrderSub(), 0L,
                         stgRouting.getRoutingSequenceId(), businessUnit, stgRouting.getMrpRouteRev(),
                         stgRouting.getAlternate());
 
@@ -5419,7 +5421,6 @@ public class InterfaceToTipQaDataService {
                                 gRouting.setPlanApprovalStatus("APPROVED");
                                 gRouting.setRouteRev(1L);
                                 gRouting.setWorkOrder("N/A");
-                                gRouting.setRouteNumber(1L);
                             } else {
 
                                 prevRouteRevision = gRouting.getRouteRev();
@@ -5428,7 +5429,7 @@ public class InterfaceToTipQaDataService {
                                 isRouteRevisionChanged = true;
 
                             }
-                            String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
+                            String[] defaultProperties = {"routeRev", "workOrder"};
                             propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip),
                                     Arrays.stream(defaultProperties)).toArray(String[]::new);
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord, new HashMap<>(),
@@ -6545,7 +6546,7 @@ public class InterfaceToTipQaDataService {
             }
         }
 
-        if(StringHelper.isNullorEmpty(riRecord.getPartGroup()) && itemMaster != null && "T".equals(riSetup.getUseItemMasterPartGroup())) {
+        if(isNullorEmpty(riRecord.getPartGroup()) && itemMaster != null && "T".equals(riSetup.getUseItemMasterPartGroup())) {
             riRecord.setPartGroup(itemMaster.getPartGroup());
         }
 
