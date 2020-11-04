@@ -1,4 +1,4 @@
-// LINT_TAG D1C59958DB9D92A1E2952E6F7F2E054D342FE46DAE7E99170B5E947351C41E08
+// LINT_TAG 576F879920F400DE9B531E6F64E3C406A76F321504045B94D2634C86AD01DF55
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -108,44 +108,50 @@ class TransferController extends ComponentController {
     doTransfer() {
         $log.info("doTransfer");
         angular.element('#successForce').modal('hide');
+        if (window.localStorage.getItem('moduleName')) {
+            if (window.localStorage.getItem('groupId')) {
+                let params = {
+                    "loginid":            localStorage.getItem('loginId'),
+                    "samlUser":           localStorage.getItem('ssoapproverlogin'),
+                    "businessUnit":       localStorage.getItem('businessUnit'),
+                    "userChanged":        localStorage.getItem('userChanged'),
+                    "responsibleForAppr": localStorage.getItem("groupId"),
+                    "moduleName":         localStorage.getItem("moduleName"),
+                    "moduleSn":           localStorage.getItem('moduleSn')
+                };
+                console.log("before validate approved group");
+                this.dataService.validateApprovedGrp(params)
+                    .then(data => {
+                        if ( data.data.isValid === false) {
+                            this.warningMessage = this.vari[0].APPROVAL_UNSUCCESSFUL_ATTEMPT_TO_RE_AUTHO;
+                            angular.element( '#reAuthAttempt' ).modal( 'show' );
+                        } else {
+                            if ( data.data.isValid === true ) {
+                                console.log("inside callback before state.go of validate approved group");
+                                $log.info('validategroup return values', data);
+                                console.log("inside callback after state.go of validate approved group");
+                                //alert('Admin as approver');
+                                if (window.localStorage.getItem("approvalStatus") == "ACC") {
+                                    this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + window.localStorage.getItem('groupId') + " ?";
+                                } else if (window.localStorage.getItem("approvalStatus") == "REJ") {
+                                    this.markAsApprovalMsg = "Do you want to mark as 'Reject' the line assigned to " + window.localStorage.getItem('groupId') + " ?";
+                                }
 
-        if (window.localStorage.getItem('groupId')) {
-            let deferred = this.$q.defer();
-            let params = {
-                "loginid":            localStorage.getItem('loginId'),
-                "samlUser":           localStorage.getItem('ssoapproverlogin'),
-                "businessUnit":       localStorage.getItem('businessUnit'),
-                "userChanged":        localStorage.getItem('userChanged'),
-                "responsibleForAppr": localStorage.getItem("groupId"),
-                "moduleName":         localStorage.getItem("moduleName"),
-                "moduleSn":           localStorage.getItem('moduleSn')
-            };
-            console.log("before validate approved group");
-            this.dataService.validateApprovedGrp(params)
-                .then(data => {
-                    if ( data.data.isValid === false) {
-                        this.warningMessage = this.vari[0].APPROVAL_UNSUCCESSFUL_ATTEMPT_TO_RE_AUTHO;
-                        angular.element( '#reAuthAttempt' ).modal( 'show' );
-                        deferred.reject();
-                    } else {
-                        if ( data.data.isValid === true ) {
-                            console.log("inside callback before state.go of validate approved group");
-                            $log.info('validategroup return values', data);
-                            console.log("inside callback after state.go of validate approved group");
-                            //alert('Admin as approver');
-                            if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                                this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + window.localStorage.getItem('groupId') + " ?";
-                            } else if (window.localStorage.getItem("approvalStatus") == "REJ") {
-                                this.markAsApprovalMsg = "Do you want to mark as 'Reject' the line assigned to " + window.localStorage.getItem('groupId') + " ?";
+                                angular.element( '#markAsApproval' ).modal( 'show' );
                             }
-
-                            angular.element( '#markAsApproval' ).modal( 'show' );
-                            deferred.resolve();
                         }
-                    }
-                });
-            console.log("after validate approved group");
-            return deferred.promise();
+                    });
+                console.log("after validate approved group");
+                return;
+            } else {
+                switch (window.localStorage.getItem("moduleName")) {
+                    case "CHANGE_PASSWORD":
+                        this.changePasswordTransfer();
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
         //}
 
@@ -359,6 +365,7 @@ class TransferController extends ComponentController {
 
     reAuthAttemptYes() {
         this.$timeout(() => {
+            window.localStorage.setItem('moduleName', 'module');
             window.open("../saml/login", '_self');
         }, 2000);
     }
@@ -574,6 +581,36 @@ class TransferController extends ComponentController {
         }, 200);
         //
         // this.doTransfer();
+    }
+
+    changePasswordTransfer() {
+        if (this.userData.loginId == localStorage.getItem('loginId')) {
+            let modifyPassword = {
+                "loginId":                 localStorage.getItem('loginId'),
+                "password":                localStorage.getItem('password'),
+                "newpassword":             localStorage.getItem('newpassword'),
+                "confirmpassword":         localStorage.getItem('confirmpassword'),
+                "chgPwNextLogin":          localStorage.getItem('chgPwNextLogin'),
+                "loginIdToChangePassword": localStorage.getItem('loginIdToChangePassword')
+            };
+            this.dataService.changeOtherPassword(modifyPassword).then(result => {
+                let message = result.data.message;
+                console.log(message);
+                if (message == "SUCCESS") {
+                    this.warningMessage = this.vari[0].PW_CHANGE_SUCCESS;
+                    angular.element('#ssoLoginChangeAcc').modal('show');
+                } else {
+                    if (message) {
+                        self.error = self.vari[0][message];
+                    }
+                    //angular.element('#modifyPassword').modal('hide');
+                    angular.element('#pwChangeError').modal('show');
+                }
+            });
+        } else {
+            this.warningMessage = this.vari[0].PASSWORD_CHANCE_UNSUCESSFUL_TRY_AGAIN;
+            angular.element( '#reAuthAttempt' ).modal( 'show' );
+        }
     }
 
     forceChangePSW() {

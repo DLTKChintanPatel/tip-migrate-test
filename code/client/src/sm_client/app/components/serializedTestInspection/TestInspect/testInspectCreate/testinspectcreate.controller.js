@@ -1,4 +1,4 @@
-// LINT_TAG 6550B3BBE8BEB8B0281C171BED0916C2EFC6D27D87D4A36568F17CA490711625
+// LINT_TAG CD5E08D7AC63D18598D005416EC20FD4771D4DC45A53DCF0057677A24E337AAF
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -18,6 +18,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.shopToolsGridData = [];
         this.domain = testinpectdomain;
         this.timeout = $timeout;
+        this.$stateParams = $stateParams;
         this.dataObject = {};
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
@@ -183,8 +184,16 @@ class TetsInspectionCreateController extends TestInspectController {
                 this.dataObject = this.domain.currentTestInspection.dataObject;
                 this.ncCreationDone = true;
                 this.operation = this.domain.operation;
-                this.isMultiple = this.domain.isMultiple;
+                // this.isMultiple = this.domain.isMultiple;
                 this.workOrder = this.domain.workOrder;
+                // if (this.$stateParams.ncStatus == 'CLS') {
+                if (this.domain.snSetup.clearAllTiFields == 'T') {
+                    this.clearPartial();
+                }
+                this.dataObject.isPass = true;
+                this.isMultiple = false;
+                this.dataObject.defectQty = 0;
+                //
             }
         });
     }
@@ -743,8 +752,8 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.defectQty = 0;
         this.dataObject.workOrder = null;
         // this.dataObject.operationCode = null;
-        this.dataObject.stepOrderSub = null;
-        this.dataObject.stepOrder = null;
+        // this.dataObject.stepOrderSub = null;
+        // this.dataObject.stepOrder = null;
         // this.operation = null;
         this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
         this.dataObject.startingSerial = null;

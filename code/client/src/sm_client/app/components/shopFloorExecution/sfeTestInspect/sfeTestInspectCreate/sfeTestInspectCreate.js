@@ -1,4 +1,4 @@
-// LINT_TAG E25BA5F74B03181EE7BA6CD9F3884F3AF111260B9737E5C28D4A4A6A09899255
+// LINT_TAG 14B23F7A2B16DB4F1F07CFF50B8312109D0DF62A066F80DCCC006731AE08E7EE
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -26,8 +26,12 @@ let sfeTestInspectCreateModule = angular.module('sfetestinspectcreate', [
 
         $stateProvider
             .state('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', {
-                "url":      '/sfetestinspectcreate',
-                "params":   { "ncsn": null },
+                "url":    '/sfetestinspectcreate',
+                'params': {
+                    'ncsn':     null,
+                    'ncNumber': null,
+                    'ncStatus': null
+                },
                 "template": '<sfetestinspectcreate></sfetestinspectcreate>'
             });
     })
