@@ -1,4 +1,4 @@
-// LINT_TAG 3840E4A79948FED3251CEB752394800C55E154215F4191C8C9100ADE97305367
+// LINT_TAG F6F8B2AAED3A592169C0C3822FFC4DCA0410E3340CB0B2A05EF7F10C67280925
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -38,85 +38,85 @@ class MotdDetailController extends MotdController {
     }
 
     getModulesToCheckModSpecificMotd() {
-        return ["AM",
-        "CH",
-        "CA",
-        "DM",
-        "GT",
-        "IP",
-        "NC",
-        "RI",
-        "SN",
-        "SFE",
-        "SPC",
-        "SR",
-        "TM",
-        "APQ"];
+        return [ "AM",
+            "CH",
+            "CA",
+            "DM",
+            "GT",
+            "IP",
+            "NC",
+            "RI",
+            "SN",
+            "SFE",
+            "SPC",
+            "SR",
+            "TM",
+            "APQ" ];
     }
 
     getAppliesToModuleProperties() {
         return {
             "AC": {
-                propertyName: "appliesToAc",
-                enabled: true,
+                "propertyName": "appliesToAc",
+                "enabled":      true,
             },
             "AM": {
-                propertyName: "appliesToAm",
-                enabled: true,
+                "propertyName": "appliesToAm",
+                "enabled":      true,
             },
             "CA": {
-                propertyName: "appliesToCa",
-                enabled: true,
+                "propertyName": "appliesToCa",
+                "enabled":      true,
             },
             "CH": {
-                propertyName: "appliesToCh",
-                enabled: true,
+                "propertyName": "appliesToCh",
+                "enabled":      true,
             },
             "DM": {
-                propertyName: "appliesToDm",
-                enabled: true,
+                "propertyName": "appliesToDm",
+                "enabled":      true,
             },
             "GT": {
-                propertyName: "appliesToGt",
-                enabled: true,
+                "propertyName": "appliesToGt",
+                "enabled":      true,
             },
             "IP": {
-                propertyName: "appliesToIp",
-                enabled: true,
+                "propertyName": "appliesToIp",
+                "enabled":      true,
             },
             "NC": {
-                propertyName: "appliesToNc",
-                enabled: true,
+                "propertyName": "appliesToNc",
+                "enabled":      true,
             },
             "RI": {
-                propertyName: "appliesToRi",
-                enabled: true,
+                "propertyName": "appliesToRi",
+                "enabled":      true,
             },
             "SN": {
-                propertyName: "appliesToSn",
-                enabled: true,
+                "propertyName": "appliesToSn",
+                "enabled":      true,
             },
             "SPC": {
-                propertyName: "appliesToSpc",
-                enabled: true,
+                "propertyName": "appliesToSpc",
+                "enabled":      true,
             },
             "SR": {
-                propertyName: "appliesToSr",
-                enabled: true,
+                "propertyName": "appliesToSr",
+                "enabled":      true,
             },
             "TM": {
-                propertyName: "appliesToTm",
-                enabled: true,
+                "propertyName": "appliesToTm",
+                "enabled":      true,
             },
             "SFE": {
-                propertyName: "appliesToSfe",
-                enabled: true,
+                "propertyName": "appliesToSfe",
+                "enabled":      true,
             },
             "APQ": {
-                propertyName: "gMotdExt.appliesToApq",
-                enabled: true,
+                "propertyName": "gMotdExt.appliesToApq",
+                "enabled":      true,
             },
-        }
+        };
     }
 
     populateAppliesToModuleEnabled() {
@@ -124,15 +124,17 @@ class MotdDetailController extends MotdController {
             .forEach(module => {
                 this.motdDetailService
                     .checkModSpecificMotdByModule(this.userData.loginId, this.userData.businessUnit, module, this.userData.securityGroups)
-                    .then(({message, modSpecificMotd}) => {
-                        if(message) {
+                    .then(({ message, modSpecificMotd }) => {
+                        if (message) {
                             this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
                             $log.info("Error loading pwadmin for module: " + module);
                         } else {
                             this.appliesToModuleProperties[module].enabled = modSpecificMotd;
                         }
-                    }).catch(ex => {console.log("while loading pwadmin: " + module),$log.error(ex)})
-            })
+                    }).catch(ex => {
+                        console.log("while loading pwadmin: " + module), $log.error(ex);
+                    });
+            });
     }
 
     changeRecordTo(record) {
@@ -341,7 +343,7 @@ class MotdDetailController extends MotdController {
 
     checkAll() {
         lodash.forEach(this.appliesToModuleProperties, (property) => {
-            if(property.enabled) {
+            if (property.enabled) {
                 lodash.set(this.record, property.propertyName, true);
             }
         });

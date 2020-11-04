@@ -1,4 +1,4 @@
-// LINT_TAG 545AD4F0419670B839555C2EA5F43506FE278F74F52C5E25CAFF1F57B306DB9F
+// LINT_TAG EF805C49A57501BD7E3C867DE15F77BD57A8D8A8AFE79B989BFE68B1AB017377
 'use strict';
 
 class MotdDetailService {
@@ -27,9 +27,9 @@ class MotdDetailService {
             loginId, businessUnit, securityGroupList
         };
         let pwAdminPromise = Promise.resolve({
-            data: {
-                pwAdmin: {
-                    modSpecificMotd: "T"
+            "data": {
+                "pwAdmin": {
+                    "modSpecificMotd": "T"
                 }
             }
         });
@@ -80,20 +80,20 @@ class MotdDetailService {
                 pwAdminPropertyName = "srPwadmin";
                 break;
             case "TM":
-                pwAdminPromise = this.dataService.getTmPwadmin(params); 
+                pwAdminPromise = this.dataService.getTmPwadmin(params);
                 pwAdminPropertyName = "tmPwadmin";
                 break;
             case "APQ":
-                pwAdminPromise = this.dataService.getApqPwAdmin(params); 
+                pwAdminPromise = this.dataService.getApqPwAdmin(params);
                 pwAdminPropertyName = "apqPwadmin";
                 break;
             case "GT":
                 pwAdminPromise = this.dataService.getAllGtPwadminList(params).then(result => {
                     result.data.pwadmin = {
-                        modSpecificMotd: result.data.gtMotdEnabled ? "T": "F"
-                    }
+                        "modSpecificMotd": result.data.gtMotdEnabled ? "T" : "F"
+                    };
                     return result;
-                }); 
+                });
                 pwAdminPropertyName = "pwadmin";
                 break;
             default:
@@ -103,7 +103,7 @@ class MotdDetailService {
             .then(result => result.data)
             .then(data => ({
                 ...data,
-                modSpecificMotd: data[pwAdminPropertyName].modSpecificMotd == "T",
+                "modSpecificMotd": data[pwAdminPropertyName].modSpecificMotd == "T",
             }));
     }
 
