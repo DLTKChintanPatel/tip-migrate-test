@@ -1,5 +1,5 @@
 
-// LINT_TAG 4B8E80EEC2409CA59DF83A4126982A329DCF5F8948AACCDE258244383DB1D20F
+// LINT_TAG 61903F3F63B34899F2B8EEC49B0E90AC884DEE26E2DE5B1A2002DBD175946F3C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -737,6 +737,10 @@ class DataService {
 
     findFaiIpRecords(params) {
         return this.doPut('ip/findFaiRecord', params);
+    }
+
+    getIpGlobalSetupParam(params) {
+        return this.doPut('ipsetup/getIpSetup', params);
     }
 
     getIpGlobalParamsHistoryList(params) {

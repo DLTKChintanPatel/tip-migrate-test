@@ -1,4 +1,4 @@
-// LINT_TAG 31D2996EEA63D9770DE7FE0D6759A65BC1A611B4889CF45F8BBD925930816E0B
+// LINT_TAG 7AD839308D2585BF1E1412F24A8BC7793CC8A1AC187E3276869B172FCDDC5C84
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,7 @@ class IpSkipLotDomain {
         this.queryData = {};
         this.active = true;
         this.newRecord = false;
+        this.ipGlobalSetup = {};
     }
 
     createRecord() {

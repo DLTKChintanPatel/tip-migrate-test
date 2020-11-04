@@ -1,4 +1,4 @@
-// LINT_TAG AA690C70376B406227BF2252704C4911F169F375A8CDF4A5D50FE0FCCF924F67
+// LINT_TAG D6F6D96BC99AAB77EEEDA79285C65FA3F1D993DA58BA8225E0FA0474964DF106
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -28,7 +28,7 @@ class IpSkipLotFormViewController extends IpSkipLotController {
         let self = this;
 
         this.record = {};
-        if (this.domain.currentSelectedRecord) {
+        if (!this.domain.newRecord && this.domain.currentSelectedRecord) {
             this.record = this.formatRecordToView(this.domain.currentSelectedRecord);
         }
 
@@ -50,27 +50,89 @@ class IpSkipLotFormViewController extends IpSkipLotController {
     }
 
     createNewIpSkipLotRecord() {
-        this.domain.recordEdited = true;
-
         this.record = {
-            "partNumber":     null,
-            "operationCode":  null,
-            "partRevision":   null,
-            "partGroup":      null,
-            "lotsSkipped":    null,
-            "opCode":         null,
-            "lastInspection": null,
-            "qualLotsReq":    1,
-            "overrideDays":   null,
-            "lastSkipDate":   null,
-            "rStatus":        "A",
-            "businessUnit":   this.userData.businessUnit,
+            "qualLotsReq":  1,
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit,
         };
+
+        let nullableFields = [ "partNumber", "operationCode", "partRevision", "partGroup", "lotsSkipped", "qualLotsCompl", "currentSkipped", "lastInspection", "overrideDays", "lastSkipDate", "revision", "dateModified", "whoModified" ];
+
+        nullableFields.forEach(fieldName => {
+            this.record[fieldName] = null;
+        });
     }
 
     saveData() {
         let recordToSave = this.formatRecordToSave(this.record);
-        this.saveUpdateIpSkipLotRecord(recordToSave);
+        if (this.validateIpSkipLot(this.record)) {
+            this.saveUpdateIpSkipLotRecord(recordToSave);
+        }
+    }
+
+    validateIpSkipLot(record) {
+        let valid = true;
+        let errFields = [];
+
+        if (record) {
+            if (this.isNullOrUndefined(record.partNumber) && this.isNullOrUndefined(record.partGroup)) {
+                if (this.isNullOrUndefined(record.partNumber)) {
+                    errFields.push(this.getVariMessage('PART_NUMBER'));
+                } else {
+                    errFields.push(this.getVariMessage('PART_GROUP'));
+                }
+                valid = false;
+            }
+            if (this.isNullOrUndefined(record.lotsSkipped)) {
+                errFields.push(this.getVariMessage('NUMBER_OF_LOTS_TO_SKIP'));
+                valid = false;
+            }
+        }
+
+        if (!valid) {
+            let fields = errFields[0];
+            for (let i = 1; i < errFields.length; ++i) {
+                fields = fields + ', ' + errFields[i];
+            }
+
+            let message = this.getVariMessage('ENTER_VALID_VARIABLE');
+            message = message.replace('%1%', fields);
+
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+
+        return valid;
+    }
+
+    saveUpdateIpSkipLotRecord(record) {
+        let params = {
+            "newRecord":       this.domain.newRecord,
+            "ipSkipLotRecord": record ? record : {},
+            "businessUnit":    this.userData.businessUnit
+        };
+
+        this.ipSkipLotService.saveOrUpdateIpSkipLot(params).then(data => {
+            if (data.message) {
+                let message = data.message;
+                if (message == 'CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_GROUP_FROM_MBU' || message == 'DUPLICATE_PART_GROUP') {
+                    this.focusInputFieldAfterShowingWarning(message, 'skipLotPartGroup');
+                } else if (message == 'CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_NUMBER_FROM_MBU') {
+                    this.focusInputFieldAfterShowingWarning(message, 'skipLotPartNumber');
+                } else {
+                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            } else {
+                this.domain.currentSelectedRecord = data.ipSkipLotRecord;
+                if (this.domain.newRecord == true) {
+                    this.domain.originalGridData.push(data.ipSkipLotRecord);
+                    this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                } else {
+                    this.domain.originalGridData[this.domain.currentRecordIndex] = data.ipSkipLotRecord;
+                }
+                this.domain.saveCancel();
+                this.scope.$broadcast('RECORD_CHANGED');
+            }
+        });
     }
 
     openPartNumberFindForm() {
@@ -80,6 +142,7 @@ class IpSkipLotFormViewController extends IpSkipLotController {
     partNumberFindFormGridClickOK(rowData) {
         angular.element('#partNumberQuery').modal('hide');
         if (rowData && rowData[0].partNumber) {
+            this.clearPartGroup();
             this.record.partNumber = rowData[0].partNumber;
         }
     }
@@ -97,6 +160,7 @@ class IpSkipLotFormViewController extends IpSkipLotController {
     selectOperationFind(selectRow) {
         angular.element("#OperationFind").modal("hide");
         if (selectRow && selectRow.length > 0) {
+            this.clearPartGroup();
             this.record.operationCode = selectRow[0].operationCode;
         }
     }
@@ -109,18 +173,29 @@ class IpSkipLotFormViewController extends IpSkipLotController {
     partGroupFindFormGridClickOK(selectedRow) {
         angular.element('#partGroupQuery').modal('hide');
         if (selectedRow && selectedRow[0].partGroup) {
+            this.partGroupChanged();
             this.record.partGroup = selectedRow[0].partGroup;
         }
     }
 
     clearPartGroup() {
         this.record.partGroup = "";
+        this.domain.recordIsEdited();
     }
 
     partGroupChanged() {
         this.record.partNumber = "";
         this.record.operationCode = "";
         this.record.partRevision = "";
+        this.domain.recordIsEdited();
+    }
+
+    focusInputFieldAfterShowingWarning(message, focusId) {
+        this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(resp => {
+            if (focusId) {
+                $('#' + focusId).focus();
+            }
+        });
     }
 }
 

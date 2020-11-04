@@ -1,4 +1,4 @@
-// LINT_TAG AB4C92B7CE1D9FC15DFEDAC6B4CA230607C90162DCF40F8DD4AA0795A2D1A98
+// LINT_TAG D461A73EDEADEAA3E1B88A5976C74EF6C08945638F85DA9381B14DA2FE34932E
 'use strict';
 
 class IpSkipLotService {
@@ -8,6 +8,10 @@ class IpSkipLotService {
 
     saveOrUpdateIpSkipLot(params) {
         return this.dataService.saveOrUpdateIpSkipLot(params).then(result => result.data);
+    }
+
+    getIpGlobalSetupParam(request) {
+        return this.dataService.getIpGlobalSetupParam(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

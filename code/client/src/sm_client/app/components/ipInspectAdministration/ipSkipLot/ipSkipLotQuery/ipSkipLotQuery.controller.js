@@ -1,4 +1,4 @@
-// LINT_TAG 93E5E378672DCECA160D141837C824306311368E740AB1B63D87D4B06BD40141
+// LINT_TAG A0C6DB203479366A53644394BD870DD62DB89E2DA80050674B976A6B307ECC6B
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -33,18 +33,26 @@ class IpSkipLotQueryController extends IpSkipLotController {
 
     querySkipLotList() {
         let params = {
-            "partNumber":     this.domain.queryData.partNumber ? this.domain.queryData.partNumber : null,
-            "operationCode":  this.domain.queryData.operationCode ? this.domain.queryData.operationCode : null,
-            "partRevision":   this.domain.queryData.partRevision ? this.domain.queryData.partRevision : null,
-            "partGroup":      this.domain.queryData.partGroup ? this.domain.queryData.partGroup : null,
-            "lotsSkipped":    this.domain.queryData.lotsSkipped ? this.domain.queryData.lotsSkipped : null,
-            "lastSkipDate":   this.dateToFrmtDate(this.domain.queryData.lastSkipDate),
-            "lastInspection": this.dateToFrmtDate(this.domain.queryData.lastInspection),
-            "qualLotsReq":    this.domain.queryData.qualLotsReq ? this.domain.queryData.qualLotsReq : null,
-            "overrideDays":   this.domain.queryData.overrideDays ? this.domain.queryData.overrideDays : null,
-            "rStatus":        this.domain.active == true ? "A" : "I",
-            "businessUnit":   this.userData.businessUnit,
+            "rStatus":      this.domain.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
         };
+
+        let numFields = [ 'lotsSkipped', 'qualLotsReq', 'overrideDays', 'currentSkipped', 'qualLotsCompl' ];
+        let dateFields = [ 'lastSkipDate', 'lastInspection' ];
+        let upperCaseFields = [ 'partNumber', 'operationCode', 'partRevision', 'partGroup' ];
+
+        numFields.forEach(fieldName => {
+            params[fieldName] = this.domain.queryData[fieldName];
+        });
+
+        dateFields.forEach(fieldName => {
+            params[fieldName] = this.dateToFrmtDate(this.domain.queryData[fieldName]);
+        });
+
+        upperCaseFields.forEach(fieldName => {
+            params[fieldName] = this.isNullOrEmpty(this.domain.queryData[fieldName]) ? null : this.domain.queryData[fieldName].toUpperCase();
+        });
+
         this.ipSkipLotQueryService.getIpSkipLotList(params).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

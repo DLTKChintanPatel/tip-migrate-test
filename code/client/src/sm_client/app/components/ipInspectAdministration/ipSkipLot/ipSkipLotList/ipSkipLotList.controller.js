@@ -1,4 +1,4 @@
-// LINT_TAG D22C0935A384FE9630889D9211235975DFF53F15CAA6C1E17CFF6AA95AF89ACE
+// LINT_TAG E727D970F58A5A2C011CBA517A5436F6717BB5DEF0BA21F7B95AE44E8A2E5EFE
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -35,6 +35,19 @@ class IpSkipLotListController extends IpSkipLotController {
         if (this.domain.originalGridData) {
             this.skipLotListGridData = this.domain.originalGridData;
         }
+
+        $scope.$on('CANCEL_CHANGES', function () {
+            self.record = self.updateGridRow();
+        });
+
+        $scope.$on('RECORD_CHANGED', function () {
+            self.record = self.updateGridRow();
+        });
+    }
+
+    updateGridRow() {
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
     getListGridConfigs(self) {

@@ -6,8 +6,8 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control uppercase" ng-model="vm.record.partNumber" ng-change="vm.clearPartGroup()" name="none" autocomplete="off">
-                        <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                        <input id="skipLotPartNumber" type="text" class="form-control uppercase" ng-model="vm.record.partNumber" ng-change="vm.clearPartGroup()" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'">
+                        <span ng-click="!vm.domain.isScreenReadOnly && vm.domain.currentSelectedRecord.rStatus == 'A' && vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
@@ -15,14 +15,14 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                        <input type="text" class="form-control uppercase" ng-model="vm.record.operationCode" ng-change="vm.clearPartGroup()" name="none" autocomplete="off">
-                        <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                        <input type="text" class="form-control uppercase" ng-model="vm.record.operationCode" ng-change="vm.clearPartGroup()" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'">
+                        <span ng-click="!vm.domain.isScreenReadOnly && vm.domain.currentSelectedRecord.rStatus == 'A' && vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-                        <input type="text" class="form-control uppercase" ng-model="vm.record.partRevision" ng-change="vm.clearPartGroup()" name="none" autocomplete="off">
+                        <input type="text" class="form-control uppercase" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I' || vm.domain.ipGlobalSetup.ignorePartRev == 'T'" ng-model="vm.record.partRevision" ng-change="vm.clearPartGroup()" name="none" autocomplete="off">
                     </div>
                 </div>
                 <br>
@@ -36,8 +36,8 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
-                        <input type="text" class="form-control uppercase" ng-model="vm.record.partGroup" ng-change="vm.partGroupChanged()" name="none" autocomplete="off">
-                        <span ng-click="vm.openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                        <input id="skipLotPartGroup" type="text" class="form-control uppercase" ng-model="vm.record.partGroup" ng-change="vm.partGroupChanged()" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'">
+                        <span ng-click="!vm.domain.isScreenReadOnly && vm.domain.currentSelectedRecord.rStatus == 'A' && vm.openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
@@ -55,13 +55,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOTS_SKIPPED}}">{{vm.vari[0].LOTS_SKIPPED}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.lotsSkipped" readonly name="none" autocomplete="off">
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.currentSkipped" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUALIFICATION_LOTS}}">{{vm.vari[0].QUALIFICATION_LOTS}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.opCode" readonly name="none" autocomplete="off">
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.qualLotsCompl" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
@@ -84,19 +84,19 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NUMBER_OF_LOTS_TO_SKIP}}">{{vm.vari[0].NUMBER_OF_LOTS_TO_SKIP}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.opCode" name="none" autocomplete="off">
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.lotsSkipped" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'" ng-change="vm.domain.recordIsEdited()">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.qualLotsReq" name="none" autocomplete="off">
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.qualLotsReq" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'" ng-change="vm.domain.recordIsEdited()">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
-                                <input type="number" class="form-control uppercase" ng-model="vm.record.overrideDays" name="none" autocomplete="off">
+                                <input type="number" class="form-control uppercase" ng-model="vm.record.overrideDays" name="none" autocomplete="off" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rStatus == 'I'" ng-change="vm.domain.recordIsEdited()">
                             </div>
                         </div>
                     </fieldset>

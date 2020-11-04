@@ -1,4 +1,4 @@
-// LINT_TAG E3ED4FA78D73F5E638C4E5D159CFF291A1B62ECF410D7BBA886267C6E4E25C44
+// LINT_TAG EABE3C92BA26EBE09A8CA320928DBEBE3532FD335A29868CE8290D19295F655F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -14,6 +14,7 @@ class IpSkipLotController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.prevState = this.$state.previousState.name;
         $log.info("IiSkipLot:", this);
         if (!this.vari) {
             this.initLanguage(this.timeout);
@@ -43,6 +44,10 @@ class IpSkipLotController extends ComponentController {
             }
         });
 
+        if (this.objectIsEmpty(this.domain.ipGlobalSetup) || !this.prevState.includes('app.ipskiplot')) {
+            this.getIpGlobalSetupParam();
+        }
+
         super.activate();
     }
 
@@ -57,28 +62,28 @@ class IpSkipLotController extends ComponentController {
     prevRecord() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.visibleItems[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.visibleItems[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.visibleItems[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
             this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.visibleItems[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
         }
     }
 
@@ -129,38 +134,18 @@ class IpSkipLotController extends ComponentController {
     formatRecordToSave(record) {
         if (record) {
             let dateFields = [ 'lastSkipDate', 'lastInspection', 'dateModified' ];
-            let upperCaseFields = []; // TODO:
+            let upperCaseFields = [ 'partNumber', 'operationCode', 'partRevision', 'partGroup' ];
 
             dateFields.forEach(fieldName => {
                 record[fieldName] = this.dateToFrmtDate(record[fieldName]);
             });
+
+            upperCaseFields.forEach(fieldName => {
+                record[fieldName] = this.isNullOrEmpty(record[fieldName]) ? "" : record[fieldName].toUpperCase();
+            });
         }
 
         return record;
-    }
-
-    saveUpdateIpSkipLotRecord(record) {
-        let params = {
-            "newRecord":       this.domain.newRecord,
-            "ipSkipLotRecord": record,
-            "businessUnit":    this.userData.businessUnit
-        };
-
-        this.ipSkipLotService.saveOrUpdateIpSkipLot(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.currentSelectedRecord = data.ipSkipLotRecord;
-                if (this.domain.newRecord == true) {
-                    this.domain.originalGridData.push(data.ipSkipLotRecord);
-                    this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
-                } else {
-                    this.domain.originalGridData[this.domain.currentRecordIndex] = data.ipSkipLotRecord;
-                }
-                this.domain.saveCancel();
-                this.scope.$broadcast('RECORD_CHANGED');
-            }
-        });
     }
 
     openDeleteConfirmModal() {
@@ -183,16 +168,13 @@ class IpSkipLotController extends ComponentController {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let originalGridIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                if (originalGridIndex != -1) {
-                    this.domain.originalGridData.splice(originalGridIndex, 1);
-                }
+                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
                 if (this.domain.originalGridData.length > 0) {
                     if (this.domain.currentRecordIndex == 0) {
-                        this.domain.currentSelectedRecord = this.domain.visibleItems[this.domain.currentRecordIndex];
+                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                     } else {
                         this.domain.currentRecordIndex--;
-                        this.domain.currentSelectedRecord = this.domain.visibleItems[this.domain.currentRecordIndex];
+                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                     }
                 } else {
                     this.domain.currentSelectedRecord = null;
@@ -201,6 +183,19 @@ class IpSkipLotController extends ComponentController {
                 }
                 this.domain.saveCancel();
                 this.scope.$broadcast('RECORD_CHANGED');
+            }
+        });
+    }
+
+    getIpGlobalSetupParam() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.ipSkipLotService.getIpGlobalSetupParam(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.ipGlobalSetup = (data.ipSetup) ? data.ipSetup : {};
             }
         });
     }
