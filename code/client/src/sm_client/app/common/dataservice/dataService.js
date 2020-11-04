@@ -4067,6 +4067,14 @@ class DataService {
         return this.doPut('apq/pwAdmin', params);
     }
 
+    getSpcPwAdmin(params) {
+        return this.doPut('spc/pwAdmin', params);
+    }
+
+    getSrPwAdmin(params) {
+        return this.doPut('sm/pwAdmin', params);
+    }
+
     //////////// End of PwAdmins
 
     getDmType(params) {

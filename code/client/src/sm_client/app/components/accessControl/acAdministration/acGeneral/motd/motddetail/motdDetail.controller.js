@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import MotdController from '../motd.controller';
 import { popTheMotdPopUp } from '../motdPopUp/motdPopUp.controller';
+import lodash from "lodash";
 
 class MotdDetailController extends MotdController {
     constructor(motdDetailService, dataService, $state, motdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -13,10 +14,6 @@ class MotdDetailController extends MotdController {
         this.motdDetailService = motdDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.timeout = $timeout;
-        this.getCaPwadmin();
-        this.getNcPwadmin();
-        this.getApqPwAdmin();
-        this.getAllGtPwadminList();
         let self = this;
 
         $scope.$on('MOTD_RECORD_CHANGED', function (event, arg) {
@@ -34,80 +31,108 @@ class MotdDetailController extends MotdController {
         $scope.$on('SAVE_MOTD_CHANGES', (event) => {
             this.saveData();
         });
+        this.changeRecordTo(self.domain.selectedRow);
+        this.modulesToCheckModSpecificMotd = this.getModulesToCheckModSpecificMotd();
+        this.appliesToModuleProperties = this.getAppliesToModuleProperties();
+        this.populateAppliesToModuleEnabled();
     }
 
-    getCaPwadmin() {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getCaPwAdmin(params).then(data => {
-            $log.info('get pwadmin: ', data);
-            if (data.data.message) {
-                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.caPwAdmin = data.data.caPwadmin;
-                if (this.caPwAdmin.modSpecificMotd != "T") {
-                    this.caModSpecificMotd = true;
-                }
-            }
-        });
+    getModulesToCheckModSpecificMotd() {
+        return ["AM",
+        "CH",
+        "CA",
+        "DM",
+        "GT",
+        "IP",
+        "NC",
+        "RI",
+        "SN",
+        "SFE",
+        "SPC",
+        "SR",
+        "TM",
+        "APQ"];
     }
 
-    getNcPwadmin() {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getNcPwAdmin(params).then(data => {
-            $log.info('get pwadmin: ', data);
-            if (data.data.message) {
-                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.ncPwAdmin = data.data.ncPwAdmin;
-                if (this.ncPwAdmin.modSpecificMotd != "T") {
-                    this.ncModSpecificMotd = true;
-                }
-            }
-        });
+    getAppliesToModuleProperties() {
+        return {
+            "AC": {
+                propertyName: "appliesToAc",
+                enabled: true,
+            },
+            "AM": {
+                propertyName: "appliesToAm",
+                enabled: true,
+            },
+            "CA": {
+                propertyName: "appliesToCa",
+                enabled: true,
+            },
+            "CH": {
+                propertyName: "appliesToCh",
+                enabled: true,
+            },
+            "DM": {
+                propertyName: "appliesToDm",
+                enabled: true,
+            },
+            "GT": {
+                propertyName: "appliesToGt",
+                enabled: true,
+            },
+            "IP": {
+                propertyName: "appliesToIp",
+                enabled: true,
+            },
+            "NC": {
+                propertyName: "appliesToNc",
+                enabled: true,
+            },
+            "RI": {
+                propertyName: "appliesToRi",
+                enabled: true,
+            },
+            "SN": {
+                propertyName: "appliesToSn",
+                enabled: true,
+            },
+            "SPC": {
+                propertyName: "appliesToSpc",
+                enabled: true,
+            },
+            "SR": {
+                propertyName: "appliesToSr",
+                enabled: true,
+            },
+            "TM": {
+                propertyName: "appliesToTm",
+                enabled: true,
+            },
+            "SFE": {
+                propertyName: "appliesToSfe",
+                enabled: true,
+            },
+            "APQ": {
+                propertyName: "gMotdExt.appliesToApq",
+                enabled: true,
+            },
+        }
     }
 
-    getApqPwAdmin() {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getApqPwAdmin(params).then(data => {
-            $log.info('get pwadmin: ', data);
-            if (data.data.message) {
-                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.apqPwadmin = data.data.apqPwadmin;
-                if (this.apqPwadmin.modSpecificMotd != "T") {
-                    this.apqModSpecificMotd = true;
-                }
-            }
-        });
-    }
-
-    getAllGtPwadminList() {
-        let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "securityGroupList": this.userData.securityGroups
-        };
-        this.motdDetailService.getAllGtPwadminList(params).then(data => {
-            if (data.message) {
-                let warningMessage = this.vari[0][data.message] || data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.isGtMotdEnabled = data.gtMotdEnabled;
-            }
-            this.changeRecordTo(this.domain.selectedRow);
-            this.toggledCheck = true;
-        });
+    populateAppliesToModuleEnabled() {
+        this.modulesToCheckModSpecificMotd
+            .forEach(module => {
+                this.motdDetailService
+                    .checkModSpecificMotdByModule(this.userData.loginId, this.userData.businessUnit, module, this.userData.securityGroups)
+                    .then(({message, modSpecificMotd}) => {
+                        if(message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            $log.info("Error loading pwadmin for module: " + module);
+                        } else {
+                            this.appliesToModuleProperties[module].enabled = modSpecificMotd;
+                        }
+                    }).catch(ex => {console.log("while loading pwadmin: " + module),$log.error(ex)})
+            })
     }
 
     changeRecordTo(record) {
@@ -315,42 +340,20 @@ class MotdDetailController extends MotdController {
     }
 
     checkAll() {
-        this.record.appliesToAc = true;
-        this.record.appliesToAm = true;
-        this.record.appliesToCa = true;
-        this.record.appliesToCh = true;
-        this.record.appliesToDm = true;
-        this.record.appliesToGt = true;
-        this.record.appliesToIp = true;
-        this.record.appliesToNc = true;
-        this.record.appliesToRi = true;
-        this.record.appliesToSn = true;
-        this.record.appliesToSpc = true;
-        this.record.appliesToSr = true;
-        this.record.appliesToTm = true;
-        this.record.appliesToSfe = true;
-        this.record.gMotdExt.appliesToApq = true;
+        lodash.forEach(this.appliesToModuleProperties, (property) => {
+            if(property.enabled) {
+                lodash.set(this.record, property.propertyName, true);
+            }
+        });
         this.toggledCheck = false;
         this.valueChanged();
         //this.record.appliesToSpr = true;
     }
 
     uncheckAll() {
-        this.record.appliesToAc = false;
-        this.record.appliesToAm = false;
-        this.record.appliesToCa = false;
-        this.record.appliesToCh = false;
-        this.record.appliesToDm = false;
-        this.record.appliesToGt = false;
-        this.record.appliesToIp = false;
-        this.record.appliesToNc = false;
-        this.record.appliesToRi = false;
-        this.record.appliesToSn = false;
-        this.record.appliesToSpc = false;
-        this.record.appliesToSr = false;
-        this.record.appliesToTm = false;
-        this.record.appliesToSfe = false;
-        this.record.gMotdExt.appliesToApq = false;
+        lodash.forEach(this.appliesToModuleProperties, (property) => {
+            lodash.set(this.record, property.propertyName, false);
+        });
         this.toggledCheck = true;
         this.valueChanged();
         //this.record.appliesToSpr = false;
