@@ -1,4 +1,4 @@
-// LINT_TAG 3DB2B73B1D849398FF0B8DD4C0E1B26FC0A81177CBF46F8A4DFA14EA6D09D70E
+// LINT_TAG 6AAA51314A7AA86FB083EFE9F8CED15D449D9F6A7B25A2113640FE8C97DD71B8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6130,7 +6130,7 @@ public class InspectionService {
                         "A", newIpSkipLot.getBusinessUnit(), false);
             }
 
-            if (ipSkipLotRecord.getQualLotsCompl().longValue() < ipSkipLotRecord.getQualLotsReq().longValue()) {
+            if (ipSkipLotRecord.getQualLotsCompl() < ipSkipLotRecord.getQualLotsReq()) {
                 ipSkipLotRecord.setQualLotsCompl(ipSkipLotRecord.getQualLotsCompl() + 1);
                 ipSkipLotRecord.setRevision(ipSkipLotRecord.getRevision() + 1);
                 ipSkipLotRecord.setWhoModified(userInfo.getLoginId());
@@ -6138,7 +6138,7 @@ public class InspectionService {
                 ipSkipLotDAO.saveOrUpdateIpSkipLot(ipSkipLotRecord, false);
                 return response;
             }
-            if (ipSkipLotRecord.getLotsSkipped().equals(ipSkipLotRecord.getCurrentSkipped())) {
+            if (ipSkipLotRecord.getLotsSkipped() == ipSkipLotRecord.getCurrentSkipped()) {
                 return response;
             }
 
