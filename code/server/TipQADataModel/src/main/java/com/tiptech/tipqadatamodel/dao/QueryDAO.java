@@ -1,4 +1,4 @@
-// LINT_TAG 1F1E7613DB524A54B4AF8C32DA7B91434F0BDE2043F5771BD445E64312B18AF1
+// LINT_TAG 5204AE8BDA94E3662E41BDC06CEACBB89C6C2351B2B7C0F9137702E98BCB04AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -334,7 +334,7 @@ public class QueryDAO extends BaseDAO {
             List<QueryChoiceDTO> choices = null;
             if ( !isNullorEmpty(sql)) {
                 NativeQuery query = session.createNativeQuery( sql );
-                if(!sql.contains( "NAME" )) {
+                if(!sql.contains( "NAME" ) && !sql.contains( "VAL2" )) {
                     query.addScalar( "VAL", StandardBasicTypes.STRING );
                 }
                 if ( sql.contains( ":businessUnit" ) ) {
@@ -357,6 +357,15 @@ public class QueryDAO extends BaseDAO {
                         } else {
                             tmp.setName( "" );
                         }
+                        choices.add( tmp );
+                    }
+                } else if (sql.contains( "VAL2" ) ) {
+                    List<Object[]> queryResponse = query.list();
+                    choices = new ArrayList<>();
+                    for ( Object[] line : queryResponse ) {
+                        QueryChoiceDTO tmp = new QueryChoiceDTO();
+                        tmp.setId( (String) line[0] );
+                        tmp.setVal2( (String) line[1]);
                         choices.add( tmp );
                     }
                 } else {

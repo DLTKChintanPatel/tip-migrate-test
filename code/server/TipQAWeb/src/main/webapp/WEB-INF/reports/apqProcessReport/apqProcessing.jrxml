@@ -167,6 +167,7 @@
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="141" y="73" width="407" height="37" uuid="0c13356a-941f-4106-a54e-e9b0eb237bf8"/>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{processingText}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">

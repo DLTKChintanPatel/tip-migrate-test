@@ -9987,6 +9987,7 @@ FIRST_CREATE_ADDRESS_BFR_CNT = Please first create an Address before adding a Co
 NC_DISP_TASK_PLAN_OVERWRITE = The provided disposition code has a different task plan template than the current one. Do you wish to overwrite the current task plan with the newer task plan template?
 OBTAIN = Obtain
 AVAILABLE_QUANTITY_LESS_THAN_QUANTITY_TO_ALLOCATE=The available quantity for the selected record is less than the Quantity to Allocate
+PASSWORD_CHANCE_UNSUCESSFUL_TRY_AGAIN=Password Change Unsucessful, would you like to try again?
 DUPLICATE_PART_NUMBER_OPERATION_CODE=A Duplicate Part Number/Operation combination already exists. Please re-enter
 IP_SKIP_LOT_NOT_FOUND = Ip Skip Lot Record not found.
 SKIP_LOT_CONTROL_INFORMATION = Skip Lot Control Information

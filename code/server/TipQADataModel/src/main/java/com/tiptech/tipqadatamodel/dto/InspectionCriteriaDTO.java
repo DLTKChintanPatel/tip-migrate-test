@@ -1,4 +1,4 @@
-// LINT_TAG A726CD56A825D68E6DDF486116BD2E86030962F8987F021C244029BCFE19F819
+// LINT_TAG 280ED281F249BDDB32586EE2D12ED9492BAFB680A05DF78106FE9A7574484C49
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -24,7 +24,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private Long revision;
     private String loginID;
     private String skillLevel;
-    private Long sampleSize;
+    private BigDecimal sampleSize;
     private BigDecimal aql;
     private String planCode;
     private Long percentQty;
@@ -224,11 +224,11 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
         this.skillLevel = skillLevel;
     }
 
-    public Long getSampleSize() {
-        return sampleSize == null ? -1 : sampleSize;
+    public BigDecimal getSampleSize() {
+        return sampleSize;
     }
 
-    public void setSampleSize(Long sampleSize) {
+    public void setSampleSize(BigDecimal sampleSize) {
         this.sampleSize = sampleSize;
     }
 

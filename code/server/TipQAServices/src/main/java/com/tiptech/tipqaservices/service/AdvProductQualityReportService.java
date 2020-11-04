@@ -1,4 +1,4 @@
-// LINT_TAG 2CB37B5987F365ECE7452E75CD6E164080968D2FEF543B2AE17D6CBF5702BB16
+// LINT_TAG 184F26E99EBDA8956C22685E791D5EEA838C2B9FB2B81E58400298A1B6541CD0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -41,7 +41,6 @@ import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -507,7 +506,16 @@ public class AdvProductQualityReportService extends BaseDAO {
 
             int result = apqTaskPlan1.getTaskSequence().compareTo(apqTaskPlan2.getTaskSequence());
             if(result == 0) {
-                result = apqTaskPlan1.getScheduledStartDate().compareTo(apqTaskPlan2.getScheduledStartDate());
+                if(isNull(apqTaskPlan1.getScheduledStartDate()) && isNull(apqTaskPlan2.getScheduledStartDate())
+                || isNull(apqTaskPlan2.getScheduledStartDate())){
+                    result = 0;
+                }
+                else if(isNull(apqTaskPlan1.getScheduledStartDate())){
+                    result = 1;
+                }else{
+                    result = apqTaskPlan1.getScheduledStartDate().compareTo(apqTaskPlan2.getScheduledStartDate());
+                }
+
             }
             return result;
         };
@@ -540,10 +548,8 @@ public class AdvProductQualityReportService extends BaseDAO {
         for (ApqTaskPlan apqTaskPlan : apqTaskPlansFromDb) {
             ApqTaskPlanReportDTO row = new ApqTaskPlanReportDTO();
             copyProperties(apqTaskPlan, row);
-            row.setTaskPlanText(StringHelper.filterMemoTextForPdf(
-                    memoService.getMemoText(new MemoRequestDTO("APQ", "A", isNull(apqTaskPlan.getTaskPlanMtsn()) ? 0 : apqTaskPlan.getTaskPlanMtsn()), apqRecord.getBusinessUnit()).getText()));
-            row.setResultsText(StringHelper.filterMemoTextForPdf(
-                    memoService.getMemoText(new MemoRequestDTO("APQ", "A", isNull(apqTaskPlan.getResultMtsn()) ? 0 : apqTaskPlan.getResultMtsn()), apqRecord.getBusinessUnit()).getText()));
+            row.setTaskPlanText(getTextForApqReport(apqTaskPlan.getTaskPlanMtsn(), apqRecord.getBusinessUnit(), true));
+            row.setResultsText(getTextForApqReport(apqTaskPlan.getResultMtsn(), apqRecord.getBusinessUnit(), true));
 
             // attachments
             if (!isNull(apqTaskPlan.getAttachGrpResult()) && (apqTaskPlan.getAttachGrpResult() > 0)) {
