@@ -1,4 +1,4 @@
-// LINT_TAG 9A09F79B25336AE07F62398C5F5F3EF34F35A03D74748B1E6743D88B26C32113
+// LINT_TAG 164BF0C7BA902CB89FBC56A3803923BF9F0346EE11A08805CEEB4A34C9A4972B
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -30,6 +30,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         this.currentCriteriaRecord = {};
         this.relationDataEdited = false;
         this.relationNewRecord = false;
+        this.disableDeleteForIpCriteriaRel = true;
         this.vari = this.dataService.returnLanguage();
         //this.screenIsViewOnly = this.domain.accessType != 'E';
         // if(this.domain.accessType != 'E'){
@@ -108,6 +109,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                         this.ipCommodityToCommonCriteriaGridData = data.ipCommodityToCommonCriteriaList;
                     }
                     this.originalIpCommodityToCommonCriteriaGridData = angular.copy( this.ipCommodityToCommonCriteriaGridData );
+                    this.disableDeleteForIpCriteriaRel = this.originalIpCommodityToCommonCriteriaGridData.length > 0;
                     getGridInstance(this.ipCommodityToCommonCriteriaGridContainer).refresh();
                 }
             } );
@@ -380,6 +382,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                     this.relationNewRecord = false;
                     this.loadIpCommodityCommonCriteriaList();
                     getGridInstance(this.ipCommodityToCommonCriteriaGridContainer).refresh();
+                    this.disableDeleteForIpCriteriaRel = false;
                 }
             });
         });
