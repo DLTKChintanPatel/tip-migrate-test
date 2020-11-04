@@ -1,4 +1,4 @@
-// LINT_TAG EF346EB0E7EE4A64AE1FC035121495518879110364A45AD220E5658583BF464D
+// LINT_TAG C9DD75CA0516F9789120E2C003CB6CE703E7914E9FE2414C1B352C68ED4420CD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSkipLot;
@@ -19,7 +19,6 @@ import static java.util.Objects.isNull;;
 @Transactional
 public class IpSkipLotDAO extends BaseDAO{
 
-    @Transactional
     public List<IpSkipLot> getIpSkipLotList(IpSkipLotListRequestDTO request, List<String> businessUnits) {
         List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnits));
@@ -60,7 +59,6 @@ public class IpSkipLotDAO extends BaseDAO{
         return queryList(IpSkipLot.class, conditions);
     }
 
-    @Transactional
     public void saveOrUpdateIpSkipLot(IpSkipLot ipSkipLot, boolean isNew) {
         Session session = sessionFactory.getCurrentSession();
         if (isNew) {
@@ -73,7 +71,6 @@ public class IpSkipLotDAO extends BaseDAO{
         session.save(ipSkipLotAudit);
     }
 
-    @Transactional
     public IpSkipLot getIpSkipLotRecord(String partGroup, String partNumber, String operationCode, String partRevision,
                                         String rStatus, String businessUnit, boolean isForSkipping) {
         Session session = sessionFactory.getCurrentSession();
