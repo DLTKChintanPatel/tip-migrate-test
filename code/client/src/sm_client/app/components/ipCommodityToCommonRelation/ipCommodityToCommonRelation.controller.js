@@ -1,4 +1,4 @@
-// LINT_TAG 11C96013111C06A4759EF2A3D34B105ED5B5FE97B8A7FA58DFC9C85A03B97C64
+// LINT_TAG C9036DA72A993CDE53B202161B310C1B5D453EF18F05D01979262823F1505FA1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -36,6 +36,14 @@ class IpCommodityToCommonRelationController extends ComponentController {
     }
 
     // Navigation
+    isPrevEnabled () {
+        return this.domain.currentCommodityCodeGridResults && this.domain.currentCommodityCodeGridResults.length > 1 && this.domain.currentCommodityRecordIndex > 0;
+    }
+
+    isNextEnabled () {
+        return this.domain.currentCommodityCodeGridResults && this.domain.currentCommodityCodeGridResults.length > 1 && this.domain.currentCommodityRecordIndex < this.domain.currentCommodityCodeGridResults.length - 1;
+    }
+
     prevRecord() {
         console.log("prev Record");
         if (this.domain.currentCommodityCodeGridResults && this.domain.currentCommodityCodeGridResults.length > 1 && this.domain.currentCommodityRecordIndex > 0) {

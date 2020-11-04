@@ -1,4 +1,4 @@
-// LINT_TAG 2C43C4D5E2DB6D6049524016D0BDE1684DFC2101A026E877002A5B9052A86566
+// LINT_TAG 935B6B65A444475F61AF91C0A5A41115FE09DED02B12D2879E4365799EF245BA
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -288,7 +288,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.menuItemAccessDetailsService.getListGridColumns(self.vari[0]);
-        gridConfig.columnAutoWidth = true;
+        gridConfig.columnAutoWidth = false;
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = false;
         gridConfig.export = {
