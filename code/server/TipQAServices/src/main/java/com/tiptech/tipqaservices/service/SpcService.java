@@ -1,4 +1,4 @@
-// LINT_TAG FDB495DABA74CA0D46F768B648A8A8B8A6CAD99FEFCF0BE1843268980BE07D19
+// LINT_TAG 91DEBA350CE9A82459F60C8872B2B346DDDB49EF7095AE864AAB8963CA8EC3FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SpcMachineDAO;
 import com.tiptech.tipqadatamodel.dao.SpcSetupDAO;
@@ -14,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.SpcMachines;
 import com.tiptech.tipqadatamodel.domain.SpcNumResult;
+import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcResult;
 import com.tiptech.tipqadatamodel.domain.SpcSession;
 import com.tiptech.tipqadatamodel.domain.SpcWecoResult;
@@ -26,6 +28,7 @@ import com.tiptech.tipqadatamodel.dto.SpcPointListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListResponseDTO;
@@ -41,6 +44,7 @@ import com.tiptech.tipqaservices.dto.SpcNumResultRegisterResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcNumResultsRegisterRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcNumResultsRegisterResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
@@ -99,6 +103,9 @@ public class SpcService {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private SecurityDAO securityDAO;
 
     private static final MathContext mathContext = new MathContext(13);
 
@@ -1430,6 +1437,13 @@ public class SpcService {
                 }
             }
         }
+        return response;
+    }
+
+    public SpcPwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
+        SpcPwadmin spcPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), SpcPwadmin.class);
+        SpcPwAdminResponseDTO response = new SpcPwAdminResponseDTO();
+        response.setSpcPwadmin(spcPwadmin);
         return response;
     }
 }
