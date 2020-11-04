@@ -1,4 +1,4 @@
-// LINT_TAG 9AD9D02F922944B1A06637172BFA0230DB39D3E1325112AC6AF4C899DF961C61
+// LINT_TAG 1D28C4CE9A8B65390E64F3FFEFAADD7E51170213C510981987DF703F21668211
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2119,8 +2119,9 @@ class ncDispositionController extends NonconformanceController {
                                 this.ncData.serialMaster = [];
                                 // this.ncData.ncRecord = this.ncRecord;
                                 let newNcRecord = {
-                                    "ncsn":           this.ncRecord.ncsn,
-                                    "ncnumber":       this.ncRecord.ncnumber,
+                                    "ncsn":           0,
+                                    "ncnumber":       '',
+                                    "ncType":         this.ncType.childDocType,
                                     "ncFailChain":    this.ncRecord.ncFailChain,
                                     "ncFailChainLvl": this.ncRecord.ncFailChainLvl,
                                     "ncFactoryCode":  this.ncRecord.ncFactoryCode,
@@ -2146,10 +2147,8 @@ class ncDispositionController extends NonconformanceController {
                                     this.domain.setNcData(this.ncData);
                                     this.ncData.ncTypeObject = data.data.ncType;
                                     this.ncType = data.data.ncType;
-                                    this.ncTypeExt = data.data.ncTypeExt;
                                     this.domain.setNcType(  this.ncType );
                                     this.domain.ncTypeObject = this.ncType;
-                                    this.domain.ncTypeExt = this.ncTypeExt;
                                     this.domain.isNcCreateInit = true;
                                     this.dataService.tempNcType = this.ncType;
                                     this.dataService.tempNcData = this.ncData;
@@ -2285,14 +2284,13 @@ class ncDispositionController extends NonconformanceController {
                 this.onlySaveDispositionData().then(() => {
                     this.domain.setNcType( ncType );
                     this.domain.ncTypeObject = ncType;
-                    this.ncData.ncTypeObject = ncType;
-                    this.ncData.serialMaster = [];
-                    this.ncData.ncsn = this.ncRecord.ncsn;
-                    this.ncData.ncNumber = this.ncRecord.ncnumber;
-                    this.ncData.ncStatus = this.ncRecord.ncStatus;
+                    this.ncData = {};
+                    this.ncData.ncsn = 0;
+                    this.ncData.ncNumber = ncType.typeCode + "-NEW";
+                    this.ncData.ncStatus = "NEW";
                     let newNcRecord = {
-                        "ncsn":           this.ncRecord.ncsn,
-                        "ncnumber":       this.ncRecord.ncnumber,
+                        "ncsn":           0,
+                        "ncnumber":       ncType.typeCode + "-NEW",
                         "ncFailChain":    this.ncRecord.ncFailChain,
                         "ncFailChainLvl": this.ncRecord.ncFailChainLvl,
                         "ncFactoryCode":  this.ncRecord.ncFactoryCode,
@@ -2302,6 +2300,7 @@ class ncDispositionController extends NonconformanceController {
                         "ncProject":      this.ncRecord.ncProject,
                         "ncContract":     this.ncRecord.ncContract,
                         "ncPriority":     this.ncRecord.ncPriority,
+                        "ncType":         ncType.typeCode,
                         "modLinkFrom":    'NC',
                         "modLinkSn":      this.ncRecord.ncsn
                     };
@@ -2380,6 +2379,12 @@ class ncDispositionController extends NonconformanceController {
             ncRecord.partExtendedCost = ncRecord.ncPnCost * ncRecord.ncQtyNc;
         } else {
             ncRecord.partExtendedCost = null;
+        }
+        ncRecord.ncSerials = rec.traceBySerialNumber;
+        if (rec.traceByLotCode == 'T' || rec.traceByHeatCode == 'T' || rec.traceByDateCode == 'T') {
+            ncRecord.ncLotControlled = 'T';
+        } else {
+            ncRecord.ncLotControlled = 'F';
         }
     }
 
