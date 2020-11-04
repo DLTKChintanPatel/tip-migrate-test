@@ -1,4 +1,4 @@
-// LINT_TAG F28B7F24FADB22762BD4FC67B034B474ED919B6E807E76FACCCAC47D96617A98
+// LINT_TAG 8493F6CCD86E58881B926DC90AF2D9A65130F1E17B71C515E6BAEA5F983161D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -19,6 +21,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -78,5 +81,31 @@ public class IpSetupDAO extends BaseDAO{
             session.close();
             throw e;
         }
+    }
+
+    public IpSetup getIpSetup(String businessUnit) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT * FROM IP_SETUP \n");
+        sb.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
+        sb.append("AND IPSETUP_SN = (SELECT MAX(IPSETUP_SN) FROM IP_SETUP \n");
+        sb.append("WHERE (BUSINESS_UNIT = :businessUnit)) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> resultList = query.list();
+
+        IpSetup ipSetup = new IpSetup();
+
+        if (!resultList.isEmpty()) {
+            Object[] obj = resultList.get(0);
+            ipSetup.setIpSetupPk(((BigDecimal) obj[0]).longValue());
+            ipSetup.setIgnorePartRev((String) obj[2]);
+            // Need to set other fields too
+        }
+
+        return ipSetup;
     }
 }

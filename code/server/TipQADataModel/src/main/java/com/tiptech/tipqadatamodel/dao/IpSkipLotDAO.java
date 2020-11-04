@@ -1,4 +1,4 @@
-// LINT_TAG C9DD75CA0516F9789120E2C003CB6CE703E7914E9FE2414C1B352C68ED4420CD
+// LINT_TAG 4A37E3DEC571793EB69DAEFA909E189F50B83644F9451F6F3B25F90B906F3191
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSkipLot;
@@ -82,11 +82,11 @@ public class IpSkipLotDAO extends BaseDAO{
         } else {
             conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partNumber", partNumber));
 
-            if (!isForSkipping || !(isNullorEmpty(operationCode) || "N/A".equals(operationCode))) {
+            if (!isNullorEmpty(operationCode) && (!isForSkipping || !"N/A".equals(operationCode))) {
                 conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "operationCode", operationCode));
             }
 
-            if (!isForSkipping || !(isNullorEmpty(partRevision) || "N/A".equals(partRevision))) {
+            if (!isNullorEmpty(partRevision) && (!isForSkipping || !"N/A".equals(partRevision))) {
                 conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partRevision", partRevision));
             }
         }

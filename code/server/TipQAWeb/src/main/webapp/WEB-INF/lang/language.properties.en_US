@@ -9996,3 +9996,5 @@ CURRENT_NUMBER_OF_LOTS_SKIPPED = Current Number of Lots Skipped
 NUMBER_OF_LOTS_TO_SKIP = Number of Lots to Skip
 LAST_SN_SKIPPED = Last SN Skipped
 DELETE_SELECTED_SKIP_LOT_RECORD = Delete selected Skip Lot record?
+CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_GROUP_FROM_MBU = Cannot create a Skip Lot  Record in a Local Business Unit using a Part Group from the Master Business Unit.
+CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_NUMBER_FROM_MBU = Cannot create a Skip Lot  Record in a Local Business Unit using a Part Number from the Master Business Unit.

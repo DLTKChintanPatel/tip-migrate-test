@@ -1,4 +1,4 @@
-// LINT_TAG 5C9CE7CDD8AD1DE8347248838266601C24E909BFD8FB692772F0CBD792B08979
+// LINT_TAG 650B9367683DD1A6F55E46B3E0DF8BB45CE6E351CF940A388A9D4A8268AC35FD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -11,11 +11,13 @@ import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.IpSetupDAO;
 import com.tiptech.tipqadatamodel.dao.IpSkipLotDAO;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -38,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
@@ -403,6 +406,12 @@ public class InspectionService {
 
     @Autowired
     private IpSkipLotDAO ipSkipLotDAO;
+
+    @Autowired
+    private IpSetupDAO ipSetupDAO;
+
+    @Autowired
+    private GPartGroupDAO gPartGroupDAO;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -6085,8 +6094,32 @@ public class InspectionService {
     public IpSkipLotSaveUpdateRequestResponseDTO saveOrUpdateIpSkipLot(IpSkipLotSaveUpdateRequestResponseDTO request) {
         IpSkipLotSaveUpdateRequestResponseDTO response = new IpSkipLotSaveUpdateRequestResponseDTO();
         IpSkipLot ipSkipLotRecord = request.getIpSkipLotRecord();
+        IpSetup ipSetup = ipSetupDAO.getIpSetup(request.getBusinessUnit());
+        GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+
+        if (bu != null && !"T".equals(bu.getBuIsMasterBu()) && !isNullorEmpty(bu.getParentBu()) && "T".equals(bu.getControlInspectionsAtMbu())) {
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(bu.getParentBu());
+
+            if (!isNullorEmpty(ipSkipLotRecord.getPartGroup())) {
+                List<GPartGroup> partGroupList = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnitList, ipSkipLotRecord.getPartGroup(), null);
+                if (partGroupList != null && !partGroupList.isEmpty()) {
+                    response.setMessage("CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_GROUP_FROM_MBU");
+                    return response;
+                }
+            }
+
+            if (!isNullorEmpty(ipSkipLotRecord.getPartNumber())) {
+                GItemMaster itemMaster = itemDAO.getItemMaster(ipSkipLotRecord.getPartNumber(), bu.getParentBu());
+                if (itemMaster != null) {
+                    response.setMessage("CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_NUMBER_FROM_MBU");
+                    return response;
+                }
+            }
+        }
+
         IpSkipLot existingRecord = ipSkipLotDAO.getIpSkipLotRecord(ipSkipLotRecord.getPartGroup(),
-                ipSkipLotRecord.getPartNumber(), ipSkipLotRecord.getOperationCode(), ipSkipLotRecord.getPartRevision(),
+                ipSkipLotRecord.getPartNumber(), ipSkipLotRecord.getOperationCode(), "F".equals(ipSetup.getIgnorePartRev()) ? ipSkipLotRecord.getPartRevision() : null,
                 "A", ipSkipLotRecord.getBusinessUnit(), false);
         if (request.isNewRecord()) {
             if (!isNull(existingRecord)) {
