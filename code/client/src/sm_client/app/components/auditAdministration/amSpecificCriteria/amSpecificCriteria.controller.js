@@ -1,4 +1,4 @@
-// LINT_TAG F5C211281859E02347767BC8CDA9B87BF91A3ED73D5BCD472282F0C3D91BB6CD
+// LINT_TAG B4720C07E1CFF1C2F7E45135A6DDC314BB93DA75F95B9F5D2E78B120D7426295
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -357,6 +357,11 @@ class AmSpecificCriteriaController extends ComponentController {
                         if ( rowIndex > -1 ) {
                             this.domain.currentGridResults.splice( rowIndex, 1 );
                         }
+                    }
+                    if (this.domain.currentGridResults.length > 0) {
+                        this.setRecord(this.domain.currentGridResults[0]);
+                    } else {
+                        this.domain.selectedListRow = null;
                     }
                 }
             }
