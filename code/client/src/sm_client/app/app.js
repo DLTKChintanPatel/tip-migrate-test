@@ -1,4 +1,4 @@
-// LINT_TAG 4B20DF42A3B93A6D08564A096A93FDA9D88C8E01DD23AB1AEFDA361B3AA4874B
+// LINT_TAG EB171056824987A41B4F7B54A552E1ABDAF4AA6F583D3EADB8100D45300EB4B7
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -81,6 +81,28 @@ let appModule = angular.module( 'app', [
                                 window.localStorage.removeItem('revision');
                                 window.localStorage.removeItem('markNoNaAppr');
                                 window.localStorage.removeItem('apprGroup');
+                                window.localStorage.removeItem('dmApprPk');
+                                window.localStorage.removeItem('docRev');
+                                window.localStorage.removeItem('approvedBy');
+                                window.localStorage.removeItem('presp');
+                                window.localStorage.removeItem('asmntOrder');
+                                window.localStorage.removeItem('approvalStatus');
+                                window.localStorage.removeItem('isNew');
+                                window.localStorage.removeItem('groupId');
+                                window.localStorage.removeItem('caType');
+                                window.localStorage.removeItem('caWhoResp');
+                                window.localStorage.removeItem('caApprPk');
+                                window.localStorage.removeItem('isInsert');
+                                window.localStorage.removeItem('chsn');
+                                window.localStorage.removeItem('chType');
+                                window.localStorage.removeItem('chWhoResp');
+                                window.localStorage.removeItem('chApprPk');
+                                window.localStorage.removeItem('loginId'),
+                                window.localStorage.removeItem('password');
+                                window.localStorage.removeItem('newpassword');
+                                window.localStorage.removeItem('confirmpassword');
+                                window.localStorage.removeItem('chgPwNextLogin');
+                                window.localStorage.removeItem('loginIdToChangePassword');
                             }
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );

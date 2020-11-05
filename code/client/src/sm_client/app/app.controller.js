@@ -1,4 +1,4 @@
-// LINT_TAG 50F967BC1CD660ABBBBDE29E75C3D34223FFCA9D6B969C61D37EB75069EFD948
+// LINT_TAG 33E1842DEF39FB26636326E2D47575354EE76BE9C572A6487CACE5B5C7C0BCC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -604,6 +604,28 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('revision');
                             window.localStorage.removeItem('markNoNaAppr');
                             window.localStorage.removeItem('apprGroup');
+                            window.localStorage.removeItem('dmApprPk');
+                            window.localStorage.removeItem('docRev');
+                            window.localStorage.removeItem('approvedBy');
+                            window.localStorage.removeItem('presp');
+                            window.localStorage.removeItem('asmntOrder');
+                            window.localStorage.removeItem('approvalStatus');
+                            window.localStorage.removeItem('isNew');
+                            window.localStorage.removeItem('groupId');
+                            window.localStorage.removeItem('caType');
+                            window.localStorage.removeItem('caWhoResp');
+                            window.localStorage.removeItem('caApprPk');
+                            window.localStorage.removeItem('isInsert');
+                            window.localStorage.removeItem('chsn');
+                            window.localStorage.removeItem('chType');
+                            window.localStorage.removeItem('chWhoResp');
+                            window.localStorage.removeItem('chApprPk');
+                            window.localStorage.removeItem('loginId'),
+                            window.localStorage.removeItem('password');
+                            window.localStorage.removeItem('newpassword');
+                            window.localStorage.removeItem('confirmpassword');
+                            window.localStorage.removeItem('chgPwNextLogin');
+                            window.localStorage.removeItem('loginIdToChangePassword');
                         }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
@@ -1315,6 +1337,28 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('revision');
                     window.localStorage.removeItem('markNoNaAppr');
                     window.localStorage.removeItem('apprGroup');
+                    window.localStorage.removeItem('dmApprPk');
+                    window.localStorage.removeItem('docRev');
+                    window.localStorage.removeItem('approvedBy');
+                    window.localStorage.removeItem('presp');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('approvalStatus');
+                    window.localStorage.removeItem('isNew');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('caType');
+                    window.localStorage.removeItem('caWhoResp');
+                    window.localStorage.removeItem('caApprPk');
+                    window.localStorage.removeItem('isInsert');
+                    window.localStorage.removeItem('chsn');
+                    window.localStorage.removeItem('chType');
+                    window.localStorage.removeItem('chWhoResp');
+                    window.localStorage.removeItem('chApprPk');
+                    window.localStorage.removeItem('loginId'),
+                    window.localStorage.removeItem('password');
+                    window.localStorage.removeItem('newpassword');
+                    window.localStorage.removeItem('confirmpassword');
+                    window.localStorage.removeItem('chgPwNextLogin');
+                    window.localStorage.removeItem('loginIdToChangePassword');
                 }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;

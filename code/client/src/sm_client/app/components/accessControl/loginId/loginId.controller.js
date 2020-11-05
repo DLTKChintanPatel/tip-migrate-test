@@ -1,4 +1,4 @@
-// LINT_TAG E624ACFA0E7ED998178F863AA1443406374974A3D23AE8600B98D7869CD4007C
+// LINT_TAG 4A2D57AEFDCB43C65A868F5BBD79ABDF85271DD4F470D3FCB83C14E0315CC82F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -766,12 +766,12 @@ class LoginIdController extends ComponentController {
             this.modifyPassword.chgPwNextLogin = this.modifyPassword.chgPwNextLogin == true ? 'T' : 'F';
             if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 window.localStorage.setItem('moduleName', 'CHANGE_PASSWORD');
-                window.localStorage.setItem('loginId', modifyPassword.loginId);
-                window.localStorage.setItem('password', modifyPassword.password);
-                window.localStorage.setItem('newpassword', modifyPassword.newpassword);
-                window.localStorage.setItem('confirmpassword', modifyPassword.confirmpassword);
-                window.localStorage.setItem('chgPwNextLogin', modifyPassword.chgPwNextLogin);
-                window.localStorage.setItem('loginIdToChangePassword', modifyPassword.loginIdToChangePassword);
+                window.localStorage.setItem('loginId', this.modifyPassword.loginId);
+                window.localStorage.setItem('password', this.modifyPassword.password);
+                window.localStorage.setItem('newpassword', this.modifyPassword.newpassword);
+                window.localStorage.setItem('confirmpassword', this.modifyPassword.confirmpassword);
+                window.localStorage.setItem('chgPwNextLogin', this.modifyPassword.chgPwNextLogin);
+                window.localStorage.setItem('loginIdToChangePassword', this.modifyPassword.loginIdToChangePassword);
                 angular.element("#modifyPassword").modal("hide");
                 window.open("../saml/login", '_blank');
                 $('#newuserDetectMessage').modal('show');
