@@ -5916,6 +5916,9 @@ public class ReceivingInspectionService {
             // delete time records.
             cnt = receivingDAO.deleteHardRiTime(session, riRecord.getRisn(), riRecord.getBusinessUnit());
             logger.debug(cnt + " records hard deleted from RiTime");
+            // delete RiReceiverClause records.
+            cnt = receivingDAO.deleteHardRiReceiverClause(session, riRecord.getRisn(), riRecord.getBusinessUnit());
+            logger.debug(cnt + " records hard deleted from RiReceiverClause");
             // delete non-W audit records
             List<RiRecordAudit> auditList = receivingDAO.getRiRecordAuditList(session, riRecord.getBusinessUnit(), riRecord.getRisn());
 

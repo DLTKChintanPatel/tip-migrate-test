@@ -1,4 +1,4 @@
-// LINT_TAG BCA2B7D6F9CD04CE7DB435E7AC8733015C63B9ACA5A87F97B62069E6E483CA0F
+// LINT_TAG 5D0FBBFFF14B3DB9B8682376EBFACE75444A37AB169344FCBF583FDC18B6661E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3153,17 +3153,25 @@ public class ReceivingDAO extends BaseDAO {
         session.save(riTime);
         return riTime;
     }
-    
+
     public int deleteHardRiTime(Session session, Long risn, String businessUnit) {
+        return deleteHardFromTableByRisnAndBU(session, "RI_TIME", risn, businessUnit);
+    }
+
+    public int deleteHardRiReceiverClause(Session session, Long risn, String businessUnit) {
+        return deleteHardFromTableByRisnAndBU(session, "RI_RECEIVER_CLAUSE", risn, businessUnit);
+    }
+
+    public int deleteHardFromTableByRisnAndBU(Session session, String tableName, Long risn, String businessUnit) {
         StringBuilder sql = new StringBuilder(128);
-        sql.append("DELETE FROM RI_TIME \n");
+        sql.append("DELETE FROM ").append(tableName).append("\n");
         sql.append("WHERE BUSINESS_UNIT = :busUnit \n");
         sql.append("  AND RISN = :risn ");
-        
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("risn", risn);
         query.setParameter("busUnit", businessUnit);
-        
+
         int result = query.executeUpdate();
         return result;
     }
