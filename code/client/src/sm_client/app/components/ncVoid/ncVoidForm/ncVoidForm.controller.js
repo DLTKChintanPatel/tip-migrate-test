@@ -45,7 +45,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncnumber"
+                "bindValue":      "ncnumber",
+                "helpdoc_key": "2313"
             },
             {
                 "id":             "ncRev",
@@ -57,7 +58,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncRev"
+                "bindValue":      "ncRev",
+                "helpdoc_key": "2813" 
             },
             {
                 "id":             "ncStatus",
@@ -69,7 +71,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncStatus"
+                "bindValue":      "ncStatus",
+                "helpdoc_key": "2319"
             },
             {
                 "id":             "ncQtyNc",
@@ -81,7 +84,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncQtyNc"
+                "bindValue":      "ncQtyNc",
+                "helpdoc_key": "2642"
             },
             {
                 "id":             "ncWhoResp",
@@ -93,7 +97,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncWhoResp"
+                "bindValue":      "ncWhoResp",
+                "helpdoc_key": "1248"
             },
             {
                 "id":             "workOrder",
@@ -105,7 +110,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "workOrder"
+                "bindValue":      "workOrder",
+                "helpdoc_key": "3385"
             },
             {
                 "id":             "ncRecNum",
@@ -117,7 +123,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncRecNum"
+                "bindValue":      "ncRecNum",
+                "helpdoc_key": "2692"
             },
             {
                 "id":             "ncPo",
@@ -129,7 +136,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncPo"
+                "bindValue":      "ncPo",
+                "helpdoc_key": "2500"
             },
             {
                 "id":             "ncLn",
@@ -141,7 +149,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncLn"
+                "bindValue":      "ncLn",
+                "helpdoc_key": "2498"
             },
             {
                 "id":             "ncSupplier",
@@ -153,7 +162,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncSupplier"
+                "bindValue":      "ncSupplier",
+                "helpdoc_key": "3090"
             },
             {
                 "id":             "ncSupPn",
@@ -165,7 +175,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncSupPn"
+                "bindValue":      "ncSupPn",
+                "helpdoc_key": "3081"
             },
             {
                 "id":             "ncInspector",
@@ -177,7 +188,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncInspector"
+                "bindValue":      "ncInspector",
+                "helpdoc_key": "1279"
             },
             {
                 "id":             "ncDateCreat",
@@ -189,7 +201,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncDateCreat"
+                "bindValue":      "ncDateCreat",
+                "helpdoc_key": "1603"
             },
             {
                 "id":             "ncLocation",
@@ -201,7 +214,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncLocation"
+                "bindValue":      "ncLocation",
+                "helpdoc_key": "2197"
             },
             {
                 "id":             "ncFailChain",
@@ -213,7 +227,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncFailChain"
+                "bindValue":      "ncFailChain",
+                "helpdoc_key": "1907"
             },
             {
                 "id":             "ncReferenceDoc",
@@ -225,7 +240,8 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "ncReferenceDoc"
+                "bindValue":      "ncReferenceDoc",
+                "helpdoc_key": "2720"
             }
         ];
 
@@ -240,7 +256,7 @@ class ncVoidFormController extends ncVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "cntLine"
+                "bindValue":      "cntLine"           
             },
             {
                 "id":             "cntCause",
