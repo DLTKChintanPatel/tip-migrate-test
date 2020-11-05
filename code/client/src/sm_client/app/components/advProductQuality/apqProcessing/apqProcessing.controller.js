@@ -1,4 +1,4 @@
-// LINT_TAG BE96E61DC5AD93231E89FAAEFAA13ADCBBC6378ACE20DB99599B7CDFD75EC0CC
+// LINT_TAG C56857840BFD72B1B2B6009BE3ED90900E1D21960F783D86FE7EB079A41BC8AA
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -680,7 +680,7 @@ class ApqProcessingController extends AdvProductQualityController {
             },
             {
                 "id":                      "owner",
-                "elementType":             "searchableinput",
+                "elementType":             "lowercasesearchableinput",
                 "displayLabelID":          "OWNER",
                 "isVisible":               true,
                 "isReadOnly":              false,
