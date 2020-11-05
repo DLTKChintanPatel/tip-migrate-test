@@ -1,4 +1,4 @@
-// LINT_TAG 1D28C4CE9A8B65390E64F3FFEFAADD7E51170213C510981987DF703F21668211
+// LINT_TAG D9B36049A1F1D9BBC78D5915B379209E84D273FEB85F31F841C6A640EFFCA08
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -677,7 +677,6 @@ class ncDispositionController extends NonconformanceController {
                 }
                 this.ncLineItem.isTextRevised = 'T';
             }
-
             this.ncLineItem.deleteTaskPlans = false;
             this.dataModified();
         } else {
@@ -687,8 +686,6 @@ class ncDispositionController extends NonconformanceController {
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.taskPlanEnable = false;
-                            this.ncLineItem.dispDescription = "";
-                            this.ncLineItem.isTextRevised = 'T';
                             this.ncLineItem.deleteTaskPlans = true;
                             this.dataModified();
                         } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
