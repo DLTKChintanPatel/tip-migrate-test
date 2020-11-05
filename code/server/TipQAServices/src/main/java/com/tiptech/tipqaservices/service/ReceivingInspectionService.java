@@ -2458,7 +2458,7 @@ public class ReceivingInspectionService {
                                     } else {
                                         //Do Nothing
                                     }
-                                } else if("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())){
+                                } else { //if("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())){
                                     //vaidate RI_PARAMETER
                                     //requirement AG-40186-0015.14 - AG-40186-0015.23
                                     if("S".equals(riSetup.getUseSupOrPnCert()) && supplierCertified) {
@@ -8705,7 +8705,7 @@ public class ReceivingInspectionService {
                     } else {
                         return false;
                     }
-                } else if("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())){
+                } else { //if("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())){
                     //vaidate RI_PARAMETER
                     //requirement AG-40186-0015.14 - AG-40186-0015.23
                     if("S".equals(riSetup.getUseSupOrPnCert()) && supplierCertified) {
