@@ -893,6 +893,7 @@ class DataService {
         window.localStorage.removeItem('confirmpassword');
         window.localStorage.removeItem('chgPwNextLogin');
         window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
 
         return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit });
     }
@@ -932,6 +933,7 @@ class DataService {
         window.localStorage.removeItem('confirmpassword');
         window.localStorage.removeItem('chgPwNextLogin');
         window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         } else {
@@ -974,6 +976,7 @@ class DataService {
         window.localStorage.removeItem('confirmpassword');
         window.localStorage.removeItem('chgPwNextLogin');
         window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             this.doSyncPut('j_spring_security_logout', {});
         } else {
@@ -1016,6 +1019,7 @@ class DataService {
         window.localStorage.removeItem('confirmpassword');
         window.localStorage.removeItem('chgPwNextLogin');
         window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
         let params = {
             "loginId":      loginId,
             "businessUnit": businessUnit

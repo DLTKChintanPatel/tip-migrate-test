@@ -112,7 +112,7 @@ class TransferController extends ComponentController {
             $log.info("doTransferSSO");
             if (window.localStorage.getItem('groupId')) {
                 let params = {
-                    "loginid":            localStorage.getItem('loginId'),
+                    "loginid":            localStorage.getItem('loginIdModify'),
                     "samlUser":           localStorage.getItem('ssoapproverlogin'),
                     "businessUnit":       localStorage.getItem('businessUnit'),
                     "userChanged":        localStorage.getItem('userChanged'),

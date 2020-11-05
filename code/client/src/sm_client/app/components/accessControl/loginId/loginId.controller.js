@@ -766,7 +766,7 @@ class LoginIdController extends ComponentController {
             this.modifyPassword.chgPwNextLogin = this.modifyPassword.chgPwNextLogin == true ? 'T' : 'F';
             if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
                 window.localStorage.setItem('moduleName', 'CHANGE_PASSWORD');
-                window.localStorage.setItem('loginId', this.modifyPassword.loginId);
+                window.localStorage.setItem('loginIdModify', this.modifyPassword.loginId);
                 window.localStorage.setItem('password', this.modifyPassword.password);
                 window.localStorage.setItem('newpassword', this.modifyPassword.newpassword);
                 window.localStorage.setItem('confirmpassword', this.modifyPassword.confirmpassword);
