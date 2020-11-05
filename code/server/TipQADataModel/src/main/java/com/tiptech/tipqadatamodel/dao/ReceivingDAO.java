@@ -1,4 +1,4 @@
-// LINT_TAG 5D0FBBFFF14B3DB9B8682376EBFACE75444A37AB169344FCBF583FDC18B6661E
+// LINT_TAG CACDCAE979A15AB30D7BA7F48B0561D2ACDE9A9EE4FB06FC8DFCD7983AA79DD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1484,7 +1484,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  G_ITEM_MASTER.COUNTRY_CODE, \n");
         sql.append("  RI_RECORD.WHO_RESP, \n");
         sql.append("  RI_RECORD.DATE_SOURCE_INSP_DUE, \n");
-        sql.append("  G_ITEM_MASTER.MODEL_NUMBER \n");
+        sql.append("  G_ITEM_MASTER.MODEL_NUMBER, \n");
+        sql.append("  RI_RECORD.DATE_APPROVED, \n");
+        sql.append("  RI_RECORD.APPROVED_BY \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1766,7 +1768,7 @@ public class ReceivingDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 95;
+                int i = 97;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -1783,6 +1785,8 @@ public class ReceivingDAO extends BaseDAO {
             dto.setWhoResp((String) item[93]);
             dto.setDateSourceInspDue((Date) item[94]);
             dto.setModelNumber((String)item[95]);
+            dto.setDateApproved((Date)item[96]);
+            dto.setApprovedBy((String)item[97]);
             results.add(dto);
         }
 
