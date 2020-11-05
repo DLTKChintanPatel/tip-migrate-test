@@ -2627,18 +2627,31 @@ class NonconformanceController extends ComponentController {
         elementToView.id = elementToView.elementId;
         elementToView.carryForwardData = (elementToView.carryForwardData == "T") ? true : false;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+
+        if (this.name == "ncIdentification") {
+            elementToView.isLocked = elementToView.isLocked === "T" ? true : false;
+            elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+            //copy original value for isLocked and canFlowOver
+            elementToView.orignalIsLocked = angular.copy(elementToView.isLocked);
+            elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
+        }
+      
         if (this.isFromNcUIConfig) {
             elementToView.forceRequired = elementToView.isRequired;
-            elementToView.isLocked = elementToView.isLocked;
-            elementToView.canFlowOver = elementToView.canFlowOver;
+            if (this.name == "ncIdentification") {
+                elementToView.isLocked = elementToView.isLocked;
+                elementToView.canFlowOver = elementToView.canFlowOver;
+            }
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateNcType(this);
             };
         }
         elementToView.isRequiredIconVisible = true;
-        elementToView.isFlowOverIconVisible = true;
-        elementToView.isLockIconVisible = true;
+        if (this.name == "ncIdentification") {
+            elementToView.isFlowOverIconVisible = true;
+            elementToView.isLockIconVisible = true;
+        }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
         elementToView.isVisible = true;
@@ -3074,6 +3087,8 @@ class NonconformanceController extends ComponentController {
                 let spec = {};
                 spec.elementId = this.lookUpUIElementById[element].elementId;
                 spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                spec.isLocked = this.lookUpUIElementById[element].isLocked ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById[element].canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -3195,8 +3210,14 @@ class NonconformanceController extends ComponentController {
             "letterFieldName":   'ncLetter',    //Filed name of letter eg: ncLetter, chLetter
             "allowLetterSelect": true,     //If you want to create CA using multiple letter then true, else false
             "defaultLine":       null,     //allowLetterSelect is false than set the current line as default line
-            "caDataField":       'canumber'       //casn or canumber in defaultLine/parentLines
+            "caDataField":       'canumber',       //casn or canumber in defaultLine/parentLines
+            "moduleFk":          this.domain.ncType.ncTypePk,
+            "moduleRev":         this.domain.ncType.typeRev,
+            "moduleName":        "NC",
+            "moduleSn":          this.domain.ncData.ncRecord.ncsn,
+            "screenName":        "ncIdentification"
         };
+
         if (this.domain.ncData.nclines.length == 1) {
             params.allowLetterSelect = false;
             params.defaultLine = this.domain.ncData.nclines[0];
@@ -3251,13 +3272,15 @@ class NonconformanceController extends ComponentController {
                         self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
                         self.isCustomElementUpdated = true;
                     }
-                    if (self.lookUpUIElementById[key].isLocked != self.lookUpUIElementById[key].isLocked) {
-                        self.lookUpUIElementById[key].isLocked = self.lookUpUIElementById[key].isLocked;
-                        self.isCustomElementUpdated = true;
-                    }
-                    if (self.lookUpUIElementById[key].canFlowOver != self.lookUpUIElementById[key].canFlowOver) {
-                        self.lookUpUIElementById[key].canFlowOver = self.lookUpUIElementById[key].canFlowOver;
-                        self.isCustomElementUpdated = true;
+                    if ( self.name == "ncIdentification") {
+                        if (self.lookUpUIElementById[key].orignalIsLocked != self.lookUpUIElementById[key].isLocked) {
+                            self.lookUpUIElementById[key].orignalIsLocked = self.lookUpUIElementById[key].isLocked;
+                            self.isCustomElementUpdated = true;
+                        }
+                        if (self.lookUpUIElementById[key].orignalCanFlowOver != self.lookUpUIElementById[key].canFlowOver) {
+                            self.lookUpUIElementById[key].orignalCanFlowOver = self.lookUpUIElementById[key].canFlowOver;
+                            self.isCustomElementUpdated = true;
+                        }
                     }
                 }
             }

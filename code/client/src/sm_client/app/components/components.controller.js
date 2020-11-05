@@ -527,6 +527,10 @@ class ComponentController {
                     i.isLocked = false;
                     updateType(self);
                 }
+                if (i.canFlowOver) {
+                    i.canFlowOver = false;
+                    updateType(self);
+                }
             });
             receiving = false;
         }

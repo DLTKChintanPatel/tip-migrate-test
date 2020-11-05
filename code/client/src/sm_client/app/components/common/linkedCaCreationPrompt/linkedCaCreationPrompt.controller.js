@@ -13,6 +13,7 @@ class LinkedCaCreationPromptController {
         this.dataService = dataService;
         this.$state = $state;
         this.$scope = $scope;
+        this.$q = $q;
         this.dataSegmentListGridContainer = 'dataSegmentListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -45,6 +46,11 @@ class LinkedCaCreationPromptController {
         this.allowLetterSelect = params.allowLetterSelect;
         this.defaultLine = params.defaultLine;
         this.caDataField = params.caDataField;
+        this.moduleFk = params.moduleFk;
+        this.moduleRev = params.moduleRev;
+        this.moduleName = params.moduleName;
+        this.moduleSn = params.moduleSn;
+        this.screenName = params.screenName;
     }
 
     isNullOrEmpty(field) {
@@ -177,91 +183,165 @@ class LinkedCaCreationPromptController {
         }
     }
 
-    createCaWithCaType(caType) {
-        //Return if no parentRecordSelected
+    /**Load custom element in screen */
+    loadCustomElements() {
+        let deferred = this.$q.defer();
         let params = {
-            "loginId":                 this.userData.loginId,
-            "isCaCreating":            true,
-            "isCaUpdating":            false,
-            "isCaDeleting":            false,
-            "userAcceptedAllWarnings": true,
-            "businessUnit":            this.userData.businessUnit,
-            "correct":                 {
-                "caType":               caType.type,
-                "typeRev":              caType.typeRev,
-                "caStatus":             'NEW',
-                "businessUnit":         this.userData.businessUnit,
-                "caNcnumber":           this.parentRecord.ncsn, //This is valid only if CA is created from NC
-                "caPn":                 this.parentRecord[this.propertyMap.caPn] ? this.parentRecord[this.propertyMap.caPn] : '',
-                "caPnRev":              this.parentRecord[this.propertyMap.caPnRev] ? this.parentRecord[this.propertyMap.caPnRev] : '',
-                "partDescription":      this.parentRecord[this.propertyMap.partDescription] ? this.parentRecord[this.propertyMap.partDescription] : '',
-                "caSupplier":           this.parentRecord[this.propertyMap.caSupplier] ? this.parentRecord[this.propertyMap.caSupplier] : '',
-                "siteCode":             this.parentRecord[this.propertyMap.siteCode] ? this.parentRecord[this.propertyMap.siteCode] : '',
-                "workOrder":            this.parentRecord[this.propertyMap.workOrder] ? this.parentRecord[this.propertyMap.workOrder] : '',
-                "caCommodity":          this.parentRecord[this.propertyMap.caCommodity] ? this.parentRecord[this.propertyMap.caCommodity] : '',
-                "caContract":           this.parentRecord[this.propertyMap.caContract] ? this.parentRecord[this.propertyMap.caContract] : '',
-                "caModelNumber":        this.parentRecord[this.propertyMap.caModelNumber] ? this.parentRecord[this.propertyMap.caModelNumber] : '',
-                "caProject":            this.parentRecord[this.propertyMap.caProject] ? this.parentRecord[this.propertyMap.caProject] : '',
-                "caPo":                 this.parentRecord[this.propertyMap.caPo] ? this.parentRecord[this.propertyMap.caPo] : '',
-                "caQtyNc":              this.parentRecord[this.propertyMap.caQtyNc] ? this.parentRecord[this.propertyMap.caQtyNc] : 0,
-                "caLotQty":             this.parentRecord[this.propertyMap.caLotQty] ? this.parentRecord[this.propertyMap.caLotQty] : 0,
-                "caQtyInsp":            this.parentRecord[this.propertyMap.caQtyInsp] ? this.parentRecord[this.propertyMap.caQtyInsp] : 0,
-                "caLn":                 this.parentRecord[this.propertyMap.caLn] ? this.parentRecord[this.propertyMap.caLn] : 0, //PO Line Number
-                "releaseNum":           this.parentRecord[this.propertyMap.releaseNum] ? this.parentRecord[this.propertyMap.releaseNum] : 0,
-                "mslLevel":             this.parentRecord[this.propertyMap.mslLevel] ? this.parentRecord[this.propertyMap.mslLevel] : '',
-                "caPartCriticality":    this.parentRecord[this.propertyMap.caPartCriticality] ? this.parentRecord[this.propertyMap.caPartCriticality] : '',
-                "caPriority":           this.parentRecord[this.propertyMap.caPriority] ? this.parentRecord[this.propertyMap.caPriority] : '',
-                "modLinkFrom":          this.parentModule,
-                "modLinkSn":            this.parentRecord[this.propertyMap.modLinkSn] ? this.parentRecord[this.propertyMap.modLinkSn] : 0,
-                "caWhoResp":            this.userData.loginId,
-                "caLocation":           this.parentRecord[this.propertyMap.caLocation] ? this.parentRecord[this.propertyMap.caLocation] : '',
-                "caFactoryCode":        this.parentRecord[this.propertyMap.caFactoryCode] ? this.parentRecord[this.propertyMap.caFactoryCode] : '',
-                "fracasIdentifier":     this.parentRecord[this.propertyMap.fracasIdentifier] ? this.parentRecord[this.propertyMap.fracasIdentifier] : '',
-                "caProgramcode":        this.parentRecord[this.propertyMap.caProgramCode] ? this.parentRecord[this.propertyMap.caProgramCode] : '',
-                "caSummary":            this.parentRecord[this.propertyMap.caSummary] ? this.parentRecord[this.propertyMap.caSummary] : '',
-                "caBuyer":              this.parentRecord[this.propertyMap.caBuyer] ? this.parentRecord[this.propertyMap.caBuyer] : '',
-                "caSupPn":              this.parentRecord[this.propertyMap.caSupPn] ? this.parentRecord[this.propertyMap.caSupPn] : '',
-                "mfgPartNumber":        this.parentRecord[this.propertyMap.mfgPartNumber] ? this.parentRecord[this.propertyMap.mfgPartNumber] : '',
-                "caDrawNum":            this.parentRecord[this.propertyMap.caDrawNum] ? this.parentRecord[this.propertyMap.caDrawNum] : '',
-                "caDrawRev":            this.parentRecord[this.propertyMap.caDrawRev] ? this.parentRecord[this.propertyMap.caDrawRev] : '',
-                "workCenter":           this.parentRecord[this.propertyMap.workCenter] ? this.parentRecord[this.propertyMap.workCenter] : '',
-                "planner":              this.parentRecord[this.propertyMap.planner] ? this.parentRecord[this.propertyMap.planner] : '',
-                "lotNumber":            this.parentRecord[this.propertyMap.lotNumber] ? this.parentRecord[this.propertyMap.lotNumber] : '',
-                "productGroup":         this.parentRecord[this.propertyMap.productGroup] ? this.parentRecord[this.propertyMap.productGroup] : '',
-                "productSubgroup":      this.parentRecord[this.propertyMap.productSubgroup] ? this.parentRecord[this.propertyMap.productSubgroup] : '',
-                "customerNumber":       this.parentRecord[this.propertyMap.customerNumber] ? this.parentRecord[this.propertyMap.customerNumber] : '',
-                "salesOrderNumber":     this.parentRecord[this.propertyMap.salesOrderNumber] ? this.parentRecord[this.propertyMap.salesOrderNumber] : '',
-                "salesOrderLineNumber": this.parentRecord[this.propertyMap.salesOrderLineNumber] ? this.parentRecord[this.propertyMap.salesOrderLineNumber] : '',
-                "workSupervisor":       this.parentRecord[this.propertyMap.workSupervisor] ? this.parentRecord[this.propertyMap.workSupervisor] : '',
-            },
-            "followupText":         '',
-            "effectivenessText":    '',
-            "dateExtendedComments": '',
-            "modLinkNum":           (this.parentModule == "NC" ? this.parentRecord.ncnumber : "")
+            "moduleFk": this.moduleFk,
+            "moduleRev": this.moduleRev,
+            "moduleSn":  this.moduleSn,
+            "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : "",
+            "moduleName": this.moduleName,
+            "screenName": this.screenName
         };
+        // this.customDataCaptureView = [];
+        this.customElements = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.dataService.getAllCustomElements(params).then(data => {
+                let message = data.message;
+                if (!message) {
+                    this.customDataDivArray = [];
+                    if (data.data.elements && data.data.elements.length > 0) {
+                        this.customElements = data.data.elements;
+                        for (let i = 0; i < data.data.elements.length; i++) {
+                            if (data.data.elements[i].canFlowOver == "T") {
+                                this.customDataDivArray.push(data.data.elements[i].elementId);
+                            }
+                        }
+                    }
+                }
+            });
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
+        }
+    }
 
-        let caDataInfo = {
-            "caRecordParams":  params,
-            "parentLines":     this.parentLines,
-            "selectedLetters": this.selectedLetters,
-            "letterFieldName": this.letterFieldName,
-            "parentRecord":    this.parentRecord
-        };
+    loadCustomElementsData() {
+        this.customElementsData = {};
+        let deferred = this.$q.defer();
+        //No need to call if there are no custom elements in screen
+        if (this.parentRecord && this.customDataDivArray.length > 0) {
+            if (this.moduleName == "NC" && this.parentRecord.ncsn) {
+                let params = {
+                    "elementId": this.customDataDivArray,
+                    "ncsn": this.parentRecord.ncsn,
+                    "screenName": this.screenName,
+                    "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : ""
+                };
+                return this.dataService.getSavedCustomElementDataForNc(params).then(data => {
+                    let message = data.data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMessLinedCaCreate').modal('show');
+                    } else {
+                        if (data.data.customElementsData) {
+                            this.customElementsData = data.data.customElementsData;
+                        }
+                    }
+                });
+            } else {
+                deferred.resolve([]);
+                return deferred.promise;
+            }
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
+        }
+    }
 
-        this.$timeout(() => {
-            this.$state.go('app.correctiveaction.caidentification', { "caType": caType, "caReturnState": this.$state.current.name, "fromModule": this.parentModule, "caDataInfo": caDataInfo, "isCreateFromOtherMod": true  });
-        }, 0);
-        // this.dataService.saveCaIdentification(params).then(data => {
-        //     data = data.data;
-        //     if (data.isSuccess) {
-        //         this.handleCreatedCaRecord(data.caRecord, caType);
-        //     } else {
-        //         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-        //         if (this.warningMessage) {
-        //             angular.element('#warningMessLinedCaCreate').modal('show');
-        //         }
-        //     }
-        // });
+    createCaWithCaType(caType) {
+        this.loadCustomElements().then(() => {
+            this.loadCustomElementsData().then(() => {
+                //Return if no parentRecordSelected
+                let params = {
+                    "loginId": this.userData.loginId,
+                    "isCaCreating": true,
+                    "isCaUpdating": false,
+                    "isCaDeleting": false,
+                    "userAcceptedAllWarnings": true,
+                    "businessUnit": this.userData.businessUnit,
+                    "correct": {
+                        "caType": caType.type,
+                        "typeRev": caType.typeRev,
+                        "caStatus": 'NEW',
+                        "businessUnit": this.userData.businessUnit,
+                        "caNcnumber": this.parentRecord.ncsn, //This is valid only if CA is created from NC
+                        "caPn": this.parentRecord[this.propertyMap.caPn] ? this.parentRecord[this.propertyMap.caPn] : '',
+                        "caPnRev": this.parentRecord[this.propertyMap.caPnRev] ? this.parentRecord[this.propertyMap.caPnRev] : '',
+                        "partDescription": this.parentRecord[this.propertyMap.partDescription] ? this.parentRecord[this.propertyMap.partDescription] : '',
+                        "caSupplier": this.parentRecord[this.propertyMap.caSupplier] ? this.parentRecord[this.propertyMap.caSupplier] : '',
+                        "siteCode": this.parentRecord[this.propertyMap.siteCode] ? this.parentRecord[this.propertyMap.siteCode] : '',
+                        "workOrder": this.parentRecord[this.propertyMap.workOrder] ? this.parentRecord[this.propertyMap.workOrder] : '',
+                        "caCommodity": this.parentRecord[this.propertyMap.caCommodity] ? this.parentRecord[this.propertyMap.caCommodity] : '',
+                        "caContract": this.parentRecord[this.propertyMap.caContract] ? this.parentRecord[this.propertyMap.caContract] : '',
+                        "caModelNumber": this.parentRecord[this.propertyMap.caModelNumber] ? this.parentRecord[this.propertyMap.caModelNumber] : '',
+                        "caProject": this.parentRecord[this.propertyMap.caProject] ? this.parentRecord[this.propertyMap.caProject] : '',
+                        "caPo": this.parentRecord[this.propertyMap.caPo] ? this.parentRecord[this.propertyMap.caPo] : '',
+                        "caQtyNc": this.parentRecord[this.propertyMap.caQtyNc] ? this.parentRecord[this.propertyMap.caQtyNc] : 0,
+                        "caLotQty": this.parentRecord[this.propertyMap.caLotQty] ? this.parentRecord[this.propertyMap.caLotQty] : 0,
+                        "caQtyInsp": this.parentRecord[this.propertyMap.caQtyInsp] ? this.parentRecord[this.propertyMap.caQtyInsp] : 0,
+                        "caLn": this.parentRecord[this.propertyMap.caLn] ? this.parentRecord[this.propertyMap.caLn] : 0, //PO Line Number
+                        "releaseNum": this.parentRecord[this.propertyMap.releaseNum] ? this.parentRecord[this.propertyMap.releaseNum] : 0,
+                        "mslLevel": this.parentRecord[this.propertyMap.mslLevel] ? this.parentRecord[this.propertyMap.mslLevel] : '',
+                        "caPartCriticality": this.parentRecord[this.propertyMap.caPartCriticality] ? this.parentRecord[this.propertyMap.caPartCriticality] : '',
+                        "caPriority": this.parentRecord[this.propertyMap.caPriority] ? this.parentRecord[this.propertyMap.caPriority] : '',
+                        "modLinkFrom": this.parentModule,
+                        "modLinkSn": this.parentRecord[this.propertyMap.modLinkSn] ? this.parentRecord[this.propertyMap.modLinkSn] : 0,
+                        "caWhoResp": this.userData.loginId,
+                        "caLocation": this.parentRecord[this.propertyMap.caLocation] ? this.parentRecord[this.propertyMap.caLocation] : '',
+                        "caFactoryCode": this.parentRecord[this.propertyMap.caFactoryCode] ? this.parentRecord[this.propertyMap.caFactoryCode] : '',
+                        "fracasIdentifier": this.parentRecord[this.propertyMap.fracasIdentifier] ? this.parentRecord[this.propertyMap.fracasIdentifier] : '',
+                        "caProgramcode": this.parentRecord[this.propertyMap.caProgramCode] ? this.parentRecord[this.propertyMap.caProgramCode] : '',
+                        "caSummary": this.parentRecord[this.propertyMap.caSummary] ? this.parentRecord[this.propertyMap.caSummary] : '',
+                        "caBuyer": this.parentRecord[this.propertyMap.caBuyer] ? this.parentRecord[this.propertyMap.caBuyer] : '',
+                        "caSupPn": this.parentRecord[this.propertyMap.caSupPn] ? this.parentRecord[this.propertyMap.caSupPn] : '',
+                        "mfgPartNumber": this.parentRecord[this.propertyMap.mfgPartNumber] ? this.parentRecord[this.propertyMap.mfgPartNumber] : '',
+                        "caDrawNum": this.parentRecord[this.propertyMap.caDrawNum] ? this.parentRecord[this.propertyMap.caDrawNum] : '',
+                        "caDrawRev": this.parentRecord[this.propertyMap.caDrawRev] ? this.parentRecord[this.propertyMap.caDrawRev] : '',
+                        "workCenter": this.parentRecord[this.propertyMap.workCenter] ? this.parentRecord[this.propertyMap.workCenter] : '',
+                        "planner": this.parentRecord[this.propertyMap.planner] ? this.parentRecord[this.propertyMap.planner] : '',
+                        "lotNumber": this.parentRecord[this.propertyMap.lotNumber] ? this.parentRecord[this.propertyMap.lotNumber] : '',
+                        "productGroup": this.parentRecord[this.propertyMap.productGroup] ? this.parentRecord[this.propertyMap.productGroup] : '',
+                        "productSubgroup": this.parentRecord[this.propertyMap.productSubgroup] ? this.parentRecord[this.propertyMap.productSubgroup] : '',
+                        "customerNumber": this.parentRecord[this.propertyMap.customerNumber] ? this.parentRecord[this.propertyMap.customerNumber] : '',
+                        "salesOrderNumber": this.parentRecord[this.propertyMap.salesOrderNumber] ? this.parentRecord[this.propertyMap.salesOrderNumber] : '',
+                        "salesOrderLineNumber": this.parentRecord[this.propertyMap.salesOrderLineNumber] ? this.parentRecord[this.propertyMap.salesOrderLineNumber] : '',
+                        "workSupervisor": this.parentRecord[this.propertyMap.workSupervisor] ? this.parentRecord[this.propertyMap.workSupervisor] : '',
+                    },
+                    "followupText": '',
+                    "effectivenessText": '',
+                    "dateExtendedComments": '',
+                    "modLinkNum": (this.parentModule == "NC" ? this.parentRecord.ncnumber : ""),
+                    "screenName": this.screenName,
+                    "moduleSn": this.moduleSn,
+                    "customElementsData": this.customElementsData
+                };
+
+                let caDataInfo = {
+                    "caRecordParams": params,
+                    "parentLines": this.parentLines,
+                    "selectedLetters": this.selectedLetters,
+                    "letterFieldName": this.letterFieldName,
+                    "parentRecord": this.parentRecord
+                };
+
+                this.$timeout(() => {
+                    this.$state.go('app.correctiveaction.caidentification', { "caType": caType, "caReturnState": this.$state.current.name, "fromModule": this.parentModule, "caDataInfo": caDataInfo, "isCreateFromOtherMod": true });
+                }, 0);
+                // this.dataService.saveCaIdentification(params).then(data => {
+                //     data = data.data;
+                //     if (data.isSuccess) {
+                //         this.handleCreatedCaRecord(data.caRecord, caType);
+                //     } else {
+                //         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                //         if (this.warningMessage) {
+                //             angular.element('#warningMessLinedCaCreate').modal('show');
+                //         }
+                //     }
+                // });
+            });
+        });
     }
 
     // handleCreatedCaRecord(caRecord, caType) {
