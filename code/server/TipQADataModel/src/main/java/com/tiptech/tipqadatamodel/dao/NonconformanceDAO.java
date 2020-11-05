@@ -1,4 +1,4 @@
-// LINT_TAG 4EB25B1FE5A1865527F9C93921062665FB187596B94FBFFFD8BEDA1143F0262D
+// LINT_TAG 83D209BBC287C319552A08770861E598E48E869E7C0D8B0835DA95499D7E4360
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5853,5 +5853,11 @@ public class NonconformanceDAO extends BaseDAO {
         List<Nonconform> nonconformList = query.list();
 
         return nonconformList;
+    }
+
+    public List<NcSerialMaster> getNcSerialMaster(String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(NcSerialMaster.class, conditions);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG BD2A4F573B2E7B8A68B513BE8A4698E97BADD2D57FDC0FE05E0ED367CA1D8D74
+// LINT_TAG D5E93E836198AAA75A3C2083B2AB14DC484641E9329217AB14ADD1352FA47275
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2500,6 +2500,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgRouting.setMrpRouteRev(Objects.toString(queryResult[5], null));
                         stgRouting.setRouteType(Objects.toString(queryResult[6], null));
                         stgRouting.setRouteReleased(Objects.toString(queryResult[7], null));
+                        stgRouting.setRouteNumber((queryResult[8] != null)? ((Number)queryResult[8]).longValue() : 1L);
 
                         stgRouting.setStepOrder((queryResult[11] != null)? ((Number)queryResult[11]).longValue() : 0L); // default not given
 

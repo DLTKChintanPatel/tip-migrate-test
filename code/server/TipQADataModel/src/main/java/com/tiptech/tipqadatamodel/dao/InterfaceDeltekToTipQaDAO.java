@@ -1,4 +1,4 @@
-// LINT_TAG 99BF7EED9150D5A63417CC528BF4FA9707C1E5E961BFC2810EE1EB12097FF90
+// LINT_TAG AD6DFED44C1C73183DDCB9D4B99B62AAC9D0D0F0C2DA6275786015F4E195DCD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,6 @@ import org.springframework.stereotype.Repository;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 import javax.servlet.ServletContext;
-import javax.servlet.ServletContextEvent;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -866,6 +865,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.add(getViewJoinString(routeViewName, operationViewName, "ROUTE_CODE"));
         sql.add(" AND ");
         sql.add(getViewJoinString(routeViewName, operationViewName, "HOST_ORGANIZATION"));
+        sql.add(" AND ");
+        sql.add(getViewJoinString(routeViewName, operationViewName, "ROUTE_NUMBER"));
         sql.add(" WHERE 1 = 1 ");
 
         setLastRunFilter(sql, viewNames.get(0));

@@ -1,4 +1,4 @@
-// LINT_TAG A9A6C80C5E764EFFF9C927FCA4611763EFC2EC662E088602FD5EFDB03607A114
+// LINT_TAG 3C0B67D671F673A2B5D886AB7293B7FBBE46DDCBAF711F5B3D56D94F480096EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.PoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
@@ -61,6 +62,7 @@ import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
+import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrQicRanksAudit;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
@@ -105,6 +107,7 @@ import com.tiptech.tipqadatamodel.dto.SrCommodityStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
@@ -136,6 +139,7 @@ import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
@@ -349,6 +353,8 @@ public class SupplierMasterService {
 
     @Autowired
     private InterfaceService interfaceService;
+    @Autowired
+    private SecurityDAO securityDAO;
 
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
@@ -2624,4 +2630,11 @@ public class SupplierMasterService {
                    req.getSupplierStatus(), req.getSiteCode(), req.getCommRefNum(), null, req.getHostOrganization());
        }
    }
+
+    public SrPwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
+        SrPwadmin srPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), SrPwadmin.class);
+        SrPwAdminResponseDTO response = new SrPwAdminResponseDTO();
+        response.setSrPwadmin(srPwadmin);
+        return response;
+    }
 }

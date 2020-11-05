@@ -1,4 +1,4 @@
-// LINT_TAG 7C0786E1422F33B7055FF3A5F0CC5E4A737ED63EE02C655C313C381AF24CBDAF
+// LINT_TAG 77EB6C3E92892864D1269CF726D59D0FA37052E444EFCF2A29F7D236E31A967D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcPointListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListResponseDTO;
@@ -26,6 +27,7 @@ import com.tiptech.tipqaservices.dto.SpcNumResultRegisterResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcNumResultsRegisterRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcNumResultsRegisterResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPointListResponseDTO;
+import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
@@ -42,6 +44,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -280,6 +283,22 @@ public class SpcController {
             response = new SpcNumResultsRegisterResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "spc/pwAdmin", method = RequestMethod.PUT)
+    public @ResponseBody
+    SpcPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
+        SpcPwAdminResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = spcService.getPwAdmin(req);
+            }
+        } catch (Exception e) {
+            response = new SpcPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

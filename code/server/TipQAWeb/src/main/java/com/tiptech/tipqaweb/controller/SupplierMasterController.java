@@ -1,4 +1,4 @@
-// LINT_TAG 73C0E65DC28C9A44C400732DD54972E1102217B435D261624E849BB0DA75DCE0
+// LINT_TAG B741536487B133878E32691737184781EFD4FBACFC03CE7786E19F0B17FC84DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.dto.SrCommodityStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
@@ -70,6 +71,7 @@ import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
@@ -1256,6 +1258,22 @@ public class SupplierMasterController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response.setMessage( e.getMessage() );
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/pwAdmin", method = RequestMethod.PUT)
+    public @ResponseBody
+    SrPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
+        SrPwAdminResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.getPwAdmin(req);
+            }
+        } catch (Exception e) {
+            response = new SrPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

@@ -132,6 +132,11 @@
         <property name="stepOrderSub" type="java.lang.Long">
             <column name="STEP_ORDER_SUB" precision="10" scale="0"/>
         </property>
+        <property name="routeNumber" type="java.lang.Long">
+            <column name="ROUTE_NUMBER" precision="10" scale="0" default="1">
+                <comment>Route Number: Used to uniquely identify records</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

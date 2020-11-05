@@ -1,4 +1,4 @@
-// LINT_TAG 43FAE3CBC1EADD4ADF7232C7C1999A4F6EFFC15D354D336D1258F4E3C01242BC
+// LINT_TAG FC69E64748BDEC36F5DFBEDADC336B6B844A5DF736E03005E44A9277EA2A792A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1391,7 +1391,7 @@ public class CustomDataCaptureService {
         uiElement.setAppliesToDM(request.getAppliesToDM());
         uiElement.setAppliesToGT(request.getAppliesToGT());
         uiElement.setAppliesToSR(request.getAppliesToSR());
-        uiElement.setAppliesToAPQ(request.getAppliesToAPQ());
+        uiElement.setAppliesToAPQ(request.getAppliesToAPQ() != null ? request.getAppliesToAPQ() : "F");
         uiElement.setDataCaptureLevel(request.getDataCaptureLevel());
         uiElement.setMachineCapable(request.getMachineCapable());
         uiElement.setMachineDataDeviceId(request.getMachineDataDeviceId());

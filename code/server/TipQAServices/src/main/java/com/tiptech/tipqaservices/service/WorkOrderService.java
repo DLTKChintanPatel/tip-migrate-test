@@ -894,8 +894,8 @@ public class WorkOrderService {
             List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
             for(WoOpStepResultDTO opSp : woOpStepRelList) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
-                BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
                 BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
+                BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setOperationStatus("W");
                 if(gWorkOrderOperationSteps.getQtyAccepted() == null) {
                     gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
