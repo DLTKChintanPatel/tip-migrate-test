@@ -1,4 +1,4 @@
-// LINT_TAG FEEB7AAEFC7BC48D197EC9AD53981D08032C6D3D6ED3B163DD90920AE100160F
+// LINT_TAG 518147532D1B484A6AA591EBBA807EA74E1CAC12ECD9DF774640E99F0EE7F61D
 
 'use strict';
 import $log from 'hlog';
@@ -690,14 +690,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
         ];
-        if (this.isViewOnlyUIConfig()) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.generalView);
-            this.disableValidationIcons(this.responseActionView);
-            this.disableValidationIcons(this.containmentActionView);
-            this.disableValidationIcons(this.riskAssessmentView);
-            this.disableValidationIcons(this.popupView);
-        }
     }
 
     drilldownRevisedBy () {
@@ -1834,6 +1826,14 @@ class caDiscrepancyController extends CorrectiveActionController {
                     }
                 }
                 this.enableDisableFields();
+                if (this.isViewOnlyUIConfig()) {
+                    this.disableValidationIcons(this.adminDrawerView);
+                    this.disableValidationIcons(this.generalView);
+                    this.disableValidationIcons(this.responseActionView);
+                    this.disableValidationIcons(this.containmentActionView);
+                    this.disableValidationIcons(this.riskAssessmentView);
+                    this.disableValidationIcons(this.popupView);
+                }
                 if (this.caRecord && this.caRecord.casn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.caRecord.casn).then( data => {

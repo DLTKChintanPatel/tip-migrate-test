@@ -1,4 +1,4 @@
-// LINT_TAG 3AFFA1436C528BB455AD16B8A05A6903FC3D3E21A3807BDE2E5DC787BEA67302
+// LINT_TAG 9275CEFCB0420A820DB16AE6CB0A0169B6435ACABE0082CFEA9CA184D9B6E897
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -2594,7 +2594,7 @@ class CorrectiveActionController extends ComponentController {
 
     // check the view-only user in caType screen
     isViewOnlyUIConfig() {
-        return this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false;
+        return this.isFromCaUIConfig && this.caTypeDomain && ((this.caTypeDomain.isScreenReadOnly ? true : false) || !this.userData.isWebAdmin);
     }
 
     updateLockStatus(lockSn, lockByOther) {

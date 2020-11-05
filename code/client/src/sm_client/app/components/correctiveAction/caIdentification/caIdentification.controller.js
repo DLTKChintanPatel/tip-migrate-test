@@ -1,4 +1,4 @@
-// LINT_TAG 74564BEBF3FB8C3EA8701A6ED874BDB671F44D3952ED9A68D014E94A6D4828E9
+// LINT_TAG 396B63D031443B8AEBF476DB6D1FB9367279FDCA96F09D540EF86B6BC68354A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1347,14 +1347,6 @@ class CaIdentificationController extends CorrectiveActionController {
                 "drilldownClickEventName": "ownerDrillDownOpen"
             }
         ];
-        if (this.isViewOnlyUIConfig()) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.criticalView);
-            this.disableValidationIcons(this.quantityView);
-            this.disableValidationIcons(this.partView);
-            this.disableValidationIcons(this.standardView);
-            this.disableValidationIcons(this.popupView);
-        }
     }
 
     drilldownCaInspector() {
@@ -2166,6 +2158,14 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.enableDisableFields();
                 if (!this.isFromCaUIConfig) {
                     this.lookUpUIElementById['owner'].isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
+                }
+                if (this.isViewOnlyUIConfig()) {
+                    this.disableValidationIcons(this.adminDrawerView);
+                    this.disableValidationIcons(this.criticalView);
+                    this.disableValidationIcons(this.quantityView);
+                    this.disableValidationIcons(this.partView);
+                    this.disableValidationIcons(this.standardView);
+                    this.disableValidationIcons(this.popupView);
                 }
                 if (this.caRecord && this.caRecord.casn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
