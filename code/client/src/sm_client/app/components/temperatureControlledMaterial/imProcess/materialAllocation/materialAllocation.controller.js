@@ -1,4 +1,4 @@
-// LINT_TAG 65562F4F8508154A153B2F94E3DFF72B0FBDCBA4D5032BD3F0F056FCC1207010
+// LINT_TAG C95793CF651AAC1B9BFC412F51A880B453F0D9BEC27A62D311CCFBCB45DAF9C4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -21,6 +21,9 @@ class MaterialAllocationController extends ComponentController {
         super('materialAllocation', dataService, $state, $q, $scope);
         this.scope = $scope;
         this.upperGridContainer = 'upperGridContainer';
+        this.lowerGridContainer = 'lowerGridContainer';
+        this.upperGridGenericName = this.enums.MATERIAL_ALLOCATION_UPPER_GRID;
+        this.lowerGridGenericName = this.enums.MATERIAL_ALLOCATION_LOWER_GRID;
         this.userData = this.dataService.getUser().getUserData();
         this.materialAllocationService = materialAllocationService;
         this.domain = materialAllocationDomain;
@@ -142,7 +145,9 @@ class MaterialAllocationController extends ComponentController {
             "dataSource": 'vm.results'
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
             $log.info('onContentReady');
             this.domain.upperGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.domain.upperGridData.length > 0) {
@@ -171,6 +176,11 @@ class MaterialAllocationController extends ComponentController {
             }
         };
 
+        gridConfig.stateStoring = initGridStateStoring( self, self.upperGridContainer, self.upperGridGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.upperGridContainer, self.upperGridGenericName, self.gridConfigList, self.vari[0] );
+        };
+
         gridConfig.onRowClick = (e) => {
         };
         return gridConfig;
@@ -189,9 +199,10 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
-
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            superOnContentReady(e);
             this.domain.lowerGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.domain.lowerGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
@@ -213,6 +224,12 @@ class MaterialAllocationController extends ComponentController {
             }
 
             this.getExpireWarining(this.domain.currentLowerSelectedRecord);
+        };
+
+        gridConfig.stateStoring = initGridStateStoring( self, self.lowerGridContainer, self.lowerGridGenericName );
+
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.lowerGridContainer, self.lowerGridGenericName, self.gridConfigList, self.vari[0] );
         };
 
         gridConfig.onRowClick = (e) => {
@@ -249,7 +266,7 @@ class MaterialAllocationController extends ComponentController {
                 if (result.allocationStatusList) {
                     result.allocationStatusList.forEach(element => {
                         this.allocationStatusList.push(element);
-                        if (element.defaultForNewAlloc === 'T') {
+                        if (element.defaultForNewAllocation === 'T') {
                             this.submitData.allocationStatus = element.allocStatus;
                         }
                     });
@@ -694,7 +711,7 @@ class MaterialAllocationController extends ComponentController {
 
     setLowerRecord(record) {
         this.domain.currentLowerSelectedRecord = record;
-        let dataGrid = getGridInstance(this.LowerGridContainer);
+        let dataGrid = getGridInstance(this.lowerGridContainer);
         dataGrid.selectRows(this.domain.currentLowerSelectedRecord);
     }
 

@@ -2,13 +2,13 @@
 <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE }}</label>
+            <label  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE }}</label>
             <input type="text" maxlength="20" id="critCode" ng-disabled="!vm.specificcriteriadomain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control"
             ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off"
             ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_CRIT_CODE, 'Specific_Criteria_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:0')"/>
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
+            <label ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
             <input type="text" maxlength="30" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
             ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"
             ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:1')" />
@@ -62,13 +62,13 @@
     </div>
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
+            <label ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
             <input type="text" validate-number maxlength="10" ng-model="vm.critRecord.displayOrder" ng-disabled="vm.isScreenReadOnly" class="form-control"
             ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
             ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:4')"/>
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION }}</label>
+            <label ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION }}</label>
             <select class="form-control" ng-model="vm.critRecord.defectLocation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
             ng-options="temp.value as temp.label for temp in vm.defectLocationElementArrayList"
             ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_LOCATION, 'Defect_Location', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:5')"></select>
@@ -77,13 +77,13 @@
             </select>  -->
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
+            <label ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
             <input type="text" maxlength="20" ng-model="vm.critRecord.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
             ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
             ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_LOCATION, 'Reference_Location', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:6')" />
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPONENT_PART_NUMBER}}">{{vm.vari[0].COMPONENT_PART_NUMBER }}</label>
+            <label ng-attr-title="{{vm.vari[0].COMPONENT_PART_NUMBER}}">{{vm.vari[0].COMPONENT_PART_NUMBER }}</label>
             <div class="input-group" style="width: 100%;">
                 <input maxlength="50" type="text" ng-model="vm.critRecord.componentPartNumber" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
                 ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
@@ -94,13 +94,13 @@
     </div>
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE}}">{{vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE }}</label>
+            <label ng-attr-title="{{vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE}}">{{vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE }}</label>
             <input type="text" maxlength="10" validate-number ng-model="vm.critRecord.forceCompReplacementCount" ng-disabled="vm.isScreenReadOnly" class="form-control"
             ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"
             ng-focus="vm.helpModalListener(vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE, 'Force_Component_Replacement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:8')" />
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
+            <label ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
             <input type="text" ng-model="vm.critRecord.businessUnit" class="form-control" readonly  name="none" autocomplete="off"
             ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:9')" />
         </div>
@@ -227,7 +227,7 @@
                         </div> -->
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
+                        <label ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
                         <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number ng-model="vm.critRecord.percentQty"
                         ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
                         ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:19')"/>                
@@ -235,7 +235,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL }}</label>
+                        <label ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL }}</label>
                         <select class="form-control" ng-model="vm.critRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable"
                         ng-options="temp.aql as temp.aql for temp in vm.aqlArrayList | orderBy: 'order'"
                         ng-focus="vm.helpModalListener(vm.vari[0].AQL, 'AQL', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:20')" ></select>
@@ -532,7 +532,7 @@
                         <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].CHARECTERISTIC, 'Characteristic', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:49')" >{{ vm.vari[0].CHARECTERISTIC }}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
+                        <label ng-attr-title="{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
                         <input max="6" min="0" step="1" onkeypress="if(this.value.length == 1) return false;" type="text" validate-number ng-change="vm.precisionChanged()" id="minDecimalPrecision"
                         ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control"
                         ng-class="{'required-field': vm.drawRedBorder}" ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:50')"/>                      
@@ -540,14 +540,14 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM }}</label>
+                        <label ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM }}</label>
                         <input type="text" validate-number max="9999999.999999" min="-9999999.999999" step="vm.stepValue" ng-change="vm.dataChanged()"
                         ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.specMinDisable" ng-blur="vm.calculateToleranceFieldValues()" ng-model="vm.critRecord.specMin"
                         class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM, 'Minimum_Measurement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:51')"/>                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEGATIVE_TOLERANCE}}">{{vm.vari[0].NEGATIVE_TOLERANCE }}</label>
+                        <label ng-attr-title="{{vm.vari[0].NEGATIVE_TOLERANCE}}">{{vm.vari[0].NEGATIVE_TOLERANCE }}</label>
                         <input type="text" validate-number max="9999999.999999" min="-9999999.999999" step="vm.stepValue" ng-change="vm.dataChanged()"
                         ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' || vm.negativeToleranceDisable" ng-blur="vm.calculateToleranceFieldValues()"
                         ng-model="vm.critRecord.negativeTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
@@ -556,14 +556,14 @@
                 </div>    
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TARGET}}">{{vm.vari[0].TARGET }}</label>
+                        <label ng-attr-title="{{vm.vari[0].TARGET}}">{{vm.vari[0].TARGET }}</label>
                         <input type="text" validate-number max="9999999.999999" min="-9999999.999999" step="vm.stepValue" ng-change="vm.dataChanged()"
                         ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.targetDisable" ng-blur="vm.calculateToleranceFieldValues()"  ng-model="vm.critRecord.target"
                         class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].TARGET, 'Target', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:53')" />                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BILETERAL_TOLERANCE}}">{{vm.vari[0].BILETERAL_TOLERANCE }}</label>
+                        <label ng-attr-title="{{vm.vari[0].BILETERAL_TOLERANCE}}">{{vm.vari[0].BILETERAL_TOLERANCE }}</label>
                         <input type="text" validate-number max="9999999.999999" min="-9999999.999999" step="vm.stepValue" ng-change="vm.dataChanged()" oninput = "makeValidFloatingPointData(this,7,6)"
                         ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.bilateralToleranceDisable" ng-blur="vm.calculateToleranceFieldValues()"
                         ng-model="vm.critRecord.bilateralTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
@@ -572,14 +572,14 @@
                 </div>      
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM }}</label>
+                        <label ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM }}</label>
                         <input type="text" validate-number max="9999999.999999" min="-9999999.999999" step="vm.stepValue"
                         ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.specMaxDisable" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
                         ng-model="vm.critRecord.specMax" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].MAXIMUM, 'Maximum_Measurement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:55')" />                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POSITIVE_TOLERANCE}}">{{vm.vari[0].POSITIVE_TOLERANCE }}</label>
+                        <label ng-attr-title="{{vm.vari[0].POSITIVE_TOLERANCE}}">{{vm.vari[0].POSITIVE_TOLERANCE }}</label>
                         <input type="text" validate-number max="9999999.999999" min="-9999999.999999" step="vm.stepValue"
                         ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.positiveToleranceDisable" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
                         ng-model="vm.critRecord.positiveTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
@@ -588,14 +588,14 @@
                 </div>   
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VALIDATE_ALPHA_NUMERIC}}">
+                        <label ng-attr-title="{{vm.vari[0].VALIDATE_ALPHA_NUMERIC}}">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-disabled="vm.isScreenReadOnly || vm.critRecord.toleranceType != 'A'" ng-change="vm.dataChanged()"
                                 ng-model="vm.critRecord.validateAlphanumVal" name="none" autocomplete="off"/>{{vm.vari[0].VALIDATE_ALPHA_NUMERIC}}
                         </label>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ALPHA_NUMERIC_TARGET}}">{{vm.vari[0].ALPHA_NUMERIC_TARGET }}</label>
+                        <label ng-attr-title="{{vm.vari[0].ALPHA_NUMERIC_TARGET}}">{{vm.vari[0].ALPHA_NUMERIC_TARGET }}</label>
                         <input type="text" maxlength="50" ng-disabled="vm.isScreenReadOnly || vm.critRecord.toleranceType != 'A' || vm.critRecord.validateAlphanumVal != 'T'" ng-change="vm.dataChanged()"
                             ng-model="vm.critRecord.alphaNumericTarget" class="form-control" name="none" autocomplete="off"/>                      
                     </div>
@@ -608,7 +608,7 @@
                     <div class="col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
-                                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T }}</label>
+                                <label ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T }}</label>
                                 <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-change="vm.dataChanged()"
                                 ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'"
                                 ng-focus="vm.helpModalListener(vm.vari[0].GD_AND_T, 'GD_T', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:57')" >
@@ -616,7 +616,7 @@
                                 </select>
                             </div>
                             <div class="col-sm-6">
-                                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
+                                <label ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
                                 <input type="text" ng-model="vm.critRecord.gdtDescription" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;"
                                 ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none"
                                 autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:58')" /> 
@@ -624,7 +624,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
-                                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
+                                <label ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
                                 <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.units2"
                                 class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:59')"/> 
@@ -637,7 +637,7 @@
                 <label class="section-font-size-header">{{vm.vari[0].FLOW_RESULTS_TO_SPC}}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SPC_CRITERIA_SN}}">{{vm.vari[0].SPC_CRITERIA_SN }}</label>
+                        <label ng-attr-title="{{vm.vari[0].SPC_CRITERIA_SN}}">{{vm.vari[0].SPC_CRITERIA_SN }}</label>
                         <input type="text" validate-number ng-model="vm.critRecord.spcCritSn" class="form-control" ng-disabled="true" ng-class="{'required-field': vm.drawRedBorder}"
                         ng-focus="vm.helpModalListener(vm.vari[0].SPC_CRITERIA_SN, 'SPC_Criteria_SN', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:60')" />   
                         <span 
@@ -776,32 +776,32 @@
             <div class="col-md-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].FREQUENCY_TYPE}}">{{vm.vari[0].FREQUENCY_TYPE }}</label>
+                        <label ng-attr-title="{{vm.vari[0].FREQUENCY_TYPE}}">{{vm.vari[0].FREQUENCY_TYPE }}</label>
                         <select class="form-control" ng-model="vm.critRecord.frequencyType" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.frequencyTypeDisable"
                         ng-focus="vm.helpModalListener(vm.vari[0].FREQUENCY_TYPE, 'Frequency_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:66')" >
                             <option ng-repeat="select in vm.frequencyTypeList"value="{{select}}">{{select}}</option>
                         </select>               
                     </div> 
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].FREQUENCY}}">{{vm.vari[0].FREQUENCY }}</label>
+                        <label ng-attr-title="{{vm.vari[0].FREQUENCY}}">{{vm.vari[0].FREQUENCY }}</label>
                         <input type="text" validate-number id="frequency" ng-model="vm.critRecord.frequency" min="0" max="9999"  ng-disabled="vm.isScreenReadOnly || vm.frequencyDisable"
                         class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
                         ng-focus="vm.helpModalListener(vm.vari[0].FREQUENCY, 'Frequency', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:67')" />                
                     </div>
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].PEICES_AND_LOTS}}">{{vm.vari[0].PEICES_AND_LOTS }}</label>
+                        <label ng-attr-title="{{vm.vari[0].PEICES_AND_LOTS}}">{{vm.vari[0].PEICES_AND_LOTS }}</label>
                         <select class="form-control" ng-model="vm.critRecord.quantityType" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.quantityTypeDisable"
                         ng-focus="vm.helpModalListener(vm.vari[0].PEICES_AND_LOTS, 'Pieces_Lots', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:68')" >
                             <option ng-repeat="select in vm.qtyTypeList"value="{{select}}">{{select}}</option>
                         </select>               
                     </div>
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY}}">{{vm.vari[0].QUANTITY }}</label>
+                        <label ng-attr-title="{{vm.vari[0].QUANTITY}}">{{vm.vari[0].QUANTITY }}</label>
                         <input type="text" validate-number id="quantity" step='0.0001' ng-model="vm.critRecord.quantity" ng-disabled="vm.isScreenReadOnly || vm.quantityDisable" class="form-control"
                         ng-class="{'required-field': vm.drawRedBorder}" ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY, 'Quantity', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:69')" />                
                     </div>
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_EXPIRES}}">{{vm.vari[0].DATE_EXPIRES }}</label>
+                        <label ng-attr-title="{{vm.vari[0].DATE_EXPIRES}}">{{vm.vari[0].DATE_EXPIRES }}</label>
                         <input type="date" ng-model="vm.dateExpires" ng-disabled="vm.isScreenReadOnly || vm.dateExpiresDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
                         ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_EXPIRES, 'Date_Expires', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:70')"/>                
                     </div>
@@ -833,17 +833,17 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-sm-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
+            <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
             <input ng-model="vm.critRecord.critDate" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly
             ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:73')" />                
         </div>
         <div class="col-sm-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY }}</label>
+            <label ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY }}</label>
             <input type="text" ng-model="vm.critRecord.whoModified" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly name="none"
             autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:74')" />                
         </div>
         <div class="col-sm-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION }}</label>
+            <label ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION }}</label>
             <input type="text" ng-model="vm.critRecord.critRev" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly name="none"
             autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:75')" />                
         </div>

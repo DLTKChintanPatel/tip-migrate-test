@@ -1,4 +1,4 @@
-// LINT_TAG 48DF474973157ABE2BF96BF74483A27A91AF846C81392B53CF923FC9C6235006
+// LINT_TAG A39704128F94335FA69BC0680B38571D7404C04B0D3A0BB7C919CFF7DF7C8D9D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -265,46 +265,45 @@ class NcIdentificationController extends NonconformanceController {
                 "isNcViewOnly":   false,
                 "securityGroups": this.userData.securityGroups,
             };
-            this.ncIdentificationService.getNcRecord(request)
-                .then(data => {
-                    if (!data.message || data.messageType === 'INFO') {
-                        this.domain.setNcData(data);
-                        this.ncData = this.domain.getNcData();
-                        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-                        this.domain.setNcType(this.ncType);
-                        this.domain.ncTypeObject = this.ncType;
-                        this.ncRecord = this.ncData.ncRecord;
-                        this.setHoldRelData();
-                        super.setHeaderInfo( this.ncRecord, this.parentScope );
-                        // let row = {
-                        //     "ncSupplier":    this.ncRecord.ncSupplier,
-                        //     "siteCode":      this.ncRecord.siteCode,
-                        //     "ncNumber":      this.ncRecord.ncnumber,
-                        //     "ncType":        this.ncRecord.ncType,
-                        //     "ncStatus":      this.ncRecord.ncStatus,
-                        //     "ncPartNumber":  this.ncRecord.ncPn,
-                        //     "ncDateCreated": this.ncRecord.ncDateCreat,
-                        //     "ncDateClosed":  this.ncRecord.ncDateCls,
-                        //     "ncSummary":     this.ncRecord.ncSummary,
-                        //     "ncPo":          this.ncRecord.ncPo,
-                        //     "ncLn":          this.ncRecord.ncLn,
-                        //     "releaseNum":    this.ncRecord.releaseNum,
-                        //     "isNcViewOnly":  true
-                        // };
+            this.ncIdentificationService.getNcRecord(request).then(data => {
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.setNcData(data);
+                    this.ncData = this.domain.getNcData();
+                    this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                    this.domain.setNcType(this.ncType);
+                    this.domain.ncTypeObject = this.ncType;
+                    this.ncRecord = this.ncData.ncRecord;
+                    this.setHoldRelData();
+                    super.setHeaderInfo( this.ncRecord, this.parentScope );
+                    // let row = {
+                    //     "ncSupplier":    this.ncRecord.ncSupplier,
+                    //     "siteCode":      this.ncRecord.siteCode,
+                    //     "ncNumber":      this.ncRecord.ncnumber,
+                    //     "ncType":        this.ncRecord.ncType,
+                    //     "ncStatus":      this.ncRecord.ncStatus,
+                    //     "ncPartNumber":  this.ncRecord.ncPn,
+                    //     "ncDateCreated": this.ncRecord.ncDateCreat,
+                    //     "ncDateClosed":  this.ncRecord.ncDateCls,
+                    //     "ncSummary":     this.ncRecord.ncSummary,
+                    //     "ncPo":          this.ncRecord.ncPo,
+                    //     "ncLn":          this.ncRecord.ncLn,
+                    //     "releaseNum":    this.ncRecord.releaseNum,
+                    //     "isNcViewOnly":  true
+                    // };
 
-                        // this.domain.setNcList( [] );
-                        // this.domain.currentGridResults = [];
-                        // this.domain.currentNcRecordIndex = 0;
-                        // this.domain.setSelectedListRow( row );
-                        this.updateWithNcRecord(self.ncRecord); // TESTING THIS
-                        this.setAccess();
-                        this.initUISortingOptions();
-                        this.loadNcIdentificationData();
-                        this.getWorkOrder();
-                        this.getAssociatedWo();
-                        this.serialMasterList = this.ncData.serialMaster;
-                    }
-                });
+                    // this.domain.setNcList( [] );
+                    // this.domain.currentGridResults = [];
+                    // this.domain.currentNcRecordIndex = 0;
+                    // this.domain.setSelectedListRow( row );
+                    this.updateWithNcRecord(self.ncRecord); // TESTING THIS
+                    this.setAccess();
+                    this.initUISortingOptions();
+                    this.loadNcIdentificationData();
+                    this.getWorkOrder();
+                    this.getAssociatedWo();
+                    this.serialMasterList = this.ncData.serialMaster;
+                }
+            });
         } else {
             this.ncData = this.domain.getNcData();
             this.serialMasterList = this.ncData.serialMaster;
@@ -356,24 +355,38 @@ class NcIdentificationController extends NonconformanceController {
                 }
             } else if (this.dataService.childNcCreating) {
                 // Creating new Child NC from Disposition and Discrepancy
+                this.ncRecord = this.ncData.ncRecord;
+                this.serialMasterList = [];
+
+                let request = {
+                    "loginId":        this.userData.loginId,
+                    "businessUnit":   this.userData.businessUnit,
+                    "ncsn":           0,
+                    "isNcViewOnly":   false,
+                    "securityGroups": this.userData.securityGroups,
+                };
+                this.ncIdentificationService.getNcRecord(request).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.ncData = data;
+                        this.ncData.ncRecord = this.ncRecord;
+                        this.domain.ncData = this.ncData;
+                    }
+                });
+
+                this.ncRecord.ncsn = 0;
                 this.ncRecord.revision = 1;
                 this.ncRecord.ncStatus = 'NEW';
-                this.ncRecord.whoModified = 'NA';
-                this.ncRecord.ncNumber = this.domain.getNcType().typeCode + '-NEW';
-                this.ncRecord.ncType = this.domain.getNcType().typeCode;
-                this.ncRecord.modLinkFrom = 'NC';
+                this.ncRecord.whoModified = this.userData.loginId;
+                this.ncRecord.ncNumber = this.ncType.typeCode + '-NEW';
+                this.ncRecord.ncType = this.ncType.typeCode;
                 this.ncRecord.modLinkTransactSn = 0;
-                this.ncRecord.modLinkSn = this.dataService.tempNcData.ncRecord.ncsn;
                 if (this.dataService.tempNcData.lineQty) {
                     this.ncRecord.ncLotQty = this.dataService.tempNcData.lineQty;
                     this.ncRecord.ncQtyInsp = this.dataService.tempNcData.lineQty;
                     this.ncRecord.ncQtyNc = this.dataService.tempNcData.lineQty;
                 }
-                /**
-                 * Clearing this value is necessary or
-                 * else we will be saving the child NC with the parent's NCSN and corrupt the data.
-                 */
-                this.ncRecord.ncsn = 0;
                 super.setHeaderInfo(this.ncRecord, this.parentScope);
                 //this.domain.isNcUpdating = true;
                 this.domain.isNcCreating = true;
@@ -5318,11 +5331,11 @@ class NcIdentificationController extends NonconformanceController {
             };
             this.dataService.getOperation(params).then(result => result.data).then(data => {
                 if (data && data.appliesToNc != 'T') {
-                    this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_NC'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                    this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_NC'), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         $('#operationCode').focus();
                     });
                 } else if (data && data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         $('#operationCode').focus();
                     });
                 }
@@ -6906,7 +6919,7 @@ class NcIdentificationController extends NonconformanceController {
         this.getNcRecordInfoAfterDescrpCreation();
     }
 
-    createLinkedNcFromSNTraceableElemTransCallback(ncRecord) {
+    createLinkedNcFromSNTraceableElemTransCallback() {
         this.getNcRecordInfoAfterDescrpCreation();
     }
 

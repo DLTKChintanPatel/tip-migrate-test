@@ -1,4 +1,4 @@
-// LINT_TAG 7B2EB1DBF2C917A104325FF68F0E16512D1C62F32F8947E80A32DABA72B25AA
+// LINT_TAG CE2F50C17E6D6C979FCBE7BFCD5D8AA6923EC86F12458A70604A728A39F24B42
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -145,6 +145,14 @@ class TcDetailController extends TraceableConfigurationController {
             }
         } );
 
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.isTcDetailFromChange || getGridInstance(self.tcLowerLevelGridContainer).hasEditData() || self.haveChangesBeenMade) {
+                event.preventDefault();
+                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+
         if ( this.domain.isShopFloorTc ) {
             this.domain.externalDomain = shopfloorexecutiondomain;
             if ( this.domain.externalDomain ) {
@@ -200,6 +208,7 @@ class TcDetailController extends TraceableConfigurationController {
             //this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
 
             this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
+            this.loadLowerLevelCommentAttachments(null);
             this.activate();
 
             this.upperLevelAuditComments = "";
@@ -933,6 +942,8 @@ class TcDetailController extends TraceableConfigurationController {
                         this.uidLowerEnabled = false;
                     }
                     this.currentLowerRecord = row;
+                } else {
+                    this.loadLowerLevelCommentAttachments(null);
                 }
             }
         };
@@ -1643,6 +1654,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.lowerLevelComments = lowerLevelData.llcustText;
             }
         } else {
+            this.lowerLevelAttachSettings.attachmentGrp = 0;
             this.lowerLevelComments = '';
         }
     }

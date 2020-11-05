@@ -1,5 +1,5 @@
 
-// LINT_TAG 61903F3F63B34899F2B8EEC49B0E90AC884DEE26E2DE5B1A2002DBD175946F3C
+// LINT_TAG 59173C4924ACCF17D4EB6FD6851493F7A49FEDC1BD93FEFAA62DC559AC3B12C9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4069,6 +4069,14 @@ class DataService {
 
     getApqPwAdmin(params) {
         return this.doPut('apq/pwAdmin', params);
+    }
+
+    getSpcPwAdmin(params) {
+        return this.doPut('spc/pwAdmin', params);
+    }
+
+    getSrPwAdmin(params) {
+        return this.doPut('sm/pwAdmin', params);
     }
 
     //////////// End of PwAdmins

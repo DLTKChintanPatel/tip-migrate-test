@@ -4,7 +4,7 @@
             <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.openInspSkillLevelFindForm()" >
                 <span class="glyphicon glyphicon-plus"></span>
             </button>
-            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.deleteSkillLevel()">
+            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly || (!vm.operationCodeSkillRelationListData || vm.operationCodeSkillRelationListData.length == 0)" ng-click="vm.deleteSkillLevel()">
                 <span class="glyphicon glyphicon-minus"></span>
             </button>
         </div>

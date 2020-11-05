@@ -31,7 +31,7 @@
                 </button>
                 <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" 
                     ng-show="!vm.domain.query.active"
-                    ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.selectedListRow"
+                    ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'A'"
                     ng-click="vm.reactivateCrit()"
                 >
                     {{vm.vari[0].REACTIVATE}}
