@@ -620,7 +620,6 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('chType');
                             window.localStorage.removeItem('chWhoResp');
                             window.localStorage.removeItem('chApprPk');
-                            window.localStorage.removeItem('loginId'),
                             window.localStorage.removeItem('password');
                             window.localStorage.removeItem('newpassword');
                             window.localStorage.removeItem('confirmpassword');
@@ -1353,7 +1352,6 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('chType');
                     window.localStorage.removeItem('chWhoResp');
                     window.localStorage.removeItem('chApprPk');
-                    window.localStorage.removeItem('loginId'),
                     window.localStorage.removeItem('password');
                     window.localStorage.removeItem('newpassword');
                     window.localStorage.removeItem('confirmpassword');

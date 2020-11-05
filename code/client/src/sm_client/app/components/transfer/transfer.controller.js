@@ -392,7 +392,6 @@ class TransferController extends ComponentController {
 
     reAuthAttemptYes() {
         this.$timeout(() => {
-            window.localStorage.setItem('moduleName', 'module');
             window.open("../saml/login", '_blank');
             $('#newuserDetectMessage').modal('show');
         }, 2000);
