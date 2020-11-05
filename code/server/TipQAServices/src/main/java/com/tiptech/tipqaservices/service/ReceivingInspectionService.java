@@ -2450,13 +2450,31 @@ public class ReceivingInspectionService {
                             boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
                             boolean partNonCertified = !isReceiverPartCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
                             if(supplierCertified || !partNonCertified) {
-                                if("T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified) {
+                                if("T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified ) {
                                     //Do not automate
-                                } else {
-                                    //automate
-                                    response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
-                                    return response;
+                                    if(!partNonCertified) {
+                                        response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
+                                        return response;
+                                    } else {
+                                        //Do Nothing
+                                    }
+                                } else if("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())){
+                                    //vaidate RI_PARAMETER
+                                    //requirement AG-40186-0015.14 - AG-40186-0015.23
+                                    if("S".equals(riSetup.getUseSupOrPnCert()) && supplierCertified) {
+                                        response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
+                                        return response;
+                                    } else if("P".equals(riSetup.getUseSupOrPnCert()) && !partNonCertified) {
+                                        response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
+                                        return response;
+                                    } else if("B".equals(riSetup.getUseSupOrPnCert()) && (supplierCertified || !partNonCertified)) {
+                                        response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
+                                        return response;
+                                    }
                                 }
+                            } else {
+                                //Do nothing
+
                             }
                         }
                         //Check for automated completion using matching completed source inspection
