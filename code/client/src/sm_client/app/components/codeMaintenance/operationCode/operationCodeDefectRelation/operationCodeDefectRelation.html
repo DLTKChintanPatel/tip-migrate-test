@@ -6,7 +6,7 @@
             <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.openDefectCodeFindForm()" >
                 <span class="glyphicon glyphicon-plus"></span>
             </button>
-            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.deleteDefectCode()">
+            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly || vm.operationCodeDefectRelationListData.length == 0" ng-click="vm.deleteDefectCode()">
                 <span class="glyphicon glyphicon-minus"></span>
             </button>
         </div>
