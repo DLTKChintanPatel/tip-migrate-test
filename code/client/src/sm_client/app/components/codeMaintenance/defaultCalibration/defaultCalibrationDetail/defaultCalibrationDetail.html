@@ -262,30 +262,23 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label ng-attr-title="{{vm.vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
-                                <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType" value="1"
+                                <input type="radio" ng-change="vm.preloadChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType" value="1"
                                     ng-click="vm.getValue()" ng-focus="vm.helpModalListener(vm.vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:25')" >
                                 {{vm.vari[0].ONE_ROW_PER_CRITERIA}}
-                            </label>
-                        </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label ng-attr-title="{{vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
-                                <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType" value="M"
-                                    ng-click="vm.getValue()" ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:26')">
-                                {{vm.vari[0].MINIMUM_SMAPLE_QUANTITY}}
                             </label>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label ng-attr-title="{{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
-                                <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType" value="S"
+                                <input type="radio" ng-change="vm.preloaddataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType" value="S"
                                     ng-click="vm.getValue()" ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:27')">
                                 {{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE}}
                             </label>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.preloadQtyType || vm.isScreenReadOnly"
-                                ng-model="vm.critRecord.SepcificValue" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
+                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.numberRowsPerPiece || vm.isScreenReadOnly"
+                                ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>

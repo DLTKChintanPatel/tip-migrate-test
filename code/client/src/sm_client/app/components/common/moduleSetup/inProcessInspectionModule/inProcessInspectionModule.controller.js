@@ -1,4 +1,4 @@
-// LINT_TAG 612AA9BC8775FBAC350AD8A8DA9093A9657222A69857B579CEE3D395F9955C8C
+// LINT_TAG 34A4A052245ADCD5E08B03AAC727BFA53F054B35CD11406C5EA8DA4684BFB32B
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -12,7 +12,7 @@ class InProcessInspectionModuleController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         currentScope = this;
-                
+
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -107,6 +107,14 @@ class InProcessInspectionModuleController {
                 angular.element('#inProcessInspectionModule').modal('hide');
             }
         });
+    }
+
+    lotResultTabOptionChanged() {
+        if (!this.inProcessInspection.editClosedInsp) {
+            this.inProcessInspection.allowEditClsInspCrit = false;
+            this.inProcessInspection.editClosedQty = false;
+            this.inProcessInspection.editClosedSerial = false;
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BEF8937320A6E71C14793D66DA762A38CD573922CF5DFEEFF67A5E856EBEC97
+// LINT_TAG 9B82B7A1198BFBFED0F2030A7BB1695C7F6160D2C1B253BF7F1AFA41C8AD5701
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -27,9 +27,9 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         var self = this;
         this.getValue = function() {
             if (this.critRecord.preloadQtyType == "S")
-                this.preloadQtyType = false;
+                this.numberRowsPerPiece = false;
             else
-                this.preloadQtyType = true;
+                this.numberRowsPerPiece = true;
         };
         // this.EnableDataCapture = function() {
         //     alert(this.DataCapture);
@@ -432,6 +432,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             this.skillLevelChanged();
             //this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
+            this.numberRowsPerPiece = this.critRecord.preloadQtyType == "S" ? false : true;
             this.handleTolearenceTypeSelection();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
                 this.loadInstructionMemoText();
@@ -504,7 +505,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 this.critRecord.measurementReq == "F";
             }
         }
-        this.defaultPreloadDataCaptureInfo();
+        //this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
 
@@ -573,13 +574,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     }
 
     defaultPreloadDataCaptureInfo () {
-        if ( !this.dataLoading ) {
-            if ( this.critRecord.measurementType == "A" ) {
-                this.critRecord.preloadQtyType = "1";
-            } else if ( this.critRecord.measurementType == "V" ) {
-                this.critRecord.preloadQtyType = "M";
-            }
-        }
+        this.critRecord.preloadQtyType = "1";
+        this.numberRowsPerPiece = true;
     }
 
     handleRequiredToolChanged () {
@@ -714,6 +710,16 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
 
     convertBooleanPropertiesToString ( property ) {
         return property == true ? "T" : "F";
+    }
+
+    preloadChanged() {
+        if (this.critRecord.preloadQtyType == "1") {
+            this.numberRowsPerPiece = true;
+            this.critRecord.numberRowsPerPiece = null;
+        } else {
+            this.numberRowsPerPiece = false;
+        }
+        this.dataChanged();
     }
 
     dataChanged () {

@@ -1,4 +1,4 @@
-// LINT_TAG 39FDDDD66696B6EFBA13B5285DCA1CA140CB2D69263D9D79A592E23BA4971763
+// LINT_TAG 885934FC2A76CBCBB0DA2AA397F2C452D83E8CAFC36F95633EAB6DEF66B8F63F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -507,15 +507,6 @@ class CaFollowUpController extends CorrectiveActionController {
             },
 
         ];
-
-        if (this.isViewOnlyUIConfig()) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.followUpView);
-            this.disableValidationIcons(this.reinspectionResultView);
-            this.disableValidationIcons(this.effectivityView);
-            this.disableValidationIcons(this.d6PermanentCorrectiveView);
-            this.disableValidationIcons(this.popupView);
-        }
     }
 
     drilldownCaFlwWho () {
@@ -904,6 +895,14 @@ class CaFollowUpController extends CorrectiveActionController {
                 // this.showHideFieldsBasedOnCaType();
                 // this.drawAsterisks();
                 this.enableDisableFields();
+                if (this.isViewOnlyUIConfig()) {
+                    this.disableValidationIcons(this.adminDrawerView);
+                    this.disableValidationIcons(this.followUpView);
+                    this.disableValidationIcons(this.reinspectionResultView);
+                    this.disableValidationIcons(this.effectivityView);
+                    this.disableValidationIcons(this.d6PermanentCorrectiveView);
+                    this.disableValidationIcons(this.popupView);
+                }
                 if (this.caRecord && this.caRecord.casn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.caRecord.casn).then( data => {
