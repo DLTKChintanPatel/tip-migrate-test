@@ -1,4 +1,4 @@
-// LINT_TAG F6F8B2AAED3A592169C0C3822FFC4DCA0410E3340CB0B2A05EF7F10C67280925
+// LINT_TAG CE671E6C8DC99E97C34CB31A77B2DFB6D6C4A028C28C97C8498EEA91859B4672
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -31,7 +31,6 @@ class MotdDetailController extends MotdController {
         $scope.$on('SAVE_MOTD_CHANGES', (event) => {
             this.saveData();
         });
-        this.changeRecordTo(self.domain.selectedRow);
         this.modulesToCheckModSpecificMotd = this.getModulesToCheckModSpecificMotd();
         this.appliesToModuleProperties = this.getAppliesToModuleProperties();
         this.populateAppliesToModuleEnabled();
@@ -120,9 +119,10 @@ class MotdDetailController extends MotdController {
     }
 
     populateAppliesToModuleEnabled() {
+        let promises = [];
         this.modulesToCheckModSpecificMotd
             .forEach(module => {
-                this.motdDetailService
+                let promise = this.motdDetailService
                     .checkModSpecificMotdByModule(this.userData.loginId, this.userData.businessUnit, module, this.userData.securityGroups)
                     .then(({ message, modSpecificMotd }) => {
                         if (message) {
@@ -134,7 +134,10 @@ class MotdDetailController extends MotdController {
                     }).catch(ex => {
                         console.log("while loading pwadmin: " + module), $log.error(ex);
                     });
+                promises.push(promise);
             });
+        Promise.all(promises)
+            .then(() => this.changeRecordTo(this.domain.selectedRow));
     }
 
     changeRecordTo(record) {
@@ -146,7 +149,7 @@ class MotdDetailController extends MotdController {
             this.record = angular.copy(record);
             this.record.isScreenReadOnly = this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly;
             this.loadMotdMemo(this.record.motdMtsn);
-            this.recordIsReadOnly = (this.record.appliesToGt == "T" || this.record.appliesToGt == true) && !this.isGtMotdEnabled;
+            this.recordIsReadOnly = (this.record.appliesToGt == "T" || this.record.appliesToGt == true) && !this.appliesToModuleProperties.GT.enabled;
             this.initializeAttachmentBar();
         }, 0);
     }

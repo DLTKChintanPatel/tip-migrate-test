@@ -1,4 +1,4 @@
-// LINT_TAG 8568FDE53B9DC5E66D8782D42DE8C74542FDC90C34D7028196C1B796709E0124
+// LINT_TAG 25C61648D1E7F29728A59DA19157EE93EB8C0EC550B63D2F23DB8FBAD0EBE34E
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -208,7 +208,7 @@ class RITraceabilityController extends ReceivingInspectionController {
                     row.heatCode = this.heatCode ? this.heatCode.toUpperCase() : row.heatCode;
                 }
                 if (!this.hostInventoryItemNumber) {
-                    row.inventoryItemNumber = this.inventoryItemNumber ? inventoryItemNumber.toUpperCase() : row.inventoryItemNumber;
+                    row.inventoryItemNumber = this.inventoryItemNumber ? this.inventoryItemNumber.toUpperCase() : row.inventoryItemNumber;
                 }
                 if (this.domain.riSetup.editExpirDate == 'T') {
                     row.shelfLifeExpire = this.shelfLifeExpire ? this.shelfLifeExpire : row.shelfLifeExpire;
