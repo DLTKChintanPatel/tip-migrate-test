@@ -130,6 +130,9 @@
     <property name="errorMsgClob" type="clob">
       <column name="ERROR_MSG"/>
     </property>
+    <property name="llSupplyType" type="string">
+      <column name="LL_SUPPLY_TYPE" length="20"/>
+    </property>
   </class>
 
   <database-object>

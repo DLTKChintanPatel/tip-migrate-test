@@ -243,6 +243,9 @@
         <comment>A numerical value used to reference the Step Order field.</comment>
       </column>
     </property>
+    <property name="llSupplyType" type="string">
+      <column name="LL_SUPPLY_TYPE" length="20"/>
+    </property>
     <one-to-one name="snBomLowerExt" class="com.tiptech.tipqadatamodel.domain.SnBomLowerExt" cascade="all" />
   </class>
 
