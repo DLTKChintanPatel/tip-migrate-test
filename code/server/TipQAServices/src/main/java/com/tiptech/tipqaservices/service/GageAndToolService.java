@@ -1,4 +1,4 @@
-// LINT_TAG 20B613F3A04B51E294120FFE46B8E73A0CB6AF8CCDC4010BF9D8E1B3BCAB6E42
+// LINT_TAG 92430CC0B896DA895E9F04D408F249C4E417F4CD36472D1C44C52F7CA4C1E33B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,7 @@ import com.tiptech.tipqadatamodel.domain.GtTransUse;
 import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtTypeExt;
+import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
@@ -1030,9 +1031,11 @@ public class GageAndToolService {
                     tx.setTimeout(1000);
                     gtMasterDAO.saveOrUpdateGtMaster(session, newGtMaster, req.isIsNew());
                     if(updateGtType) {
+                        GtTypeHist gtTypeHist = gtTypeDao.getGtTypeHistByRevision(session, gtType.getGtype(), gtType.getTypeRev(), gtType.getBusinessUnit());
                         gtType.setToolNumIndex(gtType.getToolNumIndex() + 1);
-                        gtType.setTypeRev(gtType.getTypeRev() + 1);
-                        gtTypeDao.saveOrUpdateGtType(session, gtType, false);
+                        copyProperties(gtType, gtTypeHist);
+                        session.update(gtType);
+                        session.update(gtTypeHist);
                     }
                     tx.commit();
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), newGtMaster.getToolNum());
@@ -1123,7 +1126,7 @@ public class GageAndToolService {
         String toolNum = null;
         if(gtype.getAutoSequenceToolnumbers().equals("T")) {
             toolNum = isNullorEmpty(gtype.getToolNumPrefix())? toolNum : gtype.getToolNumPrefix();
-            toolNum = toolNum + getPaddedSn(gtype.getToolNumIndex());
+            toolNum = toolNum + getPaddedSn(gtype.getToolNumIndex() + 1);
         } 
         if(gtype.getAutoSequenceToolnumbers().equals("T") && gtype.getForceAutoSequenceUse().equals("T")) {
             gtMaster.setToolNum(toolNum);
