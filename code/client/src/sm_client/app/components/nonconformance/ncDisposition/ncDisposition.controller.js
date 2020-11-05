@@ -1,4 +1,4 @@
-// LINT_TAG D9B36049A1F1D9BBC78D5915B379209E84D273FEB85F31F841C6A640EFFCA08
+// LINT_TAG A86EA72091417BB8F06FC0AB9B559E1084A483D131410295AB4ADC4803C54B59
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -222,6 +222,15 @@ class ncDispositionController extends NonconformanceController {
                         this.domain.setNcType(this.ncType);
                         this.domain.ncTypeObject = this.ncType;
                         this.ncRecord = this.ncData.ncRecord;
+                        let currentNumber = 0;
+                        if (this.currentNumber && this.currentNumber > -1) {
+                            this.ncLineItem = this.getNCLine( this.currentNumber );
+                        } else {
+                            if (this.domain.currentSelectedLetter) {
+                                currentNumber = this.getCurrentSelectedLetterIndex();
+                            }
+                            this.ncLineItem = this.getNCLine( currentNumber );
+                        }
                         super.setHeaderInfo( this.ncRecord, this.parentScope );
                         this.updateWithNcRecord(self.ncRecord); // TESTING THIS
                     }
