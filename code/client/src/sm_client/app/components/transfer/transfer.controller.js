@@ -1,4 +1,4 @@
-// LINT_TAG 96E4EEE4683C90B8B39FC578C8AC4516914BA4C1E3000C4DD15149585E5D5C04
+// LINT_TAG 5533D58F41D9BDBE9A4DBB8B0A93C78A99FA881EDA7FE41190BA87FD9EF852FB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -154,7 +154,8 @@ class TransferController extends ComponentController {
                                 "newpassword":             localStorage.getItem('newpassword'),
                                 "confirmpassword":         localStorage.getItem('confirmpassword'),
                                 "chgPwNextLogin":          localStorage.getItem('chgPwNextLogin'),
-                                "loginIdToChangePassword": localStorage.getItem('loginIdToChangePassword')
+                                "loginIdToChangePassword": localStorage.getItem('loginIdToChangePassword'),
+                                "ssoUser":                 true
                             };
                             this.dataService.changeOtherPassword(modifyPassword).then(result => {
                                 let message = result.data.message;
@@ -167,7 +168,7 @@ class TransferController extends ComponentController {
                                         self.error = self.vari[0][message];
                                     }
                                     //angular.element('#modifyPassword').modal('hide');
-                                    angular.element('#pwChangeError').modal('show');
+                                    angular.element('#pwChangeFailed').modal('show');
                                 }
                             });
                         } else {
