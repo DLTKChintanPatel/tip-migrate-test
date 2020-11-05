@@ -1,4 +1,4 @@
-// LINT_TAG 60905D65487C2CEBDA3E72BD5672E6B288F7A3F75EBC3C61697FB4C01C93FB22
+// LINT_TAG ADF13CF09254EB7FE21AB085B737D3428CEA1A73C2B616A48E1846B6C87D6CC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5101,53 +5101,7 @@ public class InterfaceToTipQaDataService {
                     "Completed Customer Site", logs);
 
             // SITE CONTACTS
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Started Customer Site Contacts", logs);
-            List<StgCustomerSiteContacts> stgCustomerSiteContacts = stgCustomerDAO.getCustomerSiteContacts(
-                    businessUnit);
-            for (StgCustomerSiteContacts stgSiteContacts : stgCustomerSiteContacts) {
-                String errorMessage = null;
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "CustomerSiteContacts record: " + stgSiteContacts.getCustomerSiteContactsId(), logs);
-                GCustomerSiteContacts gCustomerSiteContacts = stgCustomerDAO.getGCustomerSiteContacts(businessUnit,
-                        stgSiteContacts.getCustomerNumber(), stgSiteContacts.getHostAddressId(),
-                        stgSiteContacts.getHostContactId());
-                Boolean newRecord = !(gCustomerSiteContacts.getGCustomerSiteContactsPk() > 0L);
-
-
-                String[] nullPropertyNames = getNullPropertyNames(stgSiteContacts);
-                if (newRecord) {
-                    long maxSiteId = stgCustomerDAO.getMaxSiteIdOfCustomerSiteContact(
-                            stgSiteContacts.getCustomerNumber(), businessUnit);
-                    gCustomerSiteContacts.setContactId(1L);
-                    gCustomerSiteContacts.setSiteId(maxSiteId + 1);
-                } else {
-                    String[] defaultProperties = {"contactId", "siteId"};
-                    propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
-                            Arrays.stream(defaultProperties)).toArray(String[]::new);
-                }
-
-                copyProperties(stgSiteContacts, gCustomerSiteContacts, propertiesToSkip);
-                gCustomerSiteContacts.setRStatus("A");
-                if ("D".equals(stgSiteContacts.getTransType())) {
-                    gCustomerSiteContacts.setRStatus("I");
-                }
-                Boolean saveResult = true;
-                try {
-                    gCustomerDAO.saveOrUpdateCustomerSiteContact(gCustomerSiteContacts);
-                } catch (Exception e) {
-                    saveResult = false;
-                    errorMessage = e.getMessage();
-                    logger.error(e);
-                }
-                stgSiteContacts.setrStatus(saveResult ? "C" : "E");
-                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSiteContacts);
-                stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false, logId, agentInfo, logs);
-
-            }
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Customer Site Contacts", logs);
-            response = true;
+            processCustomerSiteContactSubAgent(agentInfo, logId, logs);
 
         } catch (Exception e) {
             String stackTrace = AgentUtil.getStackTraceMessage(e);
@@ -5162,6 +5116,73 @@ public class InterfaceToTipQaDataService {
                     agentRecordProcessCount + " Records have been processed by the Customer Agent");
         }
         return response;
+    }
+
+    private Boolean processCustomerSiteContactSubAgent(AgentInfoDTO agentInfo,
+                                                       long logId, List<AgentLogDTO> logs) throws Exception {
+        Boolean response = true;
+        String [] propertiesToSkip = null;
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "Started Customer Site Contacts", logs);
+        List<StgCustomerSiteContacts> stgCustomerSiteContacts = stgCustomerDAO.getCustomerSiteContacts(
+                agentInfo.getBusinessUnit());
+        for (StgCustomerSiteContacts stgSiteContacts : stgCustomerSiteContacts) {
+            String errorMessage = null;
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "CustomerSiteContacts record: " + stgSiteContacts.getCustomerSiteContactsId(), logs);
+            GCustomerSiteContacts gCustomerSiteContacts = stgCustomerDAO.getGCustomerSiteContacts(agentInfo.getBusinessUnit(),
+                    stgSiteContacts.getCustomerNumber(), stgSiteContacts.getHostAddressId(),
+                    stgSiteContacts.getHostContactId());
+            Boolean newRecord = !(gCustomerSiteContacts.getGCustomerSiteContactsPk() > 0L);
+
+            String[] nullPropertyNames = getNullPropertyNames(stgSiteContacts);
+            if (newRecord) {
+                boolean isSiteContactAdded = populateCustomerSiteInformationToSiteContact(stgSiteContacts, gCustomerSiteContacts);
+                if(!isSiteContactAdded) {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "InterfaceToTipQaDAO.processCustomerSiteContactSubAgent Error: Customer Site Not found for Customer Site Contact" , logs);
+                    continue;
+                }
+            } else {
+                String[] defaultProperties = {"contactId", "siteId"};
+                propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
+                        Arrays.stream(defaultProperties)).toArray(String[]::new);
+            }
+
+            copyProperties(stgSiteContacts, gCustomerSiteContacts, propertiesToSkip);
+            gCustomerSiteContacts.setRStatus("A");
+            if ("D".equals(stgSiteContacts.getTransType())) {
+                gCustomerSiteContacts.setRStatus("I");
+            }
+            Boolean saveResult = true;
+            try {
+                gCustomerDAO.saveOrUpdateCustomerSiteContact(gCustomerSiteContacts);
+            } catch (Exception e) {
+                saveResult = false;
+                errorMessage = e.getMessage();
+                logger.error(e);
+            }
+            stgSiteContacts.setrStatus(saveResult ? "C" : "E");
+            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSiteContacts);
+            stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false, logId, agentInfo, logs);
+
+        }
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "Completed Customer Site Contacts", logs);
+        return response;
+    }
+
+    private boolean populateCustomerSiteInformationToSiteContact(StgCustomerSiteContacts customerSiteContacts, GCustomerSiteContacts gCustomerSiteContacts) {
+        GCustomerSites gCustomerSites = stgCustomerDAO.getGCustomerSites(customerSiteContacts.getBusinessUnit(),
+                customerSiteContacts.getCustomerNumber(), customerSiteContacts.getHostAddressId());
+        if(gCustomerSites.getGCustomerSitesPk() == 0) {
+            return false;
+        }
+        gCustomerSiteContacts.setSiteId(gCustomerSites.getSiteId());
+        long contactId = stgCustomerDAO.getMaxContactIdOfCustomerSiteContact(gCustomerSites.getCustomerNumber(),
+                gCustomerSites.getSiteId(), gCustomerSites.getBusinessUnit());
+        gCustomerSiteContacts.setContactId(contactId+1);
+        return true;
     }
 
     public Boolean processAgentPoLine(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
