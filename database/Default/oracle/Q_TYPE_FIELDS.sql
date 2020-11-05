@@ -925,5 +925,7 @@ insert into q_type_fields (Q_TYPE, Q_FIELD_ID, Q_ORDER) values ('GT_MS', 895, 25
 insert into q_type_fields (q_type, q_field_id, q_order, grouping_key, q_op_group_name, mru_name, modal_name) values('NC', 896, 121, null, 'textfind', null, 'causeCodeFindForm');
 insert into q_type_fields (q_type, q_field_id, q_order, grouping_key, q_op_group_name, mru_name, modal_name) values('NC', 897, 122, null, 'textfind', null, 'causeCodeFindForm');
 insert into q_type_fields (q_type, q_field_id, q_order, grouping_key, q_op_group_name, mru_name, modal_name) values('NC', 898, 123, null, 'textfind', null, 'causeCodeFindForm');
+insert into q_type_fields (q_type, q_field_id, q_order, grouping_key, q_op_group_name) values ('GT_PR', 549, 27, 'GT_PROCESS_GROUP', 'text');
+insert into q_type_fields (q_type, q_field_id, q_order, grouping_key, q_op_group_name) values ('GT_PR', 550, 28, 'GT_PROCESS_GROUP', 'text');
 Commit;
 Exit;
