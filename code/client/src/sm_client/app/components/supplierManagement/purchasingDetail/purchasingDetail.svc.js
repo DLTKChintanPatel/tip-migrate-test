@@ -1,4 +1,4 @@
-// LINT_TAG 4628AFB0E7E2068DA2AE9F2EC3A23266C008D5C092B900C6E3E8A6A48E22CA96
+// LINT_TAG A01CF0E47768F9E64894FA5E2302A75FA2D3A197695095E3DF5ED47BFF4A6F65
 'use strict';
 import $log from 'hlog';
 
@@ -384,9 +384,10 @@ class PurchasingDetailService {
                 "caption":   lang.DESCRIPTION,
             },
             {
-                "alignment": 'center',
-                "dataField": 'origBusinessUnit',
-                "caption":   lang.ORIGINATING_BUSINESS_UNIT,
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "allowEditing": false,
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
             },
             {
                 "alignment": 'center',
