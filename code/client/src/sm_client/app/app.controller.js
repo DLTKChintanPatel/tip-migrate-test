@@ -1,4 +1,4 @@
-// LINT_TAG 50F967BC1CD660ABBBBDE29E75C3D34223FFCA9D6B969C61D37EB75069EFD948
+// LINT_TAG 90C220608044F1CA9F08C723D7D33DF321EBDD88B1E3423D69E866D6A475C0F5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4031,7 +4031,7 @@ class AppController extends ComponentController {
                         "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtType475 ? this.userData.gtData.gtAccessMap.GTfrmGtType475.accessType : "N"
                     },
                     {
-                        "isVisible":  this.userCanViewPage('GTfrmNotificationTemplate475') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                        "isVisible":  this.userCanViewPageForGt('GTfrmNotificationTemplate475') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                         "name":       lang.NOTIFICATION_TEMPLATE,
                         "url":        "app.gtnotificationtemplate",
                         "parentName": "app.gtnotificationtemplate",
