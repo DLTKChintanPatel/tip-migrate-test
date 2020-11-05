@@ -1,4 +1,4 @@
-// LINT_TAG 5533D58F41D9BDBE9A4DBB8B0A93C78A99FA881EDA7FE41190BA87FD9EF852FB
+// LINT_TAG 678EEA46160A3E8C756C6D9CBEF7E18873F67C982C1CC4F317562E663BC92356
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -112,7 +112,7 @@ class TransferController extends ComponentController {
             $log.info("doTransferSSO");
             if (window.localStorage.getItem('groupId')) {
                 let params = {
-                    "loginid":            localStorage.getItem('loginIdModify'),
+                    "loginid":            localStorage.getItem('loginId'),
                     "samlUser":           localStorage.getItem('ssoapproverlogin'),
                     "businessUnit":       localStorage.getItem('businessUnit'),
                     "userChanged":        localStorage.getItem('userChanged'),
@@ -145,39 +145,36 @@ class TransferController extends ComponentController {
                 console.log("after validate approved group");
                 return;
             } else {
-                switch (window.localStorage.getItem("moduleName")) {
-                    case "CHANGE_PASSWORD":
-                        if (this.userData.loginId == window.localStorage.getItem('loginId')) {
-                            let modifyPassword = {
-                                "loginId":                 localStorage.getItem('loginId'),
-                                "password":                localStorage.getItem('password'),
-                                "newpassword":             localStorage.getItem('newpassword'),
-                                "confirmpassword":         localStorage.getItem('confirmpassword'),
-                                "chgPwNextLogin":          localStorage.getItem('chgPwNextLogin'),
-                                "loginIdToChangePassword": localStorage.getItem('loginIdToChangePassword'),
-                                "ssoUser":                 true
-                            };
-                            this.dataService.changeOtherPassword(modifyPassword).then(result => {
-                                let message = result.data.message;
-                                console.log(message);
-                                if (message == "SUCCESS") {
-                                    this.warningMessage = this.vari[0].PW_CHANGE_SUCCESS;
-                                    angular.element('#ssoLoginChangeAcc').modal('show');
-                                } else {
-                                    if (message) {
-                                        self.error = self.vari[0][message];
-                                    }
-                                    //angular.element('#modifyPassword').modal('hide');
-                                    angular.element('#pwChangeFailed').modal('show');
+                if (window.localStorage.getItem("moduleName") && window.localStorage.getItem("moduleName") == "CHANGE_PASSWORD") {
+                    if (this.userData.loginId == window.localStorage.getItem('loginId')) {
+                        let modifyPassword = {
+                            "loginId":                 localStorage.getItem('loginId'),
+                            "password":                localStorage.getItem('password'),
+                            "newpassword":             localStorage.getItem('newpassword'),
+                            "confirmpassword":         localStorage.getItem('confirmpassword'),
+                            "chgPwNextLogin":          localStorage.getItem('chgPwNextLogin'),
+                            "loginIdToChangePassword": localStorage.getItem('loginIdToChangePassword'),
+                            "ssoUser":                 true
+                        };
+                        this.dataService.changeOtherPassword(modifyPassword).then(result => {
+                            let message = result.data.message;
+                            console.log(message);
+                            if (message == "SUCCESS") {
+                                this.warningMessage = this.vari[0].PW_CHANGE_SUCCESS;
+                                angular.element('#ssoLoginChangeAcc').modal('show');
+                            } else {
+                                if (message) {
+                                    self.error = self.vari[0][message];
                                 }
-                            });
-                        } else {
-                            this.warningMessage = this.vari[0].PASSWORD_CHANCE_UNSUCESSFUL_TRY_AGAIN;
-                            angular.element( '#reAuthAttempt' ).modal( 'show' );
-                        }
-                        break;
-                    default:
-                        break;
+                                //angular.element('#modifyPassword').modal('hide');
+                                angular.element('#pwChangeFailed').modal('show');
+                            }
+                        });
+                    } else {
+                        this.warningMessage = this.vari[0].PASSWORD_CHANCE_UNSUCESSFUL_TRY_AGAIN;
+                        angular.element( '#reAuthAttempt' ).modal( 'show' );
+                    }
+                    return;
                 }
             }
         }
