@@ -1,4 +1,4 @@
-// LINT_TAG A86EA72091417BB8F06FC0AB9B559E1084A483D131410295AB4ADC4803C54B59
+// LINT_TAG AA9C50D346BA6E0CBEA5254BF62DA4DCA8D38DA13CAA193BFEF6EE743EA1E64E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -204,6 +204,18 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
+    updateNcLineItem () {
+        let currentNumber = 0;
+        if (this.currentNumber && this.currentNumber > -1) {
+            this.ncLineItem = this.getNCLine( this.currentNumber );
+        } else {
+            if (this.domain.currentSelectedLetter) {
+                currentNumber = this.getCurrentSelectedLetterIndex();
+            }
+            this.ncLineItem = this.getNCLine( currentNumber );
+        }
+    }
+
     loadData ( self ) {
         if (this.ncsn) {
             let request = {
@@ -222,15 +234,7 @@ class ncDispositionController extends NonconformanceController {
                         this.domain.setNcType(this.ncType);
                         this.domain.ncTypeObject = this.ncType;
                         this.ncRecord = this.ncData.ncRecord;
-                        let currentNumber = 0;
-                        if (this.currentNumber && this.currentNumber > -1) {
-                            this.ncLineItem = this.getNCLine( this.currentNumber );
-                        } else {
-                            if (this.domain.currentSelectedLetter) {
-                                currentNumber = this.getCurrentSelectedLetterIndex();
-                            }
-                            this.ncLineItem = this.getNCLine( currentNumber );
-                        }
+                        this.updateNcLineItem();
                         super.setHeaderInfo( this.ncRecord, this.parentScope );
                         this.updateWithNcRecord(self.ncRecord); // TESTING THIS
                     }
@@ -255,6 +259,8 @@ class ncDispositionController extends NonconformanceController {
 
         if (this.ncRecord) {
             this.useDispositionManager = this.ncType.activateDispositionManager === 'T' && (this.ncRecord.ncSerials !== 'F' || this.ncRecord.ncLotControlled !== 'F') && this.ncRecord.ncQtyNc === 1;
+
+            this.updateNcLineItem();
 
             // BEGIN FROM DISPOSITION MANAGER
             if (this.useDispositionManager) {
@@ -2086,6 +2092,7 @@ class ncDispositionController extends NonconformanceController {
                 } else {
                     this.ncData.ncRecord = data.ncRecord;
                     this.domain.setNcData(this.ncData);
+                    this.updateNcLineItem();
                     this.updateWithNcRecord(this.ncData.ncRecord);
                     if (this.forceProcessChildNc) {
                         this.processChildNc();
@@ -2634,6 +2641,7 @@ class ncDispositionController extends NonconformanceController {
                                 } else {
                                     self.domain.setNcData( ncData );
                                     self.ncRecord = ncData.ncRecord;
+                                    this.updateNcLineItem();
                                     this.updateWithNcRecord(this.ncRecord);
                                     if ( self.userData.restrictSupplier ) {
                                         self.getDefaultContacts();
@@ -2679,6 +2687,7 @@ class ncDispositionController extends NonconformanceController {
                     angular.element( '#findAssigneeModel' ).modal( 'hide' );
                     self.ncData.ncRecord = data.ncRecord;
                     self.ncRecord = data.ncRecord;
+                    // this.updateNcLineItem();
                     super.setHeaderInfo( self.ncRecord, self.parentScope );
                     // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                     super.navigateToPage( 'ncapprovals', {}, true );
