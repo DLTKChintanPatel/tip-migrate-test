@@ -1,4 +1,4 @@
-// LINT_TAG 33A4D1128A27656278E91CE122A500710ADCE38700828217459F1ABA069992ED
+// LINT_TAG E5BDD3CA9C60A79E3C669FE3BC1685FBF3CC8D6C6D9D8BA09F7E5F168091AF20
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpSkipLotAuditTrailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSkipLotListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
@@ -62,6 +63,7 @@ import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
+import com.tiptech.tipqaservices.dto.IpSkipLotAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSkipLotListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSkipLotSaveUpdateRequestResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
@@ -1250,6 +1252,22 @@ public class IPInspectionController {
             System.out.println(request.toString());
             logger.error("Exception Occured : " + th.getMessage(), th);
             response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ip/getIpSkipLotAuditTrail", method = RequestMethod.PUT)
+    public IpSkipLotAuditTrailResponseDTO getIpSkipLotAuditTrail(@RequestBody IpSkipLotAuditTrailRequestDTO request) {
+        IpSkipLotAuditTrailResponseDTO response = new IpSkipLotAuditTrailResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.getIpSkipLotAuditTrail(request);
+            }
+        } catch (Throwable e) {
+            System.out.println(request.toString());
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

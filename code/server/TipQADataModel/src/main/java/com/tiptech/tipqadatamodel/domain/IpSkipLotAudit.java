@@ -1,6 +1,11 @@
-// LINT_TAG 54CBC6AADB753F5C5538A5A5250B42BA4D883B837F2FEF42589581CCA77AEBFA
+// LINT_TAG 95D51C742BB094BE948889B5F7641D5E18DE06EC6242C9AF87E5481C2F63D350
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
 import java.util.Date;
 
@@ -14,8 +19,12 @@ public class IpSkipLotAudit extends DomainBase {
   private String partGroup;
   private long lotsSkipped;
   private long currentSkipped;
+  @JsonSerialize(using= JsonDateDetailedSerializer.class)
+  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
   private Date lastSkipDate;
   private Long lastSkipSn;
+  @JsonSerialize(using= JsonDateDetailedSerializer.class)
+  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
   private Date lastInspection;
   private long overrideDays;
   private long qualLotsReq;
@@ -25,6 +34,8 @@ public class IpSkipLotAudit extends DomainBase {
   private String businessUnit;
   private long revision;
   private String whoModified;
+  @JsonSerialize(using= JsonDateDetailedSerializer.class)
+  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
   private Date dateModified;
   private Long ipSkipLotPk;
   private long ipSkipLotAuditPk;

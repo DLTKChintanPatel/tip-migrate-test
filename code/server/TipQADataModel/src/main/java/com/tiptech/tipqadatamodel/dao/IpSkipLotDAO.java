@@ -1,8 +1,9 @@
-// LINT_TAG 4A37E3DEC571793EB69DAEFA909E189F50B83644F9451F6F3B25F90B906F3191
+// LINT_TAG 80CF265E396AA838730A5D3FE15461CA3870562198F9C321F55382B2ABEF6B8A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSkipLot;
 import com.tiptech.tipqadatamodel.domain.IpSkipLotAudit;
+import com.tiptech.tipqadatamodel.dto.IpSkipLotAuditTrailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSkipLotListRequestDTO;
 import org.hibernate.Session;
 import org.springframework.beans.BeanUtils;
@@ -51,10 +52,10 @@ public class IpSkipLotDAO extends BaseDAO{
             conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "overrideDays", request.getOverrideDays()));
         }
         if (!isNull(request.getLastSkipDate())) {
-            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "lastSkipDate", request.getLastSkipDate()));
+            conditions.add(new BaseDAO.QueryCondition(ConditionType.GE, "lastSkipDate", request.getLastSkipDate()));
         }
         if (!isNull(request.getLastInspection())) {
-            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "lastInspection", request.getLastInspection()));
+            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.LT, "lastInspection", request.getLastInspection()));
         }
         return queryList(IpSkipLot.class, conditions);
     }
@@ -72,10 +73,10 @@ public class IpSkipLotDAO extends BaseDAO{
     }
 
     public IpSkipLot getIpSkipLotRecord(String partGroup, String partNumber, String operationCode, String partRevision,
-                                        String rStatus, String businessUnit, boolean isForSkipping) {
+                                        String rStatus, List<String> businessUnits, boolean isForSkipping) {
         Session session = sessionFactory.getCurrentSession();
         List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new BaseDAO.QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "rStatus", rStatus));
         if (!isNullorEmpty(partGroup)) {
             conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partGroup", partGroup));
@@ -91,5 +92,12 @@ public class IpSkipLotDAO extends BaseDAO{
             }
         }
         return querySingle(session, IpSkipLot.class, conditions);
+    }
+
+    public List<IpSkipLotAudit> getIpSkipLotAuditTrailList(IpSkipLotAuditTrailRequestDTO request, List<String> businessUnits) {
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ipSkipLotPk", request.getIpSkipLotPk()));
+        return queryList(IpSkipLotAudit.class, conditions);
     }
 }
