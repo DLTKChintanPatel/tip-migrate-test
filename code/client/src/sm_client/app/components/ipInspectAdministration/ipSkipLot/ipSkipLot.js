@@ -1,4 +1,4 @@
-// LINT_TAG AC759ECEB555463EDD8A5C45D7383D760D69EA382198F6965CE1EF199C8177A0
+// LINT_TAG 34422047EE7B28F49FE9FFA6F4F281254D3E09822ECDAEF1EBA5865C208D124B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,6 +10,9 @@ import ipSkipLotDomain from './ipSkipLot.domain';
 import ipSkipLotQuery from './ipSkipLotQuery/ipSkipLotQuery';
 import ipSkipLotList from './ipSkipLotList/ipSkipLotList';
 import ipSkipLotFormView from './ipSkipLotFormView/ipSkipLotFormView';
+import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import OperationCodeFindForm from '../../common/operationFindForm/operationFindForm';
+import PartGroupFindForm from '../../common/partGroupFindForm/partGroupFindForm';
 
 import 'angular-ui-sortable';
 
@@ -18,7 +21,10 @@ let ipSkipLot = angular.module('ipSkipLot', [
     'ui.bootstrap',
     ipSkipLotQuery.name,
     ipSkipLotList.name,
-    ipSkipLotFormView.name
+    ipSkipLotFormView.name,
+    PartNumberFindForm.name,
+    OperationCodeFindForm.name,
+    PartGroupFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

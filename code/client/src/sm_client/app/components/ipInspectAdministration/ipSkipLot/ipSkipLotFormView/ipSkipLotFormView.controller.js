@@ -1,10 +1,12 @@
-// LINT_TAG D6F6D96BC99AAB77EEEDA79285C65FA3F1D993DA58BA8225E0FA0474964DF106
+// LINT_TAG EC572BA12F33CA8B176B92D44CD756365CA1200DAF23D1F545113E845B96B39C
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
+import GridController from './../../../grid/grid.controller';
+import { initGridStateStoring, getGridInstance, getToolBarConfig } from './../../../grid/grid.controller';
 
 class IpSkipLotFormViewController extends IpSkipLotController {
     constructor(ipSkipLotFormViewService, dataService, $state, ipSkipLotDomain, $q, $scope, $timeout, ipSkipLotService, messageDialogBoxService) {
@@ -27,9 +29,17 @@ class IpSkipLotFormViewController extends IpSkipLotController {
 
         let self = this;
 
+        this.ipSkipLotAuditTrailListGridContainer = this.enums.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GRID_CONTAINER;
+        this.ipSkipLotAuditTrailListGenericName = this.enums.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GENERIC_NAME;
+
         this.record = {};
+
+        if (this.domain.newRecord) {
+            self.createNewIpSkipLotRecord();
+        }
+
         if (!this.domain.newRecord && this.domain.currentSelectedRecord) {
-            this.record = this.formatRecordToView(this.domain.currentSelectedRecord);
+            this.record = angular.copy(this.formatRecordToView(this.domain.currentSelectedRecord));
         }
 
         $scope.$on('CREATE_DATA', function () {
@@ -41,11 +51,18 @@ class IpSkipLotFormViewController extends IpSkipLotController {
         });
 
         $scope.$on('CANCEL_CHANGES', function () {
-            self.record = self.formatRecordToView(self.domain.currentSelectedRecord);
+            self.record = angular.copy(self.formatRecordToView(self.domain.currentSelectedRecord));
         });
 
         $scope.$on('RECORD_CHANGED', function () {
-            self.record = self.formatRecordToView(self.domain.currentSelectedRecord);
+            self.record = angular.copy(self.formatRecordToView(self.domain.currentSelectedRecord));
+        });
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.domain.recordEdited) {
+                event.preventDefault();
+                self.messageDialogBoxService.show(self.vari[0].SAVE_DATA_WARNING, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         });
     }
 
@@ -53,7 +70,7 @@ class IpSkipLotFormViewController extends IpSkipLotController {
         this.record = {
             "qualLotsReq":  1,
             "rStatus":      "A",
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
 
         let nullableFields = [ "partNumber", "operationCode", "partRevision", "partGroup", "lotsSkipped", "qualLotsCompl", "currentSkipped", "lastInspection", "overrideDays", "lastSkipDate", "revision", "dateModified", "whoModified" ];
@@ -65,39 +82,26 @@ class IpSkipLotFormViewController extends IpSkipLotController {
 
     saveData() {
         let recordToSave = this.formatRecordToSave(this.record);
-        if (this.validateIpSkipLot(this.record)) {
+        if (this.validateIpSkipLot(recordToSave)) {
             this.saveUpdateIpSkipLotRecord(recordToSave);
         }
     }
 
     validateIpSkipLot(record) {
         let valid = true;
-        let errFields = [];
+        let message = '';
 
         if (record) {
-            if (this.isNullOrUndefined(record.partNumber) && this.isNullOrUndefined(record.partGroup)) {
-                if (this.isNullOrUndefined(record.partNumber)) {
-                    errFields.push(this.getVariMessage('PART_NUMBER'));
-                } else {
-                    errFields.push(this.getVariMessage('PART_GROUP'));
-                }
+            if (this.isNullOrEmpty(record.partNumber) && this.isNullOrEmpty(record.partGroup)) {
+                message = this.getVariMessage('YOU_MUST_ENTER_PART_NUMBER_PART_REVISION_OPERATION_OR_PART_GROUP_TO_CONTINUE');
                 valid = false;
-            }
-            if (this.isNullOrUndefined(record.lotsSkipped)) {
-                errFields.push(this.getVariMessage('NUMBER_OF_LOTS_TO_SKIP'));
+            } else if (this.isNullOrUndefined(record.lotsSkipped)) {
+                message = this.getVariMessage('PLEASE_ENTER_A_VALID_SKIP_FREQUENCY_BEFORE_CONTINUING');
                 valid = false;
             }
         }
 
         if (!valid) {
-            let fields = errFields[0];
-            for (let i = 1; i < errFields.length; ++i) {
-                fields = fields + ', ' + errFields[i];
-            }
-
-            let message = this.getVariMessage('ENTER_VALID_VARIABLE');
-            message = message.replace('%1%', fields);
-
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
 
@@ -116,21 +120,31 @@ class IpSkipLotFormViewController extends IpSkipLotController {
                 let message = data.message;
                 if (message == 'CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_GROUP_FROM_MBU' || message == 'DUPLICATE_PART_GROUP') {
                     this.focusInputFieldAfterShowingWarning(message, 'skipLotPartGroup');
-                } else if (message == 'CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_NUMBER_FROM_MBU') {
+                } else if (message == 'CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_NUMBER_FROM_MBU' || message == 'DUPLICATE_PART_NUMBER_OPERATION_CODE') {
                     this.focusInputFieldAfterShowingWarning(message, 'skipLotPartNumber');
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.domain.currentSelectedRecord = data.ipSkipLotRecord;
-                if (this.domain.newRecord == true) {
-                    this.domain.originalGridData.push(data.ipSkipLotRecord);
-                    this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                let index = this.domain.originalGridData.findIndex(item => item.ipSkipLotPk == this.domain.currentSelectedRecord.ipSkipLotPk);
+                if (index != -1) {
+                    this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
-                    this.domain.originalGridData[this.domain.currentRecordIndex] = data.ipSkipLotRecord;
+                    this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
+
+                index = this.domain.gridVisibleItems.findIndex(item => item.ipSkipLotPk == this.domain.currentSelectedRecord.ipSkipLotPk);
+                if (index != -1) {
+                    this.domain.gridVisibleItems[index] = this.domain.currentSelectedRecord;
+                } else {
+                    this.domain.gridVisibleItems.push(this.domain.currentSelectedRecord);
+                }
+
+                // TODO: should be removed after checking
+                this.domain.createMapSource();
                 this.domain.saveCancel();
-                this.scope.$broadcast('RECORD_CHANGED');
+                this.record = angular.copy(this.formatRecordToView(this.domain.currentSelectedRecord));
             }
         });
     }
@@ -196,6 +210,64 @@ class IpSkipLotFormViewController extends IpSkipLotController {
                 $('#' + focusId).focus();
             }
         });
+    }
+
+    openAuditTrailModal() {
+        this.ipSkipLotAuditTrailListGridData = [];
+        angular.element("#ipSkipLotAuditTrailModal").modal("show");
+
+        let params = {
+            "ipSkipLotPk":  this.domain.currentSelectedRecord.ipSkipLotPk,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+
+        this.ipSkipLotFormViewService.getIpSkipLotAuditTrail(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.ipSkipLotAuditTrailListGridConfig = this.getIpSkipLotAuditTrailGridConfig(this);
+                if (data.ipSkipLotAuditTrailList) {
+                    this.ipSkipLotAuditTrailListGridData = data.ipSkipLotAuditTrailList;
+                }
+
+                let dataGrid = getGridInstance(this.ipSkipLotAuditTrailListGridContainer);
+                dataGrid.refresh();
+                dataGrid.repaint();
+            }
+        });
+    }
+
+    getIpSkipLotAuditTrailGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.ipSkipLotService.getListGridColumns(this.vari[0]);
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 500;
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.ipSkipLotAuditTrailListGridContainer, self.ipSkipLotAuditTrailListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.ipSkipLotAuditTrailListGridContainer, self.ipSkipLotAuditTrailListGenericName, self.gridConfigList, self.vari[0]);
+        };
+
+        return gridConfig;
+    }
+
+    disableAuditTrail() {
+        return this.objectIsEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.ipSkipLotPk;
     }
 }
 

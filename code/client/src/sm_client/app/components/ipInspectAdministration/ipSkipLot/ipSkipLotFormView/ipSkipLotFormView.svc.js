@@ -1,9 +1,13 @@
-// LINT_TAG 423DC8BE1836F4FB616A2FC669427B3116336C701793DF75D62C38E4FC32B5B3
+// LINT_TAG 9D28995BC0E642DA081270A81B40F379494C4464267D5ADED20611D3C3435E06
 'use strict';
 
 class IpSkipLotFormViewService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    getIpSkipLotAuditTrail(request) {
+        return this.dataService.getIpSkipLotAuditTrail(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

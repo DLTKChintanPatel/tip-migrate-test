@@ -1,4 +1,4 @@
-// LINT_TAG EABE3C92BA26EBE09A8CA320928DBEBE3532FD335A29868CE8290D19295F655F
+// LINT_TAG 6B855059CABF043C2318DD9D99D920043DF77EB775D994A0388066617F4185C0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -47,43 +47,41 @@ class IpSkipLotController extends ComponentController {
         if (this.objectIsEmpty(this.domain.ipGlobalSetup) || !this.prevState.includes('app.ipskiplot')) {
             this.getIpGlobalSetupParam();
         }
-
-        super.activate();
     }
 
     allowPrev() {
-        return !this.domain.recordEdited && this.domain.originalGridData && this.domain.currentRecordIndex > 0;
+        return !this.domain.recordEdited && this.domain.gridVisibleItems && this.domain.gridVisibleItems.length > 1 && this.domain.currentRecordIndex > 0;
     }
 
     allowNext() {
-        return !this.domain.recordEdited && this.domain.originalGridData && this.domain.currentRecordIndex < (this.domain.originalGridData.length - 1);
+        return !this.domain.recordEdited && this.domain.gridVisibleItems && this.domain.gridVisibleItems.length > 1 && this.domain.currentRecordIndex < (this.domain.gridVisibleItems.length - 1);
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.gridVisibleItems && this.domain.gridVisibleItems.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.gridVisibleItems[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.gridVisibleItems && this.domain.gridVisibleItems.length > 1 && this.domain.currentRecordIndex < this.domain.gridVisibleItems.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.gridVisibleItems[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.gridVisibleItems && this.domain.gridVisibleItems.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.gridVisibleItems[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.gridVisibleItems && this.domain.gridVisibleItems.length > 1) {
+            this.domain.currentRecordIndex = this.domain.gridVisibleItems.length - 1;
+            this.setRecord(this.domain.gridVisibleItems[this.domain.currentRecordIndex]);
         }
     }
 
@@ -106,8 +104,8 @@ class IpSkipLotController extends ComponentController {
 
     createNewRecord() {
         this.domain.createRecord();
-        this.navToFormViewTab();
         this.scope.$broadcast('CREATE_DATA');
+        this.navToFormViewTab();
     }
 
     cancelChanges() {
@@ -159,7 +157,7 @@ class IpSkipLotController extends ComponentController {
     deleteIpSkipLotRecord() {
         let params = {
             "newRecord":       false,
-            "ipSkipLotRecord": this.domain.currentSelectedRecord,
+            "ipSkipLotRecord": this.formatRecordToSave(this.domain.currentSelectedRecord),
             "businessUnit":    this.userData.businessUnit
         };
         params.ipSkipLotRecord.rStatus = "I";
@@ -168,21 +166,19 @@ class IpSkipLotController extends ComponentController {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                if (this.domain.originalGridData.length > 0) {
-                    if (this.domain.currentRecordIndex == 0) {
-                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                    } else {
-                        this.domain.currentRecordIndex--;
-                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                    }
+                this.domain.gridVisibleItems.splice(this.domain.currentRecordIndex, 1);
+                this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
+                if (this.domain.gridVisibleItems.length == 0) {
+                    this.domain.currentRecordIndex = 0;
+                    this.setRecord({});
+                } else if (this.domain.currentRecordIndex == this.domain.gridVisibleItems.length) {
+                    this.domain.currentRecordIndex--;
+                    this.setRecord(this.domain.gridVisibleItems[this.domain.currentRecordIndex]);
                 } else {
-                    this.domain.currentSelectedRecord = null;
-                    this.domain.saveCancel();
-                    this.navToQueryTab();
+                    this.setRecord(this.domain.gridVisibleItems[this.domain.currentRecordIndex]);
                 }
+                this.domain.createMapSource();
                 this.domain.saveCancel();
-                this.scope.$broadcast('RECORD_CHANGED');
             }
         });
     }

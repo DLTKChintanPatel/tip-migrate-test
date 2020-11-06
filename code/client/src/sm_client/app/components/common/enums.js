@@ -1,5 +1,5 @@
 
-// LINT_TAG 7452171046ECF9E39C582B2DC0F1FB7195B257D2EE24C1153E519578CF406469
+// LINT_TAG B9AE3315A1B024333B4EBCAEB717E03960949FDB87B627FCCE3D402B81474F0
 'use strict';
 
 class Enums {
@@ -1457,6 +1457,8 @@ class Enums {
         // IP Skip Lot
         this.IP_SKIP_LOT_LIST_GRID_CONTAINER = 'ipSkipLotListGridContainer';
         this.IP_SKIP_LOT_LIST_GENERIC_NAME = 'ipSkipLotListGenericName';
+        this.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GRID_CONTAINER = 'ipSkipLotAuditTrailListGridContainer';
+        this.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GENERIC_NAME = 'ipSkipLotAuditTrailListGenericName';
 
         this.TIP_GANTT_THEME = {
             "RED_AND_BLUE": "tip-red-blue"

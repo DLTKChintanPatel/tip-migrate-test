@@ -1,4 +1,4 @@
-// LINT_TAG E727D970F58A5A2C011CBA517A5436F6717BB5DEF0BA21F7B95AE44E8A2E5EFE
+// LINT_TAG E767417F7DB66790E1E249691800F33EC855C3B227F5965BC4EB5A3EE9C289FF
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -25,16 +25,12 @@ class IpSkipLotListController extends IpSkipLotController {
             }
         });
 
+        this.domain.createMapSource();
         this.gridListContainer = this.enums.IP_SKIP_LOT_LIST_GRID_CONTAINER;
         this.gridListGenericName = this.enums.IP_SKIP_LOT_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
-
-        this.skipLotListGridData = [];
-        if (this.domain.originalGridData) {
-            this.skipLotListGridData = this.domain.originalGridData;
-        }
 
         $scope.$on('CANCEL_CHANGES', function () {
             self.record = self.updateGridRow();
@@ -52,52 +48,85 @@ class IpSkipLotListController extends IpSkipLotController {
 
     getListGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.ipSkipLotListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.ipSkipLotService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
+        gridConfig.export = {
+            "enabled": true
         };
         gridConfig.scrolling = {
-            'mode': 'virtual'
+            "mode": 'standard'
+        };
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
-            let grid = getGridInstance(self.gridListContainer);
-            self.domain.visibleItems = grid.getDataSource().items();
-            if (self.domain.originalGridData.length > 0) {
-                if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
+            // TODO: change to e.component
+            let dataGrid = getGridInstance(self.gridListContainer);
+
+            if (this.domain.originalGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.visibleItems.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.visibleItems.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.visibleItems[self.domain.visibleItems.indexOf(self.domain.currentSelectedRecord)];
+                    let skipLotRowData = e.component.getSelectedRowsData(0)[0];
+                    if (skipLotRowData) {
+                        self.domain.currentSelectedRecord = skipLotRowData;
+                        self.domain.currentRecordIndex = self.domain.gridVisibleItems.indexOf(skipLotRowData);
+                    }
+                } else if (lastSelectedRow) {
+                    self.domain.currentRecordIndex = self.domain.gridVisibleItems.indexOf(lastSelectedRow);
+                    self.updateGridRow();
+                }
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.gridVisibleItems = self.domain.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load().done(function (items) {
+                        self.domain.gridVisibleItems = items;
+                        if (self.domain.firstLoad) {
+                            self.domain.firstLoad = false;
+                            self.domain.currentRecordIndex = 0;
+                            self.setRecord(self.domain.gridVisibleItems[self.domain.currentRecordIndex]);
+                            self.updateGridRow();
+                        } else if (self.domain.currentSelectedRecord) {
+                            self.domain.currentRecordIndex = self.domain.gridVisibleItems.indexOf(self.domain.currentSelectedRecord);
+                            self.updateGridRow();
+                        }
+                    });
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.currentRecordIndex = self.domain.visibleItems.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.visibleItems[self.domain.visibleItems.indexOf(e.selectedRowsData[0])];
+            superOnRowScroll(e);
         };
+
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
                 self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.visibleItems.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.gridVisibleItems.indexOf(e.data);
+                this.updateGridRow();
             }
         };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
+
         return gridConfig;
     }
 }

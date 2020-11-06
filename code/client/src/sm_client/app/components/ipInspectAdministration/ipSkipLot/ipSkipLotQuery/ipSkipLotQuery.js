@@ -1,19 +1,13 @@
-// LINT_TAG 8FC1DC67803559C7B2A118CB9B22935D2A30D28A437765D65B35078A6FBAA74A
+// LINT_TAG 8BDC3435FD3664C2EBED1878331470F0857ED4AFD929F9966F65FBCDE1AA17A1
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import ipSkipLotQueryComponent from './ipSkipLotQuery.component';
 import ipSkipLotQueryService from './ipSkipLotQuery.svc';
-import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
-import OperationCodeFindForm from '../../../common/operationFindForm/operationFindForm';
-import PartGroupFindForm from '../../../common/partGroupFindForm/partGroupFindForm';
 
 let ipSkipLotQuery = angular.module('ipSkipLotQuery', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common',
-    PartNumberFindForm.name,
-    OperationCodeFindForm.name,
-    PartGroupFindForm.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
