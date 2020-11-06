@@ -1,4 +1,4 @@
-// LINT_TAG 3767F131571D534D88A0C1EBD134E918B79C54EB958090B8A06BE0CC7A49F8F0
+// LINT_TAG 406D0BFF020419445922D67CC5EB90913575E90F4999FDF4D526D989A5E14996
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1402,15 +1402,24 @@ public class QueryService {
     private String getSelectQueryForCustomData(String[] parts, String tName, String tName2) {
         String tableName = parts[0];
         String colName = getModuleSpecificCustomDataColName(tableName);
+        List<String> tablesWithoutScreenName = new ArrayList<>();
+        tablesWithoutScreenName.add("DM_CUSTOM_DATA");
+        tablesWithoutScreenName.add("IP_CUSTOM_DATA");
+        tablesWithoutScreenName.add("RI_CUSTOM_DATA");
         String selectQuery = "( SELECT MAX(%5%.REVISION) FROM " + tableName + " %5% " +
                 " WHERE %1%." + colName + " = %5%." + colName +
                 " AND %1%.BUSINESS_UNIT = %5%.BUSINESS_UNIT" +
-                " AND %5%.ELEMENT_ID = %2% " +
-                " AND %5%.SCREEN_NAME = '%3%' )";
-
+                " AND %5%.ELEMENT_ID = %2% ";
+        if(!tablesWithoutScreenName.contains(tableName)) {
+            selectQuery += " AND %5%.SCREEN_NAME = '%3%' )";
+        } else {
+            selectQuery += " )";
+        }
         selectQuery = selectQuery.replaceAll("%1%", tName);
         selectQuery = selectQuery.replaceAll("%2%", parts[2]);
-        selectQuery = selectQuery.replaceAll("%3%", parts[3]);
+        if(!tablesWithoutScreenName.contains(tableName)) {
+            selectQuery = selectQuery.replaceAll("%3%", parts[3]);
+        }
         selectQuery = selectQuery.replaceAll("%5%", tName2);
         return selectQuery;
     }

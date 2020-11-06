@@ -1,4 +1,4 @@
-// LINT_TAG E26206B2FF5B3D21A8156B085A00EBB500539C20DBDFAE5A5E4D2FF7BB2E8C6C
+// LINT_TAG 7D6D01455F2B785899FA3CAAF03BED2FCE86FA3DF09AFEDD0FF15272B3208295
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
@@ -75,6 +75,15 @@ public class StgSnConfig extends StgMasterBase {
     private String ulSystemVersion;
     private String ulTraceCode;
     private String ulWorkOrder;
+    private String llSupplyType;
+
+    public String getLlSupplyType() {
+        return llSupplyType;
+    }
+
+    public void setLlSupplyType(String llSupplyType) {
+        this.llSupplyType = llSupplyType;
+    }
 
     public long getStgSnConfigId() {
         return stgSnConfigId;

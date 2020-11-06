@@ -1,4 +1,4 @@
-// LINT_TAG FC69E64748BDEC36F5DFBEDADC336B6B844A5DF736E03005E44A9277EA2A792A
+// LINT_TAG CC6A320CC69421D89492A101352E5187D5A00DE67BC8BB2F776F7283B2C33A5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -568,6 +568,20 @@ public class CustomDataCaptureService {
 
         if("T".equals(elem.getAppliesToAPQ()) && "APQ".equals(module)) {
             qType = "APQ";
+            getTypeField(session, qType, field, opGroup);
+        }
+
+        if("T".equals(elem.getAppliesToDM()) && "DM".equals(module)) {
+            qType = "DM";
+            getTypeField(session, qType, field, opGroup);
+        }
+
+        if("T".equals(elem.getAppliesToGT()) && "GT".equals(module)) {
+            qType = "GT_MS";
+            getTypeField(session, qType, field, opGroup);
+            qType = "GT_PR";
+            getTypeField(session, qType, field, opGroup);
+            qType = "GT_AT";
             getTypeField(session, qType, field, opGroup);
         }
     }
