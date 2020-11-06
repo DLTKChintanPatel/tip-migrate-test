@@ -1233,7 +1233,7 @@ class NcIdentificationController extends NonconformanceController {
             if (this.ncType && this.ncType.promptForTraceability == 'T') {
                 angular.element('#tracebility').modal('show');
             } else {
-                self.clickOkOnTraceModal();
+                this.clickOkOnTraceModal();
             }
             return;
         }

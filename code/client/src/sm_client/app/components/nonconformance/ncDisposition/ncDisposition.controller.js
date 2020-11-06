@@ -3825,10 +3825,10 @@ class ncDispositionController extends NonconformanceController {
                 e.cancel = true;
             } else {
                 if (this.ncRecord.ncStatus == 'WD' && this.domain.userHasEditAccess) {
-                    if (e.column.dataField === 'inspectionCompleteBool' && (e.data.taskCode === 'B' || e.data.taskCode === 'I')) {
+                    if (e.column.dataField === 'inspectionCompleteBool' && (e.data.taskCode === 'B' || e.data.taskCode === 'I') && this.ncPwAdmin.allowMarkDispInspectComp == 'T') {
                         e.cancel = false;
                     }
-                    if (e.column.dataField === 'actionCompleteBool' && (e.data.taskCode === 'B' || e.data.taskCode === 'A')) {
+                    if (e.column.dataField === 'actionCompleteBool' && (e.data.taskCode === 'B' || e.data.taskCode === 'A') && this.ncPwAdmin.allowMarkDispActionComp == 'T') {
                         e.cancel = false;
                     }
                 }
