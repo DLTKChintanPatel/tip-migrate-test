@@ -1,4 +1,4 @@
-// LINT_TAG 2771A3F3E69A04578B5F3DC0BC8A3C7EDA18F01863CC1265732AB48FB74F7A67
+// LINT_TAG E690270AE83B127C1B4646A213C31973B021A8802E553FCBC17EB77AA67A6F68
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3052,9 +3052,9 @@ class ShopFloorExecutionController extends ComponentController {
         //     $log.info('onInitNewRow', e);
         // }
         gridConfig.stateStoring = initGridStateStoring(self.Scope, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName);
-        // gridConfig['onToolbarPreparing'] = (e) => {
-        //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
-        // }
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
+        };
         return gridConfig;
     }
 
