@@ -1,4 +1,4 @@
-// LINT_TAG EF16CCF72EBC5E827F4E4E478216935EBA9489E5C4A932AF3B0EE81CB640A311
+// LINT_TAG A83304644049542CBAC9135071E8866E25083E8167AFBB1D4D18D5D06DDF5EF3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3679,7 +3679,8 @@ public class NotificationTemplateService {
                                                              Set<String> ignoreLoginIds) {
         boolean result;
         Transaction tx = null;
-        try(org.hibernate.Session session = sessionFactory.openSession()) {
+        org.hibernate.Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(apqRecord.getBusinessUnit());
@@ -3708,6 +3709,8 @@ public class NotificationTemplateService {
                 tx.rollback();
             }
             result = false;
+        } finally {
+            session.close();
         }
         return result;
     }

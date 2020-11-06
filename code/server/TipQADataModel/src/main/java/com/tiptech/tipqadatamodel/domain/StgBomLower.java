@@ -1,4 +1,4 @@
-// LINT_TAG D87E0FEC6DB66E1B0361ADCA4DB1105FDA6AF29078E96BC830B3317229A7F7A7
+// LINT_TAG DCA4E9C02D0604F927C9BC9298151648F2C30F794BA401989F9D0CDE10456C82
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -42,6 +42,15 @@ public class StgBomLower extends StgBase {
     private Long llCustMtsn;
     private long attachmentGrp;
     private Long stepOrder;
+    private String llSupplyType;
+
+    public String getLlSupplyType() {
+        return llSupplyType;
+    }
+
+    public void setLlSupplyType(String llSupplyType) {
+        this.llSupplyType = llSupplyType;
+    }
 
     public Long getStepOrder() {
         return stepOrder;

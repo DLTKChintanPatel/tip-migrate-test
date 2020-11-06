@@ -1,4 +1,4 @@
-// LINT_TAG CD3B16EEA6CDF41368A71346E9925B25894BEB046F8D750F58FA6B23A5451AEE
+// LINT_TAG 45A4899D019F98769B5AB49B7AFFD24D5CD3E543B1FBB3E1326A4EB24E37A245
 package com.tiptech.tipqaservices.service;
 
 
@@ -877,6 +877,7 @@ public class ComplaintHandlingReportService {
         ChRecordGetRequestDTO aRequest = new ChRecordGetRequestDTO();
         aRequest.setChsn(chsn);
         aRequest.setBusinessUnit(req.getBusinessUnit());
+        aRequest.setForReport(true);
         ComplaintHandlingDTO chData = complaintHandlingService.getChRecord(aRequest);
 
         ChIdentification chRecord = chData.getChRecord();

@@ -154,6 +154,9 @@ License: You must have a valid license purchased only from themeforest(the above
 				  doLogin();
 				}
 			});
+			$("#loginForm").keydown(function(){
+				$("#login_error").hide();
+			});
 			$("#name").keyup(function() {
 			    $('#name-container').removeClass('warning');
 			});

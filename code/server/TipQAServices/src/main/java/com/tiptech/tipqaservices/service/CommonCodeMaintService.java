@@ -1,4 +1,4 @@
-// LINT_TAG 5EF482AE9946B36994DF9D3FEF057DDF4C06469A90A0E545482F4CAC8C5BAFEC
+// LINT_TAG AFDE018EE4AE6D74EF97AC261E8993A7409EDED8AE275117C90FAD5587C65371
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2472,7 +2472,8 @@ public class CommonCodeMaintService {
         gtStockRoom = gtStockRoomDAO.duplicateStockRoom(req.getStockRoom(), businessUnits);
         if(gtStockRoom != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_STOCK_ROOM_CODE");
+            String errorMessage = "A".equals(gtStockRoom.getRStatus())? "DUPLICATE_STOCK_ROOM_CODE" : "DUPLICATE_INACTIVE_STOCK_ROOM_CODE";
+            response.setMessage(errorMessage);
         } else {
             GtStockRoomDTO dto = null;
             if(req.isIsNew()) {

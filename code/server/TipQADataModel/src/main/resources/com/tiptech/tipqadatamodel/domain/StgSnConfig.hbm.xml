@@ -242,6 +242,9 @@
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>
         </property>
+        <property name="llSupplyType" type="string">
+            <column name="LL_SUPPLY_TYPE" length="20"/>
+        </property>
     </class>
     
     <database-object>
