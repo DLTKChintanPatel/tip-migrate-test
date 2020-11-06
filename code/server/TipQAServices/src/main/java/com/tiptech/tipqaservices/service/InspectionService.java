@@ -1,4 +1,4 @@
-// LINT_TAG 3D918D9A8E463CDE373D1630B4711ADA518DC0BAD8EBC6CE567D5C3A86046932
+// LINT_TAG 4CE242752DA26147F6BAD60EE5653D9976B623C8167F89C6DFD02584A770944E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -11,11 +11,14 @@ import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.IpSetupDAO;
+import com.tiptech.tipqadatamodel.dao.IpSkipLotDAO;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -37,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
@@ -45,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
@@ -62,6 +67,7 @@ import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSampLevel;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.IpSkipLot;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -95,6 +101,8 @@ import com.tiptech.tipqadatamodel.dto.IpMeasurementDetailSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
+import com.tiptech.tipqadatamodel.dto.IpSkipLotAuditTrailRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpSkipLotListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
@@ -143,6 +151,7 @@ import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSaveCritDTO;
+import com.tiptech.tipqaservices.dto.IpCheckSkipLotRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
@@ -158,6 +167,9 @@ import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
+import com.tiptech.tipqaservices.dto.IpSkipLotAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.IpSkipLotListResponseDTO;
+import com.tiptech.tipqaservices.dto.IpSkipLotSaveUpdateRequestResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
@@ -393,6 +405,15 @@ public class InspectionService {
 
     @Autowired
     private OperationDAO operationDAO;
+
+    @Autowired
+    private IpSkipLotDAO ipSkipLotDAO;
+
+    @Autowired
+    private IpSetupDAO ipSetupDAO;
+
+    @Autowired
+    private GPartGroupDAO gPartGroupDAO;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -1084,6 +1105,10 @@ public class InspectionService {
 
             inspectionUtilService.updateWOAndWOOperationStepRecords( ipRec.getWorkOrder(), ipRec.getBusinessUnit(), null, ipRec.getOperationCode(), ( ( ipRec.getStepOrder() != null ) ? Math.toIntExact( ipRec.getStepOrder() ) : 0 ), ( ( ipRec.getStepOrderSub() != null ) ? Math.toIntExact( ipRec.getStepOrderSub() ) : 0 ), true, inspectQty, scrapQty, userInfo.getLoginId(), now );
             
+        }
+
+        if (!isNull(req.getIpSkipLotRecord())) {
+            skipIpRecord(req.getIpSkipLotRecord(), response);
         }
         
         return response;
@@ -6059,5 +6084,202 @@ public class InspectionService {
             sampleSize.setScale(0, RoundingMode.CEILING);
         }
         return sampleSize.longValue() == 0 ? 1 : sampleSize.longValue();
+    }
+
+    public IpSkipLotListResponseDTO getIpSkipLotList(IpSkipLotListRequestDTO request) {
+        IpSkipLotListResponseDTO response = new IpSkipLotListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
+        response.setIpSkipLotList(ipSkipLotDAO.getIpSkipLotList(request, businessUnitList));
+        return response;
+    }
+
+    public IpSkipLotSaveUpdateRequestResponseDTO saveOrUpdateIpSkipLot(IpSkipLotSaveUpdateRequestResponseDTO request) {
+        IpSkipLotSaveUpdateRequestResponseDTO response = new IpSkipLotSaveUpdateRequestResponseDTO();
+        IpSkipLot ipSkipLotRecord = request.getIpSkipLotRecord();
+        IpSetup ipSetup = ipSetupDAO.getIpSetup(request.getBusinessUnit());
+        GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
+
+        boolean controlSampleFaSkipInMbuParam = (bu != null && !"T".equals(bu.getBuIsMasterBu()) && !isNullorEmpty(bu.getParentBu()) && "T".equals(bu.getControlInspectionsAtMbu()));
+
+        if (controlSampleFaSkipInMbuParam) {
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(bu.getParentBu());
+
+            if (!isNullorEmpty(ipSkipLotRecord.getPartGroup())) {
+                List<GPartGroup> partGroupList = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnitList, ipSkipLotRecord.getPartGroup(), null);
+                if (partGroupList != null && !partGroupList.isEmpty()) {
+                    response.setMessage("CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_GROUP_FROM_MBU");
+                    return response;
+                }
+            }
+
+            if (!isNullorEmpty(ipSkipLotRecord.getPartNumber())) {
+                GItemMaster itemMaster = itemDAO.getItemMaster(ipSkipLotRecord.getPartNumber(), bu.getParentBu());
+                if (itemMaster != null) {
+                    response.setMessage("CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_NUMBER_FROM_MBU");
+                    return response;
+                }
+            }
+        }
+
+        IpSkipLot existingRecord = ipSkipLotDAO.getIpSkipLotRecord(ipSkipLotRecord.getPartGroup(),
+                ipSkipLotRecord.getPartNumber(), !controlSampleFaSkipInMbuParam ? null : ipSkipLotRecord.getOperationCode(), (!controlSampleFaSkipInMbuParam || "T".equals(ipSetup.getIgnorePartRev())) ? null : ipSkipLotRecord.getPartRevision(),
+                "A", buList, false);
+
+        if (request.isNewRecord()) {
+            if (!isNull(existingRecord)) {
+                if (!isNullorEmpty(existingRecord.getPartGroup())) {
+                    response.setMessage("DUPLICATE_PART_GROUP");
+                } else {
+                    response.setMessage("DUPLICATE_PART_NUMBER_OPERATION_CODE");
+                }
+                return response;
+            }
+            ipSkipLotRecord.setRevision(1);
+        } else {
+            if (isNull(existingRecord)) {
+                response.setMessage("IP_SKIP_LOT_NOT_FOUND");
+                return response;
+            }
+            ipSkipLotRecord.setRevision(ipSkipLotRecord.getRevision() + 1);
+        }
+        ipSkipLotRecord.setWhoModified(userInfo.getLoginId());
+        ipSkipLotRecord.setDateModified(dateUtils.getCurrentDBDate());
+        response.setIpSkipLotRecord(saveAndFetchIpSkipLot(request.getIpSkipLotRecord(), request.isNewRecord(), buList));
+        return response;
+    }
+
+    public IpSkipLotSaveUpdateRequestResponseDTO ipCheckSkipLotRecord(IpCheckSkipLotRecordRequestDTO request) {
+        IpSkipLotSaveUpdateRequestResponseDTO response = new IpSkipLotSaveUpdateRequestResponseDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
+        IpSkipLot ipSkipLotRecord = ipSkipLotDAO.getIpSkipLotRecord(request.getPartGroup(),
+                request.getPartNumber(), request.getOperationCode(), request.getPartRevision(),
+                "A", businessUnitList, true);
+        if (isNull(ipSkipLotRecord)) {
+            return response;
+        } else {
+            if (!isNullorEmpty(ipSkipLotRecord.getPartGroup())) {
+                IpSkipLot newIpSkipLot = new IpSkipLot();
+                String [] excludeList = {"ipSkipLotPk"};
+                copyProperties(ipSkipLotRecord, newIpSkipLot, excludeList);
+                newIpSkipLot.setRevision(1);
+                newIpSkipLot.setPartGroup(null);
+                newIpSkipLot.setPartNumber(request.getPartNumber());
+                newIpSkipLot.setPartRevision(request.getPartRevision());
+                newIpSkipLot.setOperationCode(request.getOperationCode());
+                newIpSkipLot.setWhoModified(userInfo.getLoginId());
+                newIpSkipLot.setDateModified(dateUtils.getCurrentDBDate());
+                ipSkipLotRecord = this.saveAndFetchIpSkipLot(newIpSkipLot, true, businessUnitList);
+            }
+
+            if (ipSkipLotRecord.getQualLotsCompl() < ipSkipLotRecord.getQualLotsReq()) {
+                ipSkipLotRecord.setQualLotsCompl(ipSkipLotRecord.getQualLotsCompl() + 1);
+                ipSkipLotRecord.setRevision(ipSkipLotRecord.getRevision() + 1);
+                ipSkipLotRecord.setWhoModified(userInfo.getLoginId());
+                ipSkipLotRecord.setDateModified(dateUtils.getCurrentDBDate());
+                ipSkipLotDAO.saveOrUpdateIpSkipLot(ipSkipLotRecord, false);
+                return response;
+            }
+            if (ipSkipLotRecord.getLotsSkipped() == ipSkipLotRecord.getCurrentSkipped()) {
+                return response;
+            }
+
+            response.setIpSkipLotRecord(ipSkipLotRecord);
+        }
+        return response;
+    }
+
+    private void skipIpRecord(IpSkipLot ipSkipLot, IPInspectionResponseDTO response) throws Exception {
+        Date curDate = dateUtils.getCurrentDBDate();
+
+        //Updating ip record
+        IPInspectRecord createdIp = response.getIpRec();
+        IpRecord ipRecord = inspectionDAO.getIpRecord( createdIp.getBusinessUnit(), createdIp.getIpsn() );
+        ipRecord.setInspStatus("C");
+        ipRecord.setDateCompleted( curDate );
+        ipRecord.setIptype("S");
+        ipRecord.setRevision(ipRecord.getRevision() + 1);
+        inspectionDAO.saveIpRecord(ipRecord);
+        copyProperties(ipRecord, createdIp);
+
+        //Updating ip skip lot record
+        ipSkipLot.setCurrentSkipped(ipSkipLot.getCurrentSkipped() + 1);
+        ipSkipLot.setLastSkipDate(curDate);
+        ipSkipLot.setLastSkipSn(createdIp.getIpsn());
+        ipSkipLot.setRevision(ipSkipLot.getRevision() + 1);
+        ipSkipLot.setWhoModified(userInfo.getLoginId());
+        ipSkipLot.setDateModified(curDate);
+        ipSkipLotDAO.saveOrUpdateIpSkipLot(ipSkipLot, false);
+
+        //inserting outbound record
+        InspectionResponseDTO inspectionResponseDTO = new InspectionResponseDTO();
+        BeanUtils.copyProperties( inspectionResponseDTO, ipRecord );
+        inspectionResponseDTO.setOrderNum( ipRecord.getWorkOrder() );
+        inspectionResponseDTO.setOperation( ipRecord.getOperationCode() );
+        inspectionResponseDTO.setSubStepOrder( ipRecord.getStepOrderSub() );
+        inspectionResponseDTO.setSerialList(response.getSerialList());
+        saveGHostTrans( inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted() );
+
+        //inserting ip transact record
+        if ( !isNull(response.getSerialList()) && !response.getSerialList().isEmpty() ) {
+            for ( SerialDTO serialNumberSaveDTO : response.getSerialList() ) {
+                IpTransact ipTransact = transactionDAO.getIpTransact(createdIp.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
+                if ( ipTransact == null ) {
+                    ipTransact = new IpTransact();
+                    BeanUtils.copyProperties( ipTransact, ipRecord );
+                }
+                copyProperties(serialNumberSaveDTO, ipTransact, PropertyHelper.getNullPropertyNames(serialNumberSaveDTO));
+                ipTransact.setDateTransact( curDate );
+                ipTransact.setWhoResp(createdIp.getInspBy() );
+                ipTransact.setUidConfirmed( !isNullorEmpty(serialNumberSaveDTO.getUidConfirmed()) ? serialNumberSaveDTO.getUidConfirmed() : "F");
+                transactionDAO.saveIpTransact( ipTransact );
+            }
+        }
+
+        //updating work order operation step
+        if (!isNull(createdIp.getWorkOrder())) {
+            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(createdIp.getWorkOrder(), createdIp.getBusinessUnit());
+            if(gWorkOrders != null){
+                GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(createdIp.getWorkOrder(),
+                        createdIp.getOperationCode(), (createdIp.getStepOrder() != null ? Long.toString(createdIp.getStepOrder()) : "0"),
+                        (createdIp.getStepOrderSub() != null ? Long.toString(createdIp.getStepOrderSub()) : "0"), createdIp.getBusinessUnit(), "");
+                if(gWorkOrderOperationSteps != null){
+                    if("REL".equals(gWorkOrders.getWorkOrderStatus())){
+                        gWorkOrders.setWorkOrderStatus("WIP");
+                        if(gWorkOrders.getRouteRev() == null) {
+                            gWorkOrders.setRouteRev(0L);
+                        }
+                        gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
+                        gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
+                        workOrderDAO.saveGWorkOrders(gWorkOrders);
+                    }
+                    gWorkOrderOperationSteps.setDateModifiedStep(curDate);
+                    gWorkOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
+                    gWorkOrderOperationSteps.setQtyAccepted(createdIp.getLotQty());
+                    if (createdIp.getLotQty().longValue() < gWorkOrders.getOrderQty().longValue()) {
+                        gWorkOrderOperationSteps.setOperationStatus("S");
+                    } else {
+                        gWorkOrderOperationSteps.setOperationStatus("C");
+                    }
+                    workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                }
+            }
+        }
+    }
+
+    private IpSkipLot saveAndFetchIpSkipLot(IpSkipLot ipSkipLot, boolean isNew, List<String> businessUnitList) {
+        ipSkipLotDAO.saveOrUpdateIpSkipLot(ipSkipLot, isNew);
+        return ipSkipLotDAO.getIpSkipLotRecord(null,
+                ipSkipLot.getPartNumber(), ipSkipLot.getOperationCode(), ipSkipLot.getPartRevision(),
+                "A", businessUnitList, false);
+    }
+
+    public IpSkipLotAuditTrailResponseDTO getIpSkipLotAuditTrail(IpSkipLotAuditTrailRequestDTO request) {
+        IpSkipLotAuditTrailResponseDTO response = new IpSkipLotAuditTrailResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
+        response.setIpSkipLotAuditTrailList(ipSkipLotDAO.getIpSkipLotAuditTrailList(request, businessUnitList));
+        return response;
     }
 }
