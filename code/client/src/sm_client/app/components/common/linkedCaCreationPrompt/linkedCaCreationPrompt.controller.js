@@ -221,7 +221,7 @@ class LinkedCaCreationPromptController {
         this.customElementsData = {};
         let deferred = this.$q.defer();
         //No need to call if there are no custom elements in screen
-        if (this.parentRecord && this.customDataDivArray.length > 0) {
+        if (this.parentRecord && this.customDataDivArray && this.customDataDivArray.length > 0) {
             if (this.moduleName == "NC" && this.parentRecord.ncsn) {
                 let params = {
                     "elementId": this.customDataDivArray,
@@ -230,6 +230,24 @@ class LinkedCaCreationPromptController {
                     "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : ""
                 };
                 return this.dataService.getSavedCustomElementDataForNc(params).then(data => {
+                    let message = data.data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMessLinedCaCreate').modal('show');
+                    } else {
+                        if (data.data.customElementsData) {
+                            this.customElementsData = data.data.customElementsData;
+                        }
+                    }
+                });
+            } else if (this.moduleName == "CH" && this.parentRecord.chsn) {
+                let params = {
+                    "elementId":    this.customDataDivArray,
+                    "chsn":         this.parentRecord.chsn,
+                    "screenName":   this.screenName,
+                    "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : ""
+                };
+                return this.dataService.getSavedCustomElementDataForCh(params).then(data => {
                     let message = data.data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
