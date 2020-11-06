@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 10/21/2020
+       date: 11/06/2020
    versions: WEB
       issue: TWJ-1718
        desc: Insert menu item for IP Skip Lot.
@@ -13,7 +13,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o201021a';
+  filename := 'o201106g';
   res := update_begin_step(filename, '10.0.0.15');
   if res = 1 then
     Begin
