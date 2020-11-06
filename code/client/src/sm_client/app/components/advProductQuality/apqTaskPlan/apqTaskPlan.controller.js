@@ -1,4 +1,4 @@
-// LINT_TAG BA0A0328A5D383C489F3ECB53BE21A459E69E5FEA747307DF72DB80466DC6AB0
+// LINT_TAG A97A774EC8BFFD66760FB9A36B8F256EC4156773FDBEC889243350A9461F4B28
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -313,6 +313,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     deferred.resolve(false);
                 } else {
                     this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
+                    this.resetTextRevisedFields();
                     deferred.resolve(true);
                 }
             });
@@ -962,6 +963,13 @@ class ApqTaskPlanController extends AdvProductQualityController {
 
     openPresentationModal() {
         openApqStatusPresentationModal(this.apqTaskPlanGridData, this.apqRecord);
+    }
+
+    resetTextRevisedFields() {
+        this.apqTaskPlanGridData.forEach(row => {
+            row.isTaskPlanTextRevised = "F";
+            row.isResultTextRevised = "F";
+        });
     }
 }
 

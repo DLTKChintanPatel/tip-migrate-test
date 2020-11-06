@@ -2891,6 +2891,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.specificcriteria",
                                         "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('IPfrmIpSkipLot121'),
+                                        "name":       lang.SKIP_LOT,
+                                        "url":        "app.ipskiplot.ipskiplotquery",
+                                        "parentName": "app.ipskiplot",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpSkipLot121 ? this.userData.menuAccessMap.IPfrmIpSkipLot121.accessType : "N"
+                                    },
                                 ]
                             }
                         ]
