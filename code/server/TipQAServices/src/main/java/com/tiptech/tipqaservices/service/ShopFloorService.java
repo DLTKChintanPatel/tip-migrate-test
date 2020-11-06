@@ -1923,6 +1923,7 @@ public class ShopFloorService {
             if ( tx != null ) {
                 tx.rollback();
             }
+            throw e;
         } finally {
             session.close();
         }
@@ -2059,7 +2060,7 @@ public class ShopFloorService {
                     }
                     custRangeDTO.setBusinessUnit(req.getBusinessUnit());
 
-                    custResponse = serialNumberRangeService.getSerialNumberRange(session, custRangeDTO);
+                    custResponse = serialNumberRangeService.getSerialNumberRange(session, custRangeDTO, false);
 
                     if (custResponse.getSerialNumbers().size() > 0) {
                         if (custRemoveStarting) {
@@ -2192,7 +2193,7 @@ public class ShopFloorService {
                     custRangeDTO.setQuantity(request.getLotQuantity().intValue());
                 }
                 custRangeDTO.setBusinessUnit(request.getBusinessUnit());
-                custResponse = serialNumberRangeService.getSerialNumberRange(session, custRangeDTO);
+                custResponse = serialNumberRangeService.getSerialNumberRange(session, custRangeDTO, false);
                 if (custResponse.getSerialNumbers().size() > 0) {
                     if (custRemoveStarting ) {
                         custResponse.getSerialNumbers().remove(0);
@@ -2219,7 +2220,7 @@ public class ShopFloorService {
             rangeDTO.setQuantity(request.getLotQuantity().intValue());
         }
 
-        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange(session, rangeDTO);
+        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange(session, rangeDTO, true);
         if ((response.getSerialNumbers() !=null) && response.getSerialNumbers().size() > 0) {
 
             List<GSerialAssignDTO> serialList = new ArrayList<>();
