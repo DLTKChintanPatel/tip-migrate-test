@@ -1,4 +1,4 @@
-// LINT_TAG 6A3577F83250B0F760D899323269F5BF5A3D7132C9717B7935A0E2973041FBDD
+// LINT_TAG D669A7373CE1552D5090568E295F9F4C86E690FB76B98C6AEDAF929AC81B9540
 'use strict';
 
 class IpInspectService {
@@ -49,6 +49,10 @@ class IpInspectService {
 
     findWorkOrderOperationStepsList(params) {
         return this.dataService.findWorkOrderOperationStepsList(params).then( result => result.data );
+    }
+
+    ipCheckSkipLotRecord(params) {
+        return this.dataService.ipCheckSkipLotRecord(params).then( result => result.data );
     }
 
     static factory(dataService) {

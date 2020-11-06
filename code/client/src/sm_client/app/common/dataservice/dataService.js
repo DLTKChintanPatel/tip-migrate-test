@@ -1,5 +1,5 @@
 
-// LINT_TAG 906922BC7458A18BFCB9475DDF305259B73C4DD4689617843332604EF9EC84D5
+// LINT_TAG 52DD7B010169AD79B4AA8C7C146E53DA0E17BD6291406AFADA7739E52A091A41
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -739,6 +739,10 @@ class DataService {
 
     findFaiIpRecords(params) {
         return this.doPut('ip/findFaiRecord', params);
+    }
+
+    getIpGlobalSetupParam(params) {
+        return this.doPut('ipsetup/getIpSetup', params);
     }
 
     getIpGlobalParamsHistoryList(params) {
@@ -9452,6 +9456,22 @@ class DataService {
 
     exportGanttChart(params) {
         return this.doPut('exportGanttChart', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getIpSkipLotList(params) {
+        return this.doPut('ip/getIpSkipLotList', params);
+    }
+
+    ipCheckSkipLotRecord(params) {
+        return this.doPut('ip/ipCheckSkipLotRecord', params);
+    }
+
+    saveOrUpdateIpSkipLot(params) {
+        return this.doPut('ip/saveOrUpdateIpSkipLot', params);
+    }
+
+    getIpSkipLotAuditTrail(params) {
+        return this.doPut('ip/getIpSkipLotAuditTrail', params);
     }
 
     static factory($q, $http, restService) {
