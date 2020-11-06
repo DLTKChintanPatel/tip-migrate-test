@@ -1,4 +1,4 @@
-// LINT_TAG 9142AD106E181C6E7A90F0F6E177A99A55EBF51CEABC2F06ED483B326ACB73EA
+// LINT_TAG F00430FED8B23C5B6FDE7AC5DC935DEECF5BF66237183B7E00E8577DB1AE43A8
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -62,7 +62,13 @@ class IpSkipLotQueryController extends IpSkipLotController {
                     this.domain.originalGridData = data.ipSkipLotList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
-                    this.navToListTab();
+
+                    if (this.domain.originalGridData && this.domain.originalGridData.length == 1) {
+                        this.domain.currentSelectedRecord = angular.copy(this.domain.originalGridData[0]);
+                        this.navToFormViewTab();
+                    } else {
+                        this.navToListTab();
+                    }
                 }
             });
         }
@@ -77,18 +83,6 @@ class IpSkipLotQueryController extends IpSkipLotController {
         }
 
         return isValid;
-    }
-
-    // TODO: will move to component.controller.js
-    validateDateRange(dateFrom, dateTo) {
-        if (!dateFrom || !dateTo) {
-            return 1;
-        }
-        const _MS_PER_DAY = 1000 * 60 * 60 * 24;
-        const utc1 = Date.UTC(dateFrom.getFullYear(), dateFrom.getMonth(), dateFrom.getDate());
-        const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
-
-        return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 
     openPartNumberFindForm() {

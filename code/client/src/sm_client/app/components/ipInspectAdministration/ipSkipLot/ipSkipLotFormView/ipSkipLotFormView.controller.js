@@ -1,4 +1,4 @@
-// LINT_TAG EC572BA12F33CA8B176B92D44CD756365CA1200DAF23D1F545113E845B96B39C
+// LINT_TAG C3AC436A253F5B3591EE3BD32E58C5337D152F37554341D3DE130B93FBBEF173
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -141,8 +141,6 @@ class IpSkipLotFormViewController extends IpSkipLotController {
                     this.domain.gridVisibleItems.push(this.domain.currentSelectedRecord);
                 }
 
-                // TODO: should be removed after checking
-                this.domain.createMapSource();
                 this.domain.saveCancel();
                 this.record = angular.copy(this.formatRecordToView(this.domain.currentSelectedRecord));
             }
@@ -232,7 +230,6 @@ class IpSkipLotFormViewController extends IpSkipLotController {
 
                 let dataGrid = getGridInstance(this.ipSkipLotAuditTrailListGridContainer);
                 dataGrid.refresh();
-                dataGrid.repaint();
             }
         });
     }
@@ -252,6 +249,11 @@ class IpSkipLotFormViewController extends IpSkipLotController {
             "mode": 'virtual'
         };
         gridConfig.height = 500;
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+        };
 
         let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {

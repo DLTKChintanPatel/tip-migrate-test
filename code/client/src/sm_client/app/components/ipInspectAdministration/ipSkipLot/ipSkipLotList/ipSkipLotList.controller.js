@@ -1,4 +1,4 @@
-// LINT_TAG E767417F7DB66790E1E249691800F33EC855C3B227F5965BC4EB5A3EE9C289FF
+// LINT_TAG B77672B04D099AD5DF54E1F3A5C9A076D7FDE2DD35F4D2E5049DDFFC2FB684DB
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -64,8 +64,9 @@ class IpSkipLotListController extends IpSkipLotController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            // TODO: change to e.component
-            let dataGrid = getGridInstance(self.gridListContainer);
+            let dataGrid = e.component;
+
+            self.domain.gridVisibleItems = self.domain.mapSource.store()._array;
 
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -79,16 +80,16 @@ class IpSkipLotListController extends IpSkipLotController {
                     if (skipLotRowData) {
                         self.domain.currentSelectedRecord = skipLotRowData;
                         self.domain.currentRecordIndex = self.domain.gridVisibleItems.indexOf(skipLotRowData);
+                        self.updateGridRow();
                     }
                 } else if (lastSelectedRow) {
-                    self.domain.currentRecordIndex = self.domain.gridVisibleItems.indexOf(lastSelectedRow);
+                    self.domain.currentRecordIndex = self.domain.gridVisibleItems.findIndex(item => item.ipSkipLotPk == lastSelectedRow.ipSkipLotPk);
+                    self.domain.currentSelectedRecord = self.domain.gridVisibleItems[self.domain.currentRecordIndex];
                     self.updateGridRow();
                 }
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.gridVisibleItems = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(function (items) {
