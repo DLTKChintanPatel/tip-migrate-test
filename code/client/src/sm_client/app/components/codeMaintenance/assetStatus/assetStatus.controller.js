@@ -1,4 +1,4 @@
-// LINT_TAG FB60A9003271BA0D1713C9ED043B41EA625F580740635A4534157E3E4B2867D
+// LINT_TAG 628C305851F18AADC98452B4EFB2A573B8443049DF71B47D11AAE9CFD8DA06DD
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -70,8 +70,8 @@ class AssetStatusController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateAssetStatus: ', data );
                 if ( data.message ) {
-                    let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
+                    angular.element('#warningMesslistAssetStatusForm').modal('show');
                 } else {
                     if ( self.domain.newRecord == true ) {
                         self.domain.originalGridData.push(params);
