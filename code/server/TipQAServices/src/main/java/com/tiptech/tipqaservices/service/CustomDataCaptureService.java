@@ -2317,7 +2317,7 @@ public class CustomDataCaptureService {
         return response;
     }
     
-    private boolean saveCaCustomElementData(List<CaCustomElementDataDTO> elementDataList, String whoModified, long caSn, String caLetter, String screenName, String businessUnit) throws Exception {
+    public boolean saveCaCustomElementData(List<CaCustomElementDataDTO> elementDataList, String whoModified, long caSn, String caLetter, String screenName, String businessUnit) throws Exception {
         boolean success = true;
         for(CaCustomElementDataDTO elementData : elementDataList){
             CaCustomData customDataOld = customElementDao.getAlreadyCaSavedDataForElement(elementData.getElementId(), caSn, caLetter, screenName, businessUnit);
