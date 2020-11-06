@@ -1,4 +1,4 @@
-// LINT_TAG 24DEC2D972C8CC5CA80AB21D6049D87C692B85454B5206F5916F1D7A7F4362EB
+// LINT_TAG EA339372BBA03B0518A9E4450470A72233E8BDB0B0CAEB408DFAD9321FC447C3
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -40,6 +40,19 @@ class OperationToCommonCritController extends OperationToCommonRelation {
         $scope.$on('OPERATION_RECORD_CHANGED', function(event, arg) {
             self.loadOpToCritList();
         });
+
+        $scope.$on( 'tip:logout', () => {
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
     }
 
     refreshMapSource() {

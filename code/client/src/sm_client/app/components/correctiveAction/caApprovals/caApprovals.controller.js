@@ -1,4 +1,4 @@
-// LINT_TAG 3E3893B2650A86D70EAC89D3E8FAA7DD59953EAB092D189236CDC96A0CCD2B55
+// LINT_TAG 8D30512FBD8389793BE2CF966A611EF565E16E8FBAAD873C433BA7B5CBA20171
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -632,12 +632,12 @@ class CaApprovalsController extends CorrectiveActionController {
                             window.localStorage.setItem('moduleSn', this.caRecord.casn);
                             window.localStorage.setItem('caType', this.caType.type);
                             window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-                            window.localStorage.setItem('groupId', selectedRowData.presp);
+                            window.localStorage.setItem('groupId', this.selectedRowData.presp);
                             window.localStorage.setItem('caWhoResp', this.ApprUserName ? this.ApprUserName : this.userData.loginId);
                             window.localStorage.setItem('approvalStatus', "ACC");
-                            window.localStorage.setItem('caApprPk', selectedRowData.caApprPk);
-                            window.localStorage.setItem('asmntOrder', selectedRowData.asmntOrder);
-                            window.localStorage.setItem('revision', selectedRowData.revision);
+                            window.localStorage.setItem('caApprPk', this.selectedRowData.caApprPk);
+                            window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                            window.localStorage.setItem('revision', this.selectedRowData.revision);
                             window.localStorage.setItem('isInsert', false);
                             window.localStorage.setItem('moduleName', 'CA');
                             window.localStorage.setItem('userChanged', true);
@@ -679,17 +679,18 @@ class CaApprovalsController extends CorrectiveActionController {
                             window.localStorage.setItem('moduleSn', this.caRecord.casn);
                             window.localStorage.setItem('caType', this.caType.type);
                             window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-                            window.localStorage.setItem('groupId', selectedRowData.presp);
+                            window.localStorage.setItem('groupId', this.selectedRowData.presp);
                             window.localStorage.setItem('caWhoResp', this.ApprUserName ? this.ApprUserName : this.userData.loginId);
                             window.localStorage.setItem('approvalStatus', "REJ");
-                            window.localStorage.setItem('caApprPk', selectedRowData.caApprPk);
-                            window.localStorage.setItem('asmntOrder', selectedRowData.asmntOrder);
-                            window.localStorage.setItem('revision', selectedRowData.revision);
+                            window.localStorage.setItem('caApprPk', this.selectedRowData.caApprPk);
+                            window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                            window.localStorage.setItem('revision', this.selectedRowData.revision);
                             window.localStorage.setItem('isInsert', false);
                             window.localStorage.setItem('moduleName', 'CA');
                             window.localStorage.setItem('userChanged', true);
 
                             window.open("../saml/login", '_blank');
+                            $('#newuserDetectMessage').modal('show');
                         } else {
                             this.changeApprovalType = "REJ";
                             angular.element( '#changeApprovalModel' ).modal( 'show' );

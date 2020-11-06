@@ -1,4 +1,4 @@
-// LINT_TAG CD5E08D7AC63D18598D005416EC20FD4771D4DC45A53DCF0057677A24E337AAF
+// LINT_TAG 961E729922721771F2ABD52F3A5EDABD5AC18A0DB2013F304ABD787635439EA2
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -756,6 +756,7 @@ class TetsInspectionCreateController extends TestInspectController {
         // this.dataObject.stepOrder = null;
         // this.operation = null;
         this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
+        this.selectDefectCode();
         this.dataObject.startingSerial = null;
         this.dataObject.endingSerial = null;
         this.dataObject.inspPartRevision = null;
@@ -807,6 +808,8 @@ class TetsInspectionCreateController extends TestInspectController {
         let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
         if (tempCode) {
             this.dataObject.defectCodeDesc = tempCode.defLongDesc;
+        } else {
+            this.dataObject.defectCodeDesc = '';
         }
 
         this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";

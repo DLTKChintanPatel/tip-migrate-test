@@ -32,10 +32,10 @@
         </div>
         <div class="col-sm-6 col-md-4 col-lg-4">
             <div ng-if="vm.domain.fromModule =='DM'" dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"}, text: vm.vari[0].APPLIES_TO_DM}'
-                ng-model="vm.record.appliesToDM" ng-change="vm.valueChanged()" class="dx-check-box-font-fix">
+                ng-model="vm.record.appliesToDM" ng-change="vm.valueChanged()" class="dx-check-box-font-fix" ng-attr-title="{{vm.vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT}}">
             </div>
             <div ng-if="vm.domain.fromModule =='APQ'" dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"}, text: vm.vari[0].APPLIES_TO_APQ}'
-                ng-model="vm.record.appliesToAPQ" ng-change="vm.valueChanged()" class="dx-check-box-font-fix">
+                ng-model="vm.record.appliesToAPQ" ng-change="vm.valueChanged()" class="dx-check-box-font-fix" ng-attr-title="{{vm.vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY}}">
             </div>
         </div>
     </div>

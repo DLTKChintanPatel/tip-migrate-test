@@ -1,4 +1,4 @@
-// LINT_TAG 3798EBA0BD99301BFD3BF807D32067A372668FDCA28E75568C5F5AB33028270E
+// LINT_TAG 24E181FB1F5D33D002A728BD24FCFF354C51C24EB13ED600753ACB7E1E6EE7E9
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -912,20 +912,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
 
         ];
-
-        if (this.isViewOnlyUIConfig()) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.generalView);
-            this.disableValidationIcons(this.subTierSupplierView);
-            this.disableValidationIcons(this.firstPassYieldView);
-            this.disableValidationIcons(this.causeDescriptionView);
-            this.disableValidationIcons(this.correctiveActionDescView);
-            this.disableValidationIcons(this.preventiveActionDescView);
-            this.disableValidationIcons(this.rootCauseView);
-            this.disableValidationIcons(this.humanFactorView);
-            this.disableValidationIcons(this.permanentView);
-            this.disableValidationIcons(this.popupView);
-        }
     }
 
     drilldownRevisedBy () {
@@ -1831,6 +1817,19 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     }
                 }
                 this.enableDisableFields();
+                if (this.isViewOnlyUIConfig()) {
+                    this.disableValidationIcons(this.adminDrawerView);
+                    this.disableValidationIcons(this.generalView);
+                    this.disableValidationIcons(this.subTierSupplierView);
+                    this.disableValidationIcons(this.firstPassYieldView);
+                    this.disableValidationIcons(this.causeDescriptionView);
+                    this.disableValidationIcons(this.correctiveActionDescView);
+                    this.disableValidationIcons(this.preventiveActionDescView);
+                    this.disableValidationIcons(this.rootCauseView);
+                    this.disableValidationIcons(this.humanFactorView);
+                    this.disableValidationIcons(this.permanentView);
+                    this.disableValidationIcons(this.popupView);
+                }
                 if (this.caRecord && this.caRecord.casn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.caRecord.casn).then( data => {

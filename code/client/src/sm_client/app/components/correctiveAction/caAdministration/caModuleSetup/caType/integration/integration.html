@@ -13,7 +13,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label>{{vm.vari[0].APPLIES_TO_SR}}</label>
+                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_SUPPLIER_RATING}}">{{vm.vari[0].APPLIES_TO_SR}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.appliesToSrValue"
                         ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_SR, 'Applies_to_SR', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:1')" ></div>

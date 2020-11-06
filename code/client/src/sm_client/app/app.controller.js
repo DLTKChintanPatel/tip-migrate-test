@@ -1,4 +1,4 @@
-// LINT_TAG 785FA999591A9CBE254724DB894D64FED54AB5649165A2163180C747F54B6211
+// LINT_TAG 90C220608044F1CA9F08C723D7D33DF321EBDD88B1E3423D69E866D6A475C0F5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -604,6 +604,28 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('revision');
                             window.localStorage.removeItem('markNoNaAppr');
                             window.localStorage.removeItem('apprGroup');
+                            window.localStorage.removeItem('dmApprPk');
+                            window.localStorage.removeItem('docRev');
+                            window.localStorage.removeItem('approvedBy');
+                            window.localStorage.removeItem('presp');
+                            window.localStorage.removeItem('asmntOrder');
+                            window.localStorage.removeItem('approvalStatus');
+                            window.localStorage.removeItem('isNew');
+                            window.localStorage.removeItem('groupId');
+                            window.localStorage.removeItem('caType');
+                            window.localStorage.removeItem('caWhoResp');
+                            window.localStorage.removeItem('caApprPk');
+                            window.localStorage.removeItem('isInsert');
+                            window.localStorage.removeItem('chsn');
+                            window.localStorage.removeItem('chType');
+                            window.localStorage.removeItem('chWhoResp');
+                            window.localStorage.removeItem('chApprPk');
+                            window.localStorage.removeItem('password');
+                            window.localStorage.removeItem('newpassword');
+                            window.localStorage.removeItem('confirmpassword');
+                            window.localStorage.removeItem('chgPwNextLogin');
+                            window.localStorage.removeItem('loginIdToChangePassword');
+                            window.localStorage.removeItem('loginIdModify');
                         }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
@@ -1315,6 +1337,28 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('revision');
                     window.localStorage.removeItem('markNoNaAppr');
                     window.localStorage.removeItem('apprGroup');
+                    window.localStorage.removeItem('dmApprPk');
+                    window.localStorage.removeItem('docRev');
+                    window.localStorage.removeItem('approvedBy');
+                    window.localStorage.removeItem('presp');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('approvalStatus');
+                    window.localStorage.removeItem('isNew');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('caType');
+                    window.localStorage.removeItem('caWhoResp');
+                    window.localStorage.removeItem('caApprPk');
+                    window.localStorage.removeItem('isInsert');
+                    window.localStorage.removeItem('chsn');
+                    window.localStorage.removeItem('chType');
+                    window.localStorage.removeItem('chWhoResp');
+                    window.localStorage.removeItem('chApprPk');
+                    window.localStorage.removeItem('password');
+                    window.localStorage.removeItem('newpassword');
+                    window.localStorage.removeItem('confirmpassword');
+                    window.localStorage.removeItem('chgPwNextLogin');
+                    window.localStorage.removeItem('loginIdToChangePassword');
+                    window.localStorage.removeItem('loginIdModify');
                 }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
@@ -4038,7 +4082,7 @@ class AppController extends ComponentController {
                         "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtType475 ? this.userData.gtData.gtAccessMap.GTfrmGtType475.accessType : "N"
                     },
                     {
-                        "isVisible":  this.userCanViewPage('GTfrmNotificationTemplate475') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                        "isVisible":  this.userCanViewPageForGt('GTfrmNotificationTemplate475') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                         "name":       lang.NOTIFICATION_TEMPLATE,
                         "url":        "app.gtnotificationtemplate",
                         "parentName": "app.gtnotificationtemplate",

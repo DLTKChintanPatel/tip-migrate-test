@@ -282,18 +282,18 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label ng-attr-title="{{vm.vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
-                                    <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType"
+                                    <input type="radio" ng-change="vm.preloadChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType"
                                         value="1" ng-focus="vm.helpModalListener(vm.vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:24')">
                                     {{vm.vari[0].ONE_ROW_PER_CRITERIA}}
                                 </label>
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-12">
-                                <label ng-attr-title="{{vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
-                                    <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType"
-                                        value="M" ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:25')" >
-                                    {{vm.vari[0].MINIMUM_SMAPLE_QUANTITY}}
+                            <div class="col-md-12" ng-click="vm.onSpecificSelection()">
+                                <label ng-attr-title="{{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
+                                    <input type="radio" ng-change="vm.preloadChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType"
+                                        value="S" ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:26')" >
+                                    {{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE}}
                                 </label>
                             </div>
                         </div>
@@ -301,11 +301,7 @@
                     <div class="col-md-6">
                         <div class="row">
                             <div class="col-md-12" ng-click="vm.onSpecificSelection()">
-                                <label ng-attr-title="{{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
-                                    <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType"
-                                        value="S" ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:26')" >
-                                    {{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE}}
-                                </label>
+                                <p>&nbsp;</p>
                             </div>
                         </div>
                         <div class="row">
@@ -392,7 +388,7 @@
                         <label class="ng-binding">
                             <input type="checkbox" ng-model="vm.critRecord.measurementReq" ng-disabled="vm.isScreenReadOnly || vm.measurementReqDisable" ng-true-value="'T'"
                                 ng-false-value="'F'" ng-change="vm.changeMeasurementReq()" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                disabled="disabled" ng-focus="vm.helpModalListener(vm.vari[0].'Measurement Required', 'Measurements_Required', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:37')" >
+                                disabled="disabled" ng-focus="vm.helpModalListener(vm.vari[0].MEASUREMENT_REQURED, 'Measurements_Required', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:37')" >
                             Measurement Required
                         </label>
                     </div>
@@ -401,7 +397,7 @@
                         <label class="ng-binding">
                             <input type="checkbox" ng-model="vm.critRecord.allowAttributeSpecs" ng-disabled="vm.isScreenReadOnly || !vm.measurementReqDisable" ng-true-value="'T'"
                                 ng-false-value="'F'" ng-change="vm.changeMeasurementReq()" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                disabled="disabled" ng-focus="vm.helpModalListener(vm.vari[0].'Show Measurement Limit', 'Show_Measurement_Limits', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:38')" >
+                                disabled="disabled" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:38')" >
                             Show Measurement Limit
                         </label>
                     </div>
