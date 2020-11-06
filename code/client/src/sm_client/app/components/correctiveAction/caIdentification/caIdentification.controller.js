@@ -2191,7 +2191,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.updateViews();
                 if (this.loadCustomDataFromOtherModule) {  
                     this.loadCustomDataFromOtherModule = false;
-                    if (this.stateParams.caDataInfo && this.stateParams.caDataInfo.caRecordParams && this.stateParams.caDataInfo.caRecordParams.customElementsData) {
+                    if (this.stateParams.caDataInfo && this.stateParams.caDataInfo.caRecordParams && this.stateParams.caDataInfo.caRecordParams.customElementsData && this.stateParams.caDataInfo.caRecordParams.customElementsData.length>0) {
                         this.assignCustomDataToElement(this.stateParams.caDataInfo.caRecordParams.customElementsData);
                     }
                 }
