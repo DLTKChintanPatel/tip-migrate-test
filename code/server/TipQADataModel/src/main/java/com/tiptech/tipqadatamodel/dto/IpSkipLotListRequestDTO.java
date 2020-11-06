@@ -1,4 +1,4 @@
-// LINT_TAG 1BD20DD2E35D446A0CA7461285C3F7E729D6D924AD38167EAE3B7DE0957B8487
+// LINT_TAG 21C2BC68B17A8D935F7A59D3D03EC9AFAB14CC12FF118496A0E4FB959457FD0B
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -17,12 +17,6 @@ public class IpSkipLotListRequestDTO extends BaseRequestDTO {
     private Long currentSkipped;
     private Long qualLotsReq;
     private Long qualLotsCompl;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
-    private Date lastSkipDate;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
-    private Date lastInspection;
     private Long overrideDays;
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
@@ -99,22 +93,6 @@ public class IpSkipLotListRequestDTO extends BaseRequestDTO {
 
     public void setQualLotsCompl(Long qualLotsCompl) {
         this.qualLotsCompl = qualLotsCompl;
-    }
-
-    public Date getLastSkipDate() {
-        return lastSkipDate;
-    }
-
-    public void setLastSkipDate(Date lastSkipDate) {
-        this.lastSkipDate = lastSkipDate;
-    }
-
-    public Date getLastInspection() {
-        return lastInspection;
-    }
-
-    public void setLastInspection(Date lastInspection) {
-        this.lastInspection = lastInspection;
     }
 
     public Long getOverrideDays() {

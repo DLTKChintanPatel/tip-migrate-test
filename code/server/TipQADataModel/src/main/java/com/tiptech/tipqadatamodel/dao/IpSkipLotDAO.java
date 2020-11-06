@@ -1,4 +1,4 @@
-// LINT_TAG 80CF265E396AA838730A5D3FE15461CA3870562198F9C321F55382B2ABEF6B8A
+// LINT_TAG DEA46F34E6D042EDF79CE682B439F190E8C3C621249B0DC092AFBB4CAA5CE2A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSkipLot;
@@ -51,11 +51,17 @@ public class IpSkipLotDAO extends BaseDAO{
         if (!isNull(request.getOverrideDays()) && request.getOverrideDays() > 0L) {
             conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "overrideDays", request.getOverrideDays()));
         }
-        if (!isNull(request.getLastSkipDate())) {
-            conditions.add(new BaseDAO.QueryCondition(ConditionType.GE, "lastSkipDate", request.getLastSkipDate()));
+        if (!isNull(request.getLastSkipDateFrom())) {
+            conditions.add(new BaseDAO.QueryCondition(ConditionType.GE, "lastSkipDate", request.getLastSkipDateFrom()));
         }
-        if (!isNull(request.getLastInspection())) {
-            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.LT, "lastInspection", request.getLastInspection()));
+        if (!isNull(request.getLastSkipDateTo())) {
+            conditions.add(new BaseDAO.QueryCondition(ConditionType.LT, "lastSkipDate", dateUtils.addDay(request.getLastSkipDateTo(), 1)));
+        }
+        if (!isNull(request.getLastInspectionFrom())) {
+            conditions.add(new BaseDAO.QueryCondition(ConditionType.GE, "lastInspection", request.getLastInspectionFrom()));
+        }
+        if (!isNull(request.getLastInspectionTo())) {
+            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.LT, "lastInspection", dateUtils.addDay(request.getLastInspectionTo(), 1)));
         }
         return queryList(IpSkipLot.class, conditions);
     }
