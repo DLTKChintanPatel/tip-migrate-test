@@ -99,7 +99,7 @@
                             <div class="col-md-12">
                                 <div class="equal-margin has-feedback">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].APPLIES_TO_AM}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_AUDIT_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_AM}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                             ng-model="vm.record.appliesToAm" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_AM, 'Applies_to', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:7')" />
                                     </div>
@@ -110,7 +110,7 @@
                             <div class="col-md-12">
                                 <div class="equal-margin has-feedback">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].APPLIES_TO_CA}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CORRECTIVE_ACTION}}">{{vm.vari[0].APPLIES_TO_CA}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                             ng-model="vm.record.appliesToCa" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_CA, 'Applies_to', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:8')" />
                                     </div>
@@ -121,7 +121,7 @@
                             <div class="col-md-12">
                                 <div class="equal-margin has-feedback">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].APPLIES_TO_IP}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_INPROCESS_INSPECTION}}">{{vm.vari[0].APPLIES_TO_IP}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                             ng-model="vm.record.appliesToIp" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_IP, 'Applies_to', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:9')"/>
                                     </div>
@@ -132,7 +132,7 @@
                             <div class="col-md-12">
                                 <div class="equal-margin has-feedback">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NONCONFORMANCE_CREATE_PRESDISP}}">{{vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                             ng-model="vm.record.appliesToNcCreate" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP, 'Applies_to', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:10')" />
                                     </div>
@@ -143,7 +143,7 @@
                             <div class="col-md-12">
                                 <div class="equal-margin has-feedback">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].APPLIES_TO_NC_IDENTIFICATION}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NONCONFORMANCE_IDENTIFICATION}}">{{vm.vari[0].APPLIES_TO_NC_IDENTIFICATION}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                             ng-model="vm.record.appliesToNcIdent" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_NC_IDENTIFICATION, 'Applies_to', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:11')"/>
                                     </div>
@@ -154,7 +154,7 @@
                             <div class="col-md-12">
                                 <div class="equal-margin has-feedback">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].APPLIES_TO_SR}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_SUPPLIER_RATING}}">{{vm.vari[0].APPLIES_TO_SR}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                             ng-model="vm.record.appliesToSr" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_SR, 'Applies_to', 'fc22aac5958d4c80224330ed393730a2f35273bd14bbdddeef49630d15dbea4c:12')" />
                                     </div>

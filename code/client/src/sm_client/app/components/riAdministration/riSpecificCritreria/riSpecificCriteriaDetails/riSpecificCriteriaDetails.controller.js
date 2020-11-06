@@ -1,4 +1,4 @@
-// LINT_TAG 7A31C4656374F98D12089884EE14D2A981E437D1CDE834A6071A4B01F8DB5476
+// LINT_TAG A31374D3FA09DF0EFD93525EE821EF013D852448F92C0121420CFCBC7A7ED091
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -243,6 +243,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
             this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
+            this.dmTemplateAttachmentSettings.businessUnit = this.critRecord.businessUnit;
+            this.instructionAttachSettings.businessUnit = this.critRecord.businessUnit;
+            this.visibleAttachmentSettings.businessUnit = this.critRecord.businessUnit;
             this.classCodeChanged();
             this.skillLevelChanged();
             this.enableDisableFrequencyFields();
@@ -892,6 +895,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
+        this.dmTemplateAttachmentSettings.businessUnit = this.critRecord.businessUnit;
+        this.instructionAttachSettings.businessUnit = this.critRecord.businessUnit;
+        this.visibleAttachmentSettings.businessUnit = this.critRecord.businessUnit;
         this.isToolNumberDisable = true;
         this.oldMethod = this.rispecificcriteriadomain.riSetup.sampMthdDflt ? this.rispecificcriteriadomain.riSetup.sampMthdDflt : "";
         this.oldClassification = null;
@@ -1137,6 +1143,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "businessUnit": rowData.businessUnit
         };
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        this.auditTextAttachSettings.businessUnit = rowData.businessUnit;
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             return this.dataService.getMemoText( memoTextReqDto )
                 .then( data => {

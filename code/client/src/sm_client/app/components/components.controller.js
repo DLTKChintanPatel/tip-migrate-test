@@ -1,4 +1,4 @@
-// LINT_TAG 4C82839E27671D15DDC1436B6D25AD4EFE5F5C64CEA3B341606F8BA7AD5B4970
+// LINT_TAG 2E7C886E6D9AE6AC03E7120655309A5C8D2DA585B87DA8F5876016E914083A2A
 /**
  * Base controller class
  */
@@ -451,7 +451,7 @@ class ComponentController {
         switch (eventType) {
             case "tip:download":
                 break;
-            case "tip:logout":    
+            case "tip:logout":
             case "unloadHandler":
                 this.removeOrAddListeners(false);
                 break;
@@ -2252,6 +2252,17 @@ class ComponentController {
     //https://spin.atomicobject.com/2016/01/04/javascript-math-precision-decimals/
     roundDecimal(num) {
         return Math.round(num * 1e9) / 1e9;
+    }
+
+    validateDateRange(dateFrom, dateTo) {
+        if (!dateFrom || !dateTo) {
+            return 1;
+        }
+        const _MS_PER_DAY = 1000 * 60 * 60 * 24;
+        const utc1 = Date.UTC(dateFrom.getFullYear(), dateFrom.getMonth(), dateFrom.getDate());
+        const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
+
+        return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 }
 

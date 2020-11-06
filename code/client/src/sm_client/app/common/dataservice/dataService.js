@@ -1,5 +1,5 @@
 
-// LINT_TAG 59173C4924ACCF17D4EB6FD6851493F7A49FEDC1BD93FEFAA62DC559AC3B12C9
+// LINT_TAG 52DD7B010169AD79B4AA8C7C146E53DA0E17BD6291406AFADA7739E52A091A41
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -113,6 +113,8 @@ class DataService {
                     }
                     let copy = [ ...rmap ];
                     rmap.splice(0, rmap.length);
+                    copy.reverse();
+                    pair[1].reverse();
                     for (let entry of pair[1]) {
                         this.addToArray(rmap, entry, 10);
                     }
@@ -739,6 +741,10 @@ class DataService {
         return this.doPut('ip/findFaiRecord', params);
     }
 
+    getIpGlobalSetupParam(params) {
+        return this.doPut('ipsetup/getIpSetup', params);
+    }
+
     getIpGlobalParamsHistoryList(params) {
         return this.doPut('ipsetup/getIpSetupHistoryList', params);
     }
@@ -872,6 +878,29 @@ class DataService {
         window.localStorage.removeItem('userChanged');
         window.localStorage.removeItem('approvalStatus');
         window.localStorage.removeItem('moduleName');
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('chsn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('password');
+        window.localStorage.removeItem('newpassword');
+        window.localStorage.removeItem('confirmpassword');
+        window.localStorage.removeItem('chgPwNextLogin');
+        window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
+
         return this.doPut('iframe/login', { "loginId": loginId, "businessUnit": businessUnit });
     }
     logout(loginId, businessUnit, loginSessionID, sync) {
@@ -889,6 +918,28 @@ class DataService {
         window.localStorage.removeItem('userChanged');
         window.localStorage.removeItem('approvalStatus');
         window.localStorage.removeItem('moduleName');
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('chsn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('password');
+        window.localStorage.removeItem('newpassword');
+        window.localStorage.removeItem('confirmpassword');
+        window.localStorage.removeItem('chgPwNextLogin');
+        window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         } else {
@@ -910,6 +961,28 @@ class DataService {
         window.localStorage.removeItem('userChanged');
         window.localStorage.removeItem('approvalStatus');
         window.localStorage.removeItem('moduleName');
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('chsn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('password');
+        window.localStorage.removeItem('newpassword');
+        window.localStorage.removeItem('confirmpassword');
+        window.localStorage.removeItem('chgPwNextLogin');
+        window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             this.doSyncPut('j_spring_security_logout', {});
         } else {
@@ -931,6 +1004,28 @@ class DataService {
         window.localStorage.removeItem('userChanged');
         window.localStorage.removeItem('approvalStatus');
         window.localStorage.removeItem('moduleName');
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('chsn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('password');
+        window.localStorage.removeItem('newpassword');
+        window.localStorage.removeItem('confirmpassword');
+        window.localStorage.removeItem('chgPwNextLogin');
+        window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
         let params = {
             "loginId":      loginId,
             "businessUnit": businessUnit
@@ -9361,6 +9456,22 @@ class DataService {
 
     exportGanttChart(params) {
         return this.doPut('exportGanttChart', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getIpSkipLotList(params) {
+        return this.doPut('ip/getIpSkipLotList', params);
+    }
+
+    ipCheckSkipLotRecord(params) {
+        return this.doPut('ip/ipCheckSkipLotRecord', params);
+    }
+
+    saveOrUpdateIpSkipLot(params) {
+        return this.doPut('ip/saveOrUpdateIpSkipLot', params);
+    }
+
+    getIpSkipLotAuditTrail(params) {
+        return this.doPut('ip/getIpSkipLotAuditTrail', params);
     }
 
     static factory($q, $http, restService) {

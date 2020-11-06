@@ -604,6 +604,28 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('revision');
                             window.localStorage.removeItem('markNoNaAppr');
                             window.localStorage.removeItem('apprGroup');
+                            window.localStorage.removeItem('dmApprPk');
+                            window.localStorage.removeItem('docRev');
+                            window.localStorage.removeItem('approvedBy');
+                            window.localStorage.removeItem('presp');
+                            window.localStorage.removeItem('asmntOrder');
+                            window.localStorage.removeItem('approvalStatus');
+                            window.localStorage.removeItem('isNew');
+                            window.localStorage.removeItem('groupId');
+                            window.localStorage.removeItem('caType');
+                            window.localStorage.removeItem('caWhoResp');
+                            window.localStorage.removeItem('caApprPk');
+                            window.localStorage.removeItem('isInsert');
+                            window.localStorage.removeItem('chsn');
+                            window.localStorage.removeItem('chType');
+                            window.localStorage.removeItem('chWhoResp');
+                            window.localStorage.removeItem('chApprPk');
+                            window.localStorage.removeItem('password');
+                            window.localStorage.removeItem('newpassword');
+                            window.localStorage.removeItem('confirmpassword');
+                            window.localStorage.removeItem('chgPwNextLogin');
+                            window.localStorage.removeItem('loginIdToChangePassword');
+                            window.localStorage.removeItem('loginIdModify');
                         }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
@@ -1315,6 +1337,28 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('revision');
                     window.localStorage.removeItem('markNoNaAppr');
                     window.localStorage.removeItem('apprGroup');
+                    window.localStorage.removeItem('dmApprPk');
+                    window.localStorage.removeItem('docRev');
+                    window.localStorage.removeItem('approvedBy');
+                    window.localStorage.removeItem('presp');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('approvalStatus');
+                    window.localStorage.removeItem('isNew');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('caType');
+                    window.localStorage.removeItem('caWhoResp');
+                    window.localStorage.removeItem('caApprPk');
+                    window.localStorage.removeItem('isInsert');
+                    window.localStorage.removeItem('chsn');
+                    window.localStorage.removeItem('chType');
+                    window.localStorage.removeItem('chWhoResp');
+                    window.localStorage.removeItem('chApprPk');
+                    window.localStorage.removeItem('password');
+                    window.localStorage.removeItem('newpassword');
+                    window.localStorage.removeItem('confirmpassword');
+                    window.localStorage.removeItem('chgPwNextLogin');
+                    window.localStorage.removeItem('loginIdToChangePassword');
+                    window.localStorage.removeItem('loginIdModify');
                 }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
@@ -2846,6 +2890,13 @@ class AppController extends ComponentController {
                                         "url":        "app.specificcriteria.specificcriteriaquery",
                                         "parentName": "app.specificcriteria",
                                         "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('IPfrmIpSkipLot121'),
+                                        "name":       lang.SKIP_LOT,
+                                        "url":        "app.ipskiplot.ipskiplotquery",
+                                        "parentName": "app.ipskiplot",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpSkipLot121 ? this.userData.menuAccessMap.IPfrmIpSkipLot121.accessType : "N"
                                     },
                                 ]
                             }

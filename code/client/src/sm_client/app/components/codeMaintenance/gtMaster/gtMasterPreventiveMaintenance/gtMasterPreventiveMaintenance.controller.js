@@ -1,4 +1,4 @@
-// LINT_TAG 3FD82F7A4656E21760D30F183B21BE10FDA7593E1796821D64C330DAEB9BD232
+// LINT_TAG CF38F4BA322E75E12E4280B41F401561ED6998BBA1774C50F447DE5C283D1FFB
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -58,6 +58,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             "toolNum":      this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.userData.businessUnit
         };
+        let tempCurrentRecordIndex = this.currentRecordIndex ? this.currentRecordIndex : 0;
         this.getgtMasterPreventiveMaintenance(params)
             .then(data=>{
                 if (data.message) {
@@ -91,12 +92,19 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                             }
                         });
                     }
+
                     if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
                         if (this.notificationService) {
                             this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
                         }
                     }
                     getGridInstance(this.preventiveMaintenanceGridContainer).refresh();
+                    this.timeout(() => {
+                        if (data.gtPreventMaintenanceList && data.gtPreventMaintenanceList.length) {
+                            let dataGrid = getGridInstance(this.preventiveMaintenanceGridContainer);
+                            dataGrid.selectRowsByIndexes([ tempCurrentRecordIndex ]);
+                        }
+                    }, 150);
                 }
             });
     }
