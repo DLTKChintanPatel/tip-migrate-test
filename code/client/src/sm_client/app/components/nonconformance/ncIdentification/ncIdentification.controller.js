@@ -2431,6 +2431,17 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
 
         this.disableNcQtyFld();
+
+        //enable disable custom data elements based on isLocked param
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    if (this.lookUpUIElementById[key].isLocked == true) {
+                        this.lookUpUIElementById[key].isReadOnly = true;
+                    }
+                }
+            }
+        }
     }
 
     checkEditiableOnWaWclCls(editAccess, statusList) {

@@ -2913,6 +2913,11 @@ class ComplaintHandlingController extends ComponentController {
                 "serialList":        self.serialToCreateNc,
                 "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
                 "isSerialized":      self.chRecord.chSerials == "T",
+                "moduleFk":          self.domain.chData.chTypeObject.chTypeKey,
+                "moduleRev":         self.domain.chData.chTypeObject.typeRev,
+                "moduleName":        "CH",
+                "moduleSn":          self.domain.chData.chRecord.chsn,
+                "screenNameforCustomData":        "chIdentification"
             };
             self.domain.findFormLoaded.tiplinkednccreationprompt = true;
 
