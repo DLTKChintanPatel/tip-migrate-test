@@ -113,6 +113,8 @@ class DataService {
                     }
                     let copy = [ ...rmap ];
                     rmap.splice(0, rmap.length);
+                    copy.reverse();
+                    pair[1].reverse();
                     for (let entry of pair[1]) {
                         this.addToArray(rmap, entry, 10);
                     }
