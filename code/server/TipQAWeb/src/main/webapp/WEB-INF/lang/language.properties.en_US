@@ -10035,3 +10035,5 @@ YOU_MUST_ENTER_PART_NUMBER_PART_REVISION_OPERATION_OR_PART_GROUP_TO_CONTINUE = Y
 PLEASE_ENTER_A_VALID_SKIP_FREQUENCY_BEFORE_CONTINUING = Please enter a valid Skip Frequency before continnuing.
 FOLLOW_UP_COMMENTS_HYPHENATED = Follow-up Comments
 INVALID_STANDARD_TEXT_DESCRIPTION = Invalid Standard Text Description. Please enter a valid Standard Text Description.
+DUPLICATE_STOCK_ROOM_CODE = A duplicate Stock Room already exists in the database. Please re-enter.
+DUPLICATE_INACTIVE_STOCK_ROOM_CODE = A duplicate inactive Stock Room already exists in the database. Please re-enter.
