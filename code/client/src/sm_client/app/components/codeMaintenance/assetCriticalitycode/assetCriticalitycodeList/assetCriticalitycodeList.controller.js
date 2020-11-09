@@ -1,4 +1,4 @@
-// LINT_TAG 903B3E6D041951A51B452D7D403B99E583EDC85153A04CF9444CD1256ACDF0BD
+// LINT_TAG EDA75BA772B1D36AC0A6B00147620AF4E9498B9CA96672F9D3277689BF8192A
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../AssetCriticalitycode.controller';
@@ -54,8 +54,10 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 let filter = e.component.getCombinedFilter();

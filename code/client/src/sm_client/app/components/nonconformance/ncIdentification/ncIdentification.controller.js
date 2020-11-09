@@ -3954,7 +3954,9 @@ class NcIdentificationController extends NonconformanceController {
         if (this.domain.isNcCreating || this.dataService.childNcCreating) {
             this.ncRecord.ncInspector = this.userData.loginId;
             this.ncRecord.ncDateCreat = this.getCurrentDate();
-            this.ncRecord.customerNumber = this.userData.restrictCustomer;
+            if(this.userData.restrictCustomer) {
+                this.ncRecord.customerNumber = this.userData.restrictCustomer;
+            }
             this.ncRecord.ncStatus = 'NEW';
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BFE208159163B24F44E02C84F93615F431E5865DB4DAECBC3022C72F39FBA58C
+// LINT_TAG 7153179879F6937D63C988FF2AB6571E2B3622104FB22E7B08629A403AC32E05
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -645,6 +645,7 @@ class ChApprovalsController extends ComplaintHandlingController {
                                 window.localStorage.setItem('userChanged', true);
 
                                 window.open("../saml/login", '_blank');
+                                $('#newuserDetectMessage').modal('show');
                             } else {
                                 angular.element( '#changeApprovalModel' ).modal( 'show' );
                             }
@@ -720,6 +721,7 @@ class ChApprovalsController extends ComplaintHandlingController {
                                 window.localStorage.setItem('userChanged', true);
 
                                 window.open("../saml/login", '_blank');
+                                $('#newuserDetectMessage').modal('show');
                             } else {
                                 angular.element( '#changeRejectModel' ).modal( 'show' );
                             }
