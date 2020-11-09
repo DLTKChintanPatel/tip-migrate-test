@@ -1,4 +1,4 @@
-// LINT_TAG 3F7BA92E5F316BB44EC9E5D97F8953638AA0A6B96C70EBF87C3D1529C69CD8DC
+// LINT_TAG BF067B038B34C675754A121C06DFB7B914FE507B347D931F13EAF429A121B296
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -336,6 +336,14 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.domain.fromSfeInstruction = false;
         }
+        this.$onInit = () => {
+            this.disableTraceabilityModalDragging();
+        };
+    }
+
+    disableTraceabilityModalDragging() {
+        $('#recordTraceabilityModal').find('.modal-content').resizable({ 'disabled': true });
+        $('#recordTraceabilityModal').find('.modal-dialog').draggable({ 'disabled': true });
     }
 
     onNotificationArrived(data) {
@@ -7429,7 +7437,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.selection = {
             "mode": 'multiple'
         };
-        gridConfig.height = 400;
+        gridConfig.height = 600;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 0) {
@@ -13900,6 +13908,10 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             return;
         }
+    }
+
+    hideTraceableItemAndValue() {
+        return (lodash.get(this, 'userData.businessUnitObj.materialTransaction', 'F') != 'T');
     }
 }
 
