@@ -1,4 +1,4 @@
-// LINT_TAG DCA5806D66B6401F2FD930B8D320B959E3C8B87303B74C0407D99E5DEE89422C
+// LINT_TAG 5722DCA8091C3D183D6D33ED33E1A7CABF96F6389BF208AD2C72CC17F2B9459D
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -30,7 +30,9 @@ class CaTypeListController extends CaTypeController {
         this.scope.$on('CA_SHOW_HISTORY_CHANGED', (event, arg) => {
             this.handleGridColumnOnCaShowHistoryChanged();
             this.caTypeFilter();
-            getGridInstance(this.caTypeListGridContainer).refresh();
+            $timeout(() => {
+                getGridInstance(this.caTypeListGridContainer).refresh();
+            }, 10);
         });
 
         this.domain.createMapSource();
@@ -52,6 +54,9 @@ class CaTypeListController extends CaTypeController {
 
     loadData() {
         this.caTypeListCurrentGridConfig = this.getCaTypeListCurrentGridConfig(this);
+        if (this.domain.showHistory) {
+            return;
+        }
         let params = {
             "businessUnit": this.userData.businessUnit
         };
@@ -79,6 +84,10 @@ class CaTypeListController extends CaTypeController {
     getCaTypeListCurrentGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.caTypeListService.getCaTypeListCurrentGridColumns(this.vari[0]);
+        if (this.domain.showHistory) {
+            let additionalColumns = this.caTypeListService.getAdditionalGridColumnsForHistory(this.vari[0]);
+            gridConfig.columns.push(...additionalColumns);
+        }
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
