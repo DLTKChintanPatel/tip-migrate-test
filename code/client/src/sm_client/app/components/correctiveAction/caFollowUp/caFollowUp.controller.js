@@ -1,4 +1,4 @@
-// LINT_TAG 2BF7C1529918EA27B84670636DDE10D54C08A14D66E6FB0AC3C58756A2E9D200
+// LINT_TAG C2EAD164ED3B5E266A423095254286CB4D044551B76887CD2B10CD9FC3067DD4
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -675,14 +675,11 @@ class CaFollowUpController extends CorrectiveActionController {
 
     enableDisableFields () {
         if (this.caType) {
-            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.effectivenessText.displayLabelID = "D7_EFFECTIVENESS_COMMENTS" : this.lookUpUIElementById.effectivenessText.displayLabelID = "EFFECTIVENESS_COMMENTS";
-
             this.setElementState( "caDateEff", "F", "O", "F", this.caType.editDateEffOnFlwTab );
             this.setElementState( "caEffectQty", "F", "O", "F", this.caType.editQtyEffOnFlwTab );
             this.setElementState( "caEffectUnit", "F", "O", "F", this.caType.editUnitEffOnFlwTab );
             this.setElementState( "caFlwActionDue", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType.forceDateActionDue, this.caType.editDateActDueOnFlwTab );
             this.setElementState( "followupText", "F", "O", this.caType.reqFollowupComment == "P" ? "T" : "F", this.caType.editFlwCommOnFlwTab );
-            this.setElementState( "effectVerified", "F", "O", this.caType.effectiveness, "F" );
             setTimeout(() =>{
                 $('#followupText').attr('contenteditable', !this.lookUpUIElementById["followupText"].isReadOnly);
             });
@@ -1003,7 +1000,9 @@ class CaFollowUpController extends CorrectiveActionController {
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
     uiConfigSetup() {
         this.activateTypeCodeSetup();
-        this.assignTypeCodeChangeEvent();
+        if (!this.isViewOnlyUIConfig()) {
+            this.assignTypeCodeChangeEvent();
+        }
     }
 
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
