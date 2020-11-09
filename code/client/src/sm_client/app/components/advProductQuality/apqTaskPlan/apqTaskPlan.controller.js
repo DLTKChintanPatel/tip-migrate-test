@@ -1,4 +1,4 @@
-// LINT_TAG A97A774EC8BFFD66760FB9A36B8F256EC4156773FDBEC889243350A9461F4B28
+// LINT_TAG 994ECEC9E85347C3A66C9CBDA2F6860BD732C60E154AD87F5BF9BFCF94A022E8
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -720,6 +720,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
         angular.element('#ApqTaskPlanTemplateModal').modal('hide');
         let lastSequence = this.findLastSequenceNumber();
         let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
+        selectedRowsCopy.sort((a, b)=>{
+            return a.taskSequence - b.taskSequence;
+        });
         this.insertTask(selectedRowsCopy, lastSequence);
     }
 
