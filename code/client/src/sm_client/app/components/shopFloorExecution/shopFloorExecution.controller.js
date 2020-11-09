@@ -1,4 +1,4 @@
-// LINT_TAG E690270AE83B127C1B4646A213C31973B021A8802E553FCBC17EB77AA67A6F68
+// LINT_TAG 3F7BA92E5F316BB44EC9E5D97F8953638AA0A6B96C70EBF87C3D1529C69CD8DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10396,24 +10396,14 @@ class ShopFloorExecutionController extends ComponentController {
 
     transactMaterialModalClickTransact() {
         if (this.currentSelectedTransactionModalRecord) {
-            let params = {
-                "partNumber":   this.currentLowerRecord.llPartNumber,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getItemMaster(params).then(results => results.data).then(data => {
-                if (data.message) {
-                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.itemMaster && data.itemMaster.traceByInventoryItemNumber == 'T') {
-                        this.appliedThroughInventoryItemNumber = true;
-                        this.openInventoryItemNumberPrompt();
-                    } else {
-                        this.appliedThroughInventoryItemNumber = false;
-                        this.applyTraceability(this.currentSelectedTransactionModalRecord);
-                        this.transactMaterialModalClickTransactMain();
-                    }
-                }
-            });
+            if (this.currentLowerRecord.traceByInventoryItemNumber == "T") {
+                this.appliedThroughInventoryItemNumber = true;
+                this.openInventoryItemNumberPrompt();
+            } else {
+                this.appliedThroughInventoryItemNumber = false;
+                this.applyTraceability(this.currentSelectedTransactionModalRecord);
+                this.transactMaterialModalClickTransactMain();
+            }
         }
     }
 
