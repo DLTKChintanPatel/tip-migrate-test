@@ -1,4 +1,4 @@
-// LINT_TAG 358AE4A3B95DAC94E254FCB845AA38FBC87A450F97398297EDF3F10A337389C3
+// LINT_TAG 5F0B9DCA3D64C6DE85C8C58DDFB7E9384E5C91989CDB62CABE4023B308826970
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ public class CaStdLinesRequestDTO {
     private String businessUnit;
     private String caType;
     private String useCaToStdText;
+    private String messagenum;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -36,6 +37,14 @@ public class CaStdLinesRequestDTO {
         this.useCaToStdText = useCaToStdText;
     }
 
+    public String getMessagenum() {
+        return messagenum;
+    }
+
+    public void setMessagenum(String messagenum) {
+        this.messagenum = messagenum;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {
@@ -49,7 +58,7 @@ public class CaStdLinesRequestDTO {
 
     @Override
     public String toString() {
-        return "CaStdLinesRequestDTO{" + "businessUnit=" + businessUnit + ", caType=" + caType + ", useCaToStdText=" + useCaToStdText + '}';
+        return "CaStdLinesRequestDTO{" + "businessUnit=" + businessUnit + ", caType=" + caType + ", useCaToStdText=" + useCaToStdText + ", messagenum=" + messagenum + '}';
     }
     
     

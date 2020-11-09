@@ -1,4 +1,4 @@
-// LINT_TAG 4796652B1189A8C44AEFB52E69999285F932C0806181473E6ED703638CC1A741
+// LINT_TAG 8751B096B3E759AAF7644964A3C7348FF51532E6529E946DF328021C652B3F72
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -31,6 +31,10 @@ public class CaTypeExt {
     private String editOwnerWoReverse;
     @JsonIgnore
     private CaType caType;
+    private String discrepancyDesc;
+    private String discrepancyDescTable;
+    private String followUpDesc;
+    private String followUpDescTable;
 
     public String getReqApprRejectReason() {
         return reqApprRejectReason;
@@ -205,5 +209,37 @@ public class CaTypeExt {
 
     public void setEditOwnerWoReverse(String editOwnerWoReverse) {
         this.editOwnerWoReverse = editOwnerWoReverse;
+    }
+
+    public String getDiscrepancyDesc() {
+        return discrepancyDesc;
+    }
+
+    public void setDiscrepancyDesc(String discrepancyDesc) {
+        this.discrepancyDesc = discrepancyDesc;
+    }
+
+    public String getDiscrepancyDescTable() {
+        return discrepancyDescTable;
+    }
+
+    public void setDiscrepancyDescTable(String discrepancyDescTable) {
+        this.discrepancyDescTable = discrepancyDescTable;
+    }
+
+    public String getFollowUpDesc() {
+        return followUpDesc;
+    }
+
+    public void setFollowUpDesc(String followUpDesc) {
+        this.followUpDesc = followUpDesc;
+    }
+
+    public String getFollowUpDescTable() {
+        return followUpDescTable;
+    }
+
+    public void setFollowUpDescTable(String followUpDescTable) {
+        this.followUpDescTable = followUpDescTable;
     }
 }

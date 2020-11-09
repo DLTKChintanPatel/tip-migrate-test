@@ -1,4 +1,4 @@
-// LINT_TAG 20A4C6E46858831E70FC9E5E97832812577493D0DB04364163306AE97931578B
+// LINT_TAG BE9B5E7A9537F48F189EB5A5427D1F2AEEEEA2C1FA01CDB0C9A7C3D48A2BBBD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -842,8 +842,12 @@ public class GtMasterDAO extends BaseDAO {
             sql.append(s.getSelectAs());
         }
         sql.append(" \n");
-        
-        sql.append( "FROM GT_MASTER, AC_GT_ACCESS \n" );
+
+        sql.append(" FROM GT_MASTER \n");
+        sql.append(" JOIN AC_GT_ACCESS \n");
+        sql.append(" ON  AC_GT_ACCESS.GTYPE = GT_MASTER.GTYPE \n");
+        sql.append(" AND AC_GT_ACCESS.STOCK_ROOM = GT_MASTER.STOCK_ROOM \n");
+        sql.append(" AND AC_GT_ACCESS.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
                 
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -852,10 +856,7 @@ public class GtMasterDAO extends BaseDAO {
 
         sql.append( "WHERE GT_MASTER.BUSINESS_UNIT = :busUnit \n" );
         sql.append( "AND GT_MASTER.R_STATUS = :active \n" );
-        sql.append( "AND AC_GT_ACCESS.GTYPE = GT_MASTER.GTYPE \n" );
-        sql.append( "AND AC_GT_ACCESS.STOCK_ROOM = GT_MASTER.STOCK_ROOM \n");
         sql.append( "AND AC_GT_ACCESS.SECURITY_GROUP in (:securityGroups) \n");
-        sql.append( "AND AC_GT_ACCESS.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
         
         boolean stockRoomSpecified = false;
         boolean toolTypeSpecified = false;

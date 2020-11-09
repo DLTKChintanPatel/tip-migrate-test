@@ -58,10 +58,12 @@ AS SELECT
     , NULL                                LL_EFFECT_END_DATE
     , NULL				        LL_REF_DESIGNATOR
     , NULL                                QTY_TYPE
+    , NULL                                LL_SUPPLY_TYPE
 FROM  APPS.BOM_DELETE_ENTITIES            BD
-    , APPS.BOM_DELETE_SUB_ENTITIES        BCD    
+    , APPS.BOM_DELETE_SUB_ENTITIES        BCD
 WHERE 1 = 1
   AND BD.DELETE_ENTITY_SEQUENCE_ID      = BCD.DELETE_ENTITY_SEQUENCE_ID(+)
   AND BD.DELETE_ENTITY_TYPE             = '2'
-  AND (BD.DELETE_DATE                     IS NOT NULL OR BCD.DELETE_DATE IS NOT NULL);
+  AND (BD.DELETE_DATE                     IS NOT NULL OR BCD.DELETE_DATE IS NOT NULL)
+  AND BC.COMPONENT_ITEM_ID              = BD.INVENTORY_ITEM_ID;
 

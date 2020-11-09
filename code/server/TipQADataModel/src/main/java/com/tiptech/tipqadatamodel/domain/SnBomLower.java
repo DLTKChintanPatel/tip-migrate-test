@@ -1,4 +1,4 @@
-// LINT_TAG E220441A242851EAB9C8C7173AF4DA0367778DEB9F541D091C93D95945C6B700
+// LINT_TAG 25CE8A243BBF2D115DF3FBFBA7C3034D19DFF0FC0960A2025A40F352C75D972B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -63,6 +63,7 @@ public class SnBomLower  extends DomainBase {
      private String ecpNumber;
      private Long stepOrder;
      private Long stepOrderSub;
+     private String llSupplyType;
      //Non DB Field
      private String partDesc;
      private String externallyManaged;
@@ -75,6 +76,14 @@ public class SnBomLower  extends DomainBase {
      private String traceByInventoryItemNumber;
      private Long cureStepOrder;
      private Long cureSubStepOrder;
+
+    public String getLlSupplyType() {
+        return llSupplyType;
+    }
+
+    public void setLlSupplyType(String llSupplyType) {
+        this.llSupplyType = llSupplyType;
+    }
 
     public String getTraceByInventoryItemNumber() {
         return traceByInventoryItemNumber;

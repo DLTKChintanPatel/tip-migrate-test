@@ -58,6 +58,7 @@ AS SELECT
     , NULL                                LL_EFFECT_END_DATE
     , NULL				        LL_REF_DESIGNATOR
     , NULL                                QTY_TYPE
+    , NULL                                LL_SUPPLY_TYPE
 FROM  APPS.BOM_DELETE_ENTITIES            BD
     , APPS.BOM_DELETE_SUB_ENTITIES        BCD    
 WHERE 1 = 1
