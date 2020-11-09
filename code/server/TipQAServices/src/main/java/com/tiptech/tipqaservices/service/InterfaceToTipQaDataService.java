@@ -1,4 +1,4 @@
-// LINT_TAG ADF13CF09254EB7FE21AB085B737D3428CEA1A73C2B616A48E1846B6C87D6CC6
+// LINT_TAG D1D0DC6934399544197C1C03CD72F53251A863B90490725700B9CD8FA181BE75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4708,7 +4708,7 @@ public class InterfaceToTipQaDataService {
                                 vendorSites.setBypassFaiManufacturing("F");
                                 vendorSites.setBypassFaiRepair("F");
                             } else {
-                                String[] defaultProperties = {"setSubtierType"};
+                                String[] defaultProperties = {"setSubtierType", "RStatus"};
                                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                                         Arrays.stream(defaultProperties)).toArray(String[]::new);
                             }
