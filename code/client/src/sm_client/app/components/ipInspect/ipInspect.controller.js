@@ -1,4 +1,4 @@
-// LINT_TAG BA86B0758822A2EA3CF5853A5D8F77FB1E55E8B722D3D8F41EB9D2824CAC1494
+// LINT_TAG 6515EC55417A31F549870C9277FB0D2DD01B0CDA9825905825D34A0E04AD6A57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -445,7 +445,9 @@ class IpInspectController extends ComponentController {
                     }
                     //this.loadCustomElementsData();
                     setTimeout(() => {
-                        this.scope.$apply();
+                        if (!this.scope.$$phase) {
+                            this.scope.$apply();
+                        }
                     });
                 } );
             });
@@ -2141,7 +2143,8 @@ class IpInspectController extends ComponentController {
     faiCheckAdjust ( self ) {
         $log.info( "faiCheckAdjust" );
         let ipType = self.getIPType( self.newRec.typeCode );
-        if ( ipType && ipType.activateFaiButton && ipType.activateFaiButton == 'T' && self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
+        if ( ipType && ipType.firstReceipt && ipType.firstReceipt == 'T' && (self.domain.operation ? self.domain.operation.useForFaiProcessing === 'T' : true )) {
+        //if ( ipType && ipType.activateFaiButton && ipType.activateFaiButton == 'T' && self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
             // get ipType
             //let ipType = self.getIPType( self.newRec.typeCode );
             if ( !ipType ) {
@@ -2189,6 +2192,9 @@ class IpInspectController extends ComponentController {
                     self.setIpInspectYesNoMessage( msg );
                     self.ynSelect = "faiNotComplete";
                     angular.element ( "#warningMessYesNo" ).modal( "show" );
+                }
+                if (self.faiRecs.length == 0 && self.newRec.iptype == 'F' && !fai_complete) {
+                    this.banner = "** " + this.vari[0].FAI_REQUIRED + " **";
                 }
             } );
         } else {

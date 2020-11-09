@@ -1,4 +1,4 @@
-// LINT_TAG E187C5AE5810268AFE7B6D5D97D13058750355064CC0F4D3FFC9BD54C0028FFF
+// LINT_TAG 8BC7FF1EE72F4B7451287A38F6B57FA927DCC5C20188E5D8C3C1E90D4F8EAF00
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -544,7 +544,7 @@ class TransferController extends ComponentController {
         if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
-        this.dataService.markNotApplicable( params )
+        this.dataService.createOrUpdateCaApproval( params )
             .then( data => {
                 data = data.data;
                 $log.info( 'Received: ', data );
@@ -582,7 +582,7 @@ class TransferController extends ComponentController {
 
     chUpdateAppr() {
         let params = {
-            "chsn":           localStorage.getItem('chsn'),
+            "chsn":           localStorage.getItem('moduleSn'),
             "chType":         localStorage.getItem('chType'),
             "businessUnit":   localStorage.getItem('businessUnit'),
             "groupId":        localStorage.getItem('groupId'),
@@ -610,7 +610,7 @@ class TransferController extends ComponentController {
                         this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
                         angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
                     }
-                    window.localStorage.removeItem('chsn');
+                    window.localStorage.removeItem('moduleSn');
                     window.localStorage.removeItem('chType');
                     window.localStorage.removeItem('businessUnit');
                     window.localStorage.removeItem('groupId');

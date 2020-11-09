@@ -1,4 +1,4 @@
-// LINT_TAG 8D30512FBD8389793BE2CF966A611EF565E16E8FBAAD873C433BA7B5CBA20171
+// LINT_TAG CA7233FC84265F6F0B10A7FBD8F6B6CD9C8CACC66306E85159F26EEC5D9CBEBE
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -643,6 +643,7 @@ class CaApprovalsController extends CorrectiveActionController {
                             window.localStorage.setItem('userChanged', true);
 
                             window.open("../saml/login", '_blank');
+                            $('#newuserDetectMessage').modal('show');
                         } else {
                             this.changeApprovalType = "APR";
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
