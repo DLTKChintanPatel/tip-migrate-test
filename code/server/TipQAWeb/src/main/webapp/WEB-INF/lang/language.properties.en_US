@@ -9990,3 +9990,5 @@ DUPLICATE_FED_SUPPLY_CODE=A duplicate Active or Inactive Federal Supply Code rec
 DUPLICATE_INTERVAL_TYPE=A duplicate Active or Inactive Interval Type record exists. Please re-enter
 DISCREPANCY_DESCRIPTION = Discrepancy Description
 DISCREPANCY_COMMENTS = Discrepancy Comments
+APPROVAL_SUCCESSFULLY_APPROVED=Approval Successfully Approved
+APPROVAL_SUCCESSFULLY_REJECTED=Approval Successfully Rejected
