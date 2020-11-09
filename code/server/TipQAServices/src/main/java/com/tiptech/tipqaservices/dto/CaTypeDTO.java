@@ -1,4 +1,4 @@
-// LINT_TAG B57384E781109A2E941685BFD9D9E31AA16B12604D926BD34F6ECC96B0B7E631
+// LINT_TAG DD445F09FA08C1243780226C5BA239EE44E2E5F4CA7A50EFDEE13A4155C898CF
 package com.tiptech.tipqaservices.dto;
 
 
@@ -8,6 +8,10 @@ public class CaTypeDTO  extends CaType {
 
     private String caTypeCommentsText;
     private boolean caTypeCommentsUpdated;
+    private String discrepancyDesc;
+    private String discrepancyDescTable;
+    private String followUpDesc;
+    private String followUpDescTable;
 
     public String getCaTypeCommentsText() {
         return caTypeCommentsText;
@@ -23,5 +27,37 @@ public class CaTypeDTO  extends CaType {
 
     public void setCaTypeCommentsUpdated(boolean caTypeCommentsUpdated) {
         this.caTypeCommentsUpdated = caTypeCommentsUpdated;
+    }
+
+    public String getDiscrepancyDesc() {
+        return discrepancyDesc;
+    }
+
+    public void setDiscrepancyDesc(String discrepancyDesc) {
+        this.discrepancyDesc = discrepancyDesc;
+    }
+
+    public String getDiscrepancyDescTable() {
+        return discrepancyDescTable;
+    }
+
+    public void setDiscrepancyDescTable(String discrepancyDescTable) {
+        this.discrepancyDescTable = discrepancyDescTable;
+    }
+
+    public String getFollowUpDesc() {
+        return followUpDesc;
+    }
+
+    public void setFollowUpDesc(String followUpDesc) {
+        this.followUpDesc = followUpDesc;
+    }
+
+    public String getFollowUpDescTable() {
+        return followUpDescTable;
+    }
+
+    public void setFollowUpDescTable(String followUpDescTable) {
+        this.followUpDescTable = followUpDescTable;
     }
 }

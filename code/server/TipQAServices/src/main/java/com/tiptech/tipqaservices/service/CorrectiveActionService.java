@@ -1,4 +1,4 @@
-// LINT_TAG 3AB50CE56DBAA7C7B147586FB94CE54A665360BF7C3F590F62E6BE2DA0F257E8
+// LINT_TAG B9B95D902907D35778D588CD51E5EE48FC652C9D9C0FFD7FCE9AAC6149539B1B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2531,7 +2531,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CaStdLinesResponseDTO getStandardText(CaStdLinesRequestDTO req) {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<CaStdLines> caStandardTexts = caStdLinesDAO.getStandardText(businessUnitList, req.getCaType(), req.getUseCaToStdText());
+        List<CaStdLines> caStandardTexts = caStdLinesDAO.getStandardText(businessUnitList, req.getCaType(), req.getUseCaToStdText(), req.getMessagenum());
         CaStdLinesResponseDTO response = new CaStdLinesResponseDTO();
         response.setStandardTexts(caStandardTexts);
         return response;

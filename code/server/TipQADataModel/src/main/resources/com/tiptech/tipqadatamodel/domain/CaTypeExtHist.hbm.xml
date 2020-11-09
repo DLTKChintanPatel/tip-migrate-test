@@ -86,6 +86,26 @@
                 <comment>A flag to determine when to allow editing of Owner field without reversing.</comment>
             </column>
         </property>
+        <property name="discrepancyDesc" type="string">
+            <column length="40" name="DISCREPANCY_DESC">
+                <comment>Default Standard Text Description for CA Discrepancy Tab.</comment>
+            </column>
+        </property>
+        <property name="discrepancyDescTable" type="string">
+            <column length="40" name="DISCREPANCY_DESC_TABLE">
+                <comment>Default Standard Text Description's Table Name for CA Discrepancy Tab.</comment>
+            </column>
+        </property>
+        <property name="followUpDesc" type="string">
+            <column length="40" name="FOLLOW_UP_DESC">
+                <comment>Default Standard Text Description for CA Follow-Up Comment Tab.</comment>
+            </column>
+        </property>
+        <property name="followUpDescTable" type="string">
+            <column length="40" name="FOLLOW_UP_DESC_TABLE">
+                <comment>Default Standard Text Description's Table Name for CA Follow-Up Comment Tab.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

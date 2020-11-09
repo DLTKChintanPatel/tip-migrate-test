@@ -10033,3 +10033,5 @@ AUDIT_MANAGEMENT_RESULTS_TAB_REMARKS = Audit Management Results Tab Remarks
 AUDIT_MANAGEMENT_CRITERIA_RESULTS_TEXT = Audit Management Criteria Results Text
 YOU_MUST_ENTER_PART_NUMBER_PART_REVISION_OPERATION_OR_PART_GROUP_TO_CONTINUE = You must either enter data for part number and (optionally) part revision and operation OR data for part group to continue.
 PLEASE_ENTER_A_VALID_SKIP_FREQUENCY_BEFORE_CONTINUING = Please enter a valid Skip Frequency before continnuing.
+FOLLOW_UP_COMMENTS_HYPHENATED = Follow-up Comments
+INVALID_STANDARD_TEXT_DESCRIPTION = Invalid Standard Text Description. Please enter a valid Standard Text Description.
