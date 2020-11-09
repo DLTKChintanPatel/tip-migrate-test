@@ -1,4 +1,4 @@
-// LINT_TAG BBBDFC031A28B5FC611446B192C961C35E59A3316670EBEEB12B9A64767F63A8
+// LINT_TAG D3F967F5CA8C4CB9D4439C6CEBF842A36FC0D3D68B08DD9D5DD954E9CC7A2417
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -730,6 +730,29 @@ public class NonconformanceListService {
         sql.append("AND G_PROGRAM_CODE.BUSINESS_UNIT IN (:buList) AND G_PROGRAM_CODE.APPLIES_TO_FRACAS = 'T'))) ");
     }
 
+    private void notAppToFracas(StringBuilder sql) {
+        sql.append("((NOT EXISTS (SELECT NCSN FROM NCLINE \n");
+        sql.append("INNER JOIN G_CAUSE_CODES ON G_CAUSE_CODES.CAUSE_CODE = NCLINE.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE NCLINE.NCSN = NONCONFORM.NCSN AND NCLINE.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND G_CAUSE_CODES.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT NCSN FROM NCLINE \n");
+        sql.append("INNER JOIN G_DEFECT_CODES ON G_DEFECT_CODES.DEFECT_CODE = NCLINE.DEFECT_CODE AND G_DEFECT_CODES.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE NCLINE.NCSN = NONCONFORM.NCSN AND NCLINE.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND G_DEFECT_CODES.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT NCSN FROM NCLINE_C \n");
+        sql.append("INNER JOIN G_CA_CODE ON G_CA_CODE.CORRECT_CODE = NCLINE_C.CORR_CODE AND G_CA_CODE.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE NCLINE_C.NCSN = NONCONFORM.NCSN AND NCLINE_C.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND G_CA_CODE.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT CONTRACT FROM G_PROJECT \n");
+        sql.append("WHERE (G_PROJECT.CONTRACT = NONCONFORM.NC_CONTRACT OR G_PROJECT.PROJECT = NONCONFORM.NC_PROJECT) \n");
+        sql.append("AND G_PROJECT.BUSINESS_UNIT IN (:buList) AND G_PROJECT.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT V_NUMBER FROM G_VENDOR WHERE G_VENDOR.V_NUMBER = NONCONFORM.NC_SUPPLIER  \n");
+        sql.append("AND G_VENDOR.BUSINESS_UNIT IN (:buList) AND G_VENDOR.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT CUSTOMER_NUMBER FROM G_CUSTOMER WHERE G_CUSTOMER.CUSTOMER_NUMBER = NONCONFORM.CUSTOMER_NUMBER \n");
+        sql.append("AND G_CUSTOMER.BUSINESS_UNIT IN (:buList) AND G_CUSTOMER.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT PART_NUMBER FROM G_ITEM_MASTER WHERE G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN \n");
+        sql.append("AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT PROGRAM_CODE FROM G_PROGRAM_CODE WHERE G_PROGRAM_CODE.PROGRAM_CODE = NONCONFORM.NC_PROGRAMCODE \n");
+        sql.append("AND G_PROGRAM_CODE.BUSINESS_UNIT IN (:buList) AND G_PROGRAM_CODE.APPLIES_TO_FRACAS = 'T'))) ");
+    }
+
     private void purchPrice(StringBuilder sql, QuerySpecificDTO curr) {
         List<String> columns = new ArrayList<>();
         columns.add("RI_RECORD.PURCH_PRICE");
@@ -868,8 +891,17 @@ public class NonconformanceListService {
             }
             switch(crit) {
                 case "SHAND_APP_TO_FRACAS":
-                    appToFracas(sql);
-                    criteria.set(critIdx, sql.toString());
+                    if (!"E".equals(curr.getValues().get(0).toString())) {
+                        if ("T".equals(curr.getValues().get(0).toString())) {
+                            appToFracas(sql);
+                        } else {
+                            notAppToFracas(sql);
+                        }
+                        criteria.set(critIdx, sql.toString());
+                    } else {
+                        sql.append("(1 = 1)");
+                        criteria.set(critIdx, sql.toString());
+                    }
                     break;
                 case "SHAND_PURCH_PRICE":
                     sql.append("(");

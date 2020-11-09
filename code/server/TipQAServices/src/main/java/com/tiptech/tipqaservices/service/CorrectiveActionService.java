@@ -1,4 +1,4 @@
-// LINT_TAG B9B95D902907D35778D588CD51E5EE48FC652C9D9C0FFD7FCE9AAC6149539B1B
+// LINT_TAG A76A334D7371E4F96FA016D67DB8DAA622E72C9763418E1826EE5636729B5A08
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -508,6 +508,27 @@ public class CorrectiveActionService extends BaseDAO {
         sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')))");
     }
 
+    private void notAppToFracas(StringBuilder sql) {
+        sql.append("((NOT EXISTS (SELECT CASN FROM CALINE_CA_CO \n");
+        sql.append("INNER JOIN G_CAUSE_CODES ON G_CAUSE_CODES.CAUSE_CODE = CALINE_CA_CO.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT = CALINE_CA_CO.BUSINESS_UNIT \n");
+        sql.append("WHERE CALINE_CA_CO.CASN = CORRECT.CASN AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND G_CAUSE_CODES.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT CASN FROM CALINE_CA_CO \n");
+        sql.append("INNER JOIN G_CA_CODE ON G_CA_CODE.CORRECT_CODE = CALINE_CA_CO.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CALINE_CA_CO.BUSINESS_UNIT \n");
+        sql.append("WHERE CALINE_CA_CO.CASN = CORRECT.CASN AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND G_CA_CODE.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (CORRECT.CA_CONTRACT NOT IN (SELECT CONTRACT FROM G_PROJECT \n");
+        sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (CORRECT.CA_PROJECT NOT IN (SELECT PROJECT FROM G_PROJECT \n");
+        sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (CORRECT.CA_SUPPLIER NOT IN (SELECT V_NUMBER FROM G_VENDOR \n");
+        sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (CORRECT.CUSTOMER_NUMBER NOT IN (SELECT CUSTOMER_NUMBER FROM G_CUSTOMER \n");
+        sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (CORRECT.CA_PN NOT IN (SELECT PART_NUMBER FROM G_ITEM_MASTER \n");
+        sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (CORRECT.CA_PROGRAMCODE NOT IN (SELECT PROGRAM_CODE FROM G_PROGRAM_CODE \n");
+        sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')))");
+    }
+
     private void revisedBy(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
         List<String> columns = new ArrayList<>();
         columns.add("CORRECT_HIST.WHO_MODIFIED");
@@ -644,8 +665,17 @@ public class CorrectiveActionService extends BaseDAO {
 //            String key;
             switch (crit) {
                 case "SHAND_APP_TO_FRACAS":
-                    appToFracas(sql);
-                    criteria.set(critIdx, sql.toString());
+                    if (!"E".equals(curr.getValues().get(0).toString())) {
+                        if ("T".equals(curr.getValues().get(0).toString())) {
+                            appToFracas(sql);
+                        } else {
+                            notAppToFracas(sql);
+                        }
+                        criteria.set(critIdx, sql.toString());
+                    } else {
+                        sql.append("(1 = 1)");
+                        criteria.set(critIdx, sql.toString());
+                    }
                     break;
                 case "SHAND_DATE_REVISED":
                     sql.append("(");
@@ -2956,6 +2986,12 @@ public class CorrectiveActionService extends BaseDAO {
         resultPair = validationService.validateLoginidBum(aCorrect.getOwner(), aCorrect.getBusinessUnit(), validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("owner", validation.getText());
+        }
+
+        validation = ValidationType.fromString(aType.getValidateFracasIdentifier());
+        resultPair = validationService.validateFracasIdentifier(aCorrect.getFracasIdentifier(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("fracasIdentifier", validation.getText());
         }
 
         String tempMessage = "";

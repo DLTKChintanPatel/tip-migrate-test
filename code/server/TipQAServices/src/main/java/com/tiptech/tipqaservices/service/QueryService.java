@@ -1,4 +1,4 @@
-// LINT_TAG 406D0BFF020419445922D67CC5EB90913575E90F4999FDF4D526D989A5E14996
+// LINT_TAG DD72FB090081C9E8A8D429AAAC7DCCF9825A0B45D35EE183AFF770A0207E0B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,12 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
+import com.tiptech.tipqadatamodel.domain.CaPwadmin;
+import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QJoin;
@@ -97,7 +101,10 @@ public class QueryService {
     
     @Autowired
     AccessControlDAO accessControlDAO;
-    
+
+    @Autowired
+    SecurityDAO securityDAO;
+
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
 
@@ -111,6 +118,27 @@ public class QueryService {
         if ("SFE_TI".equals(qType) || "SFE_WO".equals(qType)) {
             List<QFieldDTO> temp2 = temp.stream().filter( item -> item.getId() < 100000).collect( Collectors.toList());
             temp = temp2;
+        }
+        if ("CA".equals(qType)) {
+            CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), CaPwadmin.class);
+            if (!"T".equals(caPwAdmin.getAllowFracasReporting())) {
+                List<QFieldDTO> temp2 = temp.stream().filter(item -> item.getId() != 275 /* APPLIES_TO_FRACAS */ && !"fracasid".equals(item.getqOpGroupName())).collect(Collectors.toList());
+                temp = temp2;
+            }
+        }
+        if ("CH".equals(qType)) {
+            ChPwadmin chPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), ChPwadmin.class);
+            if (!"T".equals(chPwAdmin.getAllowFracasReporting())) {
+                List<QFieldDTO> temp2 = temp.stream().filter(item -> item.getId() != 436 /* APPLIES_TO_FRACAS */ && !"fracasid".equals(item.getqOpGroupName())).collect(Collectors.toList());
+                temp = temp2;
+            }
+        }
+        if ("NC".equals(qType)) {
+            NcPwadmin ncPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), NcPwadmin.class);
+            if (!"T".equals(ncPwAdmin.getAllowFracasReporting())) {
+                List<QFieldDTO> temp2 = temp.stream().filter(item -> item.getId() != 209 /* APPLIES_TO_FRACAS */ && !"fracasid".equals(item.getqOpGroupName())).collect(Collectors.toList());
+                temp = temp2;
+            }
         }
         response.setFields(temp);
         for(QFieldDTO qf : temp) {

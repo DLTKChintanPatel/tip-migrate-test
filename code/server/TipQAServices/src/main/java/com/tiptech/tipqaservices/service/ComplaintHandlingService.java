@@ -1,4 +1,4 @@
-// LINT_TAG E764EBAD80D6744D5B4ED818E63B69C3C8C924C42E822E0C6104F4FF644E422F
+// LINT_TAG 1A8CD825292DFF04F6DAB09B63F9470E24EFD2E56B568661FC062A2DC8A474FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -352,8 +352,8 @@ public class ComplaintHandlingService {
     @Autowired
     private MemoService memoService;
     
-    @Autowired
-    private EmailService emailService;
+//    @Autowired
+//    private EmailService emailService;
 
     @Autowired
     private CaTypeDAO caTypeDAO;
@@ -2291,6 +2291,26 @@ public class ComplaintHandlingService {
         sql.append("INNER JOIN G_ITEM_MASTER ON CH_PRODUCT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n");
         sql.append("WHERE CH_PRODUCT.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT AND G_ITEM_MASTER.APPLIES_TO_FRACAS = 'T'))) ");
     }
+
+    private void notAppToFracas(StringBuilder sql) {
+        sql.append("((NOT EXISTS (SELECT CH_CCA.CHSN FROM CH_CCA \n");
+        sql.append("INNER JOIN G_CAUSE_CODES ON G_CAUSE_CODES.CAUSE_CODE = CH_CCA.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("INNER JOIN CH_PRODUCT ON CH_PRODUCT.CHSN = CH_CCA.CHSN AND CH_PRODUCT.CH_LETTER = CH_CCA.CH_LETTER AND CH_PRODUCT.BUSINESS_UNIT = CH_CCA.BUSINESS_UNIT \n");
+        sql.append("WHERE CH_PRODUCT.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT AND G_CAUSE_CODES.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT CH_CCA.CHSN FROM CH_CCA \n");
+        sql.append("INNER JOIN G_CA_CODE ON G_CA_CODE.CORRECT_CODE = CH_CCA.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("INNER JOIN CH_PRODUCT ON CH_PRODUCT.CHSN = CH_CCA.CHSN AND CH_PRODUCT.CH_LETTER = CH_CCA.CH_LETTER AND CH_PRODUCT.BUSINESS_UNIT = CH_CCA.BUSINESS_UNIT \n");
+        sql.append("WHERE CH_PRODUCT.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT AND G_CA_CODE.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT CH_PRODUCT_STD.CHSN FROM CH_PRODUCT_STD \n");
+        sql.append("INNER JOIN CH_PRODUCT ON CH_PRODUCT.CHSN = CH_PRODUCT_STD.CHSN AND CH_PRODUCT.CH_LETTER = CH_PRODUCT_STD.CH_LETTER AND CH_PRODUCT.BUSINESS_UNIT = CH_PRODUCT_STD.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN G_PROJECT ON (G_PROJECT.CONTRACT = CH_PRODUCT_STD.CONTRACT OR G_PROJECT.PROJECT = CH_PRODUCT_STD.PROJECT) AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE G_PROJECT.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT CUSTOMER_NUMBER FROM G_CUSTOMER \n");
+        sql.append("WHERE G_CUSTOMER.CUSTOMER_NUMBER = CH_IDENTIFICATION.CUSTOMER_NUMBER AND G_CUSTOMER.BUSINESS_UNIT IN (:buList) AND G_CUSTOMER.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT CH_PRODUCT.CHSN FROM CH_PRODUCT \n");
+        sql.append("INNER JOIN G_ITEM_MASTER ON CH_PRODUCT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE CH_PRODUCT.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT AND G_ITEM_MASTER.APPLIES_TO_FRACAS = 'T'))) ");
+    }
     
     private void custAddress(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
         List<String> columns = new ArrayList<>();
@@ -2350,8 +2370,17 @@ public class ComplaintHandlingService {
             }
             switch(crit) {
                 case "SHAND_APP_TO_FRACAS":
-                    appToFracas(sql);
-                    criteria.set(critIdx, sql.toString());
+                    if (!"E".equals(curr.getValues().get(0).toString())) {
+                        if ("T".equals(curr.getValues().get(0).toString())) {
+                            appToFracas(sql);
+                        } else {
+                            notAppToFracas(sql);
+                        }
+                        criteria.set(critIdx, sql.toString());
+                    } else {
+                        sql.append("(1 = 1)");
+                        criteria.set(critIdx, sql.toString());
+                    }
                     break;
                 case "SHAND_CH_IDENT":
                     sql.append("(");
@@ -2938,18 +2967,18 @@ public class ComplaintHandlingService {
         return fetched;
     }
     
-    private void createChEmail(ChIdentification chRecord, String previousStatus, String subscriptionNotificationType) throws Exception{
-        String customEmailValue = "";
+//    private void createChEmail(ChIdentification chRecord, String previousStatus, String subscriptionNotificationType) throws Exception{
+//        String customEmailValue = "";
+//
+//        if (!isNullorEmpty(chRecord.getCustomerNumber())) {
+//            customEmailValue = " Customer: " + chRecord.getCustomerNumber();
+//        }
+//
+//        emailService.createEmailRecord(null, chRecord.getChnumber(), "CH", chRecord.getChWhoResp(), chRecord.getChStatus(),
+//                                        userInfo.getLoginId(), chRecord.getBusinessUnit(), null, null, customEmailValue, chRecord.getChsn(),
+//                                        0, chRecord.getChQtyCh(), null, null, null, false, false, "", "", "", chRecord.getChSummary(), previousStatus, subscriptionNotificationType);
+//    }
 
-        if (!isNullorEmpty(chRecord.getCustomerNumber())) {
-            customEmailValue = " Customer: " + chRecord.getCustomerNumber();
-        }
-
-        emailService.createEmailRecord(null, chRecord.getChnumber(), "CH", chRecord.getChWhoResp(), chRecord.getChStatus(),
-                                        userInfo.getLoginId(), chRecord.getBusinessUnit(), null, null, customEmailValue, chRecord.getChsn(),
-                                        0, chRecord.getChQtyCh(), null, null, null, false, false, "", "", "", chRecord.getChSummary(), previousStatus, subscriptionNotificationType);
-    }
-    
     private ChIdentification processChToWE(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, boolean userAcceptedAllWarnings, ChProcessToNextStatusRequestDTO req) throws Exception {
         List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
         if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
