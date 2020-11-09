@@ -5,7 +5,9 @@
        date: 11/06/2020
    versions: WEB
       issue: TWJ-1017
-       desc: New Temporary Table DM_CUSTOM_DATA_2 
+       desc: Create a temporary table DM_CUSTOM_DATA_2 and move all DM_CUSTOM_DATA table data to new table
+	   		 Finally delete DM_CUSTOM_DATA table and rename DM_CUSTOM_DATA_2 table as DM_CUSTOM_DATA
+			 We needed to do that because old table primary key column was not identity column
 */
 set define off;
 
