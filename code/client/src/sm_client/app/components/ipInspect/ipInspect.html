@@ -821,4 +821,87 @@
     </div>
 </div>
 
+<!-- IP Skip Lot Modal -->
+<div class="modal" id="ipSkipLotModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width:35%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <h5 class="modal-title text-center">{{vm.vari[0].SKIP_LOT_CONTROL_INFORMATION}}</h5>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>{{vm.vari[0].BASED_ON_SKIPLOT_CRITERIA_INSPECTION_MAY_BE_SKIPPED}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4">
+                        <label >{{ vm.vari[0].PART_NUMBER }}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-8">
+                        <input type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.partNumber" readonly/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4">
+                        <label >{{ vm.vari[0].PART_REVISION }}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-4">
+                        <input type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.partRevision" readonly/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4">
+                        <label >{{ vm.vari[0].OPERATION_CODE }}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-6">
+                        <input type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.operationCode" readonly/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4">
+                        <label >{{ vm.vari[0].SKIP }}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-4">
+                        <input type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.lotsSkipped" readonly/>
+                    </div>
+                    <div class="col-sm-12 col-md-4">
+                        <label >{{ vm.vari[0].LOTS }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4">
+                        <label >{{ vm.vari[0].CURRENT_NUMBER_OF_LOTS_SKIPPED }}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-4">
+                        <input type="text" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.currentSkipped" readonly/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4">
+                        <label >{{ vm.vari[0].DATE_LAST_SKIPPED }}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-6">
+                        <input type="date" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.lastSkipDate" readonly/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4">
+                        <label >{{ vm.vari[0].DATE_LAST_INSPECTED }}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-6">
+                        <input type="date" class="form-control input-sm" ng-model="vm.ipSkipLotRecord.lastInspection" readonly/>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.continueSaveNewIpRecord(true)" data-dismiss="modal" style="margin-right: 15px;">{{vm.vari[0].CONTINUE}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.skipLotModalSkipClicked()" data-dismiss="modal" style="margin-right: 15px;">{{vm.vari[0].SKIP}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipemailreport lang='vm.vari[0]' pagescope='vm'></tipemailreport>

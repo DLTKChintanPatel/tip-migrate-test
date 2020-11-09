@@ -1,4 +1,4 @@
-// LINT_TAG 1B5A4C6A133F7604075CC4B1C943773ED810FC25E8DF47E7D75337670859EAB8
+// LINT_TAG 146D220A42E35C94D3A9D465E6FE7196481770DF7B5CB4927BA7E3D5DC79A3DE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -240,6 +240,28 @@ class LinkedCaCreationPromptController {
             "modLinkNum":           (this.parentModule == "NC" ? this.parentRecord.ncnumber : "")
         };
 
+        this.attachmentGrp = 0;
+        this.descriptionText = "";
+        if (caType.caTypeExt.discrepancyDesc) {
+            this.handleDefaultDiscrepanyDesc(caType).then(()=>{
+                for (let index = 0; index < this.parentLines.length; index++) {
+                    if (this.shouldAutoLoadDiscrepancyDesc(this.parentLines[index])) {
+                        this.parentLines[index].descriptionText = this.descriptionText;
+                        this.parentLines[index].loadDefaultDiscrepancyDesc = true;
+                        this.parentLines[index].discrepSourceMtsn = this.discrepSourceMtsn;
+                        this.parentLines[index].discrepSourceBU = this.userData.businessUnit;
+                        this.parentLines[index].discrepSourceModule = this.discrepSourceModule;
+                        this.parentLines[index].attachmentGrp = this.attachmentGrp;
+                    }
+                }
+                this.processCreateCaWithCaType (caType, params);
+            });
+        } else {
+            this.processCreateCaWithCaType (caType, params);
+        }
+    }
+
+    processCreateCaWithCaType (caType, params) {
         let caDataInfo = {
             "caRecordParams":  params,
             "parentLines":     this.parentLines,
@@ -262,6 +284,98 @@ class LinkedCaCreationPromptController {
         //         }
         //     }
         // });
+    }
+
+    shouldAutoLoadDiscrepancyDesc (lineData) {
+        return !(lineData.discrepMtsn && lineData.discrepMtsn > 0 || lineData.discrepSourceMtsn || lineData.discrepSourceMtsn > 0 || lineData.nclineMtsn && lineData.nclineMtsn > 0);
+    }
+
+    handleDefaultDiscrepanyDesc (caType) {
+        return this.getDefaultDiscrepanyDescData(caType)
+            .then((discrepancyDescData)=>{
+                this.attachmentGrp = discrepancyDescData.attachmentGrp;
+                this.discrepSourceMtsn = discrepancyDescData.standMessMtsn || discrepancyDescData.standardTextMtsn;
+                return this.getStandardTextMemo(discrepancyDescData);
+            });
+    }
+
+    getDefaultDiscrepanyDescData (caType) {
+        let discrepancyDesc = caType.caTypeExt.discrepancyDesc;
+        let discrepancyDescTable = caType.caTypeExt.discrepancyDescTable;
+        if (discrepancyDescTable == 'CaStdLines') {
+            return this.getMessagenumFromCaStdLines (caType, discrepancyDesc);
+        } else if (discrepancyDescTable == 'GStandardText') {
+            return this.getMessagenumFromGStandardText (discrepancyDesc);
+        }
+    }
+
+    getMessagenumFromCaStdLines (caType, discrepancyDesc) {
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "caType":         caType.type,
+            "useCaToStdText": caType.useCaToStdText,
+            "messagenum":     discrepancyDesc
+        };
+
+        return this.dataService.getStandardText( params )
+            .then( result => {
+                let data = result.data;
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return {};
+                } else {
+                    this.discrepSourceModule = "CA";
+                    return { ...data.standardTexts[0], "moduleType": "G" } || {};
+                }
+            } );
+    }
+
+    getMessagenumFromGStandardText (discrepancyDesc) {
+        let params = {
+            "standardText": {
+                "appliesToCaDiscrepancy": 'T',
+                "businessUnit":           this.userData.businessUnit,
+                "RStatus":                'A',
+                "shortDesc":              discrepancyDesc
+            },
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      'A'
+        };
+
+        return this.dataService.getStandardTextList( params )
+            .then( result => {
+                let data = result.data;
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return {};
+                } else {
+                    this.discrepSourceModule = "G";
+                    return { ...data.standardTextList[0], "moduleType": "G" } || {};
+                }
+            } );
+    }
+
+    getStandardTextMemo ( selectedRowData ) {
+        $log.info( 'getStandardTextMemo()', angular.toJson( selectedRowData ) );
+        let standardTextMemoReqDto = {
+            "moduleType":   selectedRowData.moduleType || "CA",
+            "rStatus":      "A",
+            "mtsn":         selectedRowData.standMessMtsn || selectedRowData.standardTextMtsn,
+            "businessUnit": selectedRowData.businessUnit
+        };
+        let memoTextPromise = Promise.resolve();
+        if ( standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0 ) {
+            memoTextPromise = this.dataService.getMemoText( standardTextMemoReqDto )
+                .then( result => {
+                    let data = result.data;
+                    this.descriptionText = data.text;
+                } );
+        } else {
+            this.descriptionText = '';
+        }
+        return memoTextPromise;
     }
 
     // handleCreatedCaRecord(caRecord, caType) {

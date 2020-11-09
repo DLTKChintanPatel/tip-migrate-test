@@ -1,7 +1,7 @@
-// LINT_TAG 2F2D1E4FA39D29E169E6C57F9A0FC752ACC3A032E265680DB0F8733080977E92
+// LINT_TAG 5722DCA8091C3D183D6D33ED33E1A7CABF96F6389BF208AD2C72CC17F2B9459D
 'use strict';
 import $log from 'hlog';
-import CaTypeController from '../caType.controller'
+import CaTypeController from '../caType.controller';
 import GridController from './../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class CaTypeListController extends CaTypeController {
     constructor(caTypeListService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, caTypeService, messageDialogBoxService) {
-        super("caTypeList", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("caTypeList", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -28,28 +28,47 @@ class CaTypeListController extends CaTypeController {
         });
 
         this.scope.$on('CA_SHOW_HISTORY_CHANGED', (event, arg) => {
+            this.handleGridColumnOnCaShowHistoryChanged();
             this.caTypeFilter();
-            getGridInstance(this.caTypeListGridContainer).refresh();
+            $timeout(() => {
+                getGridInstance(this.caTypeListGridContainer).refresh();
+            }, 10);
         });
 
         this.domain.createMapSource();
         this.loadData();
     }
 
+    handleGridColumnOnCaShowHistoryChanged () {
+        let gridInstance = getGridInstance(this.caTypeListGridContainer);
+        let state = gridInstance.state();
+        let columns = this.caTypeListService.getCaTypeListCurrentGridColumns(this.vari[0]);
+        if (this.domain.showHistory) {
+            let additionalColumns = this.caTypeListService.getAdditionalGridColumnsForHistory(this.vari[0]);
+            gridInstance.option("columns", [ ...columns, ...additionalColumns ]);
+        } else {
+            gridInstance.option("columns", columns);
+        }
+        gridInstance.state(state);
+    }
+
     loadData() {
         this.caTypeListCurrentGridConfig = this.getCaTypeListCurrentGridConfig(this);
-        let params = {
-            businessUnit: this.userData.businessUnit
+        if (this.domain.showHistory) {
+            return;
         }
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
         this.caTypeListService.getCaTypeCurrentList(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if(data.caTypeList) {
+                if (data.caTypeList) {
                     let dateModifiedData = data.caTypeList.map(row => {
                         this.domain.convertDataForUi(row);
-                            
+
                         return row;
                     });
                     this.domain.caTypeGridOriginalData = dateModifiedData;
@@ -65,17 +84,21 @@ class CaTypeListController extends CaTypeController {
     getCaTypeListCurrentGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.caTypeListService.getCaTypeListCurrentGridColumns(this.vari[0]);
+        if (this.domain.showHistory) {
+            let additionalColumns = this.caTypeListService.getAdditionalGridColumnsForHistory(this.vari[0]);
+            gridConfig.columns.push(...additionalColumns);
+        }
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -93,7 +116,7 @@ class CaTypeListController extends CaTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.caTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.caTypeRowData) {
-                        this.domain.currentSelectedRecord = self.caTypeRowData
+                        this.domain.currentSelectedRecord = self.caTypeRowData;
                         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
@@ -112,7 +135,7 @@ class CaTypeListController extends CaTypeController {
                             self.domain.caTypeGridResults = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                if(newCurrentRecordIndex === -1) {
+                                if (newCurrentRecordIndex === -1) {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.caTypeGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
@@ -120,7 +143,7 @@ class CaTypeListController extends CaTypeController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                        });  
+                        });
                 }
             }
         };
@@ -132,7 +155,7 @@ class CaTypeListController extends CaTypeController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.catype.activation');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                 this.domain.currentRecordIndex = this.domain.caTypeGridResults.indexOf(e.data);
                 this.changeSelectedRow();
@@ -150,7 +173,7 @@ class CaTypeListController extends CaTypeController {
     caTypeFilter() {
         let previousLength = this.domain.caTypeGridData.length;
         this.domain.caTypeGridData = this.domain.caTypeGridOriginalData.filter(item => item.type.startsWith(this.domain.caTypeFilterValue));
-        if(previousLength != this.domain.caTypeGridData.length) {
+        if (previousLength != this.domain.caTypeGridData.length) {
             let dataGrid = getGridInstance(this.caTypeListGridContainer);
             dataGrid.clearSelection();
             this.domain.currentSelectedRecord = {};

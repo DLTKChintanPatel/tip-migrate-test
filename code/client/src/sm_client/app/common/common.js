@@ -1,4 +1,4 @@
-// LINT_TAG 1E45E532E970C0444F6B0AB93A6792AE657CCD29C7FE05F809B5781FFA9C5BC0
+// LINT_TAG C8C278791CC5E63E6CBC5DB21E357FAB64ABE57545F40CEE19CB6A698E092735
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
@@ -28,7 +28,7 @@ export default angular.module('app.common', [
                                 valid = false;
                             }
                         } else {
-                            if (!value.substring(0, decimalIndex).match(firstRegex) || !value.substring(decimalIndex).match(secondRegex)) {
+                            if ((decimalIndex > 0 && !value.substring(0, decimalIndex).match(firstRegex)) || !value.substring(decimalIndex).match(secondRegex)) {
                                 valid = false;
                             }
                         }
@@ -70,9 +70,12 @@ export default angular.module('app.common', [
                                 valid = false;
                             }
                         } else {
-                            if (!value.substring(0, decimalIndex).match(firstRegex) || !value.substring(decimalIndex).match(secondRegex)) {
+                            if ((decimalIndex > 0 && !value.substring(0, decimalIndex).match(firstRegex)) || !value.substring(decimalIndex).match(secondRegex)) {
                                 valid = false;
                             }
+                        }
+                        if (decimalIndex == 0 && valid) {
+                            element.val('0' + value);
                         }
                     }
                     if (valid) {

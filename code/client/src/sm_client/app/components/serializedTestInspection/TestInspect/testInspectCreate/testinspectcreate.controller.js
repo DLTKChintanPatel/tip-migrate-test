@@ -1,4 +1,4 @@
-// LINT_TAG 961E729922721771F2ABD52F3A5EDABD5AC18A0DB2013F304ABD787635439EA2
+// LINT_TAG E556873F96DA844E8D653CFF0A296B33F31AE581D6B1662A27FFB13DCAA77B9F
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -178,7 +178,7 @@ class TetsInspectionCreateController extends TestInspectController {
             this.updateDataGripdDefectCodeDropDown();
             this.tiBOMRefDesGridConfiguration = this.testInspectService.gettiBOMRefDesGridConfiguration(this);
             this.tiBOMPartRevGridConfiguration = this.testInspectService.gettiBOMPartRevGridConfiguration(this);
-            if (this.$state.previousState.name.includes("app.nonconformance.ncdiscrepancy") ||
+            if (this.$state.previousState.name.includes("app.nonconformance") ||
                 this.$state.previousState.name.includes("app.testinspect.testinspectnccreate")) {
                 this.componentDetails = this.domain.currentTestInspection.componentDetails;
                 this.dataObject = this.domain.currentTestInspection.dataObject;

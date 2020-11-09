@@ -1,4 +1,4 @@
-// LINT_TAG 396B63D031443B8AEBF476DB6D1FB9367279FDCA96F09D540EF86B6BC68354A
+// LINT_TAG 5CABE168950F494181E5603F37FCF3D4530278163445EC5D95560641DED23DC6
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -3886,6 +3886,11 @@ class CaIdentificationController extends CorrectiveActionController {
                         calineD.discrepSourceMtsn = parentLines[j].nclineMtsn;
                         calineD.discrepSourceBU = parentLines[j].businessUnit;
                         calineD.discrepSourceModule = this.stateParams.fromModule;
+                    } else if (parentLines[j].loadDefaultDiscrepancyDesc) {
+                        calineD.discrepSourceMtsn = parentLines[j].discrepSourceMtsn;
+                        calineD.discrepSourceBU = parentLines[j].discrepSourceBU;
+                        calineD.discrepSourceModule = parentLines[j].discrepSourceModule;
+                        calineD.attachmentGrp = parentLines[j].attachmentGrp;
                     }
                     caLineDList.push(calineD);
                 }
