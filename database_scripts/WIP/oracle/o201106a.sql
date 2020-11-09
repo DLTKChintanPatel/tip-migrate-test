@@ -44,11 +44,11 @@ BEGIN
 		select count(1) INTO cnt from q_join where join_table = 'AM_CUSTOM_DATA' and q_type = 'AM' and join_level = 3;
 		IF cnt < 1 THEN
 		BEGIN
-			insert into q_join (join_table, q_type, join_text, join_level) values('AM_CUSTOM_DATA', 'AM', 'JOIN G_UI_CUSTOM_RECORDS gucr ON (ATY.AM_TYPE_KEY = gucr.MODULE_FK OR ATY.AM_TYPE_PK = gucr.MODULE_FK) AND ATY.TYPE_REV = gucr.MODULE_REV ', 3);
+			insert into q_join (join_table, q_type, join_text, join_level) values('AM_CUSTOM_DATA', 'AM', 'JOIN G_UI_CUSTOM_RECORDS gucr ON ATY.AM_TYPE_KEY = gucr.MODULE_FK AND ATY.TYPE_REV = gucr.MODULE_REV ', 3);
 		End;
 		ELSE
 		Begin
-			UPDATE q_join SET join_text = 'JOIN G_UI_CUSTOM_RECORDS gucr ON (ATY.AM_TYPE_KEY = gucr.MODULE_FK OR ATY.AM_TYPE_PK = gucr.MODULE_FK) AND ATY.TYPE_REV = gucr.MODULE_REV ' 
+			UPDATE q_join SET join_text = 'JOIN G_UI_CUSTOM_RECORDS gucr ON ATY.AM_TYPE_KEY = gucr.MODULE_FK AND ATY.TYPE_REV = gucr.MODULE_REV ' 
 			WHERE join_table = 'AM_CUSTOM_DATA' and q_type = 'AM' and join_level = 3;
 		end;
 		END IF;
@@ -85,11 +85,11 @@ BEGIN
 		select count(1) INTO cnt from q_join where join_table = 'IP_CUSTOM_DATA' and q_type = 'IP' and join_level = 3;
 		IF cnt < 1 THEN
 		BEGIN
-			insert into q_join (join_table, q_type, join_text, join_level) values('IP_CUSTOM_DATA', 'IP', 'JOIN G_UI_CUSTOM_RECORDS gucr ON (ITY.IP_TYPE_KEY = gucr.MODULE_FK OR ITY.IP_TYPE_PK = gucr.MODULE_FK) AND ITY.TYPE_REV = gucr.MODULE_REV', 3);
+			insert into q_join (join_table, q_type, join_text, join_level) values('IP_CUSTOM_DATA', 'IP', 'JOIN G_UI_CUSTOM_RECORDS gucr ON ITY.IP_TYPE_KEY = gucr.MODULE_FK AND ITY.TYPE_REV = gucr.MODULE_REV', 3);
 		End;
 		ELSE
 		Begin
-			UPDATE q_join SET join_text = 'JOIN G_UI_CUSTOM_RECORDS gucr ON (ITY.IP_TYPE_KEY = gucr.MODULE_FK OR ITY.IP_TYPE_PK = gucr.MODULE_FK) AND ITY.TYPE_REV = gucr.MODULE_REV' 
+			UPDATE q_join SET join_text = 'JOIN G_UI_CUSTOM_RECORDS gucr ON ITY.IP_TYPE_KEY = gucr.MODULE_FK AND ITY.TYPE_REV = gucr.MODULE_REV' 
 			WHERE join_table = 'IP_CUSTOM_DATA' and q_type = 'IP' and join_level = 3;
 		end;
 		END IF;
@@ -124,11 +124,11 @@ BEGIN
 		select count(1) INTO cnt from q_join where join_table = 'RI_CUSTOM_DATA' and q_type = 'RI' and join_level = 3;
 		IF cnt < 1 THEN
 		BEGIN
-			insert into q_join (join_table, q_type, join_text, join_level) values('RI_CUSTOM_DATA', 'RI', 'JOIN G_UI_CUSTOM_RECORDS gucr ON (gucr.MODULE_FK = ris.RI_SETUP_PK OR gucr.MODULE_FK = 1) AND gucr.MODULE_REV = (Select MAX(gucr2.MODULE_REV)FROM G_UI_CUSTOM_RECORDS gucr2 WHERE gucr.MODULE_FK = gucr.MODULE_FK)', 3);
+			insert into q_join (join_table, q_type, join_text, join_level) values('RI_CUSTOM_DATA', 'RI', 'JOIN G_UI_CUSTOM_RECORDS gucr ON gucr.MODULE_FK = 1 AND gucr.MODULE_REV = (Select MAX(gucr2.MODULE_REV)FROM G_UI_CUSTOM_RECORDS gucr2 WHERE gucr.MODULE_FK = gucr.MODULE_FK)', 3);
 		End;
 		ELSE
 		Begin
-			UPDATE q_join SET join_text = 'JOIN G_UI_CUSTOM_RECORDS gucr ON (gucr.MODULE_FK = ris.RI_SETUP_PK OR gucr.MODULE_FK = 1) AND gucr.MODULE_REV = (Select MAX(gucr2.MODULE_REV)FROM G_UI_CUSTOM_RECORDS gucr2 WHERE gucr.MODULE_FK = gucr.MODULE_FK)' 
+			UPDATE q_join SET join_text = 'JOIN G_UI_CUSTOM_RECORDS gucr ON gucr.MODULE_FK = 1 AND gucr.MODULE_REV = (Select MAX(gucr2.MODULE_REV)FROM G_UI_CUSTOM_RECORDS gucr2 WHERE gucr.MODULE_FK = gucr.MODULE_FK)' 
 			WHERE join_table = 'RI_CUSTOM_DATA' and q_type = 'RI' and join_level = 3;
 		end;
 		END IF;
