@@ -1,4 +1,4 @@
-// LINT_TAG 5514DBFB5D584538648F4823E5EF008E7C6EBBD08CC51C47496DE772E98730D9
+// LINT_TAG B554757AC99CDA5248C0926CB1CE67D30DBBB0AA6B7586BC31B088D70B2C698C
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
@@ -49,8 +49,10 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
