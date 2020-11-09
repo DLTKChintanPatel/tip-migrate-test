@@ -1,4 +1,4 @@
-// LINT_TAG 885934FC2A76CBCBB0DA2AA397F2C452D83E8CAFC36F95633EAB6DEF66B8F63F
+// LINT_TAG 2BF7C1529918EA27B84670636DDE10D54C08A14D66E6FB0AC3C58756A2E9D200
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -544,6 +544,76 @@ class CaFollowUpController extends CorrectiveActionController {
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
+
+        if (this.shouldLoadDefaultFollowUpText()) {
+            this.handleDefaultFollowUpDesc(this.caType.caTypeExt).then(()=>{
+                this.saveData();
+            });
+        }
+    }
+
+    shouldLoadDefaultFollowUpText() {
+        return this.caType.caTypeExt && this.caType.caTypeExt.followUpDesc;
+    }
+
+    handleDefaultFollowUpDesc(caTypeExt) {
+        return this.getDefaultFollowUpDescData(caTypeExt.followUpDesc, caTypeExt.followUpDescTable).then((followUpDescData)=>{
+            return this.getStandardTextMemo(followUpDescData).then(() => {
+                return this.actuallyAppendStandardText('R');
+            });
+        });
+    }
+
+    getDefaultFollowUpDescData (followUpDesc, followUpDescTable) {
+        if (followUpDescTable == 'CaStdLines') {
+            return this.getMessagenumFromCaStdLines (followUpDesc);
+        } else if (followUpDescTable == 'GStandardText') {
+            return this.getMessagenumFromGStandardText (followUpDesc);
+        }
+    }
+
+    getMessagenumFromCaStdLines (followUpDesc) {
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "caType":         this.caData.caTypes.type,
+            "useCaToStdText": this.caData.caTypes.useCaToStdText,
+            "messagenum":     followUpDesc
+        };
+
+        return this.caFollowUpService.getStandardText( params )
+            .then( data => {
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return {};
+                } else {
+                    return { ...data.standardTexts[0], "moduleType": "CA" } || {};
+                }
+            } );
+    }
+
+    getMessagenumFromGStandardText (followUpDesc) {
+        let params = {
+            "standardText": {
+                "appliesToCaDiscrepancy": 'T',
+                "businessUnit":           this.userData.businessUnit,
+                "RStatus":                'A',
+                "shortDesc":              followUpDesc
+            },
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      'A'
+        };
+
+        return this.caFollowUpService.getStandardTextList( params )
+            .then( data => {
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return {};
+                } else {
+                    return { ...data.standardTextList[0], "moduleType": "G" } || {};
+                }
+            } );
     }
 
     dataModified () {
@@ -1329,11 +1399,13 @@ class CaFollowUpController extends CorrectiveActionController {
         let standardTextMemoReqDto = {
             "moduleType":   selectedRowData.moduleType || "CA",
             "rStatus":      "A",
-            "mtsn":         selectedRowData.standMessMtsn,
+            "mtsn":         selectedRowData.standMessMtsn || selectedRowData.standardTextMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
+
+        let memoTextPromise = Promise.resolve();
         if ( standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0 ) {
-            this.caFollowUpService.getMemoText( standardTextMemoReqDto )
+            memoTextPromise = this.caFollowUpService.getMemoText( standardTextMemoReqDto )
                 .then( data => {
                     this.standardTextModalValue = data.text;
                 } );
@@ -1343,6 +1415,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardTextAttachSettings.moduleType = selectedRowData.moduleType || "CA";
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+        return memoTextPromise;
     }
 
     appendStandardText() {
@@ -1358,6 +1431,7 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     actuallyAppendStandardText (appendOrReplace) {
+        let responsePromise = Promise.resolve();
         if ( this.standardTextAttachSettings.attachmentGrp != 0 ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
@@ -1374,7 +1448,7 @@ class CaFollowUpController extends CorrectiveActionController {
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.followupAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.followupAttachSettings.attachmentGrp;
 
-            this.dataService.copyAttachments( copyAttachmentsDTO )
+            responsePromise = this.dataService.copyAttachments( copyAttachmentsDTO )
                 .then( result => {
                     this.caRecord.attachGrpFlw = this.followupAttachSettings.attachmentGrp = result.data;
                     this.caRecord.isFollowupAttachmentRevised = 'T';
@@ -1392,6 +1466,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 break;
         }
         this.updateFollowupText();
+        return responsePromise;
     }
 
     contWithoutSave() {
