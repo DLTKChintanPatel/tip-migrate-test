@@ -1,4 +1,4 @@
-// LINT_TAG F5E2F9B477384FA029770C6C5CB7585FBB2ADFBA56AC63C06DADF10E09492031
+// LINT_TAG F58A4F5E6B49A2EB70F4869C552662BEC3EBA04A609E929FE872F62617A28F70
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -642,6 +642,11 @@ class ChEvaluationController extends ComplaintHandlingController {
             if (this.chEvaluation.costWorkTypeList) {
                 this.chEvaluation.costWorkTypeList.sort((a, b) => (a.costWorkType > b.costWorkType) ? 1 : -1);
             }
+            let emptyWorkType = {
+                "costWorkType":     "",
+                "costWorkTypeDesc": " "
+            };
+            this.chEvaluation.costWorkTypeList.splice(0, 0, emptyWorkType);
         }
     }
 
@@ -1018,6 +1023,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             for ( let i = 0; i < chEvaluationList.length; i++ ) {
                 chEvaluationList[i].dateActualReturn = this.dateToFrmtDate( chEvaluationList[i].dateActualReturn );
                 chEvaluationList[i].canRemoveCa = true;
+                chEvaluationList[i].costWorkType = chEvaluationList[i].costWorkType ? chEvaluationList[i].costWorkType : null;
             }
 
             let params = {
