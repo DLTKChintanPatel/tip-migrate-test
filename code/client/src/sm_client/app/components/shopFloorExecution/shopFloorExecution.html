@@ -24,7 +24,7 @@
             <div ng-if="vm.woIsActive">
                 <div class="col-sm-2">
                     <label ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:1')" >{{vm.vari[0].WORK_ORDER}} :</label>
-                    <span>{{vm.woNumber}}</span>
+                    <span ng-class="vm.domain.selectedWorkOrderData.planApprovalStatus == 'NEW' ? 'sfe-change-event-wo' : ''">{{vm.woNumber}}</span>
                 </div>
             </div>
 
@@ -2300,67 +2300,74 @@
 
 <!-- Record Traceability Modal -->
 <div class="modal" id="recordTraceabilityModal" style="z-index: 1049;" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:100%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].RECORD_TRACEABILITY}}</h5>
-                <div class="pull-right">
+                <h5 class="modal-title" style="display: inline-block;">{{vm.vari[0].RECORD_TRACEABILITY}}</h5>
+                <div style="display: inline-block; padding-left: 10px;">
                     <input id="barCodeInputTraceabilityModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'recordTraceabilityModal')" ng-model="vm.barCodeInput" autofocus />
                 </div> 
+                <button type="button" class="btn btn-sm btn-primary pull-right ng-binding" ng-click="vm.okRecordTraceability()">Ok</button>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <div class="col-xs-3 col-sm-3 col-md-3">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="row">
-                            <div class="col-xs-12 col-sm-12 col-md-12">
+                            <div class="col-xs-4 col-sm-4 col-md-4">
                                 <label>{{vm.vari[0].TCM_ITEMS_ONLY}}</label>
                                 <label class="switch">
                                     <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowTcmItemsOnly()" ng-checked="vm.showTcmItemsOnly" />
                                     <span class="slider round"></span>
                                 </label>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-xs-12 col-sm-12 col-md-12">
+                            <div class="col-xs-4 col-sm-4 col-md-4">
                                 <label>{{vm.vari[0].OPEN_QUANTITY_ONLY}}</label>
                                 <label class="switch">
                                     <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleOpenQuantityOnly()" ng-checked="vm.showOpenQuantityOnly" />
                                     <span class="slider round"></span>
                                 </label>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-xs-12 col-sm-12 col-md-12">
-                                <label ><input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
+                            <div class="col-xs-4 col-sm-4 col-md-4">
+                                <label>{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
+                                <label class="switch">
+                                    <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.showCurrentOperationSelected" />
+                                    <span class="slider round"></span>
+                                </label>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-xs-2 col-sm-2 col-md-2">
-                        <label>{{vm.vari[0].TRACEABLE_ITEM}}</label>
-                        <select class="form-control" ng-disabled="vm.domain.sfeViewOnly" ng-options="option.value as option.label for option in vm.traceableItemOptions" ng-model="vm.traceableItemSelected"></select>
-                    </div>
-                    <div class="col-xs-2 col-sm-2 col-md-2">
-                        <label>{{vm.vari[0].VALUE}}</label>
-                        <input type="text" class="form-control" ng-disabled="vm.domain.sfeViewOnly || !vm.traceableItemSelected" ng-model="vm.valueSelected" capitalize="true"></input>
-                    </div>
-                    <div class="col-xs-3 col-sm-3 col-md-3">
-                        <div class="pull-right" style='display:inline-block; margin-left:10px'>
-                            <button type="button" class="btn btn-sm btn-primary btn-inline" ng-disabled="vm.domain.sfeViewOnly || !vm.valueSelected || !vm.traceableItemSelected" ng-click="vm.applyValue()">{{vm.vari[0].APPLY_VALUE}}</button>
-                            <button type="button" class="btn btn-sm btn-primary btn-inline" ng-disabled="vm.showTcmItemsOnly" ng-click="vm.openTransactMaterialModal()">{{vm.vari[0].TRANSACT_MATERIAL}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-xs-offset-6 col-sm-offset-6 col-md-offset-6 col-xs-6 col-sm-6 col-md-6">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <label class="col-md-2" style="padding-top: 20px">
+                            <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
+                        </label>
+                        <label class="col-md-2"> {{vm.vari[0].TRACEABLE_ITEM}}
+                            <select class="form-control" ng-disabled="vm.domain.sfeViewOnly"
+                                ng-hide="vm.hideTraceableItemAndValue()"
+                                ng-options="option.value as option.label for option in vm.traceableItemOptions" 
+                                ng-model="vm.traceableItemSelected">
+                            </select>
+                        </label>
+                        <label class="col-md-2"> {{vm.vari[0].VALUE}}
+                            <input type="text" class="form-control" 
+                                ng-hide="vm.hideTraceableItemAndValue()"
+                                ng-disabled="vm.domain.sfeViewOnly || !vm.traceableItemSelected" 
+                                ng-model="vm.valueSelected" capitalize="true"/>
+                        </label>
+
                         <div class="pull-right" style='display:inline-block; margin-left:10px'>
                             <!--<button class="btn btn-primary" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button>
                             <button class="btn btn-default" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="!vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button> -->
-                            <label>{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
-                            <label class="switch">
-                                <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.showCurrentOperationSelected" />
-                                <span class="slider round"></span>
-                            </label>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancelRecordTraceability()" ng-disabled="vm.disableRecordTraceabilityApply()">{{vm.vari[0].CANCEL}}</button>
+                            <button type="button" class="btn btn-sm btn-primary btn-inline" 
+                                style="margin-left: 8px;"
+                                ng-disabled="vm.domain.sfeViewOnly || !vm.valueSelected || !vm.traceableItemSelected" 
+                                ng-click="vm.applyValue()">{{vm.vari[0].APPLY_VALUE}}
+                            </button>
+                            <button type="button" class="btn btn-sm btn-primary btn-inline" style="margin-left: 8px;"
+                                ng-disabled="vm.showTcmItemsOnly" ng-click="vm.openTransactMaterialModal()">{{vm.vari[0].TRANSACT_MATERIAL}}
+                            </button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancelRecordTraceability()" style="margin-left: 8px;" ng-disabled="vm.disableRecordTraceabilityApply()">{{vm.vari[0].CANCEL}}</button>
                             <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.disableRecordTraceabilityApply()">{{vm.vari[0].APPLY}}</button>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveRecordTraceabilityGridChanges()" ng-disabled="vm.domain.sfeViewOnly || !vm.traceabilityEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelRecordTraceability()" ng-disabled="vm.domain.sfeViewOnly || !vm.traceabilityEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
@@ -2396,9 +2403,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.okRecordTraceability()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 1955BB0B5C9EE136BB6C187D311528BB3983BF4B29C147C6FDD4DAAC5B684B1B
+// LINT_TAG 2EA33850524A53A36F9215C243548ABD884EB7B8C524D9547098FCA629C65EC7
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -350,10 +350,21 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
         return this.editedTraceableCode;
     }
 
+    convertDatesForServer(traceableCode) {
+        let newTraceableCode = angular.copy(traceableCode);
+        if (traceableCode.dateTransact) {
+            newTraceableCode.dateTransact = this.dateToFrmtDateDetailed(traceableCode.dateTransact);
+        }
+        if (traceableCode.shelfLifeExpire) {
+            newTraceableCode.shelfLifeExpire = this.dateToFrmtDateDetailed(traceableCode.shelfLifeExpire);
+        }
+        return newTraceableCode;
+    }
+
     saveTraceableCodeChanges() {
         if (this.canSaveTraceableCode()) {
             let params = {
-                "riTransactRecord": this.editedTraceableCode,
+                "riTransactRecord": this.convertDatesForServer(this.editedTraceableCode),
                 "isNew":            false,
                 "businessUnit":     this.userData.businessUnit
             };

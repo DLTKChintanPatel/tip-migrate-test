@@ -1,4 +1,4 @@
-// LINT_TAG FEEB7AAEFC7BC48D197EC9AD53981D08032C6D3D6ED3B163DD90920AE100160F
+// LINT_TAG 4D4CBE40999C447ADA16E4B0CC1F788857DB2262DAF3009D983D4D45AB923023
 
 'use strict';
 import $log from 'hlog';
@@ -690,14 +690,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
         ];
-        if (this.isViewOnlyUIConfig()) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.generalView);
-            this.disableValidationIcons(this.responseActionView);
-            this.disableValidationIcons(this.containmentActionView);
-            this.disableValidationIcons(this.riskAssessmentView);
-            this.disableValidationIcons(this.popupView);
-        }
     }
 
     drilldownRevisedBy () {
@@ -1123,11 +1115,90 @@ class caDiscrepancyController extends CorrectiveActionController {
                     "isRiskAttachmentRevised":    'F',
                     "riskAssessmentLevel":        ''
                 };
-                this.caDiscrepancyData.calineD.push( this.caLineItem );
-                this.scope.letterHighest = this.caLineItem.caLetter;
-                this.updateViews();
+
+                if (this.shouldLoadDefaultDiscrepancyText()) {
+                    this.handleCaDiscrepancyLineLoad();
+                    this.handleDefaultDiscrepanyDesc(this.caType.caTypeExt).then(()=>{
+                        this.saveData(false, true);
+                    });
+                } else {
+                    this.handleCaDiscrepancyLineLoad();
+                }
             }
         } );
+    }
+
+    handleCaDiscrepancyLineLoad () {
+        this.caDiscrepancyData.calineD.push( this.caLineItem );
+        this.scope.letterHighest = this.caLineItem.caLetter;
+        this.updateViews();
+    }
+
+    shouldLoadDefaultDiscrepancyText () {
+        return this.caType.caTypeExt && this.caType.caTypeExt.discrepancyDesc && ((!this.isNullOrEmpty(this.caData.caResults.modLinkSn) && (!this.caData.caResults.discrepMtsn || this.caData.caResults.discrepMtsn == 0)) || this.isNullOrEmpty(this.caData.caResults.modLinkSn));
+    }
+
+    handleDefaultDiscrepanyDesc (caTypeExt) {
+        return this.getDefaultDiscrepanyDescData(caTypeExt.discrepancyDesc, caTypeExt.discrepancyDescTable).then(      (discrepancyDescData)=>{
+            this.caLineItem.discrepSourceMtsn = discrepancyDescData.standMessMtsn || discrepancyDescData.standardTextMtsn;
+            this.caLineItem.discrepSourceModule = discrepancyDescData.moduleType || "CA";
+            this.caLineItem.discrepSourceBU = discrepancyDescData.businessUnit;
+            return this.getStandardTextMemo(discrepancyDescData).then(() => {
+                return this.actuallyAppendStandardText('R');
+            });
+        });
+    }
+
+    getDefaultDiscrepanyDescData (discrepancyDesc, discrepancyDescTable) {
+        if (discrepancyDescTable == 'CaStdLines') {
+            return this.getMessagenumFromCaStdLines (discrepancyDesc);
+        } else if (discrepancyDescTable == 'GStandardText') {
+            return this.getMessagenumFromGStandardText (discrepancyDesc);
+        }
+    }
+
+    getMessagenumFromCaStdLines (discrepancyDesc) {
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "caType":         this.caData.caTypes.type,
+            "useCaToStdText": this.caData.caTypes.useCaToStdText,
+            "messagenum":     discrepancyDesc
+        };
+
+        return this.caDiscrepancyService.getStandardText( params )
+            .then( data => {
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return {};
+                } else {
+                    return { ...data.standardTexts[0], "moduleType": "CA" } || {};
+                }
+            } );
+    }
+
+    getMessagenumFromGStandardText (discrepancyDesc) {
+        let params = {
+            "standardText": {
+                "appliesToCaDiscrepancy": 'T',
+                "businessUnit":           this.userData.businessUnit,
+                "RStatus":                'A',
+                "shortDesc":              discrepancyDesc
+            },
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      'A'
+        };
+
+        return this.caDiscrepancyService.getStandardTextList( params )
+            .then( data => {
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return {};
+                } else {
+                    return { ...data.standardTextList[0], "moduleType": "G" } || {};
+                }
+            } );
     }
 
     clickDelete () {
@@ -1242,6 +1313,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+        this.loadMemoTextForLetter( this.caLineItem );
         this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
     }
 
@@ -1294,7 +1366,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     loadMemoTextForLetter ( caLineItem ) {
         let descriptionMemoReqDto = {
-            "moduleType":   "CA",
+            "moduleType":   caLineItem.discrepModuleType || "CA",
             "rStatus":      "A",
             "mtsn":         caLineItem.discrepMtsn,
             "businessUnit": this.userData.businessUnit
@@ -1834,6 +1906,14 @@ class caDiscrepancyController extends CorrectiveActionController {
                     }
                 }
                 this.enableDisableFields();
+                if (this.isViewOnlyUIConfig()) {
+                    this.disableValidationIcons(this.adminDrawerView);
+                    this.disableValidationIcons(this.generalView);
+                    this.disableValidationIcons(this.responseActionView);
+                    this.disableValidationIcons(this.containmentActionView);
+                    this.disableValidationIcons(this.riskAssessmentView);
+                    this.disableValidationIcons(this.popupView);
+                }
                 if (this.caRecord && this.caRecord.casn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.caRecord.casn).then( data => {
@@ -2017,11 +2097,12 @@ class caDiscrepancyController extends CorrectiveActionController {
         let standardTextMemoReqDto = {
             "moduleType":   selectedRowData.moduleType || "CA",
             "rStatus":      "A",
-            "mtsn":         selectedRowData.standMessMtsn,
+            "mtsn":         selectedRowData.standMessMtsn || selectedRowData.standardTextMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
+        let memoTextPromise = Promise.resolve();
         if ( standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0 ) {
-            this.caDiscrepancyService.getMemoText( standardTextMemoReqDto )
+            memoTextPromise = this.caDiscrepancyService.getMemoText( standardTextMemoReqDto )
                 .then( data => {
                     this.standardTextModalValue = data.text;
                 } );
@@ -2031,6 +2112,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardTextAttachSettings.moduleType = selectedRowData.moduleType || "CA";
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+        return memoTextPromise;
     }
 
     appendStandardText() {
@@ -2046,6 +2128,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     actuallyAppendStandardText (appendOrReplace) {
+        let responsePromise = Promise.resolve();
         if ( this.standardTextAttachSettings.attachmentGrp != 0 ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
@@ -2062,7 +2145,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
 
-            this.dataService.copyAttachments( copyAttachmentsDTO )
+            responsePromise = this.dataService.copyAttachments( copyAttachmentsDTO )
                 .then( result => {
                     this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
                     this.caLineItem.isAttachmentRevised = 'T';
@@ -2080,6 +2163,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 break;
         }
         this.updateDiscrepancyText();
+        return responsePromise;
     }
 
     getNextDateInRange () {

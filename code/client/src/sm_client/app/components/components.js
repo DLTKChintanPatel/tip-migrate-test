@@ -1,4 +1,4 @@
-// LINT_TAG 9D199DF777DCB408B2F04273BFCD293952540CEA4D306F127F9896CD8C50C6B8
+// LINT_TAG D8166E5478696ABF2C9303F3F5D5D14A9276711DFF42FAB4BB177DEC4DEEF9C7
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -195,6 +195,7 @@ import apqVoid from './codeMaintenance/apqVoid/apqVoid';
 import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqProcessReportType from './advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
+import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -379,6 +380,7 @@ export default angular.module('app.components', [
     apqVoid.name,
     aqpReports.name,
     apqProcessReportType.name,
-    apqEscalation.name
+    apqEscalation.name,
+    ipSkipLot.name
 ])
     .controller('ComponentController', ComponentController);

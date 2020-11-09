@@ -78,6 +78,21 @@
                     </div>
                 </fieldset>
             </div>
+            <div class="col-sm-12 col-md-5" style="padding-left: 0;">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{ vm.vari[0].COLOR}}</legend>
+                        <div class="col-sm-7 col-md-7" style="padding-left: 0;">
+                            <input type="color" ng-disabled="vm.domain.viewOnly"
+                                ng-change="vm.colorIsChanged()"
+                                ng-model="vm.domain.currentSelectedRecord.nonProdMegaColor" >
+                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
+                                ng-change="vm.colorIsChanged()"
+                                ng-model="vm.domain.currentSelectedRecord.nonProdMegaColor" >
+                            <label class="wrap-lablel" style="width:170px;"
+                                ng-attr-title="{{vm.vari[0].NON_PROD_BACKGROUND_COLOR}}">{{vm.vari[0].NON_PROD_BACKGROUND_COLOR}}</label>
+                        </div>
+                </fieldset>
+            </div>
         </div>
     </div>
     <div class="row">

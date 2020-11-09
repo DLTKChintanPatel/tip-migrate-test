@@ -1,4 +1,4 @@
-// LINT_TAG 109A29C675213466FF5CC5589952C149ED79008AF01CEA8D720E0B24DD304F86
+// LINT_TAG 30299A37AF7CAE4326A088B5FF6044D21A4640DAB50AE5CC6F14E66987656A08
 'use strict';
 import $log from 'hlog';
 
@@ -551,14 +551,14 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment":    'center',
-                "dataType":     'datetime',
+                "dataType":     'date',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeExpiration',
                 "caption":      lang.SHELF_LIFE_EXPIRATION
             },
             {
                 "alignment":    'center',
-                "dataType":     'datetime',
+                "dataType":     'date',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION

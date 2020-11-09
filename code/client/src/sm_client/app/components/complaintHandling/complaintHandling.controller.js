@@ -1,4 +1,4 @@
-// LINT_TAG 9260D14825F4997BA44C335F23510E09DEF70E5FFF842E362292A74D48814B23
+// LINT_TAG 445B558BC0A42205529F8CDF5002CC780E2B20097A3A8659609B943AEF4CD64B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2507,7 +2507,7 @@ class ComplaintHandlingController extends ComponentController {
     /**Save custom element data in DB*/
     saveCustomElementsData(chLetter) {
         let dataToSave = this.createCustomElemenetDataDto();
-        if (this.chRecord.chsn) {
+        if (this.chRecord && this.chRecord.chsn) {
             let params = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,

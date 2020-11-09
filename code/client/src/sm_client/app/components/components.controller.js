@@ -1,4 +1,4 @@
-// LINT_TAG 4C82839E27671D15DDC1436B6D25AD4EFE5F5C64CEA3B341606F8BA7AD5B4970
+// LINT_TAG 4024F5FDF38F60BBE6102ABFFAAC1231B798C3CA845313F39F5622F4C4BBD9C8
 /**
  * Base controller class
  */
@@ -223,6 +223,11 @@ class ComponentController {
             { "status": this.vari[0].CLS, "code": "CLS", "index": "3" },
             { "status": this.vari[0].REL_AND_WIP, "code": "Both", "index": "4" }
         ];
+    }
+
+    setMegaColor(color) {
+        let root = document.querySelector(':root');
+        root.style.setProperty('--mega-color', color);
     }
 
     changes(data) {
@@ -451,7 +456,7 @@ class ComponentController {
         switch (eventType) {
             case "tip:download":
                 break;
-            case "tip:logout":    
+            case "tip:logout":
             case "unloadHandler":
                 this.removeOrAddListeners(false);
                 break;
@@ -2252,6 +2257,17 @@ class ComponentController {
     //https://spin.atomicobject.com/2016/01/04/javascript-math-precision-decimals/
     roundDecimal(num) {
         return Math.round(num * 1e9) / 1e9;
+    }
+
+    validateDateRange(dateFrom, dateTo) {
+        if (!dateFrom || !dateTo) {
+            return 1;
+        }
+        const _MS_PER_DAY = 1000 * 60 * 60 * 24;
+        const utc1 = Date.UTC(dateFrom.getFullYear(), dateFrom.getMonth(), dateFrom.getDate());
+        const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
+
+        return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 }
 

@@ -38,7 +38,10 @@
                     <div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.inProcessInspection.editClosedInsp"></div>
+                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" 
+                                ng-model="vm.inProcessInspection.editClosedInsp"
+                                ng-change="vm.lotResultTabOptionChanged()">
+                            </div>
                                 {{vm.vari[0].ALLOW_EDIT_OF_CLOSED_INSPECTIONS_WITH_THE_EXCEPTION_OF_QUANTITIES_ON_THE_LOT_RESULTS_TAB}}
                             </label>
                         </div>

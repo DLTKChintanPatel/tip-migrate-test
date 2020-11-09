@@ -1,4 +1,4 @@
-// LINT_TAG BBA3B2580C07024502FDA1A8FD6C283F1264CDC82319FAB203F8026B374175B1
+// LINT_TAG 609B81BDE98C63F3799A48C78804AF0F4AFD455A0B9A05BF2851467104662A5B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -31,6 +31,14 @@ class PartGroupToCommonRelation extends ComponentController {
     }
 
     // Navigation
+    isPrevEnabled () {
+        return this.domain.currentPartGroupToCommonGridResults && this.domain.currentPartGroupToCommonGridResults.length > 1 && this.domain.currentRecordIndex > 0;
+    }
+
+    isNextEnabled () {
+        return this.domain.currentPartGroupToCommonGridResults && this.domain.currentPartGroupToCommonGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentPartGroupToCommonGridResults.length - 1;
+    }
+
     prevRecord () {
         if ( this.domain.currentPartGroupToCommonGridResults && this.domain.currentPartGroupToCommonGridResults.length > 1 && this.domain.currentRecordIndex > 0 ) {
             this.domain.currentRecordIndex--;

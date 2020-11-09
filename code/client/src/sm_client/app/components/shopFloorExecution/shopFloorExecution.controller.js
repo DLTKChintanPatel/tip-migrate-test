@@ -1,4 +1,4 @@
-// LINT_TAG 79156F3FEB1C74C1A88679636B090CDB2F4B6F95675D029D90A6244BD9271F3C
+// LINT_TAG BF067B038B34C675754A121C06DFB7B914FE507B347D931F13EAF429A121B296
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -336,6 +336,14 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.domain.fromSfeInstruction = false;
         }
+        this.$onInit = () => {
+            this.disableTraceabilityModalDragging();
+        };
+    }
+
+    disableTraceabilityModalDragging() {
+        $('#recordTraceabilityModal').find('.modal-content').resizable({ 'disabled': true });
+        $('#recordTraceabilityModal').find('.modal-dialog').draggable({ 'disabled': true });
     }
 
     onNotificationArrived(data) {
@@ -3052,9 +3060,9 @@ class ShopFloorExecutionController extends ComponentController {
         //     $log.info('onInitNewRow', e);
         // }
         gridConfig.stateStoring = initGridStateStoring(self.Scope, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName);
-        // gridConfig['onToolbarPreparing'] = (e) => {
-        //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
-        // }
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
+        };
         return gridConfig;
     }
 
@@ -7429,7 +7437,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.selection = {
             "mode": 'multiple'
         };
-        gridConfig.height = 400;
+        gridConfig.height = 600;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 0) {
@@ -10396,24 +10404,14 @@ class ShopFloorExecutionController extends ComponentController {
 
     transactMaterialModalClickTransact() {
         if (this.currentSelectedTransactionModalRecord) {
-            let params = {
-                "partNumber":   this.currentLowerRecord.llPartNumber,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getItemMaster(params).then(results => results.data).then(data => {
-                if (data.message) {
-                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.itemMaster && data.itemMaster.traceByInventoryItemNumber == 'T') {
-                        this.appliedThroughInventoryItemNumber = true;
-                        this.openInventoryItemNumberPrompt();
-                    } else {
-                        this.appliedThroughInventoryItemNumber = false;
-                        this.applyTraceability(this.currentSelectedTransactionModalRecord);
-                        this.transactMaterialModalClickTransactMain();
-                    }
-                }
-            });
+            if (this.currentLowerRecord.traceByInventoryItemNumber == "T") {
+                this.appliedThroughInventoryItemNumber = true;
+                this.openInventoryItemNumberPrompt();
+            } else {
+                this.appliedThroughInventoryItemNumber = false;
+                this.applyTraceability(this.currentSelectedTransactionModalRecord);
+                this.transactMaterialModalClickTransactMain();
+            }
         }
     }
 
@@ -13910,6 +13908,10 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             return;
         }
+    }
+
+    hideTraceableItemAndValue() {
+        return (lodash.get(this, 'userData.businessUnitObj.materialTransaction', 'F') != 'T');
     }
 }
 

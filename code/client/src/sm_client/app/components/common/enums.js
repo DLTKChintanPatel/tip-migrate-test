@@ -1,5 +1,5 @@
 
-// LINT_TAG D2141D995D304E58DA9C74C42194F43BAC4531F6B621830441627150D85791F3
+// LINT_TAG B9AE3315A1B024333B4EBCAEB717E03960949FDB87B627FCCE3D402B81474F0
 'use strict';
 
 class Enums {
@@ -138,6 +138,9 @@ class Enums {
         this.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER = 'sfetimelapsecompeltiongridcontainer';
         this.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer';
         this.SFE_TRANSACTION_MATERIAL_GRID_CONTAINER = 'sfeTransactMaterialGridContainer';
+
+        this.MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid';
+        this.MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid';
 
         // GT grids
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
@@ -1450,6 +1453,12 @@ class Enums {
         // APQ Action History
         this.APQ_ACTION_HISTORY_GRID_CONTAINER = "apqActionHistoryGridContainer";
         this.APQ_ACTION_HISTORY_GENERIC_NAME = "apqActionHistoryGenericName";
+
+        // IP Skip Lot
+        this.IP_SKIP_LOT_LIST_GRID_CONTAINER = 'ipSkipLotListGridContainer';
+        this.IP_SKIP_LOT_LIST_GENERIC_NAME = 'ipSkipLotListGenericName';
+        this.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GRID_CONTAINER = 'ipSkipLotAuditTrailListGridContainer';
+        this.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GENERIC_NAME = 'ipSkipLotAuditTrailListGenericName';
 
         this.TIP_GANTT_THEME = {
             "RED_AND_BLUE": "tip-red-blue"

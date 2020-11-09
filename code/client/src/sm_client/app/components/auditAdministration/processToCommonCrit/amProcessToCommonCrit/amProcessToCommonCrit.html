@@ -10,7 +10,8 @@
                         ng-click="vm.addProcessToCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.domain.getCurrentProcessCodeData() || vm.relationDataEdited || vm.isScreenReadOnly)"
+                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}"
+                        ng-disabled="(!vm.domain.getCurrentProcessCodeData() || vm.relationDataEdited || vm.isScreenReadOnly || vm.amProcessToCommonCritListGridData.length == 0)"
                         ng-click="vm.openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>

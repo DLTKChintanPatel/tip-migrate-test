@@ -1,4 +1,4 @@
-// LINT_TAG AE40FFB0BFB84443C7828E442375D930D189DB2B38227672CB05CACB2CBFE4B5
+// LINT_TAG 3B8DA8DAE15A2D800EBA5080931FBD50446743E69870ABA3CCD5C9EE1C525FB
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -566,7 +566,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "bindValue":         "passOrFail",
             "ngBlurEventName":   "",
             "ngChangeEventName": "screenDataModified",
-
+            "isRequired":        this.domain.gtType.reqPassFail == 'P'
         },
         {
             "id":                    "ncNumber",

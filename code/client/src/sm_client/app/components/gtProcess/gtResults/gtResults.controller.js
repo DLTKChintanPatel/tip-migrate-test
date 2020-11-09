@@ -1,4 +1,4 @@
-// LINT_TAG 34B1C9F29C507F813166C770600E3FEACACF4751686A514EA618100ACDFD4239
+// LINT_TAG E91EF48045F4FA86B70CE2210F5404F53738C9554ADD4F300D53B78922AADD1C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -185,19 +185,19 @@ class GtResultsController extends GtProcessController {
         },
         {
             "alignment":          'center',
-            "dataField":          'pmDueDate',
-            "caption":            lang.CURRENT_PM_DUE,
+            "dataField":          'lastPmDate',
+            "caption":            lang.DATE_LAST_MAINTAINED,
             "allowEditing":       false,
             "dataType":           'date',
-            "calculateCellValue": data => this.dateToFrmtDateDetailed(data.pmDueDate),
+            "calculateCellValue": data => this.dateToFrmtDate(data.lastPmDate),
         },
         {
-            "alignment":    'center',
-            "dataField":    '',
-            "caption":      lang.NEXT_DUE_DATE,
-            "allowEditing": false,
-            "dataType":     'date',
-            // calculateCellValue: data => this.dateToFrmtDate(data.pmDueDate),
+            "alignment":          'center',
+            "dataField":          'pmDueDate',
+            "caption":            lang.NEXT_DUE_DATE,
+            "allowEditing":       false,
+            "dataType":           'date',
+            "calculateCellValue": data => this.dateToFrmtDate(data.pmDueDate),
         },
         {
             "alignment":    'center',

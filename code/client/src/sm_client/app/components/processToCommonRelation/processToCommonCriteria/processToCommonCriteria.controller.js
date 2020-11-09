@@ -1,4 +1,4 @@
-// LINT_TAG 5F32BA39E7F9DBC32BA272477817771C8AD7EBCA433D033D38C98614B3971A00
+// LINT_TAG 579FA4FA396A4505897EAEF5A2924F6857CE15656482FD2533BBD03BFF46F71
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -276,7 +276,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 "businessUnit":      this.userData.businessUnit,
                 "loginId":           this.userData.loginId,
                 "isNew":             this.isCreatingNewRelation,
-                "ipProcessToCritPk": row.ipProcessToCritPk
+                "ipProcessToCritPk": row.ipProcessToCritPk ? row.ipProcessToCritPk : 0
             };
             this.processToCommonCriteriaService.saveOrUpdateProcessToCommonCriteria( params ).then( data =>{
                 $log.info( 'inserting row: ', data );
@@ -309,9 +309,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
 
                     //     getGridInstance( this.processToCommonCriteriaGridContainer ).refresh();
                     // } );
+                    this.isCreatingNewRelation = false;
+                    this.domain.relationDataEdited = false;
                 }
-                this.isCreatingNewRelation = false;
-                this.domain.relationDataEdited = false;
             } );
         }
     }
@@ -506,6 +506,22 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         openCommonCriteriaFindForm( this, "IP", this.selectMultipleRelation );
     }
 
+    checkDuplicatedRecordExist( data ) {
+        let recordExist = false;
+        for (let i = 0; i < data.length; i++) {
+            for (let j = 0; j < this.gridData.length; j++) {
+                if (this.gridData[j].criteriaCode === data[i].critCode) {
+                    recordExist = true;
+                    break;
+                }
+            }
+            if ( recordExist ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     commonCriteriaFindFormGridClickOK ( data ) {
         angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
         if ( this.criteriaFindFormOpen == "single") {
@@ -514,28 +530,91 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             gi.cellValue(0, 'criteriaCode', data[0].critCode);
             gi.cellValue(0, 'description', data[0].critDesc);
         } else {
-            let params = {
-                "processToCritList": []
-            };
-            for ( let i = 0; i < data.length; i++ ) {
-                let processToCrit = {
-                    "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
-                    "criteriaCode": data[i].critCode,
-                    "businessUnit": this.userData.businessUnit,
-                    "loginId":      this.userData.loginId
-                };
-                params.processToCritList.push( processToCrit );
-            }
-            this.processToCommonCriteriaService.saveMultipleProcessToCommonCriteria( params ).then( data2 =>{
-                if ( data2.message ) {
-                    this.warningMessage = data2.message;
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.loadProcessCommonCriteriaList();
-                    getGridInstance( this.processToCommonCriteriaGridContainer ).refresh();
+            if (data && data.length) {
+                let recordAlreadyExist = this.checkDuplicatedRecordExist(data);
+                if (recordAlreadyExist) {
+                    let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
                 }
-            } );
+                if (!this.selectMultipleRelation) {
+                    this.addSingleCriteriaRelationToGrid(data[0]);
+                } else {
+                    this.addMultipleCriteriaRelationToGrid(data);
+                }
+            }
         }
+    }
+
+    addMultipleCriteriaRelationToGrid(data) {
+        let params = {
+            "processToCritList": []
+        };
+        for (let i = 0; i < data.length; i++) {
+            let processToCrit = {
+                "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
+                "criteriaCode": data[i].critCode,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            params.processToCritList.push(processToCrit);
+        }
+        this.processToCommonCriteriaService.saveMultipleProcessToCommonCriteria(params).then(data2 => {
+            if (data2.message) {
+                this.warningMessage = data2.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.loadProcessCommonCriteriaList();
+                getGridInstance(this.processToCommonCriteriaGridContainer).refresh();
+            }
+        });
+    }
+
+    addSingleCriteriaRelationToGrid(data) {
+        if (data && data.critCode) {
+            this.selectedRelation.criteriaCode = data.critCode;
+            this.selectedRelation.originatingBusinessUnit = data.businessUnit;
+            this.selectedRelation.description = data.critDesc;
+            this.domain.relationDataEdited = true;
+        }
+    }
+
+    addRelation() {
+        this.isCreatingNewRelation = true;
+        this.domain.relationDataEdited = true;
+        let newRelation = {
+            "chType":           this.domain.currentSelectedProcessRecord.processCode,
+            "criteriaCode":     null,
+            "description":      null,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit
+        };
+        this.gridData.push(newRelation);
+        this.selectedRelation = newRelation;
+        let index = this.gridData.length - 1;
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRowsByIndexes(index);
+        this.openCommonCriteriaFindFormSingle(index);
+    }
+
+    saveRelationChanges() {
+        this.insertRow(this.selectedRelation);
+    }
+
+    cancelRelationChanges() {
+        if (this.isCreatingNewRelation) {
+            this.gridData.splice(this.gridData.length - 1, 1);
+            if (this.gridData.length > 0) {
+                this.selectedRelation = this.gridData[0];
+            }
+        } else {
+            let index = this.gridData.indexOf(this.selectedRelation);
+            this.selectedRelation = this.selectedRelationOriginalData;
+            this.gridData[index] = this.selectedRelationOriginalData;
+        }
+        this.isCreatingNewRelation = false;
+        this.domain.relationDataEdited = false;
+        this.selectMultipleRelation = false;
     }
 
     openWarehouseFindFormModal() {

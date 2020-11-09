@@ -1,4 +1,4 @@
-// LINT_TAG BA0A0328A5D383C489F3ECB53BE21A459E69E5FEA747307DF72DB80466DC6AB0
+// LINT_TAG 994ECEC9E85347C3A66C9CBDA2F6860BD732C60E154AD87F5BF9BFCF94A022E8
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -313,6 +313,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     deferred.resolve(false);
                 } else {
                     this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
+                    this.resetTextRevisedFields();
                     deferred.resolve(true);
                 }
             });
@@ -719,6 +720,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
         angular.element('#ApqTaskPlanTemplateModal').modal('hide');
         let lastSequence = this.findLastSequenceNumber();
         let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
+        selectedRowsCopy.sort((a, b)=>{
+            return a.taskSequence - b.taskSequence;
+        });
         this.insertTask(selectedRowsCopy, lastSequence);
     }
 
@@ -962,6 +966,13 @@ class ApqTaskPlanController extends AdvProductQualityController {
 
     openPresentationModal() {
         openApqStatusPresentationModal(this.apqTaskPlanGridData, this.apqRecord);
+    }
+
+    resetTextRevisedFields() {
+        this.apqTaskPlanGridData.forEach(row => {
+            row.isTaskPlanTextRevised = "F";
+            row.isResultTextRevised = "F";
+        });
     }
 }
 

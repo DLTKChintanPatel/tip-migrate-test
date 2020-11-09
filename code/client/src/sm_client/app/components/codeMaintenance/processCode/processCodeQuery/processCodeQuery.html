@@ -103,7 +103,7 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_AM}}</label>
+                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_AUDIT_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_AM}}</label>
                                 <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAm"
                                 ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_AM, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:10')" ></div>
                             </div>
@@ -114,7 +114,7 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_CA}}</label>
+                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CORRECTIVE_ACTION}}">{{vm.vari[0].APPLIES_TO_CA}}</label>
                                 <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"
                                 ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_CA, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:11')" ></div> 
                             </div>
@@ -125,7 +125,7 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label>{{vm.vari[0].APPLIES_TO_IP}}</label>
+                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_INPROCESS_INSPECTION}}">{{vm.vari[0].APPLIES_TO_IP}}</label>
                                 <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"
                                 ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_IP, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:12')" ></div>
                             </div>
@@ -136,7 +136,7 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP}}</label>
+                                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NONCONFORMANCE_CREATE_PRESDISP}}">{{vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP}}</label>
                                     <div id="appliesToNcCreate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNcCreate"
                                     ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:13')"></div>
                                 </div>
@@ -147,7 +147,7 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].APPLIES_TO_NC_IDENTIFICATION}}</label>
+                                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NONCONFORMANCE_IDENTIFICATION}}">{{vm.vari[0].APPLIES_TO_NC_IDENTIFICATION}}</label>
                                     <div id="appliesToNcIdent" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNcIdent"
                                     ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_NC_IDENTIFICATION, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:14')" ></div> 
                                 </div>
@@ -158,7 +158,7 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].APPLIES_TO_SR}}</label>
+                                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_SUPPLIER_RATING}}">{{vm.vari[0].APPLIES_TO_SR}}</label>
                                     <div id="appliesToSr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSr"
                                     ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_SR, 'Applies_to', 'e68b51ff2ddfcc2166850fd4965b6a6907db2ab18cf631030822ba60774250c6:15')" ></div>
                                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 50F967BC1CD660ABBBBDE29E75C3D34223FFCA9D6B969C61D37EB75069EFD948
+// LINT_TAG D86CDEF1FCD4F7F0BC03F44CD0DCB02023B82D1B3E422B575B4998618BA00331
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -256,6 +256,11 @@ class AppController extends ComponentController {
                 self.isSPCEnabled = self.isModuleEnabled('SPC');
                 self.isTCMEnabled = self.isModuleEnabled('TCM');
                 self.isTMEnabled = self.isModuleEnabled('TM');
+
+                let li = this.userData.licenseInfo;
+                if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
+                    this.setMegaColor(this.userData.setupObj.nonProdMegaColor);
+                }
 
                 // console.log("self.vari.length ==> " + self.vari.length);
                 // console.log("self.vari.toString ==> " + self.vari[0].toString());
@@ -604,6 +609,28 @@ class AppController extends ComponentController {
                             window.localStorage.removeItem('revision');
                             window.localStorage.removeItem('markNoNaAppr');
                             window.localStorage.removeItem('apprGroup');
+                            window.localStorage.removeItem('dmApprPk');
+                            window.localStorage.removeItem('docRev');
+                            window.localStorage.removeItem('approvedBy');
+                            window.localStorage.removeItem('presp');
+                            window.localStorage.removeItem('asmntOrder');
+                            window.localStorage.removeItem('approvalStatus');
+                            window.localStorage.removeItem('isNew');
+                            window.localStorage.removeItem('groupId');
+                            window.localStorage.removeItem('caType');
+                            window.localStorage.removeItem('caWhoResp');
+                            window.localStorage.removeItem('caApprPk');
+                            window.localStorage.removeItem('isInsert');
+                            window.localStorage.removeItem('chsn');
+                            window.localStorage.removeItem('chType');
+                            window.localStorage.removeItem('chWhoResp');
+                            window.localStorage.removeItem('chApprPk');
+                            window.localStorage.removeItem('password');
+                            window.localStorage.removeItem('newpassword');
+                            window.localStorage.removeItem('confirmpassword');
+                            window.localStorage.removeItem('chgPwNextLogin');
+                            window.localStorage.removeItem('loginIdToChangePassword');
+                            window.localStorage.removeItem('loginIdModify');
                         }
                         let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                         let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
@@ -1315,6 +1342,28 @@ class AppController extends ComponentController {
                     window.localStorage.removeItem('revision');
                     window.localStorage.removeItem('markNoNaAppr');
                     window.localStorage.removeItem('apprGroup');
+                    window.localStorage.removeItem('dmApprPk');
+                    window.localStorage.removeItem('docRev');
+                    window.localStorage.removeItem('approvedBy');
+                    window.localStorage.removeItem('presp');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('approvalStatus');
+                    window.localStorage.removeItem('isNew');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('caType');
+                    window.localStorage.removeItem('caWhoResp');
+                    window.localStorage.removeItem('caApprPk');
+                    window.localStorage.removeItem('isInsert');
+                    window.localStorage.removeItem('chsn');
+                    window.localStorage.removeItem('chType');
+                    window.localStorage.removeItem('chWhoResp');
+                    window.localStorage.removeItem('chApprPk');
+                    window.localStorage.removeItem('password');
+                    window.localStorage.removeItem('newpassword');
+                    window.localStorage.removeItem('confirmpassword');
+                    window.localStorage.removeItem('chgPwNextLogin');
+                    window.localStorage.removeItem('loginIdToChangePassword');
+                    window.localStorage.removeItem('loginIdModify');
                 }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
@@ -2847,6 +2896,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.specificcriteria",
                                         "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpCriteria121 ? this.userData.menuAccessMap.IPfrmIpCriteria121.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('IPfrmIpSkipLot121'),
+                                        "name":       lang.SKIP_LOT,
+                                        "url":        "app.ipskiplot.ipskiplotquery",
+                                        "parentName": "app.ipskiplot",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpSkipLot121 ? this.userData.menuAccessMap.IPfrmIpSkipLot121.accessType : "N"
+                                    },
                                 ]
                             }
                         ]
@@ -4031,7 +4087,7 @@ class AppController extends ComponentController {
                         "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtType475 ? this.userData.gtData.gtAccessMap.GTfrmGtType475.accessType : "N"
                     },
                     {
-                        "isVisible":  this.userCanViewPage('GTfrmNotificationTemplate475') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                        "isVisible":  this.userCanViewPageForGt('GTfrmNotificationTemplate475') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                         "name":       lang.NOTIFICATION_TEMPLATE,
                         "url":        "app.gtnotificationtemplate",
                         "parentName": "app.gtnotificationtemplate",

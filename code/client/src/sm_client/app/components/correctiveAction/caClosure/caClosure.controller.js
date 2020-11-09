@@ -1,4 +1,4 @@
-// LINT_TAG D0FE03D9B5586ADD29354A884B6B2196F4CC18579B40DC73117E1EF4B1A93217
+// LINT_TAG 7D47B546696AFD7FF2C38965CB209AE498BC6D44B32A7FF87F3C508F5A0FB0CD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -444,12 +444,6 @@ class CaClosureController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             }
         ];
-        if (this.isViewOnlyUIConfig()) {
-            this.disableValidationIcons(this.adminDrawerView);
-            this.disableValidationIcons(this.generalView);
-            this.disableValidationIcons(this.teamRecognitionView);
-            this.disableValidationIcons(this.d7EffectivenessView);
-        }
     }
 
     drilldownRevisedBy () {
@@ -1071,6 +1065,12 @@ class CaClosureController extends CorrectiveActionController {
                 this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCL" || canEditWithoutReverse);
 
                 this.enableDisableFields();
+                if (this.isViewOnlyUIConfig()) {
+                    this.disableValidationIcons(this.adminDrawerView);
+                    this.disableValidationIcons(this.generalView);
+                    this.disableValidationIcons(this.teamRecognitionView);
+                    this.disableValidationIcons(this.d7EffectivenessView);
+                }
                 this.drawAsterisks();
                 this.updateViews();
                 this.applyMenuItemAccess();

@@ -1,4 +1,4 @@
-// LINT_TAG C93087B523CF81351D33FA01F2FDD0BEC6831CC7F58C16047490E271DCE6D230
+// LINT_TAG E4721CB4D8B7A7C0DFC8987671390C1B6E8C5CFA2EE43B033831577101C60815
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -48,7 +48,7 @@ class GtProcessPmResultsController extends GtResultController {
         this.loadDataFlag = true;
 
         let self = this;
-        this.loadPmSchedulingGridData();
+        //this.loadPmSchedulingGridData();
         // this.getAttachmentSettings();
         // this.quantities = {};
         // this.previousQuantity = {};
@@ -59,7 +59,9 @@ class GtProcessPmResultsController extends GtResultController {
         // });
         // this.loadGridData();
         // this.defaultUiFields();
+
         this.initializeData();
+
         if (this.vari) {
             this.stdToolNumGridConfig = this.getListGridConfig(this);
             this.maintSchedulingGridConfig = this.getMaintScheGridConfig(this);
@@ -106,7 +108,7 @@ class GtProcessPmResultsController extends GtResultController {
         this.pmResultDataModified = false;
         this.domain.recordEdited = false;
         this.getStandardToolNumbers();
-        this.loadPmSchedulingGridData().then(data => {
+        this.loadPmSchedulingGridData().then( () => {
             this.loadData();
         });
         this.getAttachmentSettings();
@@ -568,7 +570,7 @@ class GtProcessPmResultsController extends GtResultController {
             "bindValue":         "passOrFail",
             "ngBlurEventName":   "",
             "ngChangeEventName": "screenDataModified",
-
+            "isRequired":        this.domain.gtType.reqPassFail == 'P'
         },
         {
             "id":                    "ncNumber",
@@ -858,7 +860,9 @@ class GtProcessPmResultsController extends GtResultController {
                     if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                         this.unlockRecord(this.domain.gtSelectRow.gtsn);
                     }
-                    this.loadData();
+                    this.loadPmSchedulingGridData().then( () => {
+                        this.loadData();
+                    });
                 }
             });
         }

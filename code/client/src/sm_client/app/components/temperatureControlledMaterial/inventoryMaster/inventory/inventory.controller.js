@@ -1,4 +1,4 @@
-// LINT_TAG 5C96E64C89B3D8254ACD7F6B9DCA6B20D74D7C3050850ED9B9EB659913AC8EBC
+// LINT_TAG 4809DAF405C9C5B162E6ECD54C17F265C1FF49F8BDE3856E4DAF689A304CB40A
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -904,6 +904,9 @@ class inventoryController extends InventoryMasterController {
             this.dataService.getWorkOrder(params).then(data => {
                 if (data.data.workOrder) {
                     this.record.partNumber = data.data.workOrder.partNumber;
+                    if (data.data.workOrder.lotCode) {
+                        this.record.lotCode = data.data.workOrder.lotCode;
+                    }
                     if (this.record.partNumber) {
                         this.getAdditionalPartData();
                     }
@@ -983,6 +986,9 @@ class inventoryController extends InventoryMasterController {
         this.record.partNumber = selectedRow.partNumber;
         this.record.customerId = selectedRow.customerId;
         this.record.project = selectedRow.project;
+        if (selectedRow.lotCode) {
+            this.record.lotCode = selectedRow.lotCode;
+        }
         if (this.record.partNumber) {
             this.getAdditionalPartData();
         }

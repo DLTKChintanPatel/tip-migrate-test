@@ -31,28 +31,28 @@
                     <div class="col-sm-3">
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].AM_CRITERIA_RESULTS_TEXT}}</label>
+                                <label ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT_CRITERIA_RESULTS_TEXT}}">{{vm.vari[0].AM_CRITERIA_RESULTS_TEXT}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToAmCriteriaValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].AM_CRITERIA_RESULTS_TEXT, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:4')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].AM_RESULTS_TAB_REMARKS}}</label>
+                                <label ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT_RESULTS_TAB_REMARKS}}">{{vm.vari[0].AM_RESULTS_TAB_REMARKS}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToAmResultValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].AM_RESULTS_TAB_REMARKS, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:5')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].CH_PRODUCT_TAB_COMMENTS}}</label>
+                                <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING_PRODUCT_TAB_COMMENTS}}">{{vm.vari[0].CH_PRODUCT_TAB_COMMENTS}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToChProductValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CH_PRODUCT_TAB_COMMENTS, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:6')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].IP_FAI_SCOPE}}</label>
+                                <label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION_FAI_SCOPE}}">{{vm.vari[0].IP_FAI_SCOPE}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToIpFaiScopeValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].IP_FAI_SCOPE, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:7')" ></div>
                             </div>
@@ -61,28 +61,28 @@
                     <div class="col-sm-3">
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].CH_COMPLAINT_TAB_DESCRIPTION}}</label>
+                                <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING_COMPLAINT_TAB_DESCRIPTION}}">{{vm.vari[0].CH_COMPLAINT_TAB_DESCRIPTION}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToChComplaintValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CH_COMPLAINT_TAB_DESCRIPTION, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:8')"></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].CH_EVALUATION_TAB_COMMENTS}}</label>
+                                <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING_EVALUATION_TAB_COMMENTS}}">{{vm.vari[0].CH_EVALUATION_TAB_COMMENTS}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToChEvalValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CH_EVALUATION_TAB_COMMENTS, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:9')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].CH_CAUSE_TAB_DESCRIPTION}}</label>
+                                <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING_CAUSE_TAB_DESCRIPTION}}">{{vm.vari[0].CH_CAUSE_TAB_DESCRIPTION}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToChCauseValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CH_CAUSE_TAB_DESCRIPTION, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:10')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].RI_CRITERIA_RESULTS_TEXT}}</label>
+                                <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION_CRITERIA_RESULTS_TEXT}}">{{vm.vari[0].RI_CRITERIA_RESULTS_TEXT}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToRiCriteriaValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].RI_CRITERIA_RESULTS_TEXT, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:11')" ></div>
                             </div>
@@ -91,28 +91,28 @@
                     <div class="col-sm-3">
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].CH_CLOSURE_TAB_COMMENTS}}</label>
+                                <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING_CLOSURE_TAB_COMMENTS}}">{{vm.vari[0].CH_CLOSURE_TAB_COMMENTS}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToChCloseValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CH_CLOSURE_TAB_COMMENTS, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:12')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].GT_CRITERIA_RESULTS_TEXT}}</label>
+                                <label ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_CRITERIA_RESULTS_TEXT}}">{{vm.vari[0].GT_CRITERIA_RESULTS_TEXT}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToGtCriteriaValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].GT_CRITERIA_RESULTS_TEXT, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:13')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].GT_RESULTS_TAB_REMARKS}}</label>
+                                <label ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_RESULTS_TAB_REMARKS}}">{{vm.vari[0].GT_RESULTS_TAB_REMARKS}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToGtResultValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].GT_RESULTS_TAB_REMARKS, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:14')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].RI_RESULTS_TAB_REMARKS}}</label>
+                                <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION_RESULTS_TAB_REMARKS}}">{{vm.vari[0].RI_RESULTS_TAB_REMARKS}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToRiResultValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].RI_RESULTS_TAB_REMARKS, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:15')" ></div>
                             </div>
@@ -121,21 +121,21 @@
                     <div class="col-sm-3">
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].SN_TEST_INSPECTION}}</label>
+                                <label ng-attr-title="{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}">{{vm.vari[0].SN_TEST_INSPECTION}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToSnTestInspValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].SN_TEST_INSPECTION, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:16')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].IP_CRITERIA_RESULTS_TEXT}}</label>
+                                <label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION_CRITERIA_RESULTS_TEXT}}">{{vm.vari[0].IP_CRITERIA_RESULTS_TEXT}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToIpCriteriaValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].IP_CRITERIA_RESULTS_TEXT, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:17')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label >{{vm.vari[0].IP_RESULTS_TAB_REMARKS}}</label>
+                                <label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION_RESULTS_TAB_REMARKS}}">{{vm.vari[0].IP_RESULTS_TAB_REMARKS}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToIpResultValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].IP_RESULTS_TAB_REMARKS, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:18')"></div>
                             </div>
@@ -144,21 +144,21 @@
                     <div class="col-sm-3">
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].CA_DISCREPANCY}}</label>
+                                <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION_DISCREPANCY}}">{{vm.vari[0].CA_DISCREPANCY}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToCaDiscrepancyValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CA_DISCREPANCY, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:19')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].CA_CAUSE}}</label>
+                                <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION_CAUSE}}">{{vm.vari[0].CA_CAUSE}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToCaCauseValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CA_CAUSE, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:20')" ></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 text-right">
-                                <label>{{vm.vari[0].CA_FOLLOWUP}}</label>
+                                <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION_FOLLOWUP}}">{{vm.vari[0].CA_FOLLOWUP}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToCaFollowupValue"
                                 ng-focus="vm.helpModalListener(vm.vari[0].CA_FOLLOWUP, 'Applies_to', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:21')" ></div>
                             </div>

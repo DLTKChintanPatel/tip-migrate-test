@@ -1,4 +1,4 @@
-// LINT_TAG CD5E08D7AC63D18598D005416EC20FD4771D4DC45A53DCF0057677A24E337AAF
+// LINT_TAG E556873F96DA844E8D653CFF0A296B33F31AE581D6B1662A27FFB13DCAA77B9F
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -178,7 +178,7 @@ class TetsInspectionCreateController extends TestInspectController {
             this.updateDataGripdDefectCodeDropDown();
             this.tiBOMRefDesGridConfiguration = this.testInspectService.gettiBOMRefDesGridConfiguration(this);
             this.tiBOMPartRevGridConfiguration = this.testInspectService.gettiBOMPartRevGridConfiguration(this);
-            if (this.$state.previousState.name.includes("app.nonconformance.ncdiscrepancy") ||
+            if (this.$state.previousState.name.includes("app.nonconformance") ||
                 this.$state.previousState.name.includes("app.testinspect.testinspectnccreate")) {
                 this.componentDetails = this.domain.currentTestInspection.componentDetails;
                 this.dataObject = this.domain.currentTestInspection.dataObject;
@@ -756,6 +756,7 @@ class TetsInspectionCreateController extends TestInspectController {
         // this.dataObject.stepOrder = null;
         // this.operation = null;
         this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
+        this.selectDefectCode();
         this.dataObject.startingSerial = null;
         this.dataObject.endingSerial = null;
         this.dataObject.inspPartRevision = null;
@@ -807,6 +808,8 @@ class TetsInspectionCreateController extends TestInspectController {
         let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
         if (tempCode) {
             this.dataObject.defectCodeDesc = tempCode.defLongDesc;
+        } else {
+            this.dataObject.defectCodeDesc = '';
         }
 
         this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";

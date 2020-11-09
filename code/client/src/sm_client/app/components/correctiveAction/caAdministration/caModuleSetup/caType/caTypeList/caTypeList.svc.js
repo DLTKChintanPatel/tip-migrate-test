@@ -1,4 +1,4 @@
-// LINT_TAG F3287743A3562C4B0D5D3B6D2A3EF76297A72EA7FA1EA11338D666C3BDD173C2
+// LINT_TAG 10346CD9DD3E4B9AC4C4095A5C586D26E05441E95D0B8DE5540699C5F2376524
 'use strict';
 
 class CaTypeListService {
@@ -62,6 +62,22 @@ class CaTypeListService {
             "dataField": 'businessUnit',
             "caption":   lang.BUSINESS_UNIT
         }
+        ];
+        return columns;
+    }
+
+    getAdditionalGridColumnsForHistory(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'caTypeExt.discrepancyDesc',
+                "caption":   lang.DISCREPANCY_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caTypeExt.followUpDesc',
+                "caption":   lang.FOLLOW_UP_COMMENTS_HYPHENATED
+            }
         ];
         return columns;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 126AE0856503489D508AF192E84BA8F6D276DCD573FE094A5BCB73499E5462AD
+// LINT_TAG FC17FB28F7582C9E1D940F9C8322F6BEECB26015DB62982B68C9961685F79BF4
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -31,9 +31,9 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         var self = this;
         this.getValue = function() {
             if (this.critRecord.preloadQtyType == "S")
-                this.preloadQtyType = false;
+                this.numberRowsPerPiece = false;
             else
-                this.preloadQtyType = true;
+                this.numberRowsPerPiece = true;
         };
         this.EnableDataCapture = function() {
             alert(this.critRecord.measurementType);
@@ -207,12 +207,13 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 this.loadInstructionMemoText();
             }
             this.updateHeaderInfo( this.critRecord );
+            this.numberRowsPerPiece = this.critRecord.preloadQtyType == "S" ? false : true;
         } else {
             this.defaultcalibrationdomain.deleteDisable = true;
             this.updateHeaderInfo();
         }
         this.manageScreenAccess();
-        this.preloadQtyType = true;
+        this.getValue();
         setTimeout( function () {
             self.dataLoading = false;
         }, 300 );
@@ -264,7 +265,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 this.critRecord.measurementReq == "F";
             }
         }
-        this.defaultPreloadDataCaptureInfo();
+        //this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
 
@@ -334,13 +335,8 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
     }
 
     defaultPreloadDataCaptureInfo () {
-        if ( !this.dataLoading ) {
-            if ( this.critRecord.measurementType == "A" ) {
-                this.critRecord.preloadQtyType = "1";
-            } else if ( this.critRecord.measurementType == "V" ) {
-                this.critRecord.preloadQtyType = "M";
-            }
-        }
+        this.critRecord.preloadQtyType = "1";
+        this.numberRowsPerPiece = true;
     }
 
     requiredToolChanged () {
@@ -463,14 +459,24 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         return property == true ? "T" : "F";
     }
 
+    preloadChanged() {
+        if (this.critRecord.preloadQtyType == "1") {
+            this.numberRowsPerPiece = true;
+            this.critRecord.numberRowsPerPiece = null;
+        } else {
+            this.numberRowsPerPiece = false;
+        }
+        this.dataChanged();
+    }
+
     dataChanged () {
         //if ( !this.dataLoading && !this.isScreenReadOnly ) {
         if ( !this.dataLoading ) {
             this.isDataModified = true;
             this.defaultcalibrationdomain.saveDataDisable = false;
-            this.defaultcalibrationdomain.createNewDisable = true;
-            this.defaultcalibrationdomain.deleteDisable = true;
-            this.updateButtons();
+            // this.defaultcalibrationdomain.createNewDisable = true;
+            // this.defaultcalibrationdomain.deleteDisable = true;
+            // this.updateButtons();
         }
     }
 
