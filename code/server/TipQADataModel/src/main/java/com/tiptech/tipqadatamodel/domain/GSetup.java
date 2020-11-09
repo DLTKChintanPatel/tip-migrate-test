@@ -1,4 +1,4 @@
-// LINT_TAG 348FD3C84D2E4594B85945949CA5A0853747C5C5366959C2549C3865567E4CC8
+// LINT_TAG 560562F254CFA13FB742BE432161B1FB54A38B185BCF35C67CEEFF8EE8617AC0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,9 +7,10 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import java.util.Date;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
+
+import java.util.Date;
 
 @Component(value = "GSetup")
 @Scope("singleton")
@@ -68,6 +69,7 @@ public class GSetup extends DomainBase {
      private String fileStoragePath;
      private String allowFreeFormDataset;
      private String suppressSsoApproval;
+     private String nonProdMegaColor;
 
      //nonDb Field
      private String dbVersionInfo;
@@ -446,7 +448,14 @@ public class GSetup extends DomainBase {
         return "GSetup{" + "GSetupPk=" + GSetupPk + ", gsetupSn=" + gsetupSn + ", menuHeading=" + menuHeading + ", companyId=" + companyId + ", companyName=" + companyName + ", companyAdd1=" + companyAdd1 + ", companyAdd2=" + companyAdd2 + ", companyAdd3=" + companyAdd3 + ", location=" + location + ", revisionDate=" + revisionDate + ", revisedBy=" + revisedBy + ", dbType=" + dbType + ", dbUpdateRev=" + dbUpdateRev + ", serialNum=" + serialNum + ", numUsers=" + numUsers + ", usePasswds=" + usePasswds + ", allwUsrChng=" + allwUsrChng + ", frcPasswordChg=" + frcPasswordChg + ", allwSingleLogin=" + allwSingleLogin + ", maxRecordCount=" + maxRecordCount + ", usePwTimeout=" + usePwTimeout + ", dfltPwValidTime=" + dfltPwValidTime + ", lockLoginCount=" + lockLoginCount + ", denyOverMaxCnt=" + denyOverMaxCnt + ", loginCursorLoc=" + loginCursorLoc + ", adminLoginId=" + adminLoginId + ", restrictAccess=" + restrictAccess + ", restrictAccessId=" + restrictAccessId + ", maxAttachmentSize=" + maxAttachmentSize + ", commentsMtsn=" + commentsMtsn + ", attachmentGrp=" + attachmentGrp + ", passwdMinLength=" + passwdMinLength + ", passwdAllowAlpha=" + passwdAllowAlpha + ", passwdDiffAlias=" + passwdDiffAlias + ", passwdNumToRemember=" + passwdNumToRemember + ", passwdMinAge=" + passwdMinAge + ", passwdInactiveNumDays=" + passwdInactiveNumDays + ", inactiveUserLogout=" + inactiveUserLogout + ", inactiveUserTime=" + inactiveUserTime + ", inactiveUserNotify=" + inactiveUserNotify + ", organizationName=" + organizationName + ", activateExportControl=" + activateExportControl + ", maxLoginComputers=" + maxLoginComputers + ", overrideSsoForTi=" + overrideSsoForTi + ", clientEnabledModules=" + clientEnabledModules + ", enableExternalTransLogging=" + enableExternalTransLogging + ", dbVersionInfo=" + dbVersionInfo + '}';
     }
 
-    
+
+    public String getNonProdMegaColor() {
+        return nonProdMegaColor;
+    }
+
+    public void setNonProdMegaColor(String nonProdMegaColor) {
+        this.nonProdMegaColor = nonProdMegaColor;
+    }
 }
 
 

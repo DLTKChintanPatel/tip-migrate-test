@@ -266,6 +266,11 @@
             <column length="1" name="SUPPRESS_SSO_APPROVAL">
             </column>
         </property>
+        <property name="nonProdMegaColor" type="string">
+            <column length="15" name="NON_PROD_MEGA_COLOR" default="'#330099'">
+                <comment>Color to render mega menu background for non-production instances</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

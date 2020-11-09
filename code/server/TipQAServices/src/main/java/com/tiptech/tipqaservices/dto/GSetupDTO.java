@@ -1,4 +1,4 @@
-// LINT_TAG DCEDF63C1C7A1BEAA6C966A3D7A8F688932486A2C72136C2142DD8A84D747A02
+// LINT_TAG E429D2BFAC5790BC9CCE8764518C32F9922EDF9E9606A777115F8D907EC8DC3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ public class GSetupDTO extends BaseDTO {
     private String storeAttachmentsToFile;
     private String fileStoragePath;
     private String allowFreeFormDataset;
+    private String nonProdMegaColor;
 
     //For updateRelation only
     private String loginId;
@@ -452,19 +453,19 @@ public class GSetupDTO extends BaseDTO {
     }
 
     public boolean isIsClientEnabledModuleUpdating() {
-        return isClientEnabledModuleUpdating;
+        return isClientEnabledModuleUpdating();
     }
 
     public void setIsClientEnabledModuleUpdating(boolean isClientEnabledModuleUpdating) {
-        this.isClientEnabledModuleUpdating = isClientEnabledModuleUpdating;
+        this.setClientEnabledModuleUpdating(isClientEnabledModuleUpdating);
     }
 
     public boolean isIsCommentsUpdating() {
-        return isCommentsUpdating;
+        return isCommentsUpdating();
     }
 
     public void setIsCommentsUpdating(boolean isCommentsUpdating) {
-        this.isCommentsUpdating = isCommentsUpdating;
+        this.setCommentsUpdating(isCommentsUpdating);
     }
 
     public String getDbVersionInfo() {
@@ -505,5 +506,29 @@ public class GSetupDTO extends BaseDTO {
 
     public void setAllowFreeFormDataset(String allowFreeFormDataset) {
         this.allowFreeFormDataset = allowFreeFormDataset;
+    }
+
+    public String getNonProdMegaColor() {
+        return nonProdMegaColor;
+    }
+
+    public void setNonProdMegaColor(String nonProdMegaColor) {
+        this.nonProdMegaColor = nonProdMegaColor;
+    }
+
+    public boolean isClientEnabledModuleUpdating() {
+        return isClientEnabledModuleUpdating;
+    }
+
+    public void setClientEnabledModuleUpdating(boolean clientEnabledModuleUpdating) {
+        isClientEnabledModuleUpdating = clientEnabledModuleUpdating;
+    }
+
+    public boolean isCommentsUpdating() {
+        return isCommentsUpdating;
+    }
+
+    public void setCommentsUpdating(boolean commentsUpdating) {
+        isCommentsUpdating = commentsUpdating;
     }
 }

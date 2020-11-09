@@ -10039,4 +10039,5 @@ DUPLICATE_STOCK_ROOM_CODE = A duplicate Stock Room already exists in the databas
 DUPLICATE_INACTIVE_STOCK_ROOM_CODE = A duplicate inactive Stock Room already exists in the database. Please re-enter.
 DISCREPANCY_COMMENTS = Discrepancy Comments
 APPROVAL_SUCCESSFULLY_APPROVED=Approval Successfully Approved
-APPROVAL_SUCCESSFULLY_REJECTED=Approval Successfully Rejected
+APPROVAL_SUCCESSFULLY_REJECTED=Approval Successfully RejectedCOLOR = Color
+NON_PROD_BACKGROUND_COLOR = Menu Background Color for a Non-Production Environment

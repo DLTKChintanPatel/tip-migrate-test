@@ -1,4 +1,4 @@
-// LINT_TAG AC3B4B5FD78B760E5796066902CDDDD295B08BAC9A88384A4A97A684ED24CF62
+// LINT_TAG FC28CACB3501A01B5C894967D4C9E655EEE3030656FA62CD8AC73D9F0F6EE6BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,9 @@ public class TipQALicense {
     public String siteName;
     public String location;
     public long modSeats;
+
+    @JsonProperty("LicenseType")
+    public String licenseType;
 
     @JsonProperty("PSSeats")
     public long psSeats;
