@@ -1,4 +1,4 @@
-// LINT_TAG 5CABE168950F494181E5603F37FCF3D4530278163445EC5D95560641DED23DC6
+// LINT_TAG 76D3B78D4E70A3BA57ABFA38532C4BED2C6D7878FD0FFD5266AC4D047740DF53
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1242,7 +1242,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "id":                      "fracasIdentifier",
                 "elementType":             "dropdown",
                 "displayLabelID":          "FRACAS_IDENTIFIER",
-                "isVisible":               true,
+                "isVisible":               this.caPwadmin.allowFracasReporting == 'T',
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSourceName":          "caRecord",
@@ -1465,7 +1465,11 @@ class CaIdentificationController extends CorrectiveActionController {
 
     updatefracasIdentifierList() {
         let self = this;
-        this.caRecord.fracasIdentifierList = [ "" ];
+        if (this.caType.validateFracasIdentifier != 'V') {
+            this.caRecord.fracasIdentifierList = [ "" ];
+        } else {
+            this.caRecord.fracasIdentifierList = [];
+        }
 
         if (!super.objectIsEmpty(this.caData) && this.caData.gfracasIdentifierList) {
             this.caData.gfracasIdentifierList.forEach(function (code) {
@@ -2217,7 +2221,7 @@ class CaIdentificationController extends CorrectiveActionController {
         uiElement.isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
-        if (validateValue == 'D') {
+        if (validateValue == 'D' && !(element == "fracasIdentifier" && this.caPwadmin.allowFracasReporting != 'T')) {
             let alreadyHidden = false;
             for (let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
@@ -2276,7 +2280,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate == "P" ? "V" : this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);
             this.setElementState("customerNumber", !this.userData.restrictCustomer ? this.caType.lockCustomerNumber : "T", this.caType.customerNumberValidate, "F");
             this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, 'F', this.caType.editDateSubCustWoReverse);
-            this.setElementState("fracasIdentifier", "F'", this.caType.validateFracasIdentifier, "F", this.caType.editFracasWoReverse);
+            this.setElementState("fracasIdentifier", "F'", this.caPwadmin.allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
             this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
             this.setElementState("mfgPartNumber", "F", this.caType.manPartNumValidate, "F");
             this.setElementState("mslLevel", "T", this.caType.mslLevelIdentifier, "F");

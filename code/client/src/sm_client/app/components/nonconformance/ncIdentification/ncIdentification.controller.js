@@ -1,4 +1,4 @@
-// LINT_TAG A39704128F94335FA69BC0680B38571D7404C04B0D3A0BB7C919CFF7DF7C8D9D
+// LINT_TAG D487CC1DDCB421DBB8FCB61FA06EB50D1CA2F70F0CD5E78BBDA9BD64F87C287F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2299,7 +2299,7 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessNcType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
-        if (validateValue == 'D') {
+        if (validateValue == 'D' && !(element == "fracasIdentifier" && this.ncPwAdmin.allowFracasReporting != 'T')) {
             let alreadyHidden = false;
             for (let i = 0; i < this.NCDrawerView.length; i++) {
                 let hiddenElement = this.NCDrawerView[i];
@@ -2343,7 +2343,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editCustomerWoReverse, statusList));
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditiableOnWaWclCls(this.ncType.editDateDueWoReverse, statusList));
         this.setElementState("dmDocRev", "T", "O", "F");
-        this.setElementState("fracasIdentifier", "F", this.ncType.validateFracasIdentifier, "F");
+        this.setElementState("fracasIdentifier", "F", this.ncPwAdmin.allowFracasReporting == 'T' ? this.ncType.validateFracasIdentifier : "D", !this.isFromNcUIConfig ? "T" : "F");
         this.setElementState("manufacturer", this.ncType.lockMfgFld, this.ncType.mfgValidate, "F");
         this.setElementState("mfgPartNumber", "F", this.ncType.manPartNumValidate, "F");
         this.setElementState("mslLevel", "T", this.ncType.mslLevelValidate, "F");
@@ -3671,7 +3671,7 @@ class NcIdentificationController extends NonconformanceController {
             "id":                      "fracasIdentifier",
             "elementType":             "dropdown",
             "displayLabelID":          "FRACAS_IDENTIFIER",
-            "isVisible":               true,
+            "isVisible":               this.ncPwAdmin.allowFracasReporting == 'T',
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
@@ -4026,7 +4026,11 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.docPriorityList = [ "", "1", "2", "3", "4", "5", "6", "7", "8", "9" ];
 
         let self = this;
-        this.ncRecord.fracasIdentifierList = [ "" ];
+        if (this.ncType.validateFracasIdentifier != 'V') {
+            this.ncRecord.fracasIdentifierList = [ "" ];
+        } else {
+            this.ncRecord.fracasIdentifierList = [];
+        }
 
         this.ncRecord.partCriticalityList = [ {
             "id":   '',
