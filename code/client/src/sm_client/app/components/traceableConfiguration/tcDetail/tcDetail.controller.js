@@ -191,11 +191,15 @@ class TcDetailController extends TraceableConfigurationController {
 
         this.nextId = 0;
         this.massDataEntry = this.$state.current.name.includes("traceconfigmassdataentry");
-        this.getTcLowerLevelList().then(() => {
-            this.initAttachmentBars();
+         
+        let promise1 = this.getSnSetUp();
+        let promise2 = this.getSnPwadmin();
+        let promise3 = this.getTcLowerLevelList();
+        Promise.all([promise1, promise2, promise3]).then(() => {
+           
             this.applyMenuItemAccess();
-            this.getSnSetUp();
-            this.getSnPwadmin();
+            this.initAttachmentBars();
+            
             this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
             //this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
 
@@ -777,15 +781,16 @@ class TcDetailController extends TraceableConfigurationController {
     initAttachmentBars () {
         this.upperLevelTextArea = {
             "id":            "upperLevelTextArea",
-            "isReadOnly":    false,
+            "isReadOnly":    this.isUpperCommentReadOnly(),
             "dataSource":    this,
             "bindValue":     "upperLevelComments",
             "ngChangeEvent": "updateUpperLevelCommentsText"
         };
+        
 
         this.lowerLevelTextArea = {
             "id":            "lowerLevelTextArea",
-            "isReadOnly":    false,
+            "isReadOnly":    this.isLowerCommentReadOnly(),
             "dataSource":    this,
             "bindValue":     "lowerLevelComments",
             "ngChangeEvent": "updateLowerLevelCommentsText"
@@ -1601,6 +1606,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     loadUpperLevelCommentAttachments ( upperLevelData ) {
         this.upperLevelAttachSettings.isViewOnly = !upperLevelData || (this.domain.externalDomain == null && this.domain.accessType != 'E');
+        this.upperLevelTextArea.isReadOnly = this.isUpperCommentReadOnly();
         if ( upperLevelData ) {
             this.upperLevelAttachSettings.attachmentGrp = upperLevelData.attachmentGrp;
             let upperLevelTextReqDto = {
@@ -1938,7 +1944,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     getSnSetUp () {
-        this.tcDetailService.getSnSetup().then( data =>{
+        return this.tcDetailService.getSnSetup().then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#warningMessageTcDetail" ).modal( 'show' );
