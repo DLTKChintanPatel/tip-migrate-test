@@ -29,7 +29,7 @@ Begin
     select @cnt = count(1) from ac_menu_web where menu_id = 127;
     if @cnt < 1
     BEGIN
-        INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES(127, 'IP', 29, 121, 'F', 'frmIpSkipLot', '&Skip Lot');
+        INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES(127, 'IP', 29, 121, 'F', 'frmIpSkipLot', 'Skip Lot');
     End;
 	
 	-- ----------------------------------------------------------------------
