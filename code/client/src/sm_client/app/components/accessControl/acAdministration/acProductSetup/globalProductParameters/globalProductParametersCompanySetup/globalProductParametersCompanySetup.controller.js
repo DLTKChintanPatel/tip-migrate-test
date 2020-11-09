@@ -1,4 +1,4 @@
-// LINT_TAG 8D7D43902D67437F8BC47F7EED40FACF5C86D5127376165DF59848DDE6318F04
+// LINT_TAG FFEBB62B3DC3D102C233545C99F06A341CB77447B28B5E865612D568A8B575C1
 'use strict';
 //import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -98,6 +98,12 @@ class globalProductParametersCompanySetupController extends globalProductParamet
         };
 
         return gridConfig;
+    }
+
+    colorIsChanged() {
+        this.domain.recordIsEdited();
+        // let root = document.querySelector(':root');
+        // root.style.setProperty('--mega-color', this.domain.currentSelectedRecord.backgroundColor);
     }
 }
 

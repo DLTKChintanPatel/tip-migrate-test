@@ -1,4 +1,4 @@
-// LINT_TAG 90C220608044F1CA9F08C723D7D33DF321EBDD88B1E3423D69E866D6A475C0F5
+// LINT_TAG D86CDEF1FCD4F7F0BC03F44CD0DCB02023B82D1B3E422B575B4998618BA00331
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -256,6 +256,11 @@ class AppController extends ComponentController {
                 self.isSPCEnabled = self.isModuleEnabled('SPC');
                 self.isTCMEnabled = self.isModuleEnabled('TCM');
                 self.isTMEnabled = self.isModuleEnabled('TM');
+
+                let li = this.userData.licenseInfo;
+                if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
+                    this.setMegaColor(this.userData.setupObj.nonProdMegaColor);
+                }
 
                 // console.log("self.vari.length ==> " + self.vari.length);
                 // console.log("self.vari.toString ==> " + self.vari[0].toString());

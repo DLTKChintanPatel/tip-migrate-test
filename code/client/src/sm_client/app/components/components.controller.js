@@ -1,4 +1,4 @@
-// LINT_TAG 2E7C886E6D9AE6AC03E7120655309A5C8D2DA585B87DA8F5876016E914083A2A
+// LINT_TAG 4024F5FDF38F60BBE6102ABFFAAC1231B798C3CA845313F39F5622F4C4BBD9C8
 /**
  * Base controller class
  */
@@ -223,6 +223,11 @@ class ComponentController {
             { "status": this.vari[0].CLS, "code": "CLS", "index": "3" },
             { "status": this.vari[0].REL_AND_WIP, "code": "Both", "index": "4" }
         ];
+    }
+
+    setMegaColor(color) {
+        let root = document.querySelector(':root');
+        root.style.setProperty('--mega-color', color);
     }
 
     changes(data) {
