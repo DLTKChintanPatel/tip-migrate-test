@@ -30,7 +30,7 @@ BEGIN
 
           BEGIN
             Execute Immediate 
-            'ALTER TABLE G_SETUP ADD NON_PROD_MEGA_COLOR NVARCHAR(15) DEFAULT ''#364150''';
+            'ALTER TABLE G_SETUP ADD NON_PROD_MEGA_COLOR VARCHAR2(15 char) DEFAULT ''#364150''';
           EXCEPTION
             WHEN column_exists THEN
               NULL;
