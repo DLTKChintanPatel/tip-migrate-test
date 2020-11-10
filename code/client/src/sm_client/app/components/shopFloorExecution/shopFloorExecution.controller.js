@@ -1,4 +1,4 @@
-// LINT_TAG BF067B038B34C675754A121C06DFB7B914FE507B347D931F13EAF429A121B296
+// LINT_TAG 31FC22710AFD233B43EFA1C5D68BED420E799E71865589A05DB322C8DC3D91
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10533,7 +10533,7 @@ class ShopFloorExecutionController extends ComponentController {
                         if (currentRow.tcmOverConsumptionValid === 'M') {
                             var warningMessage = this.vari[0].THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ;
                             warningMessage = warningMessage.replace('%1%', currentRow.totalRequiredQuantity);
-                            warningMessage = warningMessage.replace('%2%', this.transactMaterialPartQuantity );
+                            warningMessage = warningMessage.replace('%2%', this.transactMaterialPartQuantity + totalIssuedQuantity );
                             this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.sendTransactionEmailNotification = true;
