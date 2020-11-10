@@ -192,6 +192,7 @@ class IpInspectIdentController extends IpInspectController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateIpType(scope) {
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.iptypeparamsdomain.selectedListRow.pnValidate = self.lookUpUIElementById.partNumber.validationType;
         self.iptypeparamsdomain.selectedListRow.editPn = self.lookUpUIElementById.partNumber.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.commCodeValidate = self.lookUpUIElementById.commRefNum.validationType;
@@ -1877,9 +1878,31 @@ class IpInspectIdentController extends IpInspectController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+
+        if (this.name == "ipInspectIdent") {
+            elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+            //copy original value forcanFlowOver
+            elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
+        }
+
+        if (this.isFromAmUIConfig) {
+            if (this.name == "ipInspectIdent") {
+                elementToView.canFlowOver = elementToView.canFlowOver;
+            }
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateAmType(this);
+            };
+        }
+
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }
+
+        if (this.name == "ipInspectIdent") {
+            elementToView.isFlowOverIconVisible = true;
+        }
+
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);

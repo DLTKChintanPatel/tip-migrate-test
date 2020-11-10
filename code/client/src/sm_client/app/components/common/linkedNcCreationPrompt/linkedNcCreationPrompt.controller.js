@@ -333,7 +333,8 @@ class LinkedNcCreationPromptController {
                         "gtCommRefNum":         this.parentRecord[this.propertyMap.gtCommRefNum] ? this.parentRecord[this.propertyMap.gtCommRefNum] : '',
                     },
                     "serialMaster": this.isSerialized || this.lotControlled  ? this.generateSerialList() : [],
-                    "customElementsData": this.customElementsData
+                    "customElementsData": this.customElementsData,
+                    "hasFlowOverData": true
                 };
 
                 if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {

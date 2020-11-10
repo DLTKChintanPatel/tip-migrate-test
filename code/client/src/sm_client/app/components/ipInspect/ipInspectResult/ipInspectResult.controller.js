@@ -421,6 +421,11 @@ class IpInspectResultController extends IpInspectController {
     }
 
     loadUILayout () {
+        if (this.iptypeparamsdomain && this.isFromIpUiConfig) {
+            this.myType =  this.iptypeparamsdomain.selectedListRow ? this.iptypeparamsdomain.selectedListRow : null;
+        } else {
+            this.myType = this.domain.getIsStateFromIpUIConfig() ? this.domain.ipType : this.domain.inspectDetails ? this.domain.inspectDetails.ipTypeObj : null;
+        }
         this.defaultUiFields();
         this.formatDate();
         this.assignViewDataSources( this.traceableRecord );
