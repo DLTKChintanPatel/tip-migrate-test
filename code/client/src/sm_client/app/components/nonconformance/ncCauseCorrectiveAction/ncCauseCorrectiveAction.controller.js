@@ -252,6 +252,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ncLetter",
+                "helpdoc_key": "2175"
             },
             {
                 "id":             "letterHighest",
@@ -262,6 +263,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
+                "helpdoc_key": "2034"
             },
             {
                 "id":                      "loginId",
@@ -273,7 +275,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "dataSourceName":          "ncLineItem",
                 "bindValue":               "loginid",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRevisedBy"
+                "drilldownClickEventName": "drilldownRevisedBy",
+                "helpdoc_key": "2810"
             },
             {
                 "id":             "ndate",
@@ -284,6 +287,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
+                "helpdoc_key": "1673"
             },
             {
                 "id":                      "caCode",
@@ -298,7 +302,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "codePropertyName":        "causeCode",
                 "descriptionPropertyName": "causeLongDesc",
                 "ngChangeEventName":       "caCodeModified",
-                "drawRedBorder":           false
+                "drawRedBorder":           false,
+                "helpdoc_key": "1393"
             },
             {
                 "id":                      "corrCode",
@@ -313,7 +318,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "codePropertyName":        "correctCode",
                 "descriptionPropertyName": "correctLongDesc",
                 "ngChangeEventName":       "corrCodeModified",
-                "drawRedBorder":           false
+                "drawRedBorder":           false,
+                "helpdoc_key": "1502"
             },
             {
                 "id":                      "subtierSupplier",
@@ -330,7 +336,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "3065"
             },
             {
                 "id":                      "causeDescription",

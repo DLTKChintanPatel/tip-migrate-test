@@ -316,6 +316,7 @@ class ncClosureController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "letterAndLine",
+                "helpdoc_key": "2175"
             },
             {
                 "id":             "letterHighest",
@@ -326,6 +327,7 @@ class ncClosureController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "highestLine",
+                "helpdoc_key": "2034"
             },
             {
                 "id":                      "loginId",
@@ -337,7 +339,8 @@ class ncClosureController extends NonconformanceController {
                 "dataSourceName":          "ncLineItem",
                 "bindValue":               "loginid",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRevisedBy"
+                "drilldownClickEventName": "drilldownRevisedBy",
+                "helpdoc_key": "2810"
             },
             {
                 "id":             "ndate",
@@ -348,6 +351,7 @@ class ncClosureController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
+                "helpdoc_key": "1673"
             },
             {
                 "id":             "lineQty",
@@ -358,7 +362,8 @@ class ncClosureController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "lineQty",
-                "drawRedBorder":  false
+                "drawRedBorder":  false,
+                "helpdoc_key": "2653"
             },
             {
                 "id":                "physicalQty",
@@ -371,6 +376,7 @@ class ncClosureController extends NonconformanceController {
                 "bindValue":         "physicalQty",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "2483"
             }
         ];
 
@@ -388,7 +394,8 @@ class ncClosureController extends NonconformanceController {
                 "attachmentSaveEventName": "saveClsCommentsAttachments",
                 "ngChangeEventName":       "updateClsCommentsText",
                 "drawRedBorder":           false,
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "1448"
             },
         ];
     }

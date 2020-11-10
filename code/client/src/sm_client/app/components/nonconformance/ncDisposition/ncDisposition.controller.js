@@ -756,6 +756,7 @@ class ncDispositionController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "letterAndLine",
+                "helpdoc_key": "2175"
             },
             {
                 "id":             "letterHighest",
@@ -766,6 +767,7 @@ class ncDispositionController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "highestLine",
+                "helpdoc_key": "2034"
             },
             {
                 "id":                      "loginId",
@@ -777,7 +779,8 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":          "ncLineItem",
                 "bindValue":               "loginid",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownRevisedBy"
+                "drilldownClickEventName": "drilldownRevisedBy",
+                "helpdoc_key": "2810"
             },
             {
                 "id":             "ndate",
@@ -788,6 +791,7 @@ class ncDispositionController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
+                "helpdoc_key": "1673"
             },
             {
                 "id":                "lineQty",
@@ -800,6 +804,7 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":         "lineQty",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
+                "helpdoc_key": "2653"
             },
             {
                 "id":                      "costOfQuality",
@@ -819,7 +824,8 @@ class ncDispositionController extends NonconformanceController {
                 "isValidationIconVisible": false,
                 "numMaxValue":             "99999999",
                 "numMinValue":             "0",
-                "maxlength":               8
+                "maxlength":               8,
+                "helpdoc_key": "1506"
             },
             {
                 "id":                      "subtierSupplier",
@@ -836,7 +842,8 @@ class ncDispositionController extends NonconformanceController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "3065"
             },
             {
                 "id":                      "disposition",
@@ -851,7 +858,8 @@ class ncDispositionController extends NonconformanceController {
                 "codePropertyName":        "disCode",
                 "descriptionPropertyName": "disLongDesc",
                 "ngChangeEventName":       "dispCodeModified",
-                "drawRedBorder":           false
+                "drawRedBorder":           false,
+                "helpdoc_key": "1813"
             },
             {
                 "id":                      "causeCode",
@@ -866,7 +874,8 @@ class ncDispositionController extends NonconformanceController {
                 "codePropertyName":        "causeCode",
                 "descriptionPropertyName": "causeLongDesc",
                 "ngChangeEventName":       "dataModified",
-                "drawRedBorder":           false
+                "drawRedBorder":           false,
+                "helpdoc_key": "1393"
             },
             {
                 "id":                "detailTaskPlanReq",
@@ -878,6 +887,7 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "ngChangeEventName": "enableDisableTaskPlanButton",
                 "bindValue":         "detailTaskPlanReq",
+                "helpdoc_key": "1777"
             }
 
         ];
@@ -899,7 +909,8 @@ class ncDispositionController extends NonconformanceController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "helpdoc_key": "2442"
             },
             {
                 "id":                "dispPnSn",
@@ -911,7 +922,8 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":         "dispPnSn",
                 "ngChangeEventName": "dataModified",
                 "ngEnterEventName":  "handleNcLineItemSerialNumberBarcode",
-                "isLockIconVisible": true
+                "isLockIconVisible": true,
+                "helpdoc_key": "2883"
             },
             {
                 "id":                    "referenceDesignator",
@@ -923,7 +935,8 @@ class ncDispositionController extends NonconformanceController {
                 "cssClass":              'uppercase',
                 "bindValue":             "referenceDesignator",
                 "ngChangeEventName":     "dataModified",
-                "isRequiredIconVisible": true
+                "isRequiredIconVisible": true,
+                "helpdoc_key": "2719"
             },
         ];
 
@@ -941,7 +954,8 @@ class ncDispositionController extends NonconformanceController {
                 "attachmentSaveEventName": "saveDispositionAttachments",
                 "ngChangeEventName":       "updateDispositionText",
                 "drawRedBorder":           false,
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "2113"
             },
             {
                 "id":                      "ncInvestigation",
@@ -956,7 +970,8 @@ class ncDispositionController extends NonconformanceController {
                 "attachmentSaveEventName": "saveInvestigationAttachments",
                 "ngChangeEventName":       "updateInvestigationText",
                 "drawRedBorder":           false,
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "helpdoc_key": "2127"
             },
         ];
 
@@ -969,7 +984,8 @@ class ncDispositionController extends NonconformanceController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem.childNc",
-                "bindValue":      "ncStatus"
+                "bindValue":      "ncStatus",
+                "helpdoc_key": "2319"
             },
             {
                 "id":             "ncWhoResp",
@@ -979,7 +995,8 @@ class ncDispositionController extends NonconformanceController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem.childNc",
-                "bindValue":      "ncWhoResp"
+                "bindValue":      "ncWhoResp",
+                "helpdoc_key": "1248"
             },
             {
                 "id":                    "childNcsn",
@@ -990,7 +1007,8 @@ class ncDispositionController extends NonconformanceController {
                 "isRequired":            false,
                 "dataSourceName":        "ncLineItem",
                 "bindValue":             "childDocNcsn",
-                "externalLinkEventName": "navigateToChildNc"
+                "externalLinkEventName": "navigateToChildNc",
+                "helpdoc_key": "2309" 
             },
             {
                 "id":             "splitToNcnumber",
@@ -1000,7 +1018,8 @@ class ncDispositionController extends NonconformanceController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem",
-                "bindValue":      "splitToNcnumber"
+                "bindValue":      "splitToNcnumber",
+               
             },
         ];
     }
