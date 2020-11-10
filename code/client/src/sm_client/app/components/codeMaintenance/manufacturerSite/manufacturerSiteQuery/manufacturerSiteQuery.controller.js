@@ -1,4 +1,4 @@
-// LINT_TAG 4E86B1E92FC4BBF92A41458C6FDF4102B35D045A03E58515C73D1E5EDDC2A6D1
+// LINT_TAG F678574D06C68BB8759BF1414A5367EA79625F7AC980DC1D2C336B523DD99DAA
 'use strict';
 import $log from 'hlog';
 import ManufacturerSiteController from '../manufacturerSite.controller';
@@ -21,6 +21,7 @@ class ManufacturerSiteQueryController extends ManufacturerSiteController {
     clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {};
+        this.domain.active = true;
     }
 
     queryData() {
