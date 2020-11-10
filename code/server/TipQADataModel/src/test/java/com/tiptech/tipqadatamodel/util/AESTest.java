@@ -17,7 +17,7 @@ public class AESTest {
 
     public static void main(String[] args) throws Exception  {
         String originalString = "The quick brown fox jumps over the lazy dog. \uD83D\uDC7B \uD83D\uDC7B";
-        String secret = "TipTechWeb2020";
+        String secret = "René Über"; //"TipTechWeb2020";
         String cipherText = "U2FsdGVkX1+tsmZvCEFa/iGeSA0K7gvgs9KXeZKwbCDNCs2zPo+BXjvKYLrJutMK+hxTwl/hyaQLOaD7LLIRo2I5fyeRMPnroo6k8N9uwKk=";
 
         byte[] cipherData = Base64.getDecoder().decode(cipherText);
