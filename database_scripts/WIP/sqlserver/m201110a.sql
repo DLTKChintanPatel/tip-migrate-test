@@ -1,17 +1,17 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
-    mods by: tab
-       date: 09/14/2020
+    mods by: Chintan
+       date: 11/10/2020
    versions: 10.0.0.15
-      issue: TWJ-1049
-       desc: Added a WORK_ORDER_NOTE_MTSN field to the STG_WORK_ORDER table
+      issue: TWJ-985
+       desc: Added IS_LOCKED and CAN_FLOW_OVER field to the G_UI_RECORDS_TO_ELEMENTS table
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm201001a'
+select @filename = 'm201110a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
 if @res = 1
