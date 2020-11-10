@@ -232,7 +232,7 @@ class LinkedNcCreationPromptController {
                     "elementId":    this.customDataDivArray,
                     "chsn":         this.parentRecord.chsn,
                     "screenName":   this.screenNameforCustomData,
-                    "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : ""
+                    "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
                 };
                 return this.dataService.getSavedCustomElementDataForCh(params).then(data => {
                     let message = data.data.message;
@@ -245,7 +245,43 @@ class LinkedNcCreationPromptController {
                         }
                     }
                 });
-            } else {
+            } else if (this.moduleName == "RI" && this.parentRecord.risn) {
+                let params = {
+                    "elementId":    this.customDataDivArray,
+                    "risn":         this.parentRecord.risn,
+                    "screenName":   this.screenNameforCustomData,
+                    "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
+                };
+                return this.dataService.getSavedCustomElementDataForRi(params).then(data => {
+                    let message = data.data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMessLinedNcCreate').modal('show');
+                    } else {
+                        if (data.data.customElementsData) {
+                            this.customElementsData = data.data.customElementsData;
+                        }
+                    }
+                });
+            } else if (this.moduleName == "DM" && this.parentRecord.dmsn) {
+                let params = {
+                    "elementId":    this.customDataDivArray,
+                    "dmsn":         this.parentRecord.dmsn,
+                    "screenName":   this.screenNameforCustomData,
+                    "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
+                };
+                return this.dataService.getSavedCustomElementDataForDM(params).then(data => {
+                    let message = data.data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMessLinedNcCreate').modal('show');
+                    } else {
+                        if (data.data.customElementsData) {
+                            this.customElementsData = data.data.customElementsData;
+                        }
+                    }
+                });
+            }else {
                 deferred.resolve([]);
                 return deferred.promise;
             }

@@ -2333,6 +2333,16 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, "F", "F");
                 this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F", "F");
             }
+             //enable disable custom data elements based on isLocked param
+            if (this.lookUpUIElementById) {
+                for (var key in this.lookUpUIElementById) {
+                    if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                        if (this.lookUpUIElementById[key].isLocked == true) {
+                            this.lookUpUIElementById[key].isReadOnly = true;
+                        }
+                    }
+                }
+            }
         }
     }
 
