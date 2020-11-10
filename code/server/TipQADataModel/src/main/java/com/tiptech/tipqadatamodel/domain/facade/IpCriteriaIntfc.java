@@ -1,4 +1,4 @@
-// LINT_TAG D964D90426B5A0086DA69993831472D25DCDE6ABC779915A939755B59FC23FB3
+// LINT_TAG D036791D36EE02F1F9C526BFE80D49CDF77BC297B32E52D6B54A8903BE945A72
 package com.tiptech.tipqadatamodel.domain.facade;
 
 public interface IpCriteriaIntfc extends CriteriaIntfc{   
@@ -46,5 +46,9 @@ public interface IpCriteriaIntfc extends CriteriaIntfc{
     public String getConfigurationReportable();
 
     public void setConfigurationReportable(String configurationReportable);
+
+    public String getMachineDataTestName();
+
+    public void setMachineDataTestName(String machineDataTestName);
 }
 
