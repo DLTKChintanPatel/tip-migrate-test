@@ -23,6 +23,8 @@ public final class TipUtils {
     final static Logger logger = LogManager.getLogger(TipUtils.class);
     
     public final static String CHILKAT_UNLOCKBUNDLE_CODE = "TIPTCH.CB1012021_baAEKULg7R5i";
+
+    public final static String DECLIC_PRIVATE_KEY = "TipTechWeb2020";
     
     public static void loadDependentLibs(String absoluteContextPath) {
         boolean isOSUnixBased = true;
