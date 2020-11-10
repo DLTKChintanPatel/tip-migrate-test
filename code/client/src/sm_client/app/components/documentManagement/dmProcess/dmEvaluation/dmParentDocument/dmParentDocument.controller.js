@@ -1395,6 +1395,11 @@ class DmParentDocumentController extends dmEvaluationController {
             "serialList":        [],
             "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
             "isSerialized":      false,
+            "moduleFk":          ((this.domain.dmData.dmType) ? this.domain.dmData.dmType.dmTypePk : 0),
+            "moduleRev":         ((this.domain.dmData.revision ) ? this.domain.dmData.dmType.revision : 1),
+            "moduleName":        "DM",
+            "moduleSn":          this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.dmsn : "",
+            "screenNameforCustomData":        "dmParentDocument"
         };
         this.domain.findFormLoaded.tiplinkednccreationprompt = true;
         this.timeout(() => {
@@ -1856,6 +1861,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
     updateDMType(scope) {
         let self = scope;
+        self.updateCustomElementValidations(self);
         //self.dmType.partNumber = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
         if (self.lookUpUIElementById[19]) {
             self.dmtypedomain.dmType.contractValidate = self.lookUpUIElementById[19].validationType;
