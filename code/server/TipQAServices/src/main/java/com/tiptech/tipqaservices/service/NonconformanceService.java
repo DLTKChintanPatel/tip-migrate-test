@@ -184,6 +184,7 @@ import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.NcHoldOrReleaseRequestDTO;
 import com.tiptech.tipqaservices.dto.NcKeyDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcKeyDataGetResponseDTO;
@@ -723,6 +724,7 @@ public class NonconformanceService {
             updateIpForNewNc(ncResponse, aRequest);
         }
 
+        this.saveFlowOverCustomElementData(aRequest.getCustomElementsData(), ncResponse.getNcTypeObject(), ncResponse.getNcsn(), ncResponse.getBusinessUnit(), ncResponse.getWhoModified());
         return ncResponse;
     }
 
@@ -2521,6 +2523,10 @@ public class NonconformanceService {
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
                     createNcFromAnyModule(req,ncRecord);
 
+                    if(req.isHasFlowOverData()) {
+                        this.saveFlowOverCustomElementData(req.getCustomElementsData(), ncType, ncRecord.getNcsn(), ncRecord.getBusinessUnit(), ncRecord.getWhoModified());
+                    }
+
                     //Save childNcsn in ncLine/ncLineD items on creation of child NC
                     if(req.isCreateFromDiscrepancy()){
                         Ncline ncLine = nonconformanceDAO.getNcline(req.getParentNcsn(), req.getParentNcLetter(), req.getBusinessUnit());
@@ -2661,6 +2667,31 @@ public class NonconformanceService {
         }
 
         return req;
+    }
+
+    private void saveFlowOverCustomElementData(List<NcCustomElementDataDTO> customElementData, NcTypeExtDTO ncType, long ncsn, String businessUnit, String whoModified) throws Exception {
+        // save custom elements
+        CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+        customElementRequest.setModuleFk(ncType.getNcTypePk());
+        customElementRequest.setModuleRev(ncType.getTypeRev());
+        customElementRequest.setModuleName("NC");
+        customElementRequest.setModuleSn(ncsn);
+        customElementRequest.setScreenName("ncIdentification");
+        customElementRequest.setBusinessUnit(businessUnit);
+
+        CustomElementGetResponseDTO customElementsForNcIdentification = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
+        List<NcCustomElementDataDTO> saveCustomElementsData = new ArrayList<>();
+
+        if (customElementData != null && !customElementData.isEmpty() && customElementsForNcIdentification.getElements() != null && !customElementsForNcIdentification.getElements().isEmpty()) {
+            for (int i = 0; i < customElementData.size(); i++) {
+                for (int j = 0; j < customElementsForNcIdentification.getElements().size(); j++) {
+                    if (customElementData.get(i).getElementId() == customElementsForNcIdentification.getElements().get(j).getElementId()) {
+                        saveCustomElementsData.add(customElementData.get(i));
+                    }
+                }
+            }
+            customDataCaptureService.saveNcCustomElementData(saveCustomElementsData, whoModified, ncsn, null, 0, "ncIdentification", businessUnit);
+        }
     }
 
     private BigDecimal getNcrQtyForNonserialNC(Nonconform ncRecord, String operationCode, int stepOrder, int stepOrderSub, BigDecimal qtyNcr) {

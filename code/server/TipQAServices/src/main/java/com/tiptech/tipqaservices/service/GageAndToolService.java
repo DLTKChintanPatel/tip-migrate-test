@@ -1847,6 +1847,7 @@ public class GageAndToolService {
                 gtMaster.setGtStatusCode("IE");
                 gtMaster.setStatusCodeDate(currentDbDate);
                 gtMaster.setDueDate(null);
+                gtMaster.setWhoModified("system");
                 gtMaster.setDateModified(currentDbDate);
                 gtMaster.setWhoModified(request.getEmployee());
                 gtMaster.setLocationCode(null); 

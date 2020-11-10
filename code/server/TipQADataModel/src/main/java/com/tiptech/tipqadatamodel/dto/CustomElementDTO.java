@@ -23,6 +23,8 @@ public class CustomElementDTO extends BaseDTO{
     private String attributes;
     private String mruCapable;
     private String isRequired;
+    private String isLocked;
+    private String canFlowOver;
     private String screenName;
     private String groupName; 
     private String whoModified;
@@ -289,6 +291,22 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
+    }
+
+    public String getIsLocked() {
+        return isLocked;
+    }
+
+    public void setIsLocked(String isLocked) {
+        this.isLocked = isLocked;
+    }
+
+    public String getCanFlowOver() {
+        return canFlowOver;
+    }
+
+    public void setCanFlowOver(String canFlowOver) {
+        this.canFlowOver = canFlowOver;
     }
 
     public String getAppliesToAPQ() {
