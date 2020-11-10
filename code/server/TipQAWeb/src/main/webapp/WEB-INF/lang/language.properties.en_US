@@ -10041,3 +10041,4 @@ DISCREPANCY_COMMENTS = Discrepancy Comments
 APPROVAL_SUCCESSFULLY_APPROVED=Approval Successfully Approved
 APPROVAL_SUCCESSFULLY_REJECTED=Approval Successfully RejectedCOLOR = Color
 NON_PROD_BACKGROUND_COLOR = Menu Background Color for a Non-Production Environment
+ARE_YOU_SURE_YOU_WANT_TO_REACTIVATE_THIS_ASSET_FAMILY = Are you sure you want to reactivate this Asset Family?
