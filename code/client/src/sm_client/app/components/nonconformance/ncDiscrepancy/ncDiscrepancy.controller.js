@@ -1,4 +1,4 @@
-// LINT_TAG 398EC9704F274AA184926B83F4CF4D3012D8AC8E7187B12557199A6DD1C0FDEF
+// LINT_TAG E80B99330DDC34A7E087AB57CB1D9BCE077C903712F82820DA91F65979C551EB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3002,9 +3002,6 @@ class ncDiscrepancyController extends NonconformanceController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncDiscrepancyService.getTraceGridColumns( this.vari[0] );
         gridConfig.height = 400;
-        gridConfig.scrolling = {
-            "mode": 'infinte'
-        };
         gridConfig.selection = {
             "mode": 'multiple'
         };
@@ -3030,9 +3027,6 @@ class ncDiscrepancyController extends NonconformanceController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncDiscrepancyService.getAssignGridColumns( this.vari[0] );
         gridConfig.height = 400;
-        gridConfig.scrolling = {
-            "mode": 'infinte'
-        };
         gridConfig.selection = {
             "mode": 'multiple'
         };
