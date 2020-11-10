@@ -247,6 +247,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             self.setTypeCodes();
             return;
         }
+        self.updateCustomElementValidations(self);
         self.riParametersDomain.recordIsEdited = true;
         self.domain.riSetup.lockSiteCode = self.domain.lookUpUIElementById.siteCode.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockPoFld = self.domain.lookUpUIElementById.poNumber.isLocked ? 'T' : 'F';
@@ -366,7 +367,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
                 angular.element('#warningMessRiIdent').modal('show');
             }
-            this.initializeUILayout();
+            // this.initializeUILayout();
         });
         //     }
         // });

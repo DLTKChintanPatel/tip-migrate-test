@@ -180,6 +180,21 @@ class ReceivingInspectionController extends ComponentController {
         }
     }
 
+    updateCustomElementValidations(self) {
+        if (self.domain.lookUpUIElementById) {
+            for (var key in self.domain.lookUpUIElementById) {
+                if (self.domain.lookUpUIElementById[key].isCustomElement) {
+                    if ( self.name == "receivingInspectionIdentification") {
+                        if (self.domain.lookUpUIElementById[key].orignalCanFlowOver != self.domain.lookUpUIElementById[key].canFlowOver) {
+                            self.domain.lookUpUIElementById[key].orignalCanFlowOver = self.domain.lookUpUIElementById[key].canFlowOver;
+                            self.isCustomElementUpdated = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     /**Call this function for each custom element */
     prepareElementToDisplay(elementToView) {
         elementToView.id = elementToView.elementId;
@@ -189,9 +204,32 @@ class ReceivingInspectionController extends ComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+
+        if (this.name == "receivingInspectionIdentification") {
+            elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+            //copy original value forcanFlowOver
+            elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
+        }
+
+        if (this.isFromRiUIConfig) {
+            if (this.name == "receivingInspectionIdentification") {
+                elementToView.canFlowOver = elementToView.canFlowOver;
+            }
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateRiSetup(this);
+            };
+        }
+
+
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }
+
+        if (this.name == "receivingInspectionIdentification") {
+            elementToView.isFlowOverIconVisible = true;
+        }
+
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
@@ -499,6 +537,7 @@ class ReceivingInspectionController extends ComponentController {
                 let spec = {};
                 spec.elementId = this.domain.lookUpUIElementById[element].elementId;
                 spec.isRequired = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
+                spec.canFlowOver = this.domain.lookUpUIElementById[element].canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }

@@ -1458,7 +1458,12 @@ class RIResultController extends ReceivingInspectionController {
             "lotControlled":               this.isLotControlled(mrbSerials),
             "selectLinesNotSerialNumbers": true,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
-            "transactionList":             this.getSelectedMrbSerials()
+            "transactionList":             this.getSelectedMrbSerials(),
+            "moduleFk":          this.domain.riSetup.riSetupPk,
+            "moduleRev":         this.domain.riSetup.risetupSn,
+            "moduleName":        "RI",
+            "moduleSn":          this.domain.riSetup.risetupSn,
+            "screenNameforCustomData":        "receivingInspectionIdentification"
         };
         this.findFormLoaded.tiplinkednccreationprompt = true;
         this.timeout(() => {
