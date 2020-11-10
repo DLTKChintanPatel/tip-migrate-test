@@ -10043,3 +10043,4 @@ APPROVAL_SUCCESSFULLY_REJECTED=Approval Successfully RejectedCOLOR = Color
 NON_PROD_BACKGROUND_COLOR = Menu Background Color for a Non-Production Environment
 ARE_YOU_SURE_YOU_WANT_TO_REACTIVATE_THIS_ASSET_FAMILY = Are you sure you want to reactivate this Asset Family?
 INCLUDE_IP_SPECIFIC_CRITERIA_IN_SFE_WORK_INSTRUCTION=Include IP Specific Criteria in the SFE Work Instruction Menu
+ROUTE_ASSOCIATED_WITH_ITEM_MASTER_NOT_FOUND = The Route Code associated to the Item Master (%1%) was not found in the Routing Table.
