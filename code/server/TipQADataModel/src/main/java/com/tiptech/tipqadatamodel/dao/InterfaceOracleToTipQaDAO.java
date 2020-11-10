@@ -1,4 +1,4 @@
-// LINT_TAG 4C5D001264464D629E9A3AF7006955BAEAD97742A2DE04BD41CD8CF55E333810
+// LINT_TAG F849E57A85FADEA9A96149A650041264414B5C40F92DDEAA30B513A319202014
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,9 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.TipqaHostSerialNumberDTO;
+import com.tiptech.tipqadatamodel.dto.TipqaInternalRcvrTransactDTO;
+import com.tiptech.tipqadatamodel.dto.TipqaRcvrTransactDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -5009,7 +5012,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return viewColumns.toString();
     }
 
-    private List<Object []> getHostSerialNumbers(Session session, String viewName, boolean isSalesOrder,
+    private List<Object []> getHostSerialQueryResult(Session session, String viewName, boolean isSalesOrder,
                                               String hostOrderNumber, String hostOrganization, List<String> orgIds) {
         String serialNumberViewColums = getSerialNumberViewColums(viewName);
         StringBuilder sql = new StringBuilder(1024);
@@ -5059,55 +5062,34 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
             session = sessionFactoryORA.openSession();
 
-            List<Object[]> hostSerialNumbers = getHostSerialNumbers(session, viewName, isSalesOrder, receiver.getHostOrderNumber(),
-                    receiver.getHostOrganization(), orgIds);
+            List<TipqaHostSerialNumberDTO>hostSerialNumbers = getHostSerialNumbers(session, viewName, isSalesOrder, receiver, orgIds);
 
             if (!isNull(agentOptions.activateRISerials) && agentOptions.activateRISerials) {
-                for (Object[] queryResult : hostSerialNumbers) {
+                for (TipqaHostSerialNumberDTO hostSerialInfo : hostSerialNumbers) {
                     StgSerialNum serialNum = new StgSerialNum();
-                    String serialNumber = null;
-                    String lotNum = null;
-                    String hostOrderNumber = null;
-                    Date  hostlastImportDate =null;
-                    hostOrderNumber = queryResult[3].toString();
-                    if(isSalesOrder) {
-                        serialNumber = (String) queryResult[7];
-                        lotNum = (String) queryResult[6];
-
-                        hostlastImportDate = (Date) queryResult[4];
-                    } else{
-                        serialNumber = (String) queryResult[5];
-                        lotNum = (String) queryResult[4];
-
-                        hostlastImportDate = (Date) queryResult[0];
-                    }
-
                     serialNum.setReceiverNum(receiver.getReceiverNum());
-                    serialNum.setSerialNumber(serialNumber);
+                    serialNum.setSerialNumber(hostSerialInfo.getSerialNumber());
                     serialNum.setQuantity(BigDecimal.ONE);
                     if ("T".equals(receiver.getInspRequired())) {
                        serialNum.setAction("O");
                     } else{
                         serialNum.setAction("A");
                     }
-                    if (isNull(lotNum)) {
-                        serialNum.setLotCode(receiver.getLotNumber());
-                    } else {
-                        serialNum.setLotCode(lotNum);
-                    }
-                    serialNum.setHostOrderNumber(hostOrderNumber);
-                    serialNum.setHostLastImportDate(hostlastImportDate);
+                    serialNum.setLotCode(hostSerialInfo.getLotNum());
+                    serialNum.setHostOrderNumber(hostSerialInfo.getHostOrderNumber());
+                    serialNum.setHostLastImportDate(hostSerialInfo.getHostlastImportDate());
                     serialNum.setHostOrganization(receiver.getHostOrganization());
                     serialNum.setHostMrpType(receiver.getHostMrpType());
                     serialNum.setrStatus("A");
                     serialNum.setTransType("A");
                     serialNum.setBusinessUnit(agentInfo.getBusinessUnit());
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Serial Number Record: Receiver Number: " + serialNum.getReceiverNum() + "; Serial Number: " + serialNumber , logs);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Serial Number Record: Receiver Number: " + serialNum.getReceiverNum() + "; Serial Number: " + hostSerialInfo.getSerialNumber() , logs);
                     stgSerialNumDAO.saveSerialNum(serialNum, true, logId, agentInfo, logs);
                 }
             }
-            if( (!isNull(agentOptions.activateRISerials) && !agentOptions.activateRISerials )
-                    || hostSerialNumbers.size() == 0 && !isNull(receiver.getLotNumber()) ) {
+            if(((!isNull(agentOptions.activateRISerials) && !agentOptions.activateRISerials ) || hostSerialNumbers.size() == 0)
+                    && !StringHelper.isNullorEmpty(receiver.getLotNumber())) {
                 StgSerialNum serialNum = new StgSerialNum();
                 serialNum.setReceiverNum(receiver.getReceiverNum());
                 serialNum.setQuantity(receiver.getLotQty());
@@ -5136,6 +5118,32 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Serial Number", logs);
         return;
+    }
+
+    private List<TipqaHostSerialNumberDTO> getHostSerialNumbers(Session session, String viewName, boolean isSalesOrder,
+                                                                StgReceiver receiver, List<String> orgIds) {
+        List<TipqaHostSerialNumberDTO> hostSerialNumberDTOS = new ArrayList<>();
+        List<Object []> hostSerialQueryResult = getHostSerialQueryResult(session, viewName, isSalesOrder, receiver.getHostOrderNumber(),
+                receiver.getHostOrganization(), orgIds);
+
+        for (Object[] queryResult : hostSerialQueryResult) {
+            TipqaHostSerialNumberDTO hostSerialInfo = null;
+            if(isSalesOrder) {
+                hostSerialInfo = new TipqaInternalRcvrTransactDTO(queryResult);
+            } else{
+                hostSerialInfo = new TipqaRcvrTransactDTO(queryResult);
+            }
+
+            hostSerialInfo.setHostOrderNumber(queryResult[3].toString());
+            if (isNull(hostSerialInfo.getLotNum())) {
+                hostSerialInfo.setLotNum(receiver.getLotNumber());
+            }
+
+            if(hostSerialInfo.isValidTransactInfo()){
+                hostSerialNumberDTOS.add(hostSerialInfo);
+            }
+        }
+        return hostSerialNumberDTOS;
     }
 
     private void processSubAgentPoDistribution(StgReceiver receiver,AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
