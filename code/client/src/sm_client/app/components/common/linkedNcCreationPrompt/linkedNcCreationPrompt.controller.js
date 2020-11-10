@@ -232,7 +232,7 @@ class LinkedNcCreationPromptController {
                     "elementId":    this.customDataDivArray,
                     "chsn":         this.parentRecord.chsn,
                     "screenName":   this.screenNameforCustomData,
-                    "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : ""
+                    "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
                 };
                 return this.dataService.getSavedCustomElementDataForCh(params).then(data => {
                     let message = data.data.message;
@@ -250,7 +250,7 @@ class LinkedNcCreationPromptController {
                     "elementId":    this.customDataDivArray,
                     "risn":         this.parentRecord.risn,
                     "screenName":   this.screenNameforCustomData,
-                    "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : ""
+                    "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
                 };
                 return this.dataService.getSavedCustomElementDataForRi(params).then(data => {
                     let message = data.data.message;
@@ -266,9 +266,9 @@ class LinkedNcCreationPromptController {
             } else if (this.moduleName == "DM" && this.parentRecord.dmsn) {
                 let params = {
                     "elementId":    this.customDataDivArray,
-                    "risn":         this.parentRecord.dmsn,
+                    "dmsn":         this.parentRecord.dmsn,
                     "screenName":   this.screenNameforCustomData,
-                    "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : ""
+                    "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
                 };
                 return this.dataService.getSavedCustomElementDataForDM(params).then(data => {
                     let message = data.data.message;
