@@ -1,4 +1,4 @@
-// LINT_TAG AADCC2BC7582E084FE71A6B666F3709618DCD9F2322072F34F7521125C60AE33
+// LINT_TAG FF9A1250A7FE559E48C7EA6E819B8ED52E6495BCFCC95B36581502ECDB4BF9
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -34,6 +34,10 @@ class WorkInstructionController extends ComponentController {
             this.domain.workInstructions = {};
             this.domain.workInstructions.header = {};
             this.clearSpecificInstructionDomain();
+        }
+
+        if (this.objectIsEmpty(this.domain.ipSetup) || !this.$state.previousState.name.includes('workinstruction')) {
+            this.getIpSetup();
         }
 
         this.activate();
@@ -887,6 +891,23 @@ class WorkInstructionController extends ComponentController {
                     }
                 } );
         }
+    }
+
+    getIpSetup() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getIpSetup( params )
+            .then( data => {
+                $log.info( 'Get Ip Setup: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.ipSetup = data.data.ipSetup;
+                }
+            } );
     }
 }
 

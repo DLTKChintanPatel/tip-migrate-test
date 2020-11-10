@@ -75,7 +75,7 @@
                         {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
                     </a>
                 </li>
-                <li id="workInstructionIpSpecificCriteria" role="presentation" ui-sref-active="active" style="max-width:18em">
+                <li id="workInstructionIpSpecificCriteria" role="presentation" ui-sref-active="active" style="max-width:18em" ng-if="vm.domain.ipSetup.inclIpSpecCritInSfe == 'T'">
                     <a id="sfe_workinstruction_ipspecificcriteria" ng-attr-title="{{vm.vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist({ accessType: vm.domain.accessType })"
                         aria-controls="tab_disposition"                                                                                                         
                         role="tab">
