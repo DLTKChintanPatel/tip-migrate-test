@@ -1,4 +1,4 @@
-// LINT_TAG DEA46F34E6D042EDF79CE682B439F190E8C3C621249B0DC092AFBB4CAA5CE2A
+// LINT_TAG D00ACC669A810BB08B5B76CC532D6323A6FBFD6788757EAC77DAB41E9861A40B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSkipLot;
@@ -51,17 +51,13 @@ public class IpSkipLotDAO extends BaseDAO{
         if (!isNull(request.getOverrideDays()) && request.getOverrideDays() > 0L) {
             conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "overrideDays", request.getOverrideDays()));
         }
-        if (!isNull(request.getLastSkipDateFrom())) {
-            conditions.add(new BaseDAO.QueryCondition(ConditionType.GE, "lastSkipDate", request.getLastSkipDateFrom()));
+        if (!isNull(request.getLastSkipDate())) {
+            conditions.add(new BaseDAO.QueryCondition(ConditionType.GE, "lastSkipDate", request.getLastSkipDate()));
+            conditions.add(new BaseDAO.QueryCondition(ConditionType.LT, "lastSkipDate", dateUtils.addDay(request.getLastSkipDate(), 1)));
         }
-        if (!isNull(request.getLastSkipDateTo())) {
-            conditions.add(new BaseDAO.QueryCondition(ConditionType.LT, "lastSkipDate", dateUtils.addDay(request.getLastSkipDateTo(), 1)));
-        }
-        if (!isNull(request.getLastInspectionFrom())) {
-            conditions.add(new BaseDAO.QueryCondition(ConditionType.GE, "lastInspection", request.getLastInspectionFrom()));
-        }
-        if (!isNull(request.getLastInspectionTo())) {
-            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.LT, "lastInspection", dateUtils.addDay(request.getLastInspectionTo(), 1)));
+        if (!isNull(request.getLastInspection())) {
+            conditions.add(new BaseDAO.QueryCondition(ConditionType.GE, "lastInspection", request.getLastInspection()));
+            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.LT, "lastInspection", dateUtils.addDay(request.getLastInspection(), 1)));
         }
         return queryList(IpSkipLot.class, conditions);
     }
