@@ -715,6 +715,7 @@ public class NonconformanceService {
             updateIpForNewNc(ncResponse, aRequest);
         }
 
+        this.saveFlowOverCustomElementData(aRequest.getCustomElementsData(), ncResponse.getNcTypeObject(), ncResponse.getNcsn(), ncResponse.getBusinessUnit(), ncResponse.getWhoModified());
         return ncResponse;
     }
 
@@ -2495,7 +2496,7 @@ public class NonconformanceService {
                     createNcFromAnyModule(req,ncRecord);
 
                     if(req.isHasFlowOverData()) {
-                        this.saveFlowOverCustomElementData(req, ncType, ncRecord);
+                        this.saveFlowOverCustomElementData(req.getCustomElementsData(), ncType, ncRecord.getNcsn(), ncRecord.getBusinessUnit(), ncRecord.getWhoModified());
                     }
 
                     //Save childNcsn in ncLine/ncLineD items on creation of child NC
@@ -2640,28 +2641,28 @@ public class NonconformanceService {
         return req;
     }
 
-    private void saveFlowOverCustomElementData(NcCreateAndUpdateRequestDTO req, NcTypeExtDTO ncType, Nonconform ncRecord) throws Exception {
+    private void saveFlowOverCustomElementData(List<NcCustomElementDataDTO> customElementData, NcTypeExtDTO ncType, long ncsn, String businessUnit, String whoModified) throws Exception {
         // save custom elements
         CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
         customElementRequest.setModuleFk(ncType.getNcTypePk());
         customElementRequest.setModuleRev(ncType.getTypeRev());
         customElementRequest.setModuleName("NC");
-        customElementRequest.setModuleSn(ncRecord.getNcsn());
+        customElementRequest.setModuleSn(ncsn);
         customElementRequest.setScreenName("ncIdentification");
-        customElementRequest.setBusinessUnit(ncRecord.getBusinessUnit());
+        customElementRequest.setBusinessUnit(businessUnit);
 
         CustomElementGetResponseDTO customElementsForNcIdentification = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
         List<NcCustomElementDataDTO> saveCustomElementsData = new ArrayList<>();
 
-        if (req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty() && customElementsForNcIdentification.getElements() != null && !customElementsForNcIdentification.getElements().isEmpty()) {
-            for (int i = 0; i < req.getCustomElementsData().size(); i++) {
+        if (customElementData != null && !customElementData.isEmpty() && customElementsForNcIdentification.getElements() != null && !customElementsForNcIdentification.getElements().isEmpty()) {
+            for (int i = 0; i < customElementData.size(); i++) {
                 for (int j = 0; j < customElementsForNcIdentification.getElements().size(); j++) {
-                    if (req.getCustomElementsData().get(i).getElementId() == customElementsForNcIdentification.getElements().get(j).getElementId()) {
-                        saveCustomElementsData.add(req.getCustomElementsData().get(i));
+                    if (customElementData.get(i).getElementId() == customElementsForNcIdentification.getElements().get(j).getElementId()) {
+                        saveCustomElementsData.add(customElementData.get(i));
                     }
                 }
             }
-            customDataCaptureService.saveNcCustomElementData(saveCustomElementsData, ncRecord.getWhoModified(), ncRecord.getNcsn(), null, 0, "ncIdentification", ncRecord.getBusinessUnit());
+            customDataCaptureService.saveNcCustomElementData(saveCustomElementsData, whoModified, ncsn, null, 0, "ncIdentification", businessUnit);
         }
     }
 
