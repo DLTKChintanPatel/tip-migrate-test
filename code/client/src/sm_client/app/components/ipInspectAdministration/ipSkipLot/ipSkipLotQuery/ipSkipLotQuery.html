@@ -74,36 +74,14 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_LAST_SKIPPED}}">{{vm.vari[0].DATE_LAST_SKIPPED}}</legend>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.domain.queryData.lastSkipDateFrom">
-                                        </div>
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.domain.queryData.lastSkipDateTo">
-                                        </div>
-                                    </div>
-                                </fieldset>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LAST_SKIPPED}}">{{vm.vari[0].DATE_LAST_SKIPPED}}</label>
+                                <input type="date" class="form-control" ng-model="vm.domain.queryData.lastSkipDate">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_LAST_INSPECTED}}">{{vm.vari[0].DATE_LAST_INSPECTED}}</legend>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.domain.queryData.lastInspectionFrom">
-                                        </div>
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.domain.queryData.lastInspectionTo">
-                                        </div>
-                                    </div>
-                                </fieldset>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LAST_INSPECTED}}">{{vm.vari[0].DATE_LAST_INSPECTED}}</label>
+                                <input type="date" class="form-control" ng-model="vm.domain.queryData.lastInspection">
                             </div>
                         </div>
                     </fieldset>
