@@ -1,4 +1,4 @@
-// LINT_TAG E1F7BF0C369431E324A6FEC166E2DF813B2396EAE53441BAD6D19190C4546C93
+// LINT_TAG 130C7FC0B0C01BAFCC6A13159B07550DD8AA6471ECFDFA1BDAC7AE4B4AA59BBB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -71,6 +71,7 @@ public class IpSetup  extends DomainBase {
      private Long ipGoodDays1916;
      private String enableIpCriteriaImport;
      private String autoExpCritInstr;
+     private String inclIpSpecCritInSfe;
      
      //NonDbFields
      private String isActive;
@@ -554,7 +555,15 @@ public class IpSetup  extends DomainBase {
 
     public void setEnableIpCriteriaImport(String enableIpCriteriaImport) {
         this.enableIpCriteriaImport = enableIpCriteriaImport;
-    }  
+    }
+
+    public String getInclIpSpecCritInSfe() {
+        return inclIpSpecCritInSfe;
+    }
+
+    public void setInclIpSpecCritInSfe(String inclIpSpecCritInSfe) {
+        this.inclIpSpecCritInSfe = inclIpSpecCritInSfe;
+    }
 }
 
 

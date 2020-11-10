@@ -1,4 +1,4 @@
-// LINT_TAG 96884EEDC7411F2CABF1A3727FEF296DC49DBBC63288D75447CBAEB12AEA9B2A
+// LINT_TAG F1509FA92CDC4E41121212730B0852EF8CFF2F247F070940C7F36E755DB6EA36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -56,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
@@ -251,6 +253,8 @@ public class WorkOrderService {
     @Autowired
     private SessionFactory sessionFactory;
 
+    @Autowired
+    private GRouteCodeDAO routeCodeDAO;
 //    @Autowired
 //    private ShopFloorDAO shopFloorDAO;
 
@@ -553,7 +557,11 @@ public class WorkOrderService {
             }
             //check Part number's Route code and  Routing Template Used or Work Order Template
             else if (!isNull(gItemMaster) && !isNullorEmpty(gItemMaster.getRouteCodeSn())) {
-                if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWoRoutingTemplate())) {
+                RoutingListDTO routeCode = getSingleRouteCodeForWoOpRelation(gItemMaster);
+                if(isNull(routeCode)) {
+                    response.setMessage("ROUTE_ASSOCIATED_WITH_ITEM_MASTER_NOT_FOUND");
+                    response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
+                } else if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWoRoutingTemplate())) {
                     response.setMessage("WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE");
                     response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
                 } else {
@@ -1858,4 +1866,19 @@ public class WorkOrderService {
         response.setOpSteps(resList);
         return response;
     }
+
+    public RoutingListDTO getSingleRouteCodeForWoOpRelation(GItemMaster gItemMaster) {
+        if(isNullorEmpty(gItemMaster.getRouteCodeSn()) || isNull(gItemMaster.getRouteNumber())) {
+            return null;
+        }
+        RoutingListRequestDTO routeListDTO = new RoutingListRequestDTO();
+        routeListDTO.setRouteCode(gItemMaster.getRouteCodeSn());
+        routeListDTO.setRoutingNumber(gItemMaster.getRouteNumber());
+        routeListDTO.setBusinessUnit(gItemMaster.getBusinessUnit());
+        routeListDTO.setrStatus("A");
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList( gItemMaster.getBusinessUnit());
+        List<RoutingListDTO> gRoutingList = routeCodeDAO.getRouteCodeQuery(routeListDTO, businessUnitList);
+        return gRoutingList.isEmpty() ?  null : gRoutingList.get(0);
+    }
+
 }

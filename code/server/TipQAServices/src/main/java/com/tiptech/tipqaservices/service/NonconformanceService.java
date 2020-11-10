@@ -1,4 +1,4 @@
-// LINT_TAG B04908A0542D687D2D9B3850B506270B706ED7531A0B16FC2FA5AE4645076ED4
+// LINT_TAG F419C87D82857902B35B1A501C419C6C76C7F8B6F916023995A1AA9F6FF7319A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1723,6 +1723,12 @@ public class NonconformanceService {
         resultPair = validationService.validateLoginidBum(aNonconformance.getOwner(), aNonconformance.getBusinessUnit(), validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("owner", validation.getText());
+        }
+
+        validation = ValidationType.fromString(aType.getValidateFracasIdentifier());
+        resultPair = validationService.validateFracasIdentifier(aNonconformance.getFracasIdentifier(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("fracasIdentifier", validation.getText());
         }
 
         String tempMessage = "";

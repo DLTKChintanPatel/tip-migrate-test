@@ -1,4 +1,4 @@
-// LINT_TAG 280ED281F249BDDB32586EE2D12ED9492BAFB680A05DF78106FE9A7574484C49
+// LINT_TAG E2CFB3E8623407355E1A48A63251A360E109554FF48264246F5E15D835A10CF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -92,6 +92,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String validateAlphanumVal;
     private String alphaNumericTarget;
     private String configurationReportable;
+    private String machineDataTestName;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -694,6 +695,14 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setConfigurationReportable(String configurationReportable) {
         this.configurationReportable = configurationReportable;
+    }
+
+    public String getMachineDataTestName() {
+        return machineDataTestName;
+    }
+
+    public void setMachineDataTestName(String machineDataTestName) {
+        this.machineDataTestName = machineDataTestName;
     }
 
     @Override

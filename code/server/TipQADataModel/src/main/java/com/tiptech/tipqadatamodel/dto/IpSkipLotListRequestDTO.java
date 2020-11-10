@@ -1,4 +1,4 @@
-// LINT_TAG 21C2BC68B17A8D935F7A59D3D03EC9AFAB14CC12FF118496A0E4FB959457FD0B
+// LINT_TAG 196307168D4D575E9113C468DA13A788ABDC544B77463CA9EAF985F19C8C9C46
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -20,16 +20,10 @@ public class IpSkipLotListRequestDTO extends BaseRequestDTO {
     private Long overrideDays;
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
-    private Date lastSkipDateFrom;
+    private Date lastSkipDate;
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
-    private Date lastSkipDateTo;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
-    private Date lastInspectionFrom;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
-    private Date lastInspectionTo;
+    private Date lastInspection;
 
     public String getPartNumber() {
         return partNumber;
@@ -103,35 +97,19 @@ public class IpSkipLotListRequestDTO extends BaseRequestDTO {
         this.overrideDays = overrideDays;
     }
 
-    public Date getLastSkipDateFrom() {
-        return lastSkipDateFrom;
+    public Date getLastSkipDate() {
+        return lastSkipDate;
     }
 
-    public void setLastSkipDateFrom(Date lastSkipDateFrom) {
-        this.lastSkipDateFrom = lastSkipDateFrom;
+    public void setLastSkipDate(Date lastSkipDate) {
+        this.lastSkipDate = lastSkipDate;
     }
 
-    public Date getLastSkipDateTo() {
-        return lastSkipDateTo;
+    public Date getLastInspection() {
+        return lastInspection;
     }
 
-    public void setLastSkipDateTo(Date lastSkipDateTo) {
-        this.lastSkipDateTo = lastSkipDateTo;
-    }
-
-    public Date getLastInspectionFrom() {
-        return lastInspectionFrom;
-    }
-
-    public void setLastInspectionFrom(Date lastInspectionFrom) {
-        this.lastInspectionFrom = lastInspectionFrom;
-    }
-
-    public Date getLastInspectionTo() {
-        return lastInspectionTo;
-    }
-
-    public void setLastInspectionTo(Date lastInspectionTo) {
-        this.lastInspectionTo = lastInspectionTo;
+    public void setLastInspection(Date lastInspection) {
+        this.lastInspection = lastInspection;
     }
 }

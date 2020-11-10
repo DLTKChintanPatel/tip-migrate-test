@@ -1,4 +1,4 @@
-// LINT_TAG 45A4899D019F98769B5AB49B7AFFD24D5CD3E543B1FBB3E1326A4EB24E37A245
+// LINT_TAG CF64F18AC22D4575AA59D7047046FBBDF36C516BFE2FBC060D7D0799E66D2639
 package com.tiptech.tipqaservices.service;
 
 
@@ -100,6 +100,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Service(value = "ComplaintHandlingReportService")
@@ -1165,7 +1166,7 @@ public class ComplaintHandlingReportService {
                 ProcessRepSectDTO sect1 = dto.getSectContent1();
 
                 // Cause Comments
-                sect1.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(cca.getCauseDescription()));
+                sect1.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(getCauseCorrectiveActionCommentForChProcessReport(cca)));
 
                 if (!isNull(cca.getAttachGrpCause()) && (cca.getAttachGrpCause() > 0)) {
                     List<String> list = reportService.getAttachmentList(attachMgr,
@@ -1404,6 +1405,20 @@ public class ComplaintHandlingReportService {
                 new JREmptyDataSource());
 
         return jasperPrint;
+    }
+
+    private String getCauseCorrectiveActionCommentForChProcessReport(ChCca causeCorrectiveActionData) {
+        StringBuilder causeCorrectiveActionComment =  new StringBuilder(1024);
+        if(!isNullorEmpty(causeCorrectiveActionData.getCauseDescription())) {
+            causeCorrectiveActionComment.append("<b>Cause Description :</b> "+ causeCorrectiveActionData.getCauseDescription() + "<br>");
+        }
+        if(!isNullorEmpty(causeCorrectiveActionData.getCorrectiveActionDescription())) {
+            causeCorrectiveActionComment.append("<b>Corrective Action Description :</b> "+ causeCorrectiveActionData.getCorrectiveActionDescription()+ "<br>");
+        }
+        if(!isNullorEmpty(causeCorrectiveActionData.getPreventiveActionDescription())) {
+            causeCorrectiveActionComment.append("<b>Preventive Action Description :</b> "+ causeCorrectiveActionData.getPreventiveActionDescription()+ "<br>");
+        }
+        return causeCorrectiveActionComment.toString();
     }
 
     private ReportResponseDTO fillChProcessListReport(String compiledReportFilePath, ChProcessReportRequestDTO req) throws Exception {

@@ -8620,7 +8620,6 @@ THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN = 
 THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES = The Remaining Room Minutes is less than the Room Life Warning Minutes.
 THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN = The Remaining Room Minutes %1% is less than the Room Life Warning Minutes %2%. Do you wish to continue?
 THE_REQUESTING_EMPLOYEE_IS_NOT_A_VALID_LOGIN_ID_DO_YOU_WISH_TO_CONTINUE=The Requesting Employee is not a valid Login ID. Do you wish to Continue?
-THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ = The Required Quantity for this item is %1%, and you are transacting %2%. Do you wish to continue?
 THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST = The Routing Associated to this Manufacturing Plan has been applied to the following released work orders %1%
 THE_ROW_CANNOT_BE_DELETED=The row cannot be deleted.
 THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS = The Selected Asset Family already exists
@@ -10041,3 +10040,7 @@ DISCREPANCY_COMMENTS = Discrepancy Comments
 APPROVAL_SUCCESSFULLY_APPROVED=Approval Successfully Approved
 APPROVAL_SUCCESSFULLY_REJECTED=Approval Successfully RejectedCOLOR = Color
 NON_PROD_BACKGROUND_COLOR = Menu Background Color for a Non-Production Environment
+ARE_YOU_SURE_YOU_WANT_TO_REACTIVATE_THIS_ASSET_FAMILY = Are you sure you want to reactivate this Asset Family?
+INCLUDE_IP_SPECIFIC_CRITERIA_IN_SFE_WORK_INSTRUCTION=Include IP Specific Criteria in the SFE Work Instruction Menu
+ROUTE_ASSOCIATED_WITH_ITEM_MASTER_NOT_FOUND = The Route Code associated to the Item Master (%1%) was not found in the Routing Table.
+THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ=The Required Quantity for this item is %1%, and you are transacting an overconsumption total of %2%. Do you wish to continue?

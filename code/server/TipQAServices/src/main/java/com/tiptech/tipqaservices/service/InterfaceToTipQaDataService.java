@@ -1,4 +1,4 @@
-// LINT_TAG ADF13CF09254EB7FE21AB085B737D3428CEA1A73C2B616A48E1846B6C87D6CC6
+// LINT_TAG 914ED5BBBBB81978AD16587A516BB591C937392C87D4E61299D971393AF530FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -262,7 +262,6 @@ import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
-import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
@@ -2991,7 +2990,7 @@ public class InterfaceToTipQaDataService {
             makeLogForWoRoutingRelation(agentInfo, logId, logs, msg);
             return;
         }
-        RoutingListDTO routeCode = getSingleRouteCodeForWoOpRelation(gItemMaster);
+        RoutingListDTO routeCode = workOrderService.getSingleRouteCodeForWoOpRelation(gItemMaster);
         if (routeCode == null) {
             //Routing  not found in db
             String msg = "Route Code (" + gItemMaster.getRouteCodeSn() +
@@ -3016,22 +3015,6 @@ public class InterfaceToTipQaDataService {
         gWorkOrder.setTemplateRouteRevUsed(routeCode.getRouteRev());
         gWorkOrder.setTemplateRouteNumberUsed(routeCode.getRouteNumber());
         workOrderService.AddWoOpStepRelation(gWorkOrder, false, EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-    }
-
-    private RoutingListDTO getSingleRouteCodeForWoOpRelation(GItemMaster gItemMaster) {
-        if(isNullorEmpty(gItemMaster.getRouteCodeSn())) {
-            return null;
-        }
-        RoutingListRequestDTO routeListDTO = new RoutingListRequestDTO();
-        routeListDTO.setRouteCode(gItemMaster.getRouteCodeSn());
-        routeListDTO.setRoutingNumber(gItemMaster.getRouteNumber());
-        routeListDTO.setBusinessUnit(gItemMaster.getBusinessUnit());
-        routeListDTO.setrStatus("A");
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList( gItemMaster.getBusinessUnit());
-        List<RoutingListDTO> gRoutingList = routeCodeDAO.getRouteCodeQuery(routeListDTO, businessUnitList);
-        RoutingListDTO routeCode = gRoutingList.get(0);
-
-        return routeCode;
     }
 
     private void populateGWorkOrderOperationStepsDefaultValues(
@@ -4708,7 +4691,7 @@ public class InterfaceToTipQaDataService {
                                 vendorSites.setBypassFaiManufacturing("F");
                                 vendorSites.setBypassFaiRepair("F");
                             } else {
-                                String[] defaultProperties = {"setSubtierType"};
+                                String[] defaultProperties = {"setSubtierType", "RStatus"};
                                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                                         Arrays.stream(defaultProperties)).toArray(String[]::new);
                             }
@@ -5436,7 +5419,8 @@ public class InterfaceToTipQaDataService {
                                 ROUTE_DESC, MRP_ROUTE_REV, ALTERNATE
                             are changed
                         */
-                        if (newRecord || checkIfRoutingInfoChanged(stgRouting, gRouting)) {
+                        if (newRecord || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) ||
+                                checkIfRoutingInfoChanged(stgRouting, gRouting)) {
                             propertiesToSkip = getNullPropertyNames(stgRouting);
                             if (newRecord) {
                                 gRouting.setPlanApprovalStatus("APPROVED");
