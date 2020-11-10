@@ -367,6 +367,56 @@ public class LicenseService {
                         isAccessAllowed = true;
                     }
                     break;
+
+                case "ViewOnlyLicense" :
+                    if(licenseInfo.hasViewOnlyLicense()){
+                        isAccessAllowed = true;
+                    }
+                    break;
+
+            case "ViewOnlySeats" :
+                if(licenseInfo.hasViewOnlyLicense()){
+                    isAccessAllowed = true;
+                }
+                break;
+
+
+
+            case "CustomerLicense" :
+                    if(licenseInfo.hasCustomerLicense()){
+                        isAccessAllowed = true;
+                    }
+                    break;
+
+                case "CustomerSeats" :
+                    if(licenseInfo.hasCustomerLicense()){
+                        isAccessAllowed = true;
+                    }
+                break;
+
+                case "SupplierLicense" :
+                if(licenseInfo.hasSupplierLicense()){
+                    isAccessAllowed = true;
+                     }
+                      break;
+
+               case "SupplierSeats" :
+                 if(licenseInfo.hasSupplierSeatsLicense()){
+                    isAccessAllowed = true;
+                 }
+                break;
+
+                case "RSK" :
+                if(licenseInfo.hasRSKLicense()){
+                    isAccessAllowed = true;
+                }
+                     break;
+
+                case "PSR" :
+                if(licenseInfo.hasPSRLicense()){
+                    isAccessAllowed = true;
+                }
+                break;
                 default :
                     isAccessAllowed = false;
                     break;

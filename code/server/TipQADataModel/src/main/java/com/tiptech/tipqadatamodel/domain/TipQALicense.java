@@ -17,6 +17,7 @@ import java.util.Date;
 //The name of this subclass is important to mathup with incoming json
 public class TipQALicense {
 
+
     public String version;
 
     //@JsonFormat(shape=JsonFormat.Shape.STRING, pattern="yyyy-MM-dd HH:mm a z")
@@ -25,6 +26,8 @@ public class TipQALicense {
     public String instanceID;
     public String siteName;
     public String location;
+    public boolean RSK;
+    public boolean PSR;
     public long modSeats;
 
     @JsonProperty("LicenseType")
@@ -134,6 +137,25 @@ public class TipQALicense {
     
     @JsonProperty("SFSSeats")
     public long sFSSeats;
+
+    @JsonProperty("FME")
+    public boolean fme;
+
+    @JsonProperty("RSK")
+    public boolean rsk;
+
+    @JsonProperty("PSR")
+    public boolean psr;
+
+    @JsonProperty("ViewOnlyLicense")
+    public boolean viewonlylicense;
+
+    @JsonProperty("CustomerLicense")
+    public boolean customerlicense;
+
+    @JsonProperty("SupplierLicense")
+    public boolean supplierlicense;
+    
     //Additional 7.7 properties and constructor:
     @JsonIgnore
     public String licenseString1;
@@ -149,7 +171,15 @@ public class TipQALicense {
 
     @JsonIgnore
     public String licenseString5;
-    
+    @JsonIgnore
+    public int CustomerSeats;
+
+    @JsonIgnore
+    public int SupplierSetas;
+    @JsonIgnore
+    public int ViewOnlySeats;
+
+
     public TipQALicense() {
     }
 

@@ -12,6 +12,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,6 +31,7 @@ public class GSetupDAO extends BaseDAO {
     
     public GSetup getGSetup(Session session) {
         Criteria cr = session.createCriteria(GSetup.class)
+                .add(Restrictions.eq("menuHeading", "TIP"))
         .addOrder(Order.desc("gsetupSn"))
         .setMaxResults(1);
         
