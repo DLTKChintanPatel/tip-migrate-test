@@ -1,4 +1,4 @@
-// LINT_TAG D86CDEF1FCD4F7F0BC03F44CD0DCB02023B82D1B3E422B575B4998618BA00331
+// LINT_TAG 102E20B876CB4F0DB39137AEEF7B545E6CCB796A0A1A2E7C880690A81D9736D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1430,7 +1430,7 @@ class AppController extends ComponentController {
 
     openOperationFind() {
         let findFormParams = {};
-        findFormParams.appliesTo = [ 'APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC' ];
+        findFormParams.appliesTo = [ 'APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC', 'APPLIES_TO_TC' ];
         angular.element('#OperationFind').modal('show');
         this.timeout(() => {
             openOperationFindForm(this, findFormParams);
