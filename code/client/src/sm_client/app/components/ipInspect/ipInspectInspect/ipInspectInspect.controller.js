@@ -1,4 +1,4 @@
-// LINT_TAG 9FE6B8B57FAF2802D069DFB57B4D466E9979DB1784E9BDE2922ABCAE57BA2A44
+// LINT_TAG 3589AC2FCD9A99CCF9A7280A133FD46E692BB3F8CD97C8D087F5FE5ABC7FFD0A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3059,9 +3059,12 @@ class IpInspectInspectController extends IpInspectController {
             if (rows && rows.length > 0) {
                 let params = {
                     "deviceId":      this.currentCritCodeDeviceId,
-                    "testName":      rows[0].critCode,
+                    "testName":      rows[0].machineDataTestName,
                     "orderNumber":   this.domain.ipSelectRow.workOrder,
-                    "operationCode": rows[0].critCode
+                    "operationCode": this.domain.ipSelectRow.operationCode,
+                    "stepOrder":     this.domain.ipSelectRow.stepOrder,
+                    "stepOrderSub":  this.domain.ipSelectRow.stepOrderSub,
+                    "serialNumber":  rows[0].serialNumber
                 };
                 var index;
                 if (this.customDataMachineFunctioning) {
