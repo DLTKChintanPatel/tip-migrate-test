@@ -15,23 +15,29 @@ public class GUiRecordsToElements extends DomainBase {
     private long GUiCustomRecordsPk;
     private long GUiElementsPk;
     private String isRequired;
+    private String isLocked;
+    private String canFlowOver;
     private String screenName;
     private Long gUiElementsRevision;
     
     public GUiRecordsToElements() {
     }
 
-    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName) {
+    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String isLocked, String canFlowOver, String screenName) {
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
+        this.isLocked = StringHelper.isNullorEmpty(isLocked) ? "F" : isLocked;
+        this.canFlowOver = StringHelper.isNullorEmpty(canFlowOver) ? "F" : canFlowOver;
         this.screenName = screenName;
     }
     
-    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName, Long gUiElementsRevision) {
+    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String isLocked, String canFlowOver, String screenName, Long gUiElementsRevision) {
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
+        this.isLocked = StringHelper.isNullorEmpty(isLocked) ? "F" : isLocked;
+        this.canFlowOver = StringHelper.isNullorEmpty(canFlowOver) ? "F" : canFlowOver;
         this.screenName = screenName;
         this.gUiElementsRevision = gUiElementsRevision;
     }
@@ -74,6 +80,22 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setgUiElementsRevision(Long gUiElementsRevision) {
         this.gUiElementsRevision = gUiElementsRevision;
+    }
+
+    public String getIsLocked() {
+        return isLocked;
+    }
+
+    public void setIsLocked(String isLocked) {
+        this.isLocked = isLocked;
+    }
+
+    public String getCanFlowOver() {
+        return canFlowOver;
+    }
+
+    public void setCanFlowOver(String canFlowOver) {
+        this.canFlowOver = canFlowOver;
     }
 
     @Override

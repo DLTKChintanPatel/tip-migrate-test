@@ -165,6 +165,7 @@ import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
@@ -191,6 +192,7 @@ import com.tiptech.tipqaservices.dto.CorrectHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
@@ -2690,6 +2692,34 @@ public class CorrectiveActionService extends BaseDAO {
                 amResult.setCaNumber(response.getCaResults().getCanumber());
                 amResult.setRevision(amResult.getRevision() + 1);
                 auditDAO.updateAmResult(amResult, false);
+            }
+            // save custom elements
+            CaType caType = null;
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(createdCaInfo.getCaRecord().getBusinessUnit());
+            if (request.getCaRecordDataInfo().isIsCaCreating()) {
+                caType = caTypeDAO.getCaType(request.getCaRecordDataInfo().getCorrect().getCaType(), 0, businessUnitList);
+            }
+
+            CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+            customElementRequest.setModuleFk(caType.getCaTypePk());
+            customElementRequest.setModuleRev(request.getCaRecordDataInfo().getCorrect().getTypeRev());
+            customElementRequest.setModuleName("CA");
+            customElementRequest.setModuleSn(createdCaInfo.getCaRecord().getCasn());
+            customElementRequest.setScreenName("caIdentification");
+            customElementRequest.setBusinessUnit(createdCaInfo.getCaRecord().getBusinessUnit());
+
+            CustomElementGetResponseDTO customElementsForCaIdentification = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
+            List<CaCustomElementDataDTO> saveCustomElementsData = new ArrayList<>();
+
+            if (request.getCustomElementsData() != null && !request.getCustomElementsData().isEmpty() && customElementsForCaIdentification.getElements() != null && !customElementsForCaIdentification.getElements().isEmpty()) {
+                for (int i = 0; i < request.getCustomElementsData().size(); i++) {
+                    for (int j = 0; j < customElementsForCaIdentification.getElements().size(); j++) {
+                        if (request.getCustomElementsData().get(i).getElementId() == customElementsForCaIdentification.getElements().get(j).getElementId()) {
+                            saveCustomElementsData.add(request.getCustomElementsData().get(i));
+                        }
+                    }
+                }
+                customDataCaptureService.saveCaCustomElementData(saveCustomElementsData, request.getCaRecordDataInfo().getLoginId(), createdCaInfo.getCaRecord().getCasn(), null, "caIdentification", createdCaInfo.getCaRecord().getBusinessUnit());
             }
         } else {
             response.setMessage(createdCaInfo == null ? "ERROR ENCOUNTERED" : createdCaInfo.getMessage());
