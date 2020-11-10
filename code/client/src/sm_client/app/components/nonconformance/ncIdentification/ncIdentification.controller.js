@@ -1,4 +1,4 @@
-// LINT_TAG D487CC1DDCB421DBB8FCB61FA06EB50D1CA2F70F0CD5E78BBDA9BD64F87C287F
+// LINT_TAG 3BF010B4CB4D37BA757172DC7CCAB67D5CBAE9DDC25FFFBA238673DB2087BC56
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2343,7 +2343,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editCustomerWoReverse, statusList));
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F", this.checkEditiableOnWaWclCls(this.ncType.editDateDueWoReverse, statusList));
         this.setElementState("dmDocRev", "T", "O", "F");
-        this.setElementState("fracasIdentifier", "F", this.ncPwAdmin.allowFracasReporting == 'T' ? this.ncType.validateFracasIdentifier : "D", !this.isFromNcUIConfig ? "T" : "F");
+        this.setElementState("fracasIdentifier", "F", this.ncPwAdmin.allowFracasReporting == 'T' ? this.ncType.validateFracasIdentifier : "D", "F", !this.isFromNcUIConfig ? "T" : "F");
         this.setElementState("manufacturer", this.ncType.lockMfgFld, this.ncType.mfgValidate, "F");
         this.setElementState("mfgPartNumber", "F", this.ncType.manPartNumValidate, "F");
         this.setElementState("mslLevel", "T", this.ncType.mslLevelValidate, "F");
@@ -3954,7 +3954,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.domain.isNcCreating || this.dataService.childNcCreating) {
             this.ncRecord.ncInspector = this.userData.loginId;
             this.ncRecord.ncDateCreat = this.getCurrentDate();
-            if(this.userData.restrictCustomer) {
+            if (this.userData.restrictCustomer) {
                 this.ncRecord.customerNumber = this.userData.restrictCustomer;
             }
             this.ncRecord.ncStatus = 'NEW';

@@ -1,4 +1,4 @@
-// LINT_TAG 6E2498D80481D537FFF90E130C19133A8FB1893D1BF649C394B6C23B1B712859
+// LINT_TAG 53D969C2AC49C28E77B5BA856EAE10DE0612C447D3879D9DC9F62A54E35749F3
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1308,7 +1308,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : "F", this.chType.customerValidate, "F");
         this.setElementState("customerType", this.userData.restrictCustomer ? "T" : "F", this.chType.customerTypeValidate, "F");
         this.setElementState("sourceCode", "F", this.chType.sourceValidate, "F");
-        this.setElementState("fracasIdentifier", "F", this.chPwAdmin.allowFracasReporting == 'T' ? this.chType.validateFracasIdentifier : "D", !this.isFromChUIConfig ? "T" : "F");
+        this.setElementState("fracasIdentifier", "F", this.chPwAdmin.allowFracasReporting == 'T' ? this.chType.validateFracasIdentifier : "D", "F", !this.isFromChUIConfig ? "T" : "F");
         this.setElementState("institution", "F", this.chType.institutionValidate, this.chType.reqInstitution);
         // this.disableChQtyFldIfSerialized();
     }
