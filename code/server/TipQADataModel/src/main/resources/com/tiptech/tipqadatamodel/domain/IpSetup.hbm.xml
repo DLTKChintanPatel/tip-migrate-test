@@ -311,6 +311,9 @@
     <property name="autoExpCritInstr" type="string">
       <column length="1" name="AUTO_EXP_CRIT_INSTR" not-null="true" default="'F'"/>
     </property>
+    <property name="inclIpSpecCritInSfe" type="string">
+      <column length="1" name="INCL_IP_SPEC_CRIT_IN_SFE" default="'T'"/>
+    </property>
   </class>
 
   <database-object>

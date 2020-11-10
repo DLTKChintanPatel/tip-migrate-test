@@ -10042,3 +10042,4 @@ APPROVAL_SUCCESSFULLY_APPROVED=Approval Successfully Approved
 APPROVAL_SUCCESSFULLY_REJECTED=Approval Successfully RejectedCOLOR = Color
 NON_PROD_BACKGROUND_COLOR = Menu Background Color for a Non-Production Environment
 ARE_YOU_SURE_YOU_WANT_TO_REACTIVATE_THIS_ASSET_FAMILY = Are you sure you want to reactivate this Asset Family?
+INCLUDE_IP_SPECIFIC_CRITERIA_IN_SFE_WORK_INSTRUCTION=Include IP Specific Criteria in the SFE Work Instruction Menu
