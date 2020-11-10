@@ -1,4 +1,4 @@
-// LINT_TAG 4E7F0C1051AB21CC1D62CD30E3CA96665A8C3D3AFDDB5C3FA17A94AA6EA18B15
+// LINT_TAG D8F25B5CD8075320487D13E05EDBD0E6BC3B087FBA5174E43F884F52133E349C
 'use strict';
 import $log from 'hlog';
 import EnvironmentController from '../environment.controller';
@@ -21,6 +21,7 @@ class EnvironmentQueryController extends EnvironmentController {
     clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {};
+        this.domain.active = true;
     }
 
     queryData() {

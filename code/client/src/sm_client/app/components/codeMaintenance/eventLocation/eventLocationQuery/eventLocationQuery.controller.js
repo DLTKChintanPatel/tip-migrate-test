@@ -1,4 +1,4 @@
-// LINT_TAG 5FC28B6AE7A57041BE16DA0E1BDD1A6F4AD2E2F1DD7E2028D5C248601E78FB98
+// LINT_TAG 632D0B12E6B4984D168EDCE7E4670E8B917C8FFDAE612673D51DD519928D7D6C
 'use strict';
 import $log from 'hlog';
 import EventLocationController from '../eventLocation.controller';
@@ -21,6 +21,7 @@ class EventLocationQueryController extends EventLocationController {
     clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {};
+        this.domain.active = true;
     }
 
     queryData() {
