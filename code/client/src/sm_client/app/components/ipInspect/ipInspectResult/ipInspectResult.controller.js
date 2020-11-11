@@ -1,4 +1,4 @@
-// LINT_TAG 28E0948DA4649F5EFA9427B8A617B9D165698F9D871E70777DDF26E729D93A5C
+// LINT_TAG F10AE1D9D2881F2C577091301950C4AC9DDE9B78C35460901552B77F8223C70E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1402,8 +1402,8 @@ class IpInspectResultController extends IpInspectController {
     }
 
     faiValidate () {
-        if ( this.inspectionData.ipRec.isSerialized == "T" ||
-                ( this.inspectionData.serialList != null && this.inspectionData.serialList.length > 0 ) ) {
+        if ( this.isSerialized() ||
+                ( this.inspectionData.serialList != null && this.inspectionData.serialList.filter( row => row.serialNum != null).length > 0 ) ) {
             if ( !this.faiSerialNumber ) {
                 this.warningMessage = this.vari[0].ENTER_VALID_SERIAL_NUMBER;
                 this.focusId = "faiSerialNumber";
@@ -1513,7 +1513,6 @@ class IpInspectResultController extends IpInspectController {
             this.focusId = "";
             this.validData = true;
             this.savedDataWarningMsgs = [];
-            this.domain.currentRecord.userAcceptedWarnings = [];
 
             let str = "";
             let errorMsg = "";
