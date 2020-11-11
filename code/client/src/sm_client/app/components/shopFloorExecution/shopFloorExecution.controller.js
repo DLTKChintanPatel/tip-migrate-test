@@ -1,4 +1,4 @@
-// LINT_TAG 1F0E5294828E3600BD2AFF80558078E451F03A693B9DCAFB355C226E84D32B9A
+// LINT_TAG BDE969E7741105A4A4A7E3E289BB532FB913AF13DE6BA0074761F5C011A17082
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -161,6 +161,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
         this.sfeOperationQuickGridConfig = {};
+        this.overrideInv = false;
+
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
                 this.buildQuickEntry(this.vari[0]);
@@ -1655,6 +1657,7 @@ class ShopFloorExecutionController extends ComponentController {
     cancelClickedFromWarnModal() {
         this.materialAllocationList = {};
         this.materialExpirSupOverrideFlag = false;
+        this.overrideInv = false;
         if (this.expirationWarningFromMaterialAllocationLoad) {
             this.okShopDataCollection();
         }
@@ -1734,6 +1737,15 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    continueTransaction() {
+        if (this.overrideInv) {
+            this.savedInventoryItemData = this.tempInventoryGridData;
+            this.transactMaterialModalClickTransactMain();
+            this.overrideInv = false;
+            this.expirationWarningFromMaterialAllocationLoad = false;
+        }
+    }
+
     performOverride() {
         let self = this;
         if (this.overrideComments && (!this.materialExpirSupOverrideFlag || this.materialExpirSupOverrideFlag === false)) {
@@ -1807,9 +1819,11 @@ class ShopFloorExecutionController extends ComponentController {
                             this.addMaterialToCustomElement();
                         }
                     }
+
                     this.drawRedBorder = false;
                     this.materialExpirSupOverrideFlag = false;
                     angular.element("#supervisorOverride").modal("hide");
+                    this.continueTransaction();
                 }
             });
         } else {
@@ -10456,6 +10470,45 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#inventoryItemNumberPrompt').modal('show');
     }
 
+    isNull(field) {
+        return (field == null || field == '');
+    }
+
+    processInventoryItem(inventoryItem) {
+        this.overrideInv = true;
+        this.dataService.getCurrentDBTime().then(result => {
+            if (!this.isNullOrEmpty(inventoryItem.shelfLifeExpirationDate) && new Date(result.data.currentDate) > new Date(inventoryItem.shelfLifeExpirationDate)) {
+                this.tempInventoryGridData = inventoryItem;
+                let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                this.expirationWarningFromMaterialAllocationLoad = true;
+                openMaterialExpirationWarningMessages(this, warningMessage, [ inventoryItem ]);
+            } else if (!this.isNullOrEmpty(inventoryItem.shelfLifeWipExpirationDate) && new Date(result.data.currentDate) > new Date(inventoryItem.shelfLifeWipExpirationDate)) {
+                this.tempInventoryGridData = inventoryItem;
+                let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                this.expirationWarningFromMaterialAllocationLoad = true;
+                openMaterialExpirationWarningMessages(this, warningMessage, [ inventoryItem ]);
+            } else {
+                let params = {
+                    "businessUnit": this.currentLowerRecord.businessUnit,
+                    "partNumber":   this.currentLowerRecord.llPartNumber
+                };
+                this.shopFloorExecutionService.getItemMaster( params ).then( result =>{
+                    let itemMaster = result.itemMaster;
+                    if (!this.isNull(itemMaster.roomLifeWarningMinutes) && !this.isNull(inventoryItem.remainingRoomMinutes) && itemMaster.roomLifeWarningMinutes  > inventoryItem.remainingRoomMinutes) {
+                        let warningMessage = this.getVariMessage("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_OK");
+                        warningMessage = warningMessage.replace("%1%", '(' + inventoryItem.remainingRoomMinutes + ')');
+                        warningMessage = warningMessage.replace("%2%", '(' + itemMaster.roomLifeWarningMinutes + ')');
+                        this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.continueTransaction();
+                        });
+                    } else {
+                        this.continueTransaction();
+                    }
+                });
+            }
+        });
+    }
+
     selectInventoryItemNumber () {
         let params = {
             "inventoryItemNumber": this.selectedInventoryItemNumber
@@ -10482,8 +10535,7 @@ class ShopFloorExecutionController extends ComponentController {
                         });
                         return;
                     }
-                    this.savedInventoryItemData = inventoryList[0];
-                    this.transactMaterialModalClickTransactMain();
+                    this.processInventoryItem(inventoryList[0]);
                 } else {
                     this.domain.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
