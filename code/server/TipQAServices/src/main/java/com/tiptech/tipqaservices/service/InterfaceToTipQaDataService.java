@@ -6314,7 +6314,7 @@ public class InterfaceToTipQaDataService {
                     riRecord.setAutoReceiver("F");
                     riRecord.setIsKeyDataModified("F");
                     riRecord.setHasInspectorAttach("F");
-                    riRecord.setIsLotSerial("T");
+                    riRecord.setIsLotSerial("F");
                     riRecord.setPurchDetailViewed("F");
                     riRecord.setPurchAttachmentGrp(0);
                     riRecord.setIsLotControlled("F");
@@ -6751,10 +6751,12 @@ public class InterfaceToTipQaDataService {
         String trimmedLotCode = nullSafeTrim(stgSerialNum.getLotCode());
         if (!isNullorEmpty(trimmedLotCode)) {
             riRecord.setIsLotControlled("T");
+            riRecord.setIsLotSerial("T");
         }
         String trimmedSerial = nullSafeTrim(stgSerialNum.getSerialNumber());
         if (!isNullorEmpty(trimmedSerial)) {
             riRecord.setIsSerialized("T");
+            riRecord.setIsLotSerial("T");
         }
     }
 
