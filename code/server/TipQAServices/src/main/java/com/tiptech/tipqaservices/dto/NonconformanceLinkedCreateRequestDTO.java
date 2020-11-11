@@ -18,6 +18,7 @@ public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO 
     private List<TraceableElementDTO> traceableElements;
     private List<DefectDTO> defects;
     private boolean userAcceptedAllWarnings;
+    private List<NcCustomElementDataDTO> customElementsData;
 
     public long getParentSN() {
         return parentSN;
@@ -42,7 +43,15 @@ public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO 
     public void setDefects(List<DefectDTO> defects) {
         this.defects = defects;
     }
-    
+
+    public List<NcCustomElementDataDTO> getCustomElementsData() {
+        return customElementsData;
+    }
+
+    public void setCustomElementsData(List<NcCustomElementDataDTO> customElementsData) {
+        this.customElementsData = customElementsData;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

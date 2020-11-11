@@ -292,6 +292,21 @@ public class TipQALicenseInfo {
     }
 
     @JsonIgnore
+    public boolean hasViewOnlyLicense() {
+        return this.qaLicense.viewonlylicense;
+    }
+
+    @JsonIgnore
+    public boolean hasCustomerLicense() {
+        return this.qaLicense.customerlicense;
+    }
+
+    @JsonIgnore
+    public boolean hasSupplierLicense() {
+        return this.qaLicense.supplierlicense;
+    }
+
+    @JsonIgnore
     public boolean hasIDeltekLicense() {
         return this.qaLicense.iDeltek;
     }
@@ -329,8 +344,23 @@ public class TipQALicenseInfo {
     @JsonIgnore
     public boolean hasSFSSeatsLicense() {
         return (this.qaLicense.sFSSeats > 0);
-    }   
-    
+    }
+
+    @JsonIgnore
+    public boolean s() {
+        return (this.qaLicense.ViewOnlySeats > 0);
+    }
+
+    @JsonIgnore
+    public boolean hasCustomerSeatsLicense() {
+        return (this.qaLicense.CustomerSeats > 0);
+    }
+
+    @JsonIgnore
+    public boolean hasSupplierSeatsLicense() {
+        return (this.qaLicense.SupplierSetas > 0);
+    }
+
     @JsonIgnore
     public boolean hasSQMSeatsLicense() {
         return (this.qaLicense.sQMSeats > 0);
@@ -529,5 +559,15 @@ public class TipQALicenseInfo {
                     + ((overage - (overage - (int)qaLicense.modSeats)) * 60);  //the rest get a 1 min delay.
         }
     }
+
+    @JsonIgnore
+    public boolean hasRSKLicense() {
+        return this.qaLicense.RSK;
+    }
+    @JsonIgnore
+    public boolean hasPSRLicense() {
+        return this.qaLicense.PSR;
+    }
+
 }
 

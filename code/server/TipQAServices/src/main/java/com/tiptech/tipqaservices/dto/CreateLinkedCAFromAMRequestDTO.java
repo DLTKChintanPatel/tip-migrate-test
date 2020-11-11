@@ -19,6 +19,7 @@ public class CreateLinkedCAFromAMRequestDTO {
     private CaCreateOrUpdateRequestDTO caRecordDataInfo;
     private List<CalineDDTO> calineList;
     private List<AmResult> amResultList;
+    private List<CaCustomElementDataDTO> customElementsData;
 //    private long typeRev;
 //    private String caType;
 //    private String supplierNumber;
@@ -46,7 +47,15 @@ public class CreateLinkedCAFromAMRequestDTO {
     public void setAmResultList(List<AmResult> amResultList) {
         this.amResultList = amResultList;
     }
-     
+
+    public List<CaCustomElementDataDTO> getCustomElementsData() {
+        return customElementsData;
+    }
+
+    public void setCustomElementsData(List<CaCustomElementDataDTO> customElementsData) {
+        this.customElementsData = customElementsData;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getAmResultList() == null) {
@@ -60,7 +69,12 @@ public class CreateLinkedCAFromAMRequestDTO {
 
     @Override
     public String toString() {
-        return "CreateLinkedCAFromAMRequestDTO{" + "caRecordDataInfo=" + caRecordDataInfo + ", calineList=" + calineList + ", amResultList=" + amResultList + '}';
+        return "CreateLinkedCAFromAMRequestDTO{" +
+                "caRecordDataInfo=" + caRecordDataInfo +
+                ", calineList=" + calineList +
+                ", amResultList=" + amResultList +
+                ", customElementsData=" + customElementsData +
+                '}';
     }
-    
+
 }

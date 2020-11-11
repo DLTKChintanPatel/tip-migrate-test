@@ -18,7 +18,7 @@ public class LabelIpInsp extends DomainBase {
     private String partNumber;
     private String partDesc;
     private BigDecimal lotQty;
-    private BigDecimal acceptedQty;
+    private BigDecimal qtyAccepted;
     @JsonIgnore
     @Lob
     @Basic(fetch = FetchType.EAGER)
@@ -136,12 +136,12 @@ public class LabelIpInsp extends DomainBase {
         this.lotQty = lotQty;
     }
 
-    public BigDecimal getAcceptedQty() {
-        return acceptedQty;
+    public BigDecimal getQtyAccepted() {
+        return qtyAccepted;
     }
 
-    public void setAcceptedQty(BigDecimal acceptedQty) {
-        this.acceptedQty = acceptedQty;
+    public void setQtyAccepted(BigDecimal qtyAccepted) {
+        this.qtyAccepted = qtyAccepted;
     }
 
     public Clob getRemarks() {

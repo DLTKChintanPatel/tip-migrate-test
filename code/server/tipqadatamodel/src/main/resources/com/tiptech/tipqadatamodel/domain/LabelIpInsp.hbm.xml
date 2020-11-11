@@ -37,12 +37,12 @@
                 <comment>Lot Quantity: The quantity of parts within a lot.</comment>
             </column>
         </property>
-        <property name="acceptedQty" type="big_decimal">
-            <column name="ACCEPTED_QTY" precision="14" scale="4">
+        <property name="qtyAccepted" type="big_decimal">
+            <column name="QTY_ACCEPTED" precision="14" scale="4">
                 <comment>Lot Quantity: The quantity of parts within a lot.</comment>
             </column>
         </property>
-        <property name="remarks" type="string">
+        <property name="remarks" type="clob">
             <column name="REMARKS">
                 <comment>Inspector remarks of the inspection.</comment>
             </column>

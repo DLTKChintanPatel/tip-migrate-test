@@ -1,4 +1,4 @@
-// LINT_TAG 5A315920E8E74BED52091F779AEC79C1A620A738FEB27390BFDF23C53469A778
+// LINT_TAG A1E35A6F1B82D6CDEC81E03F717AFFCA9A42BF7F8ADBFDE12BC400CC48B188C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4501,6 +4501,7 @@ public class ShopFloorService {
         gWorkOrdersPickList.setComponent(req.getPartNumber());
         gWorkOrdersPickList.setComponentDesc(req.getPartDesc());
         gWorkOrdersPickList.setBatchLotCode(req.getLotNumber());
+        gWorkOrdersPickList.setSerialNumber(req.getSerialnum());
         BigDecimal sequenceNo = stgWoPickListDAO.getPickListSequenceNo(req.getWorkOrder(), req.getHostOrganization(), req.getBusinessUnit());
         gWorkOrdersPickList.setPicklistSeqNo(sequenceNo);
         gWorkOrdersPickList.setQtyIssued(req.getIssuedQuantity());

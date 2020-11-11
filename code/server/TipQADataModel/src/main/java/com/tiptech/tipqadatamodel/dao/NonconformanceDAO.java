@@ -1,4 +1,4 @@
-// LINT_TAG 83D209BBC287C319552A08770861E598E48E869E7C0D8B0835DA95499D7E4360
+// LINT_TAG CE0C261A82A7BA4ECC11B7B91459B06BDD2C06086F5691B44F47F2BB3BAF2D19
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1279,19 +1279,30 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<NcSerialCreate> ncSerialCreateList = cr.list();
 
-        HashMap<Long, NcSerialCreate> ncCreateMap = new HashMap<>();
-        for(NcSerialCreate ncSerialCreate : ncSerialCreateList) {
-            Criteria cr1 = session.createCriteria(NcSerialMaster.class);
-            cr1.add(Restrictions.eq("ncsn", ncSerialCreate.getNcsn()));
-            cr1.add(Restrictions.eq("businessUnit", ncSerialCreate.getBusinessUnit()));
-            cr1.add(Restrictions.eq("ncTransactSn", ncSerialCreate.getNcTransactSn()));
-            NcSerialMaster ncSerialMaster = (NcSerialMaster)cr1.uniqueResult();
+        Map<Long, NcSerialCreate> ncCreateMap = new HashMap<>();
+        Map<Long, NcSerialMaster> ncSerialMasterMap = new HashMap<>();
+        List<Long> ncTransSnList = new ArrayList<>();
+        for (NcSerialCreate ncSerialCreate : ncSerialCreateList) {
+            ncTransSnList.add(ncSerialCreate.getNcTransactSn());
+            if (ncTransSnList.size() == 1500) {
+                findAndSetSerialMasterMap(session, ncsn, businessUnit, ncTransSnList, ncSerialMasterMap);
+                ncTransSnList.clear();
+            }
+        }
+
+        if (!ncTransSnList.isEmpty()) {
+            findAndSetSerialMasterMap(session, ncsn, businessUnit, ncTransSnList, ncSerialMasterMap);
+            ncTransSnList.clear();
+        }
+
+        for (NcSerialCreate ncSerialCreate : ncSerialCreateList) {
+            NcSerialMaster ncSerialMaster = ncSerialMasterMap.get(ncSerialCreate.getNcTransactSn());
             if (ncSerialMaster != null) {
-                session.detach(ncSerialMaster);
                 ncCreateMap.put(ncSerialCreate.getNcTransactSn(), ncSerialCreate);
                 response.add(ncSerialMaster);
             }
         }
+
         if(forAssigned && !StringHelper.isNullorEmpty(aLetter) && !isNull(response) && !response.isEmpty()){
             List<NcSerialDisp>  ncSerialDispList = getNcSerialDispListByLetterLine(ncsn, aLetter, lineNumber, businessUnit);
             HashMap<Long, NcSerialDisp> traceMap = new HashMap<>();
@@ -1311,6 +1322,19 @@ public class NonconformanceDAO extends BaseDAO {
         }
         return response;
 
+    }
+
+    void findAndSetSerialMasterMap(Session session, Long ncsn, String businessUnit, List<Long> ncTransSnList, Map<Long, NcSerialMaster> ncSerialMasterMap) {
+        Criteria cr1 = session.createCriteria(NcSerialMaster.class);
+        cr1.add(Restrictions.eq("ncsn", ncsn));
+        cr1.add(Restrictions.eq("businessUnit", businessUnit));
+        cr1.add(Restrictions.in("ncTransactSn", ncTransSnList));
+        List<NcSerialMaster> ncSerialMasterList = cr1.list();
+        if (ncSerialMasterList != null) {
+            for (NcSerialMaster ncSerialMaster : ncSerialMasterList) {
+                ncSerialMasterMap.put(ncSerialMaster.getNcTransactSn(), ncSerialMaster);
+            }
+        }
     }
 
     public List<NcSerialMaster> getSerialByTransactSn(long ncsn, String businessUnit, List<Long> ncTransactSn) {
@@ -5859,5 +5883,21 @@ public class NonconformanceDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(NcSerialMaster.class, conditions);
+    }
+
+    public List<NcSerialDisp> getNcSerialDispList(Long ncsn, String ncLetter, List<Long> ncTransactSnList, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncLetter", ncLetter));
+        conditions.add(new QueryCondition(ConditionType.IN, "ncTransactSn", ncTransactSnList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(NcSerialDisp.class, conditions);
+    }
+
+    public List<NcSerialCls> getNcSerialClsList(long ncsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(NcSerialCls.class, conditions);
     }
 }

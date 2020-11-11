@@ -45,6 +45,8 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private String paDateCheckedStatus;
     private String paComments;
     private boolean fromInterface;
+    private boolean hasFlowOverData;
+    private List<NcCustomElementDataDTO> customElementsData;
 
     public boolean isFromInterface() {
         return fromInterface;
@@ -269,7 +271,23 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     public void setCreateFromSFE(boolean createFromSFE) {
         this.createFromSFE = createFromSFE;
     }
-    
+
+    public boolean isHasFlowOverData() {
+        return hasFlowOverData;
+    }
+
+    public void setHasFlowOverData(boolean hasFlowOverData) {
+        this.hasFlowOverData = hasFlowOverData;
+    }
+
+    public List<NcCustomElementDataDTO> getCustomElementsData() {
+        return customElementsData;
+    }
+
+    public void setCustomElementsData(List<NcCustomElementDataDTO> customElementsData) {
+        this.customElementsData = customElementsData;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

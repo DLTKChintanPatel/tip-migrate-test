@@ -1,4 +1,4 @@
-// LINT_TAG 914ED5BBBBB81978AD16587A516BB591C937392C87D4E61299D971393AF530FF
+// LINT_TAG 9570E72562EEBECB78E7232D203667ECFEB2F73CC34EA6E23237B530590CADC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2643,9 +2643,7 @@ public class InterfaceToTipQaDataService {
                                             long logId, AgentInfoDTO agentInfo) throws Exception {
         StgWorkOrder stgWorkOrderCopy = new StgWorkOrder();
         copyProperties(stgWorkOrder, stgWorkOrderCopy);
-        if (isNull(stgWorkOrderCopy.getWorkOrderNoteMtsn())) {
-            stgWorkOrderCopy.setWorkOrderNoteMtsn(0L);
-        }
+
         boolean isOracleERP = agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
         if (newRecord) {
             workOrder.setRoutingFromHost("F");
@@ -6316,7 +6314,7 @@ public class InterfaceToTipQaDataService {
                     riRecord.setAutoReceiver("F");
                     riRecord.setIsKeyDataModified("F");
                     riRecord.setHasInspectorAttach("F");
-                    riRecord.setIsLotSerial("T");
+                    riRecord.setIsLotSerial("F");
                     riRecord.setPurchDetailViewed("F");
                     riRecord.setPurchAttachmentGrp(0);
                     riRecord.setIsLotControlled("F");
@@ -6753,10 +6751,12 @@ public class InterfaceToTipQaDataService {
         String trimmedLotCode = nullSafeTrim(stgSerialNum.getLotCode());
         if (!isNullorEmpty(trimmedLotCode)) {
             riRecord.setIsLotControlled("T");
+            riRecord.setIsLotSerial("T");
         }
         String trimmedSerial = nullSafeTrim(stgSerialNum.getSerialNumber());
         if (!isNullorEmpty(trimmedSerial)) {
             riRecord.setIsSerialized("T");
+            riRecord.setIsLotSerial("T");
         }
     }
 
