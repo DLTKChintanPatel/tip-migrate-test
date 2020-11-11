@@ -1,4 +1,4 @@
-// LINT_TAG BDE969E7741105A4A4A7E3E289BB532FB913AF13DE6BA0074761F5C011A17082
+// LINT_TAG BD6282A62ADB803DAC66C0B079452DA26152502F5F5205449C6A8D07B6348AF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5032,6 +5032,11 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customDataCaptureView[i].dataSourceName = 'customElementData';
                     if (this.customDataCaptureView[i].elementType === 'timeControlled') {
                         this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+                        this.getMaxValForDateTimeFieldFromCurrentDate().then(maxDate => {
+                            this.customDataCaptureView[i].maxDateLimit = maxDate;
+                        });
+                        this.customDataCaptureView[i].startDateFieldChangeEventName = 'startStampClickEvent';
+                        this.customDataCaptureView[i].stopDateFieldChangeEventName = 'stopStampClickEvent';
                     }
                     if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
                         this.customDataCaptureView[i].width = "col-xs-12 col-sm-12 col-md-12";
@@ -6501,14 +6506,22 @@ class ShopFloorExecutionController extends ComponentController {
         this.initiateInventoryGrid(this.timeControlledElementForOvenAutoclave, true);
     }
 
-    startStampClickEvent(element, groupManagementInfo) {
+    getFormattedDateValueForTimeDurationFields(element, inputFieldId, bindValue) {
+        let inputValFromCalendarTool = document.getElementById(inputFieldId).value;
+        element.dataSource[bindValue] = this.frmtDateToDate(inputValFromCalendarTool);
+    }
+
+    startStampClickEvent(element, groupManagementInfo, fromCalendarTool) {
+        if (fromCalendarTool) {
+            this.getFormattedDateValueForTimeDurationFields(element, element.id + "+'input1'", element.bindValue2);
+        }
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
                 this.dataService.getCurrentDBTime().then(result => {
                     element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
                 });
-            } else {
+            } else if (!fromCalendarTool) {
                 //Un-Stamp
                 element.dataSource[element.bindValue] = "";
             }
@@ -6519,7 +6532,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customElementData[element.id] = this.frmtDateToDate(result.data.currentDate, true);
                     this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[element.elementId], this.customElementData[element.id], element.dateTimeRow.completionDate);
                 });
-            } else {
+            } else if (!fromCalendarTool) {
                 //Un-Stamp
                 this.customElementData[element.id] = "";
             }
@@ -6540,17 +6553,30 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             //Un-Stemp
             if (element.elementType == "timeControlled") {
-                element.dataSource[element.bindValue2] = "";
+                if (!fromCalendarTool) {
+                    element.dataSource[element.bindValue2] = "";
+                }
                 this.updateTimeDurationFields(element);
             } else if (element.elementType == "datetime") {
-                element.dataSource[element.bindValue] = "";
+                if (!fromCalendarTool) {
+                    element.dataSource[element.bindValue] = "";
+                }
+            }
+            if (fromCalendarTool) {
+                this.startOperationIfNotStarted(groupManagementInfo);
+                if (this.checkForOvenAutoclave(element)) {
+                    this.initiateInventoryGrid(element, true);
+                }
             }
         }
         this.customeElementDataUpdated();
     }
 
-    stopStampClickEvent(element) {
+    stopStampClickEvent(element, fromCalendarTool) {
         //stamp click on stop
+        if (fromCalendarTool) {
+            this.getFormattedDateValueForTimeDurationFields(element, element.id + "+'input2'", element.bindValue3);
+        }
         if (!element.dataSource[element.bindValue3]) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
@@ -6560,7 +6586,9 @@ class ShopFloorExecutionController extends ComponentController {
             });
         } else {
             //Un-Stemp
-            element.dataSource[element.bindValue3] = "";
+            if (!fromCalendarTool) {
+                element.dataSource[element.bindValue3] = "";
+            }
             this.updateTimeDurationFields(element);
         }
         this.customeElementDataUpdated();
@@ -13341,6 +13369,13 @@ class ShopFloorExecutionController extends ComponentController {
                 element.stopStampClickEventName = 'stopStampClickEvent';
                 element.ngChangeEventName = 'customeElementDataInstUpdated';
                 element.dataSourceName = 'customElementData';
+                if (element.elementType == 'timeControlled') {
+                    this.getMaxValForDateTimeFieldFromCurrentDate().then(maxDate => {
+                        element.maxDateLimit = maxDate;
+                    });
+                    element.startDateFieldChangeEventName = 'startStampClickEvent';
+                    element.stopDateFieldChangeEventName = 'stopStampClickEvent';
+                }
                 if (element.elementType === 'datetime') {
                     element.showStampUnStampButton = true;
                 }

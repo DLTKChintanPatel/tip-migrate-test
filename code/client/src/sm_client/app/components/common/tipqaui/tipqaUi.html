@@ -82,7 +82,7 @@
 	<div class="row has-feedback">
 		<div class="row" style="margin-bottom: 5px;">
 			<div class="col-sm-6">
-				<input id="{{vm.element.id}}+'input1'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue2]}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
+				<input id="{{vm.element.id}}+'input1'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue2]}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.startDateFieldChangeEvent(vm.element, true)" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" max="{{vm.element.maxDateLimit}}"/>
 			</div>
 			<div class="col-sm-3">
 				<label>{{vm.lang.START_TIME}}</label>
@@ -104,7 +104,7 @@
 		</div>
 		<div class="row" style="margin-bottom: 5px;">
 			<div class="col-sm-6">
-				<input id="{{vm.element.id}}+'input2'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue3]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue3]}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()"/>
+				<input id="{{vm.element.id}}+'input2'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue3]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue3]}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.stopDateFieldChangeEvent(vm.element, true)" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" max="{{vm.element.maxDateLimit}}"/>
 			</div>
 			<div class="col-sm-3">
 				<label>{{vm.lang.END_TIME}}</label>		

@@ -1,4 +1,4 @@
-// LINT_TAG 4024F5FDF38F60BBE6102ABFFAAC1231B798C3CA845313F39F5622F4C4BBD9C8
+// LINT_TAG 8547D12EF9A003F0C83EBAB16F3029CA0E34DC261911A5ECE1CAED38F41D3E8A
 /**
  * Base controller class
  */
@@ -790,6 +790,16 @@ class ComponentController {
                 if (element.ngfocusEventName) {
                     element.ngFocusEvent = (id) => {
                         this[element.ngfocusEventName](id);
+                    };
+                }
+                if (element.startDateFieldChangeEventName) {
+                    element.startDateFieldChangeEvent = (id, fromCalenderTool) => {
+                        this[element.startDateFieldChangeEventName](id, null, fromCalenderTool);
+                    };
+                }
+                if (element.stopDateFieldChangeEventName) {
+                    element.stopDateFieldChangeEvent = (id, fromCalenderTool) => {
+                        this[element.stopDateFieldChangeEventName](id, fromCalenderTool);
                     };
                 }
                 if (element.helpName) {
@@ -2272,6 +2282,10 @@ class ComponentController {
         const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
 
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+    }
+
+    getMaxValForDateTimeFieldFromCurrentDate() {
+        return this.dataService.getCurrentDBTime().then(result => this.dateToFrmtDateYyyyMmDd(result.data.currentDate) + "T00:00");
     }
 }
 
