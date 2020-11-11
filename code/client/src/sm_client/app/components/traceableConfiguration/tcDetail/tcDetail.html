@@ -608,13 +608,13 @@
                            <div class="col-md-6 col-sm-6 col-xs-6">    
                                 <div class="form-group">
                                     <label for="user_title" class="ng-binding" >Serial Number</label>
-                                    <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" readonly="" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].'Serial Number', 'Serial_Number_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:27')">
+                                    <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" readonly="" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].'SERIAL_NUMBER', 'SERIAL_NUMBER_GLOBAL', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:27')">
                                 </div>
                             </div>
                             <div class="col-md-6 col-sm-6 col-xs-6">    
                                 <div class="form-group">
                                 <label for="user_title" class="ng-binding" >Part Number</label>
-                                <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulPartNumber" type="text" readonly="" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].'Part Number', 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:28')">
+                                <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulPartNumber" type="text" readonly="" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].'PART_NUMBER', 'PART_NUMBER', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:28')">
                             </div>
                         </div>
                         </div>                
@@ -631,7 +631,7 @@
                         
                         <div class="row">               
                             <div class="slimAttachmentBar col-md-12 col-sm-12" >
-                                <div ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}" title="Upper Level Comments">
+                                <div ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}" title="UPPER_LEVEL_COMMENTS">
                                     <span>
                                         <label class="wrap-lablel ng-binding" style="width:95px" >Upper Level Comments</label>
                                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
@@ -656,7 +656,7 @@
                         
                         <div class="row">               
                             <div class="slimAttachmentBar col-md-12 col-sm-12">
-                                <div ng-attr-title="{{vm.vari[0].LOWER_LEVEL_COMMENTS}}" title="Lower Level Comments">
+                                <div ng-attr-title="{{vm.vari[0].LOWER_LEVEL_COMMENTS}}" title="LOWER_LEVEL_COMMENTS">
                                     <span>
                                         <label class="wrap-lablel ng-binding" style="width:95px" >Lower Level Comments</label>
                                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
@@ -877,7 +877,7 @@
                                 <label >{{ vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control required-field" list="partNumberMRUListNC" ng-model="vm.newTcRecord.ulPartNumber" type="text" ng-blur="vm.getItemMasterRecordData()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:43')">
+                                <input class="form-control required-field" list="partNumberMRUListNC" ng-model="vm.newTcRecord.ulPartNumber" type="text" ng-blur="vm.getItemMasterRecordData()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'PART_NUMBER', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:43')">
                                 <datalist id="partNumberMRUListNC">
                                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                 </datalist>
@@ -919,7 +919,7 @@
                                 <label >{{ vm.vari[0].SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control uppercase" ng-model="vm.newTcRecord.ulSerialNumber" ng-blur="vm.getSerialNumbers()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceBySerialNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:48')"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control uppercase" ng-model="vm.newTcRecord.ulSerialNumber" ng-blur="vm.getSerialNumbers()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceBySerialNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'SERIAL_NUMBER_GLOBAL', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:48')"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">

@@ -265,6 +265,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "helpdoc_key": "INSPECTORS_REMARKS"
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
     }
@@ -445,6 +446,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "startDate",
             "ngChangeEventName": "screenDataModified",
+            "helpdoc_key": "DATE_STARTED"
         },
         {
             "id":                      "supplier",
@@ -460,7 +462,8 @@ class GtProcessCaliResultsController extends GtResultController {
             "ngBlurEventName":         "checkSupplier",
             "isDrilldown":             true,
             "drilldownClickEventName": "supplierDrillDownOpen",
-            "maxlength":               "30"
+            "maxlength":               "30",
+            "helpdoc_key": "SUPPLIER"
 
         },
         {
@@ -473,7 +476,8 @@ class GtProcessCaliResultsController extends GtResultController {
             "bindValue":             "siteCode",
             "isRequiredIconVisible": false,
             "ngChangeEventName":     "screenDataModified",
-            "dropdownselection":     "siteCodeList"
+            "dropdownselection":     "siteCodeList",
+            "helpdoc_key": "SITE_CODE"
 
         },
         {
@@ -485,7 +489,8 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "cirtificateNumber",
             "ngChangeEventName": "screenDataModified",
-            "maxlength":         "30"
+            "maxlength":         "30",
+            "helpdocc_key": "CERTIFICATE_NUMBER"
 
         },
         {
@@ -510,8 +515,8 @@ class GtProcessCaliResultsController extends GtResultController {
             "bindValue":         "endLogin",
             "ngChangeEventName": "screenDataModified",
             "ngClickEventName":  "openAssignedToFindForm",
-            "maxlength":         "8"
-
+            "maxlength":         "8",
+            "helpdoc_key": "COMPLETED_BY"
         },
         {
             "id":                "calDueDate",
@@ -533,6 +538,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":  "currentCalibRec",
             "bindValue":       "frequency",
             "ngBlurEventName": "",
+            "helpdoc_key": "FREQUENCY"
         },
         {
             "id":             "frequencyType",
@@ -542,7 +548,8 @@ class GtProcessCaliResultsController extends GtResultController {
             "isReadOnly":     true,
             "dataSourceName": "currentCalibRec",
             "bindValue":      "frequencyType",
-            "maxlength":      "8"
+            "maxlength":      "8",
+            "helpdoc_key": "FREQUENCY_TYPE"
         },
         {
             "id":                "nextCalDate",
@@ -566,7 +573,8 @@ class GtProcessCaliResultsController extends GtResultController {
             "bindValue":         "passOrFail",
             "ngBlurEventName":   "",
             "ngChangeEventName": "screenDataModified",
-            "isRequired":        this.domain.gtType.reqPassFail == 'P'
+            "isRequired":        this.domain.gtType.reqPassFail == 'P',
+            "helpdoc_key": "PASS_OR_FAIL_CODE"
         },
         {
             "id":                    "ncNumber",
@@ -579,6 +587,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "maxlength":             "10",
             "externalLinkEventName": "navigateToNcRecordForCal",
             "showSearch":            false,
+            "helpdoc_key": "NC_NUMBER"
         },
         {
             "id":             "ncStatus",
@@ -588,7 +597,8 @@ class GtProcessCaliResultsController extends GtResultController {
             "isReadOnly":     true,
             "dataSourceName": "currentCalibRec",
             "bindValue":      "ncStatus",
-            "maxlength":      "3"
+            "maxlength":      "3",
+            "helpdoc_key": "NC_STATUS"
         },
         {
             "id":                "calibWithAdj",
@@ -600,6 +610,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "calibWithAdj",
             "ngChangeEventName": "screenDataModified",
+            "helpdoc_key": "ALIBRATED_WITH_ADJUSTMENTS"
 
         },
         {
@@ -611,7 +622,8 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSourceName":  "currentCalibRec",
             "bindValue":       "startedBy",
             "ngBlurEventName": "",
-            "maxlength":       "8"
+            "maxlength":       "8", 
+            "helpdoc_key": "STARTED_BY"
         },
         {
             "id":             "whoModified",
@@ -621,6 +633,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "isReadOnly":     true,
             "dataSourceName": "currentCalibRec",
             "bindValue":      "whoModified",
+            "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
         },
         {
             "id":             "dateModifiedString",
@@ -630,6 +643,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "isReadOnly":     true,
             "dataSourceName": "currentCalibRec",
             "bindValue":      "dateModifiedString",
+            "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
         },
         {
             "id":                "calibrationCost",
@@ -641,7 +655,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "bindValue":         "calibrationCost",
             "ngBlurEventName":   "",
             "ngChangeEventName": "screenDataModified",
-
+            "helpdoc_key": "CALIBRATION_COST"
         },
         {
             "id":                      "toolStatus",
@@ -654,7 +668,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "bindValue":               "toolStatus",
             "codePropertyName":        "gtStatusCode",
             "descriptionPropertyName": "statusDesc",
-
+            "helpdoc_key": "ASSET_STATUS"
         },
         {
             "id":                    "locationCode",
@@ -669,8 +683,8 @@ class GtProcessCaliResultsController extends GtResultController {
             // "showSearch":        false,
             "isRequiredIconVisible": false,
             "ngChangeEventName":     "screenDataModified",
-            "maxlength":             "60"
-
+            "maxlength":             "60",
+            "helpdoc_key": "LOCATION_CODE"
         },
         ];
     }

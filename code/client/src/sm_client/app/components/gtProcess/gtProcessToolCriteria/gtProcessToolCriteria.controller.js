@@ -576,8 +576,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
+            "viewingDoc":          false,
+            "helpdoc_key": "INSTRUCTIONS"
+                };
         this.resultRemarksAttachSettings = {
             "isViewOnly":          this.domain.viewOnlyUser,
             "moduleType":          "GT",
@@ -587,7 +588,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "helpdoc_key": "RESULTS"
         };
         this.instructionEditAttachSettings = {
             "isViewOnly":          false,
