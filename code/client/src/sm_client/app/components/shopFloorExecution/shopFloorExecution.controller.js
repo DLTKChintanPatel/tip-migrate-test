@@ -1,4 +1,4 @@
-// LINT_TAG 16812B0265457ACBD15CFCB06E795377A3F94FAEA0A46B558EAABE3B43C48B02
+// LINT_TAG 9585D618314DC963C7396450DD6DBA959F0969B63003DBD7347F7023322DF628
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -419,7 +419,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     hasViewOnlyAccess() {
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E') {
-            if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrderStatus === 'CLS') {
+            if (this.domain.selectedWorkOrderData && (this.domain.selectedWorkOrderData.workOrderStatus === 'CLS' || this.woIsViewOnly())) {
                 return true;
             } else {
                 return false;
@@ -1120,6 +1120,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.setHeaderInfo(rowData, self);
         self.domain.stepsToColor = [];
 
+        this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         self.domain.disableWOButtons = (this.hasViewOnlyAccess() ||
                     (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED') ||
                     (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != null && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED') ||
@@ -1320,6 +1321,8 @@ class ShopFloorExecutionController extends ComponentController {
                                     message += rowMessage + "\n\n";
                                 });
                                 this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.domain.sfeViewOnly = true;
+                                this.domain.disableWOButtons = true;
                             }
                         }
                     } else {
@@ -1349,6 +1352,8 @@ class ShopFloorExecutionController extends ComponentController {
                                         message += rowMessage + "\n\n";
                                     });
                                     this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    this.domain.sfeViewOnly = true;
+                                    this.domain.disableWOButtons = true;
                                 }
                             }
                         }
@@ -14056,6 +14061,10 @@ class ShopFloorExecutionController extends ComponentController {
 
     hideTraceableItemAndValue() {
         return (lodash.get(this, 'userData.businessUnitObj.materialTransaction', 'F') != 'T');
+    }
+
+    woIsViewOnly() {
+        return this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && this.domain.selectedWorkOrderData.manufacturingPlanRequired == "T";
     }
 }
 
