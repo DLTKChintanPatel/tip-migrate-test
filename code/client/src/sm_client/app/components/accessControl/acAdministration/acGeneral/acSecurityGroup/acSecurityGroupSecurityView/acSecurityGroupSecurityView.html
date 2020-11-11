@@ -118,6 +118,12 @@
                             <label>{{vm.vari[0].ALLOW_USER_TO_QUERY_LOCAL_BUSINESS_UNIT_DATA_FROM_THE_MASTER_BUSINESS_UNIT}}</label>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.denyAppAccess" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_USER_TO_REPRINT_A_PREVIOUSLY_PRINTED_SERIAL_NUMBER_LABEL,'Allow_User_to_Re_Print_Serial_Number_Label', 'd7d445ee48e5ba22dfd61263ec3d9a717eac2508797f00279d6393124a019c84:12')"/>
+                            <label>{{vm.vari[0].DO_NOT_ALLOW_APP_ACCESS}}</label>
+                        </div>
+                    </div>
                 </fieldset>
             </div>
         </div>

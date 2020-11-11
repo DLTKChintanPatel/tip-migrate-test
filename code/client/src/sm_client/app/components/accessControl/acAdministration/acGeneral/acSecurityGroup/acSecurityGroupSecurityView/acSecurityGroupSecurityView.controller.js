@@ -83,7 +83,8 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             "allowAcLabelPrint":           "T",
             "businessUnit":                this.userData.businessUnit,
             "allowFreeformToUser":         "F",
-            "allowDenyApqType":            "D"
+            "allowDenyApqType":            "D",
+            "denyAppAccess":               "F"
         };
     }
 }
