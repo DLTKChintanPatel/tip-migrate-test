@@ -484,7 +484,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isReadOnly":     true,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ncLetter",
-                "helpdoc_key": "2175"
+                "helpdoc_key": "LETTER"
             },
             {
                 "id":             "letterHighest",
@@ -494,7 +494,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isReadOnly":     true,
                 "dataSourceName": "scope",
                 "bindValue":      "letterHighest",
-                "helpdoc_key": "2034"
+                "helpdoc_key": "HIGHEST_LETTER"
             },
             {
                 "id":                      "defectCode",
@@ -509,7 +509,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "descriptionPropertyName": "defLongDesc",
                 "ngChangeEventName":       "defectCodeModified",
                 "drawRedBorder":           false,
-                "helpdoc_key": "1733"
+                "helpdoc_key": "DEFECT_CODE"
             },
 
             {
@@ -524,7 +524,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "numMinValue":       0,
                 "ngBlurEventName":   "limitByNCQty",
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "2653"
+                "helpdoc_key": "QUANTITY"
             },
             {
                 "id":                      "defectQty",
@@ -543,7 +543,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isValidationIconVisible": false,
                 "numMinValue":             0,
                 "ngBlurEventName":         "limitByNCQty",
-                "helpdoc_key": "1736"
+                "helpdoc_key": "DEFECT_QTY"
             },
             {
                 "id":                      "disposition",
@@ -559,7 +559,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "descriptionPropertyName": "disLongDesc",
                 "ngChangeEventName":       "dataModified",
                 "drawRedBorder":           false,
-                "helpdoc_key": "2522"
+                "helpdoc_key": "PREDISPOSITION"
             },
             {
                 "id":                      "defectLocation",
@@ -577,7 +577,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "1736"
+                "helpdoc_key": "DEFECT_LOCATION"
             },
             {
                 "id":                      "causeCode",
@@ -593,7 +593,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "descriptionPropertyName": "causeLongDesc",
                 "ngChangeEventName":       "causeCodeModified",
                 "drawRedBorder":           false,
-                "helpdoc_key": "1393"
+                "helpdoc_key": "CAUSE_CODE"
             },
             {
                 "id":                      "processCode",
@@ -609,7 +609,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "descriptionPropertyName": "processDesc",
                 "ngChangeEventName":       "processCodeChanged",
                 "drawRedBorder":           false,
-                "helpdoc_key": "2576"
+                "helpdoc_key": "PROCESS_CODE"
             },
             {
                 "id":                    "canumber",
@@ -623,7 +623,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "ngClickEventName":      "handleCaSearch",
                 "externalLinkEventName": "navigateToCorrectiveAction",
                 "showSearch":            false,
-                "helpdoc_key": "1362"
+                "helpdoc_key": "CA_NUMBER"
             },
             {
                 "id":                "detailTaskPlanReq",
@@ -634,7 +634,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "ngChangeEventName": "enableDisableTaskPlanButton",
                 "dataSourceName":    "ncLineItem",
                 "bindValue":         "detailTaskPlanReq",
-                "helpdoc_key": "3109"
+                "helpdoc_key": "TASK_PLAN_REQUIRED"
             },
             {
                 "id":                      "loginid",
@@ -646,7 +646,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "bindValue":               "loginid",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownRevisedBy",
-                "helpdoc_key": "2810"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":             "ndate",
@@ -657,7 +657,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
-                "helpdoc_key": "1673"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
         ];
 
@@ -679,7 +679,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "2442"
+                "helpdoc_key": "PART_NUMBER"
             },
             {
                 "id":                "dispPnSn",
@@ -692,7 +692,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "ngChangeEventName": "dataModified",
                 "ngEnterEventName":  "handleNcLineItemSerialNumberBarcode",
                 "isLockIconVisible": true,
-                "helpdoc_key": "2883"
+                "helpdoc_key": "SERIAL_NUMBERS_NC"
             },
             {
                 "id":                    "referenceDesignator",
@@ -705,7 +705,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "bindValue":             "referenceDesignator",
                 "ngChangeEventName":     "dataModified",
                 "isRequiredIconVisible": true,
-                "helpdoc_key": "2719"
+                "helpdoc_key": "REFERENCE_DESIGNATOR"
             },
         ];
 
@@ -729,6 +729,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "helpdoc_key": "NC_DESC"
             },
             {
                 "id":                      "ncInvestigation",
@@ -749,7 +750,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "2127"
+                "helpdoc_key": "INVESTIGATION"
             },
             {
                 "id":             "splitToNcnumber",

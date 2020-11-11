@@ -114,7 +114,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "SEQUENCE_NUMBER"
 
             },
             {
@@ -131,7 +132,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "ASSET_NUMBER"
 
             },
             {
@@ -148,7 +150,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DESCRIPTION"
 
             },
             {
@@ -165,7 +168,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CATEGORY_CODE"
 
             },
             {
@@ -185,7 +189,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "STOCK_ROOM_LOCATION"
             },
             {
                 "id":                      "locationCode",
@@ -201,7 +206,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "LOCATION_CODE"
             },
             {
                 "id":                      "calDueDate",
@@ -233,8 +239,9 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            },
+                "isValidationIconVisible": false,
+                "helpdoc_key": "PROCEDURE_CODE" 
+             },
             {
                 "id":                      "custodian",
                 "elementType":             "input",
@@ -249,7 +256,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "CUSTODIAN"
 
             },
             {
@@ -266,8 +274,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-
+                "isValidationIconVisible": false,
+                "helpdoc_key": "TOOL_FAMILY"
             },
             {
                 "id":                      "modelNum",
@@ -283,8 +291,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-
+                "isValidationIconVisible": false,
+                "helpdoc_key": "MODEL_NUMBER"
             },
             {
                 "id":                      "owningDepartment",
@@ -300,8 +308,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-
+                "isValidationIconVisible": false,
+                "helpdoc_key": "OWNING_DEPARTMENT"
             },
             {
                 "id":                      "temperature",
@@ -318,8 +326,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-
+                "isValidationIconVisible": false,
+                "helpdoc_key": "TEMPERATURE"
             },
             {
                 "id":                      "humidity",
@@ -336,8 +344,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-
+                "isValidationIconVisible": false,
+                "helpdoc_key": "HUMIDITY"
             },
             {
                 "id":                      "gtStatusCode",
@@ -353,8 +361,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-
+                "isValidationIconVisible": false,
+                "helpdoc_key": "ASSET_STATUS"
             },
             {
                 "id":                      "toolCriticalityCode",
@@ -370,8 +378,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-
+                "isValidationIconVisible": false,
+                "helpdoc_key": "ASSET_CRITICALITY_CODE"
             },
             {
                 "id":                      "priority",
@@ -387,8 +395,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-
+                "isValidationIconVisible": false,
+                "helpdoc_key": "PRIORITY"
             },
         ];
 
@@ -412,7 +420,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "helpdoc_key": "COMMENTS_GB"
             }
         ];
     }
