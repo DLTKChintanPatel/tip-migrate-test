@@ -1,4 +1,4 @@
-// LINT_TAG 91515897FF5F09C96A3D5E6805CD926D67B3C137AF70849ED250C243F0CEA847
+// LINT_TAG 55C12FB4E4851A19D59D0D125BFA2F79D116A9D0E3F70FF90D9D4109D681B11F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -413,6 +413,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     RIInitiationClickCancel() {
         this.unlockRecord(this.domain.currentSelectedRI.risn);
+        angular.element('#riinitiationmodal').modal('hide');
     }
 
     RIInitiationClickOK() {
