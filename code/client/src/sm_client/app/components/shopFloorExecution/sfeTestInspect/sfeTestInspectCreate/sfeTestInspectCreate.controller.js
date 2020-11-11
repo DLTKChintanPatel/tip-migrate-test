@@ -1,4 +1,4 @@
-// LINT_TAG 70D968418987CC2B755D6CDC6E89A7018FB6049E0E01302C7E4306ED38DAA7D
+// LINT_TAG 7BFD561D1FFC16D6DE6F10FA2831ACC2F76A0BE00B7EC9CB64B32C126852C409
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -247,6 +247,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         } else {
             this.inspectionViewOnly = true;
         }
+
+        if (this.domain.sfeViewOnly) {
+            this.inspectionViewOnly = true;
+        }
+
         this.domain.currentOperationInfo.isOperationReadOnly = this.inspectionViewOnly;
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);

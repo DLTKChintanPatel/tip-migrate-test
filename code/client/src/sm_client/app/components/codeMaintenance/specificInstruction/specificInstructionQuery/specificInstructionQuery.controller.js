@@ -54,7 +54,10 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.initializeVariables();
         if ( $stateParams.operationCode) {
             this.specificInstructionQuery.operationCode = $stateParams.operationCode;
+            this.domain.operationCodeToUse = $stateParams.operationCode;
             this.performQuery(true);
+        } else {
+            this.domain.operationCodeToUse = null;
         }
 
         this.setCurrentOpFilter(false);

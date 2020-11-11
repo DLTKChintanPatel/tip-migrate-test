@@ -1,4 +1,4 @@
-// LINT_TAG 3E44EE59222F4D5294C07825C5C8FEFCD75478A34961BD4D0743754D6B5AB255
+// LINT_TAG B32CF9832F4D864CF1CE87F9D30F37145E2F50E361D87A1853329EEC25294E8B
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -704,19 +704,26 @@ class WOOpStepRelController extends WorkInstructionController {
             $log.info('onSelectionChanged', e);
             if (self.opRecordedEdited == false) {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
-                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-                self.domain.workInstructions.selectedOperationStepIndex = self.selectedStepIndex;
-                self.domain.workInstructions.selectedOperationStep = self.selectedStep;
-                if (self.domain.workInstructions.selectedOperationStep) {
-                    self.domain.canEditCurrentOperationStep = !self.preventPriorCompleteForOperationSteps(self.domain.workInstructions.selectedOperationStep);
-                } else {
-                    self.domain.canEditCurrentOperationStep = true;
-                }
-                self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !self.domain.canEditCurrentOperationStep));
+                if (self.selectedStepIndex != -1) {
+                    self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                    self.domain.workInstructions.selectedOperationStepIndex = self.selectedStepIndex;
+                    self.domain.workInstructions.selectedOperationStep = self.selectedStep;
+                    if (self.domain.workInstructions.selectedOperationStep) {
+                        self.domain.canEditCurrentOperationStep = !self.preventPriorCompleteForOperationSteps(self.domain.workInstructions.selectedOperationStep);
+                    } else {
+                        self.domain.canEditCurrentOperationStep = true;
+                    }
+                    self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !self.domain.canEditCurrentOperationStep));
 
-                if (!self.objectIsEmpty(self.opStepListGridData)) {
-                    self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
-                    self.getSpecificInstructionList(self.selectedStep, false);
+                    if (!self.objectIsEmpty(self.opStepListGridData)) {
+                        self.operationNotes = self.opStepListGridData[self.selectedStepIndex].text;
+                        self.stepOrderAttachSettings.attachmentGrp = self.opStepListGridData[self.selectedStepIndex].stepOrderAttachmentGrp;
+                        self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
+                        self.getSpecificInstructionList(self.selectedStep, false);
+                    }
+                } else {
+                    self.selectedStep = null;
+                    self.domain.workInstructions.selectedOperationStep = null;
                 }
             } else {
                 e.component.selectRowsByIndexes(self.selectedStepIndex);

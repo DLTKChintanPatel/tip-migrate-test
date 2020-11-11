@@ -1,4 +1,4 @@
-// LINT_TAG 224675785E667AC161B227971AE8E951250D52EF43D68E52DEC83ECF2B083487
+// LINT_TAG 40C0DAFED310539EA38FB141D521FF8BFF55E48C0CC530E150E0F7A56D8A0801
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -328,6 +328,10 @@ class IpInspectIdentController extends IpInspectController {
                     });
                 } );
             });
+        }
+
+        if (!this.canEditIP()) {
+            this.setScreenViewOnly();
         }
     }
 

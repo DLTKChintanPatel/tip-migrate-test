@@ -1,4 +1,4 @@
-// LINT_TAG 28E0948DA4649F5EFA9427B8A617B9D165698F9D871E70777DDF26E729D93A5C
+// LINT_TAG 273542BA4B04E5FCB7C794C106B0D7E70C3D2888B5D9589AAEE1EDC3F2927B4E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -452,6 +452,10 @@ class IpInspectResultController extends IpInspectController {
                     }
                 });
             }
+        }
+
+        if (!this.canEditIP()) {
+            this.setScreenViewOnly();
         }
     }
     assignViewDataSources ( traceableRecord ) {
@@ -1407,8 +1411,8 @@ class IpInspectResultController extends IpInspectController {
     }
 
     faiValidate () {
-        if ( this.inspectionData.ipRec.isSerialized == "T" ||
-                ( this.inspectionData.serialList != null && this.inspectionData.serialList.length > 0 ) ) {
+        if ( this.isSerialized() ||
+                ( this.inspectionData.serialList != null && this.inspectionData.serialList.filter( row => row.serialNum != null).length > 0 ) ) {
             if ( !this.faiSerialNumber ) {
                 this.warningMessage = this.vari[0].ENTER_VALID_SERIAL_NUMBER;
                 this.focusId = "faiSerialNumber";
@@ -1518,7 +1522,6 @@ class IpInspectResultController extends IpInspectController {
             this.focusId = "";
             this.validData = true;
             this.savedDataWarningMsgs = [];
-            this.domain.currentRecord.userAcceptedWarnings = [];
 
             let str = "";
             let errorMsg = "";
@@ -3143,7 +3146,7 @@ class IpInspectResultController extends IpInspectController {
         } else if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType != 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly);
         }
         return returnVal;
     }

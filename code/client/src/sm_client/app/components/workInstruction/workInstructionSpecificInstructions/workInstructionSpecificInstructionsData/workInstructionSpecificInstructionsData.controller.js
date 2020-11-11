@@ -1,4 +1,4 @@
-// LINT_TAG 3E4BC7C18CF179AC94325F4EF998E466324C47BF1BB5186585945D1B90A2377F
+// LINT_TAG 43CFD6376AA731445AEBD11B663E120992ABA72DBD77A3B567AAD9E74EF732FE
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -207,7 +207,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 this.loadElements();
                 let self = this;
                 setTimeout(() => {
-                    if (!this.checkEditOrDeleteSpecificInstruction(self)) {
+                    if (!this.checkEditOrDeleteSpecificInstruction(self) || this.domain.workInstructions.header.approvalStatus === 'NEW') {
                         $('.note-editable').attr('contenteditable', false);
                         $('#summernote').summernote('disable');
                     } else {
