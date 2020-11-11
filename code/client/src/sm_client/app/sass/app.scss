@@ -4894,3 +4894,9 @@ a.title, a > span.title {
   background-color: red;
   color: white;
 }
+
+.ui-sortable-placeholder {
+  visibility: visible !important;
+  outline: 10px auto $anchore-color;
+  height: 59px;
+}
