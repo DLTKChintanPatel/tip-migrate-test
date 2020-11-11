@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
+<!-- 2020-11-11T12:42:23 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.3310000000000004"/>
@@ -37,6 +39,10 @@
 	<parameter name="sqlString" class="java.lang.String"/>
 	<parameter name="companyLogo" class="java.awt.Image"/>
 	<parameter name="showGraphicHeader" class="java.lang.String"/>
+	<parameter name="addPageHeader" class="java.lang.String"/>
+	<parameter name="addPageFooter" class="java.lang.String"/>
+	<parameter name="pageHeaderText" class="java.lang.String"/>
+	<parameter name="pageFooterText" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -99,7 +105,7 @@
 		<band splitType="Stretch"/>
 	</title>
 	<columnHeader>
-		<band height="87" splitType="Stretch">
+		<band height="104" splitType="Stretch">
 			<image>
 				<reportElement positionType="Float" x="0" y="0" width="114" height="21" uuid="553c7c02-cb51-482c-932a-c0b0f829e932">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -115,8 +121,15 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="21" width="572" height="17" isRemoveLineWhenBlank="true" uuid="b15efa3f-82b4-4002-aabb-c3d09af232e3">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{addPageHeader}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" markup="html"/>
+				<textFieldExpression><![CDATA[$P{pageHeaderText}]]></textFieldExpression>
+			</textField>
 			<frame>
-				<reportElement mode="Opaque" x="0" y="21" width="554" height="54" backcolor="#A1A1A1" uuid="b47d4b4f-feb4-454e-a2b0-06f0bebe3541">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="38" width="554" height="54" backcolor="#A1A1A1" uuid="b47d4b4f-feb4-454e-a2b0-06f0bebe3541">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} != 1)]]></printWhenExpression>
 				</reportElement>
 				<box>
@@ -1292,7 +1305,14 @@
 		</band>
 	</detail>
 	<pageFooter>
-		<band height="32">
+		<band height="32" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="140" y="11" width="300" height="17" isRemoveLineWhenBlank="true" uuid="7a5009ad-85c1-4230-8710-ff1ee5d978eb">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{addPageFooter}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" markup="html"/>
+				<textFieldExpression><![CDATA[$P{pageFooterText}]]></textFieldExpression>
+			</textField>
 			<textField>
 				<reportElement x="450" y="14" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
 				<textElement textAlignment="Right"/>

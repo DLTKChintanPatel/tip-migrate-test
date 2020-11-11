@@ -1,10 +1,11 @@
-// LINT_TAG F1752B6222AEF2ED5A7D4D21D8DCC39E111CA4F05BA0D60A337CF857E0803130
+// LINT_TAG A73CB3A5DC1D22B0C0D45C066DBD6BB5771A06FB58D9A5365656787D7FC77F5B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
@@ -222,12 +223,48 @@ public class IpInspectionReportService {
         requestDTO.setLockRecord(false);
         IPInspectionResponseDTO ipRecordDetail = inspectionService.getIPInspectDetail(requestDTO);
 
+        String addPageHeader = "F";
+        String addPageFooter = "F";
+        String pageHeaderText = "";
+        String pageFooterText = "";
+
         if (!isNull(ipRecordDetail)) {
             List<File> cleanupList = new ArrayList<>();
             String inspectorRemarks = "";
             List<IpCriteriaSubReportDTO> ipCriteriaSubReportList = new ArrayList<>();
             IPInspectRecord ipRecord = ipRecordDetail.getIpRec();
             ipRecordDataSource.add(ipRecord);
+
+            IpType ipType = ipRecordDetail.getIpTypeObj();
+            if(!isNull(ipType)) {
+                addPageHeader = ipType.getAddPageHeader();
+                addPageFooter = ipType.getAddPageFooter();
+                if (!isNull(ipType.getPageHeaderMtsn())) {
+                    MemoRequestDTO memoRequest = new MemoRequestDTO();
+                    memoRequest.setModuleType("IP");
+                    memoRequest.setMtsn(ipType.getPageHeaderMtsn());
+                    memoRequest.setrStatus("A");
+                    memoRequest.setBusinessUnit(ipRecord.getBusinessUnit());
+                    MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequest, ipRecord.getBusinessUnit(),
+                            false);
+                    if (!isNull(memoResponseDTO) && !isNullorEmpty(memoResponseDTO.getText())) {
+                        pageHeaderText = memoResponseDTO.getText();
+                    }
+                }
+                if (!isNull(ipType.getPageFooterMtsn())) {
+                    MemoRequestDTO memoRequest = new MemoRequestDTO();
+                    memoRequest.setModuleType("IP");
+                    memoRequest.setMtsn(ipType.getPageFooterMtsn());
+                    memoRequest.setrStatus("A");
+                    memoRequest.setBusinessUnit(ipRecord.getBusinessUnit());
+                    MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequest, ipRecord.getBusinessUnit(),
+                            false);
+                    if (!isNull(memoResponseDTO) && !isNullorEmpty(memoResponseDTO.getText())) {
+                        pageFooterText = memoResponseDTO.getText();
+                    }
+                }
+            }
+
             List<String> attachmentFileNames = reportService.getAttachmentList(attachMgr,
                     new AttachmentRequestDTO("IP", "A", ipRecord.getAttachmentGrp(), ipRecord.getBusinessUnit()),
                     request.isPrintAttachment());
@@ -363,6 +400,10 @@ public class IpInspectionReportService {
             parameters.put("ipMeasurementDetails", ipMeasurementDetailDataSource);
             parameters.put("ipResultToolUsage", ipResultToolUsageDataSource);
             parameters.put("abbreviatedCriteria", ipAbbreviatedCriteriaDataSource);
+            parameters.put("addPageHeader", addPageHeader);
+            parameters.put("addPageFooter", addPageFooter);
+            parameters.put("pageHeaderText", pageHeaderText);
+            parameters.put("pageFooterText", pageFooterText);
 
             if ( !cleanupList.isEmpty() ) {
                 for (File f : cleanupList) {
