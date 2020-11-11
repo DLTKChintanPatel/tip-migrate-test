@@ -1,4 +1,4 @@
-// LINT_TAG 6515EC55417A31F549870C9277FB0D2DD01B0CDA9825905825D34A0E04AD6A57
+// LINT_TAG 75A616C8D2C7B799B71EFFA4A547621AA5C408E5DB41F25CAB01DD78D1C654EB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -50,7 +50,7 @@ class IpInspectController extends ComponentController {
         this.savingNewIpRecord = false;
         this.findFormLoaded = {};
         this.scope = $scope;
-        this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
+        this.domain.IPAccess = (this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) ? 'V' : this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = false;
@@ -3260,7 +3260,7 @@ class IpInspectController extends ComponentController {
         } else if ( this.domain.IPAccess != 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly);
         }
         return returnVal;
     }
@@ -3668,7 +3668,7 @@ class IpInspectController extends ComponentController {
         this.ipInspectIdent = {};
         let deferred = this.$q.defer();
         //No need to call if there are no custom elements in screen
-        this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn
+        this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn;
         if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn && this.customDataDivArrayforNC && this.customDataDivArrayforNC.length > 0) {
             let params = {
                 "elementId":    this.customDataDivArrayforNC,

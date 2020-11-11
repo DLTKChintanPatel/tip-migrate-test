@@ -1,4 +1,4 @@
-// LINT_TAG FB72FCB16D8E5122917F4AB2BC7FEFDFDE4C077A21A4958B15D1C4789EDBC04F
+// LINT_TAG A4B859464600646338CDCEDAA73B0E0110FBFD4C7639A2D150D64D1FADA5E975
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -76,6 +76,10 @@ class SfeTestInspectListController extends SfeTestInspectController {
         } else {
             this.disableCreatetest = true;
         }
+
+        if (this.domain.sfeViewOnly) {
+            this.disableCreatetest = true;
+        }
     }
 
     activate() {
@@ -146,7 +150,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
                         angular.element('#warningMessYesNo').modal('show');
                     }
 
-                    if ((data.testInspectList && data.testInspectList.length === 0) && (this.userHasSkillLevel && !this.selectedPartOnHold)) {
+                    if ((data.testInspectList && data.testInspectList.length === 0) && (this.userHasSkillLevel && !this.selectedPartOnHold) && !this.domain.sfeViewOnly) {
                         this.navToTestInspectDetail(data, false);
                     }
 

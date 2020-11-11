@@ -1,4 +1,4 @@
-// LINT_TAG 227A7818EB1C6EA07C587C494FDF5C4729D1C0FB332300D38C7E56AA6C80725
+// LINT_TAG 9585D618314DC963C7396450DD6DBA959F0969B63003DBD7347F7023322DF628
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -419,7 +419,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     hasViewOnlyAccess() {
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E') {
-            if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrderStatus === 'CLS') {
+            if (this.domain.selectedWorkOrderData && (this.domain.selectedWorkOrderData.workOrderStatus === 'CLS' || this.woIsViewOnly())) {
                 return true;
             } else {
                 return false;
@@ -1120,6 +1120,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.setHeaderInfo(rowData, self);
         self.domain.stepsToColor = [];
 
+        this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         self.domain.disableWOButtons = (this.hasViewOnlyAccess() ||
                     (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED') ||
                     (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != null && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED') ||
@@ -1320,6 +1321,8 @@ class ShopFloorExecutionController extends ComponentController {
                                     message += rowMessage + "\n\n";
                                 });
                                 this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.domain.sfeViewOnly = true;
+                                this.domain.disableWOButtons = true;
                             }
                         }
                     } else {
@@ -1349,6 +1352,8 @@ class ShopFloorExecutionController extends ComponentController {
                                         message += rowMessage + "\n\n";
                                     });
                                     this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    this.domain.sfeViewOnly = true;
+                                    this.domain.disableWOButtons = true;
                                 }
                             }
                         }
@@ -10343,9 +10348,9 @@ class ShopFloorExecutionController extends ComponentController {
     calculateTransaction(forIssuedQuantity) {
         let serialNumbers = this.getSelectedUlSerialNumbers();
         //updating if user wants to transact decimals on serials let them. 41719
-        this.transactMaterialPartQuantity = this.transactMaterialModalTransactionQuantity;
-        // serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
-        //     Math.floor(this.transactMaterialModalTransactionQuantity / serialNumbers.length);
+        this.transactMaterialPartQuantity =
+            serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
+                this.transactMaterialModalTransactionQuantity / serialNumbers.length;
         for (let row of getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()) {
             this.actuallyCalculateTransaction(row, forIssuedQuantity);
         }
@@ -14056,6 +14061,10 @@ class ShopFloorExecutionController extends ComponentController {
 
     hideTraceableItemAndValue() {
         return (lodash.get(this, 'userData.businessUnitObj.materialTransaction', 'F') != 'T');
+    }
+
+    woIsViewOnly() {
+        return this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && this.domain.selectedWorkOrderData.manufacturingPlanRequired == "T";
     }
 }
 

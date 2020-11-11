@@ -1,4 +1,4 @@
-// LINT_TAG 3589AC2FCD9A99CCF9A7280A133FD46E692BB3F8CD97C8D087F5FE5ABC7FFD0A
+// LINT_TAG 32F3A9BFE62FCE3C97A03EB2E293F17A1FAF670CB9265328FBA53A7A49D55797
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -182,6 +182,10 @@ class IpInspectInspectController extends IpInspectController {
                     }
                 });
             }
+        }
+
+        if (!this.canEditIP()) {
+            this.setScreenViewOnly();
         }
     }
 
@@ -1912,8 +1916,8 @@ class IpInspectInspectController extends IpInspectController {
 
         return this.ipInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
             if (result.message) {
-                let warningMessage = self.getVariMessage(result.message);
-                this.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = this.getVariMessage(result.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
                 if (rowData) {
