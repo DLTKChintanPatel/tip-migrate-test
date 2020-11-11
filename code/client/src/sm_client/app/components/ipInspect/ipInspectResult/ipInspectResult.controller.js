@@ -1,4 +1,4 @@
-// LINT_TAG F10AE1D9D2881F2C577091301950C4AC9DDE9B78C35460901552B77F8223C70E
+// LINT_TAG 273542BA4B04E5FCB7C794C106B0D7E70C3D2888B5D9589AAEE1EDC3F2927B4E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -452,6 +452,10 @@ class IpInspectResultController extends IpInspectController {
                     }
                 });
             }
+        }
+
+        if (!this.canEditIP()) {
+            this.setScreenViewOnly();
         }
     }
     assignViewDataSources ( traceableRecord ) {
@@ -3142,7 +3146,7 @@ class IpInspectResultController extends IpInspectController {
         } else if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType != 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly);
         }
         return returnVal;
     }

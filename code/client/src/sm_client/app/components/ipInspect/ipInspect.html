@@ -46,7 +46,7 @@
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canEditIP() || vm.domain.lockedByOther || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' "
-                    ng-click="vm.reverseIP()">
+                    ng-click="vm.canEditIP() && vm.reverseIP()">
                     {{ vm.vari[0].REVERSE }}
                 </button>
                 <button class="btn" title="Report" ng-click="vm.openReportModal()">
