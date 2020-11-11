@@ -1741,8 +1741,11 @@ class CaIdentificationController extends CorrectiveActionController {
                                     this.domain.setSelectedListRow(this.caRecord);
                                     this.domain.caData.caResults = this.caRecord;
                                     // this.eraseRedBorders();
-                                    this.saveCustomElementsData();
-                                    this.updateViews();
+                                    // this.saveCustomElementsData();
+                                    let dataSegmentSaved = this.saveCustomElementsData();
+                                    dataSegmentSaved.then(() => {
+                                        this.updateViews();
+                                    });
                                 } else {
                                     this.caRecord = this.caData.caResults = angular.copy(data.caRecord);
                                     super.setHeaderInfo(this.caRecord, this.parentScope);
@@ -1756,18 +1759,21 @@ class CaIdentificationController extends CorrectiveActionController {
                                     this.caData.subtierSuppliers = data.subtierSuppliers;
                                     this.caData.caCategories = data.caCategories;
                                     // this.eraseRedBorders();
-                                    this.saveCustomElementsData();
-                                    this.updateViews();
-                                    this.setIsStatusViewOnly(false);
-
-                                    let CaList = this.domain.getCurrentGridResults();
-                                    CaList.push(this.caRecord);
-                                    this.domain.setCurrentGridResults(CaList);
-                                    this.domain.allSelectedListRows = [ this.caRecord ];
-                                    this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length - 1);
-                                    this.domain.setCaRecord(this.caRecord);
-                                    this.domain.setSelectedListRow(this.caRecord);
-                                    // this.caLinkedDocumentGridData = data.caLinkedDocuments;
+                                    // this.saveCustomElementsData();
+                                    let dataSegmentSaved = this.saveCustomElementsData();
+                                    dataSegmentSaved.then(() => {
+                                        this.updateViews();
+                                        this.setIsStatusViewOnly(false);
+    
+                                        let CaList = this.domain.getCurrentGridResults();
+                                        CaList.push(this.caRecord);
+                                        this.domain.setCurrentGridResults(CaList);
+                                        this.domain.allSelectedListRows = [ this.caRecord ];
+                                        this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length - 1);
+                                        this.domain.setCaRecord(this.caRecord);
+                                        this.domain.setSelectedListRow(this.caRecord);
+                                        // this.caLinkedDocumentGridData = data.caLinkedDocuments;
+                                    });
                                 }
                                 if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                                     this.unlockCa(this.domain.getCaRecord().casn);
@@ -2194,6 +2200,12 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
                 // this.drawAsterisks();
                 this.updateViews();
+                if (this.loadCustomDataFromOtherModule) {  
+                    this.loadCustomDataFromOtherModule = false;
+                    if (this.stateParams.caDataInfo && this.stateParams.caDataInfo.caRecordParams && this.stateParams.caDataInfo.caRecordParams.customElementsData && this.stateParams.caDataInfo.caRecordParams.customElementsData.length>0) {
+                        this.assignCustomDataToElement(this.stateParams.caDataInfo.caRecordParams.customElementsData);
+                    }
+                }
                 if (!this.caRecord) {
                     this.setScreenViewOnly();
                 }
@@ -2331,6 +2343,16 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate == "P" ? "V" : this.caType.custDueDateValidate, "F", "F");
                 this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, "F", "F");
                 this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F", "F");
+            }
+             //enable disable custom data elements based on isLocked param
+            if (this.lookUpUIElementById) {
+                for (var key in this.lookUpUIElementById) {
+                    if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                        if (this.lookUpUIElementById[key].isLocked == true) {
+                            this.lookUpUIElementById[key].isReadOnly = true;
+                        }
+                    }
+                }
             }
         }
     }
@@ -3871,6 +3893,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord.modLinkNum = this.stateParams.caDataInfo.caRecordParams.modLinkNum;
         this.caData.caResults = this.caRecord;
         this.caRecord.canumber = this.caRecord ? this.caRecord.caType + '-NEW' : 'CA-NEW';
+        this.loadCustomDataFromOtherModule = true;
     }
 
     handleCreatedCaRecordFromNC(caRecord) {

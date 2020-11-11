@@ -1688,6 +1688,7 @@ class TcDetailController extends TraceableConfigurationController {
                         //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
                         this.isTcDetailFromChange = false;
                         this.updateRows().then(() => {
+                            this.haveChangesBeenMade = false;
                             resolve([]);
                         });
                     }

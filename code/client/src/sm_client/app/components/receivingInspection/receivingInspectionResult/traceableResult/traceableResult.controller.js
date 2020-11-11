@@ -1,4 +1,4 @@
-// LINT_TAG 99D6411DFC60547AC4F57DD63C63D419CD3F21C20F5C5FD2F3EBB8CA56BE38F
+// LINT_TAG BB2F8620F0091B43B9A790D1CD48D65D384D9D3902C01A9E20C672E1D7C90F1B
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -309,7 +309,6 @@ class TraceableResultController extends RIResultController {
             if ( e.dataField == "shelfLifeExpire" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
-                    e.row.data.shelfLifeExpire =  self.traceableResultService.dateToFrmtDateDetailed(args.value);
                     self.valueChanged();
                 };
             }

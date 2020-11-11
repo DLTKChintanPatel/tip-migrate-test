@@ -1,4 +1,4 @@
-// LINT_TAG AA9C50D346BA6E0CBEA5254BF62DA4DCA8D38DA13CAA193BFEF6EE743EA1E64E
+// LINT_TAG FC42B784E096373ABC853A5649B1ACB497C0276A1AC941ECE1FDA1094F5AFBBC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3714,9 +3714,6 @@ class ncDispositionController extends NonconformanceController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncDispositionService.getTraceGridColumns( this.vari[0] );
         gridConfig.height = 400;
-        gridConfig.scrolling = {
-            "mode": 'infinte'
-        };
         gridConfig.selection = {
             "mode": 'multiple'
         };
@@ -3767,9 +3764,6 @@ class ncDispositionController extends NonconformanceController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncDispositionService.getAssignGridColumns( this.vari[0] );
         gridConfig.height = 400;
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
         gridConfig.selection = {
             "mode": 'multiple'
         };

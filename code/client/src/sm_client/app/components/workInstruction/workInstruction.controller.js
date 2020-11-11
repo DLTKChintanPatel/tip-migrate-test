@@ -1,4 +1,4 @@
-// LINT_TAG FF9A1250A7FE559E48C7EA6E819B8ED52E6495BCFCC95B36581502ECDB4BF9
+// LINT_TAG AEEC4EE822D34E9CBFC6C72748ADA9C6FFBC9B60BB3B9933FBF5B8C2A6730A47
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -455,6 +455,11 @@ class WorkInstructionController extends ComponentController {
                     !this.isBlankField(this.domain.workInstructions.specificInstructionsHeader.routeCode)) {
                     flag = true;
                 }
+            }
+            if (!this.objectIsEmpty(this.domain.workInstructions.header) 
+                    && this.domain.workInstructions.header.approvalStatus == 'NEW'
+                    && this.domain.workInstructions.header.planNumber != 0) {
+                flag = false;
             }
         }
         return flag;

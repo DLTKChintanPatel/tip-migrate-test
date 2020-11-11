@@ -1,4 +1,4 @@
-// LINT_TAG A51F34DBB8D0247E803220C7603243AF8DDC08B7EA2872AEC84536EFF5F99DED
+// LINT_TAG 29828C78ABE7A15B744550830A2EE3E98800C9429B1A7B5ED634891EF5C2A104
 'use strict';
 import $log from 'hlog';
 
@@ -311,6 +311,10 @@ class workInstructionService {
                 return data.sfePwAdmin.alwEditWorkOrder === 'T' ? true : false;
             }
         });
+    }
+
+    getMemoText(params) {
+        return this.dataService.getMemo(params).then(result => result.data);
     }
 
     static factory(dataService) {

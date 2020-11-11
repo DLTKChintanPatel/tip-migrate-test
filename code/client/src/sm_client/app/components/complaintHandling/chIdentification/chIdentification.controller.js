@@ -1323,6 +1323,7 @@ class ChIdentificationController extends ComplaintHandlingController {
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType(scope) {
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.chType.forceChSummary = self.lookUpUIElementById.chSummary.forceRequired ? "T" : "F";
         self.chType.reqComplaintQuantity = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
         self.chType.customerValidate = self.lookUpUIElementById.customerNumber.validationType;

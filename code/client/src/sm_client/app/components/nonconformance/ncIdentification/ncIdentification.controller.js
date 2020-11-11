@@ -2250,6 +2250,12 @@ class NcIdentificationController extends NonconformanceController {
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
+                if (this.loadCustomDataFromOtherModule) {  
+                    this.loadCustomDataFromOtherModule = false;
+                    if (this.stateParams.ncDataInfo && this.stateParams.ncDataInfo.ncRecordParams && this.stateParams.ncDataInfo.ncRecordParams.customElementsData && this.stateParams.ncDataInfo.ncRecordParams.customElementsData.length>0) {
+                        this.assignCustomDataToElement(this.stateParams.ncDataInfo.ncRecordParams.customElementsData);
+                    }
+                }
                 this.showHideQtySection();
             });
         });
@@ -2445,6 +2451,17 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
 
         this.disableNcQtyFld();
+
+        //enable disable custom data elements based on isLocked param
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    if (this.lookUpUIElementById[key].isLocked == true) {
+                        this.lookUpUIElementById[key].isReadOnly = true;
+                    }
+                }
+            }
+        }
     }
 
     checkEditiableOnWaWclCls(editAccess, statusList) {
@@ -6679,6 +6696,7 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceBySerial = this.stateParams.ncDataInfo.ncRecordParams.isSerialized;
         this.isTraceByLotDateHeat = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
+        this.loadCustomDataFromOtherModule = true;
         this.loadPartNumberDetails(this.ncRecord.ncPn);
 
         if (this.stateParams.fromModule == "GT_REPAIR" && this.ncRecord.ncToolNum ) {
