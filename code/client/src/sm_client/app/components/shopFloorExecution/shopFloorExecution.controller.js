@@ -1,4 +1,4 @@
-// LINT_TAG 227A7818EB1C6EA07C587C494FDF5C4729D1C0FB332300D38C7E56AA6C80725
+// LINT_TAG 16812B0265457ACBD15CFCB06E795377A3F94FAEA0A46B558EAABE3B43C48B02
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10343,9 +10343,9 @@ class ShopFloorExecutionController extends ComponentController {
     calculateTransaction(forIssuedQuantity) {
         let serialNumbers = this.getSelectedUlSerialNumbers();
         //updating if user wants to transact decimals on serials let them. 41719
-        this.transactMaterialPartQuantity = this.transactMaterialModalTransactionQuantity;
-        // serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
-        //     Math.floor(this.transactMaterialModalTransactionQuantity / serialNumbers.length);
+        this.transactMaterialPartQuantity =
+            serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
+                this.transactMaterialModalTransactionQuantity / serialNumbers.length;
         for (let row of getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()) {
             this.actuallyCalculateTransaction(row, forIssuedQuantity);
         }
