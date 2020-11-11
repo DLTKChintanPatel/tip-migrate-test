@@ -1,4 +1,4 @@
-// LINT_TAG 7114BF68F88D8EA0D74CEFB4C6D8BABF47F319DCC27D806FD1452CEC68914B2B
+// LINT_TAG BB093D0A478B0824619506D5EA4B2A4E9D5E0907E0F8631AE114DE090C796FF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,6 +100,7 @@ import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIssuedToUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterDeleteReactiveDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
@@ -875,29 +876,37 @@ public class GageAndToolService {
         }
     }
     
-    public GtMasterResponseDTO deleteReactiveGtMaster(GtMasterRequestDTO req) throws Exception {
-        GtMasterResponseDTO response = new GtMasterResponseDTO();
+    public GtMasterDeleteReactiveDTO deleteReactiveGtMaster(GtMasterDeleteReactiveDTO req) throws Exception {
+        GtMasterDeleteReactiveDTO response = new GtMasterDeleteReactiveDTO();
 //        Avoid unused local variables such as 'businessUnits'
 //        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         String rStatus =  req.isIsDeleting() ? "A" : req.isIsReactivating() ? "I" : "A";
-        GtMaster gtMaster = gtMasterDao.getGtMaster(req.getBusinessUnit(), req.getToolNum(), rStatus);
+        List<String> gtMasterToolNumList = req.getToolNums();
+        List<String> failedList = new ArrayList<>();
+        for(String toolNum : gtMasterToolNumList) {
+            GtMaster gtMaster = gtMasterDao.getGtMaster(req.getBusinessUnit(), toolNum, rStatus);
 
-        if(gtMaster == null) {
-            response.setMessage("RECORD_NOT_FOUND");
-        } else {
-            if(req.isIsDeleting()) {
-                gtMaster.setRStatus("I");
-            } else if(req.isIsReactivating()){
-                gtMaster.setRStatus("A");
-            }
-            gtMaster.setWhoModified(userInfo.getLoginId());
-            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-            gtMaster.setDateModified(dateUtils.getCurrentDBDate());
-            gtMaster.setWhoModified(userInfo.getLoginId());
+            if (gtMaster == null) {
+                response.setMessage("RECORD_NOT_FOUND");
+                failedList.add(toolNum);
+            } else {
+                if (req.isIsDeleting()) {
+                    gtMaster.setRStatus("I");
+                } else if (req.isIsReactivating()) {
+                    gtMaster.setRStatus("A");
+                }
+                gtMaster.setWhoModified(userInfo.getLoginId());
+                gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+                gtMaster.setWhoModified(userInfo.getLoginId());
 //            copyProperties(req, gtMaster);
-            gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
+                gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
+            }
         }
 //        BeanUtils.copyProperties(gtMaster, response);
+        if(!failedList.isEmpty()) {
+            response.setToolNums(failedList);
+        }
         return response;
     }
     
