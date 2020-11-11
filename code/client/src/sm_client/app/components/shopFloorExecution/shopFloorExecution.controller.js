@@ -1,4 +1,4 @@
-// LINT_TAG 9585D618314DC963C7396450DD6DBA959F0969B63003DBD7347F7023322DF628
+// LINT_TAG 953C7C3F350DC9C8B580D82E5C51A33E2A603068D2D6570CE80A55BEE50B355E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10554,6 +10554,7 @@ class ShopFloorExecutionController extends ComponentController {
                     "partNumber":   this.currentLowerRecord.llPartNumber
                 };
                 this.shopFloorExecutionService.getItemMaster( params ).then( result =>{
+                    this.tempInventoryGridData = inventoryItem;
                     let itemMaster = result.itemMaster;
                     if (!this.isNull(itemMaster.roomLifeWarningMinutes) && !this.isNull(inventoryItem.remainingRoomMinutes) && itemMaster.roomLifeWarningMinutes  > inventoryItem.remainingRoomMinutes) {
                         let warningMessage = this.getVariMessage("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_OK");
