@@ -1,4 +1,4 @@
-// LINT_TAG BB093D0A478B0824619506D5EA4B2A4E9D5E0907E0F8631AE114DE090C796FF1
+// LINT_TAG CAA9D19EF09F61B203277946D43E6844D37A49BA6AA708D2A142AFF7A101CBB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1856,9 +1856,8 @@ public class GageAndToolService {
                 gtMaster.setGtStatusCode("IE");
                 gtMaster.setStatusCodeDate(currentDbDate);
                 gtMaster.setDueDate(null);
-                gtMaster.setWhoModified("system");
                 gtMaster.setDateModified(currentDbDate);
-                gtMaster.setWhoModified(request.getEmployee());
+                gtMaster.setWhoModified(userInfo.getLoginId());
                 gtMaster.setLocationCode(null); 
                 gtMaster.setToolCriticalityCode(transaction.getToolCriticalityCode());
                 gtMaster.setPriority(transaction.getPriority());
@@ -2182,7 +2181,7 @@ public class GageAndToolService {
         }
         gtMaster.setStatusCodeDate(currentDbDate);
         gtMaster.setDateModified(currentDbDate);
-        gtMaster.setWhoModified(request.getEmployee());
+        gtMaster.setWhoModified(userInfo.getLoginId());
         gtMaster.setStatusCodeLogin(request.getEmployee());
         gtMaster.setDueDate(newDueDate);
         gtMaster.setEscTransDate(null);
