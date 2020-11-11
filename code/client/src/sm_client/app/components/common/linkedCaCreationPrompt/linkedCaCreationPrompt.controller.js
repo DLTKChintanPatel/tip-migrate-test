@@ -13,6 +13,7 @@ class LinkedCaCreationPromptController {
         this.dataService = dataService;
         this.$state = $state;
         this.$scope = $scope;
+        this.$q = $q;
         this.dataSegmentListGridContainer = 'dataSegmentListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -45,6 +46,11 @@ class LinkedCaCreationPromptController {
         this.allowLetterSelect = params.allowLetterSelect;
         this.defaultLine = params.defaultLine;
         this.caDataField = params.caDataField;
+        this.moduleFk = params.moduleFk;
+        this.moduleRev = params.moduleRev;
+        this.moduleName = params.moduleName;
+        this.moduleSn = params.moduleSn;
+        this.screenName = params.screenName;
     }
 
     isNullOrEmpty(field) {
@@ -177,7 +183,94 @@ class LinkedCaCreationPromptController {
         }
     }
 
+    /**Load custom element in screen */
+    loadCustomElements() {
+        let deferred = this.$q.defer();
+        let params = {
+            "moduleFk": this.moduleFk,
+            "moduleRev": this.moduleRev,
+            "moduleSn":  this.moduleSn,
+            "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : "",
+            "moduleName": this.moduleName,
+            "screenName": this.screenName
+        };
+        // this.customDataCaptureView = [];
+        this.customElements = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.dataService.getAllCustomElements(params).then(data => {
+                let message = data.message;
+                if (!message) {
+                    this.customDataDivArray = [];
+                    if (data.data.elements && data.data.elements.length > 0) {
+                        this.customElements = data.data.elements;
+                        for (let i = 0; i < data.data.elements.length; i++) {
+                            if (data.data.elements[i].canFlowOver == "T") {
+                                this.customDataDivArray.push(data.data.elements[i].elementId);
+                            }
+                        }
+                    }
+                }
+            });
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
+        }
+    }
+
+    loadCustomElementsData() {
+        this.customElementsData = {};
+        let deferred = this.$q.defer();
+        //No need to call if there are no custom elements in screen
+        if (this.parentRecord && this.customDataDivArray && this.customDataDivArray.length > 0) {
+            if (this.moduleName == "NC" && this.parentRecord.ncsn) {
+                let params = {
+                    "elementId": this.customDataDivArray,
+                    "ncsn": this.parentRecord.ncsn,
+                    "screenName": this.screenName,
+                    "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : ""
+                };
+                return this.dataService.getSavedCustomElementDataForNc(params).then(data => {
+                    let message = data.data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMessLinedCaCreate').modal('show');
+                    } else {
+                        if (data.data.customElementsData) {
+                            this.customElementsData = data.data.customElementsData;
+                        }
+                    }
+                });
+            } else if (this.moduleName == "CH" && this.parentRecord.chsn) {
+                let params = {
+                    "elementId":    this.customDataDivArray,
+                    "chsn":         this.parentRecord.chsn,
+                    "screenName":   this.screenName,
+                    "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : ""
+                };
+                return this.dataService.getSavedCustomElementDataForCh(params).then(data => {
+                    let message = data.data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMessLinedCaCreate').modal('show');
+                    } else {
+                        if (data.data.customElementsData) {
+                            this.customElementsData = data.data.customElementsData;
+                        }
+                    }
+                });
+            } else {
+                deferred.resolve([]);
+                return deferred.promise;
+            }
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
+        }
+    }
+
     createCaWithCaType(caType) {
+        this.loadCustomElements().then(() => {
+            this.loadCustomElementsData().then(() => {
         //Return if no parentRecordSelected
         let params = {
             "loginId":                 this.userData.loginId,
@@ -237,7 +330,10 @@ class LinkedCaCreationPromptController {
             "followupText":         '',
             "effectivenessText":    '',
             "dateExtendedComments": '',
-            "modLinkNum":           (this.parentModule == "NC" ? this.parentRecord.ncnumber : "")
+                    "modLinkNum": (this.parentModule == "NC" ? this.parentRecord.ncnumber : ""),
+                    "screenName": this.screenName,
+                    "moduleSn": this.moduleSn,
+                    "customElementsData": this.customElementsData
         };
 
         this.attachmentGrp = 0;
@@ -259,6 +355,8 @@ class LinkedCaCreationPromptController {
         } else {
             this.processCreateCaWithCaType (caType, params);
         }
+		    });
+        });
     }
 
     processCreateCaWithCaType (caType, params) {
@@ -284,6 +382,7 @@ class LinkedCaCreationPromptController {
         //         }
         //     }
         // });
+
     }
 
     shouldAutoLoadDiscrepancyDesc (lineData) {

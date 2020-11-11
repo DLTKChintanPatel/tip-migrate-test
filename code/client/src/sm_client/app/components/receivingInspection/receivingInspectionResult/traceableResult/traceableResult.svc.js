@@ -1,4 +1,4 @@
-// LINT_TAG 4E09400C425BB1ECD2D8FDF92E7C207FAF6B8714BF69A85C027808D9A246E6D7
+// LINT_TAG 3B3E48E1F51B49100027DBD4F053F97910ED47B28B60234E7EFF10FD9468B807
 'use strict';
 
 class TraceableResultService {
@@ -60,15 +60,11 @@ class TraceableResultService {
             "caption":      lang.TRACE_CODE
         },
         {
-            "alignment":          'center',
-            "dataField":          'shelfLifeExpire',
-            "allowEditing":       flag,
-            "caption":            lang.SHELF_LIFE_EXPIRATION,
-            "calculateCellValue": (data) => {
-                let cellValue = (data) ? this.dateToFrmtDateDetailed(data.shelfLifeExpire) : '';
-                return cellValue;
-            },
-            "dataType": 'date'
+            "alignment":    'center',
+            "dataField":    'shelfLifeExpire',
+            "allowEditing": flag,
+            "caption":      lang.SHELF_LIFE_EXPIRATION,
+            "dataType":     'date'
         },
         {
             "alignment":    'center',

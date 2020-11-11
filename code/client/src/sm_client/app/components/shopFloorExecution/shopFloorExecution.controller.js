@@ -1,4 +1,4 @@
-// LINT_TAG 1F0E5294828E3600BD2AFF80558078E451F03A693B9DCAFB355C226E84D32B9A
+// LINT_TAG BD6282A62ADB803DAC66C0B079452DA26152502F5F5205449C6A8D07B6348AF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -161,6 +161,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
         this.sfeOperationQuickGridConfig = {};
+        this.overrideInv = false;
+
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
                 this.buildQuickEntry(this.vari[0]);
@@ -1655,6 +1657,7 @@ class ShopFloorExecutionController extends ComponentController {
     cancelClickedFromWarnModal() {
         this.materialAllocationList = {};
         this.materialExpirSupOverrideFlag = false;
+        this.overrideInv = false;
         if (this.expirationWarningFromMaterialAllocationLoad) {
             this.okShopDataCollection();
         }
@@ -1734,6 +1737,15 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    continueTransaction() {
+        if (this.overrideInv) {
+            this.savedInventoryItemData = this.tempInventoryGridData;
+            this.transactMaterialModalClickTransactMain();
+            this.overrideInv = false;
+            this.expirationWarningFromMaterialAllocationLoad = false;
+        }
+    }
+
     performOverride() {
         let self = this;
         if (this.overrideComments && (!this.materialExpirSupOverrideFlag || this.materialExpirSupOverrideFlag === false)) {
@@ -1807,9 +1819,11 @@ class ShopFloorExecutionController extends ComponentController {
                             this.addMaterialToCustomElement();
                         }
                     }
+
                     this.drawRedBorder = false;
                     this.materialExpirSupOverrideFlag = false;
                     angular.element("#supervisorOverride").modal("hide");
+                    this.continueTransaction();
                 }
             });
         } else {
@@ -5018,6 +5032,11 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customDataCaptureView[i].dataSourceName = 'customElementData';
                     if (this.customDataCaptureView[i].elementType === 'timeControlled') {
                         this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+                        this.getMaxValForDateTimeFieldFromCurrentDate().then(maxDate => {
+                            this.customDataCaptureView[i].maxDateLimit = maxDate;
+                        });
+                        this.customDataCaptureView[i].startDateFieldChangeEventName = 'startStampClickEvent';
+                        this.customDataCaptureView[i].stopDateFieldChangeEventName = 'stopStampClickEvent';
                     }
                     if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
                         this.customDataCaptureView[i].width = "col-xs-12 col-sm-12 col-md-12";
@@ -6487,14 +6506,22 @@ class ShopFloorExecutionController extends ComponentController {
         this.initiateInventoryGrid(this.timeControlledElementForOvenAutoclave, true);
     }
 
-    startStampClickEvent(element, groupManagementInfo) {
+    getFormattedDateValueForTimeDurationFields(element, inputFieldId, bindValue) {
+        let inputValFromCalendarTool = document.getElementById(inputFieldId).value;
+        element.dataSource[bindValue] = this.frmtDateToDate(inputValFromCalendarTool);
+    }
+
+    startStampClickEvent(element, groupManagementInfo, fromCalendarTool) {
+        if (fromCalendarTool) {
+            this.getFormattedDateValueForTimeDurationFields(element, element.id + "+'input1'", element.bindValue2);
+        }
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
                 this.dataService.getCurrentDBTime().then(result => {
                     element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
                 });
-            } else {
+            } else if (!fromCalendarTool) {
                 //Un-Stamp
                 element.dataSource[element.bindValue] = "";
             }
@@ -6505,7 +6532,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customElementData[element.id] = this.frmtDateToDate(result.data.currentDate, true);
                     this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[element.elementId], this.customElementData[element.id], element.dateTimeRow.completionDate);
                 });
-            } else {
+            } else if (!fromCalendarTool) {
                 //Un-Stamp
                 this.customElementData[element.id] = "";
             }
@@ -6526,17 +6553,30 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             //Un-Stemp
             if (element.elementType == "timeControlled") {
-                element.dataSource[element.bindValue2] = "";
+                if (!fromCalendarTool) {
+                    element.dataSource[element.bindValue2] = "";
+                }
                 this.updateTimeDurationFields(element);
             } else if (element.elementType == "datetime") {
-                element.dataSource[element.bindValue] = "";
+                if (!fromCalendarTool) {
+                    element.dataSource[element.bindValue] = "";
+                }
+            }
+            if (fromCalendarTool) {
+                this.startOperationIfNotStarted(groupManagementInfo);
+                if (this.checkForOvenAutoclave(element)) {
+                    this.initiateInventoryGrid(element, true);
+                }
             }
         }
         this.customeElementDataUpdated();
     }
 
-    stopStampClickEvent(element) {
+    stopStampClickEvent(element, fromCalendarTool) {
         //stamp click on stop
+        if (fromCalendarTool) {
+            this.getFormattedDateValueForTimeDurationFields(element, element.id + "+'input2'", element.bindValue3);
+        }
         if (!element.dataSource[element.bindValue3]) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
@@ -6546,7 +6586,9 @@ class ShopFloorExecutionController extends ComponentController {
             });
         } else {
             //Un-Stemp
-            element.dataSource[element.bindValue3] = "";
+            if (!fromCalendarTool) {
+                element.dataSource[element.bindValue3] = "";
+            }
             this.updateTimeDurationFields(element);
         }
         this.customeElementDataUpdated();
@@ -10456,6 +10498,45 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#inventoryItemNumberPrompt').modal('show');
     }
 
+    isNull(field) {
+        return (field == null || field == '');
+    }
+
+    processInventoryItem(inventoryItem) {
+        this.overrideInv = true;
+        this.dataService.getCurrentDBTime().then(result => {
+            if (!this.isNullOrEmpty(inventoryItem.shelfLifeExpirationDate) && new Date(result.data.currentDate) > new Date(inventoryItem.shelfLifeExpirationDate)) {
+                this.tempInventoryGridData = inventoryItem;
+                let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                this.expirationWarningFromMaterialAllocationLoad = true;
+                openMaterialExpirationWarningMessages(this, warningMessage, [ inventoryItem ]);
+            } else if (!this.isNullOrEmpty(inventoryItem.shelfLifeWipExpirationDate) && new Date(result.data.currentDate) > new Date(inventoryItem.shelfLifeWipExpirationDate)) {
+                this.tempInventoryGridData = inventoryItem;
+                let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                this.expirationWarningFromMaterialAllocationLoad = true;
+                openMaterialExpirationWarningMessages(this, warningMessage, [ inventoryItem ]);
+            } else {
+                let params = {
+                    "businessUnit": this.currentLowerRecord.businessUnit,
+                    "partNumber":   this.currentLowerRecord.llPartNumber
+                };
+                this.shopFloorExecutionService.getItemMaster( params ).then( result =>{
+                    let itemMaster = result.itemMaster;
+                    if (!this.isNull(itemMaster.roomLifeWarningMinutes) && !this.isNull(inventoryItem.remainingRoomMinutes) && itemMaster.roomLifeWarningMinutes  > inventoryItem.remainingRoomMinutes) {
+                        let warningMessage = this.getVariMessage("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_OK");
+                        warningMessage = warningMessage.replace("%1%", '(' + inventoryItem.remainingRoomMinutes + ')');
+                        warningMessage = warningMessage.replace("%2%", '(' + itemMaster.roomLifeWarningMinutes + ')');
+                        this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.continueTransaction();
+                        });
+                    } else {
+                        this.continueTransaction();
+                    }
+                });
+            }
+        });
+    }
+
     selectInventoryItemNumber () {
         let params = {
             "inventoryItemNumber": this.selectedInventoryItemNumber
@@ -10482,8 +10563,7 @@ class ShopFloorExecutionController extends ComponentController {
                         });
                         return;
                     }
-                    this.savedInventoryItemData = inventoryList[0];
-                    this.transactMaterialModalClickTransactMain();
+                    this.processInventoryItem(inventoryList[0]);
                 } else {
                     this.domain.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -13289,6 +13369,13 @@ class ShopFloorExecutionController extends ComponentController {
                 element.stopStampClickEventName = 'stopStampClickEvent';
                 element.ngChangeEventName = 'customeElementDataInstUpdated';
                 element.dataSourceName = 'customElementData';
+                if (element.elementType == 'timeControlled') {
+                    this.getMaxValForDateTimeFieldFromCurrentDate().then(maxDate => {
+                        element.maxDateLimit = maxDate;
+                    });
+                    element.startDateFieldChangeEventName = 'startStampClickEvent';
+                    element.stopDateFieldChangeEventName = 'stopStampClickEvent';
+                }
                 if (element.elementType === 'datetime') {
                     element.showStampUnStampButton = true;
                 }

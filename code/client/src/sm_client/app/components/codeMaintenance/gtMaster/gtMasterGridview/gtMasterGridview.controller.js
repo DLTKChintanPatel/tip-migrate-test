@@ -1,4 +1,4 @@
-// LINT_TAG 56A6D7898682D85ADE4A55A745421630EC44A89A982C9F5C3DD21E5389F91B26
+// LINT_TAG 27872FA88658BE04449B0B7F05AED5A702AB9BE4114E10DA6FAF2AF1B08EDBB7
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -192,6 +192,7 @@ class GTMasterGridViewController extends GTMasterController {
             $log.info( 'onContentReady', e );
             superOnContentReady( e, true );
             var keys = e.component.getSelectedRowKeys();
+            self.domain.multipleSelectedRecords = null;
             if (self.domain.originalGridData.length > 0) {
                 let filter = e.component.getCombinedFilter();
                 $log.info( 'filter', filter );
@@ -222,6 +223,7 @@ class GTMasterGridViewController extends GTMasterController {
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            self.domain.multipleSelectedRecords = e.selectedRowsData;
             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
             self.selectedGtMasters = e.selectedRowsData;
