@@ -1,4 +1,4 @@
-// LINT_TAG 7731A787ABEC8E73CBF7C3008644C42D486C3115A22304467FD0D9E6B48D7FEC
+// LINT_TAG 84860B30A60D63AAA955E63552A3BBA022DD1F08E6138377AC3C33DF789F4100
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4024,8 +4024,7 @@ public class InspectionService {
         rec.setWhoModified( loginId );
     }
 
-    private FaiDTO createFirstReceipt(FaiDTO req, IpSetup ipSetup) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
+    private FaiDTO createFirstReceipt(FaiDTO req, IpSetup ipSetup, Session session) throws Exception {
 
         List<String> warningsAccepted = new ArrayList<>();
         FaiDTO response = new FaiDTO();
@@ -4134,8 +4133,7 @@ public class InspectionService {
         return response;
     }
 
-    private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup ) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
+    private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup, Session session ) throws Exception {
         List<String> warningsAccepted = new ArrayList<>();
         IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
         FaiDTO response = new FaiDTO();
@@ -4206,11 +4204,22 @@ public class InspectionService {
         }
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
-                
-        if ( req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0 ) {
-            response = createFirstReceipt( req, ipSetup );
-        } else {
-            response = updateFirstReceipt( req, ipSetup );
+        //Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
+            if ( req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0 ) {
+                response = createFirstReceipt( req, ipSetup, session );
+            } else {
+                response = updateFirstReceipt( req, ipSetup, session );
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
         }
         
         return response;
