@@ -1,4 +1,4 @@
-// LINT_TAG 7731A787ABEC8E73CBF7C3008644C42D486C3115A22304467FD0D9E6B48D7FEC
+// LINT_TAG C9FA62F604A8117ECD45BD5CC2473ECCF4159F761663FCFA48D16AC0EFD8F47D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3796,7 +3796,7 @@ public class InspectionService {
             
             for ( SerialDTO serialList1 : serialList ) {
                 for ( IpTransact transactData1 : transactData ) {
-                    if ( serialList1.getSerialNum() == transactData1.getSerialNum() ) {
+                    if ( serialList1.getSerialNum().equals(transactData1.getSerialNum()) ) {
                         overlap.add( serialList1.getSerialNum() );
                     }
                 }
