@@ -546,6 +546,7 @@ class QueryBuilderController extends ComponentController {
                         this.runQuery(this.defaultQuery, 'QB');
                     }
                 }
+                this.origsrc = angular.copy(this.valsrc);
             }
             this.$timeout(() => {
                 angular.element( '#queryFindTab' ).trigger( 'click' );
@@ -1172,10 +1173,11 @@ class QueryBuilderController extends ComponentController {
                     case "choicemulti":
                         element.elementType = "QBchoicemulti";
                         element.dropdownselection = "op" + oid;
-                        element.dataSource[element.bindValue] = this.valsrc["op" + oid].map(x => x.id);
+                        this.valsrc = angular.copy(this.origsrc);
+                        element.dataSource[element.bindValue] = angular.copy(this.valsrc["op" + oid].map(x => x.id));
                         if (this.valsrc["op" + oid].filter(x => x.val2 != null).length > 0) {
                             element.selectList = angular.copy(this.valsrc["op" + oid]);
-                            let list = this.valsrc["op" + oid].filter(x => x.val2 == 'T');
+                            let list = angular.copy(this.valsrc["op" + oid].filter(x => x.val2 == 'T'));
                             element.dataSource[element.dropdownselection] = list;
                             element.dataSource[element.bindValue] = list.map(x => x.id);
                             element.showCheckbox = true;
