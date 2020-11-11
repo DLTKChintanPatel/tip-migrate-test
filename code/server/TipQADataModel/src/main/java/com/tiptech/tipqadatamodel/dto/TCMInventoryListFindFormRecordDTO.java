@@ -1,4 +1,4 @@
-// LINT_TAG 84317E00BC64B946B163D3EF4F475929B1753E9AE412EDFD8AA76F3EA27CA9FF
+// LINT_TAG 3F7C9B675EDABF0F9545D2A2518B9B516DBC4BCB4AF77ED06CBCEAB85E15A871
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
+    private Long remainingRoomMinutes;
 
     public TCMInventoryListFindFormRecordDTO() {
     }
@@ -139,5 +140,13 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
 
     public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
         this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
+    }
+
+    public Long getRemainingRoomMinutes() {
+        return remainingRoomMinutes;
+    }
+
+    public void setRemainingRoomMinutes(Long remainingRoomMinutes) {
+        this.remainingRoomMinutes = remainingRoomMinutes;
     }
 }
