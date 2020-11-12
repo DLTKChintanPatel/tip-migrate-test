@@ -1,4 +1,4 @@
-// LINT_TAG 3BF010B4CB4D37BA757172DC7CCAB67D5CBAE9DDC25FFFBA238673DB2087BC56
+// LINT_TAG 3CDA7DA51694DFBA2278C5AE1238D99104A72FEE6FD12CE3B44F7CD9F81899EF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3342,7 +3342,7 @@ class NcIdentificationController extends NonconformanceController {
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true,
-            "helpdoc_2283"
+            "helpdoc_key": "2283"
         },
         {
             "id":                      "ncPartCriticality",
