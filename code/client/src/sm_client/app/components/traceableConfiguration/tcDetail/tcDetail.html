@@ -901,6 +901,14 @@
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label >{{ vm.vari[0].DATE_CONFIGURATION_EFFECTIVE}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
+                                <input type="date" ng-disabled="vm.snPwadmin.allowEditConfigEffDate != 'T'" class="form-control" ng-model="vm.newTcRecord.configEffDate">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
                             <div class=" col-md-offset-3 col-sm-offset-6 col-md-5 col-sm-6 col-xs-6">    
                                 <input ng-model="vm.specifyUseTraceBom" type="checkbox" ng-change="vm.specifyUseTraceBomChanged()"
                                 g-focus="vm.helpModalListener(vm.vari[0].USE_TRACE_BOM, 'USE_TRACE_BOM', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:46')" > <label>{{ vm.vari[0].USE_TRACE_BOM}}</label>

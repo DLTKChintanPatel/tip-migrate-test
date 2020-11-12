@@ -1,4 +1,4 @@
-// LINT_TAG 6ABB5357E26C6E236777225B512C1A99A38F2064A71865125D379E3E10592CF7
+// LINT_TAG 8E4C371EF4EB76F0854539AF3B25F578B763D14EEAC247A796517B31C054FD21
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3698,6 +3698,7 @@ class TcDetailController extends TraceableConfigurationController {
             return;
         }
         let params = this.newTcRecord;
+        params.configEffDate = params.configEffDate ? this.dateToFrmtDate(params.configEffDate) : null,
         this.tcDetailService.createIndependentTcRecord(params).then(data =>{
             if (data.message) {
                 this.newTcRecord.traceBomPartRev = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;
