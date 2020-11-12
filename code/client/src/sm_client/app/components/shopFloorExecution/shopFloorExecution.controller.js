@@ -1,4 +1,4 @@
-// LINT_TAG 953C7C3F350DC9C8B580D82E5C51A33E2A603068D2D6570CE80A55BEE50B355E
+// LINT_TAG C66B4F6CEC4DBB9550195295775EEE0324BFBBD1B477C4F6ECE6FA56967C7215
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10549,6 +10549,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.expirationWarningFromMaterialAllocationLoad = true;
                 openMaterialExpirationWarningMessages(this, warningMessage, [ inventoryItem ]);
             } else {
+                this.tempInventoryGridData = inventoryItem;
                 let params = {
                     "businessUnit": this.currentLowerRecord.businessUnit,
                     "partNumber":   this.currentLowerRecord.llPartNumber
