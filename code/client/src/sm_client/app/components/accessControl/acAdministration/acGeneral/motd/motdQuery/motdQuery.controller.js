@@ -1,4 +1,4 @@
-// LINT_TAG 67492625B9172B6DA30E32027ECE8F45397174FAE971B93D2CFD1B4FB5A06FD9
+// LINT_TAG AFA6F60029F5CC62DBE59E640D0749AAAFB54E2FBEB40812DD6C5A012FF79558
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -73,7 +73,7 @@ class MotdQueryController extends MotdController {
             "appliesToTm":     this.domain.queryData.appliesToTm == null ? null : (this.domain.queryData.appliesToTm ? 'T' : 'F'),
             "appliesToDm":     this.domain.queryData.appliesToDm == null ? null : (this.domain.queryData.appliesToDm ? 'T' : 'F'),
             "appliesToDmv":    this.domain.queryData.appliesToDmv == null ? null : (this.domain.queryData.appliesToDmv ? 'T' : 'F'),
-            "appliesToSpr":    this.domain.queryData.appliesToSpr == null ? null : (this.domain.queryData.appliesToSpr ? 'T' : 'F'),
+            "appliesToSpr":    null,
             "appliesToSfe":    this.domain.queryData.appliesToSfe == null ? null : (this.domain.queryData.appliesToSfe ? 'T' : 'F'),
             "appliesToApq":    this.domain.queryData.appliesToApq == null ? null : (this.domain.queryData.appliesToApq ? 'T' : 'F'),
             "dmvUnrestricted": this.domain.queryData.dmvUnrestricted == null ? null : (this.domain.queryData.dmvUnrestricted ? 'T' : 'F'),

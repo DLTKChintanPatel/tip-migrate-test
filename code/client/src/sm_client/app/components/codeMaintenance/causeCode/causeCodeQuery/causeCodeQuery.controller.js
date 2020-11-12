@@ -1,4 +1,4 @@
-// LINT_TAG E931AB62E3EA674821BA797C9E967A03B18349B967BD91C64ABA93F69A049E41
+// LINT_TAG B15BC9B40D03DB767B6ECAB7E1E8ED0334C7DB41C19F9E72547414F3713BBB
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller';
@@ -42,7 +42,7 @@ class CauseCodeQueryController extends CauseCodeController {
                 "appliesToSampling":    this.domain.queryData.appliesToSampling == true ? "T" : this.domain.queryData.appliesToSampling == false ? "F" : null,
                 "preventClosureIfUsed": this.domain.queryData.preventClosureIfUsed,
                 "appliesToFracas":      this.domain.queryData.appliesToFracas == true ? "T" : this.domain.queryData.appliesToFracas == false ? "F" : null,
-                "appliesToSpr":         this.domain.queryData.appliesToSpr == true ? "T" : this.domain.queryData.appliesToSpr == false ? "F" : null,
+                "appliesToSpr":         null,
                 "allowPortalView":      this.domain.queryData.allowPortalView == true ? "T" : this.domain.queryData.allowPortalView == false ? "F" : null,
                 "updateSkipLotWca":     this.domain.queryData.updateSkipLotWca == true ? "T" : this.domain.queryData.updateSkipLotWca == false ? "F" : null,
                 "updateSkipLotWcl":     this.domain.queryData.updateSkipLotWcl == true ? "T" : this.domain.queryData.updateSkipLotWcl == false ? "F" : null,
