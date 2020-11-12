@@ -1,4 +1,4 @@
-// LINT_TAG E565FD85E51847F14EDE0B333F10BDAC0BD35F83783466639A21FD2BC5A8FC97
+// LINT_TAG DE5B183310D02BEE0615F0149EB0155DA561B3316FF5B11F13C3AF2AA5942273
 
 'use strict';
 import $log from 'hlog';
@@ -513,17 +513,17 @@ class ItemMasterController extends ComponentController {
         let error = false;
         let showError = false;
         if (!record || !record.partNumber) {
-            this.messageDialogBoxService.show("PART_NUMBER_CANNOT_BE_EMPTY", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("PART_NUMBER_CANNOT_BE_EMPTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
             error = true;
         } else if (record.routeCodeSn && !(record.routeNumber > 0)) {
-            this.messageDialogBoxService.show("ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+            this.messageDialogBoxService.show(this.getVariMessage("ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 setTimeout( function () {
                     $("#routeNumber").focus();
                 }, 0);
             });
             error = true;
         } else if (!record.partFamily && record.serialNumberUniqueness == "F") {
-            this.messageDialogBoxService.show("ENTER_PART_FAMILY", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_PART_FAMILY"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_PART_FAMILY" );
             });
             error = true;
@@ -532,25 +532,36 @@ class ItemMasterController extends ComponentController {
             for (let i = 0;i < specialCharArray.length && !error ;i++) {
                 if (this.checkSpecialCharsInSerialNumber("startingSerialNumber", specialCharArray[i], record)) {
                     error = true;
-                    this.messageDialogBoxService.show("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    this.messageDialogBoxService.show(this.getVariMessage("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN" );
                     });
                 } else if (this.checkSpecialCharsInSerialNumber("lastSerialNumberUsed", specialCharArray[i], record)) {
                     error = true;
-                    this.messageDialogBoxService.show("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_LAST_SN", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    this.messageDialogBoxService.show(this.getVariMessage("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_LAST_SN"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_LAST_SN" );
                     });
                 } else if (this.checkSpecialCharsInSerialNumber("endingSerialNumber", specialCharArray[i], record)) {
                     error = true;
-                    this.messageDialogBoxService.show("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_END_SN", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    this.messageDialogBoxService.show(this.getVariMessage("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_END_SN"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_END_SN" );
                     });
                 }
             }
+            if (!error && record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.patternNumber) {
+                error = true;
+                this.messageDialogBoxService.show(this.getVariMessage("ENTER_SERIAL_NUMBER_PATTERN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.itemMasterScope.$broadcast('ERROR_ON_SAVE', "ENTER_SERIAL_NUMBER_PATTERN");
+                });
+            }
+        } else if (record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.patternNumber) {
+            error = true;
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_SERIAL_NUMBER_PATTERN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.itemMasterScope.$broadcast('ERROR_ON_SAVE', "ENTER_SERIAL_NUMBER_PATTERN");
+            });
         } else if (record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.startingSerialNumber &&
                     record.serialNumberUniqueness != "F") {
             error = true;
-            this.messageDialogBoxService.show("ENTER_VALID_SERIAL_NUMBER", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_SERIAL_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER" );
             });
         }

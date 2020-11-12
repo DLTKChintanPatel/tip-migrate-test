@@ -1,4 +1,4 @@
-// LINT_TAG 74ED3AA3D9F3197B1FB171A30296D0A7C19E09006AB5237B63DF8A41590D2C5
+// LINT_TAG 20D3E251782C66EC4855261596646ECAAFD63B7A34246EC4775BC9735F17D98F
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -181,6 +181,10 @@ class ItemMasterSnControl extends ItemMasterController {
             if (arg.includes("PART_FAMILY")) {
                 setTimeout( function () {
                     $("#partFamily").focus();
+                }, 300 );
+            } else if (arg.includes("SERIAL_NUMBER_PATTERN")) {
+                setTimeout( function () {
+                    $("#snPattern").focus();
                 }, 300 );
             } else if (arg.includes("PATTERN_FIRST_SN") || arg.includes("START_SN") || arg == "ENTER_VALID_SERIAL_NUMBER") {
                 setTimeout( function () {
