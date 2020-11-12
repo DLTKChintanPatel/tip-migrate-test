@@ -1,4 +1,4 @@
-// LINT_TAG AB64425D0DD4538BFDA766E8C7C3B91517BAC0FA87F08FC9C01D9FD68E02EE42
+// LINT_TAG 4EF3F408572F7B8D78045D5F294BC3AAC18A23612F8136887B2880EA03D9D6FC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5037,9 +5037,6 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customDataCaptureView[i].dataSourceName = 'customElementData';
                     if (this.customDataCaptureView[i].elementType === 'timeControlled') {
                         this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
-                        this.getMaxValForDateTimeFieldFromCurrentDate().then(maxDate => {
-                            this.customDataCaptureView[i].maxDateLimit = maxDate;
-                        });
                         this.customDataCaptureView[i].startDateFieldChangeEventName = 'startStampClickEvent';
                         this.customDataCaptureView[i].stopDateFieldChangeEventName = 'stopStampClickEvent';
                     }
@@ -6512,15 +6509,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.initiateInventoryGrid(this.timeControlledElementForOvenAutoclave, true);
     }
 
-    getFormattedDateValueForTimeDurationFields(element, inputFieldId, bindValue) {
-        let inputValFromCalendarTool = document.getElementById(inputFieldId).value;
-        element.dataSource[bindValue] = this.frmtDateToDate(inputValFromCalendarTool);
-    }
-
     startStampClickEvent(element, groupManagementInfo, fromCalendarTool) {
-        if (fromCalendarTool) {
-            this.getFormattedDateValueForTimeDurationFields(element, element.id + "+'input1'", element.bindValue2);
-        }
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
@@ -6580,9 +6569,6 @@ class ShopFloorExecutionController extends ComponentController {
 
     stopStampClickEvent(element, fromCalendarTool) {
         //stamp click on stop
-        if (fromCalendarTool) {
-            this.getFormattedDateValueForTimeDurationFields(element, element.id + "+'input2'", element.bindValue3);
-        }
         if (!element.dataSource[element.bindValue3]) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
@@ -13413,9 +13399,6 @@ class ShopFloorExecutionController extends ComponentController {
                 element.ngChangeEventName = 'customeElementDataInstUpdated';
                 element.dataSourceName = 'customElementData';
                 if (element.elementType == 'timeControlled') {
-                    this.getMaxValForDateTimeFieldFromCurrentDate().then(maxDate => {
-                        element.maxDateLimit = maxDate;
-                    });
                     element.startDateFieldChangeEventName = 'startStampClickEvent';
                     element.stopDateFieldChangeEventName = 'stopStampClickEvent';
                 }

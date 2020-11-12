@@ -1,4 +1,4 @@
-// LINT_TAG 8547D12EF9A003F0C83EBAB16F3029CA0E34DC261911A5ECE1CAED38F41D3E8A
+// LINT_TAG AF703A393B7888A421DDCF7D459D3EF4D472E9F2F0CDCA6FB1D792753BABFF5
 /**
  * Base controller class
  */
@@ -2282,10 +2282,6 @@ class ComponentController {
         const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
 
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
-    }
-
-    getMaxValForDateTimeFieldFromCurrentDate() {
-        return this.dataService.getCurrentDBTime().then(result => this.dateToFrmtDateYyyyMmDd(result.data.currentDate) + "T00:00");
     }
 }
 
