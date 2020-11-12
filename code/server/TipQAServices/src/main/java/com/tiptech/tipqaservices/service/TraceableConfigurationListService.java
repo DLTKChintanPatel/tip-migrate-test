@@ -1,4 +1,4 @@
-// LINT_TAG D88A641D3D5832D9024B79AD837CF044AE2279E93635EFEB93C14FFB78BEF821
+// LINT_TAG 66EAA7DFF357B915D41511E6BA233E834A2AB2C36A6DD402A9B828CE43F8FCEE
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2729,29 +2729,8 @@ public class TraceableConfigurationListService {
                     snLowerLevel.setLlsn(0);
                     snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
                     snLowerLevel.setUlRev(snUpperLevel.getUlRev());
-                    if ("R".equals(snSetup.getLowerRevFromBomRecv())) {
-                        GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
-                        if (wo != null) {
-                            snLowerLevel.setLlPartRevision(wo.getPartRevision());
-                        } else if (requestDTO.getUlReceiverNumber() != null) {
-                            RiRecord reciver = receivingDAO.getRiRecord(requestDTO.getBusinessUnit(), 0L, requestDTO.getUlReceiverNumber());
-                            if (reciver != null) {
-                                snLowerLevel.setLlPartRevision(reciver.getPartRevision());
-                            } else {
-                                snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                            }
-                        } else {
-                            snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                        }
-                    } else if ("T".equals(snSetup.getLowerRevFromBomRecv())) {
-                        if (bomLower.getLlPnRev() != null) {
-                            snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
-                        } else {
-                            snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                        }
-                    } else {
-                        snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                    }
+                    snLowerLevel.setLlDesignRevision(bomLower.getLlPnRev());
+                    snLowerLevel.setLlPartRevision(null); //TWJ-2031, as per JMW: The Build Revision should be blank when a Traceable Configuration is being initially created.
                     snLowerLevel.setUidConfirmed("F");
                     snLowerLevel.setAllowRevDifference("F");
                     snLowerLevel.setWhoModified(requestDTO.getLoginId());
