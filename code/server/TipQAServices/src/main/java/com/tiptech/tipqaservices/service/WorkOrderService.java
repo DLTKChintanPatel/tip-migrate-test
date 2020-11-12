@@ -1,4 +1,4 @@
-// LINT_TAG F1509FA92CDC4E41121212730B0852EF8CFF2F247F070940C7F36E755DB6EA36
+// LINT_TAG D2FB4411F96EA07E187CDD77603BFEA1304002E2D1BA1354BFF66D37A185401F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderOperationStepsDTO;
@@ -99,6 +100,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
@@ -255,6 +258,9 @@ public class WorkOrderService {
 
     @Autowired
     private GRouteCodeDAO routeCodeDAO;
+
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
 //    @Autowired
 //    private ShopFloorDAO shopFloorDAO;
 
@@ -1165,7 +1171,7 @@ public class WorkOrderService {
 //        }
 //    }
 
-    public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException {
+    public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException, SQLException {
         List<JasperPrint> reportList = new ArrayList();
         boolean isAllStepInclude = false;
         ObjectMapper objectMapper = new ObjectMapper();
@@ -1236,6 +1242,17 @@ public class WorkOrderService {
                     memoReq.setMtsn(instruction.getSpecInstMtsn());
                     MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
                     iDto.setInstText(memo.getMemoHtml());
+                    CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(instruction.getSnSpecInstructionsPk(),
+                            instruction.getSpecInstRev(), instruction.getBusinessUnit(), "SN", "specificInstructions");
+                    CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
+                    if (!isNull(customElementResponse.getElements()) && !customElementResponse.getElements().isEmpty()) {
+                        StringBuilder sb = new StringBuilder(1024);
+                        sb.append("Custom Data Segments: \n");
+                        for (CustomElementDTO element : customElementResponse.getElements()) {
+                            sb.append(element.getLabel() + "\n");
+                        }
+                        iDto.setSegmentList(sb.toString());
+                    }
                 }
             }
             List<SnSpecInstructionsDTO> specialList = new ArrayList<>();
