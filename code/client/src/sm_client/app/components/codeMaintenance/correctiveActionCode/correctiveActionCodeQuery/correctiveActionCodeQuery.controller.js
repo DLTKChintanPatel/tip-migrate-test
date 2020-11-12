@@ -1,4 +1,4 @@
-// LINT_TAG 499B8588743840DC614A6CBE7E7AA462304307A48D2F9987ACB8424503FA1B1D
+// LINT_TAG FE99D8DF880C1707EDD3948D23297254534BF9A7CBF659305EFDFC2F381E490D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionCodeController from '../correctiveActionCode.controller';
@@ -36,7 +36,7 @@ class CorrectiveActionCodeQueryController extends CorrectiveActionCodeController
             "caTrace":         this.domain.queryData.caTrace == true ? "T" : this.domain.queryData.caTrace == false ? "F" : null,
             "chTrace":         this.domain.queryData.chTrace == true ? "T" : this.domain.queryData.chTrace == false ? "F" : null,
             "appliesToFracas": this.domain.queryData.appliesToFracas == true ? "T" : this.domain.queryData.appliesToFracas == false ? "F" : null,
-            "appliesToSpr":    this.domain.queryData.appliesToSpr == true ? "T" : this.domain.queryData.appliesToSpr == false ? "F" : null,
+            "appliesToSpr":    null,
             "rStatus":         this.domain.active == true ? "A" : "I",
             "businessUnit":    this.userData.businessUnit
         };

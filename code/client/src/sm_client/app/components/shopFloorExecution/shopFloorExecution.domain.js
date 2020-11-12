@@ -1,4 +1,4 @@
-// LINT_TAG 5BD979829B74E20D36560EBCEDAB95197D1DCDF7FB53DC93352FF866CBF6710C
+// LINT_TAG D0AC119D0FFE030D3CD924CF98DD1B8CFE1A33E2E023353D46DA4E0B53CC3473
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -85,6 +85,7 @@ class ShopFloorExecutionDomain {
         this.travelerReportSelectedSteps = [];
         this.revisionChangeWarningData = {};
         this.revisionChangeWarningInitializationInProgress = false;
+        this.tcLowerLevelDataChanged = true;
     }
 
     clear () {

@@ -1,4 +1,4 @@
-// LINT_TAG 9585D618314DC963C7396450DD6DBA959F0969B63003DBD7347F7023322DF628
+// LINT_TAG 4EF3F408572F7B8D78045D5F294BC3AAC18A23612F8136887B2880EA03D9D6FC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5037,9 +5037,6 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customDataCaptureView[i].dataSourceName = 'customElementData';
                     if (this.customDataCaptureView[i].elementType === 'timeControlled') {
                         this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
-                        this.getMaxValForDateTimeFieldFromCurrentDate().then(maxDate => {
-                            this.customDataCaptureView[i].maxDateLimit = maxDate;
-                        });
                         this.customDataCaptureView[i].startDateFieldChangeEventName = 'startStampClickEvent';
                         this.customDataCaptureView[i].stopDateFieldChangeEventName = 'stopStampClickEvent';
                     }
@@ -6211,6 +6208,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.materialExpirSupOverrides = [];
                         // possible new batch recrods send batch update.
                         if (this.objectIsEmpty(groupManagementInfo)) {
+                            this.domain.batchInfoFetchedAfterSaving = true;
                             this.scope.$broadcast('OPERATION_CHANGED');
                         }
                     }
@@ -6511,15 +6509,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.initiateInventoryGrid(this.timeControlledElementForOvenAutoclave, true);
     }
 
-    getFormattedDateValueForTimeDurationFields(element, inputFieldId, bindValue) {
-        let inputValFromCalendarTool = document.getElementById(inputFieldId).value;
-        element.dataSource[bindValue] = this.frmtDateToDate(inputValFromCalendarTool);
-    }
-
     startStampClickEvent(element, groupManagementInfo, fromCalendarTool) {
-        if (fromCalendarTool) {
-            this.getFormattedDateValueForTimeDurationFields(element, element.id + "+'input1'", element.bindValue2);
-        }
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
@@ -6579,9 +6569,6 @@ class ShopFloorExecutionController extends ComponentController {
 
     stopStampClickEvent(element, fromCalendarTool) {
         //stamp click on stop
-        if (fromCalendarTool) {
-            this.getFormattedDateValueForTimeDurationFields(element, element.id + "+'input2'", element.bindValue3);
-        }
         if (!element.dataSource[element.bindValue3]) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
@@ -7859,6 +7846,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.updateRows();
                 this.traceabilityEdited = false;
                 this.recordTraceabilityIsApplyClicked = false;
+                this.domain.tcLowerLevelDataChanged = true;
                 this.startOperationIfNotStarted();
             }
         });
@@ -10507,6 +10495,8 @@ class ShopFloorExecutionController extends ComponentController {
             if (!this.appliedThroughInventoryItemNumber) {
                 lowerRecord.shelfLifeExpiration = this.currentSelectedTransactionModalRecord.expirationDate ? this.currentSelectedTransactionModalRecord.expirationDate : lowerRecord.shelfLifeExpiration;
             }
+            lowerRecord.llPartRevision =  this.currentSelectedTransactionModalRecord ? this.currentSelectedTransactionModalRecord.partRevision
+                : lowerRecord.llPartRevision;
         }
         if (!lowerRecord.isInserted) {
             lowerRecord.isModified = true;
@@ -10549,11 +10539,13 @@ class ShopFloorExecutionController extends ComponentController {
                 this.expirationWarningFromMaterialAllocationLoad = true;
                 openMaterialExpirationWarningMessages(this, warningMessage, [ inventoryItem ]);
             } else {
+                this.tempInventoryGridData = inventoryItem;
                 let params = {
                     "businessUnit": this.currentLowerRecord.businessUnit,
                     "partNumber":   this.currentLowerRecord.llPartNumber
                 };
                 this.shopFloorExecutionService.getItemMaster( params ).then( result =>{
+                    this.tempInventoryGridData = inventoryItem;
                     let itemMaster = result.itemMaster;
                     if (!this.isNull(itemMaster.roomLifeWarningMinutes) && !this.isNull(inventoryItem.remainingRoomMinutes) && itemMaster.roomLifeWarningMinutes  > inventoryItem.remainingRoomMinutes) {
                         let warningMessage = this.getVariMessage("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_OK");
@@ -11893,6 +11885,10 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             angular.element("#recordTraceabilityModal").modal("hide");
             this.setFocusToBarcodeInput("barCodeInput");
+            if (this.domain.tcLowerLevelDataChanged) {
+                this.scope.$broadcast('GET_TC_LOWER_LEVEL_LIST');
+            }
+            this.domain.tcLowerLevelDataChanged = false;
         }
     }
 
@@ -13403,9 +13399,6 @@ class ShopFloorExecutionController extends ComponentController {
                 element.ngChangeEventName = 'customeElementDataInstUpdated';
                 element.dataSourceName = 'customElementData';
                 if (element.elementType == 'timeControlled') {
-                    this.getMaxValForDateTimeFieldFromCurrentDate().then(maxDate => {
-                        element.maxDateLimit = maxDate;
-                    });
                     element.startDateFieldChangeEventName = 'startStampClickEvent';
                     element.stopDateFieldChangeEventName = 'stopStampClickEvent';
                 }

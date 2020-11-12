@@ -65,7 +65,8 @@ class NcVoidQueryController extends NcVoidController {
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "query",
-                "bindValue": "ncnumber"
+                "bindValue": "ncnumber",
+                "helpdoc_key": "NC_NUMBER"
             },
             {
                 "id": "ncStatus",
@@ -94,7 +95,8 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "bindValue": "ncPn",
-                "ngClickEventName": "lookupPartNumber"
+                "ngClickEventName": "lookupPartNumber",
+                "helpdoc_key": "PART_NUMBER"
             },
             {
                 "id": "ncCommodity",
@@ -107,7 +109,8 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "bindValue": "ncCommodity",
-                "ngClickEventName": "lookupCommodity"
+                "ngClickEventName": "lookupCommodity",
+                "helpdoc_key": "COMMODITY_CODE"
             },
             {
                 "id": "ncWhoResp",
@@ -120,7 +123,8 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "bindValue": "ncWhoResp",
-                "ngClickEventName": "lookupAssignedTo"
+                "ngClickEventName": "lookupAssignedTo",
+                "helpdoc_key": "ASSIGNED_TO"
             },
             {
                 "id": "ncRecNum",
@@ -133,7 +137,8 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "bindValue": "ncRecNum",
-                "ngClickEventName": "lookupReceiver"
+                "ngClickEventName": "lookupReceiver",
+                "helpdoc_key": "RECEIVER_NUMBER"
             },
             {
                 "id": "ncPo",
@@ -145,7 +150,8 @@ class NcVoidQueryController extends NcVoidController {
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "query",
-                "bindValue": "ncPo"
+                "bindValue": "ncPo",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
                 "id": "ncLn",
@@ -157,7 +163,8 @@ class NcVoidQueryController extends NcVoidController {
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "query",
-                "bindValue": "ncLn"
+                "bindValue": "ncLn",
+                "helpdoc_key": "PO_LINE_NUMBER"
             },
             {
                 "id": "ncSupplier",
@@ -170,7 +177,8 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "bindValue": "ncSupplier",
-                "ngClickEventName": "lookupSupplier"
+                "ngClickEventName": "lookupSupplier",
+                "helpdoc_key": "SUPPLIER"
             },
             {
                 "id": "ncSupPn",
@@ -182,7 +190,8 @@ class NcVoidQueryController extends NcVoidController {
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "query",
-                "bindValue": "ncSupPn"
+                "bindValue": "ncSupPn",
+                "helpdoc_key": "SUPPLIER_PART_NUMBER"
             },
             {
                 "id": "ncFailChain",
@@ -194,7 +203,8 @@ class NcVoidQueryController extends NcVoidController {
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "query",
-                "bindValue": "ncFailChain"
+                "bindValue": "ncFailChain",
+                "helpdoc_key": "FAILURE_CHAIN"
             },
             {
                 "id": "ncReferenceDoc",
@@ -206,7 +216,8 @@ class NcVoidQueryController extends NcVoidController {
                 "isRequired": false,
                 "drawRedBorder": false,
                 "dataSourceName": "query",
-                "bindValue": "ncReferenceDoc"
+                "bindValue": "ncReferenceDoc",
+                "helpdoc_key": "REFERENCE_DOCUMENT"
             },
             {
                 "id": "workOrder",
@@ -219,7 +230,8 @@ class NcVoidQueryController extends NcVoidController {
                 "drawRedBorder": false,
                 "dataSourceName": "query",
                 "bindValue": "workOrder",
-                "ngClickEventName": "lookupWorkOrder"
+                "ngClickEventName": "lookupWorkOrder",
+                "helpdoc_key": "WORK_ORDER"
             }
         ];
     }
