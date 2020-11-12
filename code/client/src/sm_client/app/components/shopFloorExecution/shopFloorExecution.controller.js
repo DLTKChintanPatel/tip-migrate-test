@@ -1,4 +1,4 @@
-// LINT_TAG F3B94928A6C45B4D3A56838C7705C8F16A0564A1EC019FC663DB4DBC12A458EE
+// LINT_TAG AB64425D0DD4538BFDA766E8C7C3B91517BAC0FA87F08FC9C01D9FD68E02EE42
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6211,6 +6211,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.materialExpirSupOverrides = [];
                         // possible new batch recrods send batch update.
                         if (this.objectIsEmpty(groupManagementInfo)) {
+                            this.domain.batchInfoFetchedAfterSaving = true;
                             this.scope.$broadcast('OPERATION_CHANGED');
                         }
                     }

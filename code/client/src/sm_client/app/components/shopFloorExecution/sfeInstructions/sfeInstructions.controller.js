@@ -1,4 +1,4 @@
-// LINT_TAG 18342C4AA44BE53737D2FC37B94F366046DC284F112D6FCD6EC3EE7CC14E2E46
+// LINT_TAG DC66479AB84962E0D87C8703ACAF8F2A9512C28D34A92A5D1025C3CB6D61D45D
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1147,7 +1147,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     getSavedElementsInstData(snTransHistSn) {
-        let promise1 = this.getWorkOrderSerialNumbers();
+        let promise1 = this.getWorkOrderSerialNumbers(null, this.domain.batchInfoFetchedAfterSaving);
+        this.domain.batchInfoFetchedAfterSaving = false;
         Promise.all([ promise1 ]).then(data => {
             let elementIdList = [];
             if (this.customDataCaptureInstView) {
