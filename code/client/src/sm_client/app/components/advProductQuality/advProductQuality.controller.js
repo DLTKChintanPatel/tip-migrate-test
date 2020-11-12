@@ -1,4 +1,4 @@
-// LINT_TAG 296720A6630C9F473D321AD972953B01EB86CCD9410D64C0C8AE305CBC223FD
+// LINT_TAG 1EC2C7E0D79EEA8E087BEDE5B0315B459C7508C7DB37E84FC7544433680EAEDA
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -486,11 +486,7 @@ class AdvProductQualityController extends ComponentController {
                     if (data.message) {
                         this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        if (data.categoryList) {
-                            this.domain.categoryList = data.categoryList
-                                .map(item => item.category + '-' + item.categoryDesc)
-                                .sort();
-                        }
+                        this.domain.categoryList = data.categoryList ? data.categoryList : [];
                         if (data.riskAssessmentLevelList) {
                             this.domain.riskAssessmentLevelList = data.riskAssessmentLevelList
                                 .map(item => item.riskAssessmentLevel)

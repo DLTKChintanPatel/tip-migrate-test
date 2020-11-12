@@ -1,4 +1,4 @@
-// LINT_TAG C56857840BFD72B1B2B6009BE3ED90900E1D21960F783D86FE7EB079A41BC8AA
+// LINT_TAG 80FBEAC649C31DAA6D54FC97C1834F23F82C3E4838EEA750308D898A6C7C565A
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -331,7 +331,12 @@ class ApqProcessingController extends AdvProductQualityController {
     }
 
     getCategoryList() {
-        this.apqRecord.categoryList = angular.copy(this.domain.getCategoryList());
+        this.apqRecord.categoryList = angular.copy(this.domain.getCategoryList())
+            .map(item => ({
+                "id":   item.category,
+                "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
+            }))
+            .sort((item1, item2) => item1.name < item2.name);
     }
 
     getRiskAssessmentLevelList() {
@@ -629,7 +634,7 @@ class ApqProcessingController extends AdvProductQualityController {
             },
             {
                 "id":                      "category",
-                "elementType":             "dropdown",
+                "elementType":             "dropdownExtended",
                 "displayLabelID":          "CATEGORY_CODE",
                 "isVisible":               true,
                 "isRequired":              true,
