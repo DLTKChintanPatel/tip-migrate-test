@@ -1,4 +1,4 @@
-// LINT_TAG B9AC969EFE7BEC4778339B113CEB45C3C40807FB846BF80099F67FB3127E924F
+// LINT_TAG 1285AE025A8D4824FE1940555E6AC9838CAC441B92904F53C095D5028E583902
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1283,7 +1283,11 @@ public class ReceivingDAO extends BaseDAO {
             sql.append(" RIC.DATE_EXPIRES, \n");
             sql.append(" RIC.QUANTITY_TYPE, \n");
             sql.append(" RIC.TOLERANCE_TYPE, \n");
-            sql.append(" RIC.FIRSTARTICLE \n");
+            sql.append(" RIC.FIRSTARTICLE, \n");
+            sql.append(" RIC.MACHINE_CAPABLE, \n");
+            sql.append(" RIC.MACHINE_DATA_RETRIEVAL_METHOD, \n");
+            sql.append(" RIC.MACHINE_DATA_DEVICE_ID, \n");
+            sql.append(" RIC.MACHINE_DATA_TEST_NAME \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
             sql.append("WHERE (RIC.BUSINESS_UNIT = :parentBU) \n");
