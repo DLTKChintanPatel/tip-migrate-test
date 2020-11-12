@@ -1,4 +1,4 @@
-// LINT_TAG C66B4F6CEC4DBB9550195295775EEE0324BFBBD1B477C4F6ECE6FA56967C7215
+// LINT_TAG F3B94928A6C45B4D3A56838C7705C8F16A0564A1EC019FC663DB4DBC12A458EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7859,6 +7859,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.updateRows();
                 this.traceabilityEdited = false;
                 this.recordTraceabilityIsApplyClicked = false;
+                this.domain.tcLowerLevelDataChanged = true;
                 this.startOperationIfNotStarted();
             }
         });
@@ -10507,6 +10508,8 @@ class ShopFloorExecutionController extends ComponentController {
             if (!this.appliedThroughInventoryItemNumber) {
                 lowerRecord.shelfLifeExpiration = this.currentSelectedTransactionModalRecord.expirationDate ? this.currentSelectedTransactionModalRecord.expirationDate : lowerRecord.shelfLifeExpiration;
             }
+            lowerRecord.llPartRevision =  this.currentSelectedTransactionModalRecord ? this.currentSelectedTransactionModalRecord.partRevision
+                : lowerRecord.llPartRevision;
         }
         if (!lowerRecord.isInserted) {
             lowerRecord.isModified = true;
@@ -11895,6 +11898,10 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             angular.element("#recordTraceabilityModal").modal("hide");
             this.setFocusToBarcodeInput("barCodeInput");
+            if (this.domain.tcLowerLevelDataChanged) {
+                this.scope.$broadcast('GET_TC_LOWER_LEVEL_LIST');
+            }
+            this.domain.tcLowerLevelDataChanged = false;
         }
     }
 
