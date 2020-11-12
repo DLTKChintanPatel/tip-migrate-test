@@ -1,4 +1,4 @@
-// LINT_TAG 4EF3F408572F7B8D78045D5F294BC3AAC18A23612F8136887B2880EA03D9D6FC
+// LINT_TAG 47D3AC1D0D019533EBB22515C980DBA1AE6760C33F0919A1316CB217FD109141
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7023,15 +7023,17 @@ class ShopFloorExecutionController extends ComponentController {
                         };
                         element.spcDataEntryList.push(entry);
                     }
-                    getGridInstance(element.spcDataEntryListContainer).refresh();
-                    this.customeElementDataUpdated();
+                    this.timeout(() => {
+                        getGridInstance(element.spcDataEntryListContainer).refresh();
+                        this.customeElementDataUpdated();
+                    }, 0);
                 }
             }
         });
     }
 
     submitAllSpcData(groupManagementInfo) {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             this.getSpcSetup().then(success => {
                 let spcDataEntries = this.customDataCaptureView.filter(element => element.elementType == 'spcDataEntry');
                 if (success) {
@@ -7050,7 +7052,7 @@ class ShopFloorExecutionController extends ComponentController {
                         element.spcDataEntryCanEdit = false;
                         promises.push(this.submitSpcData(element));
                     }
-                    Promise.all(promises).then(() => {
+                    this.$q.all(promises).then(() => {
                         resolve(true);
                     });
                 } else if (spcDataEntries && spcDataEntries.length > 0) {
@@ -7071,7 +7073,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     submitSpcData(element) {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             this.getSpcSetup().then(success => {
                 if (success) {
                     this.initializeSpcSession().then(sessionSn => {
@@ -7089,7 +7091,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     initializeSpcSession() {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             let params = {
                 "spcSession": {
                     "workOrder":     this.domain.selectedWorkOrderData.workOrder,
@@ -7113,7 +7115,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     actuallySubmitSpcData(critSn, sessionSn, measures) {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             let params = {
                 "sessionSn":    sessionSn,
                 "critSn":       critSn,
@@ -7330,12 +7332,12 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getSpcSetup() {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             if (this.spcSetup) {
                 resolve(true);
             } else {
                 let params = { "businessUnit": this.userData.businessUnit };
-                this.shopFloorExecutionService.listSpcSetups(params).then(data => {
+                this.shopFloorExecutionService.getSpcSetup(params).then(data => {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.openWarningModel();

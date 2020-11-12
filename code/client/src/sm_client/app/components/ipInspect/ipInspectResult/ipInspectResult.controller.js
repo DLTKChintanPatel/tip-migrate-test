@@ -1,4 +1,4 @@
-// LINT_TAG 273542BA4B04E5FCB7C794C106B0D7E70C3D2888B5D9589AAEE1EDC3F2927B4E
+// LINT_TAG C200BE7CE74785298DF5EDD8D361960A3A148FA9342E189A94361F46D1BC99C0
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1377,12 +1377,12 @@ class IpInspectResultController extends IpInspectController {
     }
 
     getSpcSetup() {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             if (this.spcSetup) {
                 resolve(true);
             } else {
                 let params = { "businessUnit": this.userData.businessUnit };
-                this.ipInspectResultService.listSpcSetups(params).then(data => {
+                this.ipInspectResultService.getSpcSetup(params).then(data => {
                     if (data.message) {
                         reject(data.message);
                     } else if (data.spcSetupList.length > 0) {
