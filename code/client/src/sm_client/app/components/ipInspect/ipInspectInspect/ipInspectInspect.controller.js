@@ -1,4 +1,4 @@
-// LINT_TAG 32F3A9BFE62FCE3C97A03EB2E293F17A1FAF670CB9265328FBA53A7A49D55797
+// LINT_TAG BEE6A1836DF9887E226C966CA88605472EC5A8D4A7AF7750DDA34DEA7ECF95FC
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1282,10 +1282,10 @@ class IpInspectInspectController extends IpInspectController {
                 "revision":                     1,
                 "critRev":                      1,
                 "isSuppressedCriteriaClearing": true,
+                "newBlankCriteria":             true
 
             };
             this.saveRow( blankCriteria );
-            this.inspectionData.specificCriteriaDTOList.push( blankCriteria );
         } else if ( this.insertCriteriaObj.blankDescription != null ) {
             this.selectedCriteria.critDesc = this.insertCriteriaObj.blankDescription;
         }
@@ -1841,18 +1841,23 @@ class IpInspectInspectController extends IpInspectController {
         $log.info( 'this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO );
         //$log.info('this.rowDelta', this.rowDelta); //could be useful
         return this.ipInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
-            saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
-            if ( rowData ) {
-                if ( angular.isArray( result.ipCrit ) ) {
-                    angular.merge( rowData, result.ipCrit[0] );
+            if (result.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+                if ( rowData ) {
+                    if ( angular.isArray( result.ipCrit ) ) {
+                        this.inspectionData.specificCriteriaDTOList.push(result.ipCrit[0]);
+                        angular.merge( rowData, result.ipCrit[0] );
+                    }
                 }
+                rowData.isSuppressedCriteriaClearing = false;
+                angular.merge( rowData, saveChecks ); //Reset criteria save state.
+                this.domain.setFlagChange( false );
+                this.unlockIP( false );
+                this.resetSaveChecks();
+                super.ipDataWasSaved();
             }
-            rowData.isSuppressedCriteriaClearing = false;
-            angular.merge( rowData, saveChecks ); //Reset criteria save state.
-            this.domain.setFlagChange( false );
-            this.unlockIP( false );
-            this.resetSaveChecks();
-            super.ipDataWasSaved();
         } );
     }
 
