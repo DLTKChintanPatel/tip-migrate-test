@@ -1,4 +1,4 @@
-// LINT_TAG 6000DAD5B7D6E13EF1A4F361E14C48ABC5CBB60B0BE179F7A462CECBC817D811
+// LINT_TAG D3AE859AF40A097CA391DBB7C3E712DDA446E30A6AD6BDFE1FDC16D0EA251ECC
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -318,12 +318,12 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         String outerMostLowerLevelAlias = "";
         for(String join : qOptions.getJoins()) {
             sql.append(join);
-            if(join.contains("SN_LOWER_LEVEL")) {
-                String[] joinParts = join.split("[ ]");
-                if(!"ON".equalsIgnoreCase(joinParts[3])) {
-                    outerMostLowerLevelAlias = joinParts[3];
+            List<String> joinParts = Arrays.asList(join.split("[ ]"));
+            if(joinParts.contains("SN_LOWER_LEVEL")) {
+                if(!"ON".equalsIgnoreCase(joinParts.get(3))) {
+                    outerMostLowerLevelAlias = joinParts.get(3);
                 } else {
-                    outerMostLowerLevelAlias = joinParts[2];
+                    outerMostLowerLevelAlias = joinParts.get(2);
                 }
             }
             sql.append("\n");
