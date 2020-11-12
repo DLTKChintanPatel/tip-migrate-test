@@ -1,4 +1,4 @@
-// LINT_TAG 2E7A59D163E8C50C894E707F8BEFE358D3F5ACFBFB9BB459F47196151FA67400
+// LINT_TAG 607E55CA5F878FABD6470D863CF1FAE3E3FCB8C36E181AB3A035BF22F4D6BCF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -951,7 +951,11 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(" RIC.DATE_EXPIRES, \n");
             sql.append(" RIC.QUANTITY_TYPE, \n");
             sql.append(" RIC.TOLERANCE_TYPE, \n");
-            sql.append(" RIC.FIRSTARTICLE \n");
+            sql.append(" RIC.FIRSTARTICLE, \n");
+            sql.append(" RIC.MACHINE_CAPABLE, \n");
+            sql.append(" RIC.MACHINE_DATA_RETRIEVAL_METHOD, \n");
+            sql.append(" RIC.MACHINE_DATA_DEVICE_ID, \n");
+            sql.append(" RIC.MACHINE_DATA_TEST_NAME \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
             sql.append("WHERE (RIC.BUSINESS_UNIT in (:businessUnits)) \n");
@@ -1123,7 +1127,11 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append(" COMM.SPEC_MIN, COMM.TARGET, COMM.SPEC_MAX, COMM.UNITS2, \n");
         sql.append(" COMM.MIN_DECIMAL_PRECISION, COMM.MEASUREMENT_TYPE, ");
         sql.append(" COMM.PERCENT_QTY, COMM.NUMBER_ROWS_PER_PIECE, COMM.TOLERANCE_TYPE, \n");
-        sql.append(" COMM.FIRSTARTICLE \n");
+        sql.append(" COMM.FIRSTARTICLE, \n");
+        sql.append(" COMM.MACHINE_CAPABLE, \n");
+        sql.append(" COMM.MACHINE_DATA_RETRIEVAL_METHOD, \n");
+        sql.append(" COMM.MACHINE_DATA_DEVICE_ID, \n");
+        sql.append(" COMM.MACHINE_DATA_TEST_NAME \n");
         return sql;
     }
     

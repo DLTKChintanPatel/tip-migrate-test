@@ -1,4 +1,4 @@
-// LINT_TAG CACDCAE979A15AB30D7BA7F48B0561D2ACDE9A9EE4FB06FC8DFCD7983AA79DD6
+// LINT_TAG B9AC969EFE7BEC4778339B113CEB45C3C40807FB846BF80099F67FB3127E924F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1053,7 +1053,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.CLASSIFICATION AS CLASSIFICATION, \n"); // 84
         sql.append("  " + riCommCritTable + ".CLASSIFICATION AS CLASSIFICATION2, \n");
         sql.append("  RI_CRITERIA.FIRSTARTICLE AS FIRSTARTICLE, \n"); // 86
-        sql.append("  " + riCommCritTable + ".FIRSTARTICLE AS FIRSTARTICLE2 \n");
+        sql.append("  " + riCommCritTable + ".FIRSTARTICLE AS FIRSTARTICLE2, \n");
+        sql.append("  RI_CRITERIA.MACHINE_DATA_TEST_NAME AS MACHINE_DATA_TEST_NAME, \n"); //88
+        sql.append("  " + riCommCritTable + ".MACHINE_DATA_TEST_NAME AS MACHINE_DATA_TEST_NAME_2 \n");
 
         sql.append(String.format("FROM %s RES \n", resultTable));
         sql.append(String.format("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES.%s AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN) \n", snField));
@@ -1199,6 +1201,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setReferenceLocation((String) item[82]);
                 dto.setClassification((String) item[84]);
                 dto.setFirstarticle((String) item[86]);
+                dto.setMachineDataTestName((String) item[88]);
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1233,6 +1236,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setReferenceLocation((String) item[83]);
                 dto.setClassification((String) item[85]);
                 dto.setFirstarticle((String) item[87]);
+                dto.setMachineDataTestName((String) item[89]);
             }
 
             response.add(dto);

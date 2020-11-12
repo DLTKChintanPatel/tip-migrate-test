@@ -1,4 +1,4 @@
-// LINT_TAG 21CD981AE081E0494C952381BC0AB5DC22D28A6A7322E4AAF1086EB39A4687D3
+// LINT_TAG 5C752DB701803DCF84B618E3AB4C12B220723021A3661C5B1B3353858C9137F3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2722,6 +2722,10 @@ public class ReceivingInspectionService {
                         critRec.setAttachmentGrpViewable(dto.getAttachmentGrpViewable());
                         critRec.setToleranceType(dto.getToleranceType());
                         critRec.setFirstarticle(dto.getFirstarticle());
+                        critRec.setMachineDataTestName(dto.getMachineDataTestName());
+                        critRec.setMachineCapable(dto.getMachineCapable());
+                        critRec.setMachineDataDeviceId(dto.getMachineDataDeviceId());
+                        critRec.setMachineDataRetrievalMethod(dto.getMachineDataRetrievalMethod());
 
                         recList.add(critRec);
                     }
@@ -5008,6 +5012,10 @@ public class ReceivingInspectionService {
             critRec.setCritSn(!isNull(dto.getCritSn()) ? dto.getCritSn() : 0L);
             critRec.setNumResultSn(numRes.getNumResultSn());
             critRec.setInstMtsn(dto.getInstMtsn());
+            critRec.setMachineDataTestName(dto.getMachineDataTestName());
+            critRec.setMachineCapable(dto.getMachineCapable());
+            critRec.setMachineDataDeviceId(dto.getMachineDataDeviceId());
+            critRec.setMachineDataRetrievalMethod(dto.getMachineDataRetrievalMethod());
             recList.add(critRec);
         }
 
