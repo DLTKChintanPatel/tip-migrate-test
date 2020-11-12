@@ -36,7 +36,7 @@
             </column>
         </property>
         <property name="denyAppAccess" type="string">
-            <column length="1" name="DENY_APP_ACCESS" not-null="true" default="'D'">
+            <column length="1" name="DENY_APP_ACCESS" not-null="true" default="'F'">
                 <comment>Deny user to access the application</comment>
             </column>
         </property>
