@@ -1,10 +1,10 @@
-// LINT_TAG B3BF72954F9824DCBAD9FCF43A38CCA79C52B41E83B5C613DEAA72FD26C050C3
+// LINT_TAG 862738918FE8A4EAF292E15411CC50677FD65CBA40E8083926E359ED04D20524
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class  RICriteriaRecordDTO {
+public class RICriteriaRecordDTO {
 
     //Following properties are taken from RI_RESULT table, need to verify if thats correct or not
     
