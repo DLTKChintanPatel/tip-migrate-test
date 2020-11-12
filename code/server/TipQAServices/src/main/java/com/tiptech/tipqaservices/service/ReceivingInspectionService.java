@@ -1,4 +1,4 @@
-// LINT_TAG 21CD981AE081E0494C952381BC0AB5DC22D28A6A7322E4AAF1086EB39A4687D3
+// LINT_TAG 98AF21CB99C8FD72855D17AD013CF97879E434A742F65A8A0A5CF29490A44676
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2722,6 +2722,10 @@ public class ReceivingInspectionService {
                         critRec.setAttachmentGrpViewable(dto.getAttachmentGrpViewable());
                         critRec.setToleranceType(dto.getToleranceType());
                         critRec.setFirstarticle(dto.getFirstarticle());
+                        critRec.setMachineDataTestName(dto.getMachineDataTestName());
+                        critRec.setMachineCapable(dto.getMachineCapable());
+                        critRec.setMachineDataDeviceId(dto.getMachineDataDeviceId());
+                        critRec.setMachineDataRetrievalMethod(dto.getMachineDataRetrievalMethod());
 
                         recList.add(critRec);
                     }
@@ -5008,6 +5012,10 @@ public class ReceivingInspectionService {
             critRec.setCritSn(!isNull(dto.getCritSn()) ? dto.getCritSn() : 0L);
             critRec.setNumResultSn(numRes.getNumResultSn());
             critRec.setInstMtsn(dto.getInstMtsn());
+            critRec.setMachineDataTestName(dto.getMachineDataTestName());
+            critRec.setMachineCapable(dto.getMachineCapable());
+            critRec.setMachineDataDeviceId(dto.getMachineDataDeviceId());
+            critRec.setMachineDataRetrievalMethod(dto.getMachineDataRetrievalMethod());
             recList.add(critRec);
         }
 
@@ -6453,6 +6461,7 @@ public class ReceivingInspectionService {
 
     public void splitRiTransactByQtyAndUpdate(RiTransact sourceTransact, List<String> inventoryList, List<String> buList, String inspectedBy) throws Exception {
         BigDecimal currentQtySn = sourceTransact.getQtySn();
+        BigDecimal initialCurrentQtySn = currentQtySn;
         int remainingRequired = inventoryList.size();
 
         String[] ignore = {"riTransactPk", "riTransactSn", "qtySn", "revision", "dateTransact", "riNcsn"};
@@ -6481,13 +6490,14 @@ public class ReceivingInspectionService {
                 saveObjectList = updateInventoryByRiTransact(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
 
                 currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
-                sourceTransact.setQtySn(currentQtySn);
-                saveObjectList.add(sourceTransact);
-
                 currentInventoryIndex ++;
                 remainingRequired --;
             }
-            currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
+        }
+
+        if(currentQtySn.compareTo(initialCurrentQtySn) != 0){
+            sourceTransact.setQtySn(currentQtySn);
+            saveObjectList.add(sourceTransact);
         }
 
         if(remainingRequired > 0) {

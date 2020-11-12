@@ -1,4 +1,4 @@
-// LINT_TAG F86BE5B8FE2FEA046937AB94941E4ED61873B6D1ACDA115ED70FD94628FBC36F
+// LINT_TAG CC3605849429F3D5AB164436610BFD2C24F645B3B2176FC5FF7231929D7F1EBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,10 @@ public class InspectionPlanDTO extends BaseDTO {
     private String quantityType;
     private String toleranceType;
     private String firstarticle;
+    private String machineCapable;
+    private String machineDataRetrievalMethod;
+    private String machineDataDeviceId;
+    private String machineDataTestName;
 
     public InspectionPlanDTO() {
     }
@@ -161,9 +165,17 @@ public class InspectionPlanDTO extends BaseDTO {
             this.quantityType = !isNull(item[41]) ? item[41].toString() : null;
             this.toleranceType = !isNull(item[42]) ? item[42].toString() : null;
             this.firstarticle = !isNull(item[43]) ? item[43].toString() : null;
+            this.machineCapable = (String) item[44];
+            this.machineDataRetrievalMethod = (String) item[45];
+            this.machineDataDeviceId = (String) item[46];
+            this.machineDataTestName = (String) item[47];
         } else {
             this.toleranceType = !isNull(item[36]) ? item[36].toString() : null;
             this.firstarticle = !isNull(item[37]) ? item[37].toString() : null;
+            this.machineCapable = (String) item[38];
+            this.machineDataRetrievalMethod = (String) item[39];
+            this.machineDataDeviceId = (String) item[40];
+            this.machineDataTestName = (String) item[41];
         }
     }
 
@@ -525,6 +537,38 @@ public class InspectionPlanDTO extends BaseDTO {
 
     public void setFirstarticle(String firstarticle) {
         this.firstarticle = firstarticle;
+    }
+
+    public String getMachineCapable() {
+        return machineCapable;
+    }
+
+    public void setMachineCapable(String machineCapable) {
+        this.machineCapable = machineCapable;
+    }
+
+    public String getMachineDataRetrievalMethod() {
+        return machineDataRetrievalMethod;
+    }
+
+    public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) {
+        this.machineDataRetrievalMethod = machineDataRetrievalMethod;
+    }
+
+    public String getMachineDataDeviceId() {
+        return machineDataDeviceId;
+    }
+
+    public void setMachineDataDeviceId(String machineDataDeviceId) {
+        this.machineDataDeviceId = machineDataDeviceId;
+    }
+
+    public String getMachineDataTestName() {
+        return machineDataTestName;
+    }
+
+    public void setMachineDataTestName(String machineDataTestName) {
+        this.machineDataTestName = machineDataTestName;
     }
 
     @Override
