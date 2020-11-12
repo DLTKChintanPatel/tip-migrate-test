@@ -1868,28 +1868,30 @@ public class NonconformanceService {
             for (String sn: ncline.getSerials()) {
                 boolean isNew = false;
                 TraceableElementDTO element = serialMasters.get(sn);
-                NcSerialCreate record = nonconformanceDAO.getNcSerialCreate(ncsn, ncline.getNcLetter(), element.getTransactSn(), element.getBusinessUnit());
+                if(element != null) {
+                    NcSerialCreate record = nonconformanceDAO.getNcSerialCreate(ncsn, ncline.getNcLetter(), element.getTransactSn(), element.getBusinessUnit());
 
-                if (isNull(record)) {
-                    record = new NcSerialCreate();
-                    isNew = true;
+                    if (isNull(record)) {
+                        record = new NcSerialCreate();
+                        isNew = true;
+                    }
+
+                    NcSerialCreateDTO createDTO = serialCreates.get(sn + "^" + ncline.getNcLetter());
+                    record.setBusinessUnit(element.getBusinessUnit());
+                    record.setNcsn(ncsn);
+                    record.setNcTransactSn(element.getTransactSn());
+                    record.setQuantity(element.getQuantity());
+                    record.setNcLetter(ncline.getNcLetter());
+
+                    if (isNew) {
+                        nonconformanceDAO.saveNcSerialCreate(record);
+                    } else {
+                        nonconformanceDAO.updateNcSerialCreate(record);
+                    }
+
+                    BeanUtils.copyProperties(record, createDTO, getNullPropertyNames(record));
+                    serialCreates.put(createDTO.getSerialNumber() + "^" + createDTO.getNcLetter(), createDTO); //add to map so we don't accidentally delete below
                 }
-
-                NcSerialCreateDTO createDTO = serialCreates.get(sn + "^" + ncline.getNcLetter());
-                record.setBusinessUnit(element.getBusinessUnit());
-                record.setNcsn(ncsn);
-                record.setNcTransactSn(element.getTransactSn());
-                record.setQuantity(element.getQuantity());
-                record.setNcLetter(ncline.getNcLetter());
-
-                if (isNew) {
-                    nonconformanceDAO.saveNcSerialCreate(record);
-                } else {
-                    nonconformanceDAO.updateNcSerialCreate(record);
-                }
-
-                BeanUtils.copyProperties(record, createDTO, getNullPropertyNames(record));
-                serialCreates.put(createDTO.getSerialNumber() + "^" + createDTO.getNcLetter(), createDTO); //add to map so we don't accidentally delete below
             }
         }
 
@@ -2095,15 +2097,17 @@ public class NonconformanceService {
                 ncline.getSerials().forEach((sn) -> {
                     NcSerialCreateDTO record = new NcSerialCreateDTO();
                     TraceableElementDTO element = serials.get(sn);
-                    record.setBusinessUnit(element.getBusinessUnit());
-                    record.setSerialNumber(sn);
-                    record.setQuantity(element.getQuantity());
+                    if(element != null) {
+                        record.setBusinessUnit(element.getBusinessUnit());
+                        record.setSerialNumber(sn);
+                        record.setQuantity(element.getQuantity());
 
-                    //lgh: probably don't have these yet, but just in case.
-                    record.setNcTransactSn(element.getTransactSn());
-                    record.setNcLetter(ncline.getNcLetter());
+                        //lgh: probably don't have these yet, but just in case.
+                        record.setNcTransactSn(element.getTransactSn());
+                        record.setNcLetter(ncline.getNcLetter());
 
-                    createRecords.add(record);
+                        createRecords.add(record);
+                    }
                 });
             });
 

@@ -1,11 +1,10 @@
-// LINT_TAG E568C7F1A869AFEF9BD3173E8CC9FBC8FE2C0A6EF1A4342F4E8CE4C6A1F79800
+// LINT_TAG D3AE859AF40A097CA391DBB7C3E712DDA446E30A6AD6BDFE1FDC16D0EA251ECC
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
@@ -90,8 +89,6 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     @Autowired
     private ReceivingDAO receivingDAO;
 
-    @Autowired
-    private WorkOrderDAO workOrderDAO;
     
     public List<TraceableConfigurationListDTO> getTraceableConfigurationList(String businessUnit, String masterBusinessUnit, String orderNum, String serials, Boolean isSerialized) throws Exception{
         if (businessUnit == null || orderNum == null){
@@ -321,12 +318,12 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         String outerMostLowerLevelAlias = "";
         for(String join : qOptions.getJoins()) {
             sql.append(join);
-            if(join.contains("SN_LOWER_LEVEL")) {
-                String[] joinParts = join.split("[ ]");
-                if(!"ON".equalsIgnoreCase(joinParts[3])) {
-                    outerMostLowerLevelAlias = joinParts[3];
+            List<String> joinParts = Arrays.asList(join.split("[ ]"));
+            if(joinParts.contains("SN_LOWER_LEVEL")) {
+                if(!"ON".equalsIgnoreCase(joinParts.get(3))) {
+                    outerMostLowerLevelAlias = joinParts.get(3);
                 } else {
-                    outerMostLowerLevelAlias = joinParts[2];
+                    outerMostLowerLevelAlias = joinParts.get(2);
                 }
             }
             sql.append("\n");
@@ -661,22 +658,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
                             snLowerLevel.setUlRev(snUpperLevel.getUlRev());
                             snLowerLevel.setLlDesignRevision(bomLower.getLlPnRev());
-                            if ("R".equals(snSetup.getLowerRevFromBomRecv())) {
-                                GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
-                                if (wo != null) {
-                                    snLowerLevel.setLlPartRevision(wo.getPartRevision());
-                                } else {
-                                    snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                                }
-                            } else if ("T".equals(snSetup.getLowerRevFromBomRecv())) {
-                                if (bomLower.getLlPnRev() != null) {
-                                    snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
-                                } else {
-                                    snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                                }
-                            } else {
-                                snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                            }
+                            snLowerLevel.setLlPartRevision(null); //TWJ-2031, as per JMW: The Build Revision should be blank when a Traceable Configuration is being initially created.
                             snLowerLevel.setUidConfirmed("F");
                             snLowerLevel.setAllowRevDifference("F");
                             snLowerLevel.setWhoModified(requestDTO.getLoginId());
