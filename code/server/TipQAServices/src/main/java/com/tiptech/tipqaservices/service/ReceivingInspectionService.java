@@ -60,6 +60,7 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
@@ -1943,6 +1944,22 @@ public class ReceivingInspectionService {
                 }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("SHELF_LIFE_EXPIRATION");
+                }
+            }
+            GItemMasterExt partExt = itemDAO.getItemMasterExt(part.getPartNumber(), part.getBusinessUnit());
+            if(!isNull(partExt) && "T".equals(partExt.getTraceByInventoryItemNumber())) {
+                found = true;
+                for(RiTransact rt : tList) {
+                    if(isNull(rt.getInventoryItemNumber())) {
+                        found = false;
+                        break;
+                    }
+                }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
+                }
+                if(!found) {
+                    fkey.append((fkey.length() > 0 ? ", " : "")).append("INVENTORY_ITEM_NUMBER");
                 }
             }
         }
