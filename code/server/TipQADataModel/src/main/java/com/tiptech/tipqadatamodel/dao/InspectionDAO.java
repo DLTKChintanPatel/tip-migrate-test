@@ -1,4 +1,4 @@
-// LINT_TAG 617F0FE03B709A188A3B694E98DCE20233B66B0201B13DE7940F2059399A095C
+// LINT_TAG 5E0ACD1760CA1A383FE6AAB75007C50255C57E6EA877057103B13D791594EE0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -347,6 +347,13 @@ public class InspectionDAO extends BaseDAO {
         cr.add( Restrictions.eq( "critType", critType ) );
 
         IpResult ipResult = (IpResult) cr.uniqueResult();
+        return ipResult;
+    }
+
+    public IpResult getIpResultByPk(long ipResultPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipResultPk", ipResultPk));
+        IpResult ipResult = querySingle(IpResult.class, conditions);
         return ipResult;
     }
 

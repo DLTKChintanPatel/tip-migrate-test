@@ -1,4 +1,4 @@
-// LINT_TAG C9FA62F604A8117ECD45BD5CC2473ECCF4159F761663FCFA48D16AC0EFD8F47D
+// LINT_TAG DAFD00BF22D454DB701D23530549700E13F5835D82F7D3C89CCDCFCF67E565B0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2171,7 +2171,7 @@ public class InspectionService {
         for ( InspectionCriteriaDTO inspectionCriteriaDTO : inspectionCriteriaDTOList ) {
             boolean measurementWasFound = false;
             for ( IpNumResult ipNumResult : ipNumResultList ) {
-                if ( inspectionCriteriaDTO.getCritCode().equals( ipNumResult.getCritCode() )
+                if ( !isNull(inspectionCriteriaDTO.getCritCode()) && inspectionCriteriaDTO.getCritCode().equals( ipNumResult.getCritCode() )
                         && inspectionCriteriaDTO.getCritSN().equals( ipNumResult.getCritSn() )
                         && inspectionCriteriaDTO.getCritType().equals( ipNumResult.getCritType() ) ) {
                     measurementWasFound = true;
@@ -3161,7 +3161,7 @@ public class InspectionService {
             for ( InspectionSaveCritDTO inspectionSaveCritDTO : req.getIpCrit() ) {
                 IpResult ipResult = new IpResult();
                 if ( !inspectionSaveCritDTO.isIsNewCriteriaRow() ) {
-                    ipResult = inspectionDAO.getIpResult( inspectionSaveCritDTO.getBusinessUnit(), ipRecord.getIpsn(), inspectionSaveCritDTO.getCritCode(), inspectionSaveCritDTO.getCritSN(), inspectionSaveCritDTO.getCritType() );
+                    ipResult = inspectionDAO.getIpResultByPk(inspectionSaveCritDTO.getPk());
                 }
                 
                 if ( inspectionSaveCritDTO.isIsTextRevised() && !inspectionSaveCritDTO.isIsBlankInstRevised() ) {
@@ -3205,14 +3205,29 @@ public class InspectionService {
                 ipResult.setRevisionDate( currentDBDate );
                 inspectionSaveCritDTO.setInternalCritType( ipResult.getIntCritType() );
                 inspectionDAO.saveIpResult( ipResult );
+                copyProperties(ipResult, inspectionSaveCritDTO);
+                inspectionSaveCritDTO.setPk(ipResult.getIpResultPk());
                 
                 if(inspectionSaveCritDTO.isHasBeenOverridden()) {
                     long overrideMtsn = memosDAO.updateMemo("IP", inspectionSaveCritDTO.getOverrideComments(), req.getBusinessUnit(), 0);
                     GSkillLevelOverride skillOverride = new GSkillLevelOverride("IP_RESULT", ipResult.getIpResultPk(), ipResult.getRevision(), overrideMtsn, inspectionSaveCritDTO.getOverrideAttachmentGrp(), inspectionSaveCritDTO.getWhoApprovedOverride(), req.getWhoModified(), currentDBDate, ipResult.getBusinessUnit());
                     inspectionDAO.saveObject(skillOverride);
                 }
-                
-                if ( inspectionSaveCritDTO.isIsSuppressedCriteriaClearing() ) {  //JPC 5/3/16 ID#32409 clear all measurement rows for this suppressed criteria
+
+                if (inspectionSaveCritDTO.isNewBlankCriteria()) {
+                    IpNumResult ipNumResult = new IpNumResult();
+                    copyProperties(inspectionSaveCritDTO, ipNumResult);
+                    ipNumResult.setNumResultSn(0);
+                    ipNumResult.setCritSn(inspectionSaveCritDTO.getCritSN());
+                    ipNumResult.setDisplayNumber(inspectionSaveCritDTO.getRowOrder());
+                    ipNumResult.setIpsn(req.getIpsn());
+                    ipNumResult.setSerialNum(inspectionSaveCritDTO.getSerialNumber());
+                    ipNumResult.setRStatus("A");
+                    ipNumResult.setMeasurementType("A");
+                    inspectionDAO.saveIpNumResult(ipNumResult);
+                    copyProperties(ipNumResult, inspectionSaveCritDTO);
+                    inspectionSaveCritDTO.setNewBlankCriteria(false);
+                } else if ( inspectionSaveCritDTO.isIsSuppressedCriteriaClearing() ) {  //JPC 5/3/16 ID#32409 clear all measurement rows for this suppressed criteria
                     List<IpNumResult> ipNumResultList = inspectionDAO.getIpNumResultByCrit( ipResult.getIpsn(), ipResult.getBusinessUnit(), ipResult.getCritCode(), ipResult.getCritSn(), ipResult.getCritType() );
                     for ( IpNumResult ipr : ipNumResultList ) {
                         //JPC 4/12/17 34601 Do not clear serials or piece.  This breaks 32414
@@ -3250,8 +3265,8 @@ public class InspectionService {
                     ipNumResult.setRStatus( "A" );
                     ipNumResult.setWhoModified(req.getWhoModified() );
                     ipNumResult.setDateModified( currentDBDate );
-                    long numResultSn = inspectionDAO.saveIpNumResult( ipNumResult );
-                    inspectionSaveCritDTO.setNumResultSn( numResultSn );
+                    inspectionDAO.saveIpNumResult( ipNumResult );
+                    copyProperties(ipNumResult, inspectionSaveCritDTO);
                 }
                 //updateRelation current operation
                 if ( !isNull(req.isIsUpdatingOperation() ) || req.isIsUpdatingOperation() == true ) {

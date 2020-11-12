@@ -1,4 +1,4 @@
-// LINT_TAG 5C752DB701803DCF84B618E3AB4C12B220723021A3661C5B1B3353858C9137F3
+// LINT_TAG 98AF21CB99C8FD72855D17AD013CF97879E434A742F65A8A0A5CF29490A44676
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6461,6 +6461,7 @@ public class ReceivingInspectionService {
 
     public void splitRiTransactByQtyAndUpdate(RiTransact sourceTransact, List<String> inventoryList, List<String> buList, String inspectedBy) throws Exception {
         BigDecimal currentQtySn = sourceTransact.getQtySn();
+        BigDecimal initialCurrentQtySn = currentQtySn;
         int remainingRequired = inventoryList.size();
 
         String[] ignore = {"riTransactPk", "riTransactSn", "qtySn", "revision", "dateTransact", "riNcsn"};
@@ -6489,13 +6490,14 @@ public class ReceivingInspectionService {
                 saveObjectList = updateInventoryByRiTransact(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
 
                 currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
-                sourceTransact.setQtySn(currentQtySn);
-                saveObjectList.add(sourceTransact);
-
                 currentInventoryIndex ++;
                 remainingRequired --;
             }
-            currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
+        }
+
+        if(currentQtySn.compareTo(initialCurrentQtySn) != 0){
+            sourceTransact.setQtySn(currentQtySn);
+            saveObjectList.add(sourceTransact);
         }
 
         if(remainingRequired > 0) {
