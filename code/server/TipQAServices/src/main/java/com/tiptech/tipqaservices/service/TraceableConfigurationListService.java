@@ -1,4 +1,4 @@
-// LINT_TAG 91A7A845CE209FC19B74CF9312D3D936AC8FB2D0F77B08C366230C3162E2C66A
+// LINT_TAG D88A641D3D5832D9024B79AD837CF044AE2279E93635EFEB93C14FFB78BEF821
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -272,6 +272,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private TcmInventoryDAO tcmInventoryDAO;
+
+    @Autowired
+    private UtilService utilService;
 
     @Transactional
     public BaseDTO updateDrillDownOperations(UpdateDrillDownOperationsRequestDTO req) throws Exception {
@@ -1861,6 +1864,7 @@ public class TraceableConfigurationListService {
             List<SnUpperLevelDTO> tcList = new ArrayList();
             for(SnUpperLevelDTO traceableConfigurationItem : tcTempList) {
                 if(!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", true)) {
+                    handleSnUpperLevelDTOConfigEffDate(traceableConfigurationItem);
                     tcList.add(traceableConfigurationItem);
                 }
             }
@@ -1868,6 +1872,12 @@ public class TraceableConfigurationListService {
         }
 
         return response;
+    }
+
+    private void handleSnUpperLevelDTOConfigEffDate (SnUpperLevelDTO traceableConfigurationItem) throws Throwable {
+        if (!isNull(traceableConfigurationItem.getConfigEffDate()) && utilService.compareWithDefaultDate(traceableConfigurationItem.getConfigEffDate()) < 0) {
+                traceableConfigurationItem.setConfigEffDate(null);
+        }
     }
 
     public BaseDTO getValidationResultForUpplerLevel(ConfigHistReportRequestDTO request) throws  Exception{
@@ -3012,6 +3022,7 @@ public class TraceableConfigurationListService {
         snUpperLevel.setCustomerReportable("F");
         snUpperLevel.setUlBomRev(BigDecimal.ZERO);
         snUpperLevel.setUlConfigMtsn(memoService.saveMemo("SN", request.getBusinessUnit(), request.getUpperLevelComments(), snUpperLevel.getUlConfigMtsn()));
+        snUpperLevel.setConfigEffDate(request.getConfigEffDate());
 //        useTaceableBOM
 //        usePickList;
 //        loginId;
