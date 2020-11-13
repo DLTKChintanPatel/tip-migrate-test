@@ -1,4 +1,4 @@
-// LINT_TAG 3787FB09E955AE937B6ECC3D75A4E4892BC754A0AFA65E1CB0B65DE73BD5FB2E
+// LINT_TAG A4D6295D044FDDACAD0214F37F97FC72FC5BCE12555ECA5C2E60C780CA293886
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -828,6 +828,12 @@ class tcDetailService {
                 "alignment": 'center',
                 "dataField": 'cureSubStepOrder',
                 "caption":   lang.CURE_SUB_STEP_ORDER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llSupplyType',
+                "caption":      lang.SUPPLY_TYPE,
+                "allowEditing": false
             },
             {
                 "type":    'buttons',
