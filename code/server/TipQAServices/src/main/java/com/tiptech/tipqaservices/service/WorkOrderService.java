@@ -1,4 +1,4 @@
-// LINT_TAG D2FB4411F96EA07E187CDD77603BFEA1304002E2D1BA1354BFF66D37A185401F
+// LINT_TAG 81852BEA154A23CF84BCA4D1C31095FD5E05E33CA590B488CD400CB97FA524DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1857,12 +1857,6 @@ public class WorkOrderService {
                             } else {
                                 current = null;
                             }
-                        } else {
-                            GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
-                            PropertyHelper.copyProperties(bStep, dto);
-                            dto.setInsertEvent(dto.getChangeEventNum());
-                            dto.setChangeEventNum(i);
-                            resList.add(dto);
                         }
                     }
                 } // end of for across baseSteps
