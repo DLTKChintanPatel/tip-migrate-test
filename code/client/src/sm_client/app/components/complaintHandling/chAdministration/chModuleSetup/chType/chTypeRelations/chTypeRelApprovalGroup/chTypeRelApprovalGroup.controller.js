@@ -1,4 +1,4 @@
-// LINT_TAG C435C869CD013E882E8C87B4C7307ABA48A98538CA327211BBBD43706FA6A23F
+// LINT_TAG 65D5AC81BBE9750BB003E6234A9D0D5BC24F05EF170C421A4F2BC08ABEB31F06
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -27,8 +27,8 @@ class ChTypeRelApprovalGroupController extends ChTypeController {
         this.domain.relationDataEdited = false;
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
-        this.gridContainer = this.enums.CH_TYPE_REL_SOURCE_CODE_GRID_CONTAINER;
-        this.gridGenericName = this.enums.CH_TYPE_REL_SOURCE_CODE_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.CH_TYPE_REL_APPROVAL_GROUP_GRID_CONTAINER;
+        this.gridGenericName = this.enums.CH_TYPE_REL_APPROVAL_GROUP_GRID_GENERIC_NAME;
         this.scope.$on('CH_SHOW_HISTORY_CHANGED', function(event, arg) {
             self.setRelationTabAccess();
         });

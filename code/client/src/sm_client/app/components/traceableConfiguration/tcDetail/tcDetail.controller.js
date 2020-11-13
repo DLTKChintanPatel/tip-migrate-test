@@ -1,4 +1,4 @@
-// LINT_TAG CE2F50C17E6D6C979FCBE7BFCD5D8AA6923EC86F12458A70604A728A39F24B42
+// LINT_TAG 8E4C371EF4EB76F0854539AF3B25F578B763D14EEAC247A796517B31C054FD21
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -199,15 +199,14 @@ class TcDetailController extends TraceableConfigurationController {
 
         this.nextId = 0;
         this.massDataEntry = this.$state.current.name.includes("traceconfigmassdataentry");
-         
+
         let promise1 = this.getSnSetUp();
         let promise2 = this.getSnPwadmin();
         let promise3 = this.getTcLowerLevelList();
-        Promise.all([promise1, promise2, promise3]).then(() => {
-           
+        Promise.all([ promise1, promise2, promise3 ]).then(() => {
             this.applyMenuItemAccess();
             this.initAttachmentBars();
-            
+
             this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
             //this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
 
@@ -241,6 +240,12 @@ class TcDetailController extends TraceableConfigurationController {
                 this.selectMassDataEntry();
                 this.domain.finishedDeviceApproval = false;
                 this.showDeviceApproval();
+            }
+        });
+
+        $scope.$on('GET_TC_LOWER_LEVEL_LIST', () => {
+            if (this.$state.current.name.includes("sfetraceableconfiguration.sfetcdetail")) {
+                this.getTcLowerLevelList();
             }
         });
     }
@@ -795,7 +800,6 @@ class TcDetailController extends TraceableConfigurationController {
             "bindValue":     "upperLevelComments",
             "ngChangeEvent": "updateUpperLevelCommentsText"
         };
-        
 
         this.lowerLevelTextArea = {
             "id":            "lowerLevelTextArea",
@@ -3694,6 +3698,7 @@ class TcDetailController extends TraceableConfigurationController {
             return;
         }
         let params = this.newTcRecord;
+        params.configEffDate = params.configEffDate ? this.dateToFrmtDate(params.configEffDate) : null,
         this.tcDetailService.createIndependentTcRecord(params).then(data =>{
             if (data.message) {
                 this.newTcRecord.traceBomPartRev = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;

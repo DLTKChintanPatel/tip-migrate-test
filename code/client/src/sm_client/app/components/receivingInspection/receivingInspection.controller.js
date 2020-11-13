@@ -1,4 +1,4 @@
-// LINT_TAG 1BAB871910AC955C85DA5D45AAA2B2BFF44BA4C4A571B945DE767556DEE26191
+// LINT_TAG 5E7CBBDBBA56ED3C12EC98837E297F86FE02F35F896C7F00C3CA12068BBE951B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1227,6 +1227,7 @@ class ReceivingInspectionController extends ComponentController {
         params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
         params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
         params.validationNotRequired = true;
+        params.calculatedShelfLifeExpirationDate = this.dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
         return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
             if (data.message) {
                 return this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);

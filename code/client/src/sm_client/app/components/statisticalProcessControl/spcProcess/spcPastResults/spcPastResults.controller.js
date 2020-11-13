@@ -1,4 +1,4 @@
-// LINT_TAG 670EB650F6C88BBBA2E64A279A1331FDB8245A4F737602C7A118617E433DD60C
+// LINT_TAG BC6F6321FDEDB7FBBA709CC0BABA96517F45F6FC7DD1F87A724E484CA1248B79
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -165,7 +165,7 @@ class SpcPastResultsController extends ComponentController {
     getSetup() {
         if (!this.setup) {
             let params = { "businessUnit": this.userData.businessUnit };
-            return this.dataService.listSpcSetups(params).then(data => {
+            return this.dataService.getSpcSetup(params).then(data => {
                 if (data.data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

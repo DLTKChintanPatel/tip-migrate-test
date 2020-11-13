@@ -1,4 +1,4 @@
-// LINT_TAG 50C4B4116922D1A342D65404A2EB58B2DA684967C8876478BA752470187C1DB4
+// LINT_TAG A385D02FF8D2A786550B82873E6D0FAE88FD349472AFAD8BD5C006739AEA48D
 'use strict';
 import $log from 'hlog';
 import CAHumanFactoryCategoryController from './../caHumanFactoryCategory.controller';
@@ -52,10 +52,11 @@ class CAHumanFactoryCategoryListController extends CAHumanFactoryCategoryControl
     }
 
     loadData() {
-        if (this.domain.caHumanFactoryCategoryGridData) {
+        if (this.domain.caHumanFactoryCategoryGridData && this.domain.caHumanFactoryCategoryGridData.length > 0) {
             this.caHumanFactoryCategoryGridData = this.domain.caHumanFactoryCategoryGridData;
         } else {
             this.caHumanFactoryCategoryGridData = [];
+            this.domain.originalGridData = [];
         }
         this.caHumanFactoryCategoryListGridConfig = this.listGetGridConfig(this);
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B079BE191CDD54A01D2AA21138D62E998DE067B5154F7B163FF5A3FDBFB650E3
+// LINT_TAG 62DDAF220EB70C250664C3850666EAAA5997C0A2B3E9F4C6BB930F8489C23E19
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -91,11 +91,11 @@ class TmClassSchedulingController extends ComponentController {
                     } else {
                         let oldIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord = data.tmClassScheduleDTO[0];
+                        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
                         if ( this.domain.newRecord == true ) {
                             this.domain.originalGridData.push( data.tmClassScheduleDTO[0] );
                             this.domain.currentGridResults.push( data.tmClassScheduleDTO[0] );
                             this.domain.currentRecordIndex = ( this.domain.currentGridResults.length - 1 );
-                            this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
                         } else {
                             this.domain.originalGridData[oldIndex] = data.tmClassScheduleDTO[0];
                             this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmClassScheduleDTO[0];

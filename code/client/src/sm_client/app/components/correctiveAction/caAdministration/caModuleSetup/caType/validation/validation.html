@@ -1,7 +1,7 @@
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-md-4 col-sm-6 col-xs-12">
-            <fieldset class="scheduler-border" ng-disabled="vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin">
+            <fieldset class="scheduler-border" ng-disabled="vm.domain.isScreenReadOnly">
                 <legend class="scheduler-border">{{vm.vari[0].REQUIRED_FIELDS}}</legend>
                 <div class="row equal-margin">
                     <div class="col-md-12">
@@ -60,7 +60,7 @@
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.priorityRatingValidate" ng-change="vm.dataModified()"
                             ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
                             ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_PRIORITY_RATING, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:5')" ></select>
-                            <i class="fa fa-lock" ng-attr-title="{{vm.lang.V_TYPE_LOCKED}}" ng-click="vm.domain.currentSelectedRecord.lockPriorityFld = vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin ? vm.domain.currentSelectedRecord.lockPriorityFld : vm.domain.currentSelectedRecord.lockPriorityFld == 'T' ? 'F' : 'T'; vm.dataModified()" ng-class="{'active':vm.domain.currentSelectedRecord.lockPriorityFld == 'T', 'inactive':vm.domain.currentSelectedRecord.lockPriorityFld != 'T'}"></i>
+                            <i class="fa fa-lock" ng-attr-title="{{vm.lang.V_TYPE_LOCKED}}" ng-click="vm.domain.currentSelectedRecord.lockPriorityFld = vm.domain.isScreenReadOnly ? vm.domain.currentSelectedRecord.lockPriorityFld : vm.domain.currentSelectedRecord.lockPriorityFld == 'T' ? 'F' : 'T'; vm.dataModified()" ng-class="{'active':vm.domain.currentSelectedRecord.lockPriorityFld == 'T', 'inactive':vm.domain.currentSelectedRecord.lockPriorityFld != 'T'}"></i>
                         </div>
                     </div>
                 </div>
@@ -130,49 +130,49 @@
                 <!-- <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].REQUIRE_SUMMARY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceCaSummary"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceCaSummary"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].REQUIRE_DATE_IDENTIFIED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceCaDateIdentified"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceCaDateIdentified"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].REQUIRE_DATE_ACTION_DUE}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceDateActionDue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceDateActionDue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].REQUIRE_LOT_QUANTITY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceLotQty"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceLotQty"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].REQUIRE_INSPECTION_QUANTITY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceInspectQty"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceInspectQty"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].REQUIRE_NONCONFORMING_QUANTITY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceNcQty"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceNcQty"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].REQUIRE_COST_OF_QUALITY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceCostOfQuality"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceCostOfQuality"></div>
                     </div>
                 </div> -->
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()"
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.promptDateExtendedComment"
                         ng-focus="vm.helpModalListener(vm.vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT, 'When_Changing_Value_of', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:8')" ></div>
                     </div>
@@ -180,7 +180,7 @@
                 <div class="row equal-margin" ng-if="vm.domain.currentSelectedRecord.promptDateExtendedComment">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].REQUIRE_DATE_EXTENDED_COMMENT}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()"
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.requireDateExtendedComment"
                         ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_DATE_EXTENDED_COMMENT, 'Require_Date_Extended_Comment', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:9')" ></div>
                     </div>

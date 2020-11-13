@@ -1,4 +1,4 @@
-// LINT_TAG 43CFD6376AA731445AEBD11B663E120992ABA72DBD77A3B567AAD9E74EF732FE
+// LINT_TAG 55B93A1712C0CE2B8995701F6AA27FF4F7CF837F727666F97113BCBB32E1B036
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -202,7 +202,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
         this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0;
         //set custom data
-        if (this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) {
+        if ((this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) || this.domain.workInstructions.recordEdited) {
             if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
                 this.loadElements();
                 let self = this;
@@ -226,6 +226,11 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     this.updateSpecificInstructionText();
                 }, 50);
             }
+        } else {
+            setTimeout(() => {
+                $('.note-editable').attr('contenteditable', false);
+                $('#summernote').summernote('disable');
+            }, 500);
         }
     }
 

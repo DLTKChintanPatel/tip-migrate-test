@@ -119,7 +119,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label>{{vm.vari[0].SN_PATTERN_FORMAT}} </label>
                         <span>
-                            <input type="text" maxlength="40" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily()"
+                            <input type="text" id="snPattern" maxlength="40" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily()"
                             ng-model="vm.itemMasterRecord.patternNumber" name="none" capitalize="true" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:10')">
                         </span>

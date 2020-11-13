@@ -1,4 +1,4 @@
-// LINT_TAG CC7D43C0DE40FD8BC52574D648D1809732BA55A835AAD61136ED118F0734FBC1
+// LINT_TAG 9E053CC243FBAD720EAC8486135A316085D7AA60391B7AC99201ECD727A3AEC9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -75,7 +75,7 @@ class MaterialExpirationWarningMessagesController {
                 "alignment": 'center',
                 "dataField": 'shelfLifeExpirationDate',
                 "caption":   lang.SHELF_LIFE_EXPIRATION_DATE,
-                "format":    'MM/dd/yyyy hh:mm',
+                "format":    'MM/dd/yyyy',
                 "dataType":  'date'
             },
             {

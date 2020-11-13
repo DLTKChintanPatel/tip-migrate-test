@@ -1,5 +1,5 @@
 
-// LINT_TAG 52DD7B010169AD79B4AA8C7C146E53DA0E17BD6291406AFADA7739E52A091A41
+// LINT_TAG 2D757BFC01BE06F25BE0DB41CBEDCC417FBA30331289F545468A4F151D273902
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6915,6 +6915,10 @@ class DataService {
 
     listSpcSetups(params) {
         return this.doPut('spc/listSpcSetups', params);
+    }
+
+    getSpcSetup(params) {
+        return this.doPut('spc/getSpcSetup', params);
     }
 
     saveSpcSetup(params) {

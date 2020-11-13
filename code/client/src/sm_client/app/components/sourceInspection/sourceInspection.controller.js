@@ -9,10 +9,11 @@ import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../grid/grid.controller';
 
 class SourceInspectionController extends ComponentController {
-    constructor(name, dataService, sourceinspectiondomain, sourceinspectionservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, sourceinspectiondomain, sourceinspectionservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope, sourceinspectiondomain);
         this.domain = sourceinspectiondomain;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.sourceInspectionService = sourceinspectionservice;
         this.userData = this.dataService.getUser().getUserData();
         this.siscope = $scope;
@@ -255,8 +256,6 @@ class SourceInspectionController extends ComponentController {
     populateFields() {
         if (!this.siPoLineLock && this.poNumber != null && this.poLineNumber != null) {
             this.populateData();
-        } else if (this.siPoLineLock && this.poNumber != null) {
-            this.populateData();
         }
     }
 
@@ -304,7 +303,7 @@ class SourceInspectionController extends ComponentController {
                     this.invalidInput = false;
                     this.invalidPO = false;
                     this.invalidPOLine = false;
-                    this.countAvailableQty();
+                    // this.countAvailableQty();
                     //Auto populate supplier and sitecode associated to po line and disable the input field.
                     this.supplier = this.siPoRecord.supplier;
                     this.siteCode = this.siPoRecord.siteCode;
@@ -337,6 +336,33 @@ class SourceInspectionController extends ComponentController {
         }
     }
 
+    poNumberBlur () {
+        if (!this.poNumber) {
+            return;
+        }
+        let params = {
+            "poNumber":     this.poNumber,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dataService.getPoNumberList( params ).then( data =>{
+            if ( !data.data.message && data.data.poLineItemList && data.data.poLineItemList.length > 0) {
+                let items = data.data.poLineItemList;
+                if ((this.poLineNumber || this.poLineNumber === 0) && items.findIndex(item => item.poLine == this.poLineNumber) != -1) {
+                    items = items.filter(item => item.poLine == this.poLineNumber);
+                }
+                if ((this.releaseNum || this.releaseNum === 0) && items.findIndex(item => item.releaseNum == this.releaseNum) != -1) {
+                    items = items.filter(item => item.releaseNum == this.releaseNum);
+                }
+                if (items.length == 1) {
+                    this.poNumber = items[0].poNumber;
+                    this.poLineNumber = items[0].poLine;
+                    this.releaseNum = items[0].releaseNum;
+                    this.populateFields();
+                }
+            }
+        } );
+    }
+
     countAvailableQty() {
         this.countPOQty();
         this.InspQtyError = false;
@@ -352,7 +378,7 @@ class SourceInspectionController extends ComponentController {
 
     validateInspQty(inspQty) {
         this.invalidInput = false;
-        this.countAvailableQty();
+        // this.countAvailableQty();
         if (this.availableQty <= 0) {
             this.zeroQty = true;
             this.inspQty = 0;
@@ -461,6 +487,10 @@ class SourceInspectionController extends ComponentController {
             // }
             if (this.inspQty == null || this.inspQty === '') {
                 this.requiredInspQty = true;
+                this.warningMessage = this.vari[0].INSP_QTY_REQ;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    $('#inspQty').focus();
+                });
                 isValid = false;
             } else {
                 this.requiredInspQty = false;

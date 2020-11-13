@@ -1,4 +1,4 @@
-// LINT_TAG E6990B99165AC67AA311559EFA260210B67284ED80305FDA3805B6EBE0899E4F
+// LINT_TAG F7B25E580812C96E2A2614F243BE130C757556C7A043A5114E2AB79873B98EC
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -437,6 +437,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                             this.domain.currentGridResults[this.domain.currentRecordIndex] = angular.copy(data.tmClassScheduleDTO[0]);
                         }
                         this.domain.currentSelectedRecord.tmSchedulingDTO = angular.copy(this.originalClassSchedulingData);
+                        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
                     });
                 } else if (repeatCount > 1) {
                     this.warningMessage = this.vari[0].DUPLICATE_PERSONNEL_ID_EXIST;

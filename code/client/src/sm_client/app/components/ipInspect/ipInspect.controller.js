@@ -1,4 +1,4 @@
-// LINT_TAG 75A616C8D2C7B799B71EFFA4A547621AA5C408E5DB41F25CAB01DD78D1C654EB
+// LINT_TAG 5E5B05BFDD7F8796694A8C34D4E39505FFE943F36C3970FA1CA87B8DA3F2B136
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1585,7 +1585,14 @@ class IpInspectController extends ComponentController {
                         "quantity": this.newRec.lotQty
                     };
                     this.ipTraceGridData = [];
-                    this.ipTraceGridData.push(element);
+                    if (this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0) {
+                        this.domain.ipDto.serialList.forEach(serialRow => {
+                            serialRow.lotCode = element.lotCode;
+                            this.ipTraceGridData.push(serialRow);
+                        });
+                    } else {
+                        this.ipTraceGridData.push(element);
+                    }
                     this.saveTraceable();
                     this.workOrderLotInteg = true;
                     this.traceability();

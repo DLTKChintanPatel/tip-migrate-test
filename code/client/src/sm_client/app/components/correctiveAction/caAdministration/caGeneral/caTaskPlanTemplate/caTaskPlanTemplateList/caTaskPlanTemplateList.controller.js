@@ -1,4 +1,4 @@
-// LINT_TAG B82B5F9D8B3642349BDD1A0692DFDA0AABA40F7DE6688F50B36D7D3276B4B950
+// LINT_TAG 2EB1B3D6DCC9DD58BEBCE238D7CCABDE9C57BD3F8848C76F595C0B0DA859E6FC
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -117,7 +117,7 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
             if (keys.length == 0 && self.domain.selectedTemplateName == null) {
                 e.component.selectRowsByIndexes(0);
                 self.domain.selectedTemplateNameIndex = 0;
-                self.domain.selectedTemplateName = (self.domain.templateNameList && self.domain.templateNameList.length > 0) ? self.domain.templateNameList[0] : {};
+                self.domain.selectedTemplateName = (self.domain.templateNameList && self.domain.templateNameList.length > 0) ? self.domain.templateNameList[0] : null;
                 self.getTemplateNameData(self.domain.selectedTemplateName, false);
             } else {
                 // if (self.domain.templateNameList.length > 0) {

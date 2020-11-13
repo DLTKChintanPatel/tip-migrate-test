@@ -1,5 +1,5 @@
 
-// LINT_TAG 6C447F8DBB534480085371368DCC63EC6DDB24F5D189D711D062CE451817005C
+// LINT_TAG C38075A175418B869D721F9A837AF772E58BAF5D85B13E5C64987768BE2978AD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -198,6 +198,22 @@ class AssetNumberFindFormController {
         });
     }
 
+    processSelection() {
+        let parentList = [];
+        let allTools = [];
+        parentList = this.selectedRows.map(row => row.toolNum);
+        allTools = this.selectedRows.map(row => row.toolNum);
+        while (parentList.length) {
+            let newList = this.assetNumberListGridData.filter(row => (!allTools.includes(row.toolNum)) && (parentList.includes(row.parentIdExpr)));
+            parentList = [];
+            newList.forEach(row=>{
+                this.selectedRows.push(row);
+                parentList.push(row.toolNum);
+                allTools.push(row.toolNum);
+            });
+        }
+    }
+
     getAssetNumberListGridConfig() {
         let treeListConfig = new TreeListController().getGridDefaultConfig();
         treeListConfig.keyExpr = 'toolNum';
@@ -213,23 +229,19 @@ class AssetNumberFindFormController {
             } else {
                 treeList.option('selection.mode', 'single');
             }
+            let keys = treeList.getSelectedRowKeys();
+            if (keys.length == 0) {
+                treeList.selectRowsByIndexes(0);
+                this.selectedRows = treeList.getSelectedRowsData();
+                if (multiSelect) {
+                    this.processSelection();
+                }
+            }
         };
         treeListConfig.onSelectionChanged = (event) => {
             this.selectedRows = event.selectedRowsData;
             if (multiSelect) {
-                let parentList = [];
-                let allTools = [];
-                parentList = this.selectedRows.map(row => row.toolNum);
-                allTools = this.selectedRows.map(row => row.toolNum);
-                while (parentList.length) {
-                    let newList = this.assetNumberListGridData.filter(row => (!allTools.includes(row.toolNum)) && (parentList.includes(row.parentIdExpr)));
-                    parentList = [];
-                    newList.forEach(row=>{
-                        this.selectedRows.push(row);
-                        parentList.push(row.toolNum);
-                        allTools.push(row.toolNum);
-                    });
-                }
+                this.processSelection();
             }
         };
         treeListConfig.onRowClick = ( e ) => {

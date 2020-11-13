@@ -1,4 +1,4 @@
-// LINT_TAG E4D1FE9557E47227E7CE59826B60B53700E9EFF9C1F85C497085DC3A8063DC86
+// LINT_TAG 1B19FC7E2F77EEC20548AE0ADD6D8F96DB17F3945B35106172668760819E46DA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3304,10 +3304,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
             if (rows && rows.length > 0) {
                 let params = {
-                    "deviceId":      this.currentCritCodeDeviceId,
-                    "testName":      rows[0].critCode,
-                    "orderNumber":   this.domain.currentSelectedRI.receiverNum,
-                    "operationCode": rows[0].critCode
+                    "deviceId":     this.currentCritCodeDeviceId,
+                    "testName":     rows[0].machineDataTestName,
+                    "orderNumber":  this.domain.currentSelectedRI.receiverNum,
+                    "serialNumber": rows[0].serialNum
                 };
                 var index;
                 if (this.customDataMachineFunctioning) {
