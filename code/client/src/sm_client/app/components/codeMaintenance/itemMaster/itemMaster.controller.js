@@ -1,4 +1,4 @@
-// LINT_TAG DE5B183310D02BEE0615F0149EB0155DA561B3316FF5B11F13C3AF2AA5942273
+// LINT_TAG B902A88395468BF88CA35B367C5D937C5FCBC8739E696A69A7DCCBD1809C499B
 
 'use strict';
 import $log from 'hlog';
@@ -230,15 +230,15 @@ class ItemMasterController extends ComponentController {
     saveDataToDb () {
         $log.info( "saveDataToDb" );
         if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)) {
-            this.domain.modifiedItemMasterRecord.dateModified = this.dateToFrmtDate(this.domain.modifiedItemMasterRecord.dateModified);
             this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'T' ? 'T' : 'F';
             this.domain.modifiedItemMasterRecord.planningApprovalType = this.domain.headerData.planningApprovalType;
             this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber = this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F';
-
+            let gItemMaster = angular.copy(this.domain.modifiedItemMasterRecord);
+            gItemMaster.dateModified = this.dateToFrmtDate(gItemMaster.dateModified);
             let params = {
-                "gItemMaster": this.domain.modifiedItemMasterRecord,
-                "isCreating":  ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
-                "isUpdating":  this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
+                "gItemMaster": gItemMaster,
+                "isCreating":  ( gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0 ) ? false : true,
+                "isUpdating":  gItemMaster.gitemMasterPk > 0 ? true : false,
                 "isActivate":  false,
             };
             this.dataService.createOrUpdateItemMaster( params ).then( data =>{
