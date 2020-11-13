@@ -1,4 +1,4 @@
-// LINT_TAG C1B82B18D405AC300C3C8889268953705AA5FD8270AFA8C211C926B37318BB0B
+// LINT_TAG 8D306ABBFABBF2955180D45BCCEF4E12AB54E5598ED60EC874049DDD64ED6E13
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10658,13 +10658,13 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element("#transactMaterialModal").modal("hide");
             this.calculateTransaction(this.issuedQuantityValidation);
         } else {
-            // if (this.currentSelectedTransactionModalRecord.transactionQuantity < this.transactMaterialModalTransactionQuantity) {
-            //     let message = this.getVariMessage("AVAILABLE_QUANTITY_LESS_THAN_QUANTITY_TO_ALLOCATE");
-            //     this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            //         angular.element('#transactMaterialModalTransactionQuantity').focus();
-            //     });
-            //     return;
-            // }
+            if (this.currentSelectedTransactionModalRecord.transactionQuantity < this.transactMaterialModalTransactionQuantity) {
+                let message = this.getVariMessage("AVAILABLE_QUANTITY_LESS_THAN_QUANTITY_TO_ALLOCATE");
+                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    angular.element('#transactMaterialModalTransactionQuantity').focus();
+                });
+                return;
+            }
             let currentRows = angular.copy(rows);
             this.sendTransactionEmailNotification = false;
             let testRow = () => {
