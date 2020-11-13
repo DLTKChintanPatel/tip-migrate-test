@@ -1,4 +1,4 @@
-// LINT_TAG 1B42B924CA3DBF7785E41E4D18599A26C7A8C812D48ACC7DDE0434ABBEAC171C
+// LINT_TAG F41133F16FAE24057E73528709698D15FADCDF9232D0424A7F4E9AAFC7F7DA36
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10569,7 +10569,7 @@ class ShopFloorExecutionController extends ComponentController {
     processInventoryItem(inventoryItem) {
         this.overrideInv = true;
         this.dataService.getCurrentDBTime().then(result => {
-            if (!this.isNullOrEmpty(inventoryItem.shelfLifeExpirationDate) && new Date(result.data.currentDate) > new Date(inventoryItem.shelfLifeExpirationDate)) {
+            if (!this.isNullOrEmpty(inventoryItem.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(inventoryItem.shelfLifeExpirationDate)) {
                 this.tempInventoryGridData = inventoryItem;
                 let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                 this.expirationWarningFromMaterialAllocationLoad = true;
