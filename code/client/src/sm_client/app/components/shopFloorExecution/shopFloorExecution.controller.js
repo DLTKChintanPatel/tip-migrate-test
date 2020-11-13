@@ -1,4 +1,4 @@
-// LINT_TAG 47D3AC1D0D019533EBB22515C980DBA1AE6760C33F0919A1316CB217FD109141
+// LINT_TAG C1B82B18D405AC300C3C8889268953705AA5FD8270AFA8C211C926B37318BB0B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10246,8 +10246,7 @@ class ShopFloorExecutionController extends ComponentController {
     getSimilarLowerRecords (lowerRecord) {
         return this.tcLowerLevelList.filter(row => {
             return row.llUlsn == lowerRecord.llUlsn &&
-                row.llPartNumber == lowerRecord.llPartNumber &&
-                row.llPartRevision == lowerRecord.llPartRevision &&
+                row.llPartNumber == lowerRecord.llPartNumber && // removed part revision filter since now part revision will also be set from transact material
                 row.llRefDesignator == lowerRecord.llRefDesignator &&
                 row.llQuantity == lowerRecord.llQuantity &&
                 row.businessUnit == lowerRecord.businessUnit;
@@ -10346,6 +10345,28 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord) {
+        let similarRows = this.getSimilarLowerRecords(lowerRecord);
+        let similarBlankLowerRecords = similarRows.filter(x =>  (x.lotCode == null || x.lotCode == '')
+            && (x.llSerialNumber == null || x.llSerialNumber == ''));
+        let totalIssuedQuantity = this.getTotalIssuedQuantityForLl(lowerRecord);
+        let rowRemoved = false;
+        if (totalIssuedQuantity >= lowerRecord.llQuantity) {
+            similarBlankLowerRecords.forEach(itemToRemove => {
+                var indexToRemove = this.tcLowerLevelList.indexOf(itemToRemove);
+                if (indexToRemove > -1) {
+                    this.tcLowerLevelList.splice(indexToRemove, 1);
+                    rowRemoved = true;
+                }
+            });
+
+            if (rowRemoved) {
+                let firstNonBlankRow = similarRows.find(x => x.lotCode || x.llSerialNumber);
+                firstNonBlankRow.isModified = true; // updateRow funciton only works if any of the lower level updated, but since we are deleting this record, there will be no trace of modification for that upper level. Thats why we are making the first non blank record as modified record.
+            }
+        }
+    }
+
     actuallyCalculateTransaction(lowerRecord, forIssuedQuantity) {
         let issuedQuantity = lowerRecord.issuedQuantity ? lowerRecord.issuedQuantity : 0;
 
@@ -10372,6 +10393,7 @@ class ShopFloorExecutionController extends ComponentController {
                 lowerRecord.llSerialNumber = null;
                 lowerRecord.shelfLifeExpiration = null;
                 deleteBlankRowIfExists();
+                this.deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord);
             }
             this.transactCompleted = true;
             lowerRecord.isModified = true;
@@ -10467,6 +10489,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.traceabilityEdited = true;
             this.skipDupRowValidation = true;
             if (!forIssuedQuantity) {
+                this.deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord);
                 this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
                 this.updateTransaction(lowerRecord);
                 this.clickApplyChanges();
@@ -10507,7 +10530,10 @@ class ShopFloorExecutionController extends ComponentController {
 
     transactMaterialModalClickTransact() {
         if (this.currentSelectedTransactionModalRecord) {
-            if (this.currentLowerRecord.traceByInventoryItemNumber == "T") {
+            let currentTransactionType = this.lowerLevelTransactionTypeList.find(row => {
+                return row.allocStatus === this.lowerLevelTransactionType;
+            });
+            if (this.currentLowerRecord.traceByInventoryItemNumber == "T" && currentTransactionType.transactionType != 'N') {
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
             } else {
