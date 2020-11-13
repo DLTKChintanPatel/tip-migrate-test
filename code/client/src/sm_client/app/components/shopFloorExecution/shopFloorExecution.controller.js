@@ -1,4 +1,4 @@
-// LINT_TAG 8735D2A128871CDC7FDF4F9751048AD76DDA42466B65C0427090CC0149F7B70E
+// LINT_TAG 1B42B924CA3DBF7785E41E4D18599A26C7A8C812D48ACC7DDE0434ABBEAC171C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1742,8 +1742,21 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    clearCurrentOverrideHistory() {
+        this.supervisorAuthenticateSuccess = false;
+        this.resultsAttachSettings.isViewOnly = true;
+        this.supervisorPassword = "";
+        this.supervisorLoginId = this.userData.supervisor;
+        this.overrideComments = "";
+        this.errorMessageShow = false;
+        this.resultsAttachSettings.attachmentGrp = 0;
+        this.drawRedBorder = false;
+        this.materialExpirSupOverrideFlag = false;
+    }
+
     continueTransaction() {
         if (this.overrideInv) {
+            this.clearCurrentOverrideHistory();
             this.savedInventoryItemData = this.tempInventoryGridData;
             this.transactMaterialModalClickTransactMain();
             this.overrideInv = false;
