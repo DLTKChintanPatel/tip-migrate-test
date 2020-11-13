@@ -227,7 +227,6 @@ class ReceivingInspectionController extends ComponentController {
             };
         }
 
-
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }
@@ -845,7 +844,9 @@ class ReceivingInspectionController extends ComponentController {
 
     updateHostOrderNumber(transactList) {
         let hostNumberByQty = {};
-        if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0) {
+        if (this.domain.modifiedRiIdentRec.deliveryDateDetail &&
+            this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && this.domain.modifiedRiIdentRec.riRecord &&
+            this.domain.modifiedRiIdentRec.riRecord.traceFromHost) {
             for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
                 if (shipment.hostOrderNumber && !hostNumberByQty[shipment.hostOrderNumber]) {
                     hostNumberByQty[shipment.hostOrderNumber] = shipment.lotQty;
