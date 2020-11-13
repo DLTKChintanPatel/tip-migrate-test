@@ -1,4 +1,4 @@
-// LINT_TAG 77EB6C3E92892864D1269CF726D59D0FA37052E444EFCF2A29F7D236E31A967D
+// LINT_TAG 166A8F62614292060D625012059CDEDA8D81D1E75E5B8BF792F45804500BAC81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,22 @@ public class SpcController {
         try {
             if (request != null && request.validate()) {
                 response = spcService.listSpcSetups(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SpcSetupListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/spc/getSpcSetup", method = RequestMethod.PUT)
+    public SpcSetupListResponseDTO getSpcSetup(@RequestBody SpcSetupListRequestDTO request) {
+        SpcSetupListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = spcService.getSpcSetup(request);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
