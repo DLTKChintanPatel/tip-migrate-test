@@ -1,4 +1,4 @@
-// LINT_TAG 790CC4E25880E3ECE529A6EC5C2BFD2EC7965242F6B89382E60D6DFC7DDD51A6
+// LINT_TAG 931144AAFDE0D20232785C51FE320A1449F84F89CC51A9C5BDD9E58A8B738463
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -358,7 +358,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     }
                     this.domain.workInstructions.recordEdited = false;
                     this.domain.workInstructions.textEdited = false;
-                    //this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+                    this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+                    if (this.domain.workInstructions) {
+                        this.saveOperationStepForChangeEvent();
+                    }
                 }
             });
     }
@@ -478,6 +481,50 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             this.listState = "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist";
             this.detailsState = "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionsdata";
         }
+    }
+
+    saveOperationStepForChangeEvent() {
+        this.updatedOpSteps = [];
+        this.domain.workInstructions.selectedOperationStep.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
+        this.updatedOpSteps.push(this.domain.workInstructions.selectedOperationStep);
+        let params = {
+            "businessUnit":         this.userData.businessUnit,
+            "isNew":                false,
+            "workOrderRecord":      this.convertDatesForServer(angular.copy(this.domain.workInstructions.selectedWo)),
+            "woOperationStepsList": this.updatedOpSteps,
+            "skipSpecificRouting":  true,
+        };
+        this.dataService.saveOrUpdateWorkOrderData(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.workInstructions.opListGridData = data.data.woOperationStepsList;
+                }
+            });
+    }
+
+    convertDatesForServer(elem) {
+        let newElem = angular.copy(elem);
+        if (newElem.adddate) {
+            newElem.adddate = this.dateToFrmtDate(newElem.adddate);
+        }
+        if (newElem.jobdate) {
+            newElem.jobdate = this.dateToFrmtDate(newElem.jobdate);
+        }
+        if (newElem.schCompleteDate) {
+            newElem.schCompleteDate = this.dateToFrmtDate(newElem.schCompleteDate);
+        }
+        if (newElem.configEffDate) {
+            newElem.configEffDate = this.dateToFrmtDate(newElem.configEffDate);
+        }
+        if (newElem.dateModifiedRouting) {
+            newElem.dateModifiedRouting = this.dateToFrmtDate(newElem.dateModifiedRouting);
+        }
+        if (newElem.hostLastImportDate) {
+            newElem.hostLastImportDate = this.dateToFrmtDate(newElem.hostLastImportDate);
+        }
+        return newElem;
     }
 }
 

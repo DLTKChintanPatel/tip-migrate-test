@@ -1,4 +1,4 @@
-// LINT_TAG B32CF9832F4D864CF1CE87F9D30F37145E2F50E361D87A1853329EEC25294E8B
+// LINT_TAG 41ED3E6A3386383EF3491A908D8E8A3D68541F178357FF0C951459EA9A2540D3
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -56,7 +56,7 @@ class WOOpStepRelController extends WorkInstructionController {
         //  })
 
         this.stepOrderAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.domain.workInstructions.header.approvalStatus !== 'NEW',
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
