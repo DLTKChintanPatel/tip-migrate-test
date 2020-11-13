@@ -1,4 +1,4 @@
-// LINT_TAG 8735D2A128871CDC7FDF4F9751048AD76DDA42466B65C0427090CC0149F7B70E
+// LINT_TAG F41133F16FAE24057E73528709698D15FADCDF9232D0424A7F4E9AAFC7F7DA36
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1742,8 +1742,21 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    clearCurrentOverrideHistory() {
+        this.supervisorAuthenticateSuccess = false;
+        this.resultsAttachSettings.isViewOnly = true;
+        this.supervisorPassword = "";
+        this.supervisorLoginId = this.userData.supervisor;
+        this.overrideComments = "";
+        this.errorMessageShow = false;
+        this.resultsAttachSettings.attachmentGrp = 0;
+        this.drawRedBorder = false;
+        this.materialExpirSupOverrideFlag = false;
+    }
+
     continueTransaction() {
         if (this.overrideInv) {
+            this.clearCurrentOverrideHistory();
             this.savedInventoryItemData = this.tempInventoryGridData;
             this.transactMaterialModalClickTransactMain();
             this.overrideInv = false;
@@ -10556,7 +10569,7 @@ class ShopFloorExecutionController extends ComponentController {
     processInventoryItem(inventoryItem) {
         this.overrideInv = true;
         this.dataService.getCurrentDBTime().then(result => {
-            if (!this.isNullOrEmpty(inventoryItem.shelfLifeExpirationDate) && new Date(result.data.currentDate) > new Date(inventoryItem.shelfLifeExpirationDate)) {
+            if (!this.isNullOrEmpty(inventoryItem.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(inventoryItem.shelfLifeExpirationDate)) {
                 this.tempInventoryGridData = inventoryItem;
                 let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                 this.expirationWarningFromMaterialAllocationLoad = true;
