@@ -1,4 +1,4 @@
-// LINT_TAG BEE6A1836DF9887E226C966CA88605472EC5A8D4A7AF7750DDA34DEA7ECF95FC
+// LINT_TAG 2B4EA04A27D7F5710C9692961060B5F59BAF9BB70AA4F260C71CF503768C0A4E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3026,6 +3026,7 @@ class IpInspectInspectController extends IpInspectController {
         this.isInPollingMode = false;
         this.isInAutoAcceptMode = false;
         var inspRows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
+        this.machineVariableActual = null;
         if (whereFrom == 'inspCriteria') {
             this.currentCritCodeMachineDataRetrievalMethod = inspRows ? inspRows[0].machineDataRetrievalMethod : 'S';
             this.currentCritCodeDeviceId = inspRows ? inspRows[0].machineDataDeviceId : "";
@@ -3062,6 +3063,10 @@ class IpInspectInspectController extends IpInspectController {
 
     machineDataPromptClickOk() {
         angular.element("#ipMachineModal").modal('hide');
+        this.initiateMachineFunction();
+    }
+
+    initiateMachineFunction() {
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let rows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
@@ -3085,6 +3090,12 @@ class IpInspectInspectController extends IpInspectController {
                 if (this.currentCritCodeMachineDataRetrievalMethod == 'S') {
                     this.machineFunction(url, params, index);
                 } else if (this.currentCritCodeMachineDataRetrievalMethod == 'P') {
+                    if (this.machineVariableActual) {
+                        this.ipInspectInspectionGridData[index].measure = this.machineVariableActual;
+                        angular.element("#ipMachineModal").modal('hide');
+                        this.isInPollingMode = false;
+                        return;
+                    }
                     this.isInPollingMode = true;
                     this.machineFunction(url, params, index);
                 } else if (this.currentCritCodeMachineDataRetrievalMethod == 'A') {
@@ -3132,6 +3143,7 @@ class IpInspectInspectController extends IpInspectController {
                             });
                         } else {
                             this.ipInspectInspectionGridData[index].measure = data.value;
+                            this.machineVariableActual = data.value;
                         }
                         if (this.isInAutoAcceptMode) {
                             this.ipInspectInspectionGridData[index].machineDataChanged = true;

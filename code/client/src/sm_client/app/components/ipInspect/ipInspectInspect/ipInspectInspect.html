@@ -409,6 +409,20 @@
                     <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
                     <input type="text" ng-model="vm.currentCritCodeDeviceId" ng-change="vm.dataChanged()" class="form-control" capitalize = "true"/>
                 </div>
+                <div ng-if="vm.currentCritCodeMachineDataRetrievalMethod == 'P'">
+                    <label class="wrap-lablel">{{ vm.vari[0].VARIABLE_ACTUAL }}</label>
+                    <input id ="machineVariableActual" type="number" ng-model="vm.machineVariableActual" class="form-control" readonly/>
+                </div>
+                <div ng-if="vm.currentCritCodeMachineDataRetrievalMethod == 'P'">
+                    <div class="col-md-4">
+                    </div>
+                    <div class="col-md-4">
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OBTAIN}}" ng-click="vm.initiateMachineFunction()"
+                        ng-disabled="(vm.currentCritCodeDeviceId == null || vm.currentCritCodeDeviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OBTAIN }}</div></button>
+                    </div>
+                    <div class="col-md-4">
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <div class = "row">
