@@ -1,4 +1,4 @@
-// LINT_TAG F41133F16FAE24057E73528709698D15FADCDF9232D0424A7F4E9AAFC7F7DA36
+// LINT_TAG 95E8CABAA15C82C755D66E1828190EA4D0425FD7491A186D4C07AA433BE86F1F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -162,6 +162,7 @@ class ShopFloorExecutionController extends ComponentController {
         let self = this;
         this.sfeOperationQuickGridConfig = {};
         this.overrideInv = false;
+        this.showDetailsForQty = false;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -10568,6 +10569,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     processInventoryItem(inventoryItem) {
         this.overrideInv = true;
+        this.showDetailsForQty = true;
         this.dataService.getCurrentDBTime().then(result => {
             if (!this.isNullOrEmpty(inventoryItem.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(inventoryItem.shelfLifeExpirationDate)) {
                 this.tempInventoryGridData = inventoryItem;
@@ -10687,6 +10689,10 @@ class ShopFloorExecutionController extends ComponentController {
                             if (currentRow.tcmOverConsumptionValid === 'P') {
                                 this.sendTransactionEmailNotification = true;
                                 this.overConsumptionAuthorizationFromTransactionModal = true;
+                                let warningMessage = this.vari[0].THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ_WITHOUT_CONT;
+                                warningMessage = warningMessage.replace('%1%', currentRow.llQuantity);
+                                warningMessage = warningMessage.replace('%2%', this.transactMaterialPartQuantity + this.getTotalIssuedQuantityForLl(currentRow) );
+                                this.overConsumptionWarningDetail = warningMessage;
                                 angular.element("#supervisorOverride").modal("show");
                                 return;
                             }
