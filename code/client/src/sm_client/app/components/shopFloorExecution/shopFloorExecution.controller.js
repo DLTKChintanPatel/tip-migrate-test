@@ -1,4 +1,4 @@
-// LINT_TAG 95E8CABAA15C82C755D66E1828190EA4D0425FD7491A186D4C07AA433BE86F1F
+// LINT_TAG ACB1CD84912A105E0D75E06F3FBE2062CB85D89786CA0BB3DC2DE8EE798C9A63
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10341,7 +10341,7 @@ class ShopFloorExecutionController extends ComponentController {
     getSelectedUlSerialNumbers () {
         let serialNumbers = [];
         for (let row of getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()) {
-            if  (serialNumbers.indexOf(row.ulSerialNumber) != -1) {
+            if  (serialNumbers.indexOf(row.ulSerialNumber) == -1) {
                 serialNumbers.push(row.ulSerialNumber);
             }
         }
@@ -10436,27 +10436,27 @@ class ShopFloorExecutionController extends ComponentController {
             //     }
             // }
             if (this.transactMaterialPartQuantity + this.getTotalIssuedQuantityForLl(lowerRecord) < lowerRecord.llQuantity) {
-                let lowerLevelToUpdate = this.tcLowerLevelList.find(x => x.stepOrder == lowerRecord.stepOrder
-                    && x.stepOrderSub == lowerRecord.stepOrderSub
-                    && x.llPartNumber == lowerRecord.llPartNumber
-                    && x.workOrder == lowerRecord.workOrder
-                    && x.lotCode == lowerRecord.lotCode
-                    && x.llSerialNumber == lowerRecord.llSerialNumber);
-                if (!lowerLevelToUpdate) { // for safety; if not exist add new row with current record details
-                    lowerLevelToUpdate = angular.copy(lowerRecord);
-                    lowerLevelToUpdate.issuedQuantity = 0;
-                    lowerLevelToUpdate.isInserted = true;
-                    lowerLevelToUpdate.inventoryItemNumber = "";
-                    lowerLevelToUpdate.shelfLifeExpiration = null;
-                    lowerLevelToUpdate.lotCode = "";
-                    lowerLevelToUpdate.dateCode = "";
-                    lowerLevelToUpdate.heatCode = "";
-                    lowerLevelToUpdate.traceCode = "";
-                    lowerLevelToUpdate.shelfLifeWipExpiration = null;
-                    lowerLevelToUpdate.container = "";
-                    this.tcLowerLevelList.push(lowerLevelToUpdate);
-                }
-                this.updateLowerRecordTransactionRelatedField(lowerLevelToUpdate, true);
+                // let lowerLevelToUpdate = this.tcLowerLevelList.find(x => x.stepOrder == lowerRecord.stepOrder
+                //     && x.stepOrderSub == lowerRecord.stepOrderSub
+                //     && x.llPartNumber == lowerRecord.llPartNumber
+                //     && x.workOrder == lowerRecord.workOrder
+                //     && x.lotCode == lowerRecord.lotCode
+                //     && x.llSerialNumber == lowerRecord.llSerialNumber);
+                // if (!lowerLevelToUpdate) { // for safety; if not exist add new row with current record details
+                //     lowerLevelToUpdate = angular.copy(lowerRecord);
+                //     lowerLevelToUpdate.issuedQuantity = 0;
+                //     lowerLevelToUpdate.isInserted = true;
+                //     lowerLevelToUpdate.inventoryItemNumber = "";
+                //     lowerLevelToUpdate.shelfLifeExpiration = null;
+                //     lowerLevelToUpdate.lotCode = "";
+                //     lowerLevelToUpdate.dateCode = "";
+                //     lowerLevelToUpdate.heatCode = "";
+                //     lowerLevelToUpdate.traceCode = "";
+                //     lowerLevelToUpdate.shelfLifeWipExpiration = null;
+                //     lowerLevelToUpdate.container = "";
+                //     this.tcLowerLevelList.push(lowerLevelToUpdate);
+                // }
+                this.updateLowerRecordTransactionRelatedField(lowerRecord, true);
 
                 let newRecord = angular.copy(lowerRecord);
                 newRecord.isModified = false;
@@ -10472,7 +10472,7 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.heatCode = "";
                 newRecord.traceCode = "";
                 newRecord.container = "";
-                deleteBlankRowIfExists();
+                // deleteBlankRowIfExists();
                 this.tcLowerLevelList.push(newRecord);
             } else if (this.getTotalIssuedQuantityForLl(lowerRecord) >= lowerRecord.llQuantity) {
                 let newRecord = angular.copy(lowerRecord);
@@ -10659,7 +10659,7 @@ class ShopFloorExecutionController extends ComponentController {
         let serialNumbers = this.getSelectedUlSerialNumbers();
         this.transactMaterialPartQuantity =
             serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
-                Math.floor(this.transactMaterialModalTransactionQuantity / serialNumbers.length);
+                this.transactMaterialModalTransactionQuantity / serialNumbers.length;
         let rows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             for (let row of rows) {
@@ -10702,15 +10702,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.calculateTransaction(this.issuedQuantityValidation);
                 } else {
                     let currentRow = currentRows[0];
-                    let totalIssuedQuantity = 0;
-                    for (let row of this.tcLowerLevelList) {
-                        if (row.llUlsn == currentRow.llUlsn) {
-                            totalIssuedQuantity = totalIssuedQuantity + (row.issuedQuantity ? row.issuedQuantity : 0);
-                        }
-                    }
-                    // let totalIssuedQuantity = currentRow.totalIssuedQuantity ? currentRow.totalIssuedQuantity : 0;
+                    let totalIssuedQuantity = this.getTotalIssuedQuantity(currentRow);
                     currentRows.splice(0, 1);
-                    if (this.transactMaterialPartQuantity + currentRow.issuedQuantity > currentRow.llQuantity) {
+                    if (this.transactMaterialPartQuantity + this.getTotalIssuedQuantityForLl(currentRow) > currentRow.llQuantity) {
                         if (currentRow.tcmOverConsumptionValid === 'M') {
                             var warningMessage = this.vari[0].THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ;
                             warningMessage = warningMessage.replace('%1%', currentRow.llQuantity);
