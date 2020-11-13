@@ -121,6 +121,7 @@ public class GetItemMasterQueryResponseObject {
     private String temperatureControlledItem;
     private Long roomLifeMinutes;
     private Long roomLifeWarningMinutes;
+    @JsonProperty("minimumWarmupDays")
     private Long minimumWarmupMinutes;
     private Long requalificationLimit;
     private String cureType;
