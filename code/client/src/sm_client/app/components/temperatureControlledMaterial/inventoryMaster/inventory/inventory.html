@@ -352,7 +352,7 @@
             </div>
             <div class="row">
                 <!-- DDD: 38939 : Made this field read-only -->
-                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.shelfLifeWipExpirationDate"
+                <input class="form-control" ng-disabled="true" type="text" ng-model="vm.dateToFrmtDateDetailedCorrectHours(vm.record.shelfLifeWipExpirationDate)"
                 id="shelfLifeWIPExpirationDate" ng-change="vm.dataChanged()" style="width:80%"
                 ng-focus="vm.helpModalListener(vm.vari[0].SHELF_LIFE_WIP_EXPIRATION_DATE, 'SHELF_LIFE_WIP_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:28')">
             </div>
@@ -409,7 +409,7 @@
                 <label>{{vm.vari[0].DATE_CONTAINER_OPENED}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.dateContainerOpened"
+                <input class="form-control" ng-disabled="true" type="text" ng-model="vm.dateToFrmtDateDetailedCorrectHours(vm.record.dateContainerOpened)"
                        style="width:80%" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CONTAINER_OPENED, 'DATE_CONTAINER_OPENED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:33')">
             </div>
         </div>
