@@ -374,6 +374,10 @@ class DataService {
             $log.error('Server Request Error: ', response);
             $log.info('response: ', response.statusText);
             if (response.status == 401 || response.statusText == 'Unauthorized') {
+                if (!this.vari || !this.vari[0]) {
+                    this.vari = [];
+                    this.vari.push({ LOGIN_EXPIRED_RELOGIN: "Invalid login id or Password or Access" });
+                }
                 $('#loggedoutMessage').modal('show'); //Modal will redirect user to home.html
             }
             this.updateReponses(hideLoadPanel);
