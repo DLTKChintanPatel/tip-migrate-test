@@ -1,4 +1,4 @@
-// LINT_TAG 5E0ACD1760CA1A383FE6AAB75007C50255C57E6EA877057103B13D791594EE0
+// LINT_TAG 802AED614336D5E6D9F88CD036E2A6ED84B2F79696EEC98A93D02B01B21224CE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1204,6 +1204,63 @@ public class InspectionDAO extends BaseDAO {
 
         for ( Object item[] : qList ) {
             IPInspectRecord newRec = arrayToIPInspectRecord( item, null );
+            records.add( newRec );
+        }
+
+        return records;
+    }
+
+    public List<IPInspectRecord> getIPInspectList ( List<String> busUnits, String workOrder, String operation, Long stepOrder, Long stepOrderSub, String serialNum, String dateCode, String lotCode, String heatCode ) {
+        StringBuilder sb = new StringBuilder( 4096 );
+        List<IPInspectRecord> records = new ArrayList<>();
+
+        sb.append(" SELECT IP_RECORD.IPSN, IP_RECORD.INSP_STATUS  \n");
+        sb.append( " FROM IP_TRANSACT \n" );
+        sb.append( " LEFT JOIN IP_RECORD ON  IP_TRANSACT.IPSN = IP_RECORD.IPSN AND IP_TRANSACT.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT  \n" );
+        sb.append(" WHERE WORK_ORDER = :workOrder \n");
+        sb.append( " AND IP_RECORD.STEP_ORDER = :stepOrder \n" );
+        sb.append(" AND IP_RECORD.STEP_ORDER_SUB = :stepOrderSub \n");
+        sb.append( " AND IP_RECORD.OPERATION_CODE = :operationCode \n" );
+        sb.append( " AND IP_RECORD.BUSINESS_UNIT IN (:buList) \n" );
+        if(!isNullorEmpty(serialNum)) {
+            sb.append(" AND IP_TRANSACT.SERIAL_NUM = :serialNum \n");
+        }
+        if(!isNullorEmpty(lotCode)) {
+            sb.append(" AND IP_TRANSACT.LOT_CODE = :lotCode \n");
+        }
+        if(!isNullorEmpty(dateCode)) {
+            sb.append(" AND IP_TRANSACT.DATE_CODE = :dateCode \n");
+        }
+        if(!isNullorEmpty(heatCode)) {
+            sb.append(" AND IP_TRANSACT.HEAT_CODE = :heatCode \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "workOrder", workOrder );
+        query.setParameter( "stepOrder", stepOrder );
+        query.setParameter( "stepOrderSub", stepOrderSub );
+        query.setParameter( "operationCode", operation );
+        query.setParameterList( "buList", busUnits );
+        if(!isNullorEmpty(serialNum)) {
+            query.setParameter( "serialNum", serialNum );
+        }
+        if(!isNullorEmpty(lotCode)) {
+            query.setParameter( "lotCode", lotCode );
+        }
+        if(!isNullorEmpty(dateCode)) {
+            query.setParameter( "dateCode", dateCode );
+        }
+        if(!isNullorEmpty(heatCode)) {
+            query.setParameter( "heatCode", heatCode );
+        }
+
+        List<Object[]> qList = query.list();
+
+        for ( Object item[] : qList ) {
+            IPInspectRecord newRec = new IPInspectRecord();
+            newRec.setIpsn( ( (BigDecimal) item[0] ).longValueExact() );
+            newRec.setInspStatus( (String) item[1] );
             records.add( newRec );
         }
 

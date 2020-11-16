@@ -1,4 +1,4 @@
-// LINT_TAG F825B5ECF64D97F65AD36BEB0EDA8871AE3C4360B0B2C4CC5696BF1C4397D053
+// LINT_TAG BB1AD42C0DDCB02DFCF6478049E6189A516C7C98B9CB05809C83D1FC11D2D68A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -49,6 +49,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
@@ -1131,12 +1132,16 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" and RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE \n");
         sql.append(" and RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM \n");
         sql.append(" and RI_PO_LINE_ITEM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
-        sql.append(" where RI_PO_LINE_ITEM.PART_NUMBER = :partNumber \n");
-        sql.append(" and TCM_INVENTORY.PO_NUMBER = :poNumber \n");
+        sql.append(" where TCM_INVENTORY.PART_NUMBER = :partNumber \n");
         sql.append(" and TCM_INVENTORY.PO_LINE = :poLine \n");
         sql.append(" and TCM_INVENTORY.PO_RELEASE_NUM = :poReleaseNum \n");
         sql.append(" and TCM_INVENTORY.R_STATUS = 'A' \n");
         sql.append(" and TCM_INVENTORY.BUSINESS_UNIT in (:businessUnitList)\n");
+
+        if(!isNullorEmpty(req.getPoNumber())) {
+            sql.append(" and TCM_INVENTORY.PO_NUMBER = :poNumber \n");
+        }
+
         if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) { 
             sql.append(" and TCM_INVENTORY.LOT_CODE in (:lotCodeList)\n");
         }
@@ -1146,9 +1151,13 @@ public class TcmInventoryDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnitList", businessUnitList);
         query.setParameter("poLine", req.getPoLine());
-        query.setParameter("poNumber", req.getPoNumber());
         query.setParameter("poReleaseNum", req.getPoReleaseNum());
         query.setParameter("partNumber", req.getPartNumber());
+
+        if(!isNullorEmpty(req.getPoNumber())) {
+            query.setParameter("poNumber", req.getPoNumber());
+        }
+
         if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) { 
             query.setParameter("lotCodeList", req.getLotCodeList());
         }

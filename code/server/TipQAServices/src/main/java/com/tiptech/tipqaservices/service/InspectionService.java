@@ -1,4 +1,4 @@
-// LINT_TAG DAFD00BF22D454DB701D23530549700E13F5835D82F7D3C89CCDCFCF67E565B0
+// LINT_TAG 7B44A2E0BA63119682D27E32503028EDD93B685CE17F9873AEBF1FAA701C1897
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3811,7 +3811,7 @@ public class InspectionService {
             
             for ( SerialDTO serialList1 : serialList ) {
                 for ( IpTransact transactData1 : transactData ) {
-                    if ( serialList1.getSerialNum().equals(transactData1.getSerialNum()) ) {
+                    if ( !isNullorEmpty(serialList1.getSerialNum()) && serialList1.getSerialNum().equals(transactData1.getSerialNum()) ) {
                         overlap.add( serialList1.getSerialNum() );
                     }
                 }
@@ -6094,12 +6094,18 @@ public class InspectionService {
         if (ipList.isEmpty()) {
             return warning;
         }
-        boolean open = false;
-        for (IPInspectRecord exRec : ipList) {
-            open |= (!exRec.getInspStatus().equals("C"));
-        }
-        if (open || req.getIpRec().getReinspect().equals("F")) {
-            warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
+
+        for(SerialDTO serial : req.getSerialList()) {
+            List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), null, null, req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
+
+            boolean open = false;
+            for (IPInspectRecord exRec : ipTranceList) {
+                open |= (!exRec.getInspStatus().equals("C"));
+            }
+            if (open && req.getIpRec().getReinspect().equals("F")) {
+                warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
+                return warning;
+            }
         }
         return warning;
     }

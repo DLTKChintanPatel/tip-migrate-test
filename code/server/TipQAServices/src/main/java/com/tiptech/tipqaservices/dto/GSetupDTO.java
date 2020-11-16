@@ -1,4 +1,4 @@
-// LINT_TAG E429D2BFAC5790BC9CCE8764518C32F9922EDF9E9606A777115F8D907EC8DC3F
+// LINT_TAG A08B6CCDF337EDA17A97A6A129C230EDE1E28DC9C3D4BECD653B666B86384C89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,7 @@ public class GSetupDTO extends BaseDTO {
     private String fileStoragePath;
     private String allowFreeFormDataset;
     private String nonProdMegaColor;
+    private String suppressSsoApproval;
 
     //For updateRelation only
     private String loginId;
@@ -530,5 +531,13 @@ public class GSetupDTO extends BaseDTO {
 
     public void setCommentsUpdating(boolean commentsUpdating) {
         isCommentsUpdating = commentsUpdating;
+    }
+
+    public String getSuppressSsoApproval() {
+        return suppressSsoApproval;
+    }
+
+    public void setSuppressSsoApproval(String suppressSsoApproval) {
+        this.suppressSsoApproval = suppressSsoApproval;
     }
 }

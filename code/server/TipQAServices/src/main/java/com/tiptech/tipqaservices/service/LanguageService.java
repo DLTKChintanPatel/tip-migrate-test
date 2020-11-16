@@ -16,7 +16,7 @@ import com.tiptech.tipqaservices.dto.GetLanguagePreferanceRequestDTO;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceResponseDTO;
 import com.tiptech.tipqaservices.dto.LanguageResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceRequestDTO;
-import edu.emory.mathcs.backport.java.util.Collections;
+import java.util.Collections;
 import java.io.IOException;
 import java.sql.Clob;
 import java.sql.SQLException;
