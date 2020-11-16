@@ -1,4 +1,4 @@
-// LINT_TAG AB1E29B6EC1C108FA8F9CF252022603A885A9709EE03548E8D2098C86EF105FA
+// LINT_TAG D55E260E69A939441370432D523E158DC40A63908F2C13A83A4A9AC5EFF7603
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2289,6 +2289,13 @@ public class ValidationService {
     public LowerLevelRowValidationResponseDTO validateLowerLevelRowInputs(
             TraceableConfigurationPickListRequestDTO requestDTO, Map<String, List<Integer>> invalidFieldResultMap,
             Map<String, List<Integer>> notFoundFieldResultMap, Map<Integer, String> notValidSnPnCombination) throws Exception {
+
+        if (requestDTO.getLlSupplyType().equals("Bulk")) {
+            LowerLevelRowValidationResponseDTO responseDTO = new LowerLevelRowValidationResponseDTO();
+            responseDTO = new LowerLevelRowValidationResponseDTO();
+            responseDTO.setIsValid(true);
+            return responseDTO;
+        }
 
         String partNumber = requestDTO.getPartNumber();
         String serialNumber = requestDTO.getSerialNumber();
