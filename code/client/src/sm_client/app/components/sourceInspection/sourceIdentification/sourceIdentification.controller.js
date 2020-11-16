@@ -604,14 +604,14 @@ class SourceIdentificationController extends SourceInspectionController {
         this.canInitiateRecord = ( this.siRecord.inspStatus == 'W' ) && ( !this.recordIsViewOnly );
     }
 
-    validateSetUp () {
+    validateSetUp() {
         let supplierDetail = this.siResultsData.supplierStatus;
-        if ( supplierDetail != null ) {
+        if (supplierDetail != null) {
             let supplierStatus = supplierDetail.newStatus;
-            if ( ( this.siConfigData.srStatusPrevent != null && this.siConfigData.srStatusPrevent == supplierStatus ) || ( this.siConfigData.srStatusPrevent2 != null && this.siConfigData.srStatusPrevent2 == supplierStatus ) || ( this.siConfigData.srStatusPrevent3 != null && this.siConfigData.srStatusPrevent3 == supplierStatus ) ) {
+            if ((this.siConfigData.srStatusPrevent != null && this.siConfigData.srStatusPrevent == supplierStatus) || (this.siConfigData.srStatusPrevent2 != null && this.siConfigData.srStatusPrevent2 == supplierStatus) || (this.siConfigData.srStatusPrevent3 != null && this.siConfigData.srStatusPrevent3 == supplierStatus)) {
                 this.notifyUser();
             }
-        } else {
+        } else if (this.siConfigData.srStatusPrevent != null && this.siConfigData.srStatusPrevent != "" && this.siConfigData.srStatusPrevent2 != null && this.siConfigData.srStatusPrevent2 != "" && this.siConfigData.srStatusPrevent3 != null && this.siConfigData.srStatusPrevent3 != "") {
             this.notifyUser();
         }
     }
