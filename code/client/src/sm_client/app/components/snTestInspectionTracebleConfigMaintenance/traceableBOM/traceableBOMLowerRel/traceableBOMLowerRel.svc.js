@@ -1,4 +1,4 @@
-// LINT_TAG 489EEFE27AD4463D38FD1E82C174EC9E1A749349224A2759FEA8E14F5ACCC939
+// LINT_TAG BE23F897C69657CC8BF9F53C7EEF3D00D0985B352A8B26680269CFCB5D9D2E33
 'use strict';
 
 class TraceableBOMLowerRelService {
@@ -266,6 +266,12 @@ class TraceableBOMLowerRelService {
                 "alignment": 'center',
                 "dataField": 'cureSubStepOrder',
                 "caption":   lang.CURE_SUB_STEP_ORDER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llSupplyType',
+                "caption":      lang.SUPPLY_TYPE,
+                "allowEditing": false
             }
         ];
         return columns;
