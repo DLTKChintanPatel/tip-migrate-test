@@ -1,4 +1,4 @@
-// LINT_TAG FD8143DFFA6AD255C8E8315A14111D7FC8F2F690EA582698D3542E88A8B46CB5
+// LINT_TAG 42302C4B8957FC43BA64105D4666A345ABC06784AEF32E0A5F4CE7FA92F3C0D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2250,7 +2250,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 subgroupDTO.setAvgDaysDelay((BigDecimal)result[5]);
                 String groupValue = (String)result[0];
                 if(!"beforeStat".equals(request.getGroupBy())) {
-                     groupValue = result[6] != null ? result[6].toString() : null;
+                     groupValue = result[6] != null ? (result[6].toString().isEmpty() ? null : result[6].toString()) : null;
                 }
                 String groupDesc = null;
                 if(showGroupInfo) {
