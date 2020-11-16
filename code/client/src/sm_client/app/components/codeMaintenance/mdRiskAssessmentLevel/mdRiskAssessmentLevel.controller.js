@@ -1,4 +1,4 @@
-// LINT_TAG 2DF2E77F1F99C7CBED648DA43286F6618EC24D906A9E63E9F8E535AD2CEC35ED
+// LINT_TAG 26E4BC005AB5ED62438DB589D29713E42D3540DF02712B557E86176DC7DA2D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -161,11 +161,11 @@ class MDRiskAssessmentLevelController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.originalGridData && this.domain.originalGridData.length && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 }
 

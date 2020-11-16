@@ -1,4 +1,4 @@
-// LINT_TAG D67BDABF43EA862F5B4ED04F4488ED6FEB67CA935909F81D6FA37EDE37A9D9FC
+// LINT_TAG 7D1B6C4A7EC39F485173D87CED0FA15DF403435624B62AEFAF5CAB1CD54D9950
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -20,7 +20,7 @@ class caEscalationResultController extends caEscalationController {
         this.domain.escalationDataEdited = false;
         this.domain.disabledNavigationBar = false;
         this.caTaskPlanGridConfig = this.getTaskPlanGridConfig( this );
-        this.gridCanEdit = true;
+        this.gridCanEdit = !this.domain.screenIsViewOnly;
         this.orignalCaTaskPlanGridData = [];
         if (!this.vari) {
             this.initLanguage($timeout);

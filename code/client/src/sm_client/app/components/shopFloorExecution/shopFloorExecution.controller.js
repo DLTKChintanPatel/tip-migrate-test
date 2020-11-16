@@ -1,4 +1,4 @@
-// LINT_TAG C1B82B18D405AC300C3C8889268953705AA5FD8270AFA8C211C926B37318BB0B
+// LINT_TAG ACB1CD84912A105E0D75E06F3FBE2062CB85D89786CA0BB3DC2DE8EE798C9A63
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -162,6 +162,7 @@ class ShopFloorExecutionController extends ComponentController {
         let self = this;
         this.sfeOperationQuickGridConfig = {};
         this.overrideInv = false;
+        this.showDetailsForQty = false;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -1742,8 +1743,21 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    clearCurrentOverrideHistory() {
+        this.supervisorAuthenticateSuccess = false;
+        this.resultsAttachSettings.isViewOnly = true;
+        this.supervisorPassword = "";
+        this.supervisorLoginId = this.userData.supervisor;
+        this.overrideComments = "";
+        this.errorMessageShow = false;
+        this.resultsAttachSettings.attachmentGrp = 0;
+        this.drawRedBorder = false;
+        this.materialExpirSupOverrideFlag = false;
+    }
+
     continueTransaction() {
         if (this.overrideInv) {
+            this.clearCurrentOverrideHistory();
             this.savedInventoryItemData = this.tempInventoryGridData;
             this.transactMaterialModalClickTransactMain();
             this.overrideInv = false;
@@ -10327,7 +10341,7 @@ class ShopFloorExecutionController extends ComponentController {
     getSelectedUlSerialNumbers () {
         let serialNumbers = [];
         for (let row of getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()) {
-            if  (serialNumbers.indexOf(row.ulSerialNumber) != -1) {
+            if  (serialNumbers.indexOf(row.ulSerialNumber) == -1) {
                 serialNumbers.push(row.ulSerialNumber);
             }
         }
@@ -10422,27 +10436,27 @@ class ShopFloorExecutionController extends ComponentController {
             //     }
             // }
             if (this.transactMaterialPartQuantity + this.getTotalIssuedQuantityForLl(lowerRecord) < lowerRecord.llQuantity) {
-                let lowerLevelToUpdate = this.tcLowerLevelList.find(x => x.stepOrder == lowerRecord.stepOrder
-                    && x.stepOrderSub == lowerRecord.stepOrderSub
-                    && x.llPartNumber == lowerRecord.llPartNumber
-                    && x.workOrder == lowerRecord.workOrder
-                    && x.lotCode == lowerRecord.lotCode
-                    && x.llSerialNumber == lowerRecord.llSerialNumber);
-                if (!lowerLevelToUpdate) { // for safety; if not exist add new row with current record details
-                    lowerLevelToUpdate = angular.copy(lowerRecord);
-                    lowerLevelToUpdate.issuedQuantity = 0;
-                    lowerLevelToUpdate.isInserted = true;
-                    lowerLevelToUpdate.inventoryItemNumber = "";
-                    lowerLevelToUpdate.shelfLifeExpiration = null;
-                    lowerLevelToUpdate.lotCode = "";
-                    lowerLevelToUpdate.dateCode = "";
-                    lowerLevelToUpdate.heatCode = "";
-                    lowerLevelToUpdate.traceCode = "";
-                    lowerLevelToUpdate.shelfLifeWipExpiration = null;
-                    lowerLevelToUpdate.container = "";
-                    this.tcLowerLevelList.push(lowerLevelToUpdate);
-                }
-                this.updateLowerRecordTransactionRelatedField(lowerLevelToUpdate, true);
+                // let lowerLevelToUpdate = this.tcLowerLevelList.find(x => x.stepOrder == lowerRecord.stepOrder
+                //     && x.stepOrderSub == lowerRecord.stepOrderSub
+                //     && x.llPartNumber == lowerRecord.llPartNumber
+                //     && x.workOrder == lowerRecord.workOrder
+                //     && x.lotCode == lowerRecord.lotCode
+                //     && x.llSerialNumber == lowerRecord.llSerialNumber);
+                // if (!lowerLevelToUpdate) { // for safety; if not exist add new row with current record details
+                //     lowerLevelToUpdate = angular.copy(lowerRecord);
+                //     lowerLevelToUpdate.issuedQuantity = 0;
+                //     lowerLevelToUpdate.isInserted = true;
+                //     lowerLevelToUpdate.inventoryItemNumber = "";
+                //     lowerLevelToUpdate.shelfLifeExpiration = null;
+                //     lowerLevelToUpdate.lotCode = "";
+                //     lowerLevelToUpdate.dateCode = "";
+                //     lowerLevelToUpdate.heatCode = "";
+                //     lowerLevelToUpdate.traceCode = "";
+                //     lowerLevelToUpdate.shelfLifeWipExpiration = null;
+                //     lowerLevelToUpdate.container = "";
+                //     this.tcLowerLevelList.push(lowerLevelToUpdate);
+                // }
+                this.updateLowerRecordTransactionRelatedField(lowerRecord, true);
 
                 let newRecord = angular.copy(lowerRecord);
                 newRecord.isModified = false;
@@ -10458,7 +10472,7 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.heatCode = "";
                 newRecord.traceCode = "";
                 newRecord.container = "";
-                deleteBlankRowIfExists();
+                // deleteBlankRowIfExists();
                 this.tcLowerLevelList.push(newRecord);
             } else if (this.getTotalIssuedQuantityForLl(lowerRecord) >= lowerRecord.llQuantity) {
                 let newRecord = angular.copy(lowerRecord);
@@ -10555,8 +10569,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     processInventoryItem(inventoryItem) {
         this.overrideInv = true;
+        this.showDetailsForQty = true;
         this.dataService.getCurrentDBTime().then(result => {
-            if (!this.isNullOrEmpty(inventoryItem.shelfLifeExpirationDate) && new Date(result.data.currentDate) > new Date(inventoryItem.shelfLifeExpirationDate)) {
+            if (!this.isNullOrEmpty(inventoryItem.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(inventoryItem.shelfLifeExpirationDate)) {
                 this.tempInventoryGridData = inventoryItem;
                 let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                 this.expirationWarningFromMaterialAllocationLoad = true;
@@ -10644,7 +10659,7 @@ class ShopFloorExecutionController extends ComponentController {
         let serialNumbers = this.getSelectedUlSerialNumbers();
         this.transactMaterialPartQuantity =
             serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
-                Math.floor(this.transactMaterialModalTransactionQuantity / serialNumbers.length);
+                this.transactMaterialModalTransactionQuantity / serialNumbers.length;
         let rows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             for (let row of rows) {
@@ -10658,13 +10673,13 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element("#transactMaterialModal").modal("hide");
             this.calculateTransaction(this.issuedQuantityValidation);
         } else {
-            // if (this.currentSelectedTransactionModalRecord.transactionQuantity < this.transactMaterialModalTransactionQuantity) {
-            //     let message = this.getVariMessage("AVAILABLE_QUANTITY_LESS_THAN_QUANTITY_TO_ALLOCATE");
-            //     this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            //         angular.element('#transactMaterialModalTransactionQuantity').focus();
-            //     });
-            //     return;
-            // }
+            if (this.currentSelectedTransactionModalRecord.transactionQuantity < this.transactMaterialModalTransactionQuantity) {
+                let message = this.getVariMessage("AVAILABLE_QUANTITY_LESS_THAN_QUANTITY_TO_ALLOCATE");
+                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    angular.element('#transactMaterialModalTransactionQuantity').focus();
+                });
+                return;
+            }
             let currentRows = angular.copy(rows);
             this.sendTransactionEmailNotification = false;
             let testRow = () => {
@@ -10674,6 +10689,10 @@ class ShopFloorExecutionController extends ComponentController {
                             if (currentRow.tcmOverConsumptionValid === 'P') {
                                 this.sendTransactionEmailNotification = true;
                                 this.overConsumptionAuthorizationFromTransactionModal = true;
+                                let warningMessage = this.vari[0].THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ_WITHOUT_CONT;
+                                warningMessage = warningMessage.replace('%1%', currentRow.llQuantity);
+                                warningMessage = warningMessage.replace('%2%', this.transactMaterialPartQuantity + this.getTotalIssuedQuantityForLl(currentRow) );
+                                this.overConsumptionWarningDetail = warningMessage;
                                 angular.element("#supervisorOverride").modal("show");
                                 return;
                             }
@@ -10683,18 +10702,12 @@ class ShopFloorExecutionController extends ComponentController {
                     this.calculateTransaction(this.issuedQuantityValidation);
                 } else {
                     let currentRow = currentRows[0];
-                    let totalIssuedQuantity = 0;
-                    for (let row of this.tcLowerLevelList) {
-                        if (row.llUlsn == currentRow.llUlsn) {
-                            totalIssuedQuantity = totalIssuedQuantity + (row.issuedQuantity ? row.issuedQuantity : 0);
-                        }
-                    }
-                    // let totalIssuedQuantity = currentRow.totalIssuedQuantity ? currentRow.totalIssuedQuantity : 0;
+                    let totalIssuedQuantity = this.getTotalIssuedQuantity(currentRow);
                     currentRows.splice(0, 1);
-                    if (this.transactMaterialPartQuantity + currentRow.issuedQuantity > currentRow.llQuantity) {
+                    if (this.transactMaterialPartQuantity + this.getTotalIssuedQuantityForLl(currentRow) > currentRow.llQuantity) {
                         if (currentRow.tcmOverConsumptionValid === 'M') {
                             var warningMessage = this.vari[0].THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ;
-                            warningMessage = warningMessage.replace('%1%', currentRow.totalRequiredQuantity);
+                            warningMessage = warningMessage.replace('%1%', currentRow.llQuantity);
                             warningMessage = warningMessage.replace('%2%', this.transactMaterialPartQuantity + totalIssuedQuantity );
                             this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
