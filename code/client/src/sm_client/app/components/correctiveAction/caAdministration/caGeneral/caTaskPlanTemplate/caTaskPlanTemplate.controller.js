@@ -1,4 +1,4 @@
-// LINT_TAG 9E0642057932201435CEDFBE3DC2961B6BF015ABEE94E865F8CB1B4AF6A8C6B4
+// LINT_TAG BD4485AA6A862D187CE66B32369E07AC574DA70390CD7B6B87E4353703205E17
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -21,13 +21,13 @@ class CaTaskPlanTemplateController extends ComponentController {
         super.activate();
     }
 
-    getTemplateNameData(templateNameData, onClick) {
+    getTemplateNameData(templateNameData, onClick, hideLoadPanel) {
         if (templateNameData && templateNameData.businessUnit) {
             let params = {
                 "businessUnit": templateNameData.businessUnit,
                 "templateUlsn": templateNameData.templateUlsn
             };
-            this.dataService.getCaTaskPlanTemplateNameData(params)
+            this.dataService.getCaTaskPlanTemplateNameData(params, hideLoadPanel ? true : false)
                 .then(data => {
                     $log.info('getCaTaskPlanTemplateNameData: ', data);
                     if (data.data.message) {
