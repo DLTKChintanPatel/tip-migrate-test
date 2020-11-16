@@ -1,4 +1,4 @@
-// LINT_TAG 3B8DA8DAE15A2D800EBA5080931FBD50446743E69870ABA3CCD5C9EE1C525FB
+// LINT_TAG 9F84E9E70663AC5D769F932DCD85B4CBEAE2DF7DE9C06304F5C3B359CC7C0386
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1607,11 +1607,11 @@ class GtProcessCaliResultsController extends GtResultController {
         return {
             "toolNum":         this.domain.gtSelectRow.toolNum,
             "toolDesc":        this.domain.gtSelectRow.toolNumDesc,
-            "partNumber":      this.domain.gtSelectRow.partNumber,
-            "calCompleteDate": this.domain.gtSelectRow.completeDate,
-            "calDueDate":      this.frmtDateToDate(this.domain.gtSelectRow.calDueDate),
-            "passFail":        this.domain.gtSelectRow.passFail,
-            "certNumber":      this.domain.gtSelectRow.certificateNum
+            "partNumber":      this.gtMaster.partNumber,
+            "calCompleteDate": this.frmtDateToDate(this.currentCalibRec.completeDate),
+            "calDueDate":      this.frmtDateToDate(this.currentCalibRec.calDueDate),
+            "passFail":        this.currentCalibRec.passOrFail,
+            "certNumber":      this.currentCalibRec.cirtificateNumber
         };
     }
 
