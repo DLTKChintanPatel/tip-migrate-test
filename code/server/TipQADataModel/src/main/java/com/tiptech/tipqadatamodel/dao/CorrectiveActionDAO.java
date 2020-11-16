@@ -1,4 +1,4 @@
-// LINT_TAG 2595E06DEA63C032440BDD70E9EE5AE2923DD530D9D5F9F8F8FC9B9E8BE9906
+// LINT_TAG FD8143DFFA6AD255C8E8315A14111D7FC8F2F690EA582698D3542E88A8B46CB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3832,8 +3832,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             int index = 0;
             dto.setCanumber((String)item[index++]);
             dto.setCaStatus((String)item[index++]);
-            dto.setCaPn((String)item[index++]);
-            dto.setCaSupplier((String)item[index++]);
+            dto.setCaPn(getTrimmedOrNullHandledString((String)item[index++]));
+            dto.setCaSupplier(getTrimmedOrNullHandledString((String)item[index++]));
             dto.setCaSummary((String)item[index++]);
             dto.setCaQtyNc((BigDecimal)item[index++]);
             dto.setDateModified((Date)item[index++]);
@@ -3841,6 +3841,13 @@ public class CorrectiveActionDAO extends BaseDAO {
             response.add(dto);
         }
         return  response;
+    }
+
+    String getTrimmedOrNullHandledString( String partOrSuuplierNumber ) {
+        if(partOrSuuplierNumber == null) {
+            return "";
+        }
+        return partOrSuuplierNumber.trim();
     }
     
     public List<Correct> getCorrectiveActionList(List<Long> caSnList, List<String> businessUnitList){
