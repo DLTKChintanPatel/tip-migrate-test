@@ -40,7 +40,8 @@ class RITraceabilityController extends ReceivingInspectionController {
                         "tempKey":         this.RiTraceCount++,
                         "isNew":           true,
                         "qtySn":           shipment.lotQty,
-                        "hostOrderNumber": shipment.hostOrderNumber
+                        "hostOrderNumber": ((this.domain.modifiedRiIdentRec.riRecord &&
+                            this.domain.modifiedRiIdentRec.riRecord.traceFromHost) ? shipment.hostOrderNumber : null)
                     };
                     this.riTraceGridData.push(newTrace);
                     if (newTrace.tempKey == 0) {

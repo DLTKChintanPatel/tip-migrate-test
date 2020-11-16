@@ -1,5 +1,5 @@
 
-// LINT_TAG C38075A175418B869D721F9A837AF772E58BAF5D85B13E5C64987768BE2978AD
+// LINT_TAG 7A4616B367DE0D3651EB927C746B345185CC7D19D235B7D7E435C2A65AE1097F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -11,6 +11,7 @@ import { openCustomerFindForm } from '../../common/customerFindForm/customerFind
 import { openAssetFamilyFindForm } from '../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import TreeListController, { getTreeListInstance } from "../../treeList/treeList.controller";
+import lodash from "lodash";
 
 import Enums from '../../common/enums';
 
@@ -108,10 +109,14 @@ class AssetNumberFindFormController {
         this.getAssetStatusList();
     }
 
-    generateTree() {
-        this.toolNumbers = this.assetNumberListGridData.map(row => row.toolNum);
-        this.assetNumberListGridData.forEach(row => {
-            row.parentIdExpr = this.toolNumbers.includes(row['testStationNum']) ? row['testStationNum'] : null;
+    generateTree(assetNumberListGridData) {
+        this.toolNumbersToIdMap = {};
+        assetNumberListGridData.forEach((row, i) => {
+            row.keyId = i + 1;
+            this.toolNumbersToIdMap[row.toolNum] = row.keyId;
+        });
+        assetNumberListGridData.forEach(row => {
+            row.parentIdExpr = lodash.get(this.toolNumbersToIdMap, row.testStationNum, 0);
         });
     }
 
@@ -179,6 +184,7 @@ class AssetNumberFindFormController {
             if (data.data.message) {
                 this.showWarningMessage(data.data.message);
             } else {
+                this.generateTree(data.data.gtMasterList || []);
                 if (!this.isForTransfer) {
                     this.assetNumberListGridData = data.data.gtMasterList || [];
                 } else {
@@ -191,7 +197,6 @@ class AssetNumberFindFormController {
                 }
                 getTreeListInstance(this.assetNumberListGridContainer).refresh();
                 this.timeout(() => {
-                    this.generateTree();
                     angular.element('#findAssetResult').trigger('click');
                 }, 0);
             }
@@ -204,7 +209,7 @@ class AssetNumberFindFormController {
         parentList = this.selectedRows.map(row => row.toolNum);
         allTools = this.selectedRows.map(row => row.toolNum);
         while (parentList.length) {
-            let newList = this.assetNumberListGridData.filter(row => (!allTools.includes(row.toolNum)) && (parentList.includes(row.parentIdExpr)));
+            let newList = this.assetNumberListGridData.filter(row => (!allTools.includes(row.toolNum)) && (parentList.includes(row.testStationNum)));
             parentList = [];
             newList.forEach(row=>{
                 this.selectedRows.push(row);
@@ -216,7 +221,7 @@ class AssetNumberFindFormController {
 
     getAssetNumberListGridConfig() {
         let treeListConfig = new TreeListController().getGridDefaultConfig();
-        treeListConfig.keyExpr = 'toolNum';
+        treeListConfig.keyExpr = 'keyId';
         treeListConfig.columns = this.getAssetNumberListGridColumns(this.vari[0]);
         treeListConfig.parentIdExpr = 'parentIdExpr';
         let onContentReadySuper = treeListConfig.onContentReady;
