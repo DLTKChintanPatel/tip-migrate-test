@@ -556,6 +556,20 @@
                     <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
                     <input type="text" ng-model="vm.currentCritCodeDeviceId" ng-change="vm.dataChanged()" class="form-control" capitalize="true"/>
                 </div>
+                <div ng-if="vm.customDataMachineFunctioning">
+                    <label class="wrap-lablel">{{ vm.vari[0].VARIABLE_ACTUAL }}</label>
+                    <input id ="machineVariableActual" type="number" ng-model="vm.machineVariableActual" class="form-control" readonly/>
+                </div>
+                <div ng-if="vm.customDataMachineFunctioning">
+                    <div class="col-md-4">
+                    </div>
+                    <div class="col-md-4 text-center" style="margin-top: 10px;">
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OBTAIN}}" ng-click="vm.initiateMachineFunction()"
+                        ng-disabled="(vm.currentCritCodeDeviceId == null || vm.currentCritCodeDeviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OBTAIN }}</div></button>
+                    </div>
+                    <div class="col-md-4">
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <div class = "row">
@@ -566,7 +580,7 @@
                     </div>
                     <div class="col-md-2"></div>
                     <div class ="col-md-2">
-                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.machineModalClickCancel()" data-dismiss="modal"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
                     </div>
                     <div class = "col-md-3">
                     </div>
