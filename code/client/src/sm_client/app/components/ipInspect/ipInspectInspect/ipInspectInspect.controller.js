@@ -1,4 +1,4 @@
-// LINT_TAG 2B4EA04A27D7F5710C9692961060B5F59BAF9BB70AA4F260C71CF503768C0A4E
+// LINT_TAG FBB314ABAAF910B8488CD0591C23EAE6296BA7C7F368B5FAE11B69FE63321983
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3058,12 +3058,21 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     disableMachineDataPromptOk() {
-        return this.currentCritCodeDeviceId == "" || this.currentCritCodeDeviceId == null;
+        return this.currentCritCodeDeviceId == "" || this.currentCritCodeDeviceId == null
+            || (this.customDataMachineFunctioning && !this.machineVariableActual);
     }
 
     machineDataPromptClickOk() {
         angular.element("#ipMachineModal").modal('hide');
-        this.initiateMachineFunction();
+        if (this.customDataMachineFunctioning) {
+            this.customDataCalcGridData[this.customDataCalcIndex].measure = this.machineVariableActual;
+            getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
+                this.evaluateFormula();
+            });
+            this.isInPollingMode = false;
+        } else {
+            this.initiateMachineFunction();
+        }
     }
 
     initiateMachineFunction() {
@@ -3080,22 +3089,17 @@ class IpInspectInspectController extends IpInspectController {
                     "stepOrderSub":  this.domain.ipSelectRow.stepOrderSub,
                     "serialNumber":  rows[0].serialNumber
                 };
-                var index;
+                let index;
                 if (this.customDataMachineFunctioning) {
                     let rows = gridGetSelectedRowsDataAll( this.customDataCalcGridContainer );
                     index = this.customDataCalcGridData.findIndex(row => row.identifier == rows[0].identifier);
+                    this.customDataCalcIndex = index;
                 } else {
                     index = this.selectedRowIndex;
                 }
                 if (this.currentCritCodeMachineDataRetrievalMethod == 'S') {
                     this.machineFunction(url, params, index);
                 } else if (this.currentCritCodeMachineDataRetrievalMethod == 'P') {
-                    if (this.machineVariableActual) {
-                        this.ipInspectInspectionGridData[index].measure = this.machineVariableActual;
-                        angular.element("#ipMachineModal").modal('hide');
-                        this.isInPollingMode = false;
-                        return;
-                    }
                     this.isInPollingMode = true;
                     this.machineFunction(url, params, index);
                 } else if (this.currentCritCodeMachineDataRetrievalMethod == 'A') {
@@ -3137,13 +3141,9 @@ class IpInspectInspectController extends IpInspectController {
                     if (this.isInPollingMode || this.isInAutoAcceptMode
                         || this.currentCritCodeMachineDataRetrievalMethod == 'S') {
                         if (this.customDataMachineFunctioning) {
-                            this.customDataCalcGridData[index].measure = data.value;
-                            getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
-                                this.evaluateFormula();
-                            });
+                            this.machineVariableActual = data.value;
                         } else {
                             this.ipInspectInspectionGridData[index].measure = data.value;
-                            this.machineVariableActual = data.value;
                         }
                         if (this.isInAutoAcceptMode) {
                             this.ipInspectInspectionGridData[index].machineDataChanged = true;
@@ -3272,6 +3272,10 @@ class IpInspectInspectController extends IpInspectController {
         if (this.selectedCriteria) {
             openSkillLevelOverride(this, 'IP_RESULT', 'IP', this.selectedCriteria.pk);
         }
+    }
+
+    machineModalClickCancel() {
+        this.isInPollingMode = false;
     }
 }
 
