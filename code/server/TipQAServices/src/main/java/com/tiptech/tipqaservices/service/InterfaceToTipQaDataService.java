@@ -1,4 +1,4 @@
-// LINT_TAG 2ACC492468A0B0FC83ACE4E4C003B02D9A4D0DAF35CC63385ACC8E409A74CC7
+// LINT_TAG A925B4F19ED169C61629E9CDD0CBA68D2F4CBB0FDD5A9E2DD19A865184C98B93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8295,7 +8295,7 @@ stgSpecificCriteria.getSiteCode() : null,
                 }
 
                 TraceableConfigurationUpdateLowerLevelRequestDTO reqLowerLevel = createSnLowerLevelCreateDTO(
-                        stgSnConfig, snUpperLevel, oldUlRev);
+                        stgSnConfig, snUpperLevel, oldUlRev, logId, agentInfo);
                 TraceableConfigurationUpdateLowerLevelResponseDTO respLowerLevel =
                  traceableConfigListService.updateLowerLevel(
                         reqLowerLevel);
@@ -8436,7 +8436,9 @@ stgSpecificCriteria.getSiteCode() : null,
 
     TraceableConfigurationUpdateLowerLevelRequestDTO createSnLowerLevelCreateDTO(StgSnConfig stgSnConfig,
                                                                                  SnUpperLevel snUpperLevel,
-                                                                                 BigDecimal oldUlRev) {
+                                                                                 BigDecimal oldUlRev,
+                                                                                 long logId,
+                                                                                 AgentInfoDTO agentInfo) throws IOException, SQLException {
         TraceableConfigurationUpdateLowerLevelRequestDTO reqLowerLevel =
          new TraceableConfigurationUpdateLowerLevelRequestDTO();
         reqLowerLevel.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
@@ -8454,7 +8456,7 @@ stgSpecificCriteria.getSiteCode() : null,
 
             if (checkIfSameLowerLevel(addLowlevel, stgSnConfig)) {
                 sameLowerFound = true;
-                copyProperties(stgSnConfig, addLowlevel);
+                applyOverwriteSettings(logId, agentInfo, stgSnConfig, addLowlevel, false, new HashMap<>(), new String[] {});
                 addLowlevel.setIsInserted(false);
                 addLowlevel.setIsModified(true);
                 addLowlevel.setIsDeleted(false);
@@ -8472,7 +8474,7 @@ stgSpecificCriteria.getSiteCode() : null,
 
         if (!sameLowerFound) {
             LowerConfigurationDTO newSnLowerLevel = new LowerConfigurationDTO();
-            copyProperties(stgSnConfig, newSnLowerLevel);
+            applyOverwriteSettings(logId, agentInfo, stgSnConfig, newSnLowerLevel, true, new HashMap<>(), new String[] {});
             newSnLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
             newSnLowerLevel.setIsInserted(true);
             newSnLowerLevel.setIsModified(false);

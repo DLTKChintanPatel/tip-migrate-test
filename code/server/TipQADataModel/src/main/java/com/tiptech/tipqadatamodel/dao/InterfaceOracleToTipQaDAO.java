@@ -1,4 +1,4 @@
-// LINT_TAG 42F902A28E73990AFDC85BC7B6D3B787675033C18A4D49BDE319EF6D7A98A4FE
+// LINT_TAG 8DEA43882F8BE3D86807357154410F980320E6D1B31F56E38C385438608B1F89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -278,7 +278,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     viewColumns.append(" LL_EFFECT_START_DATE, ");
                     viewColumns.append(" LL_EFFECT_END_DATE, ");
                     viewColumns.append(" LL_REF_DESIGNATOR, ");
-                    viewColumns.append(" QTY_TYPE ");
+                    viewColumns.append(" QTY_TYPE, ");
+                    viewColumns.append(" LL_SUPPLY_TYPE ");
                     sql.append(viewColumns);
                     sql.append(" from TIPQA_MBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
@@ -1252,7 +1253,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     viewColumns.append(" LL_EFFECT_END_DATE, ");
                     viewColumns.append(" LL_COMMENTS, ");
                     viewColumns.append(" LL_REF_DESIGNATOR, ");
-                    viewColumns.append(" QTY_TYPE ");
+                    viewColumns.append(" QTY_TYPE, ");
+                    viewColumns.append(" LL_SUPPLY_TYPE ");
                     sql.append(" SELECT " + viewColumns + " from TIPQA_WOBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                     sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
