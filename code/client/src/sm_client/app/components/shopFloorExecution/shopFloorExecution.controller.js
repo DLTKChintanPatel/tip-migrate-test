@@ -1,4 +1,4 @@
-// LINT_TAG ACB1CD84912A105E0D75E06F3FBE2062CB85D89786CA0BB3DC2DE8EE798C9A63
+// LINT_TAG ED88DC4A62409EA9347D3ECA34ACA0C8E0EE7BF3054572FFB0916B3287F23882
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10405,7 +10405,10 @@ class ShopFloorExecutionController extends ComponentController {
             if (lowerRecord.issuedQuantity === 0) {
                 lowerRecord.lotCode = null;
                 lowerRecord.llSerialNumber = null;
+                lowerRecord.inventoryItemNumber = null;
+                lowerRecord.container = null;
                 lowerRecord.shelfLifeExpiration = null;
+                lowerRecord.shelfLifeWipExpiration = null;
                 deleteBlankRowIfExists();
                 this.deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord);
             }
