@@ -1,4 +1,4 @@
-// LINT_TAG FC42B784E096373ABC853A5649B1ACB497C0276A1AC941ECE1FDA1094F5AFBBC
+// LINT_TAG E59B64CB49CD8B6B8C9319C8864732AE87CD62BEC1352EE5CBC899D9CEB2AF1C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -183,6 +183,7 @@ class ncDispositionController extends NonconformanceController {
         this.acceptedWarning = false;
         this.saveParentDispositionData();
         this.forceNavigate = false;
+        this.finishedLoadingDefDispDesc = true;
     }
 
     updateProcessEnabled () {
@@ -756,7 +757,7 @@ class ncDispositionController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "letterAndLine",
-                "helpdoc_key": "LETTER"
+                "helpdoc_key":    "LETTER"
             },
             {
                 "id":             "letterHighest",
@@ -767,7 +768,7 @@ class ncDispositionController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "scope",
                 "bindValue":      "highestLine",
-                "helpdoc_key": "HIGHEST_LETTER"
+                "helpdoc_key":    "HIGHEST_LETTER"
             },
             {
                 "id":                      "loginId",
@@ -780,7 +781,7 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":               "loginid",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownRevisedBy",
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":             "ndate",
@@ -791,7 +792,7 @@ class ncDispositionController extends NonconformanceController {
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                "lineQty",
@@ -804,7 +805,7 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":         "lineQty",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
-                "helpdoc_key": "QUANTITY"
+                "helpdoc_key":       "QUANTITY"
             },
             {
                 "id":                      "costOfQuality",
@@ -825,7 +826,7 @@ class ncDispositionController extends NonconformanceController {
                 "numMaxValue":             "99999999",
                 "numMinValue":             "0",
                 "maxlength":               8,
-                "helpdoc_key": "COST_OF_QUALITY"
+                "helpdoc_key":             "COST_OF_QUALITY"
             },
             {
                 "id":                      "subtierSupplier",
@@ -843,7 +844,7 @@ class ncDispositionController extends NonconformanceController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SUB_TIER_SUPPLIER"
+                "helpdoc_key":             "SUB_TIER_SUPPLIER"
             },
             {
                 "id":                      "disposition",
@@ -859,7 +860,7 @@ class ncDispositionController extends NonconformanceController {
                 "descriptionPropertyName": "disLongDesc",
                 "ngChangeEventName":       "dispCodeModified",
                 "drawRedBorder":           false,
-                "helpdoc_key": "DISPOSITION_CODE"
+                "helpdoc_key":             "DISPOSITION_CODE"
             },
             {
                 "id":                      "causeCode",
@@ -875,7 +876,7 @@ class ncDispositionController extends NonconformanceController {
                 "descriptionPropertyName": "causeLongDesc",
                 "ngChangeEventName":       "dataModified",
                 "drawRedBorder":           false,
-                "helpdoc_key": "CAUSE_CODE"
+                "helpdoc_key":             "CAUSE_CODE"
             },
             {
                 "id":                "detailTaskPlanReq",
@@ -887,7 +888,7 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "ngChangeEventName": "enableDisableTaskPlanButton",
                 "bindValue":         "detailTaskPlanReq",
-                "helpdoc_key": "DETAIL_TASK_PLANNING_REQUIRED_FOR_THIS_LINE_ITEM"
+                "helpdoc_key":       "DETAIL_TASK_PLANNING_REQUIRED_FOR_THIS_LINE_ITEM"
             }
 
         ];
@@ -910,7 +911,7 @@ class ncDispositionController extends NonconformanceController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key": "PART_NUMBER"
+                "helpdoc_key":             "PART_NUMBER"
             },
             {
                 "id":                "dispPnSn",
@@ -923,7 +924,7 @@ class ncDispositionController extends NonconformanceController {
                 "ngChangeEventName": "dataModified",
                 "ngEnterEventName":  "handleNcLineItemSerialNumberBarcode",
                 "isLockIconVisible": true,
-                "helpdoc_key": "SERIAL_NUMBERS_NC"
+                "helpdoc_key":       "SERIAL_NUMBERS_NC"
             },
             {
                 "id":                    "referenceDesignator",
@@ -936,7 +937,7 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":             "referenceDesignator",
                 "ngChangeEventName":     "dataModified",
                 "isRequiredIconVisible": true,
-                "helpdoc_key": "REFERENCE_DESIGNATOR"
+                "helpdoc_key":           "REFERENCE_DESIGNATOR"
             },
         ];
 
@@ -955,7 +956,7 @@ class ncDispositionController extends NonconformanceController {
                 "ngChangeEventName":       "updateDispositionText",
                 "drawRedBorder":           false,
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key": "INSTRUCTIONS"
+                "helpdoc_key":             "INSTRUCTIONS"
             },
             {
                 "id":                      "ncInvestigation",
@@ -971,7 +972,7 @@ class ncDispositionController extends NonconformanceController {
                 "ngChangeEventName":       "updateInvestigationText",
                 "drawRedBorder":           false,
                 "zoomMemoEventName":       "openZoomMemoForm",
-                "helpdoc_key": "INVESTIGATION"
+                "helpdoc_key":             "INVESTIGATION"
             },
         ];
 
@@ -985,7 +986,7 @@ class ncDispositionController extends NonconformanceController {
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem.childNc",
                 "bindValue":      "ncStatus",
-                "helpdoc_key": "NC_STATUS"
+                "helpdoc_key":    "NC_STATUS"
             },
             {
                 "id":             "ncWhoResp",
@@ -996,7 +997,7 @@ class ncDispositionController extends NonconformanceController {
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem.childNc",
                 "bindValue":      "ncWhoResp",
-                "helpdoc_key": "ASSIGNED_TO"
+                "helpdoc_key":    "ASSIGNED_TO"
             },
             {
                 "id":                    "childNcsn",
@@ -1008,7 +1009,7 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":        "ncLineItem",
                 "bindValue":             "childDocNcsn",
                 "externalLinkEventName": "navigateToChildNc",
-                "helpdoc_key": "NC_CHILD_NUMBER" 
+                "helpdoc_key":           "NC_CHILD_NUMBER"
             },
             {
                 "id":             "splitToNcnumber",
@@ -1019,7 +1020,7 @@ class ncDispositionController extends NonconformanceController {
                 "isRequired":     false,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "splitToNcnumber",
-               
+
             },
         ];
     }
@@ -2942,6 +2943,7 @@ class ncDispositionController extends NonconformanceController {
                         if (!this.autoAssignSerial) {
                             this.updateQuantityBasedOnGrid();
                         }
+                        this.finishedLoadingDefDispDesc = true;
                     });
                 });
             }
@@ -2949,6 +2951,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     addLetter() {
+        this.finishedLoadingDefDispDesc = false;
         // this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
         let lineNum = this.getNextLineNumber(this.selectedLetter);
         if (this.isMultipleWorkOrderAttachedWithNC && lineNum > 1) {
@@ -3024,6 +3027,7 @@ class ncDispositionController extends NonconformanceController {
                 this.handleDefaultDispositionDesc(this.ncType.dispositionDesc);
             } else {
                 this.handleNcLineLoad();
+                this.finishedLoadingDefDispDesc = true;
             }
         });
     }
@@ -4620,7 +4624,7 @@ class ncDispositionController extends NonconformanceController {
                             self.loadAllocateDeallocateTrace( self.ncSerialMasterListBasedOnLetterForTrace );
                         }
                     }
-                    if ( !this.autoAssignSerial && !this.shouldLoadDefaultDispositionText()) {
+                    if ( !this.autoAssignSerial && this.finishedLoadingDefDispDesc) {
                         self.updateQuantityBasedOnGrid();
                     }
                     if ( notUpdateViews ) {
