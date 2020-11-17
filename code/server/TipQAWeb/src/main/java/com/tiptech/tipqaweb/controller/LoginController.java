@@ -337,7 +337,10 @@ public class LoginController {
 
             if (addTipInfoToAuth) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
+                final UserDetails principal = new TipUser(
+                        response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(),
+                        "none", response.getIsSupplier(), response.getModuleId(),
+                        ((request.getSession() != null) ? request.getSession().getId() :null), grantedAuths);
                 authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 setSessionTimeout(response, request);
