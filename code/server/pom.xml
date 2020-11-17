@@ -10,8 +10,8 @@
     </organization>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <org.springframework-version>5.2.9.RELEASE</org.springframework-version>
-        <spring-security-web-version>5.4.0</spring-security-web-version>
+        <org.springframework-version>5.3.1</org.springframework-version>
+        <spring-security-web-version>5.4.1</spring-security-web-version>
         <!-- deploy stuff -->
         <!-- the user/password has to be in your tomcat.users.xml -->
         <!-- <user username="deploy" password="deploy#!" roles="standard,manager-script,manager-jmx"/>-->
@@ -113,7 +113,7 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-test</artifactId>
-            <version>4.0.5.RELEASE</version>
+            <version>5.3.1</version>
             <scope>test</scope>
         </dependency>
         <dependency>
