@@ -2168,20 +2168,53 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             </ruleList>
             <substitutionList>
                 <substitution>
-                    <pattern>&lt;/web-app&gt;</pattern>
-                    <value>
-
-&lt;security-constraint&gt;
-&lt;web-resource-collection&gt;
-&lt;web-resource-name&gt;Entire Application&lt;/web-resource-name&gt;
-&lt;url-pattern&gt;/*&lt;/url-pattern&gt;
-&lt;/web-resource-collection&gt;
-&lt;user-data-constraint&gt;
-&lt;transport-guarantee&gt;CONFIDENTIAL&lt;/transport-guarantee&gt;
-&lt;/user-data-constraint&gt;
-&lt;/security-constraint&gt;
-&lt;/web-app&gt;
-</value>
+                    <pattern>&lt;!--
+    &lt;filter&gt;
+        &lt;filter-name&gt;httpHeaderSecurity&lt;/filter-name&gt;
+        &lt;filter-class&gt;org.apache.catalina.filters.HttpHeaderSecurityFilter&lt;/filter-class&gt;
+        &lt;async-supported&gt;true&lt;/async-supported&gt;
+    &lt;/filter&gt;
+--></pattern>
+                    <value>&lt;filter&gt;
+&lt;filter-name&gt;httpHeaderSecurity&lt;/filter-name&gt;
+&lt;filter-class&gt;org.apache.catalina.filters.HttpHeaderSecurityFilter&lt;/filter-class&gt;
+&lt;init-param&gt;
+&lt;param-name&gt;hstsEnabled&lt;/param-name&gt;
+&lt;param-value&gt;true&lt;/param-value&gt;
+&lt;/init-param&gt;
+&lt;init-param&gt;
+&lt;param-name&gt;hstsMaxAgeSeconds&lt;/param-name&gt;
+&lt;param-value&gt;31536000&lt;/param-value&gt;
+&lt;/init-param&gt;
+&lt;init-param&gt;
+&lt;param-name&gt;hstsIncludeSubDomains&lt;/param-name&gt;
+&lt;param-value&gt;true&lt;/param-value&gt;
+&lt;/init-param&gt;
+&lt;init-param&gt;
+&lt;param-name&gt;hstsPreload&lt;/param-name&gt;
+&lt;param-value&gt;true&lt;/param-value&gt;
+&lt;/init-param&gt;
+&lt;async-supported&gt;true&lt;/async-supported&gt;
+&lt;/filter&gt;</value>
+                    <ruleList>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                    </ruleList>
+                </substitution>
+				<substitution>
+                    <pattern>&lt;!--
+    &lt;filter-mapping&gt;
+        &lt;filter-name&gt;httpHeaderSecurity&lt;/filter-name&gt;
+        &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+        &lt;dispatcher&gt;REQUEST&lt;/dispatcher&gt;
+    &lt;/filter-mapping&gt;
+--&gt;</pattern>
+                    <value>&lt;filter-mapping&gt;
+        &lt;filter-name&gt;httpHeaderSecurity&lt;/filter-name&gt;
+        &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+        &lt;dispatcher&gt;REQUEST&lt;/dispatcher&gt;
+    &lt;/filter-mapping&gt;</value>
                     <ruleList>
                         <isFalse>
                             <value>${onlyReplaceWarfile}</value>
@@ -2196,7 +2229,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <type>regexp</type>
             <onErrorActionList>
                 <showInfo>
-                    <text>Error setting up non secure port listner on Tomcat.</text>
+                    <text>Error setting up non secure port listener on Tomcat.</text>
                 </showInfo>
             </onErrorActionList>
             <ruleList>
@@ -2223,7 +2256,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
 &lt;Connector port="80" maxHttpHeaderSize="8192"
                maxThreads="150" minSpareThreads="25" maxSpareThreads="75"
                enableLookups="false" redirectPort="${sslPort}" acceptCount="100"
-               connectionTimeout="20000" disableUploadTimeout="true" /&gt;
+               connectionTimeout="20000" disableUploadTimeout="true" server = " " allowTrace="false" xpoweredby="false" /&gt;
 </value>
                     <ruleList>
                         <isFalse>
