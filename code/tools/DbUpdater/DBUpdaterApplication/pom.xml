@@ -33,7 +33,7 @@
         <!-- Microsoft JDBC Driver 6.2, Fully compliant with JDBC specifications 4.1 and 4.2 -->
         <dependency>
             <groupId>com.microsoft.sqlserver</groupId>
-            <artifactId>sqljdbc_6.0</artifactId>
+            <artifactId>sqljdbc_6</artifactId>
             <version>4.2</version>
         </dependency>
         <dependency>
