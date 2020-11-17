@@ -1,4 +1,4 @@
-// LINT_TAG 2D540FC958C6AC94B839A09DC2F9C3E45AED7A217C318D05BA229E340F88D23F
+// LINT_TAG 3B5BC7C2BEC3186840C313AF5D78A57F8F20791208762F1A03FE5E10DD79E910
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -380,6 +380,7 @@ public class NcTypeHist extends DomainBase {
     private String suppressMrpDispUpdates;
     private String validateOnSubassyAppliesTo;
     private String limitSpecificOperationSteps;
+    private String editReportableOnDispTab;
     // one-to-one
     private NcTypeExtHist ncTypeExtHist;
 
@@ -3296,6 +3297,14 @@ public class NcTypeHist extends DomainBase {
 
     public void setLimitSpecificOperationSteps(String limitSpecificOperationSteps) {
         this.limitSpecificOperationSteps = limitSpecificOperationSteps;
+    }
+
+    public String getEditReportableOnDispTab() {
+        return editReportableOnDispTab;
+    }
+
+    public void setEditReportableOnDispTab(String editReportableOnDispTab) {
+        this.editReportableOnDispTab = editReportableOnDispTab;
     }
 
     public NcTypeExtHist getNcTypeExtHist() {

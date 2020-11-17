@@ -20,6 +20,7 @@ public class NcReportRequestDTO {
     private boolean includeSerials;
     private boolean includeNonSerials;
     private boolean onlySelectedLines;
+    private boolean customerReportable;
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
@@ -140,7 +141,15 @@ public class NcReportRequestDTO {
     public boolean isOnlySelectedLines() {
         return onlySelectedLines;
     }
-    
+
+    public boolean isCustomerReportable() {
+        return customerReportable;
+    }
+
+    public void setCustomerReportable(boolean customerReportable) {
+        this.customerReportable = customerReportable;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

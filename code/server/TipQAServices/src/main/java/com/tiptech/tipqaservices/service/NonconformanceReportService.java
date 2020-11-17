@@ -1,4 +1,4 @@
-// LINT_TAG 80889316E44DCB4732EB82404BB1F66DD92E1B3E910CF7C194E90880CC3092BA
+// LINT_TAG 6AE884381CF2D8A7FD01C1983C7622EDB5AB2019F82BB835BD82B12E8789C6B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -579,7 +579,7 @@ public class NonconformanceReportService {
         
         //NC Disposition data
         ArrayList<NcDispositionReportDTO> ncDispositionData = new ArrayList<>();
-        fillDispositionDataFromUI(ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()), "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk());
+        fillDispositionDataFromUI(ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()), "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(), request.isCustomerReportable());
         JRBeanCollectionDataSource ncDispositionDataSource = null;
         
         // OT - 39335 - Commented code 
@@ -870,6 +870,9 @@ public class NonconformanceReportService {
     private void fillDispositionData(ArrayList<NcCreatePreDispReportDTO> dispositionData, Nonconform ncRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          for(NclineD ncLineD : nclinesD){
+             if(!"T".equals(ncLineD.getCustomerReportable())){
+                 continue;
+             }
             NcCreatePreDispReportDTO letter = new NcCreatePreDispReportDTO();
             ArrayList<LabelValuePairDTO> letterContent1 = new ArrayList<>();
             reportService.createLableValuePairForReport(letterContent1, ncLineD, reportLabels, "disposition");
@@ -1245,7 +1248,7 @@ public class NonconformanceReportService {
        }
      }
      
-     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy, List<Long> attachmentList, long ncTypePk) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy, List<Long> attachmentList, long ncTypePk, boolean customerReportable) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
          CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1254,7 +1257,7 @@ public class NonconformanceReportService {
          List <DataSegmentForReportDTO> dataSegmentList = null;
 
          for(NclineD ncLineD : nclinesD){
-            if(selectedLetters != null && !selectedLetters.contains(ncLineD.getNcLetter())) {
+            if((selectedLetters != null && !selectedLetters.contains(ncLineD.getNcLetter())) || (customerReportable && !"T".equals(ncLineD.getCustomerReportable()))) {
                 continue;
             }
             NcDispositionReportDTO letter = new NcDispositionReportDTO();

@@ -166,6 +166,9 @@
     <property name="subtierSupplier" type="string">
       <column length="30" name="SUBTIER_SUPPLIER"/>
     </property>
+      <property name="customerReportable" type="string">
+          <column length="1" name="CUSTOMER_REPORTABLE"  default="'T'" />
+      </property>
   </class>
 
   <database-object>

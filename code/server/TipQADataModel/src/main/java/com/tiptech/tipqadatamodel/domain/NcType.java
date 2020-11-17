@@ -1,4 +1,4 @@
-// LINT_TAG 7997E01B593B581B4C93E0A37E3636F148D6D6DA568F8A1ECAC5325DCA88A448
+// LINT_TAG C9150CE95659AAFC616D53C32683E349E8DFE6D577714AF45164E72754C530E2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -378,6 +378,7 @@ public class NcType  extends DomainBase {
      private String binLocationValidate;
      private String suppressMrpDispUpdates;//360
      private String validateOnSubassyAppliesTo;
+     private String editReportableOnDispTab;
      // one-to-one
      private NcTypeExt ncTypeExt;
      //Non DB Field
@@ -2982,6 +2983,13 @@ public class NcType  extends DomainBase {
         this.limitSpecificOperationSteps = limitSpecificOperationSteps;
     }
 
+    public String getEditReportableOnDispTab() {
+        return editReportableOnDispTab;
+    }
+
+    public void setEditReportableOnDispTab(String editReportableOnDispTab) {
+        this.editReportableOnDispTab = editReportableOnDispTab;
+    }
 
     @Override
     public String toString() {
