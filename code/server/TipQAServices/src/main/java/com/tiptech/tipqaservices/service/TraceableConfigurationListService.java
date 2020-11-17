@@ -1,4 +1,4 @@
-// LINT_TAG 9CEABFEFC70FEF35945C4FFC6129DD3CF05BFA283EA3CF617FEC1B9DCDDFA70A
+// LINT_TAG E2F73CAEF097005272457BF47E3D78D71CA9AB0B72B6308FEA8D9545B6A77DF2
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2774,9 +2774,8 @@ public class TraceableConfigurationListService {
         String businessUnit = requestDTO.getBusinessUnit();
         String workOrderAsLotCode = traceableConfigurationListDAO.checkWOasLotCode(requestDTO.getBusinessUnit());
         List<String> businessUnitList = buList;
-        GItemMaster itemMaster = null;
         if(!requestDTO.isIsPnAccepted() && (snSetup.getPnValidate().equals("V") || snSetup.getPnValidate().equals("L"))) {
-            itemMaster = itemDAO.getItemMaster(requestDTO.getUlPartNumber(), businessUnit);
+            GItemMaster itemMaster = itemDAO.getItemMaster(requestDTO.getUlPartNumber(), businessUnit);
             if(isNull(itemMaster)) {
                 if(snSetup.getPnValidate().equals("V")) {
                     errorMessage = "INVALID_TC_PN";
@@ -2976,8 +2975,8 @@ public class TraceableConfigurationListService {
         }
 
         if(!isNullorEmpty(requestDTO.getInventoryItemNumber())) {
-            GItemMasterExt itemMasterExt = itemDAO.getItemMasterExtByPk(itemMaster.getGItemMasterPk());
-            if ("T".equals(itemMasterExt.getTraceByInventoryItemNumber())) {
+            GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(requestDTO.getUlPartNumber(), requestDTO.getBusinessUnit());
+            if (!isNull(itemMasterExt) && "T".equals(itemMasterExt.getTraceByInventoryItemNumber())) {
                 TcmInventory inventory = tcmInventoryDAO.getTCMInventory(businessUnitList, requestDTO.getInventoryItemNumber());
                 if (isNull(inventory)) {
                     errorMessage = "PLEASE_ENTER_VALID_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING";
