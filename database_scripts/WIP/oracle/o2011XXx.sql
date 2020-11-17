@@ -4,7 +4,7 @@
     mods by: Enosis
        date: 11/XX/2020
    versions: 10.0.0.15
-      issue: TWJ-978
+      issue: TWJ-2018
        desc: Update SN_UPPER_LEVEL to include INVENTORY_ITEM_NUMBER
 */
 

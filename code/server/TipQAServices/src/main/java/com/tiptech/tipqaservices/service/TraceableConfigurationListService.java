@@ -1,4 +1,4 @@
-// LINT_TAG 66EAA7DFF357B915D41511E6BA233E834A2AB2C36A6DD402A9B828CE43F8FCEE
+// LINT_TAG 9CEABFEFC70FEF35945C4FFC6129DD3CF05BFA283EA3CF617FEC1B9DCDDFA70A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
@@ -2773,9 +2774,9 @@ public class TraceableConfigurationListService {
         String businessUnit = requestDTO.getBusinessUnit();
         String workOrderAsLotCode = traceableConfigurationListDAO.checkWOasLotCode(requestDTO.getBusinessUnit());
         List<String> businessUnitList = buList;
-
+        GItemMaster itemMaster = null;
         if(!requestDTO.isIsPnAccepted() && (snSetup.getPnValidate().equals("V") || snSetup.getPnValidate().equals("L"))) {
-            GItemMaster itemMaster = itemDAO.getItemMaster(requestDTO.getUlPartNumber(), businessUnit);
+            itemMaster = itemDAO.getItemMaster(requestDTO.getUlPartNumber(), businessUnit);
             if(isNull(itemMaster)) {
                 if(snSetup.getPnValidate().equals("V")) {
                     errorMessage = "INVALID_TC_PN";
@@ -2974,6 +2975,17 @@ public class TraceableConfigurationListService {
             requestDTO.setUlPartRevision(snSetup.getSubstPartRev());
         }
 
+        if(!isNullorEmpty(requestDTO.getInventoryItemNumber())) {
+            GItemMasterExt itemMasterExt = itemDAO.getItemMasterExtByPk(itemMaster.getGItemMasterPk());
+            if ("T".equals(itemMasterExt.getTraceByInventoryItemNumber())) {
+                TcmInventory inventory = tcmInventoryDAO.getTCMInventory(businessUnitList, requestDTO.getInventoryItemNumber());
+                if (isNull(inventory)) {
+                    errorMessage = "PLEASE_ENTER_VALID_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING";
+                    return errorMessage;
+                }
+            }
+        }
+
         return errorMessage;
     }
 
@@ -3002,6 +3014,7 @@ public class TraceableConfigurationListService {
         snUpperLevel.setUlBomRev(BigDecimal.ZERO);
         snUpperLevel.setUlConfigMtsn(memoService.saveMemo("SN", request.getBusinessUnit(), request.getUpperLevelComments(), snUpperLevel.getUlConfigMtsn()));
         snUpperLevel.setConfigEffDate(request.getConfigEffDate());
+        snUpperLevel.setInventoryItemNumber(request.getInventoryItemNumber());
 //        useTaceableBOM
 //        usePickList;
 //        loginId;

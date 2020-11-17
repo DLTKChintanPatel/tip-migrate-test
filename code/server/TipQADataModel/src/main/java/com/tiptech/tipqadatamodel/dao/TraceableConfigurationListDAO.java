@@ -1,4 +1,4 @@
-// LINT_TAG D3AE859AF40A097CA391DBB7C3E712DDA446E30A6AD6BDFE1FDC16D0EA251ECC
+// LINT_TAG 555EEDD4DD608F3336A3BC4FECAD104DE9D16554CA125CC9C0A2E2BDD0A3CB27
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -243,7 +243,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append("G_ITEM_MASTER.PART_DESC, \n");
         sql.append("G_ITEM_MASTER.EXTERNALLY_MANAGED, \n");
         sql.append("G_ITEM_MASTER.PART_CRITICALITY_CODE, \n");
-        sql.append("G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER");
+        sql.append("G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER, \n");
+        sql.append("SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER\n");
     }
     
     private StringBuilder getSnUpperLevelQuery() {

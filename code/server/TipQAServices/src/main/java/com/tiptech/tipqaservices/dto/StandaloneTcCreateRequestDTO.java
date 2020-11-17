@@ -1,4 +1,4 @@
-// LINT_TAG 52F4EE57D0B423F4C9348A6BDCAEE63140C44348D44A880AC346262BF1CFB8FA
+// LINT_TAG FC897FC0BEE9E21A819A751982CD684EB25A5B3646718FC23EDF9B2B93ABE985
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date configEffDate;
+    private String inventoryItemNumber;
     
     //flags
     private boolean isPnAccepted;
@@ -305,9 +306,12 @@ public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
     public void setSingleTraceableBomSelected(boolean singleTraceableBomSelected) {
         this.singleTraceableBomSelected = singleTraceableBomSelected;
     }
-    
-    
-    
-    
-    
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
 }
