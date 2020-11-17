@@ -1,4 +1,4 @@
-// LINT_TAG 7B44A2E0BA63119682D27E32503028EDD93B685CE17F9873AEBF1FAA701C1897
+// LINT_TAG FBA2BFBCB658BE60A52C5D0C89987B531F31389B03A5902D482F395D530F9997
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2970,6 +2970,8 @@ public class InspectionService {
                     fai.setFaiOrgCode( req.getFaiOrgCode() );
                     fai.setPoNumber( req.getFaiPoNumber() );
                     fai.setReason( req.getFaiReason() );
+                    fai.setCompletedBy(req.getInspBy());
+                    fai.setDateCompleted(currentDBDate);
 
                     FaiDTO newFai = saveFirstReceipt( fai );
                     if ( newFai != null && StringUtils.isEmpty( newFai.getMessage() ) ) {
