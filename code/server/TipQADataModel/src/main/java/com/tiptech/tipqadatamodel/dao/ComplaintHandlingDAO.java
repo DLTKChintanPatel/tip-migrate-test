@@ -1,4 +1,4 @@
-// LINT_TAG DD57DE88093133D9DC53A1208520F943E22E832AFF8E4B95A4BC9A22E6A4D060
+// LINT_TAG F7450F77BCDC9488D3E4E24130E9940E70A2CE21A2B0C799CA1129A15BBEFDF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1072,6 +1072,24 @@ public class ComplaintHandlingDAO extends BaseDAO {
             tx.rollback();
             session.close();
             throw e;
+        }
+    }
+
+    public void deleteChSerialEvalution(ChSerialEvaluation traceableElement) {
+        Session session = sessionFactory.openSession();
+	    Transaction tx = null;
+        try {
+	        tx = session.beginTransaction();
+            tx.setTimeout(10000);
+            session.delete(traceableElement);
+            tx.commit();
+            session.close();
+        } catch (Exception ex) {
+	        if(tx != null) {
+                tx.rollback();
+	        }
+            session.close();
+            throw ex;
         }
     }
 
