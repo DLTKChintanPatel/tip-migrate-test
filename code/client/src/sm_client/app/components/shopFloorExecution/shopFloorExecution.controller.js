@@ -1,4 +1,4 @@
-// LINT_TAG ED88DC4A62409EA9347D3ECA34ACA0C8E0EE7BF3054572FFB0916B3287F23882
+// LINT_TAG 4732D90B067C5EC99849B893B48DC5D8F7D81470ED6795F8EDA1468113801E47
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10388,6 +10388,7 @@ class ShopFloorExecutionController extends ComponentController {
             && x.stepOrderSub == lowerRecord.stepOrderSub
             && x.llPartNumber == lowerRecord.llPartNumber
             && x.workOrder == lowerRecord.workOrder
+            && x.llUlsn == lowerRecord.llUlsn
             && x.snLowerLevelPk != lowerRecord.snLowerLevelPk
             && (x.lotCode == null || x.lotCode == '')
             && (x.llSerialNumber == null || x.llSerialNumber == ''));
