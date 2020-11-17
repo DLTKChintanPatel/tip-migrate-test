@@ -706,11 +706,6 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <name>aliasName</name>
             <value>apollo</value>
             <ruleList>
-                <compareValues>
-                    <logic>equals</logic>
-                    <value1>saml</value1>
-                    <value2>${authenticationProvider}</value2>
-                </compareValues>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
@@ -725,11 +720,6 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <name>aliasPassword</name>
             <value>nalle123</value>
             <ruleList>
-                <compareValues>
-                    <logic>equals</logic>
-                    <value1>saml</value1>
-                    <value2>${authenticationProvider}</value2>
-                </compareValues>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
@@ -744,11 +734,6 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <name>storePassword</name>
             <value>nalle123</value>
             <ruleList>
-                <compareValues>
-                    <logic>equals</logic>
-                    <value1>saml</value1>
-                    <value2>${authenticationProvider}</value2>
-                </compareValues>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
@@ -2168,13 +2153,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             </ruleList>
             <substitutionList>
                 <substitution>
-                    <pattern>&lt;!--
-    &lt;filter&gt;
-        &lt;filter-name&gt;httpHeaderSecurity&lt;/filter-name&gt;
-        &lt;filter-class&gt;org.apache.catalina.filters.HttpHeaderSecurityFilter&lt;/filter-class&gt;
-        &lt;async-supported&gt;true&lt;/async-supported&gt;
-    &lt;/filter&gt;
---></pattern>
+                    <pattern>&lt;!-- TIPTech HSTS HTTP Header Security --&gt;</pattern>
                     <value>&lt;filter&gt;
 &lt;filter-name&gt;httpHeaderSecurity&lt;/filter-name&gt;
 &lt;filter-class&gt;org.apache.catalina.filters.HttpHeaderSecurityFilter&lt;/filter-class&gt;
@@ -2202,14 +2181,8 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </isFalse>
                     </ruleList>
                 </substitution>
-				<substitution>
-                    <pattern>&lt;!--
-    &lt;filter-mapping&gt;
-        &lt;filter-name&gt;httpHeaderSecurity&lt;/filter-name&gt;
-        &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
-        &lt;dispatcher&gt;REQUEST&lt;/dispatcher&gt;
-    &lt;/filter-mapping&gt;
---&gt;</pattern>
+                <substitution>
+                    <pattern>&lt;!-- TIPTech HSTS Filter Mapping --&gt;</pattern>
                     <value>&lt;filter-mapping&gt;
         &lt;filter-name&gt;httpHeaderSecurity&lt;/filter-name&gt;
         &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
