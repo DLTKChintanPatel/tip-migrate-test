@@ -1,4 +1,4 @@
-// LINT_TAG 8E4C371EF4EB76F0854539AF3B25F578B763D14EEAC247A796517B31C054FD21
+// LINT_TAG A41B701872F1AB838F37B32DF5C8DEA15C766DF38A56E4EC1945DAF34C5AAA02
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -10,6 +10,7 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { openSerialAssignFindForm } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 import { openUidForm } from '../../common/uidForm/uidForm.controller';
 
 class TcDetailController extends TraceableConfigurationController {
@@ -3266,6 +3267,10 @@ class TcDetailController extends TraceableConfigurationController {
                 || (this.itemMasterRec.traceByWorkOrder == 'T' && !this.modifyTcRecord.workOrder) || (this.itemMasterRec.traceByReceiverNumber == 'T' && !this.modifyTcRecord.ulReceiverNumber)))) { // DDD 3/2/2019 : Added this.domain.showTraceCodes param-check in the validation otherwise it will fail validation even when fields are hidden
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_TRACEABLE_ELEMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
+        } else if (this.itemMasterRec.traceByInventoryItemNumber && !this.modifyTcRecord.inventoryItemNumber) {
+            this.warningMessage2 = this.vari[0].PLEASE_ENTER_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING;
+            angular.element("#warningMessageTcDetail2").modal("show");
+            return false;
         }
         return true;
     }
@@ -3640,6 +3645,10 @@ class TcDetailController extends TraceableConfigurationController {
                 || (this.itemMasterRec.traceByWorkOrder == 'T' && !this.newTcRecord.workOrder) || (this.itemMasterRec.traceByReceiverNumber == 'T' && !this.newTcRecord.ulReceiverNumber)))
                 || (this.itemMasterRec.traceBySerialNumber == 'T' && !this.newTcRecord.ulSerialNumber)) { // DDD 3/2/2019 : Added this.domain.showTraceCodes param-check in the validation otherwise it will fail validation even when fields are hidden
             this.warningMessage2 = this.vari[0].PLEASE_ENTER_TRACEABLE_ELEMENT_BEFORE_CONTINUING;
+            angular.element("#warningMessageTcDetail2").modal("show");
+            return false;
+        } else if (this.itemMasterRec.traceByInventoryItemNumber && !this.newTcRecord.inventoryItemNumber) {
+            this.warningMessage2 = this.vari[0].PLEASE_ENTER_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING;
             angular.element("#warningMessageTcDetail2").modal("show");
             return false;
         }
@@ -4544,6 +4553,19 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             }
         });
+    }
+
+    openInventoryItemNumberFindForm(forModifyKeyData = false) {
+        this.forModifyKeyData = forModifyKeyData;
+        openInventoryItemNumberFindForm(this);
+    }
+
+    selectInventoryItemNumberFind(data) {
+        if (this.forModifyKeyData) {
+            this.modifyTcRecord.inventoryItemNumber = data.inventoryItemNumber;
+        } else {
+            this.newTcRecord.inventoryItemNumber = data.inventoryItemNumber;
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4D8FFCA98209BA819B846028E74847B0F0DF8F77BE98E557054860656C2D14C5
+// LINT_TAG 3C975E9508C3D73F3245CDE7A8590F692192BBE508235DCA36D7597FAD78B0E3
 'use strict';
 
 class documentViewerQueryService {
@@ -222,6 +222,11 @@ class documentViewerQueryService {
                 "dataField": 'ulPartPlanner',
                 "caption":   lang.PART_PLANNER
             },
+            {
+                "alignment": 'center',
+                "dataField": 'inventoryItemNumber',
+                "caption":   lang.UPPER_LEVEL_INVENTORY_ITEM_NUMBER
+            }
         ];
         return columns;
     }
