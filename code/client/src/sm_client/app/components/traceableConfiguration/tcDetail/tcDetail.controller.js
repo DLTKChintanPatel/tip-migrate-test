@@ -1,4 +1,4 @@
-// LINT_TAG 113FC68A1C526CE010E12AB54D822DFBD422654C4EBF00105CF7AD738300CAEB
+// LINT_TAG FBB80AA4F5DC854F73237575DB5E684F3144EFC78A6B5AC7A1AD78FEAEC8AF41
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1620,9 +1620,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     loadUpperLevelCommentAttachments ( upperLevelData ) {
-        this.upperLevelAttachSettings.isViewOnly = !upperLevelData || this.configurationComplete || (this.domain.externalDomain == null && this.domain.accessType != 'E');
-        $('#upperLevelCommentsContainer').dxHtmlEditor('instance').option('isReadOnly', this.isUpperCommentReadOnly());
-        // $('#modifyUpperLevelCommentsContainer').dxHtmlEditor('instance').option('isReadOnly', this.isScreenViewOnly || this.domain.snPwadmin.allowModifyKeyDataConfig != "T");
+        this.upperLevelAttachSettings.isViewOnly = this.isUpperAttachReadOnly();
+        $('#upperLevelCommentsContainer').dxHtmlEditor('instance').option('readOnly', this.isUpperCommentReadOnly());
         if ( upperLevelData ) {
             this.upperLevelAttachSettings.attachmentGrp = upperLevelData.attachmentGrp;
             let upperLevelTextReqDto = {
@@ -1643,8 +1642,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     loadLowerLevelCommentAttachments ( lowerLevelData ) {
-        this.lowerLevelAttachSettings.isViewOnly = !lowerLevelData || this.configurationComplete || (this.domain.externalDomain == null && this.domain.accessType != 'E');
-        $('#lowerLevelCommentsContainer').dxHtmlEditor('instance').option('isReadOnly', this.isLowerCommentReadOnly());
+        this.lowerLevelAttachSettings.isViewOnly = this.isLowerAttachReadOnly();
+        $('#lowerLevelCommentsContainer').dxHtmlEditor('instance').option('readOnly', this.isLowerCommentReadOnly());
         if ( lowerLevelData ) {
             this.lowerLevelAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
             if (!lowerLevelData.isLowerLevelTextRevised) {
@@ -3233,7 +3232,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.getItemMasterRecordData(true);
         angular.element("#tcModifyKeyDataModal").modal("show");
         this.$timeout(() => {
-            $('#modifyUpperLevelCommentsContainer').dxHtmlEditor('instance').option('isReadOnly', this.isScreenViewOnly || this.domain.snPwadmin.allowModifyKeyDataConfig != "T");
+            $('#modifyUpperLevelCommentsContainer').dxHtmlEditor('instance').option('readOnly', this.isScreenViewOnly || this.domain.snPwadmin.allowModifyKeyDataConfig != "T");
         });
     }
 
@@ -4150,8 +4149,12 @@ class TcDetailController extends TraceableConfigurationController {
         return editorConfig;
     }
 
+    isUpperAttachReadOnly() {
+        return !this.domain.tcSelectedRow || this.configurationComplete || (this.domain.externalDomain == null && this.domain.accessType != 'E') || this.isScreenViewOnly;
+    }
+
     isUpperCommentReadOnly() {
-        return this.configurationComplete || this.lockUlConfigCmnt(this.configurationComplete) || (this.domain.externalDomain == null && this.domain.accessType != 'E') || this.isScreenViewOnly;
+        return this.isUpperAttachReadOnly() || this.lockUlConfigCmnt(this.configurationComplete);
     }
 
     getEditorConfigForLowerComm() {
@@ -4178,8 +4181,13 @@ class TcDetailController extends TraceableConfigurationController {
         return editorConfig;
     }
 
+    isLowerAttachReadOnly() {
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        return !dataGrid || dataGrid.getSelectedRowKeys().length == 0 || this.configurationComplete || (this.domain.externalDomain == null && this.domain.accessType != 'E');
+    }
+
     isLowerCommentReadOnly() {
-        return this.configurationComplete || !this.allowChangeNontraceFields() || (this.domain.externalDomain == null && this.domain.accessType != 'E') || this.isScreenViewOnly;
+        return this.isLowerAttachReadOnly() || !this.allowChangeNontraceFields();
     }
 
     getEditorConfigForUpperComm1() {
