@@ -1,4 +1,4 @@
-// LINT_TAG 7B6516E6FB339A291950DEA686462AEDC7962BC27B9C0F32EA09CBB98AEB34EE
+// LINT_TAG E59B64CB49CD8B6B8C9319C8864732AE87CD62BEC1352EE5CBC899D9CEB2AF1C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -183,6 +183,7 @@ class ncDispositionController extends NonconformanceController {
         this.acceptedWarning = false;
         this.saveParentDispositionData();
         this.forceNavigate = false;
+        this.finishedLoadingDefDispDesc = true;
     }
 
     updateProcessEnabled () {
@@ -2954,6 +2955,7 @@ class ncDispositionController extends NonconformanceController {
                         if (!this.autoAssignSerial) {
                             this.updateQuantityBasedOnGrid();
                         }
+                        this.finishedLoadingDefDispDesc = true;
                     });
                 });
             }
@@ -2961,6 +2963,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     addLetter() {
+        this.finishedLoadingDefDispDesc = false;
         // this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
         let lineNum = this.getNextLineNumber(this.selectedLetter);
         if (this.isMultipleWorkOrderAttachedWithNC && lineNum > 1) {
@@ -3037,6 +3040,7 @@ class ncDispositionController extends NonconformanceController {
                 this.handleDefaultDispositionDesc(this.ncType.dispositionDesc);
             } else {
                 this.handleNcLineLoad();
+                this.finishedLoadingDefDispDesc = true;
             }
         });
     }
@@ -4633,7 +4637,7 @@ class ncDispositionController extends NonconformanceController {
                             self.loadAllocateDeallocateTrace( self.ncSerialMasterListBasedOnLetterForTrace );
                         }
                     }
-                    if ( !this.autoAssignSerial && !this.shouldLoadDefaultDispositionText()) {
+                    if ( !this.autoAssignSerial && this.finishedLoadingDefDispDesc) {
                         self.updateQuantityBasedOnGrid();
                     }
                     if ( notUpdateViews ) {

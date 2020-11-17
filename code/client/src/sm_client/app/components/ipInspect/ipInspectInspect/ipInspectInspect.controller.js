@@ -1,4 +1,4 @@
-// LINT_TAG BEE6A1836DF9887E226C966CA88605472EC5A8D4A7AF7750DDA34DEA7ECF95FC
+// LINT_TAG FBB314ABAAF910B8488CD0591C23EAE6296BA7C7F368B5FAE11B69FE63321983
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3026,6 +3026,7 @@ class IpInspectInspectController extends IpInspectController {
         this.isInPollingMode = false;
         this.isInAutoAcceptMode = false;
         var inspRows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
+        this.machineVariableActual = null;
         if (whereFrom == 'inspCriteria') {
             this.currentCritCodeMachineDataRetrievalMethod = inspRows ? inspRows[0].machineDataRetrievalMethod : 'S';
             this.currentCritCodeDeviceId = inspRows ? inspRows[0].machineDataDeviceId : "";
@@ -3057,11 +3058,24 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     disableMachineDataPromptOk() {
-        return this.currentCritCodeDeviceId == "" || this.currentCritCodeDeviceId == null;
+        return this.currentCritCodeDeviceId == "" || this.currentCritCodeDeviceId == null
+            || (this.customDataMachineFunctioning && !this.machineVariableActual);
     }
 
     machineDataPromptClickOk() {
         angular.element("#ipMachineModal").modal('hide');
+        if (this.customDataMachineFunctioning) {
+            this.customDataCalcGridData[this.customDataCalcIndex].measure = this.machineVariableActual;
+            getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
+                this.evaluateFormula();
+            });
+            this.isInPollingMode = false;
+        } else {
+            this.initiateMachineFunction();
+        }
+    }
+
+    initiateMachineFunction() {
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let rows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
@@ -3075,10 +3089,11 @@ class IpInspectInspectController extends IpInspectController {
                     "stepOrderSub":  this.domain.ipSelectRow.stepOrderSub,
                     "serialNumber":  rows[0].serialNumber
                 };
-                var index;
+                let index;
                 if (this.customDataMachineFunctioning) {
                     let rows = gridGetSelectedRowsDataAll( this.customDataCalcGridContainer );
                     index = this.customDataCalcGridData.findIndex(row => row.identifier == rows[0].identifier);
+                    this.customDataCalcIndex = index;
                 } else {
                     index = this.selectedRowIndex;
                 }
@@ -3126,10 +3141,7 @@ class IpInspectInspectController extends IpInspectController {
                     if (this.isInPollingMode || this.isInAutoAcceptMode
                         || this.currentCritCodeMachineDataRetrievalMethod == 'S') {
                         if (this.customDataMachineFunctioning) {
-                            this.customDataCalcGridData[index].measure = data.value;
-                            getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
-                                this.evaluateFormula();
-                            });
+                            this.machineVariableActual = data.value;
                         } else {
                             this.ipInspectInspectionGridData[index].measure = data.value;
                         }
@@ -3260,6 +3272,10 @@ class IpInspectInspectController extends IpInspectController {
         if (this.selectedCriteria) {
             openSkillLevelOverride(this, 'IP_RESULT', 'IP', this.selectedCriteria.pk);
         }
+    }
+
+    machineModalClickCancel() {
+        this.isInPollingMode = false;
     }
 }
 

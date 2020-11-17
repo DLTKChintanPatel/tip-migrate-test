@@ -1,4 +1,4 @@
-// LINT_TAG 70C79E808B63A91E96F955F1B17C01CEB5605E98ED328976363B9E390199E6D2
+// LINT_TAG 7F8EC66AD284666F9614C961876D8682DE3C30EACE3B18EA45223501A1777A0D
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -86,8 +86,10 @@ class ChTypeRelCauseCodeController extends ChTypeController {
             "dataSource": 'vm.results'
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelation;

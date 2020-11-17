@@ -1,4 +1,4 @@
-// LINT_TAG F3DCA54B9ACDBA844606BE63C2F1E1A772B3E0BE134935045241F09F56C83614
+// LINT_TAG 8113EA1DD803EE5E07BEE0A1BAA3627930C424E371D90BD071B78A42DC92C099
 'use strict';
 import $log from 'hlog';
 
@@ -722,6 +722,12 @@ class ShopFloorExecutionService {
                     let cellvalue = ( data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true ) ? true : false;
                     return cellvalue;
                 }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llSupplyType',
+                "caption":      lang.LL_SUPPLY_TYPE,
+                "allowEditing": false
             }
         ];
         return columns;

@@ -1,5 +1,5 @@
 
-// LINT_TAG 2D757BFC01BE06F25BE0DB41CBEDCC417FBA30331289F545468A4F151D273902
+// LINT_TAG 2DA299903105E61A6D150136646543399A9566F228D9BF75052F2595DD0A93FB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -374,6 +374,10 @@ class DataService {
             $log.error('Server Request Error: ', response);
             $log.info('response: ', response.statusText);
             if (response.status == 401 || response.statusText == 'Unauthorized') {
+                if (!this.vari || !this.vari[0]) {
+                    this.vari = [];
+                    this.vari.push({ LOGIN_EXPIRED_RELOGIN: "Invalid login id or Password or Access" });
+                }
                 $('#loggedoutMessage').modal('show'); //Modal will redirect user to home.html
             }
             this.updateReponses(hideLoadPanel);
@@ -7208,8 +7212,8 @@ class DataService {
         return this.doPut('caGeneral/saveCaEscalationData', params);
     }
 
-    getCaTaskPlanTemplateNameData(params) {
-        return this.doPut('caGeneral/getCaTaskPlanTemplateNameData', params);
+    getCaTaskPlanTemplateNameData(params, hideLoadPanel) {
+        return this.doPut('caGeneral/getCaTaskPlanTemplateNameData', params, hideLoadPanel);
     }
 
     getCaTemplateNameList(params) {
