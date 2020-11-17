@@ -1,4 +1,4 @@
-// LINT_TAG 4B3E7F8003C5C66295D5BBB23CCC101A9C926C1F0C51584A90711FEC1939A368
+// LINT_TAG 474A91E6C40651D8E94E05B91E91705D26F92A43AB5DE63D7FB78E625CD3CCA2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -33,36 +33,35 @@ class NcProcessReportTypeController extends ComponentController {
         });
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record, headerMemo, headerEdited, introductionMemo, introductionEdited, closingMemo, closingEdited, footerMemo, footerEdited){
-
+    saveData(record, headerMemo, headerEdited, introductionMemo, introductionEdited, closingMemo, closingEdited, footerMemo, footerEdited) {
         let params = {
-            isNew: this.domain.newRecord,
-            delete: false,
-            processRecord: record,
-            headerMemo: headerMemo,
-            headerEdited: headerEdited,
-            introductionMemo: introductionMemo,
-            introductionEdited: introductionEdited,
-            closingMemo: closingMemo,
-            closingEdited: closingEdited,
-            footerMemo: footerMemo,
-            footerEdited: footerEdited,
-            businessUnit: this.userData.businessUnit,
-        }
+            "isNew":              this.domain.newRecord,
+            "delete":             false,
+            "processRecord":      record,
+            "headerMemo":         headerMemo,
+            "headerEdited":       headerEdited,
+            "introductionMemo":   introductionMemo,
+            "introductionEdited": introductionEdited,
+            "closingMemo":        closingMemo,
+            "closingEdited":      closingEdited,
+            "footerMemo":         footerMemo,
+            "footerEdited":       footerEdited,
+            "businessUnit":       this.userData.businessUnit,
+        };
 
         this.dataService.saveUpdateNcProcessReportType( params )
             .then( data => {
                 $log.info( 'saveUpdateNcProcessReportType: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_NC_PROCESS_REPORT_TYPE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_NC_PROCESS_REPORT_TYPE);
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_NC_PROCESS_REPORT_TYPE);
                         angular.element('#warningMess').modal('show');
-                    }else{
-                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    } else {
+                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
@@ -77,54 +76,52 @@ class NcProcessReportTypeController extends ComponentController {
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
-        
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#ncTypeWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            delete: true,
-            processRecord: this.domain.currentSelectedRecord,
-            headerMemo: "",
-            headerEdited: false,
-            introductionMemo: "",
-            introductionEdited: false,
-            closingMemo: "",
-            closingEdited: false,
-            footerMemo: "",
-            footerEdited: false,
-            businessUnit: this.userData.businessUnit,
-        }
+            "isNew":              false,
+            "delete":             true,
+            "processRecord":      this.domain.currentSelectedRecord,
+            "headerMemo":         "",
+            "headerEdited":       false,
+            "introductionMemo":   "",
+            "introductionEdited": false,
+            "closingMemo":        "",
+            "closingEdited":      false,
+            "footerMemo":         "",
+            "footerEdited":       false,
+            "businessUnit":       this.userData.businessUnit,
+        };
 
         this.dataService.saveUpdateNcProcessReportType( params )
             .then( data => {
                 $log.info( 'saveUpdateNcProcessReportType: ', data );
                 if ( data.data.message ) {
-                    if(data.data.message == "NC_REPORT_USED_IN_TYPE"){
+                    if (data.data.message == "NC_REPORT_USED_IN_TYPE") {
                         this.warningMessage = this.vari[0].NC_REPORT_USED_IN_TYPE.replace("%1%", data.data.typeList);
                         angular.element('#warningMess').modal('show');
-                    }else{
+                    } else {
                         this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                     }
@@ -132,22 +129,21 @@ class NcProcessReportTypeController extends ComponentController {
             } );
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('RECORD_CHANGED');
-            }else{
+            } else {
                 this.domain.saveCancel();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('RECORD_CHANGED');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.domain.currentSelectedRecord = this.getNewNcProcessReportType();
         this.navToGeneralTab();
@@ -156,50 +152,51 @@ class NcProcessReportTypeController extends ComponentController {
 
     getNewNcProcessReportType() {
         return {
-            businessUnit: this.userData.businessUnit,
-            addPageHeader: "F",
-            addPageFooter: "F",
-            allowReportNew: "T",
-            allowReportSpr: "T",
-            allowReportWpd: "T",
-            allowReportWca: "T",
-            allowReportWd: "T",
-            allowReportWa: "T",
-            allowReportWcl: "T",
-            allowReportCls: "T",
-            allowReportVd: "T",
-            defaultPopupCheckbox: "F",
-            excludeProcessingDates: "F",
-            groupReportBy: "S",
-            ncRptIntExt: "I",
-            ncEnableSupEmailDest: "F",
-            printTaskPlanEnd: "F",
-            reportIdType: "F",
-            showActionHist: "F",
-            showApprovals: "F",
-            showAttention: "F",
-            showAuthor: "F",
-            showAuthTile: "F",
-            showBlankWcl: "F",
-            showBlankWa: "F",
-            showBlankWd: "F",
-            showBlankWca: "F",
-            showCloseMtsn: "F",
-            showCauseCa: "F",
-            showClosure: "F",
-            showCreatePre: "F",
-            showDisposition: "F",
-            showIdentification: "F",
-            showIntroMtsn: "F",
-            showInvestigationText: "F",
-            showPartCost: "F",
-            showReportTitle: "F",
-            suppressSubassy: "F",
-            pageHeaderMtsn: 0,
-            pageFooterMtsn: 0,
-            introMtsn: 0,
-            closeMtsn: 0,
-        }
+            "businessUnit":           this.userData.businessUnit,
+            "addPageHeader":          "F",
+            "addPageFooter":          "F",
+            "allowReportNew":         "T",
+            "allowReportSpr":         "T",
+            "allowReportWpd":         "T",
+            "allowReportWca":         "T",
+            "allowReportWd":          "T",
+            "allowReportWa":          "T",
+            "allowReportWcl":         "T",
+            "allowReportCls":         "T",
+            "allowReportVd":          "T",
+            "defaultPopupCheckbox":   "F",
+            "excludeProcessingDates": "F",
+            "groupReportBy":          "S",
+            "ncRptIntExt":            "I",
+            "ncEnableSupEmailDest":   "F",
+            "printTaskPlanEnd":       "F",
+            "reportIdType":           "F",
+            "showActionHist":         "F",
+            "showApprovals":          "F",
+            "showAttention":          "F",
+            "showAuthor":             "F",
+            "showAuthTile":           "F",
+            "showBlankWcl":           "F",
+            "showBlankWa":            "F",
+            "showBlankWd":            "F",
+            "showBlankWca":           "F",
+            "showCloseMtsn":          "F",
+            "showCauseCa":            "F",
+            "showClosure":            "F",
+            "showCreatePre":          "F",
+            "showDisposition":        "F",
+            "showIdentification":     "F",
+            "showIntroMtsn":          "F",
+            "showInvestigationText":  "F",
+            "showPartCost":           "F",
+            "showReportTitle":        "F",
+            "suppressSubassy":        "F",
+            "pageHeaderMtsn":         0,
+            "pageFooterMtsn":         0,
+            "introMtsn":              0,
+            "closeMtsn":              0,
+            "dfltCustomerReportable": "F"
+        };
     }
 
     prevRecord() {
@@ -243,19 +240,19 @@ class NcProcessReportTypeController extends ComponentController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.ncprocessreporttype.ncprocessreporttypelist');
     }
 
-    navToGeneralTab(){
+    navToGeneralTab() {
         this.$state.go('app.ncprocessreporttype.ncprocessreporttypegeneral');
     }
 
-    navToBodyTab(){
+    navToBodyTab() {
         this.$state.go('app.ncprocessreporttype.ncprocessreporttypebody');
     }
 
-    navToIntroductionTab(){
+    navToIntroductionTab() {
         this.$state.go('app.ncprocessreporttype.ncprocessreporttypeinstruction');
     }
 
@@ -267,7 +264,7 @@ class NcProcessReportTypeController extends ComponentController {
             'ncProcessReportTypeGeneral',
             'ncProcessReportTypeBody'
         ];
-        if(caProcessReportTabList.indexOf(this.name) != -1) {
+        if (caProcessReportTabList.indexOf(this.name) != -1) {
             let allowedState = [
                 'app.ncprocessreporttype.ncprocessreporttypeintroduction',
                 'app.ncprocessreporttype.ncprocessreporttypegeneral',
@@ -282,7 +279,7 @@ class NcProcessReportTypeController extends ComponentController {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
@@ -293,9 +290,9 @@ class NcProcessReportTypeController extends ComponentController {
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }
-
 }
 export default NcProcessReportTypeController;

@@ -884,10 +884,22 @@ class ncDispositionController extends NonconformanceController {
                 "displayLabelID":    "TASK_PLAN_REQUIRED",
                 "isVisible":         true,
                 "isReadOnly":        false,
-                "width":             'col-xs-12 col-sm-12 col-md-12',
+                "width":             'col-xs-12 col-sm-6 col-md-6',
                 "dataSourceName":    "ncLineItem",
                 "ngChangeEventName": "enableDisableTaskPlanButton",
                 "bindValue":         "detailTaskPlanReq",
+                "helpdoc_key":       "DETAIL_TASK_PLANNING_REQUIRED_FOR_THIS_LINE_ITEM"
+            },
+            {
+                "id":                "customerReportable",
+                "elementType":       "checkbox",
+                "displayLabelID":    "CUSTOMER_REPORTABLE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "width":             'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName":    "ncLineItem",
+                "ngChangeEventName": "dataModified",
+                "bindValue":         "customerReportable",
                 "helpdoc_key":       "DETAIL_TASK_PLANNING_REQUIRED_FOR_THIS_LINE_ITEM"
             }
 
@@ -1159,7 +1171,7 @@ class ncDispositionController extends NonconformanceController {
             this.setElementState("dispPn", this.ncType.lockDispPnFld, this.ncType.dispPnValidate, "F");
             this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
-
+            this.setElementState("customerReportable", "F", "O", "F", this.ncType.editReportableOnDispTab);
             if ( this.ncRecord ) {
                 this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
                 if (!this.isMultiWorkWithZeroSplit) {
@@ -3018,7 +3030,8 @@ class ncDispositionController extends NonconformanceController {
                 "subtierSupplier":            subtierSupplier,
                 "letterAndLine":              this.selectedLetter + lineNum.toString(),
                 "dispDescription":            '',
-                "ncInvestigation":            ''
+                "ncInvestigation":            '',
+                "customerReportable":         'T'
             };
 
         this.getAllocatedBasedOnLetter().then(() => {
