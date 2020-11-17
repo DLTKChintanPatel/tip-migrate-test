@@ -1,4 +1,4 @@
-// LINT_TAG CE64915E5943D36D6FF1205B31F2DEF90DC4321C5F18C434B3E5B4E4B46A1814
+// LINT_TAG C7EE303CD560BEF8ECA9C3D6E20BD734DA9FE79A9E07FAF7245A5BA3C3D9C3EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
     private String systemRevision;
     private String ulReceiverNumber;
     private String ulPartPlanner;
+    private String inventoryItemNumber;
     
     //upper and lower
     private BigDecimal ulRev;
@@ -1029,7 +1030,15 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
     public void setExternallyManaged(String externallyManaged) {
         this.externallyManaged = externallyManaged;
     }
-    
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
+
     public void setIndenturedData(){
         
         if(!StringHelper.isNullorEmpty(this.ulPartNumber)){

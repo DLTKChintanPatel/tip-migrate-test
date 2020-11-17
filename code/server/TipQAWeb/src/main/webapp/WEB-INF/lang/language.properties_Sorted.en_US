@@ -9336,6 +9336,3 @@ YES_NO_VARIABLE_EMPTY=You have not entered the %1%. Do you wish to continue?
 INSPECTION_QTY=Inspection Qty
 MANUFACTURING=Manufacturing
 NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_CONTINUE=No Changes have been applied. Do you wish to continue?
-UPPER_LEVEL_INVENTORY_ITEM_NUMBER=Upper Level Inventory Item Number
-PLEASE_ENTER_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING=Please enter Inventory Item Number before continuing
-PLEASE_ENTER_VALID_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING=Please enter a valid Inventory Item Number before continuing
