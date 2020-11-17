@@ -10050,5 +10050,7 @@ ENTER_SERIAL_NUMBER_PATTERN = Please enter a valid SN Pattern Format before cont
 CANNOT_PERFORM_CALIBRATION_FOR_PREVENT_STATUS = This Calibration cannot be performed as the current Asset Status (%1%) prevents Calibration.
 CANNOT_PERFORM_CALIBRATION_NOT_IN_STATUS = Calibrations can only be performed on Assets with an 'In' Asset Status (IC, IE, IS).
 THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ_WITHOUT_CONT = The Required Quantity for this item is %1%, and you are transacting an overconsumption total of %2%.
+SUPPLY_TYPE = Supply Type
+LL_SUPPLY_TYPE = LL Supply Type
 DEFAULT_CUSTOMER_REPORTABLE_ONLY = Default Customer Reportable Only
 SLD_WD_CUSTOMER_REPORTABLE=WD - Customer Reportable

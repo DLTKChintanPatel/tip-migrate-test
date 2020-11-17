@@ -1,12 +1,10 @@
-// LINT_TAG 5E0D4E283382ABE99E5FF984B36CE9CDBFCE11891CD2CEC9E58D33F294FAA9C1
+// LINT_TAG 50BB59A959DBBA3BDF47BD07194A05296947868FEAE0568B8BFFAA1FAAF6F8B4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
@@ -32,6 +30,7 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     private boolean validateSerialNumber;
     private boolean validatePartNumber;
     private Integer id;
+    private String llSupplyType;
 
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
@@ -227,7 +226,15 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     public void setValidatePartNumber(boolean validatePartNumber) {
         this.validatePartNumber = validatePartNumber;
     }
-    
+
+    public String getLlSupplyType() {
+        return llSupplyType;
+    }
+
+    public void setLlSupplyType(String llSupplyType) {
+        this.llSupplyType = llSupplyType;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

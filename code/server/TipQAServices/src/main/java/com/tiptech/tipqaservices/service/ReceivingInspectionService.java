@@ -1,4 +1,4 @@
-// LINT_TAG 98AF21CB99C8FD72855D17AD013CF97879E434A742F65A8A0A5CF29490A44676
+// LINT_TAG 61BA4BC71DA1987E7E03C77740CF428E34694C230DC33F9A2BBD1AD4ADBAFD61
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5910,10 +5910,15 @@ public class ReceivingInspectionService {
         buList.add(req.getBusinessUnit());
         List<RiTransactDTO> riTransactDTOList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), buList);
         List<RiTransact> riTransactList = new ArrayList<>();
+        Boolean hasInventroyInTransactionList = false;
         for(RiTransactDTO riTransactDTO : riTransactDTOList) {
             RiTransact riTransact = new RiTransact();
             copyProperties(riTransactDTO, riTransact);
             riTransactList.add(riTransact);
+
+            if(!isNullorEmpty(riTransact.getInventoryItemNumber())){
+                hasInventroyInTransactionList =  true;
+            }
         }
 
         if("S".equals(riRecord.getInspStatus())
@@ -5949,7 +5954,7 @@ public class ReceivingInspectionService {
             cnt = riToolUsageDAO.deleteHardRiResultToolUsageHist(session, riRecord.getRisn(), riRecord.getBusinessUnit());
             logger.debug(cnt + " records hard deleted from RiResultToolUsageHist");
             // check/delete riTransact, TRACE_FROM_HOST
-            if(StringUtils.isEmpty(riRecord.getTraceFromHost())) {
+            if(StringUtils.isEmpty(riRecord.getTraceFromHost()) && !hasInventroyInTransactionList) {
                 // delete transact records.
                 cnt = riTransactDAO.deleteRiRecordTransacts(session, riRecord.getReceiverNum(), riRecord.getBusinessUnit());
                 logger.debug(cnt + " records hard deleted from RiTransact");

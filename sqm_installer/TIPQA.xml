@@ -274,7 +274,7 @@
                     <platforms>windows-x64</platforms>
                     <distributionFileList>
                         <distributionFile>
-                            <origin>sm_installation_root/apache-tomcat-9.0.34-windows-x64.zip</origin>
+                            <origin>sm_installation_root/apache-tomcat-9.0.39-windows-x64.zip</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/TipQAWeb.war</origin>
@@ -397,7 +397,7 @@
     <initializationActionList>
         <setInstallerVariable>
             <name>default_tomcat_directory</name>
-            <value>apache-tomcat-9.0.34</value>
+            <value>apache-tomcat-9.0.39</value>
         </setInstallerVariable>
     </initializationActionList>
     <preInstallationActionList>
@@ -602,7 +602,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <addToUninstaller>0</addToUninstaller>
             <destinationDirectory>${installdir}</destinationDirectory>
             <explanation>Unzipping Tomcat</explanation>
-            <zipFile>${installdir}\apache-tomcat-9.0.34-windows-x64.zip</zipFile>
+            <zipFile>${installdir}\apache-tomcat-9.0.39-windows-x64.zip</zipFile>
             <ruleList>
                 <compareValues>
                     <logic>equals</logic>
@@ -1974,7 +1974,7 @@ saml.keystore.alias.password = ${aliasPassword}
             </ruleList>
         </addTextToFile>
         <deleteFile>
-            <path>${installdir}\apache-tomcat-9.0.34-windows-x64.zip</path>
+            <path>${installdir}\apache-tomcat-9.0.39-windows-x64.zip</path>
             <ruleList>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
@@ -2128,7 +2128,8 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <substitutionList>
                 <substitution>
                     <pattern>port="8080" protocol="HTTP/1.1"</pattern>
-                    <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="${keystoreType}" keystorePass="${keyStorePassword}"</value>
+                    <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="${keystoreType}" keystorePass="${keyStorePassword}" 
+					sslEnabledProtocols="TLSv1.2" ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256"</value>
                 </substitution>
                 <substitution>
                     <pattern>connectionTimeout="20000"</pattern>
@@ -2167,20 +2168,53 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             </ruleList>
             <substitutionList>
                 <substitution>
-                    <pattern>&lt;/web-app&gt;</pattern>
-                    <value>
-
-&lt;security-constraint&gt;
-&lt;web-resource-collection&gt;
-&lt;web-resource-name&gt;Entire Application&lt;/web-resource-name&gt;
-&lt;url-pattern&gt;/*&lt;/url-pattern&gt;
-&lt;/web-resource-collection&gt;
-&lt;user-data-constraint&gt;
-&lt;transport-guarantee&gt;CONFIDENTIAL&lt;/transport-guarantee&gt;
-&lt;/user-data-constraint&gt;
-&lt;/security-constraint&gt;
-&lt;/web-app&gt;
-</value>
+                    <pattern>&lt;!--
+    &lt;filter&gt;
+        &lt;filter-name&gt;httpHeaderSecurity&lt;/filter-name&gt;
+        &lt;filter-class&gt;org.apache.catalina.filters.HttpHeaderSecurityFilter&lt;/filter-class&gt;
+        &lt;async-supported&gt;true&lt;/async-supported&gt;
+    &lt;/filter&gt;
+--></pattern>
+                    <value>&lt;filter&gt;
+&lt;filter-name&gt;httpHeaderSecurity&lt;/filter-name&gt;
+&lt;filter-class&gt;org.apache.catalina.filters.HttpHeaderSecurityFilter&lt;/filter-class&gt;
+&lt;init-param&gt;
+&lt;param-name&gt;hstsEnabled&lt;/param-name&gt;
+&lt;param-value&gt;true&lt;/param-value&gt;
+&lt;/init-param&gt;
+&lt;init-param&gt;
+&lt;param-name&gt;hstsMaxAgeSeconds&lt;/param-name&gt;
+&lt;param-value&gt;31536000&lt;/param-value&gt;
+&lt;/init-param&gt;
+&lt;init-param&gt;
+&lt;param-name&gt;hstsIncludeSubDomains&lt;/param-name&gt;
+&lt;param-value&gt;true&lt;/param-value&gt;
+&lt;/init-param&gt;
+&lt;init-param&gt;
+&lt;param-name&gt;hstsPreload&lt;/param-name&gt;
+&lt;param-value&gt;true&lt;/param-value&gt;
+&lt;/init-param&gt;
+&lt;async-supported&gt;true&lt;/async-supported&gt;
+&lt;/filter&gt;</value>
+                    <ruleList>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                    </ruleList>
+                </substitution>
+				<substitution>
+                    <pattern>&lt;!--
+    &lt;filter-mapping&gt;
+        &lt;filter-name&gt;httpHeaderSecurity&lt;/filter-name&gt;
+        &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+        &lt;dispatcher&gt;REQUEST&lt;/dispatcher&gt;
+    &lt;/filter-mapping&gt;
+--&gt;</pattern>
+                    <value>&lt;filter-mapping&gt;
+        &lt;filter-name&gt;httpHeaderSecurity&lt;/filter-name&gt;
+        &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+        &lt;dispatcher&gt;REQUEST&lt;/dispatcher&gt;
+    &lt;/filter-mapping&gt;</value>
                     <ruleList>
                         <isFalse>
                             <value>${onlyReplaceWarfile}</value>
@@ -2195,7 +2229,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <type>regexp</type>
             <onErrorActionList>
                 <showInfo>
-                    <text>Error setting up non secure port listner on Tomcat.</text>
+                    <text>Error setting up non secure port listener on Tomcat.</text>
                 </showInfo>
             </onErrorActionList>
             <ruleList>
@@ -2222,7 +2256,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
 &lt;Connector port="80" maxHttpHeaderSize="8192"
                maxThreads="150" minSpareThreads="25" maxSpareThreads="75"
                enableLookups="false" redirectPort="${sslPort}" acceptCount="100"
-               connectionTimeout="20000" disableUploadTimeout="true" /&gt;
+               connectionTimeout="20000" disableUploadTimeout="true" server = " " allowTrace="false" xpoweredby="false" /&gt;
 </value>
                     <ruleList>
                         <isFalse>

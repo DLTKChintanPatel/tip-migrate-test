@@ -1,4 +1,4 @@
-// LINT_TAG 6C99D350C99457C276CED22C876AD6EB8F830EE3720E2FDA38FBFAECA7EA5479
+// LINT_TAG DB49993E4B6136F7493917B9CC12F48ACC7AC4165DD4EC9CF6FF78F2C0731E07
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -98,6 +98,8 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private Long stepOrder;
     private Long stepOrderSub;
     private BigDecimal issuedQuantity;
+    private String llSupplyType;
+
     // from sn_trans_curr
 //    private String operationCode;
 //    private Long stepOrder;
@@ -232,6 +234,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.suppressMatAllocToHost = (String) queryResult[88];
         this.cureStepOrder = queryResult[89] != null ? ((Number) queryResult[89]).longValue() : null;
         this.cureSubStepOrder = queryResult[90] != null ? ((Number) queryResult[90]).longValue() : null;
+        this.llSupplyType = queryResult[91] != null ? queryResult[91].toString() : null;
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
@@ -1019,5 +1022,13 @@ public class LowerLevelResponseDTO extends BaseDTO {
 
     public void setCureSubStepOrder(Long cureSubStepOrder) {
         this.cureSubStepOrder = cureSubStepOrder;
+    }
+
+    public String getLlSupplyType() {
+        return llSupplyType;
+    }
+
+    public void setLlSupplyType(String llSupplyType) {
+        this.llSupplyType = llSupplyType;
     }
 }

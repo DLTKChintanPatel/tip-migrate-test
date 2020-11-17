@@ -1,4 +1,4 @@
-// LINT_TAG 2595E06DEA63C032440BDD70E9EE5AE2923DD530D9D5F9F8F8FC9B9E8BE9906
+// LINT_TAG 42302C4B8957FC43BA64105D4666A345ABC06784AEF32E0A5F4CE7FA92F3C0D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2250,7 +2250,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 subgroupDTO.setAvgDaysDelay((BigDecimal)result[5]);
                 String groupValue = (String)result[0];
                 if(!"beforeStat".equals(request.getGroupBy())) {
-                     groupValue = result[6] != null ? result[6].toString() : null;
+                     groupValue = result[6] != null ? (result[6].toString().isEmpty() ? null : result[6].toString()) : null;
                 }
                 String groupDesc = null;
                 if(showGroupInfo) {
@@ -3832,8 +3832,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             int index = 0;
             dto.setCanumber((String)item[index++]);
             dto.setCaStatus((String)item[index++]);
-            dto.setCaPn((String)item[index++]);
-            dto.setCaSupplier((String)item[index++]);
+            dto.setCaPn(getTrimmedOrNullHandledString((String)item[index++]));
+            dto.setCaSupplier(getTrimmedOrNullHandledString((String)item[index++]));
             dto.setCaSummary((String)item[index++]);
             dto.setCaQtyNc((BigDecimal)item[index++]);
             dto.setDateModified((Date)item[index++]);
@@ -3841,6 +3841,13 @@ public class CorrectiveActionDAO extends BaseDAO {
             response.add(dto);
         }
         return  response;
+    }
+
+    String getTrimmedOrNullHandledString( String partOrSuuplierNumber ) {
+        if(partOrSuuplierNumber == null) {
+            return "";
+        }
+        return partOrSuuplierNumber.trim();
     }
     
     public List<Correct> getCorrectiveActionList(List<Long> caSnList, List<String> businessUnitList){

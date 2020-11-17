@@ -1,4 +1,4 @@
-// LINT_TAG 9570E72562EEBECB78E7232D203667ECFEB2F73CC34EA6E23237B530590CADC0
+// LINT_TAG 88E5FBF166A82E160AB2F55D95A17E1D41D4C8604A013BE19BD8F93C5D4B0DC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1207,6 +1207,7 @@ public class InterfaceToTipQaDataService {
                 snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                         stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                         "N/A", hostItemId, stgBomlower.getLlPartRev());
+                snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
                 snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
                 String nullRefDegKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null, true);
                 if(processedLowerBomRecordMap.containsKey(nullRefDegKey) && processedLowerBomRecordMap.get(nullRefDegKey)) {
@@ -7325,28 +7326,28 @@ public class InterfaceToTipQaDataService {
                         logs);
                 GSnTransactions gSnTransactions = gSnTransactionsDAO.getGSnTransactionFromStg(snTransactions);
                 Boolean newRecord = !(gSnTransactions.getgSnTransactionsPk() > 0L);
-                if ("A".equals(gSnTransactions.getrStatus())) {
-                    if ("D".equals(snTransactions.getTransType()) && !newRecord) {
-                        gSnTransactions.setrStatus("I");  //Inactivate the commodity in main table
-                    }
-                    gSnTransactions.setHostLastImportDate(snTransactions.getHostLastImportDate());
-                    gSnTransactions.setHostMrpType(snTransactions.getHostMrpType());
-                    gSnTransactions.setHostOrganization(snTransactions.getHostOrganization());
-                    String[] propertiesToSkip = {"rStatus"};
-                    applyOverwriteSettings(logId, agentInfo, snTransactions, gSnTransactions, newRecord,
-                            new HashMap<>(), propertiesToSkip); // rstatus
-                    Boolean saveResult = false;
-                    try {
-                        saveResult = gSnTransactionsDAO.saveGSnTransaction(gSnTransactions, newRecord);
-                    } catch (Exception ex) {
-                        saveResult = false;
-                        errorMessage = ex.getMessage();
-                        logger.error(ex);
-                    }
-                    snTransactions.setrStatus(saveResult ? "C" : "E");
-                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, snTransactions);
-                    stgSnTransactionsDAO.saveSnTransaction(snTransactions, false, logId, agentInfo, logs);
+
+                if ("D".equals(snTransactions.getTransType()) && !newRecord) {
+                    gSnTransactions.setrStatus("I");  //Inactivate the commodity in main table
                 }
+                gSnTransactions.setHostLastImportDate(snTransactions.getHostLastImportDate());
+                gSnTransactions.setHostMrpType(snTransactions.getHostMrpType());
+                gSnTransactions.setHostOrganization(snTransactions.getHostOrganization());
+                String[] propertiesToSkip = {"rStatus"};
+                applyOverwriteSettings(logId, agentInfo, snTransactions, gSnTransactions, newRecord,
+                        new HashMap<>(), propertiesToSkip); // rstatus
+                Boolean saveResult = false;
+                try {
+                    saveResult = gSnTransactionsDAO.saveGSnTransaction(gSnTransactions, newRecord);
+                } catch (Exception ex) {
+                    saveResult = false;
+                    errorMessage = ex.getMessage();
+                    logger.error(ex);
+                }
+                snTransactions.setrStatus(saveResult ? "C" : "E");
+                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, snTransactions);
+                stgSnTransactionsDAO.saveSnTransaction(snTransactions, false, logId, agentInfo, logs);
+
             }
             response = true;
         } catch (Exception e) {
@@ -7386,28 +7387,28 @@ public class InterfaceToTipQaDataService {
                         logs);
                 GLotTransactions gLotTransactions = gLotTransactionsDAO.getGLotTransactionFromStg(lotTransactions);
                 Boolean newRecord = !(gLotTransactions.getgLotTransactionsPk() > 0L);
-                if ("A".equals(gLotTransactions.getrStatus())) {
-                    if ("D".equals(lotTransactions.getTransType()) && !newRecord) {
-                        gLotTransactions.setrStatus("I");  //Inactivate the commodity in main table
-                    }
-                    gLotTransactions.setHostLastImportDate(lotTransactions.getHostLastImportDate());
-                    gLotTransactions.setHostMrpType(lotTransactions.getHostMrpType());
-                    gLotTransactions.setHostOrganization(lotTransactions.getHostOrganization());
-                    String[] propertiesToSkip = {"rStatus"};
-                    applyOverwriteSettings(logId, agentInfo, lotTransactions, gLotTransactions, newRecord,
-                            new HashMap<>(), propertiesToSkip);
-                    Boolean saveResult = false;
-                    try {
-                        saveResult = gLotTransactionsDAO.saveGLotTransaction(gLotTransactions, newRecord);
-                    } catch (Exception ex) {
-                        saveResult = false;
-                        errorMessage = ex.getMessage();
-                        logger.error(ex);
-                    }
-                    lotTransactions.setrStatus(saveResult ? "C" : "E");
-                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, lotTransactions);
-                    stgLotTransactionsDAO.saveLotTransaction(lotTransactions, false, logId, agentInfo, logs);
+
+                if ("D".equals(lotTransactions.getTransType()) && !newRecord) {
+                    gLotTransactions.setrStatus("I");  //Inactivate the commodity in main table
                 }
+                gLotTransactions.setHostLastImportDate(lotTransactions.getHostLastImportDate());
+                gLotTransactions.setHostMrpType(lotTransactions.getHostMrpType());
+                gLotTransactions.setHostOrganization(lotTransactions.getHostOrganization());
+                String[] propertiesToSkip = {"rStatus"};
+                applyOverwriteSettings(logId, agentInfo, lotTransactions, gLotTransactions, newRecord,
+                        new HashMap<>(), propertiesToSkip);
+                Boolean saveResult = false;
+                try {
+                    saveResult = gLotTransactionsDAO.saveGLotTransaction(gLotTransactions, newRecord);
+                } catch (Exception ex) {
+                    saveResult = false;
+                    errorMessage = ex.getMessage();
+                    logger.error(ex);
+                }
+                lotTransactions.setrStatus(saveResult ? "C" : "E");
+                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, lotTransactions);
+                stgLotTransactionsDAO.saveLotTransaction(lotTransactions, false, logId, agentInfo, logs);
+                
             }
             response = true;
         } catch (Exception e) {
@@ -8294,7 +8295,7 @@ stgSpecificCriteria.getSiteCode() : null,
                 }
 
                 TraceableConfigurationUpdateLowerLevelRequestDTO reqLowerLevel = createSnLowerLevelCreateDTO(
-                        stgSnConfig, snUpperLevel, oldUlRev);
+                        stgSnConfig, snUpperLevel, oldUlRev, logId, agentInfo);
                 TraceableConfigurationUpdateLowerLevelResponseDTO respLowerLevel =
                  traceableConfigListService.updateLowerLevel(
                         reqLowerLevel);
@@ -8435,7 +8436,9 @@ stgSpecificCriteria.getSiteCode() : null,
 
     TraceableConfigurationUpdateLowerLevelRequestDTO createSnLowerLevelCreateDTO(StgSnConfig stgSnConfig,
                                                                                  SnUpperLevel snUpperLevel,
-                                                                                 BigDecimal oldUlRev) {
+                                                                                 BigDecimal oldUlRev,
+                                                                                 long logId,
+                                                                                 AgentInfoDTO agentInfo) throws IOException, SQLException {
         TraceableConfigurationUpdateLowerLevelRequestDTO reqLowerLevel =
          new TraceableConfigurationUpdateLowerLevelRequestDTO();
         reqLowerLevel.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
@@ -8453,7 +8456,7 @@ stgSpecificCriteria.getSiteCode() : null,
 
             if (checkIfSameLowerLevel(addLowlevel, stgSnConfig)) {
                 sameLowerFound = true;
-                copyProperties(stgSnConfig, addLowlevel);
+                applyOverwriteSettings(logId, agentInfo, stgSnConfig, addLowlevel, false, new HashMap<>(), new String[] {});
                 addLowlevel.setIsInserted(false);
                 addLowlevel.setIsModified(true);
                 addLowlevel.setIsDeleted(false);
@@ -8471,7 +8474,7 @@ stgSpecificCriteria.getSiteCode() : null,
 
         if (!sameLowerFound) {
             LowerConfigurationDTO newSnLowerLevel = new LowerConfigurationDTO();
-            copyProperties(stgSnConfig, newSnLowerLevel);
+            applyOverwriteSettings(logId, agentInfo, stgSnConfig, newSnLowerLevel, true, new HashMap<>(), new String[] {});
             newSnLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
             newSnLowerLevel.setIsInserted(true);
             newSnLowerLevel.setIsModified(false);

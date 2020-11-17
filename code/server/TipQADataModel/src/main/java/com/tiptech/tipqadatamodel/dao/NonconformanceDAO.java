@@ -1,4 +1,4 @@
-// LINT_TAG CE0C261A82A7BA4ECC11B7B91459B06BDD2C06086F5691B44F47F2BB3BAF2D19
+// LINT_TAG 1E949DE3DF7EF5A8601BB786BA029A8EA16E2E226D2FE86C54622B58E187FEC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5623,136 +5623,66 @@ public class NonconformanceDAO extends BaseDAO {
         List<NcTraceableHistObj> response = new ArrayList<>();
         SQLQuery query = null;
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT NC_SERIAL_MASTER.SN, \n"
-                + " NC_SERIAL_MASTER.LOT_CODE, \n"
-                + " NC_SERIAL_MASTER.DATE_CODE, \n"
-                + " NC_SERIAL_MASTER.HEAT_CODE, \n"
-                //+ " NC_SERIAL_MASTER.TRACE_CODE, \n"
-                + " NONCONFORM.NCSN, \n"
-                + " NONCONFORM.NONCONFORM_PK, \n"
-                + " (SELECT PART_DESC \n"
-                + " FROM G_ITEM_MASTER \n"
-                + " WHERE     NONCONFORM.NC_PN = G_ITEM_MASTER.PART_NUMBER \n"
-                + " AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))) \n"
-                + " AS PART_DESC, \n"
-                + " (SELECT COUNTRY_CODE \n"
-                + " FROM G_ITEM_MASTER \n"
-                + " WHERE     NONCONFORM.NC_PN = G_ITEM_MASTER.PART_NUMBER \n"
-                + " AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))) \n"
-                + " AS COUNTRY_CODE, \n"
-                + " (SELECT PROPRIETARY \n"
-                + " FROM G_ITEM_MASTER \n"
-                + " WHERE     NONCONFORM.NC_PN = G_ITEM_MASTER.PART_NUMBER \n"
-                + " AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))) \n"
-                + " AS PROPRIETARY, \n"
-                + " (SELECT PART_STD_COST \n"
-                + " FROM G_ITEM_MASTER \n"
-                + " WHERE     NONCONFORM.NC_PN = G_ITEM_MASTER.PART_NUMBER \n"
-                + " AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))) \n"
-                + " AS PART_STD_COST, \n"
-                + " (SELECT PURCH_PRICE \n"
-                + " FROM RI_RECORD \n"
-                + " WHERE     NONCONFORM.NC_REC_NUM = RI_RECORD.RECEIVER_NUM \n"
-                + " AND (NONCONFORM.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT)) \n"
-                + "  AS PURCH_PRICE, \n"
-                + " (SELECT WDS_PROJECT \n"
-                + " FROM RI_RECORD \n"
-                + " WHERE     NONCONFORM.NC_REC_NUM = RI_RECORD.RECEIVER_NUM \n"
-                + " AND (NONCONFORM.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT)) \n"
-                + " AS WDS_PROJECT, \n"
-                + " (SELECT V_NAME \n"
-                + " FROM G_VENDOR \n"
-                + " WHERE     NONCONFORM.NC_SUPPLIER = G_VENDOR.V_NUMBER \n"
-                + "  AND (G_VENDOR.BUSINESS_UNIT IN (:buList))) \n"
-                + " AS V_NAME, \n"
-                + " (SELECT CUSTOMER_NAME \n"
-                + " FROM G_CUSTOMER \n"
-                + " WHERE     (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n"
-                + " AND (G_CUSTOMER.BUSINESS_UNIT IN (:buList))) \n"
-                + " AS CUSTOMER_NAME, \n"
-                + " (SELECT PART_STD_COST \n"
-                + " FROM G_WORK_ORDERS \n"
-                + " WHERE     (NONCONFORM.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER) \n"
-                + " AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:buList))) \n"
-                + " AS WO_PART_STD_COST, \n");
-                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                    sql.append(" (SELECT FIRSTNAME || '  ' || LASTNAME \n");
-                } else {
-                    sql.append(" (SELECT FIRSTNAME + '  ' + LASTNAME \n" );
-                }
-                sql.append( " FROM AC_IDS \n"
-                + " WHERE (NONCONFORM.NC_WHO_RESP = AC_IDS.LOGINID)) \n"
-                + " AS ASSIGN_TO_FULLNAME, \n");
-                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                    sql.append(" (SELECT FIRSTNAME || '  ' || LASTNAME \n");
-                } else {
-                    sql.append(" (SELECT FIRSTNAME + '  ' + LASTNAME \n");
-                }
-                sql.append( " FROM AC_IDS \n"
-                + " WHERE (NONCONFORM.NC_INSPECTOR = AC_IDS.LOGINID)) \n"
-                + " AS AUTHOR_FULLNAME, \n"
-                + " NCLINE.NC_LETTER            AS NEW_NC_LETTER, \n"
-                + " NCLINE.LINE_QTY             AS NEW_LINE_QTY, \n"
-                + " NCLINE.DEFECT_QTY           AS NEW_DEFECT_QTY, \n"
-                + " NCLINE.CAUSE_CODE           AS NEW_CAUSE_CODE, \n"
-                + " NCLINE.DISPOSITION          AS NEW_DISPOSITION, \n"
-                + " NCLINE.DEFECT_CODE          AS NEW_DEFECT_CODE, \n"
-                + " NCLINE.PROCESS_CODE         AS NEW_PROCESS_CODE, \n"
-                + " NCLINE.DISP_PN              AS NEW_DISP_PN, \n"
-                + " NCLINE.DISP_PN_SN           AS NEW_DISP_PN_SN, \n"
-                + " NCLINE.CHILD_DOC_NCSN       AS NEW_CHILD_DOC_NCSN, \n"
-                + " NCLINE.DEFECT_LOCATION      AS NEW_DEFECT_LOCATION, \n"
-                + " NCLINE.COMPLAINT_CODE       AS NEW_COMPLAINT_CODE, \n"
-                + " NCLINE.CANUMBER             AS NEW_CANUMBER, \n"
-                + " (SELECT DEF_LONG_DESC \n"
-                + " FROM G_DEFECT_CODES \n"
-                + " WHERE     NCLINE.DEFECT_CODE = G_DEFECT_CODES.DEFECT_CODE \n"
-                + " AND R_STATUS = 'A' \n"
-                + " AND (G_DEFECT_CODES.BUSINESS_UNIT IN (:buList))) \n"
-                + " AS NEW_DEFECT_DESC, \n"
-                + " (SELECT PROCESS_DESC \n"
-                + " FROM G_PROCESS_CODES \n"
-                + " WHERE     NCLINE.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE \n"
-                + " AND R_STATUS = 'A' \n"
-                + " AND (G_PROCESS_CODES.BUSINESS_UNIT IN (:buList))) \n"
-                + " AS NEW_PROCESS_DESC, \n"
-                + " NCLINE_D.NC_LETTER          AS WD_NC_LETTER, \n"
-                + " NCLINE_D.LINE_NUMBER        AS WD_LINE_NUMBER, \n"
-                + " NCLINE_D.LINE_QTY           AS WD_LINE_QTY, \n"
-                + " NCLINE_D.DISPOSITION        AS WD_DISPOSITION, \n"
-                + " NCLINE_D.CAUSE_CODE         AS WD_CAUSE_CODE, \n"
-                + " NCLINE_D.COST_OF_QUALITY    AS WD_COST_OF_QUALITY, \n"
-                + " NCLINE_D.ROUTE_CODE         AS WD_ROUTE_CODE, \n"
-                + " NCLINE_D.DISP_PN            AS WD_DISP_PN, \n"
-                + " NCLINE_D.DISP_PN_SN         AS WD_DISP_PN_SN, \n"
-                + " (SELECT DIS_LONG_DESC \n"
-                + " FROM G_DISP_CODES \n"
-                + " WHERE     NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE \n"
-                + " AND R_STATUS = 'A' \n"
-                + " AND (G_DISP_CODES.BUSINESS_UNIT IN (:buList))) \n"
-                + " AS WD_DISP_DESC, \n"
-                + " NCLINE_D.REFERENCE_DESIGNATOR AS WD_REFERENCE_DESIGNATOR \n"
-                + " FROM NONCONFORM NONCONFORM \n"
-                + " LEFT JOIN NCLINE NCLINE \n"
-                + " ON     (NONCONFORM.NCSN = NCLINE.NCSN) \n"
-                + " AND (NONCONFORM.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT) \n"
-                + " LEFT JOIN NCLINE_D NCLINE_D \n"
-                + " ON     (NCLINE.NCSN = NCLINE_D.NCSN) \n"
-                + " AND (NCLINE.NC_LETTER = NCLINE_D.NC_LETTER) \n"
-                + " AND (NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT) \n"
-                + " LEFT JOIN NC_SERIAL_DISP NC_SERIAL_DISP \n"
-                + " ON     (NCLINE_D.NCSN = NC_SERIAL_DISP.NCSN) \n"
-                + " AND (NCLINE_D.NC_LETTER = NC_SERIAL_DISP.NC_LETTER) \n"
-                + " AND (NCLINE_D.LINE_NUMBER = NC_SERIAL_DISP.LINE_NUMBER) \n"
-                + " AND (NCLINE_D.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT) \n"
-                + " LEFT JOIN NC_SERIAL_MASTER NC_SERIAL_MASTER \n"
-                + " ON     (NC_SERIAL_DISP.NCSN = NC_SERIAL_MASTER.NCSN) \n"
-                + " AND (NC_SERIAL_DISP.NC_TRANSACT_SN = \n"
-                + " NC_SERIAL_MASTER.NC_TRANSACT_SN) \n"
-                + " AND (NC_SERIAL_DISP.BUSINESS_UNIT = \n"
-                + " NC_SERIAL_MASTER.BUSINESS_UNIT) \n"
-                + " WHERE     (NONCONFORM.NC_PN = :partNumber) \n"
-                + " AND (NONCONFORM.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append(" SELECT NC_SERIAL_MASTER.SN, \n");
+        sql.append(" NC_SERIAL_MASTER.LOT_CODE, \n");
+        sql.append(" NC_SERIAL_MASTER.DATE_CODE, \n");
+        sql.append(" NC_SERIAL_MASTER.HEAT_CODE, \n");
+        sql.append(" NONCONFORM.NCSN, \n");
+        sql.append(" NONCONFORM.NONCONFORM_PK, \n");
+        sql.append(" (SELECT PART_DESC FROM G_ITEM_MASTER WHERE NONCONFORM.NC_PN = G_ITEM_MASTER.PART_NUMBER AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))) AS PART_DESC, \n");
+        sql.append(" (SELECT COUNTRY_CODE FROM G_ITEM_MASTER WHERE NONCONFORM.NC_PN = G_ITEM_MASTER.PART_NUMBER AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))) AS COUNTRY_CODE, \n");
+        sql.append(" (SELECT PROPRIETARY FROM G_ITEM_MASTER WHERE NONCONFORM.NC_PN = G_ITEM_MASTER.PART_NUMBER AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))) AS PROPRIETARY, \n");
+        sql.append(" (SELECT PART_STD_COST FROM G_ITEM_MASTER WHERE NONCONFORM.NC_PN = G_ITEM_MASTER.PART_NUMBER AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))) AS PART_STD_COST, \n");
+        sql.append(" (SELECT PURCH_PRICE FROM RI_RECORD WHERE NONCONFORM.NC_REC_NUM = RI_RECORD.RECEIVER_NUM AND (NONCONFORM.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT)) AS PURCH_PRICE, \n");
+        sql.append(" (SELECT WDS_PROJECT FROM RI_RECORD WHERE NONCONFORM.NC_REC_NUM = RI_RECORD.RECEIVER_NUM AND (NONCONFORM.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT)) AS WDS_PROJECT, \n");
+        sql.append(" (SELECT V_NAME FROM G_VENDOR WHERE NONCONFORM.NC_SUPPLIER = G_VENDOR.V_NUMBER AND (G_VENDOR.BUSINESS_UNIT IN (:buList))) AS V_NAME, \n");
+        sql.append(" (SELECT CUSTOMER_NAME FROM G_CUSTOMER WHERE     (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) AND (G_CUSTOMER.BUSINESS_UNIT IN (:buList))) AS CUSTOMER_NAME, \n");
+        sql.append(" (SELECT PART_STD_COST FROM G_WORK_ORDERS WHERE (NONCONFORM.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER) AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:buList))) AS WO_PART_STD_COST, \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" (SELECT FIRSTNAME || '  ' || LASTNAME \n");
+        } else {
+            sql.append(" (SELECT FIRSTNAME + '  ' + LASTNAME \n" );
+        }
+        sql.append( " FROM AC_IDS WHERE (NONCONFORM.NC_WHO_RESP = AC_IDS.LOGINID)) AS ASSIGN_TO_FULLNAME, \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" (SELECT FIRSTNAME || '  ' || LASTNAME \n");
+        } else {
+            sql.append(" (SELECT FIRSTNAME + '  ' + LASTNAME \n");
+        }
+        sql.append(" FROM AC_IDS WHERE (NONCONFORM.NC_INSPECTOR = AC_IDS.LOGINID)) AS AUTHOR_FULLNAME, \n");
+        sql.append(" NCLINE.NC_LETTER            AS NEW_NC_LETTER, \n");
+        sql.append(" NCLINE.LINE_QTY             AS NEW_LINE_QTY, \n");
+        sql.append(" NCLINE.DEFECT_QTY           AS NEW_DEFECT_QTY, \n");
+        sql.append(" NCLINE.CAUSE_CODE           AS NEW_CAUSE_CODE, \n");
+        sql.append(" NCLINE.DISPOSITION          AS NEW_DISPOSITION, \n");
+        sql.append(" NCLINE.DEFECT_CODE          AS NEW_DEFECT_CODE, \n");
+        sql.append(" NCLINE.PROCESS_CODE         AS NEW_PROCESS_CODE, \n");
+        sql.append(" NCLINE.DISP_PN              AS NEW_DISP_PN, \n");
+        sql.append(" NCLINE.DISP_PN_SN           AS NEW_DISP_PN_SN, \n");
+        sql.append(" NCLINE.CHILD_DOC_NCSN       AS NEW_CHILD_DOC_NCSN, \n");
+        sql.append(" NCLINE.DEFECT_LOCATION      AS NEW_DEFECT_LOCATION, \n");
+        sql.append(" NCLINE.COMPLAINT_CODE       AS NEW_COMPLAINT_CODE, \n");
+        sql.append(" NCLINE.CANUMBER             AS NEW_CANUMBER, \n");
+        sql.append(" (SELECT DEF_LONG_DESC FROM G_DEFECT_CODES WHERE NCLINE.DEFECT_CODE = G_DEFECT_CODES.DEFECT_CODE AND R_STATUS = 'A' AND (G_DEFECT_CODES.BUSINESS_UNIT IN (:buList)))  AS NEW_DEFECT_DESC, \n");
+        sql.append(" (SELECT PROCESS_DESC FROM G_PROCESS_CODES WHERE NCLINE.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE AND R_STATUS = 'A' AND (G_PROCESS_CODES.BUSINESS_UNIT IN (:buList))) AS NEW_PROCESS_DESC, \n");
+        sql.append(" NCLINE_D.NC_LETTER          AS WD_NC_LETTER, \n");
+        sql.append(" NCLINE_D.LINE_NUMBER        AS WD_LINE_NUMBER, \n");
+        sql.append(" NCLINE_D.LINE_QTY           AS WD_LINE_QTY, \n");
+        sql.append(" NCLINE_D.DISPOSITION        AS WD_DISPOSITION, \n");
+        sql.append(" NCLINE_D.CAUSE_CODE         AS WD_CAUSE_CODE, \n");
+        sql.append(" NCLINE_D.COST_OF_QUALITY    AS WD_COST_OF_QUALITY, \n");
+        sql.append(" NCLINE_D.ROUTE_CODE         AS WD_ROUTE_CODE, \n");
+        sql.append(" NCLINE_D.DISP_PN            AS WD_DISP_PN, \n");
+        sql.append(" NCLINE_D.DISP_PN_SN         AS WD_DISP_PN_SN, \n");
+        sql.append(" (SELECT DIS_LONG_DESC FROM G_DISP_CODES WHERE NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE AND R_STATUS = 'A' AND (G_DISP_CODES.BUSINESS_UNIT IN (:buList))) AS WD_DISP_DESC, \n");
+        sql.append(" NCLINE_D.REFERENCE_DESIGNATOR AS WD_REFERENCE_DESIGNATOR \n");
+        sql.append(" FROM NONCONFORM NONCONFORM \n");
+        sql.append(" LEFT JOIN NCLINE NCLINE ON (NONCONFORM.NCSN = NCLINE.NCSN) AND (NONCONFORM.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT) \n");
+        sql.append(" LEFT JOIN NCLINE_D NCLINE_D ON (NCLINE.NCSN = NCLINE_D.NCSN) AND (NCLINE.NC_LETTER = NCLINE_D.NC_LETTER) AND (NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT) \n");
+        sql.append(" LEFT JOIN NC_SERIAL_DISP NC_SERIAL_DISP ON (NCLINE_D.NCSN = NC_SERIAL_DISP.NCSN) AND (NCLINE_D.NC_LETTER = NC_SERIAL_DISP.NC_LETTER) AND (NCLINE_D.LINE_NUMBER = NC_SERIAL_DISP.LINE_NUMBER) AND (NCLINE_D.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT) \n");
+        sql.append(" LEFT JOIN NC_SERIAL_MASTER NC_SERIAL_MASTER ON (NC_SERIAL_DISP.NCSN = NC_SERIAL_MASTER.NCSN) AND (NC_SERIAL_DISP.NC_TRANSACT_SN = NC_SERIAL_MASTER.NC_TRANSACT_SN) AND (NC_SERIAL_DISP.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT) \n");
+        sql.append(" WHERE     (NONCONFORM.NC_PN = :partNumber) \n");
+        sql.append(" AND (NONCONFORM.BUSINESS_UNIT = :businessUnit) \n");
         if(sn != null && !sn.isEmpty()) {
             sql.append(" AND (NC_SERIAL_MASTER.SN IN (:sn)) \n");
         } else {
@@ -5789,14 +5719,15 @@ public class NonconformanceDAO extends BaseDAO {
             record.setLotCode(((String) queryObj[1]));
             record.setDateCode(((String) queryObj[2]));
             record.setHeatCode(((String) queryObj[3]));
-           // record.setTraceCode(((String) queryObj[3]));
             record.setNcsn(((Number) queryObj[4]).longValue());
             record.setNonconformPk(((Number) queryObj[5]).longValue());
             record.setPartDesc(((String) queryObj[6]));
             record.setCountryCode(((String) queryObj[7]));
             record.setProprietary(((String) queryObj[8]));
             record.setPartStdCost(queryObj[9] != null ? ((Number) queryObj[9]).longValue() : null);
-            record.setPurchPrice(((String) queryObj[10]));
+            if (queryObj[10] != null) {
+                record.setPurchPrice((queryObj[10]).toString());
+            }
             record.setWdsProject(((String) queryObj[11]));
             record.setvName(((String) queryObj[12]));
             record.setCustomerName(((String) queryObj[13]));

@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginResponseDTO;
 import com.tiptech.tipqaservices.dto.SiCreateRequestDTO;
@@ -348,11 +349,18 @@ public class SourceInspectionService {
             response.setMessage("ENTER_VALID_PART_NUMBER");
             return response;
         }
-    
-        if(siConfig.getSrStatusNotify() == null && siConfig.getSrStatusNotify2() == null && siConfig.getSrStatusNotify3() == null){
+
+        if(StringHelper.isNullorEmpty(siConfig.getSrStatusNotify()) &&
+                StringHelper.isNullorEmpty(siConfig.getSrStatusNotify2()) &&
+                StringHelper.isNullorEmpty(siConfig.getSrStatusNotify3())) {
            notNotify = true;
         }
-        if(((siConfig.getSrStatusNotify() == null ? supplierStatus != null : !siConfig.getSrStatusNotify().equals(supplierStatus)) && (siConfig.getSrStatusNotify2() == null ? supplierStatus != null : !siConfig.getSrStatusNotify2().equals(supplierStatus)) && (siConfig.getSrStatusNotify3() == null ? supplierStatus != null : !siConfig.getSrStatusNotify3().equals(supplierStatus))) || notNotify){
+        if(
+                (
+                (siConfig.getSrStatusNotify() == null ? supplierStatus != null : !siConfig.getSrStatusNotify().equals(supplierStatus)) &&
+                        (siConfig.getSrStatusNotify2() == null ? supplierStatus != null : !siConfig.getSrStatusNotify2().equals(supplierStatus)) &&
+                        (siConfig.getSrStatusNotify3() == null ? supplierStatus != null : !siConfig.getSrStatusNotify3().equals(supplierStatus))) ||
+                        notNotify) {
             RiRecord siRecord = new RiRecord();
             BeanUtils.copyProperties(request, siRecord);
             Date now = dateUtils.getCurrentDBDate();
