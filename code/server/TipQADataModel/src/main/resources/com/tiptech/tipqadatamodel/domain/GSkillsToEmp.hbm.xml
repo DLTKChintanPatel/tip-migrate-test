@@ -93,7 +93,7 @@
       </column>
     </property>
     <property name="lastEscLoginid" type="string">
-      <column length="8" name="LAST_ESC_LOGINID">
+      <column length="20" name="LAST_ESC_LOGINID">
         <comment>The last Login ID that was sent an escalation message on this document. This field will be null until the first escalation occurs.</comment>
       </column>
     </property>

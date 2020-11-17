@@ -10,7 +10,7 @@
             </generator>
         </id>
         <property name="detailId" type="long">
-            <column name="DETAIL_ID" precision="10" scale="0">
+            <column name="DETAIL_ID" precision="10" scale="0" not-null="true">
                 <comment>Foreign key from STG_NC_DETAIL</comment>
             </column>
         </property>
@@ -41,7 +41,7 @@
             </column>
         </property>
         <property name="quantity" type="big_decimal">
-            <column name="QUANTITY" precision="14" scale="4">
+            <column name="QUANTITY" precision="14" scale="4" not-null="true">
                 <comment>Quantity: A numeric value to indicate a specific number of items. For example, The quantity of the data code that passed/failed. Or the number of Pieces
                     or Lots.</comment>
             </column>
