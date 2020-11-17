@@ -1,4 +1,4 @@
-// LINT_TAG 86C9F58CCD6FFEFC56DA66FC6F3C215EEE860DE77BABC4B25A99F01B266A20D4
+// LINT_TAG 79E0996209D99906C85F1100A2EE3B690400EBD44B00E1884A07D335D63A9D6B
 
 'use strict';
 import $log from 'hlog';
@@ -75,7 +75,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_CHANGED', function () {
             self.domain.clearMemoText();
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-            self.activate();
+            // self.activate();
         } );
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
@@ -1295,8 +1295,10 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
-        this.loadMemoTextForLetter( this.caLineItem );
         this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
+        this.timeout(() => {
+            this.loadMemoTextForLetter( this.caLineItem );
+        }, 100);
     }
 
     updateViewsSave () {
@@ -1314,8 +1316,10 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
-        this.loadMemoTextForLetter( this.caLineItem );
         this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
+        this.timeout(() => {
+            this.loadMemoTextForLetter( this.caLineItem );
+        }, 100);
     }
 
     updateMemosTextForLetter () {
