@@ -1,4 +1,4 @@
-// LINT_TAG 508BD886E1452472BD421C16AD1D60AF7D2F6B44F3AE2A3DF31B5FA74ADDF9E0
+// LINT_TAG 3965955536F5C7EF0B01C5D309AFF949BBAB8F2BB90E606FFB5A595A72A27362
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -424,6 +424,7 @@ class ncTypeSetupDomain {
             "ownerValidate":              "O",
             "discrepancyDesc":            null,
             "dispositionDesc":            null,
+            "editReportableOnDispTab":    "F"
         };
         this.originalNcType = {};
     }
