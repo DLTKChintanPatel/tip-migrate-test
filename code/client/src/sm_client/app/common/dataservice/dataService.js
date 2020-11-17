@@ -376,7 +376,7 @@ class DataService {
             if (response.status == 401 || response.statusText == 'Unauthorized') {
                 if (!this.vari || !this.vari[0]) {
                     this.vari = [];
-                    this.vari.push({ LOGIN_EXPIRED_RELOGIN: "Invalid login id or Password or Access" });
+                    this.vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
                 }
                 $('#loggedoutMessage').modal('show'); //Modal will redirect user to home.html
             }
@@ -5919,55 +5919,55 @@ class DataService {
         return this.doPut("ri/getRiSpecCriteriaList", params);
     }
     getRiCommonCriteriaList(params) {
-        return this.doPut("/ri/commonCriteriaQuery", params);
+        return this.doPut("ri/commonCriteriaQuery", params);
     }
 
     getRiCommonCriteriaUsageList(params) {
-        return this.doPut("/ri/getRiCommonCriteriaUsageList", params);
+        return this.doPut("ri/getRiCommonCriteriaUsageList", params);
     }
 
     getCommCritDescriptionListsData(params) {
-        return this.doPut("/ri/getCommonCritDetailDropDownInfo", params);
+        return this.doPut("ri/getCommonCritDetailDropDownInfo", params);
     }
 
     getRiCommCritHistory(params) {
-        return this.doPut("/ri/getRiCommCritHistory", params);
+        return this.doPut("ri/getRiCommCritHistory", params);
     }
 
     saveUpdateDeleteRiCommonCriteriaRecord(params) {
-        return this.doPut("/ri/saveDeleteRiCommonCriteria", params);
+        return this.doPut("ri/saveDeleteRiCommonCriteria", params);
     }
 
     saveUpdateDeleteRiSpecificCriteriaRecord(params) {
-        return this.doPut("/ri/saveDataRiSpecificCriteria", params);
+        return this.doPut("ri/saveDataRiSpecificCriteria", params);
     }
 
     getRiMasterRelationQueryResult(params) {
-        return this.doPut("/ri/riMasterRelationQuery", params);
+        return this.doPut("ri/riMasterRelationQuery", params);
     }
 
     getRiSampleLevelListForRiMaster(params) {
-        return this.doPut("/ri/getRiSampleLevelListForRiMaster", params);
+        return this.doPut("ri/getRiSampleLevelListForRiMaster", params);
     }
 
     getRiFirstReceiptHistoryList(params) {
-        return this.doPut("/ri/getRiFirstReceiptHistoryList", params);
+        return this.doPut("ri/getRiFirstReceiptHistoryList", params);
     }
 
     getRiSkipLotHistoryList(params) {
-        return this.doPut("/ri/getRiSkipLotHistoryList", params);
+        return this.doPut("ri/getRiSkipLotHistoryList", params);
     }
 
     saveUpdateDeleteRiMasterRecord(params) {
-        return this.doPut("/ri/saveUpdateDeleteRiMasterRecord", params);
+        return this.doPut("ri/saveUpdateDeleteRiMasterRecord", params);
     }
 
     riMasterMassUpdate(params) {
-        return this.doPut("/ri/riMasterMassUpdate", params);
+        return this.doPut("ri/riMasterMassUpdate", params);
     }
 
     saveUpdateRiSampleLevelList(params) {
-        return this.doPut("/ri/saveUpdateRiSampleLevelList", params);
+        return this.doPut("ri/saveUpdateRiSampleLevelList", params);
     }
 
     getPartFamilies(params) {
@@ -5975,7 +5975,7 @@ class DataService {
     }
 
     getRiSampleLevelHistoryList(params) {
-        return this.doPut("/ri/getRiSampleLevelHistoryList", params);
+        return this.doPut("ri/getRiSampleLevelHistoryList", params);
     }
 
     getTcmInventoryListForRiTransacts(params) {
@@ -5988,15 +5988,15 @@ class DataService {
 
     //AC Business Unit Setup
     getAllBusinessUnitList() {
-        return this.doPut("/getAllBusinessUnitObjList");
+        return this.doPut("getAllBusinessUnitObjList");
     }
 
     saveOrUpdateBusinessUnit(params) {
-        return this.doPut("/saveOrUpdateBusinessUnit", params);
+        return this.doPut("saveOrUpdateBusinessUnit", params);
     }
 
     getBusinessUnitHistory(params) {
-        return this.doPut("/getBusinessUnitHistory", params);
+        return this.doPut("getBusinessUnitHistory", params);
     }
 
     //Global product Parameters
@@ -6799,7 +6799,7 @@ class DataService {
     }
 
     reverseCalibrationRecord(params) {
-        return this.doPut("/gt/reverseCalibrationRecord", params);
+        return this.doPut("gt/reverseCalibrationRecord", params);
     }
 
     gtSaveTool(params) {
@@ -8321,11 +8321,11 @@ class DataService {
     }
 
     getPartInfo(params) {
-        return this.doPut("/SupplierManagement/getPartInfo", params);
+        return this.doPut("SupplierManagement/getPartInfo", params);
     }
 
     getSupplierData(params) {
-        return this.doPut("/SupplierManagement/getSupplierData", params);
+        return this.doPut("SupplierManagement/getSupplierData", params);
     }
 
     getRequalificationData(params) {
@@ -8605,7 +8605,7 @@ class DataService {
     }
 
     massLockRecords(params) {
-        return this.doPut("/performMassRecordLock", params, true);
+        return this.doPut("performMassRecordLock", params, true);
     }
 
     getPopupCodeSetupData(params) {
@@ -8888,7 +8888,7 @@ class DataService {
     }
 
     getNcTypesForReport(params) {
-        return this.doPut("/nc/getNcTypesForReport", params);
+        return this.doPut("nc/getNcTypesForReport", params);
     }
 
     getCaTypeReportTypeRelList(params) {
@@ -8908,7 +8908,7 @@ class DataService {
     }
 
     createOrUpdateGWorkOrdersPickListRecord(params) {
-        return this.doPut("/sf/updateGWorkOrdersPickList", params);
+        return this.doPut("sf/updateGWorkOrdersPickList", params);
     }
 
     getIpOfflineInspectionDetailList(qryParms) {

@@ -1,4 +1,4 @@
-// LINT_TAG ED88DC4A62409EA9347D3ECA34ACA0C8E0EE7BF3054572FFB0916B3287F23882
+// LINT_TAG 96C73E3E66E2798C36B1D4428C22B2D3D3502399689FCD61C3E1EA9B8E1A56
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7466,13 +7466,34 @@ class ShopFloorExecutionController extends ComponentController {
                     this.openingRecordTraceabilityModal = false;
                 }
                 this.updateTotalIssuedQuantities();
-                setTimeout(function () {
+                let prevCurrentRecord = angular.copy(this.oldSelectedLower);
+                setTimeout(() => {
                     self.filterChange(self);
+                    this.sortTraceableGrid();
+
+                    if (prevCurrentRecord) {
+                        let datagrid = getGridInstance(this.tcLowerLevelGridContainer);
+                        let newSelectedLowerRecord = this.getSimilarLowerRecords(prevCurrentRecord)
+                            .find(r => (r.lotCode == null || r.lotCode == "") && (r.llSerialNumber == null || r.llSerialNumber == ""));
+                        datagrid.selectRowsByIndexes(this.getTcGridRowIndexByRecord(newSelectedLowerRecord));
+                    }
                 }, 300);
                 return deferred.resolve([]);
             }
         });
         return deferred.promise;
+    }
+
+    getTcGridRowIndexByRecord(lowerRecord, propertyList = [ "snLowerLevelPk" ]) {
+        let datagrid = getGridInstance(this.tcLowerLevelGridContainer);
+        let list = datagrid.getDataSource()._items;
+        return list.findIndex((row) => {
+            let matched = true;
+            propertyList.forEach(property => {
+                matched &= (row[property] == lowerRecord[property]);
+            });
+            return matched;
+        });
     }
 
     getLowerLevelGridConfig(userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked) {
@@ -7902,6 +7923,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         }
+        this.oldSelectedLower = angular.copy(this.currentLowerRecord);
         this.actuallyUpdateRows(filteredUpperLevels);
     }
 
@@ -10388,6 +10410,7 @@ class ShopFloorExecutionController extends ComponentController {
             && x.stepOrderSub == lowerRecord.stepOrderSub
             && x.llPartNumber == lowerRecord.llPartNumber
             && x.workOrder == lowerRecord.workOrder
+            && x.llUlsn == lowerRecord.llUlsn
             && x.snLowerLevelPk != lowerRecord.snLowerLevelPk
             && (x.lotCode == null || x.lotCode == '')
             && (x.llSerialNumber == null || x.llSerialNumber == ''));
@@ -10511,9 +10534,10 @@ class ShopFloorExecutionController extends ComponentController {
                 this.updateTransaction(lowerRecord);
                 this.clickApplyChanges();
                 this.createTransactOutBoundRecord(lowerRecord);
+            } else {
+                let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                dataGrid.selectRows(lowerRecord, false);
             }
-            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
-            dataGrid.selectRows(lowerRecord, false);
         }
         this.updateTotalIssuedQuantities();
     }
@@ -14102,6 +14126,10 @@ class ShopFloorExecutionController extends ComponentController {
 
     woIsViewOnly() {
         return this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' && this.domain.selectedWorkOrderData.manufacturingPlanRequired == "T";
+    }
+
+    sortTraceableGrid() {
+        this.tcLowerLevelList = lodash.sortBy(this.tcLowerLevelList, [ "llUlsn", "llPartNumber", "snLowerLevelPk" ]);
     }
 }
 
