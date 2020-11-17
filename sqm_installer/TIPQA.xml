@@ -2129,7 +2129,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 <substitution>
                     <pattern>port="8080" protocol="HTTP/1.1"</pattern>
                     <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="${keystoreType}" keystorePass="${keyStorePassword}" 
-					sslEnabledProtocols="TLSv1,TLSv1.1,TLSv1.2" ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256"</value>
+					sslEnabledProtocols="TLSv1.2" ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256"</value>
                 </substitution>
                 <substitution>
                     <pattern>connectionTimeout="20000"</pattern>
