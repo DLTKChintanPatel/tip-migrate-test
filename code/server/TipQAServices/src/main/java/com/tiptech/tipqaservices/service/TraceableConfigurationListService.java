@@ -1,4 +1,4 @@
-// LINT_TAG EB8E6A80F238764A6B5198178C59C1D5C5ED9AB1D898EBFEEFB2AD4423C7F9E2
+// LINT_TAG 6677DB68C791DA7E8CF9748E47951E2A724DD05B04F20F6BB92CE14EC54E0AA9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -38,6 +38,8 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
@@ -3469,19 +3471,26 @@ public class TraceableConfigurationListService {
                     if (request.isGenerateNC()) {
                         List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                         for (Nonconform nc : ncList) {
+                            List<Long> attachmentList = new ArrayList<>();
                             NcBaseDTO ncReq = new NcBaseDTO();
                             ncReq.setNcsn(nc.getNcsn());
                             ncReq.setNcType(nc.getNcType());
                             ncReq.setBusinessUnit(request.getBusinessUnit());
-                            ReportResponseDTO response = nonconformanceReportService.generateNcReport(ncReq);
-                            String filePath = printableItem.getRight() + File.separator + nc.getNcPn() + "_" + nc.getNcnumber() + ".pdf";
-                            writePdf(filePath, response.getAttachment());
+                            ReportResponseDTO response = nonconformanceReportService.generateNcReport(ncReq, attachmentList);
+                            String filePath = printableItem.getRight() + File.separator + nc.getNcPn() + "_" + nc.getNcnumber();
+                            writePdf(filePath + ".pdf", response.getAttachment());
+                            List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "NC");
+                            downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
                         }
+
                     }
                     if (request.isGenerateRI()) {
                         List<RiRecord> riList = itemDAO.getRiRecordsForTraceeableConfigurationReport(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                         for (RiRecord ri : riList) {
+                            List <AttachmentRequestDTO> attachmentList = new ArrayList<>();
                             ReceivingInspectionRecordRequestDTO riReportRequest = new ReceivingInspectionRecordRequestDTO();
+                            String webAppContextPath = context.getRealPath("");
+                            String riCompiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + "RIReport_1.jasper";
                             riReportRequest.setBusinessUnit(request.getBusinessUnit());
                             List risnList = new ArrayList<>();
                             risnList.add(ri.getRisn());
@@ -3496,18 +3505,24 @@ public class TraceableConfigurationListService {
                             riReportRequest.setIncludeDetailedMeasurement(false);
                             riReportRequest.setRisnList(risnList);
                             riReportRequest.setReportOption("selectedCurRi");
-                            ReportResponseDTO response = receivingInspectionCodeMaintenanceService.generateRiReport(riReportRequest);
-                            String filePath = printableItem.getRight() + File.separator + ri.getPartNumber() + "_" + ri.getReceiverNum() + ".pdf";
-                            writePdf(filePath, response.getAttachment());
+                            riReportRequest.setRisn(ri.getRisn());
+                            ReportResponseDTO response = receivingInspectionCodeMaintenanceService.fillRiReport(riCompiledReportFilePath, riReportRequest, attachmentList);
+                            String filePath =  printableItem.getRight() + File.separator + ri.getPartNumber() + "_" + ri.getReceiverNum();
+                            downloadAttachments(filePath, request.getBusinessUnit(), attachmentList);
+                            writePdf(filePath + ".pdf", response.getAttachment());
                         }
                     }
                     if (request.isGenerateIP()) {
                         List<Long> ipList = itemDAO.getIp(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                         for (Long ipsn : ipList) {
-                            ReportResponseDTO response = inspectionService.generateRiReport(ipsn, printableItem.getLeft().getBusinessUnit());
-                            String filePath = printableItem.getRight()  + File.separator + printableItem.getLeft().getLlPartNumber() + "_" + ipsn + ".pdf";
-                            writePdf(filePath, response.getAttachment());
+                            List<Long> attachmentList = new ArrayList<>();
+                            ReportResponseDTO response = inspectionService.generateRiReport(ipsn, printableItem.getLeft().getBusinessUnit(), attachmentList);
+                            String filePath = printableItem.getRight()  + File.separator + printableItem.getLeft().getLlPartNumber() + "_" + ipsn;
+                            writePdf(filePath + ".pdf", response.getAttachment());
+                            List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "IP");
+                            downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
                         }
+
                     }
                 }
             }
@@ -3688,5 +3703,35 @@ public class TraceableConfigurationListService {
                 ||  (!isNullorEmpty(lowerLevelRecord.getTraceByShelfLife()) && "T".equals(lowerLevelRecord.getTraceByShelfLife()))
                 ||  (!isNullorEmpty(lowerLevelRecord.getTraceByUid()) && "T".equals(lowerLevelRecord.getTraceByUid()))
                 ||  (!isNullorEmpty(lowerLevelRecord.getTraceByWorkOrder()) && "T".equals(lowerLevelRecord.getTraceByWorkOrder()));
+    }
+
+    public void downloadAttachments(String filePath, String businessUnit, List <AttachmentRequestDTO> attachmentList) throws Exception{
+        for(AttachmentRequestDTO attachmentGroup : attachmentList) {
+            if(attachmentGroup.getAttachmentGrp() == 0) {
+                continue;
+            }
+            List <AttachmentResponseDTO> attachmentResponseList = receivingInspectionCodeMaintenanceService.getAttachmentListForReport(
+                    attachmentGroup.getAttachmentGrp(), businessUnit, attachmentGroup.getModuleType());
+            for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
+                OutputStream attachmentOutputStream = new FileOutputStream(filePath + "_" + attachmentResponse.getFilename());
+                if(attachmentResponse.getAttachment() != null) {
+                    attachmentOutputStream.write(attachmentResponse.getAttachment());
+                }
+                attachmentOutputStream.close();
+            }
+        }
+    }
+
+    public List<AttachmentRequestDTO> prepareAttachmentRequestDTO(List<Long> attachmentList, String businessUnit, String moduleType) {
+        List<AttachmentRequestDTO> attachmentRequestList = new ArrayList<>();
+        for(Long attachmentGroup : attachmentList) {
+            AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
+            attachmentRequest.setAttachmentGrp(attachmentGroup);
+            attachmentRequest.setBusinessUnit(businessUnit);
+            attachmentRequest.setrStatus("A");
+            attachmentRequest.setModuleType(moduleType);
+            attachmentRequestList.add(attachmentRequest);
+        }
+        return attachmentRequestList;
     }
 }

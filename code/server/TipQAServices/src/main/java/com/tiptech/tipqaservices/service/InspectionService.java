@@ -1,4 +1,4 @@
-// LINT_TAG 49E06586A8A67C25E4A4CAED4668F616E74A8099788290AB432EF043BA4B665C
+// LINT_TAG 95D82C161249291EE430BB54805F303D0ADBF2DDC4E818F5C9733B0080DF9A36
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5899,7 +5899,7 @@ public class InspectionService {
         }
     }
     
-    public ReportResponseDTO generateRiReport(Long ipsn, String businessUnit) throws Exception {
+    public ReportResponseDTO generateRiReport(Long ipsn, String businessUnit, List <Long> attachmentList) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ipInProcessInspectionReport" + File.separator + "IPInProcessInspectionReport.jasper";
@@ -5907,11 +5907,11 @@ public class InspectionService {
         request.setIpsn(ipsn);
         request.setBusinessunit(businessUnit);
         request.setLockRecord(false);
-        response = this.fillRiReport(compiledReportFilePath, request);
+        response = this.fillRiReport(compiledReportFilePath, request, attachmentList);
         return response;
     }
     
-    public ReportResponseDTO fillRiReport(String compiledReportFilePath, IPInspectDetailRequestDTO request) throws Exception { 
+    public ReportResponseDTO fillRiReport(String compiledReportFilePath, IPInspectDetailRequestDTO request, List <Long> attachmentList) throws Exception {
         IPInspectionResponseDTO ipRecordDetail = getIPInspectDetail(request);
 //        BigDecimal ipsn = null;
 //        String receiverNu=null;
@@ -5928,6 +5928,7 @@ public class InspectionService {
             attachmentRequest.setModuleType("IP");
             attachmentRequest.setrStatus("A");
             attachmentRequest.setBusinessUnit(ipRecord.getBusinessUnit());
+            attachmentList.add(ipRecord.getAttachmentGrp());
             List<AttachmentResponseDTO> attachments= attachmentsDAO.getAttachmentList(attachmentRequest);
             for (AttachmentResponseDTO attachment : attachments) {
                 attachmentFileNames.add(attachment.getFilename());
@@ -5950,6 +5951,9 @@ public class InspectionService {
                 attachmentRequest.setModuleType("IP");
                 attachmentRequest.setrStatus("A");
                 attachmentRequest.setBusinessUnit(ipRecord.getBusinessUnit());
+                attachmentList.add(ipCriteria.getAttachmentGrpViewable());
+                attachmentList.add(ipCriteria.getAttachmentGrp());
+                attachmentList.add(ipCriteria.getResultAttachmentGrp());
                 attachments= attachmentsDAO.getAttachmentList(attachmentRequest);
                 List <String> attachmentFileNamesForCriteriaSubReport = new ArrayList<>();
                 for (AttachmentResponseDTO attachment : attachments) {
