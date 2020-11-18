@@ -1,4 +1,4 @@
-// LINT_TAG 94D826FB09A3BE26F1A979D192F0A35C0ADC4AC7E287048E63E7BF9063BDE6A8
+// LINT_TAG 598B11C73F74D9C4437484F1C4BDAA51ADA71F66AE087DCA900FC59738B1064A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
@@ -786,6 +786,12 @@ public class DeviceApprovalService {
         LinkedHashMap<Integer, String> opMap = new LinkedHashMap();
         List<GWorkOrderOperationSteps> operationStepsList = deviceApprovalDAO.getWorkOrderOperationSteps(
                 snUpperLevel, useAltOpDeviceApproval, useDeviceHistoryOnly);
+        if (!isNull(operationStepsList) && !operationStepsList.isEmpty()) {
+            operationStepsList = operationStepsList.stream()
+                    .sorted(Comparator.comparingLong(GWorkOrderOperationSteps::getStepOrder)
+                            .thenComparingLong(GWorkOrderOperationSteps::getStepOrderSub)).collect(Collectors.toList());
+            operationStepsList.remove(operationStepsList.size() - 1);
+        }
 
         for(GWorkOrderOperationSteps operationStep : operationStepsList) {
             sbMsg.setLength(0);
