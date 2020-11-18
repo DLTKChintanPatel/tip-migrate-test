@@ -1,4 +1,4 @@
-// LINT_TAG D866AA4A22FAA99CEFCBBA9F3EFE9AA3B366B0D892CC95A08EE56DAC366D7FED
+// LINT_TAG F8628C2721701193B4A3B50CBAA6B2F59664823375FCC3E9DBEA225EA82D9CCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1748,7 +1748,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
     
-    public ReportResponseDTO fillRiReport(String compiledReportFilePath, ReceivingInspectionRecordRequestDTO request, List <AttachmentRequestDTO> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception, Throwable  { 
+    public ReportResponseDTO fillRiReport(String compiledReportFilePath, ReceivingInspectionRecordRequestDTO request, List <AttachmentRequestDTO> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception, Throwable  {
         
         List<ReceivingInspectionRecordReportDTO> scheduleData = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());

@@ -1,4 +1,4 @@
-// LINT_TAG 7602CEE20D6C0FD33B41080077638CE7C634AD42BF752CAD057B55BBFDC8D129
+// LINT_TAG BC56DFFC60712707E669D011E03CE6A445D11757B68F5EFA2A10AEF78757F115
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -203,7 +203,8 @@ public class UserService {
             acIds = businessUnitDAO.getAcIds(loginId);
             if(acIds == null) {
                 userLoginResponseDTO.setLoginId(loginId);
-                userLoginResponseDTO.setMessage("Invalid login id or password");
+                userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
+                logger.debug("Invalid login id or Password");
                 return userLoginResponseDTO;
             }
         }
@@ -245,7 +246,8 @@ public class UserService {
         AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, businessUnitName);
         if(isNull(acIdsBum)) {
             userLoginResponseDTO.setLoginId(loginId);
-            userLoginResponseDTO.setMessage("User does not have access to business unit, " + businessUnitName + ".");
+            userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
+            logger.debug("User does not have access to business unit : " + businessUnitName);
             return userLoginResponseDTO;
         }
         userLoginResponseDTO.setDeptResp(acIdsBum.getDeptNum());
@@ -253,8 +255,19 @@ public class UserService {
 
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnitName);
+        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(loginId, businessUnitName);
         Set<String> supplierList = new HashSet<>();
         Map<String, Set<String>> siteCodesBySupplierNum = new HashMap<>();
+
+        if (!securityGroups.isEmpty()) {
+            for (AcSecurityGroupDTO securityGroup : securityGroups) {
+                if (securityGroup.getDenyAppAccess().equals("T")) {
+                    userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
+                    logger.debug("User does not have access to business unit : " + businessUnitName);
+                    return userLoginResponseDTO;
+                }
+            }
+        }
 
         if(acIdSupplierRel != null && !acIdSupplierRel.isEmpty()) {
             Set<String> siteCodeSet;
@@ -283,7 +296,8 @@ public class UserService {
         if(applicationId.equals(EnumTypes.APPLICATION_ID.SQM)) {
             if(!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
                 userLoginResponseDTO.setLoginId(loginId);
-                userLoginResponseDTO.setMessage("Invalid login id or password");
+                userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
+                logger.debug("Invalid login id or Password");
                 businessUnitDAO.setLoginSuccess(loginId, false);
                 return userLoginResponseDTO;
             }
@@ -403,8 +417,6 @@ public class UserService {
         gSetup.setSerialNum("");
         userLoginResponseDTO.setClientModuleList(globalProductSetupService.modulesToList(gSetup.getClientEnabledModules()));
         userLoginResponseDTO.setSetupObj(gSetup);
-        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(loginId, businessUnitName);
-
         userLoginResponseDTO.setConsolidatedSecurityGroup(PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class));
 
         //Map consolidatedSecurityGroupMap = consolidateSecurityGroups(securityGroups, gBusinessUnit);
@@ -645,7 +657,8 @@ public class UserService {
 
         if(isNull(acIdsBum)) {
             userLoginResponseDTO.setLoginId(loginId);
-            userLoginResponseDTO.setMessage("User does not have access to business unit, " + businessUnitName + ".");
+            userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
+            logger.debug("User does not have access to business unit : " + businessUnitName);
             return userLoginResponseDTO;
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 1A8CD825292DFF04F6DAB09B63F9470E24EFD2E56B568661FC062A2DC8A474FD
+// LINT_TAG 6679CCF244683D198B712AAC1AD7FEDFA1B1226AA8E36AE7B699E1971D4CFFF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2559,17 +2559,36 @@ public class ComplaintHandlingService {
         
         return traceableElements;
     }
+
+    private void deleteSerialEvaluation(ChSerialProductDTO chSerialProductDTO) {
+        ChSerialEvaluation record = complaintHandlingDAO.getChSerialEvaluation(chSerialProductDTO.getChsn(), chSerialProductDTO.getChLetter(), chSerialProductDTO.getSn(), chSerialProductDTO.getBusinessUnit());
+        if(record != null) {
+            complaintHandlingDAO.deleteChSerialEvalution(record);
+        }
+    }
     
     public BaseDTO deleteChSerialProductPerLetterPerTracebility(ChSerialProductListDTO req){
         BaseDTO response = new BaseDTO();
         for(ChSerialProductDTO tempObj : req.getChSerialProductList()){
             ChSerialProduct record = complaintHandlingDAO.getChSerialProduct(tempObj.getChsn(), tempObj.getChLetter(), tempObj.getSn(), tempObj.getBusinessUnit());
             complaintHandlingDAO.deleteChSerialProduct(record);
+            deleteSerialEvaluation(tempObj);
         }
         return response;
     }
+
+    private void saveChSerialEvaluation(ChSerialProduct chSerialProduct) throws IllegalAccessException, InvocationTargetException{
+        ChSerialEvaluation chSerialEvaluation = new ChSerialEvaluation();
+        BeanUtils.copyProperties(chSerialProduct, chSerialEvaluation);
+        complaintHandlingDAO.updateChSerialEvaluation(chSerialEvaluation);
+    }
     
     public BaseDTO saveChSerialProductPerLetterPerTracebility(ChSerialProductListDTO req) throws IllegalAccessException, InvocationTargetException{
+        boolean evaluationRecordExist = false;
+        if(req.getChSerialProductList().size() > 0) {
+            List<ChSerialEvaluation> chSerialEvaluationList = complaintHandlingDAO.getChSerialEvaluation(req.getChSerialProductList().get(0).getChsn(), null, req.getChSerialProductList().get(0).getBusinessUnit());
+            evaluationRecordExist = !(chSerialEvaluationList == null || chSerialEvaluationList.size() == 0);
+        }
         for(ChSerialProductDTO tempObj: req.getChSerialProductList()){
             ChSerialProduct record = complaintHandlingDAO.getChSerialProduct(tempObj.getChsn(), tempObj.getChLetter(), tempObj.getSn(), tempObj.getBusinessUnit());
             boolean isNew = false;
@@ -2590,6 +2609,9 @@ public class ComplaintHandlingService {
                 complaintHandlingDAO.saveChSerialProduct(record);
             }else{
                 complaintHandlingDAO.updateChSerialProduct(record);
+            }
+            if(evaluationRecordExist) {
+                saveChSerialEvaluation(record);
             }
         }
         BaseDTO response = new BaseDTO();

@@ -22,7 +22,7 @@ import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
-import edu.emory.mathcs.backport.java.util.Collections;
+import java.util.Collections;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;

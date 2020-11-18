@@ -1,4 +1,4 @@
-// LINT_TAG 47FC882C9AC307D5CD443AF16D75BDDE0740C00B5B5E0E7D6C63B5900D69468
+// LINT_TAG E7FFEACF2D08C0E4D92C7A7292DFA3A5830BA08B928E7FF7EF21DED99BCFFC87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,10 @@ import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.CurrentDateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.sql.SQLException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -100,5 +103,12 @@ public class UtilService {
         CurrentDateResponseDTO response = new CurrentDateResponseDTO();
         response.setCurrentDate(dateUtils.getCurrentDBDate());
         return response;
+    }
+
+    public int compareWithDefaultDate(Date dateToBeCompared) throws ParseException {
+        SimpleDateFormat sdfo = new SimpleDateFormat("yyyy-MM-dd");
+        Date defaultDate = sdfo.parse("1970-01-01");
+
+        return dateToBeCompared.compareTo(defaultDate);
     }
 }

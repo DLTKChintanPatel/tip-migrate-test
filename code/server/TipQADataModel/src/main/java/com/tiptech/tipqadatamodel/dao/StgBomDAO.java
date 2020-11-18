@@ -1,4 +1,4 @@
-// LINT_TAG DA480461AF9B0D40AC2078E254BAFBC926547309A21CE06EB2CA2DE409F7DD47
+// LINT_TAG BCCCEB60CBF0CD48F663ED8BF0B18A262664C8863D6BDBBAA7C415293083B0F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -266,6 +266,7 @@ public class StgBomDAO {
         stgBomLower.setLlEffectEndDate((Date) queryResult[18]);
         stgBomLower.setLlRefDesignator((String) queryResult[20]);
         stgBomLower.setLlQtyType(queryResult[21] == null ? null: queryResult[21].toString());
+        stgBomLower.setLlSupplyType(queryResult[22] == null ? null : queryResult[22].toString());
         stgBomLower.setAttachmentGrp(0);
         stgBomLower.setItemType("F");
         stgBomLower.setLlComponentRelease("T");
@@ -326,6 +327,7 @@ public class StgBomDAO {
         stgBomLower.setLlEffectEndDate((Date) queryResult[22]);
         stgBomLower.setLlRefDesignator((String) queryResult[23]);
         stgBomLower.setLlQtyType(queryResult[24] == null ? null: queryResult[24].toString());
+        stgBomLower.setLlSupplyType(queryResult[25] == null ? null : queryResult[25].toString());
         stgBomLower.setAttachmentGrp(0);
         stgBomLower.setItemType("F");
         stgBomLower.setLlComponentRelease("T");

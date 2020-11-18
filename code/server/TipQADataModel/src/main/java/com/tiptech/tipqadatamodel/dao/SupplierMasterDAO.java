@@ -1,4 +1,4 @@
-// LINT_TAG C65E110248F8FC0DA294906B74AAF69F1002262501DF87BE03509789D15FD391
+// LINT_TAG 6C75E3CE46DB06E25D2CCD4233854BC63FB87D75D0367B06B9901CBF8E3DD2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -282,7 +282,7 @@ public class SupplierMasterDAO {
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
-        sql.append(" INNER JOIN G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT ");
+        sql.append(" INNER JOIN G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
             sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }

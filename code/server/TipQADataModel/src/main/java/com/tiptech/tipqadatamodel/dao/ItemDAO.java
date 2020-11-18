@@ -1,4 +1,4 @@
-// LINT_TAG A61D388BAAB05EF87904943ACF614399A779A62D5E209E4063EFCBE2ABF5B84C
+// LINT_TAG 71846FB25C32356C5A8149957FC36D3681388C1308B17CD60076F689C3FC63D2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -346,7 +346,8 @@ public class ItemDAO extends BaseDAO {
         sb.append(" SN_LOWER_LEVEL.ISSUED_QUANTITY, ");
         sb.append(" G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST, ");
         sb.append(" SN_LOWER_LEVEL_EXT.CURE_STEP_ORDER, ");
-        sb.append(" SN_LOWER_LEVEL_EXT.CURE_SUB_STEP_ORDER ");
+        sb.append(" SN_LOWER_LEVEL_EXT.CURE_SUB_STEP_ORDER, ");
+        sb.append(" SN_LOWER_LEVEL.LL_SUPPLY_TYPE ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN SN_LOWER_LEVEL_EXT ");
         sb.append("        ON (SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL_EXT.SN_LOWER_LEVEL_PK)  ");
@@ -3909,7 +3910,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("		MAX(UL_REV) UL_REV \n");
         sql.append("	FROM SN_BOM_UPPER \n");
         sql.append("    WHERE R_STATUS = 'A' \n");
-        sql.append("	GROUP BY BUSINESS_UNIT, ULSN, WORK_ORDER, UL_PART_NUMBER, UL_PART_REV) SN_UL ON \n");
+        sql.append("	GROUP BY BUSINESS_UNIT, ULSN) SN_UL ON \n");
         sql.append("	( SN_BOM_LOWER.BUSINESS_UNIT = SN_UL.BUSINESS_UNIT \n");
         sql.append("	AND SN_BOM_LOWER.LL_ULSN = SN_UL.ULSN \n");
         sql.append("	AND SN_BOM_LOWER.UL_REV = SN_UL.UL_REV ) \n");

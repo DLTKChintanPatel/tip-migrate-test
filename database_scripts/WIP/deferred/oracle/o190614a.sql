@@ -1,2 +1,0 @@
-/* Delete the Menu Item Access entry for Audit Scheduling, as it has been decided that this is being eliminated from the Web client, as per ticket 36825. */
-DELETE FROM AC_MENU WHERE MENU_ITEM = 'frmAmAuditMaint';

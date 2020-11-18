@@ -1,4 +1,4 @@
-// LINT_TAG C71D05F9BBB1D9DB32091FFFA33F0C9A0B03CE3D41E05A717891BB7FA7874A1C
+// LINT_TAG 598B11C73F74D9C4437484F1C4BDAA51ADA71F66AE087DCA900FC59738B1064A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
@@ -35,10 +35,13 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
+
 import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
@@ -783,6 +786,12 @@ public class DeviceApprovalService {
         LinkedHashMap<Integer, String> opMap = new LinkedHashMap();
         List<GWorkOrderOperationSteps> operationStepsList = deviceApprovalDAO.getWorkOrderOperationSteps(
                 snUpperLevel, useAltOpDeviceApproval, useDeviceHistoryOnly);
+        if (!isNull(operationStepsList) && !operationStepsList.isEmpty()) {
+            operationStepsList = operationStepsList.stream()
+                    .sorted(Comparator.comparingLong(GWorkOrderOperationSteps::getStepOrder)
+                            .thenComparingLong(GWorkOrderOperationSteps::getStepOrderSub)).collect(Collectors.toList());
+            operationStepsList.remove(operationStepsList.size() - 1);
+        }
 
         for(GWorkOrderOperationSteps operationStep : operationStepsList) {
             sbMsg.setLength(0);
@@ -872,26 +881,32 @@ public class DeviceApprovalService {
             workOrder = snUpperLevel.getWorkOrder();
         }
         List<GWorkOrderStepRoutingDTO> gWoRoutingStepList = deviceApprovalDAO.getWoOperationRoutingSteps(snUpperLevel.getBusinessUnit(), workOrder, snSetup);
-        for(GWorkOrderStepRoutingDTO gWoRoutingStep : gWoRoutingStepList) {
-            sbMsg.setLength(0);
-            foundException = false;
+        if (!isNull(gWoRoutingStepList) && !gWoRoutingStepList.isEmpty()) {
+            gWoRoutingStepList = gWoRoutingStepList.stream()
+                    .sorted(Comparator.comparingLong(GWorkOrderStepRoutingDTO::getStepOrder)
+                            .thenComparingLong(GWorkOrderStepRoutingDTO::getStepOrderSub)).collect(Collectors.toList());
+            gWoRoutingStepList.remove(gWoRoutingStepList.size() - 1);
+            for(GWorkOrderStepRoutingDTO gWoRoutingStep : gWoRoutingStepList) {
+                sbMsg.setLength(0);
+                foundException = false;
 
-            if(!gWoRoutingStep.getOperationStatus().equalsIgnoreCase("C")) {
-                resultList.add(getExcept(indentLevel, "INCOMPLETE INSPECTION OPERATION"));
-                foundException = true;
-            }
+                if(!gWoRoutingStep.getOperationStatus().equalsIgnoreCase("C")) {
+                    resultList.add(getExcept(indentLevel, "INCOMPLETE INSPECTION OPERATION"));
+                    foundException = true;
+                }
 
-            if(foundException || showFullReport) {
-                sbMsg.append(getIndent(indentLevel))
-                        .append("  -  WO: ")
-                        .append(denull(gWoRoutingStep.getWorkOrder()))
-                        .append("  Operation: ")
-                        .append(denull(gWoRoutingStep.getOperationCode()))
-                        .append("  Step Order: ")
-                        .append(denull(String.valueOf(gWoRoutingStep.getStepOrder())))
-                        .append("  Step Order Sub: ")
-                        .append(denull(String.valueOf(gWoRoutingStep.getStepOrderSub())));
-                resultList.add(sbMsg.toString());
+                if(foundException || showFullReport) {
+                    sbMsg.append(getIndent(indentLevel))
+                            .append("  -  WO: ")
+                            .append(denull(gWoRoutingStep.getWorkOrder()))
+                            .append("  Operation: ")
+                            .append(denull(gWoRoutingStep.getOperationCode()))
+                            .append("  Step Order: ")
+                            .append(denull(String.valueOf(gWoRoutingStep.getStepOrder())))
+                            .append("  Step Order Sub: ")
+                            .append(denull(String.valueOf(gWoRoutingStep.getStepOrderSub())));
+                    resultList.add(sbMsg.toString());
+                }
             }
         }
         return resultList;

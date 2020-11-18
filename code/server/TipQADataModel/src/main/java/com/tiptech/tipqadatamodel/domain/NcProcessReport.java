@@ -1,4 +1,4 @@
-// LINT_TAG 63978FC8B46C117A0C3294BB326E8D27C7003FB9A496D5EFCD89668CF5B4FD3F
+// LINT_TAG 34C44D6CC4958C0DECF7699CFB0B6CA90CFC6A1AFC2B5A4A3C53F80B55A37BBB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -71,6 +71,7 @@ public class NcProcessReport  extends DomainBase {
      private String printTaskPlanEnd;
      private String suppressSubassy;
      private String groupReportBy;
+     private String dfltCustomerReportable;
 
     public NcProcessReport() {
     }
@@ -611,9 +612,13 @@ public class NcProcessReport  extends DomainBase {
         this.groupReportBy = groupReportBy;
     }
 
+    public String getDfltCustomerReportable() {
+        return dfltCustomerReportable;
+    }
 
-
-
+    public void setDfltCustomerReportable(String dfltCustomerReportable) {
+        this.dfltCustomerReportable = dfltCustomerReportable;
+    }
 }
 
 

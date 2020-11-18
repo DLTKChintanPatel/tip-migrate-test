@@ -1,4 +1,4 @@
-// LINT_TAG CA88042400F165CD3AA5ED5B6CE514BA900F7412EE34B0A8912D415CB636BEB0
+// LINT_TAG AAD9CEB692ADDC1670CEF276E315D49267FB45FDF111639CC232800E5EA7C98D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,7 +97,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.enums.ReportEnums.GT_RR_APPRAISER_CHART_SERIES_TYPE;
-import edu.emory.mathcs.backport.java.util.Collections;
+import java.util.Collections;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;

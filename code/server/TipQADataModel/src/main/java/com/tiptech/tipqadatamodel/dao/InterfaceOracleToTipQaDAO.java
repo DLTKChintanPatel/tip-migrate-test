@@ -1,4 +1,4 @@
-// LINT_TAG F849E57A85FADEA9A96149A650041264414B5C40F92DDEAA30B513A319202014
+// LINT_TAG DB5139FC117DC6BC705413D2028920171BF919A9DCB2990F9335C25D75CA8696
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -278,7 +278,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     viewColumns.append(" LL_EFFECT_START_DATE, ");
                     viewColumns.append(" LL_EFFECT_END_DATE, ");
                     viewColumns.append(" LL_REF_DESIGNATOR, ");
-                    viewColumns.append(" QTY_TYPE ");
+                    viewColumns.append(" QTY_TYPE, ");
+                    viewColumns.append(" LL_SUPPLY_TYPE ");
                     sql.append(viewColumns);
                     sql.append(" from TIPQA_MBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
@@ -1252,7 +1253,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     viewColumns.append(" LL_EFFECT_END_DATE, ");
                     viewColumns.append(" LL_COMMENTS, ");
                     viewColumns.append(" LL_REF_DESIGNATOR, ");
-                    viewColumns.append(" QTY_TYPE ");
+                    viewColumns.append(" QTY_TYPE, ");
+                    viewColumns.append(" LL_SUPPLY_TYPE ");
                     sql.append(" SELECT " + viewColumns + " from TIPQA_WOBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                     sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
@@ -5216,7 +5218,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sn Transactions");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             if(isNull(agentOptions.subInventories) || agentOptions.subInventories.isEmpty() ) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Sn Transaction Filter 'Sub Inventory' is empty", logs);
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Sn Transaction Filter 'Sub Inventory' is empty");
                 return false;
             }
             Date lastRan = null;
@@ -5368,7 +5371,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Lot Transactions");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             if(isNull(agentOptions.subInventories) || agentOptions.subInventories.isEmpty() ) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Lot Transaction Filter 'Sub Inventory' is empty" , logs);
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Lot Transaction Filter 'Sub Inventory' is empty");
                 return false;
             }
             Date lastRan = null;

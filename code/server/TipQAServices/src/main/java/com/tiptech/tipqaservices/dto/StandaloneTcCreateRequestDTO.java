@@ -1,4 +1,4 @@
-// LINT_TAG D7C34B1CD4D00871FD65C9DDA414AECE678289321D77E6DEC95B23F5DE378597
+// LINT_TAG C6CC504603EC22176E1022A9C35FE08056A7D78572A8BA4F2899AEA2B6CFD02F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,14 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.math.BigDecimal;
+import java.util.Date;
 
 /**
  *
@@ -34,6 +40,9 @@ public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
     private boolean skipBomUpperLevelValidation;
     private boolean onlyCreateSNUpper;
     private String traceBomPartRev;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
+    private Date configEffDate;
     
     //flags
     private boolean isPnAccepted;
@@ -183,6 +192,14 @@ public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
 
     public void setUlReceiverNumber(String ulReceiverNumber) {
         this.ulReceiverNumber = ulReceiverNumber;
+    }
+
+    public Date getConfigEffDate() {
+        return configEffDate;
+    }
+
+    public void setConfigEffDate(Date configEffDate) {
+        this.configEffDate = configEffDate;
     }
 
     public boolean isSkipBomUpperLevelValidation() {

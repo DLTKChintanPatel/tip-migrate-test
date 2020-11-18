@@ -31,13 +31,27 @@
             <version>19.8.0.0</version>
         </dependency>
         <!-- Microsoft JDBC Driver 6.2, Fully compliant with JDBC specifications 4.1 and 4.2 -->
+        
         <dependency>
             <groupId>com.microsoft.sqlserver</groupId>
             <artifactId>sqljdbc_6.0</artifactId>
             <version>4.2</version>
-        </dependency>	
+        </dependency>
+		
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>14.0.1</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.openjfx/javafx-fxml -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>14.0.1</version>
+        </dependency>
+
     </dependencies>
-    
+
     <build>
         <plugins>
             <plugin>

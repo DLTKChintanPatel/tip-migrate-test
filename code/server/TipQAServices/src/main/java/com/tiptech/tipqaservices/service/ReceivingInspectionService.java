@@ -1,4 +1,4 @@
-// LINT_TAG 21CD981AE081E0494C952381BC0AB5DC22D28A6A7322E4AAF1086EB39A4687D3
+// LINT_TAG 8ED2DAF1436A1272D251593CCE93E711DF2EFABF63F7B19BD6361F9442DAC653
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -60,6 +60,7 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
@@ -1945,6 +1946,22 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("SHELF_LIFE_EXPIRATION");
                 }
             }
+            GItemMasterExt partExt = itemDAO.getItemMasterExt(part.getPartNumber(), part.getBusinessUnit());
+            if(!isNull(partExt) && "T".equals(partExt.getTraceByInventoryItemNumber())) {
+                found = true;
+                for(RiTransact rt : tList) {
+                    if(isNull(rt.getInventoryItemNumber())) {
+                        found = false;
+                        break;
+                    }
+                }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
+                }
+                if(!found) {
+                    fkey.append((fkey.length() > 0 ? ", " : "")).append("INVENTORY_ITEM_NUMBER");
+                }
+            }
         }
         return fkey.toString();
     }
@@ -2722,6 +2739,10 @@ public class ReceivingInspectionService {
                         critRec.setAttachmentGrpViewable(dto.getAttachmentGrpViewable());
                         critRec.setToleranceType(dto.getToleranceType());
                         critRec.setFirstarticle(dto.getFirstarticle());
+                        critRec.setMachineDataTestName(dto.getMachineDataTestName());
+                        critRec.setMachineCapable(dto.getMachineCapable());
+                        critRec.setMachineDataDeviceId(dto.getMachineDataDeviceId());
+                        critRec.setMachineDataRetrievalMethod(dto.getMachineDataRetrievalMethod());
 
                         recList.add(critRec);
                     }
@@ -5008,6 +5029,10 @@ public class ReceivingInspectionService {
             critRec.setCritSn(!isNull(dto.getCritSn()) ? dto.getCritSn() : 0L);
             critRec.setNumResultSn(numRes.getNumResultSn());
             critRec.setInstMtsn(dto.getInstMtsn());
+            critRec.setMachineDataTestName(dto.getMachineDataTestName());
+            critRec.setMachineCapable(dto.getMachineCapable());
+            critRec.setMachineDataDeviceId(dto.getMachineDataDeviceId());
+            critRec.setMachineDataRetrievalMethod(dto.getMachineDataRetrievalMethod());
             recList.add(critRec);
         }
 
@@ -6453,6 +6478,7 @@ public class ReceivingInspectionService {
 
     public void splitRiTransactByQtyAndUpdate(RiTransact sourceTransact, List<String> inventoryList, List<String> buList, String inspectedBy) throws Exception {
         BigDecimal currentQtySn = sourceTransact.getQtySn();
+        BigDecimal initialCurrentQtySn = currentQtySn;
         int remainingRequired = inventoryList.size();
 
         String[] ignore = {"riTransactPk", "riTransactSn", "qtySn", "revision", "dateTransact", "riNcsn"};
@@ -6481,13 +6507,14 @@ public class ReceivingInspectionService {
                 saveObjectList = updateInventoryByRiTransact(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
 
                 currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
-                sourceTransact.setQtySn(currentQtySn);
-                saveObjectList.add(sourceTransact);
-
                 currentInventoryIndex ++;
                 remainingRequired --;
             }
-            currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
+        }
+
+        if(currentQtySn.compareTo(initialCurrentQtySn) != 0){
+            sourceTransact.setQtySn(currentQtySn);
+            saveObjectList.add(sourceTransact);
         }
 
         if(remainingRequired > 0) {

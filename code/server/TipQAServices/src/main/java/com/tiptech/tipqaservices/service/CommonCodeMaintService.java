@@ -1,4 +1,4 @@
-// LINT_TAG D99C84ABF0AA19872DE530FA7C7A290C452082C36FCF543C796FB93A322FBEAC
+// LINT_TAG E3B3691D471C6010254733C040A2BDB71A4152310FBA3B67F92255ADAAB70614
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -655,8 +655,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import javax.sql.rowset.serial.SerialClob;
 import java.io.File;
 import java.io.FileFilter;
+import java.lang.reflect.Method;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.InvalidParameterException;
@@ -6581,14 +6584,47 @@ public class CommonCodeMaintService {
         return labelCheckOutToolNumList;
     }
 
-    private LabelIpInsp saveLabelIpInsp(IPInspectResultCSVGenerateRequestDTO gtTransactionOutCsvData,
+    private LabelIpInsp saveLabelIpInsp(IPInspectResultCSVGenerateRequestDTO request,
                                         SaveLabelDataProcessDTO saveLabelDataProcessDTO) throws Exception {
         LabelIpInsp labelIpInsp = new LabelIpInsp();
-        PropertyHelper.copyProperties(gtTransactionOutCsvData, labelIpInsp);
+        PropertyHelper.copyProperties(request, labelIpInsp);
+        if (!isNullorEmpty(request.getRemarks())) {
+            labelIpInsp.setRemarks(new SerialClob(request.getRemarks().toCharArray()));
+        }
+        if (!isNull(request.getLotQty())) {
+            labelIpInsp.setLotQty(BigDecimal.valueOf(request.getLotQty().longValue()));
+        }
+        handleSerialListForLabelIpInsp(request, labelIpInsp);
         labelIpInsp.setBusinessUnit(saveLabelDataProcessDTO.getBusinessUnit());
         labelIpInsp.setDateGenerated(saveLabelDataProcessDTO.getCurrentDate());
         businessUnitDao.saveOrUpdateObject(labelIpInsp);
         return labelIpInsp;
+    }
+
+    private void handleSerialListForLabelIpInsp(IPInspectResultCSVGenerateRequestDTO request, LabelIpInsp labelIpInsp) throws Exception {
+        int serialListSize = request.getSerialList().size();
+        if (serialListSize > 0) {
+            String ncNumberString = "NcNumber";
+            String ncStatusString = "NcStatus";
+            Class[] argument = new Class[1];
+            for (int index = 0; index < serialListSize; index++) {
+                argument[0] = Long.class;
+                String ncNumberFunctionName = "set" + ncNumberString + String.valueOf(index + 1);
+                Long ncNumber = request.getSerialList().get(index).getChildNcsn();
+                String ncStatus = request.getSerialList().get(index).getChildNcsnStatus();
+                Method method = LabelIpInsp.class.getDeclaredMethod(ncNumberFunctionName, argument);
+                if (!isNull(ncNumber)) {
+                    method.invoke(labelIpInsp, ncNumber);
+                }
+
+                argument[0] = String.class;
+                String ncStatusFunctionName = "set" + ncStatusString + String.valueOf(index + 1);
+                method = LabelIpInsp.class.getDeclaredMethod(ncStatusFunctionName, argument);
+                if (!isNull(ncStatus)) {
+                    method.invoke(labelIpInsp, ncStatus);
+                }
+            }
+        }
     }
 
     private LabelRiInsp saveLabelRiInsp(RiResultCSVGenerateRequestDTO riResultCSVData,

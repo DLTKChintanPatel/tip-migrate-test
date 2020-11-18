@@ -1,4 +1,4 @@
-// LINT_TAG 7731A787ABEC8E73CBF7C3008644C42D486C3115A22304467FD0D9E6B48D7FEC
+// LINT_TAG 95D82C161249291EE430BB54805F303D0ADBF2DDC4E818F5C9733B0080DF9A36
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2171,7 +2171,7 @@ public class InspectionService {
         for ( InspectionCriteriaDTO inspectionCriteriaDTO : inspectionCriteriaDTOList ) {
             boolean measurementWasFound = false;
             for ( IpNumResult ipNumResult : ipNumResultList ) {
-                if ( inspectionCriteriaDTO.getCritCode().equals( ipNumResult.getCritCode() )
+                if ( !isNull(inspectionCriteriaDTO.getCritCode()) && inspectionCriteriaDTO.getCritCode().equals( ipNumResult.getCritCode() )
                         && inspectionCriteriaDTO.getCritSN().equals( ipNumResult.getCritSn() )
                         && inspectionCriteriaDTO.getCritType().equals( ipNumResult.getCritType() ) ) {
                     measurementWasFound = true;
@@ -2970,6 +2970,9 @@ public class InspectionService {
                     fai.setFaiOrgCode( req.getFaiOrgCode() );
                     fai.setPoNumber( req.getFaiPoNumber() );
                     fai.setReason( req.getFaiReason() );
+                    fai.setCompletedBy(req.getInspBy());
+                    fai.setDateCompleted(currentDBDate);
+                    fai.setFirstDate(currentDBDate);
 
                     FaiDTO newFai = saveFirstReceipt( fai );
                     if ( newFai != null && StringUtils.isEmpty( newFai.getMessage() ) ) {
@@ -3161,7 +3164,7 @@ public class InspectionService {
             for ( InspectionSaveCritDTO inspectionSaveCritDTO : req.getIpCrit() ) {
                 IpResult ipResult = new IpResult();
                 if ( !inspectionSaveCritDTO.isIsNewCriteriaRow() ) {
-                    ipResult = inspectionDAO.getIpResult( inspectionSaveCritDTO.getBusinessUnit(), ipRecord.getIpsn(), inspectionSaveCritDTO.getCritCode(), inspectionSaveCritDTO.getCritSN(), inspectionSaveCritDTO.getCritType() );
+                    ipResult = inspectionDAO.getIpResultByPk(inspectionSaveCritDTO.getPk());
                 }
                 
                 if ( inspectionSaveCritDTO.isIsTextRevised() && !inspectionSaveCritDTO.isIsBlankInstRevised() ) {
@@ -3205,14 +3208,29 @@ public class InspectionService {
                 ipResult.setRevisionDate( currentDBDate );
                 inspectionSaveCritDTO.setInternalCritType( ipResult.getIntCritType() );
                 inspectionDAO.saveIpResult( ipResult );
+                copyProperties(ipResult, inspectionSaveCritDTO);
+                inspectionSaveCritDTO.setPk(ipResult.getIpResultPk());
                 
                 if(inspectionSaveCritDTO.isHasBeenOverridden()) {
                     long overrideMtsn = memosDAO.updateMemo("IP", inspectionSaveCritDTO.getOverrideComments(), req.getBusinessUnit(), 0);
                     GSkillLevelOverride skillOverride = new GSkillLevelOverride("IP_RESULT", ipResult.getIpResultPk(), ipResult.getRevision(), overrideMtsn, inspectionSaveCritDTO.getOverrideAttachmentGrp(), inspectionSaveCritDTO.getWhoApprovedOverride(), req.getWhoModified(), currentDBDate, ipResult.getBusinessUnit());
                     inspectionDAO.saveObject(skillOverride);
                 }
-                
-                if ( inspectionSaveCritDTO.isIsSuppressedCriteriaClearing() ) {  //JPC 5/3/16 ID#32409 clear all measurement rows for this suppressed criteria
+
+                if (inspectionSaveCritDTO.isNewBlankCriteria()) {
+                    IpNumResult ipNumResult = new IpNumResult();
+                    copyProperties(inspectionSaveCritDTO, ipNumResult);
+                    ipNumResult.setNumResultSn(0);
+                    ipNumResult.setCritSn(inspectionSaveCritDTO.getCritSN());
+                    ipNumResult.setDisplayNumber(inspectionSaveCritDTO.getRowOrder());
+                    ipNumResult.setIpsn(req.getIpsn());
+                    ipNumResult.setSerialNum(inspectionSaveCritDTO.getSerialNumber());
+                    ipNumResult.setRStatus("A");
+                    ipNumResult.setMeasurementType("A");
+                    inspectionDAO.saveIpNumResult(ipNumResult);
+                    copyProperties(ipNumResult, inspectionSaveCritDTO);
+                    inspectionSaveCritDTO.setNewBlankCriteria(false);
+                } else if ( inspectionSaveCritDTO.isIsSuppressedCriteriaClearing() ) {  //JPC 5/3/16 ID#32409 clear all measurement rows for this suppressed criteria
                     List<IpNumResult> ipNumResultList = inspectionDAO.getIpNumResultByCrit( ipResult.getIpsn(), ipResult.getBusinessUnit(), ipResult.getCritCode(), ipResult.getCritSn(), ipResult.getCritType() );
                     for ( IpNumResult ipr : ipNumResultList ) {
                         //JPC 4/12/17 34601 Do not clear serials or piece.  This breaks 32414
@@ -3250,8 +3268,8 @@ public class InspectionService {
                     ipNumResult.setRStatus( "A" );
                     ipNumResult.setWhoModified(req.getWhoModified() );
                     ipNumResult.setDateModified( currentDBDate );
-                    long numResultSn = inspectionDAO.saveIpNumResult( ipNumResult );
-                    inspectionSaveCritDTO.setNumResultSn( numResultSn );
+                    inspectionDAO.saveIpNumResult( ipNumResult );
+                    copyProperties(ipNumResult, inspectionSaveCritDTO);
                 }
                 //updateRelation current operation
                 if ( !isNull(req.isIsUpdatingOperation() ) || req.isIsUpdatingOperation() == true ) {
@@ -3796,7 +3814,7 @@ public class InspectionService {
             
             for ( SerialDTO serialList1 : serialList ) {
                 for ( IpTransact transactData1 : transactData ) {
-                    if ( serialList1.getSerialNum() == transactData1.getSerialNum() ) {
+                    if ( !isNullorEmpty(serialList1.getSerialNum()) && serialList1.getSerialNum().equals(transactData1.getSerialNum()) ) {
                         overlap.add( serialList1.getSerialNum() );
                     }
                 }
@@ -4024,8 +4042,7 @@ public class InspectionService {
         rec.setWhoModified( loginId );
     }
 
-    private FaiDTO createFirstReceipt(FaiDTO req, IpSetup ipSetup) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
+    private FaiDTO createFirstReceipt(FaiDTO req, IpSetup ipSetup, Session session) throws Exception {
 
         List<String> warningsAccepted = new ArrayList<>();
         FaiDTO response = new FaiDTO();
@@ -4134,8 +4151,7 @@ public class InspectionService {
         return response;
     }
 
-    private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup ) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
+    private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup, Session session ) throws Exception {
         List<String> warningsAccepted = new ArrayList<>();
         IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
         FaiDTO response = new FaiDTO();
@@ -4206,11 +4222,22 @@ public class InspectionService {
         }
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
-                
-        if ( req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0 ) {
-            response = createFirstReceipt( req, ipSetup );
-        } else {
-            response = updateFirstReceipt( req, ipSetup );
+        //Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
+            if ( req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0 ) {
+                response = createFirstReceipt( req, ipSetup, session );
+            } else {
+                response = updateFirstReceipt( req, ipSetup, session );
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
         }
         
         return response;
@@ -5873,7 +5900,7 @@ public class InspectionService {
         }
     }
     
-    public ReportResponseDTO generateRiReport(Long ipsn, String businessUnit) throws Exception {
+    public ReportResponseDTO generateRiReport(Long ipsn, String businessUnit, List <Long> attachmentList) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ipInProcessInspectionReport" + File.separator + "IPInProcessInspectionReport.jasper";
@@ -5881,11 +5908,11 @@ public class InspectionService {
         request.setIpsn(ipsn);
         request.setBusinessunit(businessUnit);
         request.setLockRecord(false);
-        response = this.fillRiReport(compiledReportFilePath, request);
+        response = this.fillRiReport(compiledReportFilePath, request, attachmentList);
         return response;
     }
     
-    public ReportResponseDTO fillRiReport(String compiledReportFilePath, IPInspectDetailRequestDTO request) throws Exception { 
+    public ReportResponseDTO fillRiReport(String compiledReportFilePath, IPInspectDetailRequestDTO request, List <Long> attachmentList) throws Exception {
         IPInspectionResponseDTO ipRecordDetail = getIPInspectDetail(request);
 //        BigDecimal ipsn = null;
 //        String receiverNu=null;
@@ -5902,6 +5929,7 @@ public class InspectionService {
             attachmentRequest.setModuleType("IP");
             attachmentRequest.setrStatus("A");
             attachmentRequest.setBusinessUnit(ipRecord.getBusinessUnit());
+            attachmentList.add(ipRecord.getAttachmentGrp());
             List<AttachmentResponseDTO> attachments= attachmentsDAO.getAttachmentList(attachmentRequest);
             for (AttachmentResponseDTO attachment : attachments) {
                 attachmentFileNames.add(attachment.getFilename());
@@ -5924,6 +5952,9 @@ public class InspectionService {
                 attachmentRequest.setModuleType("IP");
                 attachmentRequest.setrStatus("A");
                 attachmentRequest.setBusinessUnit(ipRecord.getBusinessUnit());
+                attachmentList.add(ipCriteria.getAttachmentGrpViewable());
+                attachmentList.add(ipCriteria.getAttachmentGrp());
+                attachmentList.add(ipCriteria.getResultAttachmentGrp());
                 attachments= attachmentsDAO.getAttachmentList(attachmentRequest);
                 List <String> attachmentFileNamesForCriteriaSubReport = new ArrayList<>();
                 for (AttachmentResponseDTO attachment : attachments) {
@@ -6070,12 +6101,18 @@ public class InspectionService {
         if (ipList.isEmpty()) {
             return warning;
         }
-        boolean open = false;
-        for (IPInspectRecord exRec : ipList) {
-            open |= (!exRec.getInspStatus().equals("C"));
-        }
-        if (open || req.getIpRec().getReinspect().equals("F")) {
-            warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
+
+        for(SerialDTO serial : req.getSerialList()) {
+            List<IPInspectRecord> ipTranceList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), null, null, req.getIpRec().getPartNumber(), serial.getDateCode(), serial.getLotCode(), serial.getHeatCode());
+
+            boolean open = false;
+            for (IPInspectRecord exRec : ipTranceList) {
+                open |= (!exRec.getInspStatus().equals("C"));
+            }
+            if (open && req.getIpRec().getReinspect().equals("F")) {
+                warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
+                return warning;
+            }
         }
         return warning;
     }

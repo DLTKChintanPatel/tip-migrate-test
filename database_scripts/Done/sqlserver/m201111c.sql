@@ -1,17 +1,17 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
-    mods by: Paul K.
-       date: 10/19/2020
+    mods by: Enosis
+       date: 11/11/2020
    versions: 10.0.0.15
-      issue: TWJ-1935
-       desc: Changing default of APPLIES_TO_MFG_PLAN column and changing column values to 'T'
+      issue: TWJ-1869
+       desc: Make WORK_ORDER_NOTE_MTSN not nullable in STG_WORK_ORDER table.
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-
-select @filename = 'm201019c'
+DECLARE @ex int
+select @filename = 'm201111c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
 if @res = 1
@@ -25,18 +25,15 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-    IF OBJECT_ID('[DF__G_OPERATI__APPLI__3A8D6B76]', 'D') IS NOT NULL 
-    Begin
-        ALTER TABLE G_OPERATION_EXT DROP CONSTRAINT DF__G_OPERATI__APPLI__3A8D6B76;
-        go
+	
 
-
-        ALTER TABLE G_OPERATION_EXT ADD CONSTRAINT DEFAULT_APPLIES_TO_MFG DEFAULT 'T' FOR APPLIES_TO_MFG_PLAN;
-        go
-
-
-        UPDATE G_OPERATION_EXT SET APPLIES_TO_MFG_PLAN = 'T';
-    END
+	set @ex = dbo.columnExists('STG_WORK_ORDER', 'WORK_ORDER_NOTE_MTSN');
+	if @ex = 1
+	begin
+		UPDATE STG_WORK_ORDER SET WORK_ORDER_NOTE_MTSN = 0 WHERE WORK_ORDER_NOTE_MTSN IS NULL;
+		ALTER TABLE STG_WORK_ORDER ALTER COLUMN WORK_ORDER_NOTE_MTSN NUMERIC(10,0) NOT NULL;
+		ALTER TABLE STG_WORK_ORDER ADD CONSTRAINT WORK_ORDER_NOTE_MTSN_CONSTRAINT DEFAULT 0 FOR WORK_ORDER_NOTE_MTSN;
+	end;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
