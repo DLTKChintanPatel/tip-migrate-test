@@ -1,4 +1,4 @@
-// LINT_TAG C7EE303CD560BEF8ECA9C3D6E20BD734DA9FE79A9E07FAF7245A5BA3C3D9C3EA
+// LINT_TAG 42554C9365632491BE3ECED0463832316620F8CE84BA6B0841C1A4C9D6806DEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,6 +148,7 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
     private String llPartPlanner;
     private String phantomNextAssembly;
     private String ecpNumber;
+    private String llInventoryItemNumber;
     
     //NC
     private long ncsn;
@@ -1037,6 +1038,14 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
 
     public void setInventoryItemNumber(String inventoryItemNumber) {
         this.inventoryItemNumber = inventoryItemNumber;
+    }
+
+    public String getLlInventoryItemNumber() {
+        return llInventoryItemNumber;
+    }
+
+    public void setLlInventoryItemNumber(String llInventoryItemNumber) {
+        this.llInventoryItemNumber = llInventoryItemNumber;
     }
 
     public void setIndenturedData(){

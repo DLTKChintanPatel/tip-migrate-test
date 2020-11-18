@@ -1,4 +1,4 @@
-// LINT_TAG EB8E6A80F238764A6B5198178C59C1D5C5ED9AB1D898EBFEEFB2AD4423C7F9E2
+// LINT_TAG 91943D383EB6532BB14A8D46D937706B87B05A4A7D9C9C734E622A16E7F716A7
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1391,6 +1391,7 @@ public class TraceableConfigurationListService {
             TraceableIndenturedTreeView tempTree = new TraceableIndenturedTreeView();
 
             BeanUtils.copyProperties(tempTree, lowerList1);
+            tempTree.setLlInventoryItemNumber(lowerList1.getInventoryItemNumber());
             tempTree.setParentId(req.getUlsn());
             List<Nonconform> ncList = new ArrayList<>();
             boolean isNcOpen = false;
@@ -3057,6 +3058,7 @@ public class TraceableConfigurationListService {
         parameters.put("serialNumberRight", request.getUpperLevelRecord().getCustomerSerialNumber());
         parameters.put("approved", request.getUpperLevelRecord().getDeviceApproved().equals("T") ? "Yes" : "No");
         parameters.put("dateRev", request.getUpperLevelRecord().getDateModified()); //Not sure
+        parameters.put("inventoryItemNumber", request.getUpperLevelRecord().getInventoryItemNumber());
         List<TraceableConfigReportListDTO> lowerLevelList = new ArrayList();
         for(Pair<TraceableIndenturedTreeView, String> printableItem : printableList) {
             if(printableItem.getLeft().getParentId() != 0) {
@@ -3067,6 +3069,7 @@ public class TraceableConfigurationListService {
                 listRow.setSnNumber(printableItem.getLeft().getLlSerialNumber());
                 listRow.setPartNumberDesc(printableItem.getLeft().getPartDesc());
                 listRow.setFolderLoc(printableItem.getRight().replace(topLevelFolderPath + File.separator, ""));
+                listRow.setInventoryItemNumber(printableItem.getLeft().getLlInventoryItemNumber());
                 lowerLevelList.add(listRow);
             }
         }
@@ -3192,6 +3195,7 @@ public class TraceableConfigurationListService {
         headers.add(new CSVField("llPartPlanner", "PART_PLANNER"));
         headers.add(new CSVField("phantomNextAssembly", "PHANTOM_NEXT_ASSEMBLY"));
         headers.add(new CSVField("ecpNumber", "ECP_NUMBER"));
+        headers.add(new CSVField("inventoryItemNumber", "UPPER_LEVEL_INVENTORY_ITEM_NUMBER"));
         return headers;
     }
     
@@ -3409,6 +3413,9 @@ public class TraceableConfigurationListService {
             }
             if(printableItem.getLeft().getEcpNumber()!= null) {
                 entry.put("ecpNumber", printableItem.getLeft().getEcpNumber());
+            }
+            if(printableItem.getLeft().getInventoryItemNumber()!= null) {
+                entry.put("inventoryItemNumber", printableItem.getLeft().getInventoryItemNumber());
             }
             entries.add(entry);
         }
