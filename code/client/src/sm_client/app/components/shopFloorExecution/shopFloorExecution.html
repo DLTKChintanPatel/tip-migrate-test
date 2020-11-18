@@ -2304,8 +2304,8 @@
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:100%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" style="display: inline-block;">{{vm.vari[0].RECORD_TRACEABILITY}}</h5>
-                <div style="display: inline-block; padding-left: 10px;">
+                <h5 class="modal-title" style="display: inline-block;" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">{{vm.vari[0].RECORD_TRACEABILITY}}</h5>
+                <div style="display: inline-block; padding-left: 10px;" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
                     <input id="barCodeInputTraceabilityModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'recordTraceabilityModal')" ng-model="vm.barCodeInput" autofocus />
                 </div> 
                 <button type="button" class="btn btn-sm btn-primary pull-right ng-binding" ng-click="vm.okRecordTraceability()">Ok</button>
@@ -2319,7 +2319,7 @@
                                     <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
                                 </label>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-4" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
                                 <label> {{vm.vari[0].TRACEABLE_ITEM}}
                                     <select class="form-control" ng-disabled="vm.domain.sfeViewOnly"
                                         ng-hide="vm.hideTraceableItemAndValue()"
@@ -2328,7 +2328,7 @@
                                     </select>
                                 </label>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-3" ng-if="vm.userData.businessUnitObj.materialTransaction != 'T'">
                                 <label> {{vm.vari[0].VALUE}}
                                     <input type="text" class="form-control" 
                                         ng-hide="vm.hideTraceableItemAndValue()"
@@ -2362,7 +2362,7 @@
                                 ng-click="vm.applyValue()">{{vm.vari[0].APPLY_VALUE}}
                             </button>
                             <button type="button" class="btn btn-sm btn-primary btn-inline"
-                                ng-disabled="vm.showTcmItemsOnly" ng-click="vm.openTransactMaterialModal()">{{vm.vari[0].TRANSACT_MATERIAL}}
+                                ng-disabled="vm.showTcmItemsOnly" ng-click="vm.openTransactMaterialModal()" ng-if="vm.userData.businessUnitObj.materialTransaction == 'T'">{{vm.vari[0].TRANSACT_MATERIAL}}
                             </button>
                             <button class="btn btn-primary btn-sm btn-inline" type="button" 
                                 ng-mousedown="vm.cancelRecordTraceability()" 
