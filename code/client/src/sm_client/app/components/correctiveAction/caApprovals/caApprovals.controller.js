@@ -1,4 +1,4 @@
-// LINT_TAG CA7233FC84265F6F0B10A7FBD8F6B6CD9C8CACC66306E85159F26EEC5D9CBEBE
+// LINT_TAG D2A15956A6EEFE105EC67DE62F19C5DFA229033A3CD190293192098FFD2A32DD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1037,6 +1037,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsFollowup336) || this.userData.menuAccessMap.CAtsFollowup336 == 'N') {
                     this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
                 } else {
+                    this.domain.canLoadFollowUpCommentData = true;
                     this.$state.go( 'app.correctiveaction.cafollowup', params );
                 }
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );

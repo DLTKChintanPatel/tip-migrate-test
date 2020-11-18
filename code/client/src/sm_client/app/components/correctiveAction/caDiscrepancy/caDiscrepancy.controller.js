@@ -1,4 +1,4 @@
-// LINT_TAG 79E0996209D99906C85F1100A2EE3B690400EBD44B00E1884A07D335D63A9D6B
+// LINT_TAG 38DB075E82E54204A78149D7D83688F2BC6473F8344AA96A2C2BAACAED13307E
 
 'use strict';
 import $log from 'hlog';
@@ -1141,9 +1141,8 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     handleDefaultDiscrepanyDesc (caTypeExt) {
         return this.getDefaultDiscrepanyDescData(caTypeExt.discrepancyDesc, caTypeExt.discrepancyDescTable).then(      (discrepancyDescData)=>{
-            this.caLineItem.discrepSourceMtsn = discrepancyDescData.standMessMtsn || discrepancyDescData.standardTextMtsn;
-            this.caLineItem.discrepSourceModule = discrepancyDescData.moduleType || "CA";
-            this.caLineItem.discrepSourceBU = discrepancyDescData.businessUnit;
+            this.caLineItem.discrepMtsn = discrepancyDescData.standMessMtsn || discrepancyDescData.standardTextMtsn;
+            this.caLineItem.discrepModuleType = discrepancyDescData.moduleType || "CA";
             return this.getStandardTextMemo(discrepancyDescData).then(() => {
                 return this.actuallyAppendStandardText('R');
             });

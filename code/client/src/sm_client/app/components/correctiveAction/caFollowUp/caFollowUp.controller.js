@@ -1,4 +1,4 @@
-// LINT_TAG C2EAD164ED3B5E266A423095254286CB4D044551B76887CD2B10CD9FC3067DD4
+// LINT_TAG 25EAF8FF2CEA5E6EE075AB9AAA6F876EF3D0DE6DF5D0C7D5E3845ECC60D5F8D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -545,18 +545,20 @@ class CaFollowUpController extends CorrectiveActionController {
             this.getDefaultContacts();
         }
 
-        if (this.shouldLoadDefaultFollowUpText()) {
-            this.handleDefaultFollowUpDesc(this.caType.caTypeExt).then(()=>{
+        if (this.shouldLoadDefaultFollowUpCommentData()) {
+            this.handleDefaultFollowUpCommentData(this.caType.caTypeExt).then(()=>{
                 this.saveData();
+                this.domain.canLoadFollowUpCommentData = false;
             });
         }
     }
 
-    shouldLoadDefaultFollowUpText() {
-        return this.caType.caTypeExt && this.caType.caTypeExt.followUpDesc;
+    shouldLoadDefaultFollowUpCommentData() {
+        return this.caType.caTypeExt && this.caType.caTypeExt.followUpDesc && !(this.caRecord.attachGrpFlw || this.caRecord.followupText)
+            && (this.domain.canLoadFollowUpCommentData || this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'WCA' || this.caRecord.caStatus == 'WA');
     }
 
-    handleDefaultFollowUpDesc(caTypeExt) {
+    handleDefaultFollowUpCommentData(caTypeExt) {
         return this.getDefaultFollowUpDescData(caTypeExt.followUpDesc, caTypeExt.followUpDescTable).then((followUpDescData)=>{
             return this.getStandardTextMemo(followUpDescData).then(() => {
                 return this.actuallyAppendStandardText('R');
@@ -1431,7 +1433,7 @@ class CaFollowUpController extends CorrectiveActionController {
 
     actuallyAppendStandardText (appendOrReplace) {
         let responsePromise = Promise.resolve();
-        if ( this.standardTextAttachSettings.attachmentGrp != 0 ) {
+        if (this.standardTextAttachSettings.attachmentGrp != 0) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}
