@@ -18,7 +18,7 @@ class WorkCenterController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        this.validateUnAuthorizedAccess("NCfrmGWorkCenter188", "NOT_AUTHORIZED");
+        this.validateUnAuthorizedAccess("MDfrmWorkCenter953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {
