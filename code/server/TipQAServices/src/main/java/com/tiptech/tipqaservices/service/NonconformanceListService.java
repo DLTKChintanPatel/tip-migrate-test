@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataResponseDTO;
@@ -991,7 +992,7 @@ public class NonconformanceListService {
         
         if(!isNull(ignoreSupplierRestriction)) {}
 
-        GSetup setup = gSetupDAO.getGSetup();
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int)setup.getMaxRecordCount();
         int maxplus = 0;
         if(max > 0) {

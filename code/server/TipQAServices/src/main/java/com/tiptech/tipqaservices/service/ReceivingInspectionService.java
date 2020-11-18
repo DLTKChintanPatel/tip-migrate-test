@@ -1167,7 +1167,7 @@ public class ReceivingInspectionService {
         RIListResponseDTO response = new RIListResponseDTO();
         String skippable = req.getSkippable();
 
-        GSetup setup = gSetupDAO.getGSetup();
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int)setup.getMaxRecordCount();
         int maxplus = 0;
         if(max > 0) {

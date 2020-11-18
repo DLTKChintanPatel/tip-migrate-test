@@ -208,7 +208,7 @@ public class UserService {
             }
         }
 
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         gSetup.setFrcPasswordChg(new Long(90));
         short inactiveDays = 365; 
         gSetup.setPasswdInactiveNumDays(inactiveDays);
@@ -937,7 +937,7 @@ public class UserService {
             strPwErrorMessage = "PASSWORD_SAME_AS_CURRENT_ONE";
         } else {
 
-            GSetup gSetup = gSetupDAO.getGSetup();
+            GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
 
             if(gSetup.getPasswdMinLength() > 0 && newpassword.length() < gSetup.getPasswdMinLength()) {
                 strPwErrorMessage = "PASSWORD_LESSTHAN_REQUIRED_LENGTH";

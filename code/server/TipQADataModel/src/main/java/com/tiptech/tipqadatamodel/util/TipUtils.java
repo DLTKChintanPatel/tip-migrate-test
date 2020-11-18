@@ -25,6 +25,8 @@ public final class TipUtils {
     public final static String CHILKAT_UNLOCKBUNDLE_CODE = "TIPTCH.CB1012021_baAEKULg7R5i";
 
     public final static String DECLIC_PRIVATE_KEY = "TipTechWeb2020";
+
+    public final static String TIPWEB_IDENTIFIER = "WEB";
     
     public static void loadDependentLibs(String absoluteContextPath) {
         boolean isOSUnixBased = true;

@@ -16,6 +16,8 @@ public class AcSecurityGroupExt {
     private String allowAcLabelPrint;
     private String allowFreeformToUser;
     private String allowDenyApqType;
+    private String viewOnlySecurityGroup;
+
     // one-to-one
     @JsonIgnore
     private AcSecurityGroup acSecurityGroup;
@@ -27,6 +29,7 @@ public class AcSecurityGroupExt {
         this.allowAcLabelPrint = "F";
         this.allowFreeformToUser = "F";
         this.allowDenyApqType = "D";
+        this.viewOnlySecurityGroup="F";
     }
 
     public long getAcSecurityGroupPk() {
@@ -92,5 +95,13 @@ public class AcSecurityGroupExt {
 
     public void setAllowDenyApqType(String allowDenyApqType) {
         this.allowDenyApqType = allowDenyApqType;
+    }
+
+    public String getViewOnlySecurityGroup() {
+        return viewOnlySecurityGroup;
+    }
+
+    public void setViewOnlySecurityGroup(String viewOnlySecurityGroup) {
+        this.viewOnlySecurityGroup = viewOnlySecurityGroup;
     }
 }

@@ -53,6 +53,7 @@ public class AcSecurityGroupDTO implements Serializable {
     private String allowAcLabelPrint;
     private String allowFreeformToUser;
     private String allowDenyApqType;
+    private String viewOnlySecurityGroup;
 
     public AcSecurityGroupDTO() {
     }
@@ -335,5 +336,13 @@ public class AcSecurityGroupDTO implements Serializable {
 
     public void setAllowDenyApqType(String allowDenyApqType) {
         this.allowDenyApqType = allowDenyApqType;
+    }
+
+    public String getViewOnlySecurityGroup() {
+        return viewOnlySecurityGroup;
+    }
+
+    public void setViewOnlySecurityGroup(String viewOnlySecurityGroup) {
+        this.viewOnlySecurityGroup = viewOnlySecurityGroup;
     }
 }

@@ -39,7 +39,7 @@ import org.apache.logging.log4j.Logger;
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "7.10.3"; 
+    public static final String TARGET_TIPQA_VERSION = "10.0.0.15";
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     
@@ -59,8 +59,8 @@ public class LicenseService {
         String qaVersion = TARGET_TIPQA_VERSION; 
         boolean isLogout = licenseRequestDTO.getIsLogout();
 
-        Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
+        Boolean isVersionAbove77 = Boolean.FALSE;
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense1(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;
 
@@ -161,7 +161,7 @@ public class LicenseService {
         String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
         boolean isLogout = licenseRequestDTO.getIsLogout();
         Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);     
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense1(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;
 
@@ -298,7 +298,10 @@ public class LicenseService {
                         || licenseInfo.hasSPCLicense()
                         || licenseInfo.hasTCMLicense()
                         || licenseInfo.hasTMLicense()
-                        || licenseInfo.hasAPQLicense())) {
+                        || licenseInfo.hasAPQLicense()
+                        || licenseInfo.hasViewOnlyLicense()
+                        || licenseInfo.hasCustomerLicense()
+                        || licenseInfo.hasSupplierLicense())) {
                     isAccessAllowed = true;
                 }
                 break;
@@ -380,8 +383,6 @@ public class LicenseService {
                 }
                 break;
 
-
-
             case "CustomerLicense" :
                     if(licenseInfo.hasCustomerLicense()){
                         isAccessAllowed = true;
@@ -410,7 +411,7 @@ public class LicenseService {
                 if(licenseInfo.hasRSKLicense()){
                     isAccessAllowed = true;
                 }
-                     break;
+                    break;
 
                 case "PSR" :
                 if(licenseInfo.hasPSRLicense()){
@@ -485,6 +486,8 @@ public class LicenseService {
         licenseResponseDTO.setApq(licenseInfo.hasAPQLicense());
         licenseResponseDTO.setSqm(licenseInfo.hasSqmLicense());
         licenseResponseDTO.setMes(licenseInfo.hasMESLicense());
+        licenseResponseDTO.setFme(licenseInfo.hasFMELicense());
+        licenseResponseDTO.setRsk(licenseInfo.hasRSKLicense());
         licenseResponseDTO.setiDeltek(licenseInfo.hasIDeltekLicense());
         licenseResponseDTO.setiMSDAX(licenseInfo.hasIMSDAXLicense());
         licenseResponseDTO.setiManu(licenseInfo.hasIManuLicense());
@@ -492,10 +495,20 @@ public class LicenseService {
         licenseResponseDTO.setiSAP(licenseInfo.hasISAPLicense());
         licenseResponseDTO.setiInfor(licenseInfo.hasIInforLicense());
         licenseResponseDTO.setiGeneric(licenseInfo.hasIGenericLicense());
+        licenseResponseDTO.setViewonlylicense(licenseInfo.hasViewOnlyLicense());
+        licenseResponseDTO.setSupplierlicense(licenseInfo.hasSupplierLicense());
+        licenseResponseDTO.setCustomerlicense(licenseInfo.hasCustomerLicense());
+        licenseResponseDTO.setLocation(licenseInfo.getQaLicense().location);
         licenseResponseDTO.setModSeats(licenseInfo.getQaLicense().modSeats);
         licenseResponseDTO.setPsSeats(licenseInfo.getQaLicense().psSeats);
         licenseResponseDTO.setSfeSeats(licenseInfo.getQaLicense().sfeSeats);
+        licenseResponseDTO.setSiteName(licenseInfo.getQaLicense().siteName);
+        licenseResponseDTO.setViewonlyseats(licenseInfo.getQaLicense().viewonlyseats);
+        licenseResponseDTO.setSupplierseats(licenseInfo.getQaLicense().supplierseats);
+        licenseResponseDTO.setCustomerseats(licenseInfo.getQaLicense().customerseats);
         licenseResponseDTO.setSqmSeats(licenseInfo.getQaLicense().sQMSeats);
         licenseResponseDTO.setExpiration(licenseInfo.getQaLicense().expiration);
+        licenseResponseDTO.setInstanceID(licenseInfo.qaLicense.instanceID);
+
     }
 }
