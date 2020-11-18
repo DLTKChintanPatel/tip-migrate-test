@@ -1,4 +1,4 @@
-// LINT_TAG 76D3B78D4E70A3BA57ABFA38532C4BED2C6D7878FD0FFD5266AC4D047740DF53
+// LINT_TAG EAB146FCA5A5DA7A5BF1CD9EACED3820CCAA03E295B1836406CDDFBC1C5D8521
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1764,7 +1764,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                     dataSegmentSaved.then(() => {
                                         this.updateViews();
                                         this.setIsStatusViewOnly(false);
-    
+
                                         let CaList = this.domain.getCurrentGridResults();
                                         CaList.push(this.caRecord);
                                         this.domain.setCurrentGridResults(CaList);
@@ -2200,9 +2200,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
                 // this.drawAsterisks();
                 this.updateViews();
-                if (this.loadCustomDataFromOtherModule) {  
+                if (this.loadCustomDataFromOtherModule) {
                     this.loadCustomDataFromOtherModule = false;
-                    if (this.stateParams.caDataInfo && this.stateParams.caDataInfo.caRecordParams && this.stateParams.caDataInfo.caRecordParams.customElementsData && this.stateParams.caDataInfo.caRecordParams.customElementsData.length>0) {
+                    if (this.stateParams.caDataInfo && this.stateParams.caDataInfo.caRecordParams && this.stateParams.caDataInfo.caRecordParams.customElementsData && this.stateParams.caDataInfo.caRecordParams.customElementsData.length > 0) {
                         this.assignCustomDataToElement(this.stateParams.caDataInfo.caRecordParams.customElementsData);
                     }
                 }
@@ -2344,7 +2344,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, "F", "F");
                 this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F", "F");
             }
-             //enable disable custom data elements based on isLocked param
+            //enable disable custom data elements based on isLocked param
             if (this.lookUpUIElementById) {
                 for (var key in this.lookUpUIElementById) {
                     if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
@@ -3913,11 +3913,12 @@ class CaIdentificationController extends CorrectiveActionController {
                         calineD.discrepSourceMtsn = parentLines[j].nclineMtsn;
                         calineD.discrepSourceBU = parentLines[j].businessUnit;
                         calineD.discrepSourceModule = this.stateParams.fromModule;
+                        calineD.attachmentGrp = parentLines[j].defaultAttachmentGrp;
                     } else if (parentLines[j].loadDefaultDiscrepancyDesc) {
                         calineD.discrepSourceMtsn = parentLines[j].discrepSourceMtsn;
                         calineD.discrepSourceBU = parentLines[j].discrepSourceBU;
                         calineD.discrepSourceModule = parentLines[j].discrepSourceModule;
-                        calineD.attachmentGrp = parentLines[j].attachmentGrp;
+                        calineD.attachmentGrp = parentLines[j].defaultAttachmentGrp;
                     }
                     caLineDList.push(calineD);
                 }

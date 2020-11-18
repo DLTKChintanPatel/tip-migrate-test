@@ -1,4 +1,4 @@
-// LINT_TAG AA8519CF245B530E10240094AB7FB9D2CF72F4E7049CE32111C85F161175CECF
+// LINT_TAG FF732EF47BC6BC92BA0D75F995108CB6823985BD2036664146A9D7028DC42AB4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -495,7 +495,8 @@ class NonconformanceController extends ComponentController {
             'showSubassy':             true,
             'includeSerials':          true,
             'includeNonSerials':       true,
-            'onlySelectedLines':       false
+            'onlySelectedLines':       false,
+            'customerReportable':      false
         };
         this.ncReportOptionChanged();
         this.processReport.letters = [];
@@ -2725,7 +2726,7 @@ class NonconformanceController extends ComponentController {
             elementToView.orignalIsLocked = angular.copy(elementToView.isLocked);
             elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
         }
-      
+
         if (this.isFromNcUIConfig) {
             elementToView.forceRequired = elementToView.isRequired;
             if (this.name == "ncIdentification") {
@@ -4016,6 +4017,8 @@ class NonconformanceController extends ComponentController {
                                 this.domain.ncTypeToNcProcessReportList = data.data.ncTypeToNcProcessReportList;
                                 this.filterReportSetup();
                             }
+                            let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
+                            this.processReport.customerReportable = processReportSetup ? processReportSetup.dfltCustomerReportable == 'T' : false;
                         });
                     }
                 }
@@ -4140,6 +4143,7 @@ class NonconformanceController extends ComponentController {
         let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
         this.ncProcessReport = processReportSetup ? processReportSetup : {};
         this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
+        this.processReport.customerReportable = processReportSetup ? processReportSetup.dfltCustomerReportable == 'T' : false;
     }
 
     clearSelectedLetterAndLine() {

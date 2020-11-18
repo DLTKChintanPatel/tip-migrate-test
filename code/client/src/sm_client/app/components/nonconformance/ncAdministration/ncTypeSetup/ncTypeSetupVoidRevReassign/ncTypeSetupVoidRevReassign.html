@@ -193,6 +193,11 @@
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12 col-md-12">
                                     <div>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editReportableOnDispTab"
+                                        ng-change="vm.dataModified()" />
+                                        <label>{{vm.vari[0].CUSTOMER_REPORTABLE}}</label>
+                                    </div>
+                                    <div>
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDefectOnCreateTab"
                                         ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_CODE, 'Allow_Edit_of_these_fields', 'd38ac3122ef81109ab10c9257a46f4922a15312fd5047a968a2db647c94b6cbf:24')" />
                                         <label>{{vm.vari[0].DEFECT_CODE}}</label>
