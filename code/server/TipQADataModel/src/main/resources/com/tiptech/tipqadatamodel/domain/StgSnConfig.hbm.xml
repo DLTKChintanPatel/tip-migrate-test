@@ -242,6 +242,11 @@
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>
         </property>
+        <property name="llSupplyType" type="string">
+          <column name="LL_SUPPLY_TYPE" length="80">
+	        <comment>A Supply Type value where "Bulk" indicates to ignore a given Traceable Configuration row.</comment>
+          </column>
+        </property>
     </class>
     
     <database-object>

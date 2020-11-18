@@ -1,4 +1,4 @@
-// LINT_TAG 2918117B9D8774852489DA321F225A4DC328F736A05089B478077F9CAA89D2CD
+// LINT_TAG 45133B313249D8BC32B06C702468FE6E5EA20B56C9DE01D6DAE559FCB749F190
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -83,6 +83,7 @@ public class RICriteriaRecordDTO {
     private String machineCapable;
     private String machineDataRetrievalMethod;
     private String machineDataDeviceId;
+    private String machineDataTestName;
 
     public RICriteriaRecordDTO() {
     }
@@ -629,5 +630,13 @@ public class RICriteriaRecordDTO {
 
     public void setInstAttachmentGrp(long instAttachmentGrp) {
         this.instAttachmentGrp = instAttachmentGrp;
+    }
+
+    public String getMachineDataTestName() {
+        return machineDataTestName;
+    }
+
+    public void setMachineDataTestName(String machineDataTestName) {
+        this.machineDataTestName = machineDataTestName;
     }
 }

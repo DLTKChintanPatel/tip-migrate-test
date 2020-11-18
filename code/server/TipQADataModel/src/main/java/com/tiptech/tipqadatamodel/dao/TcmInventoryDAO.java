@@ -1,4 +1,4 @@
-// LINT_TAG 9D2D576360CE52BBD9BC95CBAF4B3C2D2598415E92E99722582FC44EA7D4075B
+// LINT_TAG A3AF35F6E6F0E7D3F0BB2E8EB56749BE8C5B60E7CDD6C7B57D04197C0EEAE464
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -49,6 +49,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
@@ -1130,12 +1131,17 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" LEFT JOIN RI_PO_LINE_ITEM ON RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER \n");
         sql.append(" and RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE \n");
         sql.append(" and RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM \n");
-        sql.append(" where RI_PO_LINE_ITEM.PART_NUMBER = :partNumber \n");
-        sql.append(" and TCM_INVENTORY.PO_NUMBER = :poNumber \n");
+        sql.append(" and RI_PO_LINE_ITEM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
+        sql.append(" where TCM_INVENTORY.PART_NUMBER = :partNumber \n");
         sql.append(" and TCM_INVENTORY.PO_LINE = :poLine \n");
         sql.append(" and TCM_INVENTORY.PO_RELEASE_NUM = :poReleaseNum \n");
         sql.append(" and TCM_INVENTORY.R_STATUS = 'A' \n");
         sql.append(" and TCM_INVENTORY.BUSINESS_UNIT in (:businessUnitList)\n");
+
+        if(!isNullorEmpty(req.getPoNumber())) {
+            sql.append(" and TCM_INVENTORY.PO_NUMBER = :poNumber \n");
+        }
+
         if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) { 
             sql.append(" and TCM_INVENTORY.LOT_CODE in (:lotCodeList)\n");
         }
@@ -1145,9 +1151,13 @@ public class TcmInventoryDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnitList", businessUnitList);
         query.setParameter("poLine", req.getPoLine());
-        query.setParameter("poNumber", req.getPoNumber());
         query.setParameter("poReleaseNum", req.getPoReleaseNum());
         query.setParameter("partNumber", req.getPartNumber());
+
+        if(!isNullorEmpty(req.getPoNumber())) {
+            query.setParameter("poNumber", req.getPoNumber());
+        }
+
         if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) { 
             query.setParameter("lotCodeList", req.getLotCodeList());
         }
@@ -1315,6 +1325,7 @@ public class TcmInventoryDAO extends BaseDAO{
             row.setPartNumber(item.getPartNumber());
             row.setShelfLifeExpirationDate(item.getShelfLifeExpirationDate());
             row.setShelfLifeWipExpirationDate(item.getShelfLifeWipExpirationDate());
+            row.setRemainingRoomMinutes(item.getRemainingRoomMinutes());
             response.add(row);
         }
         return response;

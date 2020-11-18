@@ -1,4 +1,4 @@
-// LINT_TAG DFC643A4A5C7ECB3A266046A9D67D28CE70EC5AF8B567C77382E239FF9FE4DC6
+// LINT_TAG F3230060C7A66CF71BAABE8E9FEA6DFFFF16500FF56DA034B4E13FC84840D1DD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service.iFrame;
 
@@ -78,7 +78,7 @@ import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NCUtils;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import edu.emory.mathcs.backport.java.util.Collections;
+import java.util.Collections;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;

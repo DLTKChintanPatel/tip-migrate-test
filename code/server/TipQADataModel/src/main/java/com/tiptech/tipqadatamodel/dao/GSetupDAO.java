@@ -1,4 +1,4 @@
-// LINT_TAG 21B9AEEE052564FD6EF9E459A4DA39FD681FA5FC2C1D34BAE857D47B23B69E9E
+// LINT_TAG 6EF1E229B2BA7FE2578D99A568581BE6A352D3C991BC7660D3FCC5420D814AF1
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -12,6 +12,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,6 +31,7 @@ public class GSetupDAO extends BaseDAO {
     
     public GSetup getGSetup(Session session) {
         Criteria cr = session.createCriteria(GSetup.class)
+                .add(Restrictions.eq("menuHeading", "TIP"))
         .addOrder(Order.desc("gsetupSn"))
         .setMaxResults(1);
         

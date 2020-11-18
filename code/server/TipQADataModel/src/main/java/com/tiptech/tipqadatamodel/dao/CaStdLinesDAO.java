@@ -1,3 +1,4 @@
+// LINT_TAG DF46291BBFAE07E354FD7133B8C50495E7FE4F391A01EB521E58416CC2970EB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +10,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.CaStdLines;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import java.util.List;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -27,7 +30,7 @@ public class CaStdLinesDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<CaStdLines> getStandardText(List<String> businessUnitList, String caType, String useCaToStdText) {
+    public List<CaStdLines> getStandardText(List<String> businessUnitList, String caType, String useCaToStdText, String messagenum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(CaStdLines.class);
         if(useCaToStdText.equalsIgnoreCase("T")){
@@ -39,6 +42,10 @@ public class CaStdLinesDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
+        if (!StringHelper.isNullorEmpty(messagenum)) {
+            cr.add(Restrictions.eq("messagenum", messagenum));
+        }
+
         List<CaStdLines> caStdLines = cr.list();
         return caStdLines;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 60CEAB62D3C63AF44EEB202D40AD0F8FA70CE0C74EA9CC90793D6E64D0CFF4F1
+// LINT_TAG 59A082D552880476A8A22A9E4738A2C8BEC132B90E2A9B2B4EFD6C1907131CCB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,7 @@ import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIssuedToUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterDeleteReactiveDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
@@ -876,29 +877,37 @@ public class GageAndToolService {
         }
     }
     
-    public GtMasterResponseDTO deleteReactiveGtMaster(GtMasterRequestDTO req) throws Exception {
-        GtMasterResponseDTO response = new GtMasterResponseDTO();
+    public GtMasterDeleteReactiveDTO deleteReactiveGtMaster(GtMasterDeleteReactiveDTO req) throws Exception {
+        GtMasterDeleteReactiveDTO response = new GtMasterDeleteReactiveDTO();
 //        Avoid unused local variables such as 'businessUnits'
 //        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         String rStatus =  req.isIsDeleting() ? "A" : req.isIsReactivating() ? "I" : "A";
-        GtMaster gtMaster = gtMasterDao.getGtMaster(req.getBusinessUnit(), req.getToolNum(), rStatus);
+        List<String> gtMasterToolNumList = req.getToolNums();
+        List<String> failedList = new ArrayList<>();
+        for(String toolNum : gtMasterToolNumList) {
+            GtMaster gtMaster = gtMasterDao.getGtMaster(req.getBusinessUnit(), toolNum, rStatus);
 
-        if(gtMaster == null) {
-            response.setMessage("RECORD_NOT_FOUND");
-        } else {
-            if(req.isIsDeleting()) {
-                gtMaster.setRStatus("I");
-            } else if(req.isIsReactivating()){
-                gtMaster.setRStatus("A");
-            }
-            gtMaster.setWhoModified(userInfo.getLoginId());
-            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-            gtMaster.setDateModified(dateUtils.getCurrentDBDate());
-            gtMaster.setWhoModified(userInfo.getLoginId());
+            if (gtMaster == null) {
+                response.setMessage("RECORD_NOT_FOUND");
+                failedList.add(toolNum);
+            } else {
+                if (req.isIsDeleting()) {
+                    gtMaster.setRStatus("I");
+                } else if (req.isIsReactivating()) {
+                    gtMaster.setRStatus("A");
+                }
+                gtMaster.setWhoModified(userInfo.getLoginId());
+                gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+                gtMaster.setWhoModified(userInfo.getLoginId());
 //            copyProperties(req, gtMaster);
-            gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
+                gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
+            }
         }
 //        BeanUtils.copyProperties(gtMaster, response);
+        if(!failedList.isEmpty()) {
+            response.setToolNums(failedList);
+        }
         return response;
     }
     
@@ -1854,7 +1863,7 @@ public class GageAndToolService {
                 gtMaster.setStatusCodeDate(currentDbDate);
                 gtMaster.setDueDate(null);
                 gtMaster.setDateModified(currentDbDate);
-                gtMaster.setWhoModified(request.getEmployee());
+                gtMaster.setWhoModified(userInfo.getLoginId());
                 gtMaster.setLocationCode(null); 
                 gtMaster.setToolCriticalityCode(transaction.getToolCriticalityCode());
                 gtMaster.setPriority(transaction.getPriority());
@@ -2178,7 +2187,7 @@ public class GageAndToolService {
         }
         gtMaster.setStatusCodeDate(currentDbDate);
         gtMaster.setDateModified(currentDbDate);
-        gtMaster.setWhoModified(request.getEmployee());
+        gtMaster.setWhoModified(userInfo.getLoginId());
         gtMaster.setStatusCodeLogin(request.getEmployee());
         gtMaster.setDueDate(newDueDate);
         gtMaster.setEscTransDate(null);

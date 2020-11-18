@@ -1,4 +1,4 @@
-// LINT_TAG 3767F131571D534D88A0C1EBD134E918B79C54EB958090B8A06BE0CC7A49F8F0
+// LINT_TAG 832E1C875E6416E880828F3FDA7DC48B83116407839046A35EA4F2448A69B342
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,12 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
+import com.tiptech.tipqadatamodel.domain.CaPwadmin;
+import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QJoin;
@@ -97,7 +101,10 @@ public class QueryService {
     
     @Autowired
     AccessControlDAO accessControlDAO;
-    
+
+    @Autowired
+    SecurityDAO securityDAO;
+
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
 
@@ -111,6 +118,27 @@ public class QueryService {
         if ("SFE_TI".equals(qType) || "SFE_WO".equals(qType)) {
             List<QFieldDTO> temp2 = temp.stream().filter( item -> item.getId() < 100000).collect( Collectors.toList());
             temp = temp2;
+        }
+        if ("CA".equals(qType)) {
+            CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), CaPwadmin.class);
+            if (!"T".equals(caPwAdmin.getAllowFracasReporting())) {
+                List<QFieldDTO> temp2 = temp.stream().filter(item -> item.getId() != 275 /* APPLIES_TO_FRACAS */ && !"fracasid".equals(item.getqOpGroupName())).collect(Collectors.toList());
+                temp = temp2;
+            }
+        }
+        if ("CH".equals(qType)) {
+            ChPwadmin chPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), ChPwadmin.class);
+            if (!"T".equals(chPwAdmin.getAllowFracasReporting())) {
+                List<QFieldDTO> temp2 = temp.stream().filter(item -> item.getId() != 436 /* APPLIES_TO_FRACAS */ && !"fracasid".equals(item.getqOpGroupName())).collect(Collectors.toList());
+                temp = temp2;
+            }
+        }
+        if ("NC".equals(qType)) {
+            NcPwadmin ncPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), NcPwadmin.class);
+            if (!"T".equals(ncPwAdmin.getAllowFracasReporting())) {
+                List<QFieldDTO> temp2 = temp.stream().filter(item -> item.getId() != 209 /* APPLIES_TO_FRACAS */ && !"fracasid".equals(item.getqOpGroupName())).collect(Collectors.toList());
+                temp = temp2;
+            }
         }
         response.setFields(temp);
         for(QFieldDTO qf : temp) {
@@ -1402,15 +1430,24 @@ public class QueryService {
     private String getSelectQueryForCustomData(String[] parts, String tName, String tName2) {
         String tableName = parts[0];
         String colName = getModuleSpecificCustomDataColName(tableName);
+        List<String> tablesWithoutScreenName = new ArrayList<>();
+        tablesWithoutScreenName.add("DM_CUSTOM_DATA");
+        tablesWithoutScreenName.add("IP_CUSTOM_DATA");
+        tablesWithoutScreenName.add("RI_CUSTOM_DATA");
         String selectQuery = "( SELECT MAX(%5%.REVISION) FROM " + tableName + " %5% " +
                 " WHERE %1%." + colName + " = %5%." + colName +
                 " AND %1%.BUSINESS_UNIT = %5%.BUSINESS_UNIT" +
-                " AND %5%.ELEMENT_ID = %2% " +
-                " AND %5%.SCREEN_NAME = '%3%' )";
-
+                " AND %5%.ELEMENT_ID = %2% ";
+        if(!tablesWithoutScreenName.contains(tableName)) {
+            selectQuery += " AND %5%.SCREEN_NAME = '%3%' )";
+        } else {
+            selectQuery += " )";
+        }
         selectQuery = selectQuery.replaceAll("%1%", tName);
         selectQuery = selectQuery.replaceAll("%2%", parts[2]);
-        selectQuery = selectQuery.replaceAll("%3%", parts[3]);
+        if(!tablesWithoutScreenName.contains(tableName)) {
+            selectQuery = selectQuery.replaceAll("%3%", parts[3]);
+        }
         selectQuery = selectQuery.replaceAll("%5%", tName2);
         return selectQuery;
     }

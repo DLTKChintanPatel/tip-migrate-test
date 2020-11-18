@@ -1,4 +1,4 @@
-// LINT_TAG 9CB5E400073064B1B8B06A5B60B01710F4E31023F43D3D598372B2A9EF243BEE
+// LINT_TAG DB5139FC117DC6BC705413D2028920171BF919A9DCB2990F9335C25D75CA8696
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,9 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.TipqaHostSerialNumberDTO;
+import com.tiptech.tipqadatamodel.dto.TipqaInternalRcvrTransactDTO;
+import com.tiptech.tipqadatamodel.dto.TipqaRcvrTransactDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -275,7 +278,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     viewColumns.append(" LL_EFFECT_START_DATE, ");
                     viewColumns.append(" LL_EFFECT_END_DATE, ");
                     viewColumns.append(" LL_REF_DESIGNATOR, ");
-                    viewColumns.append(" QTY_TYPE ");
+                    viewColumns.append(" QTY_TYPE, ");
+                    viewColumns.append(" LL_SUPPLY_TYPE ");
                     sql.append(viewColumns);
                     sql.append(" from TIPQA_MBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
@@ -1249,7 +1253,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     viewColumns.append(" LL_EFFECT_END_DATE, ");
                     viewColumns.append(" LL_COMMENTS, ");
                     viewColumns.append(" LL_REF_DESIGNATOR, ");
-                    viewColumns.append(" QTY_TYPE ");
+                    viewColumns.append(" QTY_TYPE, ");
+                    viewColumns.append(" LL_SUPPLY_TYPE ");
                     sql.append(" SELECT " + viewColumns + " from TIPQA_WOBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                     sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
@@ -5009,7 +5014,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return viewColumns.toString();
     }
 
-    private List<Object []> getHostSerialNumbers(Session session, String viewName, boolean isSalesOrder,
+    private List<Object []> getHostSerialQueryResult(Session session, String viewName, boolean isSalesOrder,
                                               String hostOrderNumber, String hostOrganization, List<String> orgIds) {
         String serialNumberViewColums = getSerialNumberViewColums(viewName);
         StringBuilder sql = new StringBuilder(1024);
@@ -5059,55 +5064,34 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
             session = sessionFactoryORA.openSession();
 
-            List<Object[]> hostSerialNumbers = getHostSerialNumbers(session, viewName, isSalesOrder, receiver.getHostOrderNumber(),
-                    receiver.getHostOrganization(), orgIds);
+            List<TipqaHostSerialNumberDTO>hostSerialNumbers = getHostSerialNumbers(session, viewName, isSalesOrder, receiver, orgIds);
 
             if (!isNull(agentOptions.activateRISerials) && agentOptions.activateRISerials) {
-                for (Object[] queryResult : hostSerialNumbers) {
+                for (TipqaHostSerialNumberDTO hostSerialInfo : hostSerialNumbers) {
                     StgSerialNum serialNum = new StgSerialNum();
-                    String serialNumber = null;
-                    String lotNum = null;
-                    String hostOrderNumber = null;
-                    Date  hostlastImportDate =null;
-                    hostOrderNumber = queryResult[3].toString();
-                    if(isSalesOrder) {
-                        serialNumber = (String) queryResult[7];
-                        lotNum = (String) queryResult[6];
-
-                        hostlastImportDate = (Date) queryResult[4];
-                    } else{
-                        serialNumber = (String) queryResult[5];
-                        lotNum = (String) queryResult[4];
-
-                        hostlastImportDate = (Date) queryResult[0];
-                    }
-
                     serialNum.setReceiverNum(receiver.getReceiverNum());
-                    serialNum.setSerialNumber(serialNumber);
+                    serialNum.setSerialNumber(hostSerialInfo.getSerialNumber());
                     serialNum.setQuantity(BigDecimal.ONE);
                     if ("T".equals(receiver.getInspRequired())) {
                        serialNum.setAction("O");
                     } else{
                         serialNum.setAction("A");
                     }
-                    if (isNull(lotNum)) {
-                        serialNum.setLotCode(receiver.getLotNumber());
-                    } else {
-                        serialNum.setLotCode(lotNum);
-                    }
-                    serialNum.setHostOrderNumber(hostOrderNumber);
-                    serialNum.setHostLastImportDate(hostlastImportDate);
+                    serialNum.setLotCode(hostSerialInfo.getLotNum());
+                    serialNum.setHostOrderNumber(hostSerialInfo.getHostOrderNumber());
+                    serialNum.setHostLastImportDate(hostSerialInfo.getHostlastImportDate());
                     serialNum.setHostOrganization(receiver.getHostOrganization());
                     serialNum.setHostMrpType(receiver.getHostMrpType());
                     serialNum.setrStatus("A");
                     serialNum.setTransType("A");
                     serialNum.setBusinessUnit(agentInfo.getBusinessUnit());
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Serial Number Record: Receiver Number: " + serialNum.getReceiverNum() + "; Serial Number: " + serialNumber , logs);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Serial Number Record: Receiver Number: " + serialNum.getReceiverNum() + "; Serial Number: " + hostSerialInfo.getSerialNumber() , logs);
                     stgSerialNumDAO.saveSerialNum(serialNum, true, logId, agentInfo, logs);
                 }
             }
-            if( (!isNull(agentOptions.activateRISerials) && !agentOptions.activateRISerials )
-                    || hostSerialNumbers.size() == 0 && !isNull(receiver.getLotNumber()) ) {
+            if(((!isNull(agentOptions.activateRISerials) && !agentOptions.activateRISerials ) || hostSerialNumbers.size() == 0)
+                    && !StringHelper.isNullorEmpty(receiver.getLotNumber())) {
                 StgSerialNum serialNum = new StgSerialNum();
                 serialNum.setReceiverNum(receiver.getReceiverNum());
                 serialNum.setQuantity(receiver.getLotQty());
@@ -5136,6 +5120,32 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Serial Number", logs);
         return;
+    }
+
+    private List<TipqaHostSerialNumberDTO> getHostSerialNumbers(Session session, String viewName, boolean isSalesOrder,
+                                                                StgReceiver receiver, List<String> orgIds) {
+        List<TipqaHostSerialNumberDTO> hostSerialNumberDTOS = new ArrayList<>();
+        List<Object []> hostSerialQueryResult = getHostSerialQueryResult(session, viewName, isSalesOrder, receiver.getHostOrderNumber(),
+                receiver.getHostOrganization(), orgIds);
+
+        for (Object[] queryResult : hostSerialQueryResult) {
+            TipqaHostSerialNumberDTO hostSerialInfo = null;
+            if(isSalesOrder) {
+                hostSerialInfo = new TipqaInternalRcvrTransactDTO(queryResult);
+            } else{
+                hostSerialInfo = new TipqaRcvrTransactDTO(queryResult);
+            }
+
+            hostSerialInfo.setHostOrderNumber(queryResult[3].toString());
+            if (isNull(hostSerialInfo.getLotNum())) {
+                hostSerialInfo.setLotNum(receiver.getLotNumber());
+            }
+
+            if(hostSerialInfo.isValidTransactInfo()){
+                hostSerialNumberDTOS.add(hostSerialInfo);
+            }
+        }
+        return hostSerialNumberDTOS;
     }
 
     private void processSubAgentPoDistribution(StgReceiver receiver,AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
@@ -5208,7 +5218,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sn Transactions");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             if(isNull(agentOptions.subInventories) || agentOptions.subInventories.isEmpty() ) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Sn Transaction Filter 'Sub Inventory' is empty", logs);
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Sn Transaction Filter 'Sub Inventory' is empty");
                 return false;
             }
             Date lastRan = null;
@@ -5360,7 +5371,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Lot Transactions");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             if(isNull(agentOptions.subInventories) || agentOptions.subInventories.isEmpty() ) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Lot Transaction Filter 'Sub Inventory' is empty" , logs);
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Lot Transaction Filter 'Sub Inventory' is empty");
                 return false;
             }
             Date lastRan = null;

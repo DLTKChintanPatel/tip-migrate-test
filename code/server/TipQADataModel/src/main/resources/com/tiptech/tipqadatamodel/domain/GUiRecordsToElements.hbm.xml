@@ -23,8 +23,18 @@
         </composite-id>
         <property name="isRequired" type="string">
           <column length="1" name="IS_REQUIRED" not-null="true">
-            <comment>Value will be 'T' if segment is selcted as required in operation code where segment is added.</comment>
+            <comment>Value will be 'T' if segment is selected as required in UI configuration.</comment>
           </column>
+        </property>
+        <property name="isLocked" type="string">
+            <column length="1" name="IS_LOCKED" not-null="true">
+                <comment>Value will be 'T' if segment is selected as Locked in UI configuration.</comment>
+            </column>
+        </property>
+        <property name="canFlowOver" type="string">
+            <column length="1" name="CAN_FLOW_OVER" not-null="true">
+                <comment>Value will be 'T' if segment is selcted as Flow Over.</comment>
+            </column>
         </property>
         <property name="gUiElementsRevision" type="java.lang.Long">
             <column name="G_UI_ELEMENTS_REVISION" precision="10" scale="0"/>

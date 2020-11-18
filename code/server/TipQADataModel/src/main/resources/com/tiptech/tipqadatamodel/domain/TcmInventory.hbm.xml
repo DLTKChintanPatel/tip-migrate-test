@@ -181,7 +181,7 @@ and open the template in the editor.
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "TCM_INVENTORY0001" ON "TCM_INVENTORY" ("INVENTORY_ITEM_NUMBER", "BUSINESS_UNIT") 
+      CREATE UNIQUE INDEX "TCM_INVENTORY0001" ON "TCM_INVENTORY" ("INVENTORY_ITEM_NUMBER", "PART_NUMBER" ,"BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>

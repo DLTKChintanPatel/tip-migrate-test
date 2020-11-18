@@ -1,4 +1,4 @@
-// LINT_TAG A1BA038F150A2D71B06CF254F2A4983CF10AB6AEB2F91A040AD30FA309CCBC74
+// LINT_TAG 1A3F73C965E4B875FD38990BD6E2595AA9CB98F95CAAA49FC6A91AE18C0CB4AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -276,12 +276,6 @@ public class TCMInventoryMasterService {
         
         if(inventory != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_INVENTORY");
-        } else if (inventory == null && req.isIsNew() && !req.isValidationSuppress()) {
-            List<TcmInventory> inventoryListExist = tcmInventoryDAO.getAssociatedInventoryForTransact(session, reqInventory.getInventoryItemNumber(), buList);
-            if(inventoryListExist != null && !inventoryListExist.isEmpty()){
-                response.setMessage("SIMILAR_INVENTORY_EXIST");
-                response.setExistingInvRecs(inventoryListExist);
-            }
         } else if (inventory == null && !req.isIsNew()) {
             response.setMessage("RECORD_NOT_FOUND");
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 5D0FBBFFF14B3DB9B8682376EBFACE75444A37AB169344FCBF583FDC18B6661E
+// LINT_TAG 6A1E6FD29E4DDB6BF0FC99959FA23480B7D0CC3CDEC3623BC5FE10192398A384
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1053,7 +1053,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.CLASSIFICATION AS CLASSIFICATION, \n"); // 84
         sql.append("  " + riCommCritTable + ".CLASSIFICATION AS CLASSIFICATION2, \n");
         sql.append("  RI_CRITERIA.FIRSTARTICLE AS FIRSTARTICLE, \n"); // 86
-        sql.append("  " + riCommCritTable + ".FIRSTARTICLE AS FIRSTARTICLE2 \n");
+        sql.append("  " + riCommCritTable + ".FIRSTARTICLE AS FIRSTARTICLE2, \n");
+        sql.append("  RI_CRITERIA.MACHINE_DATA_TEST_NAME AS MACHINE_DATA_TEST_NAME, \n"); //88
+        sql.append("  " + riCommCritTable + ".MACHINE_DATA_TEST_NAME AS MACHINE_DATA_TEST_NAME_2 \n");
 
         sql.append(String.format("FROM %s RES \n", resultTable));
         sql.append(String.format("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES.%s AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN) \n", snField));
@@ -1199,6 +1201,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setReferenceLocation((String) item[82]);
                 dto.setClassification((String) item[84]);
                 dto.setFirstarticle((String) item[86]);
+                dto.setMachineDataTestName((String) item[88]);
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1233,6 +1236,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setReferenceLocation((String) item[83]);
                 dto.setClassification((String) item[85]);
                 dto.setFirstarticle((String) item[87]);
+                dto.setMachineDataTestName((String) item[89]);
             }
 
             response.add(dto);
@@ -1279,7 +1283,11 @@ public class ReceivingDAO extends BaseDAO {
             sql.append(" RIC.DATE_EXPIRES, \n");
             sql.append(" RIC.QUANTITY_TYPE, \n");
             sql.append(" RIC.TOLERANCE_TYPE, \n");
-            sql.append(" RIC.FIRSTARTICLE \n");
+            sql.append(" RIC.FIRSTARTICLE, \n");
+            sql.append(" RIC.MACHINE_CAPABLE, \n");
+            sql.append(" RIC.MACHINE_DATA_RETRIEVAL_METHOD, \n");
+            sql.append(" RIC.MACHINE_DATA_DEVICE_ID, \n");
+            sql.append(" RIC.MACHINE_DATA_TEST_NAME \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
             sql.append("WHERE (RIC.BUSINESS_UNIT = :parentBU) \n");
@@ -1484,7 +1492,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  G_ITEM_MASTER.COUNTRY_CODE, \n");
         sql.append("  RI_RECORD.WHO_RESP, \n");
         sql.append("  RI_RECORD.DATE_SOURCE_INSP_DUE, \n");
-        sql.append("  G_ITEM_MASTER.MODEL_NUMBER \n");
+        sql.append("  G_ITEM_MASTER.MODEL_NUMBER, \n");
+        sql.append("  RI_RECORD.DATE_APPROVED, \n");
+        sql.append("  RI_RECORD.APPROVED_BY \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1766,7 +1776,7 @@ public class ReceivingDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 95;
+                int i = 97;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -1783,6 +1793,8 @@ public class ReceivingDAO extends BaseDAO {
             dto.setWhoResp((String) item[93]);
             dto.setDateSourceInspDue((Date) item[94]);
             dto.setModelNumber((String)item[95]);
+            dto.setDateApproved((Date)item[96]);
+            dto.setApprovedBy((String)item[97]);
             results.add(dto);
         }
 

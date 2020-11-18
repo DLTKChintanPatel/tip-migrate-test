@@ -1,4 +1,4 @@
-// LINT_TAG DCEDF63C1C7A1BEAA6C966A3D7A8F688932486A2C72136C2142DD8A84D747A02
+// LINT_TAG 91D7EED5BA2C775097A133E265F8DAEF4E40D6A787FBC8DE941191C2382F49D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,8 @@ public class GSetupDTO extends BaseDTO {
     private String storeAttachmentsToFile;
     private String fileStoragePath;
     private String allowFreeFormDataset;
+    private String nonProdMegaColor;
+    private String suppressSsoApproval;
 
     //For updateRelation only
     private String loginId;
@@ -452,19 +454,19 @@ public class GSetupDTO extends BaseDTO {
     }
 
     public boolean isIsClientEnabledModuleUpdating() {
-        return isClientEnabledModuleUpdating;
+        return isClientEnabledModuleUpdating();
     }
 
     public void setIsClientEnabledModuleUpdating(boolean isClientEnabledModuleUpdating) {
-        this.isClientEnabledModuleUpdating = isClientEnabledModuleUpdating;
+        this.setClientEnabledModuleUpdating(isClientEnabledModuleUpdating);
     }
 
     public boolean isIsCommentsUpdating() {
-        return isCommentsUpdating;
+        return isCommentsUpdating();
     }
 
     public void setIsCommentsUpdating(boolean isCommentsUpdating) {
-        this.isCommentsUpdating = isCommentsUpdating;
+        this.setCommentsUpdating(isCommentsUpdating);
     }
 
     public String getDbVersionInfo() {
@@ -505,5 +507,37 @@ public class GSetupDTO extends BaseDTO {
 
     public void setAllowFreeFormDataset(String allowFreeFormDataset) {
         this.allowFreeFormDataset = allowFreeFormDataset;
+    }
+
+    public String getNonProdMegaColor() {
+        return nonProdMegaColor;
+    }
+
+    public void setNonProdMegaColor(String nonProdMegaColor) {
+        this.nonProdMegaColor = nonProdMegaColor;
+    }
+
+    public boolean isClientEnabledModuleUpdating() {
+        return isClientEnabledModuleUpdating;
+    }
+
+    public void setClientEnabledModuleUpdating(boolean clientEnabledModuleUpdating) {
+        isClientEnabledModuleUpdating = clientEnabledModuleUpdating;
+    }
+
+    public boolean isCommentsUpdating() {
+        return isCommentsUpdating;
+    }
+
+    public void setCommentsUpdating(boolean commentsUpdating) {
+        isCommentsUpdating = commentsUpdating;
+    }
+
+    public String getSuppressSsoApproval() {
+        return suppressSsoApproval;
+    }
+
+    public void setSuppressSsoApproval(String suppressSsoApproval) {
+        this.suppressSsoApproval = suppressSsoApproval;
     }
 }

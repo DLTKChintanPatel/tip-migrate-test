@@ -1,4 +1,4 @@
-// LINT_TAG 9249F2312319FD01F66370BDAD599C6BFC3F5750EB4F851C07EABB93298261D1
+// LINT_TAG 88287925E5D6C1DF331ADBD51138843095C8FA440EEC4EAA70EDE4A828DF04E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -367,6 +367,56 @@ public class LicenseService {
                         isAccessAllowed = true;
                     }
                     break;
+
+                case "ViewOnlyLicense" :
+                    if(licenseInfo.hasViewOnlyLicense()){
+                        isAccessAllowed = true;
+                    }
+                    break;
+
+            case "ViewOnlySeats" :
+                if(licenseInfo.hasViewOnlyLicense()){
+                    isAccessAllowed = true;
+                }
+                break;
+
+
+
+            case "CustomerLicense" :
+                    if(licenseInfo.hasCustomerLicense()){
+                        isAccessAllowed = true;
+                    }
+                    break;
+
+                case "CustomerSeats" :
+                    if(licenseInfo.hasCustomerLicense()){
+                        isAccessAllowed = true;
+                    }
+                break;
+
+                case "SupplierLicense" :
+                if(licenseInfo.hasSupplierLicense()){
+                    isAccessAllowed = true;
+                     }
+                      break;
+
+               case "SupplierSeats" :
+                 if(licenseInfo.hasSupplierSeatsLicense()){
+                    isAccessAllowed = true;
+                 }
+                break;
+
+                case "RSK" :
+                if(licenseInfo.hasRSKLicense()){
+                    isAccessAllowed = true;
+                }
+                     break;
+
+                case "PSR" :
+                if(licenseInfo.hasPSRLicense()){
+                    isAccessAllowed = true;
+                }
+                break;
                 default :
                     isAccessAllowed = false;
                     break;

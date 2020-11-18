@@ -1,4 +1,4 @@
-// LINT_TAG AF8D16571A51DA1ECF6E5F9664ACE0431C102973BD5963CFBC265268823F93A3
+// LINT_TAG DC2307AC873E7035BF8982739C91EBFFA66948866348452938B012FAF70C927E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.service.IpGlobalParamsSetupService;
@@ -56,6 +57,21 @@ public class IpProductSetupController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new IpSetupUpdateRequestDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ipsetup/getIpSetup", method = RequestMethod.PUT)
+    public @ResponseBody IPSetupResponseDTO getIpGlobalSetupParam(@RequestBody BaseRequestDTO req) {
+        IPSetupResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return ipGlobalParamsSetupService.getIpGlobalSetupParam(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new IPSetupResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

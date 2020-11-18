@@ -1,4 +1,4 @@
-// LINT_TAG A9CBFC83911C6F46DC7D8339241FC0989EFCAFFA07E4F314407E2B6845F1DED8
+// LINT_TAG CCA2547B3F8B2CAD0C2CA55DB1A365FC52057890FF15C21031D0DDB11CE481AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.IpSkipLot;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
@@ -48,13 +49,14 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private GWorkOrders workOrder;
     private boolean updateComment;
     private String traceableWarningMessage;
+    private IpSkipLot ipSkipLotRecord;
 
     //added for for grid of processCode's
     private List<IpRecordToProcDTO> processCodeRel;
 
     // used if we shouldn't repeat faiComplete items
     private Long faiIpsn;
-    
+
     private List<IpCritRequiredTools> critRequiredTools;
 
     public IPInspectionResponseDTO () {
@@ -242,5 +244,13 @@ public class IPInspectionResponseDTO extends BaseDTO {
 
     public void setTraceableWarningMessage(String traceableWarningMessage) {
         this.traceableWarningMessage = traceableWarningMessage;
+    }
+
+    public IpSkipLot getIpSkipLotRecord() {
+        return ipSkipLotRecord;
+    }
+
+    public void setIpSkipLotRecord(IpSkipLot ipSkipLotRecord) {
+        this.ipSkipLotRecord = ipSkipLotRecord;
     }
 }

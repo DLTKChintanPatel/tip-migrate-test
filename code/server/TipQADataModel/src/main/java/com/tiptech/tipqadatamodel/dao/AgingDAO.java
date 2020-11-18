@@ -1,4 +1,4 @@
-// LINT_TAG 7F9662EE42B9E7E9B4F30F2CC65E2DB5B97066A4CF98CCA6956C0287D6393949
+// LINT_TAG 4C787D4FA2E899677E5C93B712232A22CAF7A4B5CF1DB4354D6072ADC42219E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -130,7 +131,7 @@ public class AgingDAO extends BaseDAO {
         query.setParameter( "DELAY_MIN", delayMinutes );
         query.setParameter( "AGING_MTSN", mtsn );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
-        query.setParameter("ATTACHMENT_GRP", attachmentGrp);
+        query.setParameter("ATTACHMENT_GRP", attachmentGrp,  StandardBasicTypes.LONG);
 
         query.executeUpdate();
     }

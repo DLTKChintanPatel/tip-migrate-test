@@ -1,4 +1,4 @@
-// LINT_TAG C9A9B9FB26147EE5D158F63322D34E87272D3E160433D8AA8DB323FECC133156
+// LINT_TAG 144AFFF8B0BAD5C08A5FFF95DB7316E0FDC2C7AA6347E7F7531FC96365550FF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,8 +74,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long roomLifeWarningMinutes;
     private Long attachmentGrp;
     private String workOrder;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateContainerOpened;
     private String containerOpened;
     private String project;
@@ -83,8 +83,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private String cureType;
     private String statusType;
     private long shelfLifeDaysWip;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)

@@ -1,4 +1,4 @@
-// LINT_TAG 91DEBA350CE9A82459F60C8872B2B346DDDB49EF7095AE864AAB8963CA8EC3FD
+// LINT_TAG B6D4009492C8FBDDCFEABC605C4333351D6065D3C73966D923879B85655448C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -114,6 +114,16 @@ public class SpcService {
         businessUnits.add(request.getBusinessUnit());
         // businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<SpcSetupDTO> spcSetupDTOs = spcSetupDAO.listSpcSetups(businessUnits, null);
+        SpcSetupListResponseDTO response = new SpcSetupListResponseDTO();
+        response.setSpcSetupList(spcSetupDTOs);
+        return response;
+    }
+
+    public SpcSetupListResponseDTO getSpcSetup(SpcSetupListRequestDTO request) {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        // businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<SpcSetupDTO> spcSetupDTOs = spcSetupDAO.getSpcSetup(businessUnits);
         SpcSetupListResponseDTO response = new SpcSetupListResponseDTO();
         response.setSpcSetupList(spcSetupDTOs);
         return response;
@@ -295,7 +305,7 @@ public class SpcService {
                 copyProperties(commonCriterion, criterion);
             }
         }
-        List<SpcSetupDTO> setups = spcSetupDAO.listSpcSetups(businessUnits, null);
+        List<SpcSetupDTO> setups = spcSetupDAO.getSpcSetup(businessUnits);
         SpcSetupDTO setup = setups.get(0);
         for(int i = 0; i < request.getMeasures().size(); i++) {
             BigDecimal measure = request.getMeasures().get(i);
@@ -478,7 +488,7 @@ public class SpcService {
                 copyProperties(commonCriterion, criterion);
             }
         }
-        List<SpcSetupDTO> setups = spcSetupDAO.listSpcSetups(businessUnits, null);
+        List<SpcSetupDTO> setups = spcSetupDAO.getSpcSetup(businessUnits);
         SpcSetupDTO setup = setups.get(0);
         if (!isNull(criterion) && (criterion.getSpecMax() != null && criterion.getSpecMin() != null && criterion.getSpecMin().compareTo(criterion.getSpecMax()) <= 0)) {
             long critSn = criterion.getCritSn();

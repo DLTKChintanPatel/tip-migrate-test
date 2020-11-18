@@ -1,4 +1,4 @@
-// LINT_TAG 96884EEDC7411F2CABF1A3727FEF296DC49DBBC63288D75447CBAEB12AEA9B2A
+// LINT_TAG B7C35959BA027B268B2E3CB429D4044822B1266C7CD2F1BD175FA355077D90D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -20,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SfePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
@@ -45,10 +47,12 @@ import com.tiptech.tipqadatamodel.domain.SfePriority;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderOperationStepsDTO;
@@ -56,6 +60,7 @@ import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
@@ -97,6 +102,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
@@ -251,8 +258,14 @@ public class WorkOrderService {
     @Autowired
     private SessionFactory sessionFactory;
 
-//    @Autowired
-//    private ShopFloorDAO shopFloorDAO;
+    @Autowired
+    private GRouteCodeDAO routeCodeDAO;
+
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
 
     private static final String TRUE_FLAG = "T";
 
@@ -553,7 +566,11 @@ public class WorkOrderService {
             }
             //check Part number's Route code and  Routing Template Used or Work Order Template
             else if (!isNull(gItemMaster) && !isNullorEmpty(gItemMaster.getRouteCodeSn())) {
-                if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWoRoutingTemplate())) {
+                RoutingListDTO routeCode = getSingleRouteCodeForWoOpRelation(gItemMaster);
+                if(isNull(routeCode)) {
+                    response.setMessage("ROUTE_ASSOCIATED_WITH_ITEM_MASTER_NOT_FOUND");
+                    response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
+                } else if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWoRoutingTemplate())) {
                     response.setMessage("WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE");
                     response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
                 } else {
@@ -1157,7 +1174,7 @@ public class WorkOrderService {
 //        }
 //    }
 
-    public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException {
+    public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException, SQLException {
         List<JasperPrint> reportList = new ArrayList();
         boolean isAllStepInclude = false;
         ObjectMapper objectMapper = new ObjectMapper();
@@ -1212,26 +1229,49 @@ public class WorkOrderService {
 
 //            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
 //                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
-            SnSpecInstructions instruction = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(),
-                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum());
-            MemoRequestDTO memoReq = new MemoRequestDTO();
-            memoReq.setModuleType("SN");
-            memoReq.setBusinessUnit(req.getBusinessUnit());
-            memoReq.setrStatus("A");
-            SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
-            if(instruction != null){
-                PropertyHelper.copyProperties(instruction, iDto);
-                if(dto.getChangeEventNum() != null) {
-                    iDto.setEditedSn(dto.getChangeEventNum() != instruction.getChangeEventNum());
-                }
-                if(instruction.getSpecInstMtsn() != null) {
-                    memoReq.setMtsn(instruction.getSpecInstMtsn());
-                    MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
-                    iDto.setInstText(memo.getMemoHtml());
-                }
-            }
+            List<SnSpecInstructions> instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(), req.getBusinessUnit(),
+                    dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum());
+
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList);
+            instructionList = instructionList.stream().filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn()).findFirst().isPresent()).collect(Collectors.toList());
+
             List<SnSpecInstructionsDTO> specialList = new ArrayList<>();
-            specialList.add(iDto);
+
+            for (SnSpecInstructions instruction : instructionList) {
+
+                MemoRequestDTO memoReq = new MemoRequestDTO();
+                memoReq.setModuleType("SN");
+                memoReq.setBusinessUnit(req.getBusinessUnit());
+                memoReq.setrStatus("A");
+                SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
+
+                if(instruction != null){
+                    PropertyHelper.copyProperties(instruction, iDto);
+                    if(dto.getChangeEventNum() != null) {
+                        iDto.setEditedSn(req.getChangeEventNum() != instruction.getChangeEventNum());
+                    }
+                    if(instruction.getSpecInstMtsn() != null) {
+                        memoReq.setMtsn(instruction.getSpecInstMtsn());
+                        MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
+                        iDto.setInstText(memo.getMemoHtml());
+                        CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(instruction.getSnSpecInstructionsPk(),
+                                instruction.getSpecInstRev(), instruction.getBusinessUnit(), "SN", "specificInstructions");
+                        CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
+                        if (!isNull(customElementResponse.getElements()) && !customElementResponse.getElements().isEmpty()) {
+                            StringBuilder sb = new StringBuilder(1024);
+                            sb.append("Custom Data Segments: \n");
+                            for (CustomElementDTO element : customElementResponse.getElements()) {
+                                sb.append(element.getLabel() + "\n");
+                            }
+                            iDto.setSegmentList(sb.toString());
+                        }
+                    }
+                }
+                specialList.add(iDto);
+            }
+
+
 //            for (SnSpecInstructions inst : iList) {
 //                SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
 //                PropertyHelper.copyProperties(inst, iDto);
@@ -1832,12 +1872,6 @@ public class WorkOrderService {
                             } else {
                                 current = null;
                             }
-                        } else {
-                            GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
-                            PropertyHelper.copyProperties(bStep, dto);
-                            dto.setInsertEvent(dto.getChangeEventNum());
-                            dto.setChangeEventNum(i);
-                            resList.add(dto);
                         }
                     }
                 } // end of for across baseSteps
@@ -1858,4 +1892,19 @@ public class WorkOrderService {
         response.setOpSteps(resList);
         return response;
     }
+
+    public RoutingListDTO getSingleRouteCodeForWoOpRelation(GItemMaster gItemMaster) {
+        if(isNullorEmpty(gItemMaster.getRouteCodeSn()) || isNull(gItemMaster.getRouteNumber())) {
+            return null;
+        }
+        RoutingListRequestDTO routeListDTO = new RoutingListRequestDTO();
+        routeListDTO.setRouteCode(gItemMaster.getRouteCodeSn());
+        routeListDTO.setRoutingNumber(gItemMaster.getRouteNumber());
+        routeListDTO.setBusinessUnit(gItemMaster.getBusinessUnit());
+        routeListDTO.setrStatus("A");
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList( gItemMaster.getBusinessUnit());
+        List<RoutingListDTO> gRoutingList = routeCodeDAO.getRouteCodeQuery(routeListDTO, businessUnitList);
+        return gRoutingList.isEmpty() ?  null : gRoutingList.get(0);
+    }
+
 }

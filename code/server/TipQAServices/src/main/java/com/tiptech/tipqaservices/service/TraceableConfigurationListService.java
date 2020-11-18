@@ -1,4 +1,4 @@
-// LINT_TAG 91A7A845CE209FC19B74CF9312D3D936AC8FB2D0F77B08C366230C3162E2C66A
+// LINT_TAG EB8E6A80F238764A6B5198178C59C1D5C5ED9AB1D898EBFEEFB2AD4423C7F9E2
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -272,6 +272,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private TcmInventoryDAO tcmInventoryDAO;
+
+    @Autowired
+    private UtilService utilService;
 
     @Transactional
     public BaseDTO updateDrillDownOperations(UpdateDrillDownOperationsRequestDTO req) throws Exception {
@@ -1861,6 +1864,7 @@ public class TraceableConfigurationListService {
             List<SnUpperLevelDTO> tcList = new ArrayList();
             for(SnUpperLevelDTO traceableConfigurationItem : tcTempList) {
                 if(!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", true)) {
+                    handleSnUpperLevelDTOConfigEffDate(traceableConfigurationItem);
                     tcList.add(traceableConfigurationItem);
                 }
             }
@@ -1868,6 +1872,12 @@ public class TraceableConfigurationListService {
         }
 
         return response;
+    }
+
+    private void handleSnUpperLevelDTOConfigEffDate (SnUpperLevelDTO traceableConfigurationItem) throws Throwable {
+        if (!isNull(traceableConfigurationItem.getConfigEffDate()) && utilService.compareWithDefaultDate(traceableConfigurationItem.getConfigEffDate()) < 0) {
+                traceableConfigurationItem.setConfigEffDate(null);
+        }
     }
 
     public BaseDTO getValidationResultForUpplerLevel(ConfigHistReportRequestDTO request) throws  Exception{
@@ -2719,29 +2729,8 @@ public class TraceableConfigurationListService {
                     snLowerLevel.setLlsn(0);
                     snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
                     snLowerLevel.setUlRev(snUpperLevel.getUlRev());
-                    if ("R".equals(snSetup.getLowerRevFromBomRecv())) {
-                        GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
-                        if (wo != null) {
-                            snLowerLevel.setLlPartRevision(wo.getPartRevision());
-                        } else if (requestDTO.getUlReceiverNumber() != null) {
-                            RiRecord reciver = receivingDAO.getRiRecord(requestDTO.getBusinessUnit(), 0L, requestDTO.getUlReceiverNumber());
-                            if (reciver != null) {
-                                snLowerLevel.setLlPartRevision(reciver.getPartRevision());
-                            } else {
-                                snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                            }
-                        } else {
-                            snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                        }
-                    } else if ("T".equals(snSetup.getLowerRevFromBomRecv())) {
-                        if (bomLower.getLlPnRev() != null) {
-                            snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
-                        } else {
-                            snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                        }
-                    } else {
-                        snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                    }
+                    snLowerLevel.setLlDesignRevision(bomLower.getLlPnRev());
+                    snLowerLevel.setLlPartRevision(null); //TWJ-2031, as per JMW: The Build Revision should be blank when a Traceable Configuration is being initially created.
                     snLowerLevel.setUidConfirmed("F");
                     snLowerLevel.setAllowRevDifference("F");
                     snLowerLevel.setWhoModified(requestDTO.getLoginId());
@@ -3012,6 +3001,7 @@ public class TraceableConfigurationListService {
         snUpperLevel.setCustomerReportable("F");
         snUpperLevel.setUlBomRev(BigDecimal.ZERO);
         snUpperLevel.setUlConfigMtsn(memoService.saveMemo("SN", request.getBusinessUnit(), request.getUpperLevelComments(), snUpperLevel.getUlConfigMtsn()));
+        snUpperLevel.setConfigEffDate(request.getConfigEffDate());
 //        useTaceableBOM
 //        usePickList;
 //        loginId;

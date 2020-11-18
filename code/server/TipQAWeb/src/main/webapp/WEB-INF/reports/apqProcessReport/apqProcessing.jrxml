@@ -165,8 +165,8 @@
 				<reportElement x="141" y="35" width="148" height="18" uuid="6442bf06-fa4a-4ff0-a98f-c0a1066d362d"/>
 				<textFieldExpression><![CDATA[$F{riskCompletedBy}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="141" y="73" width="407" height="37" uuid="0c13356a-941f-4106-a54e-e9b0eb237bf8"/>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="141" y="73" width="407" height="37" uuid="0c13356a-941f-4106-a54e-e9b0eb237bf8"/>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{processingText}]]></textFieldExpression>
 			</textField>

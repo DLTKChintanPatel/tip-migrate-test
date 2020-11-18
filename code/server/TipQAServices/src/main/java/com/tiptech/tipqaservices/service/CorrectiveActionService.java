@@ -1,4 +1,4 @@
-// LINT_TAG 3AB50CE56DBAA7C7B147586FB94CE54A665360BF7C3F590F62E6BE2DA0F257E8
+// LINT_TAG A76A334D7371E4F96FA016D67DB8DAA622E72C9763418E1826EE5636729B5A08
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -165,6 +165,7 @@ import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CaCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
@@ -191,6 +192,7 @@ import com.tiptech.tipqaservices.dto.CorrectHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
@@ -508,6 +510,27 @@ public class CorrectiveActionService extends BaseDAO {
         sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')))");
     }
 
+    private void notAppToFracas(StringBuilder sql) {
+        sql.append("((NOT EXISTS (SELECT CASN FROM CALINE_CA_CO \n");
+        sql.append("INNER JOIN G_CAUSE_CODES ON G_CAUSE_CODES.CAUSE_CODE = CALINE_CA_CO.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT = CALINE_CA_CO.BUSINESS_UNIT \n");
+        sql.append("WHERE CALINE_CA_CO.CASN = CORRECT.CASN AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND G_CAUSE_CODES.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (NOT EXISTS (SELECT CASN FROM CALINE_CA_CO \n");
+        sql.append("INNER JOIN G_CA_CODE ON G_CA_CODE.CORRECT_CODE = CALINE_CA_CO.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CALINE_CA_CO.BUSINESS_UNIT \n");
+        sql.append("WHERE CALINE_CA_CO.CASN = CORRECT.CASN AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND G_CA_CODE.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (CORRECT.CA_CONTRACT NOT IN (SELECT CONTRACT FROM G_PROJECT \n");
+        sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (CORRECT.CA_PROJECT NOT IN (SELECT PROJECT FROM G_PROJECT \n");
+        sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (CORRECT.CA_SUPPLIER NOT IN (SELECT V_NUMBER FROM G_VENDOR \n");
+        sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (CORRECT.CUSTOMER_NUMBER NOT IN (SELECT CUSTOMER_NUMBER FROM G_CUSTOMER \n");
+        sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (CORRECT.CA_PN NOT IN (SELECT PART_NUMBER FROM G_ITEM_MASTER \n");
+        sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("AND (CORRECT.CA_PROGRAMCODE NOT IN (SELECT PROGRAM_CODE FROM G_PROGRAM_CODE \n");
+        sql.append("WHERE BUSINESS_UNIT = CORRECT.BUSINESS_UNIT AND APPLIES_TO_FRACAS = 'T')))");
+    }
+
     private void revisedBy(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
         List<String> columns = new ArrayList<>();
         columns.add("CORRECT_HIST.WHO_MODIFIED");
@@ -644,8 +667,17 @@ public class CorrectiveActionService extends BaseDAO {
 //            String key;
             switch (crit) {
                 case "SHAND_APP_TO_FRACAS":
-                    appToFracas(sql);
-                    criteria.set(critIdx, sql.toString());
+                    if (!"E".equals(curr.getValues().get(0).toString())) {
+                        if ("T".equals(curr.getValues().get(0).toString())) {
+                            appToFracas(sql);
+                        } else {
+                            notAppToFracas(sql);
+                        }
+                        criteria.set(critIdx, sql.toString());
+                    } else {
+                        sql.append("(1 = 1)");
+                        criteria.set(critIdx, sql.toString());
+                    }
                     break;
                 case "SHAND_DATE_REVISED":
                     sql.append("(");
@@ -2531,7 +2563,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CaStdLinesResponseDTO getStandardText(CaStdLinesRequestDTO req) {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<CaStdLines> caStandardTexts = caStdLinesDAO.getStandardText(businessUnitList, req.getCaType(), req.getUseCaToStdText());
+        List<CaStdLines> caStandardTexts = caStdLinesDAO.getStandardText(businessUnitList, req.getCaType(), req.getUseCaToStdText(), req.getMessagenum());
         CaStdLinesResponseDTO response = new CaStdLinesResponseDTO();
         response.setStandardTexts(caStandardTexts);
         return response;
@@ -2660,6 +2692,34 @@ public class CorrectiveActionService extends BaseDAO {
                 amResult.setCaNumber(response.getCaResults().getCanumber());
                 amResult.setRevision(amResult.getRevision() + 1);
                 auditDAO.updateAmResult(amResult, false);
+            }
+            // save custom elements
+            CaType caType = null;
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(createdCaInfo.getCaRecord().getBusinessUnit());
+            if (request.getCaRecordDataInfo().isIsCaCreating()) {
+                caType = caTypeDAO.getCaType(request.getCaRecordDataInfo().getCorrect().getCaType(), 0, businessUnitList);
+            }
+
+            CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+            customElementRequest.setModuleFk(caType.getCaTypePk());
+            customElementRequest.setModuleRev(request.getCaRecordDataInfo().getCorrect().getTypeRev());
+            customElementRequest.setModuleName("CA");
+            customElementRequest.setModuleSn(createdCaInfo.getCaRecord().getCasn());
+            customElementRequest.setScreenName("caIdentification");
+            customElementRequest.setBusinessUnit(createdCaInfo.getCaRecord().getBusinessUnit());
+
+            CustomElementGetResponseDTO customElementsForCaIdentification = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
+            List<CaCustomElementDataDTO> saveCustomElementsData = new ArrayList<>();
+
+            if (request.getCustomElementsData() != null && !request.getCustomElementsData().isEmpty() && customElementsForCaIdentification.getElements() != null && !customElementsForCaIdentification.getElements().isEmpty()) {
+                for (int i = 0; i < request.getCustomElementsData().size(); i++) {
+                    for (int j = 0; j < customElementsForCaIdentification.getElements().size(); j++) {
+                        if (request.getCustomElementsData().get(i).getElementId() == customElementsForCaIdentification.getElements().get(j).getElementId()) {
+                            saveCustomElementsData.add(request.getCustomElementsData().get(i));
+                        }
+                    }
+                }
+                customDataCaptureService.saveCaCustomElementData(saveCustomElementsData, request.getCaRecordDataInfo().getLoginId(), createdCaInfo.getCaRecord().getCasn(), null, "caIdentification", createdCaInfo.getCaRecord().getBusinessUnit());
             }
         } else {
             response.setMessage(createdCaInfo == null ? "ERROR ENCOUNTERED" : createdCaInfo.getMessage());
@@ -2956,6 +3016,12 @@ public class CorrectiveActionService extends BaseDAO {
         resultPair = validationService.validateLoginidBum(aCorrect.getOwner(), aCorrect.getBusinessUnit(), validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("owner", validation.getText());
+        }
+
+        validation = ValidationType.fromString(aType.getValidateFracasIdentifier());
+        resultPair = validationService.validateFracasIdentifier(aCorrect.getFracasIdentifier(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("fracasIdentifier", validation.getText());
         }
 
         String tempMessage = "";

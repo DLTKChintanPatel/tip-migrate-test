@@ -1,4 +1,4 @@
-// LINT_TAG FF0F5EE30EF42882410CF8988380A25515EBD6545D2BEEB3BC8E91C57FF53191
+// LINT_TAG 51F58F3CDF4C61A0BD4807BA563DDC3C6A59B48FB6F7191AE83FEC8B15FDF015
 package com.tiptech.tipqaservices.dto;
 
 //import java.math.BigDecimal;
@@ -12,6 +12,7 @@ public class InspectionSaveCritDTO extends InspectionCriteriaDTO {
     private boolean isTextRevised;
     private boolean isBlankInstRevised;
     private boolean isSuppressedCriteriaClearing;
+    private boolean newBlankCriteria;
 //    private long critSN;
 //    private String critCode;
 //    private String critType;
@@ -128,6 +129,14 @@ public class InspectionSaveCritDTO extends InspectionCriteriaDTO {
 
     public void setIsSuppressedCriteriaClearing(boolean isSuppressedCriteriaClearing) {
         this.isSuppressedCriteriaClearing = isSuppressedCriteriaClearing;
+    }
+
+    public boolean isNewBlankCriteria() {
+        return newBlankCriteria;
+    }
+
+    public void setNewBlankCriteria(boolean newBlankCriteria) {
+        this.newBlankCriteria = newBlankCriteria;
     }
 //    public long getCritSN() {
 //        return critSN;

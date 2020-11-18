@@ -1,4 +1,4 @@
-// LINT_TAG A97E3097485D95C05308E0C7BC30DBB64D44D7B53BB059B2C5F7EA697706D81B
+// LINT_TAG 61BA4BC71DA1987E7E03C77740CF428E34694C230DC33F9A2BBD1AD4ADBAFD61
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -60,6 +60,7 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
@@ -1945,6 +1946,22 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("SHELF_LIFE_EXPIRATION");
                 }
             }
+            GItemMasterExt partExt = itemDAO.getItemMasterExt(part.getPartNumber(), part.getBusinessUnit());
+            if(!isNull(partExt) && "T".equals(partExt.getTraceByInventoryItemNumber())) {
+                found = true;
+                for(RiTransact rt : tList) {
+                    if(isNull(rt.getInventoryItemNumber())) {
+                        found = false;
+                        break;
+                    }
+                }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
+                }
+                if(!found) {
+                    fkey.append((fkey.length() > 0 ? ", " : "")).append("INVENTORY_ITEM_NUMBER");
+                }
+            }
         }
         return fkey.toString();
     }
@@ -2448,15 +2465,33 @@ public class ReceivingInspectionService {
                         //Check for automated completion using certified supplier and part
                         if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
                             boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
-                            boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
-                            if(supplierCertified && "T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())) {
-                                if(partNonCertified) {
+                            boolean partNonCertified = !isReceiverPartCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()), supplierCertified);
+                            if(supplierCertified || !partNonCertified) {
+                                if("T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified ) {
                                     //Do not automate
-                                } else {
-                                    //automate
-                                    response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
-                                    return response;
+                                    if(!partNonCertified) {
+                                        response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
+                                        return response;
+                                    } else {
+                                        //Do Nothing
+                                    }
+                                } else { //if("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())){
+                                    //vaidate RI_PARAMETER
+                                    //requirement AG-40186-0015.14 - AG-40186-0015.23
+                                    if("S".equals(riSetup.getUseSupOrPnCert()) && supplierCertified) {
+                                        response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
+                                        return response;
+                                    } else if("P".equals(riSetup.getUseSupOrPnCert()) && !partNonCertified) {
+                                        response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
+                                        return response;
+                                    } else if("B".equals(riSetup.getUseSupOrPnCert()) && (supplierCertified || !partNonCertified)) {
+                                        response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
+                                        return response;
+                                    }
                                 }
+                            } else {
+                                //Do nothing
+
                             }
                         }
                         //Check for automated completion using matching completed source inspection
@@ -2704,6 +2739,10 @@ public class ReceivingInspectionService {
                         critRec.setAttachmentGrpViewable(dto.getAttachmentGrpViewable());
                         critRec.setToleranceType(dto.getToleranceType());
                         critRec.setFirstarticle(dto.getFirstarticle());
+                        critRec.setMachineDataTestName(dto.getMachineDataTestName());
+                        critRec.setMachineCapable(dto.getMachineCapable());
+                        critRec.setMachineDataDeviceId(dto.getMachineDataDeviceId());
+                        critRec.setMachineDataRetrievalMethod(dto.getMachineDataRetrievalMethod());
 
                         recList.add(critRec);
                     }
@@ -4990,6 +5029,10 @@ public class ReceivingInspectionService {
             critRec.setCritSn(!isNull(dto.getCritSn()) ? dto.getCritSn() : 0L);
             critRec.setNumResultSn(numRes.getNumResultSn());
             critRec.setInstMtsn(dto.getInstMtsn());
+            critRec.setMachineDataTestName(dto.getMachineDataTestName());
+            critRec.setMachineCapable(dto.getMachineCapable());
+            critRec.setMachineDataDeviceId(dto.getMachineDataDeviceId());
+            critRec.setMachineDataRetrievalMethod(dto.getMachineDataRetrievalMethod());
             recList.add(critRec);
         }
 
@@ -5867,10 +5910,15 @@ public class ReceivingInspectionService {
         buList.add(req.getBusinessUnit());
         List<RiTransactDTO> riTransactDTOList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), buList);
         List<RiTransact> riTransactList = new ArrayList<>();
+        Boolean hasInventroyInTransactionList = false;
         for(RiTransactDTO riTransactDTO : riTransactDTOList) {
             RiTransact riTransact = new RiTransact();
             copyProperties(riTransactDTO, riTransact);
             riTransactList.add(riTransact);
+
+            if(!isNullorEmpty(riTransact.getInventoryItemNumber())){
+                hasInventroyInTransactionList =  true;
+            }
         }
 
         if("S".equals(riRecord.getInspStatus())
@@ -5906,7 +5954,7 @@ public class ReceivingInspectionService {
             cnt = riToolUsageDAO.deleteHardRiResultToolUsageHist(session, riRecord.getRisn(), riRecord.getBusinessUnit());
             logger.debug(cnt + " records hard deleted from RiResultToolUsageHist");
             // check/delete riTransact, TRACE_FROM_HOST
-            if(StringUtils.isEmpty(riRecord.getTraceFromHost())) {
+            if(StringUtils.isEmpty(riRecord.getTraceFromHost()) && !hasInventroyInTransactionList) {
                 // delete transact records.
                 cnt = riTransactDAO.deleteRiRecordTransacts(session, riRecord.getReceiverNum(), riRecord.getBusinessUnit());
                 logger.debug(cnt + " records hard deleted from RiTransact");
@@ -6435,6 +6483,7 @@ public class ReceivingInspectionService {
 
     public void splitRiTransactByQtyAndUpdate(RiTransact sourceTransact, List<String> inventoryList, List<String> buList, String inspectedBy) throws Exception {
         BigDecimal currentQtySn = sourceTransact.getQtySn();
+        BigDecimal initialCurrentQtySn = currentQtySn;
         int remainingRequired = inventoryList.size();
 
         String[] ignore = {"riTransactPk", "riTransactSn", "qtySn", "revision", "dateTransact", "riNcsn"};
@@ -6442,7 +6491,7 @@ public class ReceivingInspectionService {
         int currentInventoryIndex = 0;
         List<Object> saveObjectList = new ArrayList<>();
         while(currentQtySn.compareTo(BigDecimal.ONE) > 0 && remainingRequired > 0) {
-            if(remainingRequired == 1) {
+            if(remainingRequired == 1 && currentQtySn.compareTo(BigDecimal.ONE) == 0) {
                 sourceTransact.setQtySn(BigDecimal.ONE);
                 sourceTransact.setInventoryItemNumber(inventoryList.get(currentInventoryIndex));
                 sourceTransact.setWhoResp(userInfo.getLoginId());
@@ -6462,10 +6511,15 @@ public class ReceivingInspectionService {
                 RiTransact savedRiTransact = riTransactDAO.saveRiTransact(newTransact);
                 saveObjectList = updateInventoryByRiTransact(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
 
+                currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
                 currentInventoryIndex ++;
                 remainingRequired --;
             }
-            currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
+        }
+
+        if(currentQtySn.compareTo(initialCurrentQtySn) != 0){
+            sourceTransact.setQtySn(currentQtySn);
+            saveObjectList.add(sourceTransact);
         }
 
         if(remainingRequired > 0) {
@@ -7836,9 +7890,9 @@ public class ReceivingInspectionService {
                     //process RI Record to completion
                     if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
                         boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
-                        boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
-                        if(supplierCertified && "T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())) {
-                            if(partNonCertified) {
+                        boolean partNonCertified = !isReceiverPartCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()), supplierCertified);
+                        if(supplierCertified || !partNonCertified) {
+                            if("T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified) {
                                 //Do not automate and check for another eligibility
                                 leftOverAfterAutomationBasedonCertification.add(riRecord.getReceiverNum());
                             } else {
@@ -8588,8 +8642,9 @@ public class ReceivingInspectionService {
             boolean shouldBypassValidationCheck = "T".equals(gWarehouse.getAutoCompleteReceiver());
             if(!shouldBypassValidationCheck) {
                 boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
-                boolean partCertified = !isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()),
-                        "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
+                boolean partCertified = isReceiverPartCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()),
+                        "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()), supplierCertified);
+
                 List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(),
                         riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
                 boolean sourceInspected = !matchedSourceInspections.isEmpty();
@@ -8675,35 +8730,36 @@ public class ReceivingInspectionService {
     private boolean automateReceiverWithCertifiedSupplierOrPart(RiRecord riRecord, GBusinessUnit gBusinessUnit, RiSetup riSetup,
                                                                 List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface) throws Exception {
         boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
-        boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
+        boolean partNonCertified = !isReceiverPartCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()), supplierCertified);
         boolean shouldProcessAutomation = false;
         if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
-            if(supplierCertified && "T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())) {
+            if(supplierCertified || !partNonCertified) {
+                if("T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified ) {
                     //Do not automate
-                if(!partNonCertified) {
+                    if(!partNonCertified) {
                         shouldProcessAutomation = true;
-                } else {
+                    } else {
                         return false;
+                    }
+                } else { //if("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())){
+                    //vaidate RI_PARAMETER
+                    //requirement AG-40186-0015.14 - AG-40186-0015.23
+                    if("S".equals(riSetup.getUseSupOrPnCert()) && supplierCertified) {
+                        shouldProcessAutomation = true;
+                    } else if("P".equals(riSetup.getUseSupOrPnCert()) && !partNonCertified) {
+                        shouldProcessAutomation = true;
+                    } else if("B".equals(riSetup.getUseSupOrPnCert()) && (supplierCertified || !partNonCertified)) {
+                        shouldProcessAutomation = true;
+                    }
                 }
-            } else if("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF())){
-                //vaidate RI_PARAMETER
-                //requirement AG-40186-0015.14 - AG-40186-0015.23
-                if("S".equals(riSetup.getUseSupOrPnCert()) && supplierCertified) {
-                    shouldProcessAutomation = true;
-                } else if("P".equals(riSetup.getUseSupOrPnCert()) && !partNonCertified) {
-                    shouldProcessAutomation = true;
-                } else if("B".equals(riSetup.getUseSupOrPnCert()) && (supplierCertified || !partNonCertified)) {
-                    shouldProcessAutomation = true;
-                }
+            } else {
+                //Do not automate
+                return false;
             }
-        } else {
-            //Do not automate
-            return false;
+            if("T".equals(gBusinessUnit.getAutoProcessSupplierApproved())) {
+                //TODO - per Jim no need to this now. This is very confusing parameter which we did for moog. They are not using it now.
+            }
         }
-        if("T".equals(gBusinessUnit.getAutoProcessSupplierApproved())) {
-            //TODO - per Jim no need to this now. This is very confusing parameter which we did for moog. They are not using it now.
-        }
-
         if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode()) && isNull(riRecord.getSiteCode())) {
             return false;
         }
@@ -8936,20 +8992,25 @@ public class ReceivingInspectionService {
         return  !isNull(vendorSurvey) && "T".equals(vendorSurvey.getCertificationFlag());
     }
 
-    private boolean isReceiverPartNonCertified(RiRecord riRecord, boolean manageBySite, boolean useHostOrg) {
-        boolean partNonCertified = false;
+    private boolean isReceiverPartCertified(RiRecord riRecord, boolean manageBySite, boolean useHostOrg, boolean isSupplierCertified) {
+        boolean partCertified = true;
         List<SrPnCert> partCertifications = supplierPartCertificationsDAO.getPartCertification(riRecord.getSupplier(),
                 riRecord.getSiteCode(), riRecord.getBusinessUnit(), riRecord.getPartNumber(), riRecord.getHostOrganization(), manageBySite, useHostOrg);
         if(partCertifications.isEmpty()) {
-            partNonCertified = false;
-        }
-        for(SrPnCert srPnCert : partCertifications) {
-            if("F".equals(srPnCert.getCertificationFlag())) {
-                partNonCertified = true;
-                break;
+            if(isSupplierCertified) {
+                partCertified = true;
+            } else {
+                partCertified = false;
+            }
+        } else {
+            for (SrPnCert srPnCert : partCertifications) {
+                if ("F".equals(srPnCert.getCertificationFlag())) {
+                    partCertified = false;
+                    break;
+                }
             }
         }
-        return partNonCertified;
+        return partCertified;
     }
 
     public boolean isLotSkippable(RiRecord riRecord, GBusinessUnit gBusinessUnit) {

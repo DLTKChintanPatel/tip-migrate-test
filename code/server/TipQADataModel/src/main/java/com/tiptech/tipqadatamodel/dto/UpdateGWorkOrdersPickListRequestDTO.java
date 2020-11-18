@@ -1,4 +1,4 @@
-// LINT_TAG AD7F7384B89A008336A04FFD3CDC0986B230A1F4005281021795000D448A7238
+// LINT_TAG 8674323C18E542FA4C679720426B21500FC2373B13F544D3A4E3470E13C29A8
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -24,6 +24,7 @@ public class UpdateGWorkOrdersPickListRequestDTO extends BaseRequestDTO {
     private String lotNumber;
     private String warehouse;
     private String llComponentBomConfigId;
+    private String serialnum;
 
     public String getLlComponentBomConfigId() {
         return llComponentBomConfigId;
@@ -175,5 +176,13 @@ public class UpdateGWorkOrdersPickListRequestDTO extends BaseRequestDTO {
 
     public void setWarehouse(String warehouse) {
         this.warehouse = warehouse;
+    }
+
+    public String getSerialnum() {
+        return serialnum;
+    }
+
+    public void setSerialnum(String serialnum) {
+        this.serialnum = serialnum;
     }
 }

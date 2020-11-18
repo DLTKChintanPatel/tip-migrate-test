@@ -1,4 +1,4 @@
-// LINT_TAG 6670AF41D7FEEF9A13CFB19452F98A08413433C960FA20CD90CDD38C2EC56427
+// LINT_TAG 9F4D1929F170E142E58581C09FE471691FF97A62124ECC42036A3EE501AABDB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,8 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private String paDateCheckedStatus;
     private String paComments;
     private boolean fromInterface;
+    private boolean hasFlowOverData;
+    private List<NcCustomElementDataDTO> customElementsData;
 
     public boolean isFromInterface() {
         return fromInterface;
@@ -269,7 +271,23 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     public void setCreateFromSFE(boolean createFromSFE) {
         this.createFromSFE = createFromSFE;
     }
-    
+
+    public boolean isHasFlowOverData() {
+        return hasFlowOverData;
+    }
+
+    public void setHasFlowOverData(boolean hasFlowOverData) {
+        this.hasFlowOverData = hasFlowOverData;
+    }
+
+    public List<NcCustomElementDataDTO> getCustomElementsData() {
+        return customElementsData;
+    }
+
+    public void setCustomElementsData(List<NcCustomElementDataDTO> customElementsData) {
+        this.customElementsData = customElementsData;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

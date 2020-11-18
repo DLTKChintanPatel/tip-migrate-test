@@ -1,4 +1,4 @@
-// LINT_TAG 9E4A52B2D88248EDEB202C4C8131A881553C3FFF50F8AFE56D316C5CCC936503
+// LINT_TAG D5F1315D9226326549BB1D537F6E18B99C97494EF93FC9C87853EC9F2F0FC308
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
 import static java.util.Objects.isNull;
@@ -81,6 +82,12 @@ public class IpGlobalParamsSetupService {
         }
 
         response.setIpSetup(requestData);
+        return response;
+    }
+
+    public IPSetupResponseDTO getIpGlobalSetupParam(BaseRequestDTO request) {
+        IPSetupResponseDTO response = new IPSetupResponseDTO();
+        response.setIpSetup(ipSetupDAO.getIpSetup(request.getBusinessUnit()));
         return response;
     }
 }

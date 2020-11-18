@@ -22,7 +22,7 @@ import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
-import edu.emory.mathcs.backport.java.util.Collections;
+import java.util.Collections;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -55,7 +55,7 @@ import static java.util.Objects.isNull;
  */
 @Repository(value = "GSerialAssignDAO")
 @Transactional
-public class GSerialAssignDAO {
+public class GSerialAssignDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -408,25 +408,27 @@ public class GSerialAssignDAO {
         return transHistory;
     }
     
-    public boolean checkForDuplicateSerials(List<String> serialNums, String snUniqueOrSnPn, String partNumber, String businessUnit){
+    public List<String> checkForDuplicateSerials(List<String> serialNums, String snUniqueOrSnPn, String partNumber, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         
         return checkForDuplicateSerials(session, serialNums, snUniqueOrSnPn, partNumber, businessUnit);
     }
 
-    public boolean checkForDuplicateSerials(Session session, List<String> serialNums, String snUniqueOrSnPn, String partNumber, String businessUnit){
+    public List<String> checkForDuplicateSerials(Session session, List<String> serialNums, String snUniqueOrSnPn, String partNumber, String businessUnit){
         StringBuilder sql = new StringBuilder(2048);
         int ssize = serialNums.size();
         boolean includePart = (!isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
-        
+        List<String> serialsWithQuote = new ArrayList<>();
+        for (String serial : serialNums) {
+            serialsWithQuote.add("'" + serial +"'");
+        }
         sql.append("SELECT SERIALNUM \n");
         sql.append("FROM G_SERIAL_ASSIGN \n");
-        
-        if(ssize > 1000) {
-            sql.append("WHERE SERIALNUM = :serialNum \n");
-        } else {
-            sql.append("WHERE SERIALNUM IN ( :serialNum ) \n");
-        }
+
+        sql.append("WHERE 1 = 1 AND \n");
+
+        sql.append(getInClause("SERIALNUM", serialsWithQuote));
+
         sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
         if (includePart) {
             sql.append(" AND PART_NUMBER = :partNumber ");
@@ -437,24 +439,8 @@ public class GSerialAssignDAO {
         if (includePart) {
             query.setParameter("partNumber", partNumber);
         }
-        
-        if(ssize > 1000) {
-            for (String serialNum: serialNums) {
-                query.setParameter("serialNum", serialNum);
-                List<String> queryResult = query.list();
-                if (queryResult.size() > 0) {
-                    return true;
-                }
-            }
-        } else {
-            query.setParameterList("serialNum", serialNums);
-            List<String> queryResult = query.list();
-                if (queryResult.size() > 0) {
-                    return true;
-                }
-        }
-
-        return false;
+        List<String> queryResult = query.list();
+        return queryResult;
     }
     
     public boolean checkForDuplicateCustSerials(List<String> serialNums, String typeUnique, String partNumber, List<String> buList){

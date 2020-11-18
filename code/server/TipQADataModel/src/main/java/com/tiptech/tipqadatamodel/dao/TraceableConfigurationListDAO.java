@@ -1,11 +1,10 @@
-// LINT_TAG B90FC2881069C6765E6B572D89BF973FDBD1D4895148AB4BF4904085947F5470
+// LINT_TAG 381A20939ECF8A95EBF86AEFFC2D4007EFB2B8B680CAE34E6623211E56AD190F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
@@ -44,6 +43,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -89,8 +89,6 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     @Autowired
     private ReceivingDAO receivingDAO;
 
-    @Autowired
-    private WorkOrderDAO workOrderDAO;
     
     public List<TraceableConfigurationListDTO> getTraceableConfigurationList(String businessUnit, String masterBusinessUnit, String orderNum, String serials, Boolean isSerialized) throws Exception{
         if (businessUnit == null || orderNum == null){
@@ -317,14 +315,53 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append("ON (SN_UPPER_LEVEL.UL_SERIAL_NUMBER = G_SERIAL_ASSIGN.SERIALNUM) ");
         sql.append("AND (SN_UPPER_LEVEL.UL_PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER) ");
         sql.append("AND (SN_UPPER_LEVEL.BUSINESS_UNIT = G_SERIAL_ASSIGN.BUSINESS_UNIT) \n");
+        String outerMostLowerLevelAlias = "";
         for(String join : qOptions.getJoins()) {
             sql.append(join);
+            List<String> joinParts = Arrays.asList(join.split("[ ]"));
+            if(joinParts.contains("SN_LOWER_LEVEL")) {
+                if(!"ON".equalsIgnoreCase(joinParts.get(3))) {
+                    outerMostLowerLevelAlias = joinParts.get(3);
+                } else {
+                    outerMostLowerLevelAlias = joinParts.get(2);
+                }
+            }
             sql.append("\n");
         }
         sql.append("WHERE SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
 
         for(String crit : qOptions.getCriteria()) {
-            sql.append(crit);
+            String critWithoutTrailingWhiteSpace = crit.trim();
+            List<String> critParts = Arrays.asList(critWithoutTrailingWhiteSpace.split(" |\\."));
+            //need to apply the filter to the final join result
+            if(critParts.contains("SN_LOWER_LEVEL")) {
+                crit = crit.replace("SN_LOWER_LEVEL", outerMostLowerLevelAlias);
+            }
+            //Handling Active Records Only checkbox for lower level records
+            if(crit.contains("SN_LOWER_LEVEL2.FIELD_THAT_DOES_NOT_EXIST")) {
+                boolean revisionCheckNeeded = false;
+                crit = crit.replaceAll("SN_LOWER_LEVEL2.FIELD_THAT_DOES_NOT_EXIST", "1");
+                if(crit.contains("NULL")) {
+                    crit = crit.replaceAll("OR", "AND");
+                    crit = crit.replace("'T'", "1");
+                    crit = crit.replace("'F'", "1");
+                    crit = crit.replace("is", "=");
+                    crit = crit.replace("NULL", "1");
+                }else if(crit.contains("'T'")) {
+                    crit = crit.replace("'T'", "1");
+                    revisionCheckNeeded = true;
+                } else if(crit.contains("'F'")){
+                    crit = crit.replace("'F'", "1");
+                }
+                sql.append(crit);
+                if(revisionCheckNeeded) {
+                    sql.append(" AND SN_UPPER_LEVEL.UL_REV=");
+                    sql.append(outerMostLowerLevelAlias);
+                    sql.append(".UL_REV");
+                }
+            } else {
+                sql.append(crit);
+            }
             sql.append("\n");
         }
 
@@ -621,22 +658,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
                             snLowerLevel.setUlRev(snUpperLevel.getUlRev());
                             snLowerLevel.setLlDesignRevision(bomLower.getLlPnRev());
-                            if ("R".equals(snSetup.getLowerRevFromBomRecv())) {
-                                GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
-                                if (wo != null) {
-                                    snLowerLevel.setLlPartRevision(wo.getPartRevision());
-                                } else {
-                                    snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                                }
-                            } else if ("T".equals(snSetup.getLowerRevFromBomRecv())) {
-                                if (bomLower.getLlPnRev() != null) {
-                                    snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
-                                } else {
-                                    snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                                }
-                            } else {
-                                snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
-                            }
+                            snLowerLevel.setLlPartRevision(null); //TWJ-2031, as per JMW: The Build Revision should be blank when a Traceable Configuration is being initially created.
                             snLowerLevel.setUidConfirmed("F");
                             snLowerLevel.setAllowRevDifference("F");
                             snLowerLevel.setWhoModified(requestDTO.getLoginId());

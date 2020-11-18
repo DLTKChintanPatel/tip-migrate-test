@@ -1,4 +1,4 @@
-// LINT_TAG D4F45D7ED56AC65C4FC1D64C2F63B20DC605F1DC73C0D94CED88C777B86E375
+// LINT_TAG 59CE40266CCAFB148A663B4A996F1AE9CFD8A24738CB5A95A8E40932F392E990
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -146,23 +146,23 @@ public class PopupMigrationService {
                                     //Insert G_UI_RECORDS_TO_ELEMENTS
                                     for (GUiElements uiElement : uiElements) {
                                         if (ncTypeHist.getTypeIdnPopup() != null && ncTypeHist.getTypeIdnPopup() == popupId) {
-                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncIdentification");
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "F", "F", "ncIdentification");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
                                         if (ncTypeHist.getTypePrePopup() != null && ncTypeHist.getTypePrePopup() == popupId) {
-                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncDiscrepancy");
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "F", "F", "ncDiscrepancy");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
                                         if (ncTypeHist.getTypeCaPopup() != null && ncTypeHist.getTypeCaPopup() == popupId) {
-                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncCauseCorrectiveAction");
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "F", "F", "ncCauseCorrectiveAction");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
                                         if (ncTypeHist.getTypeDisPopup() != null && ncTypeHist.getTypeDisPopup() == popupId) {
-                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncDisposition");
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "F", "F", "ncDisposition");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
                                         if (ncTypeHist.getTypeClsPopup() != null && ncTypeHist.getTypeClsPopup() == popupId) {
-                                            GUiRecordsToElements operationToCustomRecordRelation2 = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltClsPop(), "ncClosure");
+                                            GUiRecordsToElements operationToCustomRecordRelation2 = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltClsPop(), "F", "F", "ncClosure");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation2);
                                         }
                                     }
@@ -534,37 +534,37 @@ public class PopupMigrationService {
                                     //Insert G_UI_RECORDS_TO_ELEMENTS
                                     for(GUiElements uiElement : uiElementsFor34) {
                                         if(caTypeHist.getTypeIdnPopup() == 34) {
-                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caIdentification");
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "F", "F", "caIdentification");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
                                         if(caTypeHist.getTypeDisPopup() != null && caTypeHist.getTypeDisPopup() == 34) {
-                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caDiscrepancy");
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "F", "F", "caDiscrepancy");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
                                         if(caTypeHist.getTypeCaPopup() != null && caTypeHist.getTypeCaPopup() == 34) {
-                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caCauseCorrectiveAction");
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "F", "F", "caCauseCorrectiveAction");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
                                         if(caTypeHist.getTypeFlwPopup() != null && caTypeHist.getTypeFlwPopup() == 34) {
-                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caFollowUp");
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "F", "F", "caFollowUp");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
                                     }
                                     for(GUiElements uiElement : uiElementsFor35) {
                                         if(caTypeHist.getTypeIdnPopup() == 35) {
-                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caIdentification");
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "F", "F", "caIdentification");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
                                         if(caTypeHist.getTypeDisPopup() != null && caTypeHist.getTypeDisPopup() == 35) {
-                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caDiscrepancy");
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "F", "F", "caDiscrepancy");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
                                         if(caTypeHist.getTypeCaPopup() != null && caTypeHist.getTypeCaPopup() == 35) {
-                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caCauseCorrectiveAction");
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "F", "F", "caCauseCorrectiveAction");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
                                         if(caTypeHist.getTypeFlwPopup() != null && caTypeHist.getTypeFlwPopup() == 35) {
-                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caFollowUp");
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "F", "F", "caFollowUp");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
                                     }

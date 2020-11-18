@@ -1,4 +1,4 @@
-// LINT_TAG 574BBAD7446181D7EEB2E0B031C1E6AA69D90EB389DFAAB9F74D0D63B54702F5
+// LINT_TAG A377E45CB26C6F0B9C314BD55C771922FE830D34E8B18D72F818BCC4E329770
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,8 @@ public class CustomElementDTO extends BaseDTO{
     private String attributes;
     private String mruCapable;
     private String isRequired;
+    private String isLocked;
+    private String canFlowOver;
     private String screenName;
     private String groupName; 
     private String whoModified;
@@ -289,6 +291,22 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
+    }
+
+    public String getIsLocked() {
+        return isLocked;
+    }
+
+    public void setIsLocked(String isLocked) {
+        this.isLocked = isLocked;
+    }
+
+    public String getCanFlowOver() {
+        return canFlowOver;
+    }
+
+    public void setCanFlowOver(String canFlowOver) {
+        this.canFlowOver = canFlowOver;
     }
 
     public String getAppliesToAPQ() {

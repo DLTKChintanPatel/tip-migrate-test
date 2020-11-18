@@ -1,3 +1,4 @@
+// LINT_TAG 98DAD3DF98C6C8459950922A69F985DE032E6F26FAA2C4A696B4E30F63FE5987
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -22,11 +23,11 @@ public class CriteriaComparator implements Comparator<InspectionCriteriaDTO>, Se
         }
         int result = c1.getCritGroupOrder().compareTo(c2.getCritGroupOrder());
         if (result == 0) {
-            result = c1.getCritCodeOrder().compareTo(c2.getCritCodeOrder());
+            result = isNull(c1.getCritCodeOrder()) ? 1 : isNull(c2.getCritCodeOrder()) ? -1 : c1.getCritCodeOrder().compareTo(c2.getCritCodeOrder());
             if (result == 0) {
-                result = c1.getCritCode().compareTo(c2.getCritCode());
+                result = isNull(c1.getCritCode()) ? 1 : isNull(c2.getCritCode()) ? -1 : c1.getCritCode().compareTo(c2.getCritCode());
                 if (result == 0) {
-                    result = c1.getCritSN().compareTo(c2.getCritSN());
+                    result = isNull(c1.getCritSN()) ? 1 : isNull(c2.getCritSN()) ? -1 : c1.getCritSN().compareTo(c2.getCritSN());
                 }
             }
         }

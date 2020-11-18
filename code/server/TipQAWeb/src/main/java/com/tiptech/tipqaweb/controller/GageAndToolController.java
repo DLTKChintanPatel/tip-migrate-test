@@ -1,4 +1,4 @@
-// LINT_TAG E78D79BE457223A567899DE700A394E2F42EB2162CB92E487DAB682EE77BBBD9
+// LINT_TAG EBCDDF18862704C137C86A10672D293232FD02BDA5081B9103C96F7BC890CAB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterDeleteReactiveDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
@@ -187,8 +188,8 @@ public class GageAndToolController {
     }
     
     @RequestMapping(value = "gt/deleteReactiveGtMaster", method = RequestMethod.PUT)
-    public @ResponseBody GtMasterResponseDTO deleteReactiveGtMaster(@RequestBody GtMasterRequestDTO req){
-        GtMasterResponseDTO response = null;
+    public @ResponseBody GtMasterDeleteReactiveDTO deleteReactiveGtMaster(@RequestBody GtMasterDeleteReactiveDTO req){
+        GtMasterDeleteReactiveDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = gageAndToolService.deleteReactiveGtMaster(req);
@@ -196,7 +197,7 @@ public class GageAndToolController {
         } catch (Throwable e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response = new GtMasterResponseDTO();
+            response = new GtMasterDeleteReactiveDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;

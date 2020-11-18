@@ -1,4 +1,4 @@
-// LINT_TAG 21EFB062C98C7C43C5054DA9E19304AB0B4F41FC497B4B1E8B498178AFF80033
+// LINT_TAG 113005231546D78C4FF645D109E23A9D745AAC034473C8C8FDA8AC7F518A36D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -268,20 +268,21 @@ public class StgCustomerDAO {
         return siteId.longValue();
     }
 
-    public long getMaxSiteIdOfCustomerSiteContact(String customerNumber, String businessUnit) {
+    public long getMaxContactIdOfCustomerSiteContact(String customerNumber, long siteId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(GCustomerSiteContacts.class);
-        cr.setProjection(Projections.property("siteId"));
+        cr.setProjection(Projections.property("contactId"));
         cr.add(Restrictions.eq("customerNumber", customerNumber));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.desc("siteId"));
+        cr.add(Restrictions.eq("siteId", siteId));
+        cr.addOrder(Order.desc("contactId"));
         cr.setMaxResults(1);
-        Long siteId = (Long) cr.uniqueResult();
-        if(Objects.isNull(siteId)) {
+        Long contactId = (Long) cr.uniqueResult();
+        if(Objects.isNull(contactId)) {
             return 0L;
         }
-        return siteId.longValue();
+        return contactId.longValue();
     }
     
     
