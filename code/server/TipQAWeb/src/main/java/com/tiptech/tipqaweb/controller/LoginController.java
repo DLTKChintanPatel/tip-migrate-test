@@ -1,4 +1,4 @@
-// LINT_TAG 83F1E7610EA20DE69D22D54886070F5AC9783B2826DC4371A800DD0D15236DB7
+// LINT_TAG 270E4FA30F6204979BA7DCD1DD40E73DF0C6DF21AE976846369F2B5B48F1FD50
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -337,7 +337,10 @@ public class LoginController {
 
             if (addTipInfoToAuth) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", response.getIsSupplier(), response.getModuleId(), request.getSession().getId(), grantedAuths);
+                final UserDetails principal = new TipUser(
+                        response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(),
+                        "none", response.getIsSupplier(), response.getModuleId(),
+                        ((request.getSession() != null) ? request.getSession().getId() :null), grantedAuths);
                 authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 setSessionTimeout(response, request);

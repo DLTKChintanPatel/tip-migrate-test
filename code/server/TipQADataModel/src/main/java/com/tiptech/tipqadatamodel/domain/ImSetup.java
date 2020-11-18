@@ -1,4 +1,4 @@
-// LINT_TAG A1DD4A7097EF737D9751C5359476C3C681804FD431B302D4BF4ADB5BAA615158
+// LINT_TAG E00EE9AC441BF31FE13036F5E082536E2634B5D8ECB052CA320C857BC5D4AB1
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -19,6 +19,8 @@ public class ImSetup extends DomainBase {
     private Long imSetupPk;
     private String autoGenLabel;
     private String matlAllocProjectValidate;
+    private String gtype;
+    private String stockRoom;
 
     public ImSetup() {
     }
@@ -133,5 +135,21 @@ public class ImSetup extends DomainBase {
 
     public void setMatlAllocProjectValidate(String matlAllocProjectValidate) {
         this.matlAllocProjectValidate = matlAllocProjectValidate;
+    }
+
+    public String getGtype() {
+        return gtype;
+    }
+
+    public void setGtype(String gtype) {
+        this.gtype = gtype;
+    }
+
+    public String getStockRoom() {
+        return stockRoom;
+    }
+
+    public void setStockRoom(String stockRoom) {
+        this.stockRoom = stockRoom;
     }
 }
