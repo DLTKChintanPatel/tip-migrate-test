@@ -1,4 +1,4 @@
-// LINT_TAG 25C61648D1E7F29728A59DA19157EE93EB8C0EC550B63D2F23DB8FBAD0EBE34E
+// LINT_TAG 6C091750E44E2E1AAC640EBD9A4517E15E17845B90E47BEF25FFF0FE1BEF2DC3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -407,6 +407,7 @@ class RITraceabilityController extends ReceivingInspectionController {
             && (this.riTraceGridData[idx] && !this.riTraceGridData[idx].hostOrderNumber)
             && !this.riTraceGridData[idx].beginningSn) {
             this.riTraceGridData.splice(idx, 1);
+            this.traceabilityUpdated = true;
             dataGrid.refresh();
         }
     }

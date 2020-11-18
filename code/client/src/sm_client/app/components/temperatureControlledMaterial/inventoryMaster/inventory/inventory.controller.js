@@ -1,4 +1,4 @@
-// LINT_TAG 5F659C11C5A15D22244AD48753B21E961D0D38DE3DEB5A068181419B2E92C262
+// LINT_TAG 8FFB6AF86CA620F93D6B072CC995ADCAA22E34781C29B850B4EB6FAC06ADB4BF
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -677,7 +677,12 @@ class inventoryController extends InventoryMasterController {
     }
 
     openAssetNumberFindForm() {
-        openAssetNumberFindForm(this, false);
+        let gtData = {
+            "gtype":     this.domain.imSetup.gtype,
+            "stockRoom": this.domain.imSetup.stockRoom,
+            "readOnly":  false
+        };
+        openAssetNumberFindForm(this, false, gtData);
         angular.element('#assetNumberQuery').modal('show');
         angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
             angular.element('#assetNumberQuery').on('hide.bs.modal', () => {

@@ -1,4 +1,4 @@
-// LINT_TAG 96C73E3E66E2798C36B1D4428C22B2D3D3502399689FCD61C3E1EA9B8E1A56
+// LINT_TAG 646FFCFDA790BF990828021E7736074C97162BE8812F308076E9EF02C06EAE30
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10420,6 +10420,7 @@ class ShopFloorExecutionController extends ComponentController {
             var indexToRemove = this.tcLowerLevelList.indexOf(itemToRemove);
             if (indexToRemove > -1) {
                 this.tcLowerLevelList.splice(indexToRemove, 1);
+                deleteBlankRowIfExists();
             }
         };
 
