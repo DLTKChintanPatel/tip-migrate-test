@@ -1,4 +1,4 @@
-// LINT_TAG BB2F8620F0091B43B9A790D1CD48D65D384D9D3902C01A9E20C672E1D7C90F1B
+// LINT_TAG C408C8AE1AAFE65689CA44981AD5DC6B9C8A0D8D51974169434388BEACF80265
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -776,9 +776,12 @@ class TraceableResultController extends RIResultController {
         }, 0);
     }
 
-    updateTransactList(data) {
+    updateTransactList(data, deleteMissing) {
         this.transactList = angular.copy(data);
-        this.saveRITransactList(false).then(res => {
+        this.transactList.forEach(item => {
+            item.shelfLifeExpire = this.dateToFrmtDate(item.shelfLifeExpire);
+        });
+        this.saveRITransactList(false, deleteMissing).then(res => {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
             angular.element('#riTraceabilityModal').modal('hide');
