@@ -27,6 +27,7 @@ class AcSecurityGroup {
         this.enablePartControl = null;
         this.itarAllowFindPartForm = null;
         this.itarAllowFindProcessForm = null;
+        this.licForViewOnlyAccess = null;
         this.limitUserToCurrOp = null;
         this.RStatus = null;
         this.securityDesc = null;

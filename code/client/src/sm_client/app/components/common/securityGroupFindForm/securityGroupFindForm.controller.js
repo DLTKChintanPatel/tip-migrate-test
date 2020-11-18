@@ -35,7 +35,9 @@ class SecurityGroupFindFormController {
         let params = {
             "businessUnit":  this.userData.businessUnit,
             "securityGroup": this.findForm.securityGroup,
-            "securityDesc":  this.findForm.securityDesc
+            "securityDesc":  this.findForm.securityDesc,
+            "viewonlyLicense":this.findForm.licForViewOnlyAccess
+             
         };
 
         this.dataService.findSecurityGroupList(params).then(data =>{
@@ -90,6 +92,11 @@ class SecurityGroupFindFormController {
                 "alignment": 'center',
                 "dataField": 'securityDesc',
                 "caption":   lang.DESCRIPTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'licForViewOnlyAccess',
+                "caption":   lang.LICENSED_FOR_VIEW_ONLY_ACCESS,
             },
         ];
 
