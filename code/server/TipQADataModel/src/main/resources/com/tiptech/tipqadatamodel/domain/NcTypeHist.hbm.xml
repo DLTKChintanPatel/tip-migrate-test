@@ -1974,6 +1974,9 @@
         <property name="limitSpecificOperationSteps" type="string">
             <column length="50" name="LIMIT_SPECIFIC_OPERATION_STEPS"/>
         </property>
+        <property name="editReportableOnDispTab" type="string">
+            <column length="1" name="EDIT_REPORTABLE_ON_DISP_TAB"  default="'F'" />
+        </property>
         <one-to-one name="ncTypeExtHist" cascade="save-update" />
     </class>
 

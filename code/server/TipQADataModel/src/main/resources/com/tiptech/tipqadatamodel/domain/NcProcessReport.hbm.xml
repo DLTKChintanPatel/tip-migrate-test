@@ -302,6 +302,9 @@
     <property name="groupReportBy" type="string">
       <column length="1" name="GROUP_REPORT_BY" not-null="true"/>
     </property>
+      <property name="dfltCustomerReportable" type="string">
+          <column length="1" name="DFLT_CUSTOMER_REPORTABLE" default="'F'"/>
+      </property>
   </class>
 
   <database-object>

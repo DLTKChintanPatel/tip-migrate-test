@@ -1,4 +1,4 @@
-// LINT_TAG 17F327B0D8F3B00AA88F86B7D533BADEEA31C51822B8B9D28EF1DEA344A9245
+// LINT_TAG 34B8663674650F22C3EDEDA83C214CF49EBF3BBA16ADB128EEC3BF18033CFD08
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -54,6 +54,7 @@ public class NclineD  extends DomainBase {
      private String letterAndLine;
      private String dispDescription;
      private String ncInvestigation;
+     private String customerReportable;
   
      //Non DB fields
      private boolean deleteTaskPlans;
@@ -418,6 +419,14 @@ public class NclineD  extends DomainBase {
 
     public void setClosureCommentsEdited(Boolean closureCommentsEdited) {
         this.closureCommentsEdited = closureCommentsEdited;
+    }
+
+    public String getCustomerReportable() {
+        return customerReportable;
+    }
+
+    public void setCustomerReportable(String customerReportable) {
+        this.customerReportable = customerReportable;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG 48B4191519B1BDC8747FDF2085E2995A3D164175B27FE33B1ACAFC2290B86481
+// LINT_TAG B8CFDB2704B0F5930BD84FF669547D504B47FD62ECF8FCD1B25C790840241DE6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -11,6 +11,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -91,6 +92,7 @@ public class GLotTransactionsDAO {
             cr.add(Restrictions.or(Restrictions.eq("projectId", stgLotTransactions.getProjectId()),
                     Restrictions.isNull("taskId")));
         }
+        cr.addOrder(Order.desc("gLotTransactionsPk"));
         cr.setMaxResults(1);
         List<GLotTransactions> gLotTransactionsList =  cr.list();
         GLotTransactions gLotTransactions;
