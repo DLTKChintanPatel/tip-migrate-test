@@ -51,6 +51,17 @@
                 <comment>Validate Material Allocation Project</comment>
             </column>
         </property>
+        <property name="stockRoom" type="string">
+            <column length="2" name="STOCK_ROOM">
+                <comment>Stock Room: Alpha numeric identifier for areas within a facility where tools are stored for use or check in and check out. The Stock Room identifier in
+                    TIPQA(TM) is not passed over from any MRP/ERP host system. Rather, it is a unique identifier within TIPQA(TM).</comment>
+            </column>
+        </property>
+        <property name="gtype" type="string">
+            <column length="4" name="GTYPE">
+                <comment>Gage and Tool Type: Field contains a user-defined code denoting the Tool Type established</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
