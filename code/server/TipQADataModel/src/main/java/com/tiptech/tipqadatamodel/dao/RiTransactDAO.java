@@ -1,4 +1,4 @@
-// LINT_TAG D9542DA8F7E54E028A0EC594E28AEAC7D794D9F9EB8CEB960614A01160A01FAC
+// LINT_TAG 48E16AB206EB34E61F0D1982A5F53C9BC520382075C8631F75F3551C240D61E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -499,7 +499,8 @@ public class RiTransactDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(128);
         sql.append("DELETE FROM RI_TRANSACT \n");
         sql.append("WHERE RECEIVER_NUM = :rn \n");
-        sql.append("AND BUSINESS_UNIT = :bu ");
+        sql.append("AND BUSINESS_UNIT = :bu \n");
+        sql.append("AND INVENTORY_ITEM_NUMBER IS NULL ");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("rn", receiverNum);
@@ -514,7 +515,8 @@ public class RiTransactDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(128);
         sql.append("DELETE FROM RI_TRANSACT_HIST \n");
         sql.append("WHERE RECEIVER_NUM = :rn \n");
-        sql.append("AND BUSINESS_UNIT = :bu ");
+        sql.append("AND BUSINESS_UNIT = :bu \n");
+        sql.append("AND INVENTORY_ITEM_NUMBER IS NULL ");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("rn", receiverNum);
