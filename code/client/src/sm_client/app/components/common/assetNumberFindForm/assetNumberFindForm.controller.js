@@ -1,5 +1,5 @@
 
-// LINT_TAG 6C447F8DBB534480085371368DCC63EC6DDB24F5D189D711D062CE451817005C
+// LINT_TAG 7A4616B367DE0D3651EB927C746B345185CC7D19D235B7D7E435C2A65AE1097F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -11,6 +11,7 @@ import { openCustomerFindForm } from '../../common/customerFindForm/customerFind
 import { openAssetFamilyFindForm } from '../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import TreeListController, { getTreeListInstance } from "../../treeList/treeList.controller";
+import lodash from "lodash";
 
 import Enums from '../../common/enums';
 
@@ -108,10 +109,14 @@ class AssetNumberFindFormController {
         this.getAssetStatusList();
     }
 
-    generateTree() {
-        this.toolNumbers = this.assetNumberListGridData.map(row => row.toolNum);
-        this.assetNumberListGridData.forEach(row => {
-            row.parentIdExpr = this.toolNumbers.includes(row['testStationNum']) ? row['testStationNum'] : null;
+    generateTree(assetNumberListGridData) {
+        this.toolNumbersToIdMap = {};
+        assetNumberListGridData.forEach((row, i) => {
+            row.keyId = i + 1;
+            this.toolNumbersToIdMap[row.toolNum] = row.keyId;
+        });
+        assetNumberListGridData.forEach(row => {
+            row.parentIdExpr = lodash.get(this.toolNumbersToIdMap, row.testStationNum, 0);
         });
     }
 
@@ -179,6 +184,7 @@ class AssetNumberFindFormController {
             if (data.data.message) {
                 this.showWarningMessage(data.data.message);
             } else {
+                this.generateTree(data.data.gtMasterList || []);
                 if (!this.isForTransfer) {
                     this.assetNumberListGridData = data.data.gtMasterList || [];
                 } else {
@@ -191,16 +197,31 @@ class AssetNumberFindFormController {
                 }
                 getTreeListInstance(this.assetNumberListGridContainer).refresh();
                 this.timeout(() => {
-                    this.generateTree();
                     angular.element('#findAssetResult').trigger('click');
                 }, 0);
             }
         });
     }
 
+    processSelection() {
+        let parentList = [];
+        let allTools = [];
+        parentList = this.selectedRows.map(row => row.toolNum);
+        allTools = this.selectedRows.map(row => row.toolNum);
+        while (parentList.length) {
+            let newList = this.assetNumberListGridData.filter(row => (!allTools.includes(row.toolNum)) && (parentList.includes(row.testStationNum)));
+            parentList = [];
+            newList.forEach(row=>{
+                this.selectedRows.push(row);
+                parentList.push(row.toolNum);
+                allTools.push(row.toolNum);
+            });
+        }
+    }
+
     getAssetNumberListGridConfig() {
         let treeListConfig = new TreeListController().getGridDefaultConfig();
-        treeListConfig.keyExpr = 'toolNum';
+        treeListConfig.keyExpr = 'keyId';
         treeListConfig.columns = this.getAssetNumberListGridColumns(this.vari[0]);
         treeListConfig.parentIdExpr = 'parentIdExpr';
         let onContentReadySuper = treeListConfig.onContentReady;
@@ -213,23 +234,19 @@ class AssetNumberFindFormController {
             } else {
                 treeList.option('selection.mode', 'single');
             }
+            let keys = treeList.getSelectedRowKeys();
+            if (keys.length == 0) {
+                treeList.selectRowsByIndexes(0);
+                this.selectedRows = treeList.getSelectedRowsData();
+                if (multiSelect) {
+                    this.processSelection();
+                }
+            }
         };
         treeListConfig.onSelectionChanged = (event) => {
             this.selectedRows = event.selectedRowsData;
             if (multiSelect) {
-                let parentList = [];
-                let allTools = [];
-                parentList = this.selectedRows.map(row => row.toolNum);
-                allTools = this.selectedRows.map(row => row.toolNum);
-                while (parentList.length) {
-                    let newList = this.assetNumberListGridData.filter(row => (!allTools.includes(row.toolNum)) && (parentList.includes(row.parentIdExpr)));
-                    parentList = [];
-                    newList.forEach(row=>{
-                        this.selectedRows.push(row);
-                        parentList.push(row.toolNum);
-                        allTools.push(row.toolNum);
-                    });
-                }
+                this.processSelection();
             }
         };
         treeListConfig.onRowClick = ( e ) => {

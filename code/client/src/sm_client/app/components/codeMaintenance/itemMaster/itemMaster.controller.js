@@ -1,4 +1,4 @@
-// LINT_TAG E565FD85E51847F14EDE0B333F10BDAC0BD35F83783466639A21FD2BC5A8FC97
+// LINT_TAG 66EB2E23D2355DE6C433F01AB9CA6B3E9FE9FC06C19A70738944BA631C4EB08C
 
 'use strict';
 import $log from 'hlog';
@@ -230,15 +230,15 @@ class ItemMasterController extends ComponentController {
     saveDataToDb () {
         $log.info( "saveDataToDb" );
         if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)) {
-            this.domain.modifiedItemMasterRecord.dateModified = this.dateToFrmtDate(this.domain.modifiedItemMasterRecord.dateModified);
             this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'T' ? 'T' : 'F';
             this.domain.modifiedItemMasterRecord.planningApprovalType = this.domain.headerData.planningApprovalType;
             this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber = this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F';
-
+            let gItemMaster = angular.copy(this.domain.modifiedItemMasterRecord);
+            gItemMaster.dateModified = this.dateToFrmtDate(gItemMaster.dateModified);
             let params = {
-                "gItemMaster": this.domain.modifiedItemMasterRecord,
-                "isCreating":  ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
-                "isUpdating":  this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
+                "gItemMaster": gItemMaster,
+                "isCreating":  ( gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0 ) ? false : true,
+                "isUpdating":  gItemMaster.gitemMasterPk > 0 ? true : false,
                 "isActivate":  false,
             };
             this.dataService.createOrUpdateItemMaster( params ).then( data =>{
@@ -331,6 +331,7 @@ class ItemMasterController extends ComponentController {
             || this.domain.modifiedItemMasterRecord.traceByUid != this.domain.selectedListRow.traceByUid
             || this.domain.modifiedItemMasterRecord.traceByWorkOrder != this.domain.selectedListRow.traceByWorkOrder
             || this.domain.modifiedItemMasterRecord.traceByShelfLife != this.domain.selectedListRow.traceByShelfLife
+            || this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber != this.domain.selectedListRow.traceByInventoryItemNumber
         );
     }
 
@@ -513,17 +514,17 @@ class ItemMasterController extends ComponentController {
         let error = false;
         let showError = false;
         if (!record || !record.partNumber) {
-            this.messageDialogBoxService.show("PART_NUMBER_CANNOT_BE_EMPTY", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("PART_NUMBER_CANNOT_BE_EMPTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
             error = true;
         } else if (record.routeCodeSn && !(record.routeNumber > 0)) {
-            this.messageDialogBoxService.show("ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+            this.messageDialogBoxService.show(this.getVariMessage("ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 setTimeout( function () {
                     $("#routeNumber").focus();
                 }, 0);
             });
             error = true;
         } else if (!record.partFamily && record.serialNumberUniqueness == "F") {
-            this.messageDialogBoxService.show("ENTER_PART_FAMILY", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_PART_FAMILY"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_PART_FAMILY" );
             });
             error = true;
@@ -532,25 +533,36 @@ class ItemMasterController extends ComponentController {
             for (let i = 0;i < specialCharArray.length && !error ;i++) {
                 if (this.checkSpecialCharsInSerialNumber("startingSerialNumber", specialCharArray[i], record)) {
                     error = true;
-                    this.messageDialogBoxService.show("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    this.messageDialogBoxService.show(this.getVariMessage("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN" );
                     });
                 } else if (this.checkSpecialCharsInSerialNumber("lastSerialNumberUsed", specialCharArray[i], record)) {
                     error = true;
-                    this.messageDialogBoxService.show("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_LAST_SN", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    this.messageDialogBoxService.show(this.getVariMessage("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_LAST_SN"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_LAST_SN" );
                     });
                 } else if (this.checkSpecialCharsInSerialNumber("endingSerialNumber", specialCharArray[i], record)) {
                     error = true;
-                    this.messageDialogBoxService.show("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_END_SN", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    this.messageDialogBoxService.show(this.getVariMessage("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_END_SN"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_END_SN" );
                     });
                 }
             }
+            if (!error && record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.patternNumber) {
+                error = true;
+                this.messageDialogBoxService.show(this.getVariMessage("ENTER_SERIAL_NUMBER_PATTERN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.itemMasterScope.$broadcast('ERROR_ON_SAVE', "ENTER_SERIAL_NUMBER_PATTERN");
+                });
+            }
+        } else if (record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.patternNumber) {
+            error = true;
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_SERIAL_NUMBER_PATTERN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.itemMasterScope.$broadcast('ERROR_ON_SAVE', "ENTER_SERIAL_NUMBER_PATTERN");
+            });
         } else if (record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.startingSerialNumber &&
                     record.serialNumberUniqueness != "F") {
             error = true;
-            this.messageDialogBoxService.show("ENTER_VALID_SERIAL_NUMBER", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+            this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_SERIAL_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER" );
             });
         }

@@ -1,4 +1,4 @@
-// LINT_TAG CF920C2743A252E91084AB5DD305793D6238B0568CB36559076C8D426BEA242D
+// LINT_TAG F35A48BD965A49CA7C09F78CF60FC5B2CA1DCD144F0EBDC4ED6279B56FD62F73
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -392,9 +392,10 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     deleteSegment() {
+        let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNums":     toolNums,
             "isDeleting":   true
         };
 
@@ -429,37 +430,48 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
+        let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
+        if (this.$state.current.name == 'app.gtmaster.gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
+            toolNums = this.domain.multipleSelectedRecords.map(gtMasterRecord => {
+                return gtMasterRecord.toolNum;
+            });
+        }
         let params = {
             "businessUnit":   this.userData.businessUnit,
-            "toolNum":        this.domain.currentSelectedRecord.toolNum,
+            "toolNums":       toolNums,
             "isReactivating": true,
         };
         this.deleteReactiveGtMaster(params)
             .then(data => {
                 $log.info('deleteReactiveGtMaster: ', data);
-                if (data.message) {
+                if (data.message == "RECORD_NOT_FOUND") {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessGTMaster').modal('show');
-                } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-                    if (index != -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.currentGridResults.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
+                    this.warningMessage += ' (' + data.toolNums.join(',') + ')';
+                    angular.element('#warningMessGTMasterFormView').modal('show');
+                } else if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessGTMasterFormView').modal('show');
+                    return;
+                }
+                this.domain.multipleSelectedRecords = null;
+                this.domain.originalGridData = this.domain.originalGridData.filter(gtMasterRecord => !toolNums.includes(gtMasterRecord.toolNum));
+                this.domain.currentGridResults = this.domain.currentGridResults.filter(gtMasterRecord => !toolNums.includes(gtMasterRecord.toolNum));
+                if (this.domain.currentGridResults.length > 0) {
+                    if (this.domain.currentRecordIndex == 0) {
+                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                    } else if (this.domain.currentRecordIndex >= this.domain.currentGridResults.length) {
+                        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     } else {
-                        this.domain.currentSelectedRecord = {};
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
+                        this.domain.currentRecordIndex--;
+                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     }
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('DELETE_DATA');
+                } else {
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.saveCancel();
+                    this.navToQueryTab();
                 }
             });
     }

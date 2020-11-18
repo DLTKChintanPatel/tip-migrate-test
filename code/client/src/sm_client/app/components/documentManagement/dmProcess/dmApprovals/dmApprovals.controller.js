@@ -1,4 +1,4 @@
-// LINT_TAG F7FB5D750A8F3C6C45550464A24B0481858E46347229BA21ACCFC34644E89095
+// LINT_TAG D10C9EC0F770F83697F921120CC0B0A13AB6A6D1004F19B02B24887D96E9458A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -499,6 +499,7 @@ class DmApprovalsController extends dmProcessController {
                         window.localStorage.setItem('groupId', this.selectedRowData.presp);
 
                         window.open("../saml/login", '_blank');
+                        $('#newuserDetectMessage').modal('show');
                     } else {
                         this.clearChangeAppr();
                         this.changeAppr.from = "REJ";

@@ -1,4 +1,4 @@
-// LINT_TAG D1B6A4D55936ABA175F9982C224ABFD074DD1A05C7CF8A800C98659538C67729
+// LINT_TAG 61D7890D334CA7621B20075C76DAC98474F117719F0A7D0820DA6378CFC62338
 'use strict';
 import $log from 'hlog';
 import MDRiskAssessmentLevelController from '../mdRiskAssessmentLevel.controller';
@@ -52,10 +52,11 @@ class MDRiskAssessmentLevelListController extends MDRiskAssessmentLevelControlle
     }
 
     loadData() {
-        if (this.domain.mdRiskAssessmentLevelGridData) {
+        if (this.domain.mdRiskAssessmentLevelGridData && this.domain.mdRiskAssessmentLevelGridData.length > 0) {
             this.mdRiskAssessmentLevelGridData = this.domain.mdRiskAssessmentLevelGridData;
         } else {
             this.mdRiskAssessmentLevelGridData = [];
+            this.domain.originalGridData = [];
         }
         this.mdRiskAssessmentLevelListGridConfig = this.listGetGridConfig(this);
     }

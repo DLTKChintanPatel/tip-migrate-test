@@ -1,7 +1,8 @@
-// LINT_TAG 15CD0481CEC6A46F4D9EDC9EE1CCF23B286AF8C55BC452DF7C2920E14799941F
+// LINT_TAG CB0BFC9B5B273C8A6DAC284A91E7B857299856AD81670E4AD80F368CFFC2E177
 'use strict';
 import $log from 'hlog';
 import ChEscalationController from '../chEscalation.controller';
+import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class ChEscalationFormViewController extends ChEscalationController {
     constructor(chEscalationFormViewService, dataService, $state, chEscalationDomain, $stateParams, $q, $scope, $location, $timeout, chEscalationService, messageDialogBoxService) {
@@ -29,7 +30,7 @@ class ChEscalationFormViewController extends ChEscalationController {
     }
 
     saveData() {
-        this.record.nextEscDate = this.record.nextEscDateObject.toLocaleDateString();
+        this.record.nextEscDate = this.record.nextEscDateObject ? this.record.nextEscDateObject.toLocaleDateString() : null;
         let params = {
             "escalation": {
                 ...this.record
@@ -58,6 +59,19 @@ class ChEscalationFormViewController extends ChEscalationController {
                 this.clearFlags();
             }
         });
+    }
+
+    openLoginIdFindForm(whereFrm) {
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData) {
+        angular.element("#loginIdQuery").modal("hide");
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this.record.lastEscLoginid = selectedRowsData[0].loginId;
+            this.dataModified();
+        }
     }
 
     cleanup ( eventType, event ) {

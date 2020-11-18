@@ -1,4 +1,4 @@
-// LINT_TAG 2057AF5BC9A2D830B1015D54196F9145E2B8EB639FF87A483C3044ABFB476EBF
+// LINT_TAG C8C147E5C080BA240CAD34393A9EC820E622F2DB0BBEFFBF0CD5D05458F158D
 'use strict';
 
 class SpcPastResultsDetailsService {
@@ -6,8 +6,8 @@ class SpcPastResultsDetailsService {
         this.dataService = dataService;
     }
 
-    listSpcSetups(params) {
-        return this.dataService.listSpcSetups(params).then(result => result.data);
+    getSpcSetup(params) {
+        return this.dataService.getSpcSetup(params).then(result => result.data);
     }
 
     listSpcSubgroups(params) {
@@ -23,5 +23,5 @@ class SpcPastResultsDetailsService {
     }
 }
 
-SpcPastResultsDetailsService.factory.$inject = ['dataService'];
+SpcPastResultsDetailsService.factory.$inject = [ 'dataService' ];
 export default SpcPastResultsDetailsService;

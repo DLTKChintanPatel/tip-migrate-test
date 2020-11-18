@@ -1,4 +1,4 @@
-// LINT_TAG 90C220608044F1CA9F08C723D7D33DF321EBDD88B1E3423D69E866D6A475C0F5
+// LINT_TAG 102E20B876CB4F0DB39137AEEF7B545E6CCB796A0A1A2E7C880690A81D9736D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -256,6 +256,11 @@ class AppController extends ComponentController {
                 self.isSPCEnabled = self.isModuleEnabled('SPC');
                 self.isTCMEnabled = self.isModuleEnabled('TCM');
                 self.isTMEnabled = self.isModuleEnabled('TM');
+
+                let li = this.userData.licenseInfo;
+                if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
+                    this.setMegaColor(this.userData.setupObj.nonProdMegaColor);
+                }
 
                 // console.log("self.vari.length ==> " + self.vari.length);
                 // console.log("self.vari.toString ==> " + self.vari[0].toString());
@@ -1425,7 +1430,7 @@ class AppController extends ComponentController {
 
     openOperationFind() {
         let findFormParams = {};
-        findFormParams.appliesTo = [ 'APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC' ];
+        findFormParams.appliesTo = [ 'APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC', 'APPLIES_TO_TC' ];
         angular.element('#OperationFind').modal('show');
         this.timeout(() => {
             openOperationFindForm(this, findFormParams);
@@ -5034,18 +5039,18 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.RIfrmGWarehouse92 ? this.userData.menuAccessMap.RIfrmGWarehouse92.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmGWorkCenter188'),
+                                        "isVisible":  this.userCanViewPage('MDfrmWorkCenter953'),
                                         "name":       lang.WORK_CENTER,
                                         "url":        "app.codemaintenance.workcenter.workcenterquery",
                                         "parentName": "app.codemaintenance.workcenter",
-                                        "accessType": this.userData && this.userData.menuAccessMap.NCfrmGWorkCenter188 ? this.userData.menuAccessMap.NCfrmGWorkCenter188.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmGWorkOrderType188'),
+                                        "isVisible":  this.userCanViewPage('MDfrmWorkOrderType953'),
                                         "name":       lang.WORK_ORDER_TYPE,
                                         "url":        "app.codemaintenance.workordertype.workordertypequery",
                                         "parentName": "app.codemaintenance.workordertype",
-                                        "accessType": this.userData && this.userData.menuAccessMap.NCfrmGWorkOrderType188 ? this.userData.menuAccessMap.NCfrmGWorkOrderType188.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkOrderType953 ? this.userData.menuAccessMap.MDfrmWorkOrderType953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),

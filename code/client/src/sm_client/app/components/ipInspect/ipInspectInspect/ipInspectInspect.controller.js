@@ -1,4 +1,4 @@
-// LINT_TAG 9FE6B8B57FAF2802D069DFB57B4D466E9979DB1784E9BDE2922ABCAE57BA2A44
+// LINT_TAG FBB314ABAAF910B8488CD0591C23EAE6296BA7C7F368B5FAE11B69FE63321983
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -182,6 +182,10 @@ class IpInspectInspectController extends IpInspectController {
                     }
                 });
             }
+        }
+
+        if (!this.canEditIP()) {
+            this.setScreenViewOnly();
         }
     }
 
@@ -1278,10 +1282,10 @@ class IpInspectInspectController extends IpInspectController {
                 "revision":                     1,
                 "critRev":                      1,
                 "isSuppressedCriteriaClearing": true,
+                "newBlankCriteria":             true
 
             };
             this.saveRow( blankCriteria );
-            this.inspectionData.specificCriteriaDTOList.push( blankCriteria );
         } else if ( this.insertCriteriaObj.blankDescription != null ) {
             this.selectedCriteria.critDesc = this.insertCriteriaObj.blankDescription;
         }
@@ -1837,18 +1841,23 @@ class IpInspectInspectController extends IpInspectController {
         $log.info( 'this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO );
         //$log.info('this.rowDelta', this.rowDelta); //could be useful
         return this.ipInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
-            saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
-            if ( rowData ) {
-                if ( angular.isArray( result.ipCrit ) ) {
-                    angular.merge( rowData, result.ipCrit[0] );
+            if (result.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+                if ( rowData ) {
+                    if ( angular.isArray( result.ipCrit ) ) {
+                        this.inspectionData.specificCriteriaDTOList.push(result.ipCrit[0]);
+                        angular.merge( rowData, result.ipCrit[0] );
+                    }
                 }
+                rowData.isSuppressedCriteriaClearing = false;
+                angular.merge( rowData, saveChecks ); //Reset criteria save state.
+                this.domain.setFlagChange( false );
+                this.unlockIP( false );
+                this.resetSaveChecks();
+                super.ipDataWasSaved();
             }
-            rowData.isSuppressedCriteriaClearing = false;
-            angular.merge( rowData, saveChecks ); //Reset criteria save state.
-            this.domain.setFlagChange( false );
-            this.unlockIP( false );
-            this.resetSaveChecks();
-            super.ipDataWasSaved();
         } );
     }
 
@@ -1912,8 +1921,8 @@ class IpInspectInspectController extends IpInspectController {
 
         return this.ipInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
             if (result.message) {
-                let warningMessage = self.getVariMessage(result.message);
-                this.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = this.getVariMessage(result.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
                 if (rowData) {
@@ -3017,6 +3026,7 @@ class IpInspectInspectController extends IpInspectController {
         this.isInPollingMode = false;
         this.isInAutoAcceptMode = false;
         var inspRows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
+        this.machineVariableActual = null;
         if (whereFrom == 'inspCriteria') {
             this.currentCritCodeMachineDataRetrievalMethod = inspRows ? inspRows[0].machineDataRetrievalMethod : 'S';
             this.currentCritCodeDeviceId = inspRows ? inspRows[0].machineDataDeviceId : "";
@@ -3048,25 +3058,42 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     disableMachineDataPromptOk() {
-        return this.currentCritCodeDeviceId == "" || this.currentCritCodeDeviceId == null;
+        return this.currentCritCodeDeviceId == "" || this.currentCritCodeDeviceId == null
+            || (this.customDataMachineFunctioning && !this.machineVariableActual);
     }
 
     machineDataPromptClickOk() {
         angular.element("#ipMachineModal").modal('hide');
+        if (this.customDataMachineFunctioning) {
+            this.customDataCalcGridData[this.customDataCalcIndex].measure = this.machineVariableActual;
+            getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
+                this.evaluateFormula();
+            });
+            this.isInPollingMode = false;
+        } else {
+            this.initiateMachineFunction();
+        }
+    }
+
+    initiateMachineFunction() {
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let rows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
             if (rows && rows.length > 0) {
                 let params = {
                     "deviceId":      this.currentCritCodeDeviceId,
-                    "testName":      rows[0].critCode,
+                    "testName":      rows[0].machineDataTestName,
                     "orderNumber":   this.domain.ipSelectRow.workOrder,
-                    "operationCode": rows[0].critCode
+                    "operationCode": this.domain.ipSelectRow.operationCode,
+                    "stepOrder":     this.domain.ipSelectRow.stepOrder,
+                    "stepOrderSub":  this.domain.ipSelectRow.stepOrderSub,
+                    "serialNumber":  rows[0].serialNumber
                 };
-                var index;
+                let index;
                 if (this.customDataMachineFunctioning) {
                     let rows = gridGetSelectedRowsDataAll( this.customDataCalcGridContainer );
                     index = this.customDataCalcGridData.findIndex(row => row.identifier == rows[0].identifier);
+                    this.customDataCalcIndex = index;
                 } else {
                     index = this.selectedRowIndex;
                 }
@@ -3114,10 +3141,7 @@ class IpInspectInspectController extends IpInspectController {
                     if (this.isInPollingMode || this.isInAutoAcceptMode
                         || this.currentCritCodeMachineDataRetrievalMethod == 'S') {
                         if (this.customDataMachineFunctioning) {
-                            this.customDataCalcGridData[index].measure = data.value;
-                            getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
-                                this.evaluateFormula();
-                            });
+                            this.machineVariableActual = data.value;
                         } else {
                             this.ipInspectInspectionGridData[index].measure = data.value;
                         }
@@ -3248,6 +3272,10 @@ class IpInspectInspectController extends IpInspectController {
         if (this.selectedCriteria) {
             openSkillLevelOverride(this, 'IP_RESULT', 'IP', this.selectedCriteria.pk);
         }
+    }
+
+    machineModalClickCancel() {
+        this.isInPollingMode = false;
     }
 }
 

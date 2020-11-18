@@ -1,4 +1,4 @@
-// LINT_TAG 58FAF74F16C539D0EB9AC095D58524F5B84AAB024041606EDC89E28F4D93E2E
+// LINT_TAG 445B558BC0A42205529F8CDF5002CC780E2B20097A3A8659609B943AEF4CD64B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2327,9 +2327,31 @@ class ComplaintHandlingController extends ComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+
+        if (this.name == "chIdentification") {
+            elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+            //copy original value forcanFlowOver
+            elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
+        }
+
+        if (this.isFromChUIConfig) {
+            if (this.name == "chIdentification") {
+                elementToView.canFlowOver = elementToView.canFlowOver;
+            }
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateChType(this);
+            };
+        }
+
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }
+
+        if (this.name == "chIdentification") {
+            elementToView.isFlowOverIconVisible = true;
+        }
+
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
@@ -2507,7 +2529,7 @@ class ComplaintHandlingController extends ComponentController {
     /**Save custom element data in DB*/
     saveCustomElementsData(chLetter) {
         let dataToSave = this.createCustomElemenetDataDto();
-        if (this.chRecord.chsn) {
+        if (this.chRecord && this.chRecord.chsn) {
             let params = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,
@@ -2585,6 +2607,21 @@ class ComplaintHandlingController extends ComponentController {
         return customElementDataDTO;
     }
 
+    updateCustomElementValidations(self) {
+        if (self.lookUpUIElementById) {
+            for (var key in self.lookUpUIElementById) {
+                if (self.lookUpUIElementById[key].isCustomElement) {
+                    if ( self.name == "chIdentification") {
+                        if (self.lookUpUIElementById[key].orignalCanFlowOver != self.lookUpUIElementById[key].canFlowOver) {
+                            self.lookUpUIElementById[key].orignalCanFlowOver = self.lookUpUIElementById[key].canFlowOver;
+                            self.isCustomElementUpdated = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation() {
         let elementSpecData = [];
@@ -2593,6 +2630,7 @@ class ComplaintHandlingController extends ComponentController {
                 let spec = {};
                 spec.elementId = this.lookUpUIElementById[element].elementId;
                 spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById[element].canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -2740,7 +2778,12 @@ class ComplaintHandlingController extends ComponentController {
             "letterFieldName":   'chLetter',    //Filled name of letter eg: ncLetter, chLetter
             "allowLetterSelect": false,     //If you want to create CA using multiple letter then true, else false
             "defaultLine":       currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
-            "caDataField":       'casn'       //casn or canumber in defaultLine/parentLines
+            "caDataField":       'casn',       //casn or canumber in defaultLine/parentLines
+            "moduleFk":          this.domain.chData.chTypeObject.chTypeKey,
+            "moduleRev":         this.domain.chData.chTypeObject.typeRev,
+            "moduleName":        "CH",
+            "moduleSn":          this.domain.chData.chRecord.chsn,
+            "screenName":        "chIdentification"
         };
         this.domain.findFormLoaded.tiplinkedcacreationprompt = true;
         setTimeout(() => {
@@ -2885,6 +2928,11 @@ class ComplaintHandlingController extends ComponentController {
                 "serialList":        self.serialToCreateNc,
                 "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
                 "isSerialized":      self.chRecord.chSerials == "T",
+                "moduleFk":          self.domain.chData.chTypeObject.chTypeKey,
+                "moduleRev":         self.domain.chData.chTypeObject.typeRev,
+                "moduleName":        "CH",
+                "moduleSn":          self.domain.chData.chRecord.chsn,
+                "screenNameforCustomData":        "chIdentification"
             };
             self.domain.findFormLoaded.tiplinkednccreationprompt = true;
 

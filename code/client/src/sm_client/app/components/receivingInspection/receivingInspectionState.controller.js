@@ -1,4 +1,4 @@
-// LINT_TAG 91515897FF5F09C96A3D5E6805CD926D67B3C137AF70849ED250C243F0CEA847
+// LINT_TAG A3393CE554A48DCFDB6B9BCC7C5FF0E448BDAFDACC550C817D7DA031BEAFB51B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -149,7 +149,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             this.saveFunction = this.saveChanges;
             params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
             params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
-
+            params.calculatedShelfLifeExpirationDate = this.dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
             let promise = this.$q((resolve, reject) => {
                 this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
                     if (data.message) {
@@ -323,6 +323,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             if (transact.qtySn > inventoriesToTake) {
                 lessInventoryWarning = true;
             }
+            currentTransact.shelfLifeExpire = self.dateToFrmtDateDetailed(currentTransact.shelfLifeExpire);
             const currentInventoryList = firstIndex === -1 ? [] : sortedInventories.splice(firstIndex, inventoriesToTake)
                 .map(inventory => inventory.inventoryItemNumber);
             groupedInventories.push({ "transact": currentTransact, "inventoryList": currentInventoryList });
@@ -413,6 +414,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     RIInitiationClickCancel() {
         this.unlockRecord(this.domain.currentSelectedRI.risn);
+        angular.element('#riinitiationmodal').modal('hide');
     }
 
     RIInitiationClickOK() {

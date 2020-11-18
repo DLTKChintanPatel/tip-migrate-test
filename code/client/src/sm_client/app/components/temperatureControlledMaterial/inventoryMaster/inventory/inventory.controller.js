@@ -1,4 +1,4 @@
-// LINT_TAG 4809DAF405C9C5B162E6ECD54C17F265C1FF49F8BDE3856E4DAF689A304CB40A
+// LINT_TAG 8FFB6AF86CA620F93D6B072CC995ADCAA22E34781C29B850B4EB6FAC06ADB4BF
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -417,10 +417,6 @@ class inventoryController extends InventoryMasterController {
                         if (data.data.message === 'DUPLICATE_INVENTORY') {
                             self.messageDialogBoxService.show("DUPLICATE_INVENTORY_EXISTS", self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();
-                        } else if (data.data.message === 'SIMILAR_INVENTORY_EXIST') {
-                            this.existingInvRecData = data.data.existingInvRecs;
-                            angular.element("#similarExistingRecModal").modal("show");
-                            this.existingInvRecGridConfig = this.getExistingInvRecGridConfig();
                         } else if (data.data.message === "THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED") {
                             let userInfo = data.data.riLockedBy + (data.data.fname ? ", " + data.data.fname + " " + data.data.lname : "");
                             let warningMessage = self.vari[0].THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED.replace("%1%", userInfo);
@@ -681,7 +677,12 @@ class inventoryController extends InventoryMasterController {
     }
 
     openAssetNumberFindForm() {
-        openAssetNumberFindForm(this, false);
+        let gtData = {
+            "gtype":     this.domain.imSetup.gtype,
+            "stockRoom": this.domain.imSetup.stockRoom,
+            "readOnly":  false
+        };
+        openAssetNumberFindForm(this, false, gtData);
         angular.element('#assetNumberQuery').modal('show');
         angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
             angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
@@ -1040,22 +1041,6 @@ class inventoryController extends InventoryMasterController {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(value, caption, type);
         }, 0);
-    }
-
-    getExistingInvRecGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.getColumns(this.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
-        gridConfig.height = 250;
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results'
-        };
-        return gridConfig;
     }
 
     getColumns(lang) {

@@ -1,4 +1,4 @@
-// LINT_TAG E4D1FE9557E47227E7CE59826B60B53700E9EFF9C1F85C497085DC3A8063DC86
+// LINT_TAG ED52ED2C1766615DC60083CF387FC281386D7A41131198B4F62ACE5AC9F2E7A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3262,6 +3262,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.isInPollingMode = false;
         this.isInAutoAcceptMode = false;
         this.customDataMachineFunctioning = false;
+        this.machineVariableActual = null;
         var inspRows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
         if (whereFrom == 'inspCriteria') {
             this.currentCritCodeMachineDataRetrievalMethod = inspRows ? inspRows[0].machineDataRetrievalMethod : 'S';
@@ -3294,25 +3295,39 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     disableMachineDataPromptOk() {
-        return this.currentCritCodeDeviceId == "" || this.currentCritCodeDeviceId == null;
+        return this.currentCritCodeDeviceId == "" || this.currentCritCodeDeviceId == null
+            || (this.customDataMachineFunctioning && !this.machineVariableActual);
     }
 
     machineDataPromptClickOk() {
         angular.element("#riMachineModal").modal('hide');
+        if (this.customDataMachineFunctioning) {
+            this.customDataCalcGridData[this.customDataCalcIndex].measure = this.machineVariableActual;
+            getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
+                this.evaluateFormula();
+            });
+            this.isInPollingMode = false;
+        } else {
+            this.initiateMachineFunction();
+        }
+    }
+
+    initiateMachineFunction() {
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
             if (rows && rows.length > 0) {
                 let params = {
-                    "deviceId":      this.currentCritCodeDeviceId,
-                    "testName":      rows[0].critCode,
-                    "orderNumber":   this.domain.currentSelectedRI.receiverNum,
-                    "operationCode": rows[0].critCode
+                    "deviceId":     this.currentCritCodeDeviceId,
+                    "testName":     rows[0].machineDataTestName,
+                    "orderNumber":  this.domain.currentSelectedRI.receiverNum,
+                    "serialNumber": rows[0].serialNum
                 };
-                var index;
+                let index;
                 if (this.customDataMachineFunctioning) {
                     let rows = gridGetSelectedRowsDataAll( this.customDataCalcGridContainer );
                     index = this.customDataCalcGridData.findIndex(row => row.identifier == rows[0].identifier);
+                    this.customDataCalcIndex = index;
                 } else {
                     index = this.domain.currentRICriteriaIndex;
                 }
@@ -3359,10 +3374,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if (this.isInPollingMode || this.isInAutoAcceptMode
                         || this.currentCritCodeMachineDataRetrievalMethod == 'S') {
                         if (this.customDataMachineFunctioning) {
-                            this.customDataCalcGridData[index].measure = data.value;
-                            getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
-                                this.evaluateFormula();
-                            });
+                            this.machineVariableActual = data.value;
                         } else {
                             this.domain.RICriteriaListData[index].measure = data.value;
                         }
@@ -3512,6 +3524,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 openSkillLevelOverride(this, 'RI_RESULT', 'RI', this.domain.currentSelectedRICriteria.riResultPk);
             }, 0);
         }
+    }
+
+    machineModalClickCancel() {
+        this.isInPollingMode = false;
     }
 }
 

@@ -31,11 +31,16 @@ class acSecurityGroupListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'denyAppAccess',
+                "caption":   lang.DO_NOT_ALLOW_APP_ACCESS 
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'licForViewOnlyAccess',
                 "caption":   lang.LICENSED_FOR_VIEW_ONLY_ACCESS
             },
             {
-                "alignment": 'center',                
+                "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
             }

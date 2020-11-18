@@ -352,7 +352,7 @@
             </div>
             <div class="row">
                 <!-- DDD: 38939 : Made this field read-only -->
-                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.shelfLifeWipExpirationDate"
+                <input class="form-control" ng-disabled="true" type="text" ng-model="vm.dateToFrmtDateDetailedCorrectHours(vm.record.shelfLifeWipExpirationDate)"
                 id="shelfLifeWIPExpirationDate" ng-change="vm.dataChanged()" style="width:80%"
                 ng-focus="vm.helpModalListener(vm.vari[0].SHELF_LIFE_WIP_EXPIRATION_DATE, 'SHELF_LIFE_WIP_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:28')">
             </div>
@@ -409,13 +409,13 @@
                 <label>{{vm.vari[0].DATE_CONTAINER_OPENED}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.dateContainerOpened"
+                <input class="form-control" ng-disabled="true" type="text" ng-model="vm.dateToFrmtDateDetailedCorrectHours(vm.record.dateContainerOpened)"
                        style="width:80%" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CONTAINER_OPENED, 'DATE_CONTAINER_OPENED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:33')">
             </div>
         </div>
         <div class="col-xs-4">
             <div class="row">
-               <input type="checkbox" ng-model="vm.record.containerOpened" ng-change="vm.dataChanged()" ng-disabled="vm.disableFldBasedOnCondition()" ng-true-value="'T'" ng-false-value = "'F'"
+               <input type="checkbox" ng-model="vm.record.containerOpened" ng-change="vm.dataChanged()" ng-disabled="true" ng-true-value="'T'" ng-false-value = "'F'"
                ng-focus="vm.helpModalListener(vm.vari[0].CONTAINER_OPENED, 'CONTAINER_OPENED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:34')">
                <label>{{vm.vari[0].CONTAINER_OPENED}}</label>
             </div>
@@ -560,34 +560,6 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- purchasingDetailModal Modal -->
-<div class="modal" id="similarExistingRecModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <label>{{vm.vari[0].SIMILAR_INVENTORY_RECORD_EXIST}}</label>
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-12">
-                            <tipgrid 
-                            gridcontainer="vm.existingInvRecGridContainer" 
-                            gridconfig="vm.existingInvRecGridConfig" 
-                            results="vm.existingInvRecData">
-                        </tipgrid>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.clickNoOnSoftWarningForCreate()" ng-attr-title="{{vm.vari[0].NO }}" >
-                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NO }}</div>
-                </button>
-                <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.saveData(true,false)" ng-attr-title="{{vm.vari[0].YES }}" >
-                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].YES }}</div>
                 </button>
             </div>
         </div>

@@ -21,7 +21,7 @@
                 <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.readOnly" ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.readOnly" ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable" ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button class="btn btn-primary" title="Reactivate" ng-hide="!vm.domain.currentSelectedRecord.status || vm.domain.currentSelectedRecord.status != 'I' || vm.readOnly" ng-click="vm.reactivateSelectedRecord()">{{vm.vari[0].REACTIVATE}}</i></button>               
+                <button class="btn btn-primary" title="Reactivate" ng-hide="!vm.domain.currentSelectedRecord.status || vm.domain.currentSelectedRecord.status != 'I' || vm.readOnly" ng-click="vm.reactivateRecordConfirmModal()">{{vm.vari[0].REACTIVATE}}</i></button>               
             </div>
         </div>
     </div>

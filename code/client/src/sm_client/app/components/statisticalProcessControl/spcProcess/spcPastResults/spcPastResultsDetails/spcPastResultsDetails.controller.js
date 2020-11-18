@@ -1,4 +1,4 @@
-// LINT_TAG E8ABDCF1746294FE13A7730D071D1D362FFDB95FD34664880E5CC801EBA183A3
+// LINT_TAG 7AAEC33A4D9F7EB0778B322C890B1497FE9BBADA4D35882C74F201B53E7554D2
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsNonStandaloneController from '../spcPastResults.controller';
@@ -250,7 +250,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
     getSetup() {
         return new Promise((resolve, reject) => {
             let params = { "businessUnit": this.userData.businessUnit };
-            this.spcPastResultsDetailsService.listSpcSetups(params).then(data => {
+            this.spcPastResultsDetailsService.getSpcSetup(params).then(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,4 +1,4 @@
-// LINT_TAG BA86B0758822A2EA3CF5853A5D8F77FB1E55E8B722D3D8F41EB9D2824CAC1494
+// LINT_TAG 5E5B05BFDD7F8796694A8C34D4E39505FFE943F36C3970FA1CA87B8DA3F2B136
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -50,7 +50,7 @@ class IpInspectController extends ComponentController {
         this.savingNewIpRecord = false;
         this.findFormLoaded = {};
         this.scope = $scope;
-        this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
+        this.domain.IPAccess = (this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) ? 'V' : this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = false;
@@ -445,7 +445,9 @@ class IpInspectController extends ComponentController {
                     }
                     //this.loadCustomElementsData();
                     setTimeout(() => {
-                        this.scope.$apply();
+                        if (!this.scope.$$phase) {
+                            this.scope.$apply();
+                        }
                     });
                 } );
             });
@@ -1583,7 +1585,14 @@ class IpInspectController extends ComponentController {
                         "quantity": this.newRec.lotQty
                     };
                     this.ipTraceGridData = [];
-                    this.ipTraceGridData.push(element);
+                    if (this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0) {
+                        this.domain.ipDto.serialList.forEach(serialRow => {
+                            serialRow.lotCode = element.lotCode;
+                            this.ipTraceGridData.push(serialRow);
+                        });
+                    } else {
+                        this.ipTraceGridData.push(element);
+                    }
                     this.saveTraceable();
                     this.workOrderLotInteg = true;
                     this.traceability();
@@ -2141,7 +2150,8 @@ class IpInspectController extends ComponentController {
     faiCheckAdjust ( self ) {
         $log.info( "faiCheckAdjust" );
         let ipType = self.getIPType( self.newRec.typeCode );
-        if ( ipType && ipType.activateFaiButton && ipType.activateFaiButton == 'T' && self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
+        if ( ipType && ipType.firstReceipt && ipType.firstReceipt == 'T' && (self.domain.operation ? self.domain.operation.useForFaiProcessing === 'T' : true )) {
+        //if ( ipType && ipType.activateFaiButton && ipType.activateFaiButton == 'T' && self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
             // get ipType
             //let ipType = self.getIPType( self.newRec.typeCode );
             if ( !ipType ) {
@@ -2189,6 +2199,9 @@ class IpInspectController extends ComponentController {
                     self.setIpInspectYesNoMessage( msg );
                     self.ynSelect = "faiNotComplete";
                     angular.element ( "#warningMessYesNo" ).modal( "show" );
+                }
+                if (self.faiRecs.length == 0 && self.newRec.iptype == 'F' && !fai_complete) {
+                    this.banner = "** " + this.vari[0].FAI_REQUIRED + " **";
                 }
             } );
         } else {
@@ -3254,7 +3267,7 @@ class IpInspectController extends ComponentController {
         } else if ( this.domain.IPAccess != 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly);
         }
         return returnVal;
     }
@@ -3627,55 +3640,125 @@ class IpInspectController extends ComponentController {
         }
     }
 
-    createNewNCFromIP ( ncNumber, inspectionData, nonconformanceListDto, selectedNcType, acceptedAllWarnings ) {
-        this.domain.newNcFromIP = [ ncNumber, inspectionData, nonconformanceListDto, selectedNcType ];
-        let ncQtyNc = 0;
-        let ncLotQty = 0;
-        let ncInspQty = 0;
-        if ( inspectionData.ipRec.isSerialized == "T" ) {
-            for ( let i = 0; i < nonconformanceListDto.defects.length ;i++ ) {
-                ncQtyNc = ncQtyNc + nonconformanceListDto.defects[i].failQty;
-            }
-            ncLotQty = nonconformanceListDto.lotQty;
-            ncInspQty = ncQtyNc;
-        } else {
-            ncQtyNc = nonconformanceListDto.ncQty;
-            ncInspQty = nonconformanceListDto.inspectionQty;
-            ncLotQty = nonconformanceListDto.lotQty;
-        }
+    loadCustomElementsforNC () {
+        let deferred = this.$q.defer();
         let params = {
-            "ncnumber":                "",
-            "businessUnit":            inspectionData.ipRec.businessUnit,
-            "loginId":                 this.userData.loginId,
-            "modLinkFrom":             "IP",
-            "modLinkSn":               inspectionData.ipRec.ipsn,
-            "defects":                 nonconformanceListDto.defects,
-            "traceableElements":       nonconformanceListDto.traceableElements,
-            "operationCode":           inspectionData.ipRec.operationCode,
-            "stepOrder":               inspectionData.ipRec.stepOrder,
-            "stepOrderSub":            inspectionData.ipRec.stepOrderSub,
-            "workOrder":               inspectionData.ipRec.workOrder,
-            "ncPn":                    inspectionData.ipRec.partNumber,
-            "ncPnRev":                 inspectionData.ipRec.partRevision,
-            "workCenter":              inspectionData.ipRec.workCenter,
-            "ncLocation":              inspectionData.ipRec.location,
-            "ncFactoryCode":           inspectionData.ipRec.factoryCode,
-            "ncType":                  selectedNcType.typeCode,
-            "ncTypeRev":               selectedNcType.typeRev,
-            "ncQtyInsp":               ncInspQty,
-            "ncQtyNc":                 ncQtyNc,
-            "ncLotQty":                ncLotQty,
-            "isFromSFE":               true,
-            "isIPReinspect":           (inspectionData.ipRec.reinspect == "T" ? true : false),
-            "userAcceptedAllWarnings": (acceptedAllWarnings ? true : false)
+            "moduleFk":     this.myType.ipTypePk,
+            "moduleRev":    this.myType.typeRev,
+            "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : "",
+            "businessUnit": this.myType ? this.myType.businessUnit : "",
+            "moduleName":   "IP",
+            "screenName":   "ipInspectIdent"
         };
-        this.dataService.nonconformanceCreateFromLinked( params ).then( data =>{
-            if ( data.data.message ) {
-                this.handleNcValidationErrors( data.data.message );
-            } else {
-                this.getNcRecordInfoAndNavigate( data.data.ncnumber, inspectionData.ipRec.businessUnit, this.userData.loginId, data.data.ncsn );
-            }
-        } );
+        // this.customDataCaptureView = [];
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.dataService.getAllCustomElements(params).then(data => {
+                let message = data.data.message;
+                if (!message) {
+                    this.customDataDivArrayforNC = [];
+                    if (data.data.elements && data.data.elements.length > 0) {
+                        for (let i = 0; i < data.data.elements.length; i++) {
+                            if (data.data.elements[i].canFlowOver == "T") {
+                                this.customDataDivArrayforNC.push(data.data.elements[i].elementId);
+                            }
+                        }
+                    }
+                }
+            });
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
+        }
+    }
+
+    loadCustomElementsDataforNC() {
+        this.ipInspectIdent = {};
+        let deferred = this.$q.defer();
+        //No need to call if there are no custom elements in screen
+        this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn;
+        if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn && this.customDataDivArrayforNC && this.customDataDivArrayforNC.length > 0) {
+            let params = {
+                "elementId":    this.customDataDivArrayforNC,
+                "ipsn":         this.domain.inspectDetails.ipRec.ipsn,
+                "screenName":   "ipInspectIdent",
+                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
+            };
+            return this.dataService.getSavedCustomElementDataForIp(params).then(data => {
+                let message = data.data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage(this.warningMessage);
+                } else {
+                    if (data.data.customElementsData) {
+                        this.customElementsDataforNC = data.data.customElementsData;
+                        // let dataObj = data.data.customElementsData;
+                        // Object.assign( this.ipInspectIdent, {elementId: dataObj.elementId, guiElementsFk: dataObj.guiElementsFk, textValue: dataObj.textValue});
+                        // console.log(this.ipInspectIdent);
+                    }
+                }
+            });
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
+        }
+    }
+
+    createNewNCFromIP ( ncNumber, inspectionData, nonconformanceListDto, selectedNcType, acceptedAllWarnings ) {
+        this.loadCustomElementsforNC().then(() => {
+            this.loadCustomElementsDataforNC().then(() => {
+                this.domain.newNcFromIP = [ ncNumber, inspectionData, nonconformanceListDto, selectedNcType ];
+                let ncQtyNc = 0;
+                let ncLotQty = 0;
+                let ncInspQty = 0;
+                if ( inspectionData.ipRec.isSerialized == "T" ) {
+                    for ( let i = 0; i < nonconformanceListDto.defects.length ;i++ ) {
+                        ncQtyNc = ncQtyNc + nonconformanceListDto.defects[i].failQty;
+                    }
+                    ncLotQty = nonconformanceListDto.lotQty;
+                    ncInspQty = ncQtyNc;
+                } else {
+                    ncQtyNc = nonconformanceListDto.ncQty;
+                    ncInspQty = nonconformanceListDto.inspectionQty;
+                    ncLotQty = nonconformanceListDto.lotQty;
+                }
+                let params = {
+                    "ncnumber":                "",
+                    "businessUnit":            inspectionData.ipRec.businessUnit,
+                    "loginId":                 this.userData.loginId,
+                    "modLinkFrom":             "IP",
+                    "modLinkSn":               inspectionData.ipRec.ipsn,
+                    "defects":                 nonconformanceListDto.defects,
+                    "traceableElements":       nonconformanceListDto.traceableElements,
+                    "operationCode":           inspectionData.ipRec.operationCode,
+                    "stepOrder":               inspectionData.ipRec.stepOrder,
+                    "stepOrderSub":            inspectionData.ipRec.stepOrderSub,
+                    "workOrder":               inspectionData.ipRec.workOrder,
+                    "ncPn":                    inspectionData.ipRec.partNumber,
+                    "ncPnRev":                 inspectionData.ipRec.partRevision,
+                    "workCenter":              inspectionData.ipRec.workCenter,
+                    "ncLocation":              inspectionData.ipRec.location,
+                    "ncFactoryCode":           inspectionData.ipRec.factoryCode,
+                    "ncType":                  selectedNcType.typeCode,
+                    "ncTypeRev":               selectedNcType.typeRev,
+                    "ncQtyInsp":               ncInspQty,
+                    "ncQtyNc":                 ncQtyNc,
+                    "ncLotQty":                ncLotQty,
+                    "isFromSFE":               true,
+                    "isIPReinspect":           (inspectionData.ipRec.reinspect == "T" ? true : false),
+                    "userAcceptedAllWarnings": (acceptedAllWarnings ? true : false)
+                };
+                if (this.customElementsDataforNC && this.customElementsDataforNC.length > 0) {
+                    params.customElementsData = this.customElementsDataforNC;
+                }
+                this.dataService.nonconformanceCreateFromLinked( params ).then( data =>{
+                    if ( data.data.message ) {
+                        this.handleNcValidationErrors( data.data.message );
+                    } else {
+                        this.getNcRecordInfoAndNavigate( data.data.ncnumber, inspectionData.ipRec.businessUnit, this.userData.loginId, data.data.ncsn );
+                    }
+                } );
+            });
+        });
     }
 
     // navigateToCreate ( ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType ) {
@@ -4045,6 +4128,7 @@ class IpInspectController extends ComponentController {
                 let spec = {};
                 spec.elementId = this.lookUpUIElementById[element].elementId;
                 spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById[element].canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -4069,6 +4153,21 @@ class IpInspectController extends ComponentController {
                     this.isCustomElementUpdated = false;
                 }
             });
+        }
+    }
+
+    updateCustomElementValidations(self) {
+        if (self.lookUpUIElementById) {
+            for (var key in self.lookUpUIElementById) {
+                if (self.lookUpUIElementById[key].isCustomElement) {
+                    if ( self.name == "ipInspectIdent") {
+                        if (self.lookUpUIElementById[key].orignalCanFlowOver != self.lookUpUIElementById[key].canFlowOver) {
+                            self.lookUpUIElementById[key].orignalCanFlowOver = self.lookUpUIElementById[key].canFlowOver;
+                            self.isCustomElementUpdated = true;
+                        }
+                    }
+                }
+            }
         }
     }
 

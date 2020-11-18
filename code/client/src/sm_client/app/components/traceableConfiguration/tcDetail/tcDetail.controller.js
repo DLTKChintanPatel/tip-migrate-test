@@ -1,4 +1,4 @@
-// LINT_TAG CE2F50C17E6D6C979FCBE7BFCD5D8AA6923EC86F12458A70604A728A39F24B42
+// LINT_TAG FBB80AA4F5DC854F73237575DB5E684F3144EFC78A6B5AC7A1AD78FEAEC8AF41
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -199,11 +199,14 @@ class TcDetailController extends TraceableConfigurationController {
 
         this.nextId = 0;
         this.massDataEntry = this.$state.current.name.includes("traceconfigmassdataentry");
-        this.getTcLowerLevelList().then(() => {
-            this.initAttachmentBars();
+
+        let promise1 = this.getSnSetUp();
+        let promise2 = this.getSnPwadmin();
+        let promise3 = this.getTcLowerLevelList();
+        Promise.all([ promise1, promise2, promise3 ]).then(() => {
             this.applyMenuItemAccess();
-            this.getSnSetUp();
-            this.getSnPwadmin();
+            this.initAttachmentBars();
+
             this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
             //this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
 
@@ -237,6 +240,12 @@ class TcDetailController extends TraceableConfigurationController {
                 this.selectMassDataEntry();
                 this.domain.finishedDeviceApproval = false;
                 this.showDeviceApproval();
+            }
+        });
+
+        $scope.$on('GET_TC_LOWER_LEVEL_LIST', () => {
+            if (this.$state.current.name.includes("sfetraceableconfiguration.sfetcdetail")) {
+                this.getTcLowerLevelList();
             }
         });
     }
@@ -648,6 +657,8 @@ class TcDetailController extends TraceableConfigurationController {
                 "or",
                 [ "traceByShelfLife", true ],
                 "or",
+                [ "traceByInventoryItemNumber", true ],
+                "or",
                 [ "traceByTraceCode", true ],
                 "or",
                 [ "traceByUid", true ],
@@ -786,7 +797,7 @@ class TcDetailController extends TraceableConfigurationController {
     initAttachmentBars () {
         this.upperLevelTextArea = {
             "id":            "upperLevelTextArea",
-            "isReadOnly":    false,
+            "isReadOnly":    this.isUpperCommentReadOnly(),
             "dataSource":    this,
             "bindValue":     "upperLevelComments",
             "ngChangeEvent": "updateUpperLevelCommentsText"
@@ -794,7 +805,7 @@ class TcDetailController extends TraceableConfigurationController {
 
         this.lowerLevelTextArea = {
             "id":            "lowerLevelTextArea",
-            "isReadOnly":    false,
+            "isReadOnly":    this.isLowerCommentReadOnly(),
             "dataSource":    this,
             "bindValue":     "lowerLevelComments",
             "ngChangeEvent": "updateLowerLevelCommentsText"
@@ -1611,7 +1622,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     loadUpperLevelCommentAttachments ( upperLevelData ) {
-        this.upperLevelAttachSettings.isViewOnly = !upperLevelData || (this.domain.externalDomain == null && this.domain.accessType != 'E');
+        this.upperLevelAttachSettings.isViewOnly = this.isUpperAttachReadOnly();
+        $('#upperLevelCommentsContainer').dxHtmlEditor('instance').option('readOnly', this.isUpperCommentReadOnly());
         if ( upperLevelData ) {
             this.upperLevelAttachSettings.attachmentGrp = upperLevelData.attachmentGrp;
             let upperLevelTextReqDto = {
@@ -1632,7 +1644,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     loadLowerLevelCommentAttachments ( lowerLevelData ) {
-        this.lowerLevelAttachSettings.isViewOnly = !lowerLevelData || (this.domain.externalDomain == null && this.domain.accessType != 'E');
+        this.lowerLevelAttachSettings.isViewOnly = this.isLowerAttachReadOnly();
+        $('#lowerLevelCommentsContainer').dxHtmlEditor('instance').option('readOnly', this.isLowerCommentReadOnly());
         if ( lowerLevelData ) {
             this.lowerLevelAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
             if (!lowerLevelData.isLowerLevelTextRevised) {
@@ -1682,6 +1695,7 @@ class TcDetailController extends TraceableConfigurationController {
                         //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
                         this.isTcDetailFromChange = false;
                         this.updateRows().then(() => {
+                            this.haveChangesBeenMade = false;
                             resolve([]);
                         });
                     }
@@ -1950,7 +1964,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     getSnSetUp () {
-        this.tcDetailService.getSnSetup().then( data =>{
+        return this.tcDetailService.getSnSetup().then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 angular.element( "#warningMessageTcDetail" ).modal( 'show' );
@@ -2690,6 +2704,10 @@ class TcDetailController extends TraceableConfigurationController {
                         let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SHELF_LIFE;
                         traceByList.push( traceby );
                     }
+                    if ( element.traceByInventoryItemNumber == "T" && element.inventoryItemNumber == null ) {
+                        let traceby = element.llPartNumber + ": " + self.vari[0].INVENTORY_ITEM_NUMBER;
+                        traceByList.push( traceby );
+                    }
                 } );
 
                 if ( traceByList.length > 0 ) {
@@ -3219,6 +3237,9 @@ class TcDetailController extends TraceableConfigurationController {
         this.itemMasterRec = {};
         this.getItemMasterRecordData(true);
         angular.element("#tcModifyKeyDataModal").modal("show");
+        this.$timeout(() => {
+            $('#modifyUpperLevelCommentsContainer').dxHtmlEditor('instance').option('readOnly', this.isScreenViewOnly || this.domain.snPwadmin.allowModifyKeyDataConfig != "T");
+        });
     }
 
     modifyKeyDataOk () {
@@ -3687,6 +3708,7 @@ class TcDetailController extends TraceableConfigurationController {
             return;
         }
         let params = this.newTcRecord;
+        params.configEffDate = params.configEffDate ? this.dateToFrmtDate(params.configEffDate) : null,
         this.tcDetailService.createIndependentTcRecord(params).then(data =>{
             if (data.message) {
                 this.newTcRecord.traceBomPartRev = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;
@@ -4124,17 +4146,21 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isUpperCommentReadOnly()';
+        editorConfig.readOnly = this.isUpperCommentReadOnly();
         editorConfig.bindingOptions = {
             "value":    'vm.upperLevelComments',
-            "readOnly": 'vm.isUpperCommentReadOnly()',
+            // "readOnly": 'vm.isUpperCommentReadOnly()',
             "disabled": 'false'
         };
         return editorConfig;
     }
 
+    isUpperAttachReadOnly() {
+        return !this.domain.tcSelectedRow || this.configurationComplete || (this.domain.externalDomain == null && this.domain.accessType != 'E') || this.isScreenViewOnly;
+    }
+
     isUpperCommentReadOnly() {
-        return this.configurationComplete || this.lockUlConfigCmnt(this.configurationComplete) || (this.domain.externalDomain == null && this.domain.accessType != 'E') || this.isScreenViewOnly;
+        return this.isUpperAttachReadOnly() || this.lockUlConfigCmnt(this.configurationComplete);
     }
 
     getEditorConfigForLowerComm() {
@@ -4152,17 +4178,22 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isLowerCommentReadOnly()';
+        editorConfig.readOnly = this.isLowerCommentReadOnly();
         editorConfig.bindingOptions = {
             "value":    'vm.lowerLevelComments',
-            "readOnly": 'vm.isLowerCommentReadOnly()',
+            // "readOnly": 'vm.isLowerCommentReadOnly()',
             "disabled": 'false'
         };
         return editorConfig;
     }
 
+    isLowerAttachReadOnly() {
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        return !dataGrid || dataGrid.getSelectedRowKeys().length == 0 || this.configurationComplete || (this.domain.externalDomain == null && this.domain.accessType != 'E');
+    }
+
     isLowerCommentReadOnly() {
-        return this.configurationComplete || !this.allowChangeNontraceFields() || (this.domain.externalDomain == null && this.domain.accessType != 'E') || this.isScreenViewOnly;
+        return this.isLowerAttachReadOnly() || !this.allowChangeNontraceFields();
     }
 
     getEditorConfigForUpperComm1() {
@@ -4173,10 +4204,10 @@ class TcDetailController extends TraceableConfigurationController {
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
         };
-        editorConfig.readOnly = 'true';
+        editorConfig.readOnly = true;
         editorConfig.bindingOptions = {
             "value":    'vm.upperLevelAuditComments',
-            "readOnly": 'true',
+            // "readOnly": 'true',
             "disabled": 'false'
         };
         return editorConfig;
@@ -4190,10 +4221,10 @@ class TcDetailController extends TraceableConfigurationController {
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
         };
-        editorConfig.readOnly = 'true';
+        editorConfig.readOnly = true;
         editorConfig.bindingOptions = {
             "value":    'vm.lowerLevelAuditComments',
-            "readOnly": 'true',
+            // "readOnly": 'true',
             "disabled": 'false'
         };
         return editorConfig;
@@ -4207,10 +4238,10 @@ class TcDetailController extends TraceableConfigurationController {
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
         };
-        editorConfig.readOnly = 'vm.isScreenViewOnly';
+        editorConfig.readOnly = this.isScreenViewOnly || this.domain.snPwadmin.allowModifyKeyDataConfig != "T";
         editorConfig.bindingOptions = {
             "value":    'vm.modifyTcRecord.upperLevelComments',
-            "readOnly": 'vm.isScreenViewOnly  || vm.domain.snPwadmin.allowModifyKeyDataConfig != "T"',
+            // "readOnly": 'vm.isScreenViewOnly  || vm.domain.snPwadmin.allowModifyKeyDataConfig != "T"',
             "disabled": 'false'
         };
         return editorConfig;

@@ -33,9 +33,9 @@
             </div>
             <hr class="sqm-hr">
             <div class="col-sm-12">&nbsp;</div>
-            <div class="col-md-7 col-sm-12">
+            <div class="col-md-6 col-sm-12" style="width: 48%; padding-left: 0px;">
                 <div class="col-sm-12"><label>{{vm.vari[0].DELIVERY}}</label></div>
-                <div class="col-sm-12">
+                <div class="col-sm-12" style="padding: 2px;">
                     <div class="col-md-2 col-sm-4"></div>
                     <div class="col-md-2 col-sm-4">
                         <label for="">{{vm.vari[0].PIECES}}</label>
@@ -51,7 +51,7 @@
                         <label for="">{{vm.vari[0].LOTS}}</label>
                     </div>
                 </div>
-                <div class="col-sm-12">
+                <div class="col-sm-12" style="padding: 2px;">
                     <div class="col-md-2 col-sm-4"><label  style="float:right">{{vm.vari[0].RECEIVED}}</label></div>
                     <div class="col-md-2 col-sm-4">
                         <input type="text" size="8" class="form-control input-sm" id="receivePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyTotal" name="receivePieces" name="receivePieces" autocomplete="off">
@@ -67,7 +67,7 @@
                         <input type="text" size="8" class="form-control input-sm" id="onTimeLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultOnTime" name="onTimeLots" name="onTimeLots" autocomplete="off">
                     </div>
                 </div>
-                <div class="col-sm-12">
+                <div class="col-sm-12" style="padding: 2px;">
                     <div class="col-md-2 col-sm-4"><label style="float:right">{{vm.vari[0].EARLY}}</label></div>
                     <div class="col-md-2 col-sm-4">
                         <input type="text" size="8" class="form-control input-sm" id="earlyPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyEarly" name="earlyPieces" name="earlyPieces" autocomplete="off">
@@ -83,7 +83,7 @@
                         <input type="text" size="8" class="form-control input-sm" id="percentEarlyLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultEarly" name="percentEarlyLots" name="percentEarlyLots" autocomplete="off">
                     </div>
                 </div>
-                <div class="col-sm-12">
+                <div class="col-sm-12" style="padding: 2px;">
                     <div class="col-md-2 col-sm-4"><label style="float:right">{{vm.vari[0].LATE}}</label></div>
                     <div class="col-md-2 col-sm-4">
                         <input type="text" size="8" class="form-control input-sm" id="latePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyLate" name="latePieces" name="latePieces" autocomplete="off">
@@ -111,8 +111,8 @@
                     <div class="col-sm-12">&nbsp;</div>
                 </div>
             </div>
-            <div class="col-md-5 col-sm-12">         
-                <div class="col-md-5 col-sm-12">
+            <div class="col-md-6 col-sm-12" style="width: 52%;">
+                <div class="col-md-4 col-sm-12">
                     <div class="col-sm-12">
                         <div class="radio">
                             <label>
@@ -152,10 +152,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-7 col-sm-12">
+                <fieldset class="scheduler-border col-md-8 col-sm-12" style="padding: 13px !important;">
                     <tipgrid gridcontainer="vm.gridDaysEarlyLate" gridconfig="vm.gridConfigEarlyLate" results="vm.domain.settings.srRiScales"
                         gridcanedit='false'></tipgrid>
-                </div>
+                </fieldset>
             </div>
 
         </div>

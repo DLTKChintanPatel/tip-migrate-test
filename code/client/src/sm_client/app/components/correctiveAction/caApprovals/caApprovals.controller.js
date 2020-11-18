@@ -1,4 +1,4 @@
-// LINT_TAG 8D30512FBD8389793BE2CF966A611EF565E16E8FBAAD873C433BA7B5CBA20171
+// LINT_TAG D2A15956A6EEFE105EC67DE62F19C5DFA229033A3CD190293192098FFD2A32DD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -643,6 +643,7 @@ class CaApprovalsController extends CorrectiveActionController {
                             window.localStorage.setItem('userChanged', true);
 
                             window.open("../saml/login", '_blank');
+                            $('#newuserDetectMessage').modal('show');
                         } else {
                             this.changeApprovalType = "APR";
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
@@ -1036,6 +1037,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsFollowup336) || this.userData.menuAccessMap.CAtsFollowup336 == 'N') {
                     this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
                 } else {
+                    this.domain.canLoadFollowUpCommentData = true;
                     this.$state.go( 'app.correctiveaction.cafollowup', params );
                 }
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );

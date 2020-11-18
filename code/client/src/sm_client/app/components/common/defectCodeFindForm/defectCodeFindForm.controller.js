@@ -1,4 +1,4 @@
-// LINT_TAG 335CD7A019CDEA2FAB513956553BE33D92BB65118CB728BABC2E4FA127C6CF1E
+// LINT_TAG 44F1F67B47D465895CDA571DBFE30224C1C2C9890A1FFB8EC4AE210CAC0403EA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -149,16 +149,16 @@ class DefectCodeFindFormController {
                     return cellvalue;
                 },
             },
-            {
-                "alignment":          'center',
-                "dataField":          'appliesToSpr',
-                "caption":            lang.APPLIES_TO_SPR,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.appliesToSpr == 'T' || data.appliesToSpr == true) ? true : false;
-                    return cellvalue;
-                },
-            },
+            // {
+            //     "alignment":          'center',
+            //     "dataField":          'appliesToSpr',
+            //     "caption":            lang.APPLIES_TO_SPR,
+            //     "dataType":           'boolean',
+            //     "calculateCellValue": function (data) {
+            //         let cellvalue = (data.appliesToSpr == 'T' || data.appliesToSpr == true) ? true : false;
+            //         return cellvalue;
+            //     },
+            // },
             {
                 "alignment":          'center',
                 "dataField":          'appliesToCh',
@@ -333,10 +333,10 @@ export function openDefectCodeFindForm(pageScope, type,  selectionModeMultiple) 
                 self.findForm.appliesToIp = true;
                 self.findForm.appliesToIpDisabled = true;
                 break;
-            case "SPR":
-                self.findForm.appliesToSpr = true;
-                self.findForm.appliesToSprDisabled = true;
-                break;
+            // case "SPR":
+            //     self.findForm.appliesToSpr = true;
+            //     self.findForm.appliesToSprDisabled = true;
+            //     break;
             case "SN":
                 self.findForm.appliesToSn = true;
                 self.findForm.appliesToSnDisabled = true;

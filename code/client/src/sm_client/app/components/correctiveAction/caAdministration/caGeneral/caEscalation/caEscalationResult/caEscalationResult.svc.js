@@ -1,4 +1,4 @@
-// LINT_TAG E03064D2F2319089ADC10D5AEA87816435618366B71D8E7E9252F9B7D3844FA1
+// LINT_TAG E83E8675D4036D6C31107FAA95CFBDA5992DB9FAC6AC4F3C9E317468920568F6
 'use strict';
 import $log from 'hlog';
 
@@ -54,25 +54,27 @@ class caEscalationResultService {
                 "alignment":    'center',
                 "dataField":    'nextEscDate',
                 "caption":      lang.NEXT_ESC_DATE,
-                "allowEditing": true,
+                "allowEditing": !self.domain.screenIsViewOnly,
                 "dataType":     'date',
             },
             {
                 "alignment":    'center',
                 "dataField":    'lastEscLoginid',
                 "caption":      lang.LAST_ESC_LOGINID,
-                "allowEditing": true,
+                "allowEditing": !self.domain.screenIsViewOnly,
                 "cellTemplate": (container, options) => {
                     if (options.data.lastEscLoginid) {
                         container.append(`${options.data.lastEscLoginid} `);
                     }
-                    container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindFormGrid(${options.rowIndex})"></i>`)($scope));
+                    if (!self.domain.screenIsViewOnly) {
+                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindFormGrid(${options.rowIndex})"></i>`)($scope));
+                    }
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'correctOrPrevent',
-                "caption":   lang.CORRECT_OR_PREVENT,
+                "alignment":    'center',
+                "dataField":    'correctOrPrevent',
+                "caption":      lang.CORRECT_OR_PREVENT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },

@@ -20,9 +20,13 @@ $tipweb-yellow-clr: #ffff00;
 $tipweb-purple-clr: #6600ff;
 $tipweb-orange-clr: #ff6600;
 
+:root {
+  --mega-color:  #364150;
+}
+
 body{
   display: block;
-  background-color:$body-background-color !important;
+  background-color: var(--mega-color) !important;
   padding: 0!important;
   margin: 0!important;
   font-size: 14px;
@@ -4640,7 +4644,7 @@ span.left-menu-icon {
   text-decoration: none;
   font-size: 14px;
   font-weight: 300;
-  background-color: #364150;
+  background-color: var(--mega-color);
   color: #BFC1C5;
 }
 
@@ -4889,4 +4893,10 @@ a.title, a > span.title {
 .sfe-change-event-wo {
   background-color: red;
   color: white;
+}
+
+.ui-sortable-placeholder {
+  visibility: visible !important;
+  outline: 10px auto $anchore-color;
+  height: 59px;
 }

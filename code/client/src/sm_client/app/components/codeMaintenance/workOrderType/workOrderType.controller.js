@@ -19,7 +19,7 @@ class WorkOrderTypeController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        this.validateUnAuthorizedAccess("NCfrmGWorkOrderType188", "NOT_AUTHORIZED");
+        this.validateUnAuthorizedAccess("MDfrmWorkOrderType953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {

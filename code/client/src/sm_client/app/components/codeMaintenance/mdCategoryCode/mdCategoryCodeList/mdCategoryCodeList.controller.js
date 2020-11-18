@@ -1,3 +1,4 @@
+// LINT_TAG 4DEDC442FB36BF4EE7B7091EE9BD7427AF441E0377B4907E422C3AD8C818AE32
 'use strict';
 
 import $log from 'hlog';
@@ -44,10 +45,11 @@ class MDCategoryCodeListController extends MDCategoryCodeController {
     }
 
     loadData() {
-        if (this.domain.mdCategoryCodeGridData) {
+        if (this.domain.mdCategoryCodeGridData && this.domain.mdCategoryCodeGridData.length > 0) {
             this.mdCategoryCodeGridData = this.domain.mdCategoryCodeGridData;
         } else {
             this.mdCategoryCodeGridData = [];
+            this.domain.originalGridData = [];
         }
         this.mdCategoryCodeListGridConfig = this.listGetGridConfig(this);
     }

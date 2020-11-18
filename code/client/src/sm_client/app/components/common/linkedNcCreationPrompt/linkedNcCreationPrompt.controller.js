@@ -12,6 +12,7 @@ class LinkedNcCreationPromptController {
         this.$timeout = $timeout;
         this.dataService = dataService;
         this.$state = $state;
+        this.$q = $q;
         this.dataSegmentListGridContainer = 'dataSegmentListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -53,6 +54,11 @@ class LinkedNcCreationPromptController {
         this.transactionList = params.transactionList;
         this.screenName = params.screenName;
         this.isFromSfe = params.isFromSfe;
+        this.moduleFk = params.moduleFk;
+        this.moduleRev = params.moduleRev;
+        this.moduleSn = params.moduleSn;
+        this.screenNameforCustomData = params.screenNameforCustomData;
+        this.moduleName = params.moduleName;
     }
 
     isNullOrEmpty(field) {
@@ -182,6 +188,109 @@ class LinkedNcCreationPromptController {
         angular.element('#ncTypeModal').modal('hide');
     }
 
+    /**Load custom element in screen */
+    loadCustomElements() {
+        let deferred = this.$q.defer();
+        let params = {
+            "moduleFk": this.moduleFk,
+            "moduleRev": this.moduleRev,
+            "moduleSn":  this.moduleSn,
+            "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : "",
+            "moduleName": this.moduleName,
+            "screenName": this.screenNameforCustomData
+        };
+        // this.customDataCaptureView = [];
+        this.customElements = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.dataService.getAllCustomElements(params).then(data => {
+                let message = data.message;
+                if (!message) {
+                    this.customDataDivArray = [];
+                    if (data.data.elements && data.data.elements.length > 0) {
+                        this.customElements = data.data.elements;
+                        for (let i = 0; i < data.data.elements.length; i++) {
+                            if (data.data.elements[i].canFlowOver == "T") {
+                                this.customDataDivArray.push(data.data.elements[i].elementId);
+                            }
+                        }
+                    }
+                }
+            });
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
+        }
+    }
+
+    loadCustomElementsData() {
+        this.customElementsData = {};
+        let deferred = this.$q.defer();
+        //No need to call if there are no custom elements in screen
+        if (this.parentRecord && this.customDataDivArray && this.customDataDivArray.length > 0) {
+            if (this.moduleName == "CH" && this.parentRecord.chsn) {
+                let params = {
+                    "elementId":    this.customDataDivArray,
+                    "chsn":         this.parentRecord.chsn,
+                    "screenName":   this.screenNameforCustomData,
+                    "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
+                };
+                return this.dataService.getSavedCustomElementDataForCh(params).then(data => {
+                    let message = data.data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMessLinedNcCreate').modal('show');
+                    } else {
+                        if (data.data.customElementsData) {
+                            this.customElementsData = data.data.customElementsData;
+                        }
+                    }
+                });
+            } else if (this.moduleName == "RI" && this.parentRecord.risn) {
+                let params = {
+                    "elementId":    this.customDataDivArray,
+                    "risn":         this.parentRecord.risn,
+                    "screenName":   this.screenNameforCustomData,
+                    "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
+                };
+                return this.dataService.getSavedCustomElementDataForRi(params).then(data => {
+                    let message = data.data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMessLinedNcCreate').modal('show');
+                    } else {
+                        if (data.data.customElementsData) {
+                            this.customElementsData = data.data.customElementsData;
+                        }
+                    }
+                });
+            } else if (this.moduleName == "DM" && this.parentRecord.dmsn) {
+                let params = {
+                    "elementId":    this.customDataDivArray,
+                    "dmsn":         this.parentRecord.dmsn,
+                    "screenName":   this.screenNameforCustomData,
+                    "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
+                };
+                return this.dataService.getSavedCustomElementDataForDM(params).then(data => {
+                    let message = data.data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMessLinedNcCreate').modal('show');
+                    } else {
+                        if (data.data.customElementsData) {
+                            this.customElementsData = data.data.customElementsData;
+                        }
+                    }
+                });
+            }else {
+                deferred.resolve([]);
+                return deferred.promise;
+            }
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
+        }
+    }
+
     createNcWithNcType(ncType) {
         if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             if (ncType.forceSerialUse == 'T' && this.parentRecord.workOrder) {
@@ -198,6 +307,8 @@ class LinkedNcCreationPromptController {
         this.attachmentGrp = 0;
         this.attachmentGrpBU = "";
 
+        this.loadCustomElements().then(() => {
+            this.loadCustomElementsData().then(() => {
         //Return if no parentRecordSelected
         let ncRecordParams = {
             "loginId":                 this.userData.loginId,
@@ -262,7 +373,9 @@ class LinkedNcCreationPromptController {
                 "ncToolNum":            this.parentRecord[this.propertyMap.ncToolNum] ? this.parentRecord[this.propertyMap.ncToolNum] : '',
                 "gtCommRefNum":         this.parentRecord[this.propertyMap.gtCommRefNum] ? this.parentRecord[this.propertyMap.gtCommRefNum] : '',
             },
-            "serialMaster": this.isSerialized || this.lotControlled  ? this.generateSerialList() : []
+                    "serialMaster": this.isSerialized || this.lotControlled  ? this.generateSerialList() : [],
+                    "customElementsData": this.customElementsData,
+                    "hasFlowOverData": true
         };
 
         if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
@@ -288,6 +401,8 @@ class LinkedNcCreationPromptController {
         } else {
             this.createNcWithNcTypeRouting(ncType, ncRecordParams);
         }
+            });
+        });
     }
 
     handleDefaultDiscrepanyDesc( discrepancyDesc ) {

@@ -2212,102 +2212,172 @@ class AuditResultController extends AuditProcessController {
         this.generateLinkedCA();
     }
 
-    generateLinkedCA() {
-        let dataGridCaType = getGridInstance(this.caTypeListGridContainer);
-        let selectedRowCaType = dataGridCaType.getSelectedRowsData();
-        if (selectedRowCaType && selectedRowCaType.length > 0) {
-            angular.element('#CaTypeSelect').modal('hide');
-            let caObj = {
-                "typeRev":          selectedRowCaType[0].typeRev,
-                "modLinkFrom":      "AM",
-                "modLinkSn":        this.auditCriteriaAndDetails.auditRecord.amsn,
-                "businessUnit":     this.userData.businessUnit,
-                "caSummary":        '',
-                "caPn":             '',
-                "caPo":             '',
-                "caLn":             0,
-                "releaseNum":       0,
-                "mfgPartNumber":    '',
-                "caCommodity":      '',
-                "caSupPn":          '',
-                "caLotQty":         0,
-                "caQtyInsp":        0,
-                "caQtyNc":          0,
-                "caBuyer":          '',
-                "caInspector":      this.userData.loginId,
-                "caType":           selectedRowCaType[0].type,
-                "caSupplier":       this.auditCriteriaAndDetails.auditRecord.supplier,
-                "siteCode":         this.auditCriteriaAndDetails.auditRecord.siteCode,
-                "caRev":            '',
-                "caWhoResp":        this.userData.loginId,
-                "caLocation":       this.auditCriteriaAndDetails.auditRecord.location,
-                "caFactoryCode":    this.auditCriteriaAndDetails.auditRecord.factoryCode,
-                "fracasIdentifier": this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
-                "caProject":        this.auditCriteriaAndDetails.auditRecord.project,
-                "caProgramcode":    this.auditCriteriaAndDetails.auditRecord.programCode
-            };
-            let caRecordDataInfo = {
-                "loginId":          this.userData.loginId,
-                "isCaCreating":     true,
-                "isCaUpdating":     false,
-                "isCaDeleting":     false,
-                "correct":          caObj,
-                "typeRev":          selectedRowCaType[0].typeRev,
-                "modLinkFrom":      "AM",
-                "modLinkSn":        this.auditCriteriaAndDetails.auditRecord.amsn,
-                "businessUnit":     this.userData.businessUnit,
-                "caSummary":        '',
-                "caPn":             '',
-                "caPo":             '',
-                "caLn":             0,
-                "releaseNum":       0,
-                "mfgPartNumber":    '',
-                "caCommodity":      '',
-                "caSupPn":          '',
-                "caLotQty":         0,
-                "caQtyInsp":        0,
-                "caQtyNc":          0,
-                "caBuyer":          '',
-                "caInspector":      this.userData.loginId,
-                "caType":           selectedRowCaType[0].type,
-                "caSupplier":       this.auditCriteriaAndDetails.auditRecord.supplier,
-                "siteCode":         this.auditCriteriaAndDetails.auditRecord.siteCode,
-                "caRev":            '',
-                "caWhoResp":        this.userData.loginId,
-                "caLocation":       this.auditCriteriaAndDetails.auditRecord.location,
-                "caFactoryCode":    this.auditCriteriaAndDetails.auditRecord.factoryCode,
-                "fracasIdentifier": this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
-                "caProject":        this.auditCriteriaAndDetails.auditRecord.project,
-                "caProgramcode":    this.auditCriteriaAndDetails.auditRecord.programCode
-            };
-            let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
-            let selectedCriterias = dataGrid.getSelectedRowsData();
-            let amResultList = [];
-            if (selectedCriterias) {
-                for (let i = 0;i < selectedCriterias.length;i++) {
-                    amResultList.push(selectedCriterias[i].amResult);
-                }
-            }
-
-            let params = {
-                "caRecordDataInfo": caRecordDataInfo,
-                "calineList":       this.generateCalineDList(),
-                "amResultList":     amResultList
-            };
-
-            this.auditResultService.createLinkedCA(params).then(data =>{
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    let stateParams = {
-                        "caParams":               data,
-                        "amIdentificationParams": this.params
-                    };
-                    this.$state.go('app.correctiveaction.caidentification', stateParams);
+    loadCustomElementsforCA () {
+        let deferred = this.$q.defer();
+        let params = {
+            "moduleFk": this.domain.getAmType().amTypeKey,
+            "moduleRev": this.domain.getAmType().typeRev,
+            "moduleSn":  this.domain.amRecord.amsn,
+            "businessUnit": this.userData.businessUnit,
+            "moduleName": "AM",
+            "screenName": "auditIdentification"
+        };
+        // this.customDataCaptureView = [];
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.dataService.getAllCustomElements(params).then(data => {
+                let message = data.data.message;
+                if (!message) {
+                    this.customDataDivArrayforCA = [];
+                    if (data.data.elements && data.data.elements.length > 0) {
+                        for (let i = 0; i < data.data.elements.length; i++) {
+                            if (data.data.elements[i].canFlowOver == "T") {
+                                this.customDataDivArrayforCA.push(data.data.elements[i].elementId);
+                            }
+                        }
+                    }
                 }
             });
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
         }
+    }
+
+    loadCustomElementsDataforCA() {
+        this.customElementsDataforCA = {};
+        let deferred = this.$q.defer();
+        //No need to call if there are no custom elements in screen
+        if (this.domain.amRecord && this.domain.amRecord.amsn && this.customDataDivArrayforCA && this.customDataDivArrayforCA.length > 0) {
+            let params = {
+                "elementId":    this.customDataDivArrayforCA,
+                "amsn":         this.domain.amRecord.amsn,
+                "screenName":   "auditIdentification",
+                "businessUnit": this.domain.amRecord.businessUnit
+            };
+            return this.dataService.getSavedCustomElementDataForAm(params).then(data => {
+                let message = data.data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage(this.warningMessage);
+                } else {
+                    if (data.data.customElementsData) {
+                        this.customElementsDataforCA = data.data.customElementsData;
+                        // let dataObj = data.data.customElementsData;
+                        // Object.assign( this.customElementsDataforCA, {elementId: dataObj.elementId, guiElementsFk: dataObj.guiElementsFk, textValue: dataObj.textValue});
+                        // console.log(this.customElementsDataforCA);
+                    }
+                }
+            });
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
+        }
+    }
+
+    generateLinkedCA() {
+        this.loadCustomElementsforCA().then(() => {
+            this.loadCustomElementsDataforCA().then(() => {
+                let dataGridCaType = getGridInstance(this.caTypeListGridContainer);
+                let selectedRowCaType = dataGridCaType.getSelectedRowsData();
+                if (selectedRowCaType && selectedRowCaType.length > 0) {
+                    angular.element('#CaTypeSelect').modal('hide');
+                    let caObj = {
+                        "typeRev":          selectedRowCaType[0].typeRev,
+                        "modLinkFrom":      "AM",
+                        "modLinkSn":        this.auditCriteriaAndDetails.auditRecord.amsn,
+                        "businessUnit":     this.userData.businessUnit,
+                        "caSummary":        '',
+                        "caPn":             '',
+                        "caPo":             '',
+                        "caLn":             0,
+                        "releaseNum":       0,
+                        "mfgPartNumber":    '',
+                        "caCommodity":      '',
+                        "caSupPn":          '',
+                        "caLotQty":         0,
+                        "caQtyInsp":        0,
+                        "caQtyNc":          0,
+                        "caBuyer":          '',
+                        "caInspector":      this.userData.loginId,
+                        "caType":           selectedRowCaType[0].type,
+                        "caSupplier":       this.auditCriteriaAndDetails.auditRecord.supplier,
+                        "siteCode":         this.auditCriteriaAndDetails.auditRecord.siteCode,
+                        "caRev":            '',
+                        "caWhoResp":        this.userData.loginId,
+                        "caLocation":       this.auditCriteriaAndDetails.auditRecord.location,
+                        "caFactoryCode":    this.auditCriteriaAndDetails.auditRecord.factoryCode,
+                        "fracasIdentifier": this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
+                        "caProject":        this.auditCriteriaAndDetails.auditRecord.project,
+                        "caProgramcode":    this.auditCriteriaAndDetails.auditRecord.programCode
+                    };
+                    let caRecordDataInfo = {
+                        "loginId":          this.userData.loginId,
+                        "isCaCreating":     true,
+                        "isCaUpdating":     false,
+                        "isCaDeleting":     false,
+                        "correct":          caObj,
+                        "typeRev":          selectedRowCaType[0].typeRev,
+                        "modLinkFrom":      "AM",
+                        "modLinkSn":        this.auditCriteriaAndDetails.auditRecord.amsn,
+                        "businessUnit":     this.userData.businessUnit,
+                        "caSummary":        '',
+                        "caPn":             '',
+                        "caPo":             '',
+                        "caLn":             0,
+                        "releaseNum":       0,
+                        "mfgPartNumber":    '',
+                        "caCommodity":      '',
+                        "caSupPn":          '',
+                        "caLotQty":         0,
+                        "caQtyInsp":        0,
+                        "caQtyNc":          0,
+                        "caBuyer":          '',
+                        "caInspector":      this.userData.loginId,
+                        "caType":           selectedRowCaType[0].type,
+                        "caSupplier":       this.auditCriteriaAndDetails.auditRecord.supplier,
+                        "siteCode":         this.auditCriteriaAndDetails.auditRecord.siteCode,
+                        "caRev":            '',
+                        "caWhoResp":        this.userData.loginId,
+                        "caLocation":       this.auditCriteriaAndDetails.auditRecord.location,
+                        "caFactoryCode":    this.auditCriteriaAndDetails.auditRecord.factoryCode,
+                        "fracasIdentifier": this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
+                        "caProject":        this.auditCriteriaAndDetails.auditRecord.project,
+                        "caProgramcode":    this.auditCriteriaAndDetails.auditRecord.programCode
+                    };
+                    let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
+                    let selectedCriterias = dataGrid.getSelectedRowsData();
+                    let amResultList = [];
+                    if (selectedCriterias) {
+                        for (let i = 0; i < selectedCriterias.length; i++) {
+                            amResultList.push(selectedCriterias[i].amResult);
+                        }
+                    }
+
+                    let params = {
+                        "caRecordDataInfo": caRecordDataInfo,
+                        "calineList":       this.generateCalineDList(),
+                        "amResultList":     amResultList
+                    };
+
+                    if (this.customElementsDataforCA && this.customElementsDataforCA.length > 0) {
+                        params.customElementsData = this.customElementsDataforCA;
+                    }
+
+                    this.auditResultService.createLinkedCA(params).then(data => {
+                        if (data.message) {
+                            this.warningMessage = data.message;
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            let stateParams = {
+                                "caParams": data,
+                                "amIdentificationParams": this.params
+                            };
+                            this.$state.go('app.correctiveaction.caidentification', stateParams);
+                        }
+                    });
+                }
+            });
+        });
     }
 
     getLetterFromNumber(currentNumber) {

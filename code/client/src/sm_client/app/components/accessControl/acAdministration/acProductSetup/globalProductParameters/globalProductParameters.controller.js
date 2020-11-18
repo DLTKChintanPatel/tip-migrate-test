@@ -1,4 +1,4 @@
-// LINT_TAG 9ED1B52EEF7E3E5056518813B08DBAEB405A9AFC26170062B817B653A82B407F
+// LINT_TAG AE082A2D5DF719F7E0467F7EEEF4E819F700F86CD5C92DE26AD8BA698DE016B6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -58,6 +58,10 @@ class GlobalProductParametersController extends ComponentController {
                     this.Scope.$emit("SET_WARNING_MESS", this.getVariMessage(result.data.message));
                     angular.element('#warningMess').modal('show');
                 } else {
+                    let li = this.userData.licenseInfo;
+                    if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
+                        this.setMegaColor(this.domain.currentSelectedRecord.nonProdMegaColor);
+                    }
                     this.domain.setCurrentSelected(result.data);
                     this.Scope.$broadcast('RECORD_SAVED');
                     if (this.domain.historyVisible) {

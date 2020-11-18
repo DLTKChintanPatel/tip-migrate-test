@@ -1,4 +1,4 @@
-// LINT_TAG A7FCBAB15F578EE43B8A755C0A99EDBD503B025D71592F37DE68DCDADADDC45D
+// LINT_TAG 446E4893A754CFB1495C61C29DF7BF1F759955D5236B06DB8A53CEE707726709
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller';
@@ -54,8 +54,10 @@ class AssetStatusListController extends AssetStatusController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 let filter = e.component.getCombinedFilter();

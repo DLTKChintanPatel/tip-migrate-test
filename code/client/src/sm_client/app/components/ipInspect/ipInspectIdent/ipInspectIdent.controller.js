@@ -1,4 +1,4 @@
-// LINT_TAG 224675785E667AC161B227971AE8E951250D52EF43D68E52DEC83ECF2B083487
+// LINT_TAG 40C0DAFED310539EA38FB141D521FF8BFF55E48C0CC530E150E0F7A56D8A0801
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -196,6 +196,7 @@ class IpInspectIdentController extends IpInspectController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateIpType(scope) {
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.iptypeparamsdomain.selectedListRow.pnValidate = self.lookUpUIElementById.partNumber.validationType;
         self.iptypeparamsdomain.selectedListRow.editPn = self.lookUpUIElementById.partNumber.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.commCodeValidate = self.lookUpUIElementById.commRefNum.validationType;
@@ -327,6 +328,10 @@ class IpInspectIdentController extends IpInspectController {
                     });
                 } );
             });
+        }
+
+        if (!this.canEditIP()) {
+            this.setScreenViewOnly();
         }
     }
 
@@ -1983,6 +1988,83 @@ class IpInspectIdentController extends IpInspectController {
                 }
             }
         }
+    }
+
+    /**Call this function for each custom element */
+    prepareElementToDisplay( elementToView ) {
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        elementToView.isReadOnly = false;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+
+        if (this.name == "ipInspectIdent") {
+            elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+            //copy original value forcanFlowOver
+            elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
+        }
+
+        if (this.isFromAmUIConfig) {
+            if (this.name == "ipInspectIdent") {
+                elementToView.canFlowOver = elementToView.canFlowOver;
+            }
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateAmType(this);
+            };
+        }
+
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        }
+
+        if (this.name == "ipInspectIdent") {
+            elementToView.isFlowOverIconVisible = true;
+        }
+
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (var key in lData) {
+                elementToView[key] = lData[key];
+            }
+        }
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.ngChangeEventName = "dataModified";
+        elementToView.bindValue = elementToView.elementId;
+        elementToView.bindValue2 = elementToView.elementId + 'ev2';
+        elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        if ( elementToView.defaultSelectedOption ) {
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        }
+        if ( elementToView.maxLimitTc ) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSaveEvent = ( ) => {
+                this[elementToView.ngChangeEventName]( );
+            };
+        }
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "IP",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
     }
 
     /**Load custom element in screen */

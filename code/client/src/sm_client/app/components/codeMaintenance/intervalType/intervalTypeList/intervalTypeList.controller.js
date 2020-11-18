@@ -1,4 +1,4 @@
-// LINT_TAG DAAB4BB5AEAD107F6418FF798E13A8000421C65060EB10E99D2964A373A080CA
+// LINT_TAG CAC4B657ED7FE2C396D462C54437F89C3F22634EDF020D5403C34887AECA33
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller';
@@ -50,8 +50,10 @@ class IntervalTypeListController extends IntervalTypeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {

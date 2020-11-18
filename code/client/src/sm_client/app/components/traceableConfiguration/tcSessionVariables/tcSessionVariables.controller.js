@@ -1,4 +1,4 @@
-// LINT_TAG DE4F47C0DE407EC593DF37D02E6BCC54F00D45165F0D367C423D95442AD2D38C
+// LINT_TAG 48E8BED1A6BA12A86BACAD9AD05545E42F51FE26E02682008599D0E9EEE1B9AA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -8,7 +8,7 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 
 class TcSessionVariablesController extends ComponentController {
     constructor ( dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( "tcSessionVariables", dataService, $state, $q, $scope );        
+        super( "tcSessionVariables", dataService, $state, $q, $scope );
         this.scope = $scope;
         this.location = $location;
         this.$timeout = $timeout;
@@ -20,11 +20,10 @@ class TcSessionVariablesController extends ComponentController {
         var self = this;
         this.localStorage = null;
         this.screenViewOnly = false;
-        if($stateParams && $stateParams.accessType){
-            if($stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType) {
+            if ($stateParams.accessType == "E") {
                 this.screenViewOnly = false;
-            }
-            else{
+            } else {
                 this.screenViewOnly = true;
             }
         }
@@ -50,15 +49,14 @@ class TcSessionVariablesController extends ComponentController {
         } );
     }
 
-    loadDataFromLocalStorage(){
+    loadDataFromLocalStorage() {
         this.sessionVarObj = {};
-        try{
-            this.localStorage = window.localStorage
+        try {
+            this.localStorage = window.localStorage;
             this.sessionVarObj.tcEnableSessionVar = this.localStorage.getItem('tcEnableSessionVar') || 'F' ;
             this.sessionVarObj.tcConfirmSessionVarUse = this.localStorage.getItem('tcConfirmSessionVarUse') || 'F';
             this.sessionVarObj.dfltOpCodeForTc = this.localStorage.getItem('dfltOpCodeForTc') || "";
-        }
-        catch(e){
+        } catch (e) {
             this.warningMessage = this.vari[0].ACCESS_DENIED_BY_BROWSER_TO_LOAD_SESSION_DATA;
             angular.element("#warningMessageTcSessionVariables").modal("show");
             this.sessionVarObj.tcEnableSessionVar = 'F' ;
@@ -66,46 +64,41 @@ class TcSessionVariablesController extends ComponentController {
             this.sessionVarObj.dfltOpCodeForTc = "";
             this.screenViewOnly = true;
         }
-        
     }
 
-    updateSessionVars(){
-        try{
+    updateSessionVars() {
+        try {
             this.localStorage.setItem('tcEnableSessionVar', (this.sessionVarObj.tcEnableSessionVar && this.sessionVarObj.tcEnableSessionVar == 'T') ? "T" : "F" );
             this.localStorage.setItem('tcConfirmSessionVarUse', (this.sessionVarObj.tcConfirmSessionVarUse && this.sessionVarObj.tcConfirmSessionVarUse == 'T') ? "T" : "F" );
             this.localStorage.setItem('dfltOpCodeForTc', this.sessionVarObj.dfltOpCodeForTc || "");
             this.warningMessage = this.vari[0].SESSION_VARIABLES_SUCCESSFULLY_UPDATED;
             angular.element("#warningMessageTcSessionVariables").modal("show");
-        }
-        catch(e){
-            if(e.code == 22){
+        } catch (e) {
+            if (e.code == 22) {
                 this.warningMessage = this.vari[0].UPDATING_SESSION_VARIABLES_FAILED_DUE_TO_INSUFFICIENT_BROWSER_MEMORY;
-            }
-            else{
+            } else {
                 this.warningMessage = this.vari[0].UPDATING_SESSION_VARIABLES_FAILED;
             }
             angular.element("#warningMessageTcSessionVariables").modal("show");
         }
-        
     }
 
-    isScreenViewOnly(){
+    isScreenViewOnly() {
         return this.screenViewOnly;
     }
 
-    openOperationFindFormModal(){
+    openOperationFindFormModal() {
         let params = {
-            appliesTo: ["APPLIES_TO_SN"]
-        } 
+            "appliesTo": [ "APPLIES_TO_SN", "APPLIES_TO_TC" ]
+        };
         openOperationFindForm(this, params, false);
     }
 
-    selectOperationFind(selectedRows){
-        if(selectedRows && selectedRows[0]){
+    selectOperationFind(selectedRows) {
+        if (selectedRows && selectedRows[0]) {
             this.sessionVarObj.dfltOpCodeForTc = selectedRows[0].operationCode;
         }
     }
-
 }
 
 export default TcSessionVariablesController;

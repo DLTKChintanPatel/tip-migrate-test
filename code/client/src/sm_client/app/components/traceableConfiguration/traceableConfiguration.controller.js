@@ -9,6 +9,7 @@ class TraceableConfigurationController extends ComponentController {
         super( name, dataService, $state, $q, $scope, traceableconfigurationdomain );
         this.domain = traceableconfigurationdomain;
         this.Scope = $scope.vm;
+        
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -45,6 +46,9 @@ class TraceableConfigurationController extends ComponentController {
                     }
                 }
             } );
+        } else {
+            let deferred = this.$q.defer();
+            return deferred.resolve();
         }
     }
 
@@ -69,6 +73,9 @@ class TraceableConfigurationController extends ComponentController {
                     }
                 }
             } );
+        } else {
+            let deferred = this.$q.defer();
+            return deferred.resolve();
         }
     }
 }

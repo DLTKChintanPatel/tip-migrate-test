@@ -2677,6 +2677,7 @@ class AuditIdentificationController extends AuditProcessController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateAmType(scope) {
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.amTypeDomain.currentSelectedRecord.supplierValidate = self.lookUpUIElementById["4"].validationType;
         self.amTypeDomain.currentSelectedRecord.lockSiteCode = self.lookUpUIElementById["5"].isLocked ? "T" : "F";
         self.amTypeDomain.currentSelectedRecord.siteCodeValidate = self.lookUpUIElementById["5"].validationType;

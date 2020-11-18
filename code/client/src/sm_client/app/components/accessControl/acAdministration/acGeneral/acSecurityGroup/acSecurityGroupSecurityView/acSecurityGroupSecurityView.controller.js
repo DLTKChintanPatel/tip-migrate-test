@@ -86,8 +86,7 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             "businessUnit":                this.userData.businessUnit,
             "allowFreeformToUser":         "F",
             "allowDenyApqType":            "D",
-
-            
+            "denyAppAccess":               "F"
         };
     }
 }

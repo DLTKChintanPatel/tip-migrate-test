@@ -1,4 +1,4 @@
-// LINT_TAG BF54091E6F111D89C56030EC40713B4645FE8A5EB63BCF810C36A93B822860F7
+// LINT_TAG 6BDA5A1564D97E12D5938C6A9192B9D6D9B0ED47A44C32C92A47CCB4CA1B959D
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -109,16 +109,16 @@ class DefectCodeListController extends DefectCodeController {
                     return cellvalue;
                 },
             },
-            {
-                "alignment":          'center',
-                "dataField":          'appliesToSpr',
-                "caption":            lang.APPLIES_TO_SPR,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.appliesToSpr == 'T' || data.appliesToSpr == true) ? true : false;
-                    return cellvalue;
-                },
-            },
+            // {
+            //     "alignment":          'center',
+            //     "dataField":          'appliesToSpr',
+            //     "caption":            lang.APPLIES_TO_SPR,
+            //     "dataType":           'boolean',
+            //     "calculateCellValue": function (data) {
+            //         let cellvalue = (data.appliesToSpr == 'T' || data.appliesToSpr == true) ? true : false;
+            //         return cellvalue;
+            //     },
+            // },
             {
                 "alignment":          'center',
                 "dataField":          'appliesToCh',

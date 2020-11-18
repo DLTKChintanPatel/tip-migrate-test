@@ -3,12 +3,12 @@
     <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].LOGIN_EXPIRED_RELOGIN}}">
-                {{vm.vari[0].LOGIN_EXPIRED_RELOGIN}}
+                {{vm.vari[0].LOGIN_EXPIRED_RELOGIN ? vm.vari[0].LOGIN_EXPIRED_RELOGIN : 'Invalid login id or Password or Access'}}
                 <br/>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="Ok" ng-click="vm.goHome()">
-                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
+                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK ? vm.vari[0].OK : 'OK'}}</div>
                 </button>
             </div>
         </div>

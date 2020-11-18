@@ -1,4 +1,4 @@
-// LINT_TAG 25C61648D1E7F29728A59DA19157EE93EB8C0EC550B63D2F23DB8FBAD0EBE34E
+// LINT_TAG AF228F1A11AFEF1D2A476C69BA5433A429E4FFE72B30B6A1F025EB8AA046466B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -40,7 +40,8 @@ class RITraceabilityController extends ReceivingInspectionController {
                         "tempKey":         this.RiTraceCount++,
                         "isNew":           true,
                         "qtySn":           shipment.lotQty,
-                        "hostOrderNumber": shipment.hostOrderNumber
+                        "hostOrderNumber": ((this.domain.modifiedRiIdentRec.riRecord &&
+                            this.domain.modifiedRiIdentRec.riRecord.traceFromHost) ? shipment.hostOrderNumber : null)
                     };
                     this.riTraceGridData.push(newTrace);
                     if (newTrace.tempKey == 0) {
@@ -58,43 +59,59 @@ class RITraceabilityController extends ReceivingInspectionController {
             this.riTraceGridData = [];
             this.loadTraceFromHost();
             this.traceability();
+            let promise;
             if (this.domain && this.domain.modifiedRiIdentRec) {
-                this.riTraceGridData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : angular.copy(this.domain.modifiedRiIdentRec.transactList);
+                if (this.domain.modifiedRiIdentRec.riRecord) {
+                    let params = {
+                        'receiverNum':  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                        'businessUnit': this.domain.modifiedRiIdentRec.riRecord.businessUnit
+                    };
+                    promise = this.dataService.getRiTransactList(params).then(result => result.data).then(data => {
+                        this.domain.modifiedRiIdentRec.transactList = data.riTransactList;
+                        this.riTraceGridData = data.riTransactList;
+                    });
+                } else {
+                    this.riTraceGridData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : angular.copy(this.domain.modifiedRiIdentRec.transactList);
+                    promise = this.$q.resolve([]);
+                }
             } else {
                 this.riTraceGridData = [];
+                promise = this.$q.resolve([]);
             }
-            this.populateGridIfMultipleShipment();
-            this.timeout(function () {
-                let dataGrid = getGridInstance(self.RTraceabilityGridContainer);
+            promise.then(() => {
+                this.populateGridIfMultipleShipment();
+                this.timeout(function () {
+                    let dataGrid = getGridInstance(self.RTraceabilityGridContainer);
 
-                dataGrid.beginUpdate();
+                    dataGrid.beginUpdate();
 
-                if (self.isSerialized()) {
-                    dataGrid.columnOption("beginningSn", "visible", true);
-                    dataGrid.columnOption("manufacturer", "visible", false);
-                    dataGrid.columnOption("manufacturerDesc", "visible", false);
-                    dataGrid.columnOption("systemLot", "visible", false);
-                    dataGrid.columnOption("traceCode", "visible", false);
-                } else {
-                    dataGrid.columnOption("beginningSn", "visible", false);
-                    dataGrid.columnOption("manufacturer", "visible", true);
-                    dataGrid.columnOption("manufacturerDesc", "visible", true);
-                    dataGrid.columnOption("systemLot", "visible", true);
-                    dataGrid.columnOption("traceCode", "visible", true);
-                }
-                dataGrid.columnOption("dateCode", "allowEditing", !self.hostDate);
-                dataGrid.columnOption("heatCode", "allowEditing", !self.hostHeat);
-                dataGrid.columnOption("inventoryItemNumber", "allowEditing", !self.hostInventoryItemNumber);
-                dataGrid.columnOption("lotCode", "allowEditing", !self.hostLot);
-                dataGrid.columnOption("traceCode", "allowEditing", !self.hostTrace);
-                dataGrid.columnOption("systemLot", "allowEditing", !self.hostSystem);
-                dataGrid.columnOption("shelfLifeExpire", "allowEditing", self.domain.riSetup.editExpirDate == 'T' ? true : false);
+                    if (self.isSerialized()) {
+                        dataGrid.columnOption("beginningSn", "visible", true);
+                        dataGrid.columnOption("manufacturer", "visible", false);
+                        dataGrid.columnOption("manufacturerDesc", "visible", false);
+                        dataGrid.columnOption("systemLot", "visible", false);
+                        dataGrid.columnOption("traceCode", "visible", false);
+                    } else {
+                        dataGrid.columnOption("beginningSn", "visible", false);
+                        dataGrid.columnOption("manufacturer", "visible", true);
+                        dataGrid.columnOption("manufacturerDesc", "visible", true);
+                        dataGrid.columnOption("systemLot", "visible", true);
+                        dataGrid.columnOption("traceCode", "visible", true);
+                    }
+                    dataGrid.columnOption("dateCode", "allowEditing", !self.hostDate);
+                    dataGrid.columnOption("heatCode", "allowEditing", !self.hostHeat);
+                    dataGrid.columnOption("inventoryItemNumber", "allowEditing", !self.hostInventoryItemNumber);
+                    dataGrid.columnOption("lotCode", "allowEditing", !self.hostLot);
+                    dataGrid.columnOption("traceCode", "allowEditing", !self.hostTrace);
+                    dataGrid.columnOption("systemLot", "allowEditing", !self.hostSystem);
+                    dataGrid.columnOption("shelfLifeExpire", "allowEditing", self.domain.riSetup.editExpirDate == 'T' ? true : false);
 
-                dataGrid.endUpdate();
-                dataGrid.refresh();
+                    dataGrid.endUpdate();
+                    dataGrid.refresh();
 
-                self.clearTraceableFields();
-            }, 0);
+                    self.clearTraceableFields();
+                }, 0);
+            });
         }, 0);
     }
 
@@ -156,12 +173,16 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
-        dataGrid.saveEditData().then(() => {
-            if (this.validateQty()) {
-                this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
-            }
-        });
+        if (this.traceabilityUpdated) {
+            let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+            dataGrid.saveEditData().then(() => {
+                if (this.validateQty()) {
+                    this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
+                }
+            });
+        } else {
+            angular.element('#riTraceabilityModal').modal('hide');
+        }
     }
 
     clickCancel() {
@@ -170,6 +191,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.refresh();
         angular.element('#riTraceabilityModal').modal('hide');
+        this.traceabilityUpdated = false;
         if (this.parentscope.cancelTraceableModal) {
             this.parentscope.cancelTraceableModal();
         }
@@ -194,6 +216,7 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     defaultTraceable() {
         if (this.riTraceGridData) {
+            this.traceabilityUpdated = true;
             let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
             let rows = dataGrid.getSelectedRowsData();
             for (let i = 0; i < rows.length; i++) {
@@ -319,6 +342,10 @@ class RITraceabilityController extends ReceivingInspectionController {
             }
         };
 
+        gridConfig.onRowUpdated = ( e ) => {
+            self.traceabilityUpdated = true;
+        };
+
         gridConfig.onRowInserting = ( e ) => {
             if ( e.data.lotCode ) {
                 e.data.lotCode = e.data.lotCode ? e.data.lotCode.toUpperCase() : null;
@@ -396,6 +423,7 @@ class RITraceabilityController extends ReceivingInspectionController {
             && (this.riTraceGridData[idx] && !this.riTraceGridData[idx].hostOrderNumber)
             && !this.riTraceGridData[idx].beginningSn) {
             this.riTraceGridData.splice(idx, 1);
+            this.traceabilityUpdated = true;
             dataGrid.refresh();
         }
     }
@@ -420,6 +448,7 @@ class RITraceabilityController extends ReceivingInspectionController {
 
 export function openRITraceabilityModal(childModal) {
     ritc.riTraceGridData = [];
+    ritc.traceabilityUpdated = false;
     if (childModal) {
         angular.element('#riTraceabilityModal').modal( { "backdrop": false } );
     }

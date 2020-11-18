@@ -1,4 +1,4 @@
-// LINT_TAG C435C869CD013E882E8C87B4C7307ABA48A98538CA327211BBBD43706FA6A23F
+// LINT_TAG B6875B7854886593855FC772C1F04D5554F502585F7563B6E89E8C8755405B43
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -27,8 +27,8 @@ class ChTypeRelApprovalGroupController extends ChTypeController {
         this.domain.relationDataEdited = false;
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
-        this.gridContainer = this.enums.CH_TYPE_REL_SOURCE_CODE_GRID_CONTAINER;
-        this.gridGenericName = this.enums.CH_TYPE_REL_SOURCE_CODE_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.CH_TYPE_REL_APPROVAL_GROUP_GRID_CONTAINER;
+        this.gridGenericName = this.enums.CH_TYPE_REL_APPROVAL_GROUP_GRID_GENERIC_NAME;
         this.scope.$on('CH_SHOW_HISTORY_CHANGED', function(event, arg) {
             self.setRelationTabAccess();
         });
@@ -87,8 +87,10 @@ class ChTypeRelApprovalGroupController extends ChTypeController {
             "dataSource": 'vm.results'
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelation;

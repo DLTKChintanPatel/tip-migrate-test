@@ -1,4 +1,4 @@
-// LINT_TAG F00430FED8B23C5B6FDE7AC5DC935DEECF5BF66237183B7E00E8577DB1AE43A8
+// LINT_TAG 101DE809EABF00837A6885A88A88C9AA20CD50DC813E281B7A1BE0297CA96E22
 'use strict';
 import $log from 'hlog';
 import IpSkipLotController from '../IpSkipLot.controller';
@@ -38,7 +38,7 @@ class IpSkipLotQueryController extends IpSkipLotController {
         };
 
         let numFields = [ 'lotsSkipped', 'qualLotsReq', 'overrideDays', 'currentSkipped', 'qualLotsCompl' ];
-        let dateFields = [ 'lastSkipDateFrom', 'lastSkipDateTo', 'lastInspectionFrom', 'lastInspectionTo' ];
+        let dateFields = [ 'lastSkipDate', 'lastInspection' ];
         let upperCaseFields = [ 'partNumber', 'operationCode', 'partRevision', 'partGroup' ];
 
         numFields.forEach(fieldName => {
@@ -53,36 +53,23 @@ class IpSkipLotQueryController extends IpSkipLotController {
             params[fieldName] = this.isNullOrEmpty(this.domain.queryData[fieldName]) ? null : this.domain.queryData[fieldName].toUpperCase();
         });
 
-        if (this.validateDates()) {
-            this.ipSkipLotQueryService.getIpSkipLotList(params).then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.ipSkipLotQueryService.getIpSkipLotList(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.firstLoad = true;
+                this.domain.originalGridData = data.ipSkipLotList;
+                this.domain.currentRecordIndex = null;
+                this.domain.currentSelectedRecord = null;
+
+                if (this.domain.originalGridData && this.domain.originalGridData.length == 1) {
+                    this.domain.currentSelectedRecord = angular.copy(this.domain.originalGridData[0]);
+                    this.navToFormViewTab();
                 } else {
-                    this.domain.firstLoad = true;
-                    this.domain.originalGridData = data.ipSkipLotList;
-                    this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = null;
-
-                    if (this.domain.originalGridData && this.domain.originalGridData.length == 1) {
-                        this.domain.currentSelectedRecord = angular.copy(this.domain.originalGridData[0]);
-                        this.navToFormViewTab();
-                    } else {
-                        this.navToListTab();
-                    }
+                    this.navToListTab();
                 }
-            });
-        }
-    }
-
-    validateDates() {
-        let isValid = true;
-        if ((this.validateDateRange(this.domain.queryData.lastSkipDateFrom, this.domain.queryData.lastSkipDateTo) < 0) ||
-             this.validateDateRange(this.domain.queryData.lastInspectionFrom, this.domain.queryData.lastInspectionTo) < 0) {
-            isValid = false;
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
-
-        return isValid;
+            }
+        });
     }
 
     openPartNumberFindForm() {

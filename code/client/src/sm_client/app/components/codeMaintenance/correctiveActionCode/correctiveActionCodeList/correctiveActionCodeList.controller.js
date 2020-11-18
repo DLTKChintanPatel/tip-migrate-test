@@ -1,4 +1,4 @@
-// LINT_TAG 604DC313CDC6C60EE629D5BB88AF24759ECAC15D1F9ED598983F8914D8827A27
+// LINT_TAG 4A71695C28803BB4FC7684BF33C5FD9E9FEB171802E8EC01A1ADADB8540A6102
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionCodeController from '../correctiveActionCode.controller';
@@ -130,15 +130,15 @@ class CorrectiveActionCodeListController extends CorrectiveActionCodeController 
                     return cellvalue;
                 },
             },
-            {
-                "alignment":          'center',
-                "dataField":          'appliesToSpr',
-                "caption":            lang.APPLIES_TO_SPR,
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.appliesToSpr == 'T' || data.appliesToSpr == true) ? true : false;
-                    return cellvalue;
-                },
-            },
+            // {
+            //     "alignment":          'center',
+            //     "dataField":          'appliesToSpr',
+            //     "caption":            lang.APPLIES_TO_SPR,
+            //     "calculateCellValue": function (data) {
+            //         let cellvalue = (data.appliesToSpr == 'T' || data.appliesToSpr == true) ? true : false;
+            //         return cellvalue;
+            //     },
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',

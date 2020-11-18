@@ -1,4 +1,4 @@
-// LINT_TAG 4D4CBE40999C447ADA16E4B0CC1F788857DB2262DAF3009D983D4D45AB923023
+// LINT_TAG C40370FC5F05D253664A47C5819056672BA2BAC35FB5B75076F3B774DF5BCB59
 
 'use strict';
 import $log from 'hlog';
@@ -75,7 +75,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_CHANGED', function () {
             self.domain.clearMemoText();
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-            self.activate();
+            // self.activate();
         } );
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
@@ -1119,10 +1119,11 @@ class caDiscrepancyController extends CorrectiveActionController {
                 if (this.shouldLoadDefaultDiscrepancyText()) {
                     this.handleCaDiscrepancyLineLoad();
                     this.handleDefaultDiscrepanyDesc(this.caType.caTypeExt).then(()=>{
-                        this.saveData(false, true);
+                        this.saveData();
                     });
                 } else {
                     this.handleCaDiscrepancyLineLoad();
+                    this.saveData();
                 }
             }
         } );
@@ -1140,9 +1141,8 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     handleDefaultDiscrepanyDesc (caTypeExt) {
         return this.getDefaultDiscrepanyDescData(caTypeExt.discrepancyDesc, caTypeExt.discrepancyDescTable).then(      (discrepancyDescData)=>{
-            this.caLineItem.discrepSourceMtsn = discrepancyDescData.standMessMtsn || discrepancyDescData.standardTextMtsn;
-            this.caLineItem.discrepSourceModule = discrepancyDescData.moduleType || "CA";
-            this.caLineItem.discrepSourceBU = discrepancyDescData.businessUnit;
+            this.caLineItem.discrepMtsn = discrepancyDescData.standMessMtsn || discrepancyDescData.standardTextMtsn;
+            this.caLineItem.discrepModuleType = discrepancyDescData.moduleType || "CA";
             return this.getStandardTextMemo(discrepancyDescData).then(() => {
                 return this.actuallyAppendStandardText('R');
             });
@@ -1294,8 +1294,10 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
-        this.loadMemoTextForLetter( this.caLineItem );
         this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
+        this.timeout(() => {
+            this.loadMemoTextForLetter( this.caLineItem );
+        }, 100);
     }
 
     updateViewsSave () {
@@ -1313,8 +1315,8 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
-        this.loadMemoTextForLetter( this.caLineItem );
         this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
+        // this.loadMemoTextForLetter( this.caLineItem );
     }
 
     updateMemosTextForLetter () {

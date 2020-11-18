@@ -1,4 +1,4 @@
-// LINT_TAG 99D6411DFC60547AC4F57DD63C63D419CD3F21C20F5C5FD2F3EBB8CA56BE38F
+// LINT_TAG C408C8AE1AAFE65689CA44981AD5DC6B9C8A0D8D51974169434388BEACF80265
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -309,7 +309,6 @@ class TraceableResultController extends RIResultController {
             if ( e.dataField == "shelfLifeExpire" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
-                    e.row.data.shelfLifeExpire =  self.traceableResultService.dateToFrmtDateDetailed(args.value);
                     self.valueChanged();
                 };
             }
@@ -777,9 +776,12 @@ class TraceableResultController extends RIResultController {
         }, 0);
     }
 
-    updateTransactList(data) {
+    updateTransactList(data, deleteMissing) {
         this.transactList = angular.copy(data);
-        this.saveRITransactList(false).then(res => {
+        this.transactList.forEach(item => {
+            item.shelfLifeExpire = this.dateToFrmtDate(item.shelfLifeExpire);
+        });
+        this.saveRITransactList(false, deleteMissing).then(res => {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
             angular.element('#riTraceabilityModal').modal('hide');
