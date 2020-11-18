@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreType;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 import java.util.GregorianCalendar;
@@ -26,7 +27,7 @@ public class TipQALicenseInfo {
     //Only used for conditional checks whether < 7.8 OR >= 7.8
     @JsonIgnore
     public static final String TIPQA_VERSION_78 = "7.8.0";
-    
+
     @JsonProperty("TQALicense")
     public TipQALicense qaLicense;
     
@@ -290,6 +291,10 @@ public class TipQALicenseInfo {
     public boolean hasAPQLicense() {
         return this.qaLicense.apq;
     }
+    @JsonIgnore
+    public boolean hasFMELicense() {
+        return this.qaLicense.fme;
+    }
 
     @JsonIgnore
     public boolean hasViewOnlyLicense() {
@@ -347,18 +352,8 @@ public class TipQALicenseInfo {
     }
 
     @JsonIgnore
-    public boolean s() {
-        return (this.qaLicense.ViewOnlySeats > 0);
-    }
-
-    @JsonIgnore
-    public boolean hasCustomerSeatsLicense() {
-        return (this.qaLicense.CustomerSeats > 0);
-    }
-
-    @JsonIgnore
     public boolean hasSupplierSeatsLicense() {
-        return (this.qaLicense.SupplierSetas > 0);
+        return (this.qaLicense.supplierseats > 0);
     }
 
     @JsonIgnore
@@ -479,10 +474,11 @@ public class TipQALicenseInfo {
     @JsonIgnore
     private String getNormalizedVersion(String version) {
         String resp = version;
-        if (resp != null) {
-            String[] splitString = resp.split("\\.");
-            resp = splitString[0] + "." + splitString[1] + "." + splitString[2];
-        }
+        /*Commenting since the below doesn't make sense */
+//        if (resp != null) {
+//            String[] splitString = resp.split("\\.");
+//            resp = splitString[0] + "." + splitString[1] + "." + splitString[2];
+//        }
         return resp;
     }
 
@@ -508,9 +504,9 @@ public class TipQALicenseInfo {
             resp = "License is over due pased 30 days. License expiration date: " + qaLicense.expiration;
         } 
         //Also verify Modbit for pre-7.8 version since there is no encryption
-        else if (!isVersionAbove77 && !isModBitValid(qaVersion)) {
-            resp = "Invalid license";
-        }
+//        else if (!isVersionAbove77 && !isModBitValid(qaVersion)) {
+//            resp = "Invalid license";
+//        }
         return resp;
     }
     

@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.GSerialAssignListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
@@ -174,7 +175,7 @@ public class SerialService {
             // get list from itemDAO
             dto = new FindPartNumberRequestDTO();
             dto.setSerialNumberUniqueness( "S" );
-            GSetup gSetup = gSetupDAO.getGSetup(session);
+            GSetup gSetup = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
             temp = itemDAO.findPartNumberList( buList, dto, gSetup.getMaxRecordCount(), null, session );
             for ( int i = 0; i < temp.size(); i++ ) {
                 partList.add( temp.get( i ).getPartNumber() );

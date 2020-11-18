@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsOverviewResponseDTO;
@@ -168,7 +169,7 @@ public class ApprovalGroupService {
             return response;
         }
 
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         if ( gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount() ) {
             response.setMessage( "'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator" );
             response.setIsValid( false );

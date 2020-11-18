@@ -118,6 +118,7 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AmApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.AmApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
@@ -757,7 +758,7 @@ public class AuditService {
     public AuditListResponseDTO queryAuditList(QueryRequestDTO req) throws Throwable {
         AuditListResponseDTO response = new AuditListResponseDTO();
 
-        GSetup setup = gSetupDAO.getGSetup();
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int)setup.getMaxRecordCount();
         int maxplus = 0;
         if(max > 0) {
@@ -2388,7 +2389,7 @@ public class AuditService {
         
         List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
 
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
 
         String rStatus = req.getrStatus();
         if(StringUtils.isEmpty(rStatus)) {
@@ -2414,7 +2415,7 @@ public class AuditService {
 
         List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
 
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
 
         String rStatus = req.getrStatus();
         if(StringUtils.isEmpty(rStatus)) {
@@ -3578,7 +3579,7 @@ public class AuditService {
     public AmEscalationListResponseDTO getEscalationList(AmEscalationListRequestDTO req) {
         AmEscalationListResponseDTO response = new AmEscalationListResponseDTO();
         
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         
         List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(), req.getFromDate(), req.getToDate());
         

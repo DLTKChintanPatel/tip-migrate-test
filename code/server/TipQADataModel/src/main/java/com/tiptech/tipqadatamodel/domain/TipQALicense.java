@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 
@@ -17,21 +18,27 @@ import java.util.Date;
 //The name of this subclass is important to mathup with incoming json
 public class TipQALicense {
 
-
+    @JsonProperty("version")
     public String version;
 
     //@JsonFormat(shape=JsonFormat.Shape.STRING, pattern="yyyy-MM-dd HH:mm a z")
     public Date expiration;
-
+    @JsonProperty("instanceID")
     public String instanceID;
+    @JsonProperty("siteName")
     public String siteName;
     public String location;
     public boolean RSK;
-    public boolean PSR;
+
+    public boolean SPR;
+    @JsonProperty("modSeats")
     public long modSeats;
 
     @JsonProperty("LicenseType")
     public String licenseType;
+
+    @JsonIgnoreProperties("RegistrationID")
+    private int RegistrationID;
 
     @JsonProperty("PSSeats")
     public long psSeats;
@@ -144,16 +151,13 @@ public class TipQALicense {
     @JsonProperty("RSK")
     public boolean rsk;
 
-    @JsonProperty("PSR")
-    public boolean psr;
-
-    @JsonProperty("ViewOnlyLicense")
+    @JsonProperty("ViewOnly")
     public boolean viewonlylicense;
 
-    @JsonProperty("CustomerLicense")
+    @JsonProperty("Customer")
     public boolean customerlicense;
 
-    @JsonProperty("SupplierLicense")
+    @JsonProperty("Supplier")
     public boolean supplierlicense;
     
     //Additional 7.7 properties and constructor:
@@ -171,14 +175,15 @@ public class TipQALicense {
 
     @JsonIgnore
     public String licenseString5;
-    @JsonIgnore
-    public int CustomerSeats;
 
-    @JsonIgnore
-    public int SupplierSetas;
-    @JsonIgnore
-    public int ViewOnlySeats;
+    @JsonProperty("customerseats")
+    public int customerseats;
 
+    @JsonProperty("supplierseats")
+    public int supplierseats;
+
+    @JsonProperty("viewonlyseats")
+    public int viewonlyseats;
 
     public TipQALicense() {
     }
