@@ -1,4 +1,4 @@
-// LINT_TAG A235EED0EC8A229460C1EEE29465C140A7F9E83672A9D7B52124107898D63CDC
+// LINT_TAG 3BE1CF425025544AE76730909A9CC6286202001040343973DD3A0DE59BBA9094
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1756,6 +1756,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     continueTransaction() {
+        this.savedInventoryItemData = {};
         if (this.overrideInv) {
             this.clearCurrentOverrideHistory();
             this.savedInventoryItemData = this.tempInventoryGridData;
@@ -10264,7 +10265,7 @@ class ShopFloorExecutionController extends ComponentController {
     getTotalIssuedQuantity (lowerRecord) {
         let qty = 0;
         for (let row of this.tcLowerLevelList) {
-            if (row.llUlsn == lowerRecord.llUlsn) {
+            if (row.llUlsn == lowerRecord.llUlsn && row.llPartNumber == lowerRecord.llPartNumber) {
                 qty = qty + (row.issuedQuantity ? row.issuedQuantity : 0);
             }
         }
@@ -10424,6 +10425,8 @@ class ShopFloorExecutionController extends ComponentController {
             }
         };
 
+        this.transactMaterialPartQuantity = Number(this.transactMaterialPartQuantity.toFixed(4));
+
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             lowerRecord.issuedQuantity = issuedQuantity - this.transactMaterialPartQuantity;
             if (lowerRecord.issuedQuantity === 0) {
@@ -10549,7 +10552,6 @@ class ShopFloorExecutionController extends ComponentController {
             lowerRecord.container = this.savedInventoryItemData.container;
             lowerRecord.shelfLifeExpiration = this.savedInventoryItemData.shelfLifeExpirationDate;
             lowerRecord.shelfLifeWipExpiration = this.savedInventoryItemData.shelfLifeWipExpirationDate;
-            this.savedInventoryItemData = null;
         } else {
             lowerRecord.container = null;
         }
