@@ -1,4 +1,4 @@
-// LINT_TAG 3BE1CF425025544AE76730909A9CC6286202001040343973DD3A0DE59BBA9094
+// LINT_TAG BABA13877679C2496E80F8AEA4B5C88E77033BF76E2650A7C364AFB03D226EBB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10280,6 +10280,16 @@ class ShopFloorExecutionController extends ComponentController {
         return qty;
     }
 
+    getBlankLowerRecordIfAvailable (lowerRecord) {
+        let records = this.getSimilarLowerRecords(lowerRecord);
+        for (let record of records) {
+            if (!record.issuedQuantity) {
+                return record;
+            }
+        }
+        return lowerRecord;
+    }
+
     getSimilarLowerRecords (lowerRecord) {
         return this.tcLowerLevelList.filter(row => {
             return row.llUlsn == lowerRecord.llUlsn &&
@@ -10377,9 +10387,20 @@ class ShopFloorExecutionController extends ComponentController {
         this.transactMaterialPartQuantity =
             serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
                 this.transactMaterialModalTransactionQuantity / serialNumbers.length;
-        for (let row of getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()) {
+        for (let row of this.getBlankLowerRecords()) {
             this.actuallyCalculateTransaction(row, forIssuedQuantity);
         }
+    }
+
+    getBlankLowerRecords () {
+        let rows = [];
+        for (let row of getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()) {
+            row = this.getBlankLowerRecordIfAvailable(row);
+            if (rows.indexOf(row) == -1) {
+                rows.push(row);
+            }
+        }
+        return rows;
     }
 
     deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord) {
@@ -10696,7 +10717,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.transactMaterialPartQuantity =
             serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
                 this.transactMaterialModalTransactionQuantity / serialNumbers.length;
-        let rows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
+        let rows = this.getBlankLowerRecords();
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             for (let row of rows) {
                 let issuedQuantity = row.issuedQuantity ? row.issuedQuantity : 0;
