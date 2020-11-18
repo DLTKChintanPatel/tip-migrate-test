@@ -1,4 +1,4 @@
-// LINT_TAG E12D17A1E2DA0633172F0A6E5D24F779AC63ADF779EE8A4209A5F0B4A3DD6F6C
+// LINT_TAG 245F706A952C9155C96CA8C5BC0B19D7B386198566FAAB438BF6B6067970026D
 'use strict';
 import $log from 'hlog';
 
@@ -15,14 +15,14 @@ class PmrNonconformanceService {
                 "alignment":    'center',
                 "dataField":    'ncDisposition',
                 "caption":      lang.NC_DISPOSITION,
-                "width":        120
+                // "width":        120
             }, {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    'center',
                 "dataField":    'scaleFactor',
                 "caption":      lang.SCALE_FACTOR,
-                "width":        90
+                // "width":        90
             }
         ];
         return columns;
