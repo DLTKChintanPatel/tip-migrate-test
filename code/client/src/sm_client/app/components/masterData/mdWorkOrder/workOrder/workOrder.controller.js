@@ -1,4 +1,4 @@
-// LINT_TAG 1354DB116E5F2DAB9A77E542C80224E540C37FBC14B628886DF840C020B80997
+// LINT_TAG 1837DF06A72F8B5CDFC364769A7E5FA31CB0C7F0E1E55D63F45F8901D2FA0D26
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -218,6 +218,11 @@ class WorkOrderController extends MasterDataController {
                         angular.element('#createSpecificRoutingYesNo').modal('show');
                         self.specificRoutingInit = false;
                         self.skipSpecificRouting = true;
+                    } else if (data.data.message == "ROUTE_ASSOCIATED_WITH_ITEM_MASTER_NOT_FOUND") {
+                        let routeCode = data.data.routeCodeSn;
+                        self.warningMessage = self.getVariMessage(data.data.message);
+                        self.warningMessage = self.warningMessage.replace("%1%", routeCode);
+                        angular.element('#warningMessWorkOrder').modal('show');
                     } else {
                         self.warningMessage = self.getVariMessage(data.data.message);
                         angular.element('#warningMessWorkOrder').modal('show');

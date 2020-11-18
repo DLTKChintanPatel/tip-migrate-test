@@ -54,7 +54,7 @@
                         </div>
                         <div class="col-sm-offset-1 col-sm-4">
                             <div class="">
-                                <label >{{vm.vari[0].APPLIES_TO_NC}}</label>
+                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_NONCONFORMANCE}}">{{vm.vari[0].APPLIES_TO_NC}}</label>
                             </div>
                         </div>
                         <div class="col-sm-1">
@@ -72,7 +72,7 @@
                         </div>
                         <div class="col-sm-offset-1 col-sm-4">
                             <div class="">
-                                <label >{{vm.vari[0].APPLIES_TO_IP}}</label>
+                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_INPROCESS_INSPECTION}}">{{vm.vari[0].APPLIES_TO_IP}}</label>
                             </div>
                         </div>
                         <div class="col-sm-1">
@@ -88,14 +88,14 @@
                         <div class="col-sm-1">
                             <div id="defectCodeForceFailChain" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.findForm.forceFailChain"></div>
                         </div>
-                        <div class="col-sm-offset-1 col-sm-4">
-                            <div class="">
-                                <label >{{vm.vari[0].APPLIES_TO_SPR}}</label>
-                            </div>
-                        </div>
-                        <div class="col-sm-1">
-                            <div id="appliesToSpr" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.findForm.appliesToSprDisabled'}}"  ng-model="vm.findForm.appliesToSpr"></div>
-                        </div>
+<!--                        <div class="col-sm-offset-1 col-sm-4">-->
+<!--                            <div class="">-->
+<!--                                <label >{{vm.vari[0].APPLIES_TO_SPR}}</label>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                        <div class="col-sm-1">-->
+<!--                            <div id="appliesToSpr" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.findForm.appliesToSprDisabled'}}"  ng-model="vm.findForm.appliesToSpr"></div>-->
+<!--                        </div>-->
                     </div> 
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5">
@@ -108,7 +108,7 @@
                         </div>
                         <div class="col-sm-offset-1 col-sm-4">
                             <div class="">
-                                <label >{{vm.vari[0].APPLIES_TO_SN}}</label>
+                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_SERIALIZED_TEST_INSPECTION}}">{{vm.vari[0].APPLIES_TO_SN}}</label>
                             </div>
                         </div>
                         <div class="col-sm-1">
@@ -126,7 +126,7 @@
                         </div>
                         <div class="col-sm-offset-1 col-sm-4">
                             <div class="">
-                                <label >{{vm.vari[0].APPLIES_TO_CH}}</label>
+                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_COMPLAINT_HANDLING}}">{{vm.vari[0].APPLIES_TO_CH}}</label>
                             </div>
                         </div>
                         <div class="col-sm-1">

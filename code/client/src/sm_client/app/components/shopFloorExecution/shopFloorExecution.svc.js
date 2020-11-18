@@ -1,4 +1,4 @@
-// LINT_TAG 109A29C675213466FF5CC5589952C149ED79008AF01CEA8D720E0B24DD304F86
+// LINT_TAG 8113EA1DD803EE5E07BEE0A1BAA3627930C424E371D90BD071B78A42DC92C099
 'use strict';
 import $log from 'hlog';
 
@@ -15,8 +15,8 @@ class ShopFloorExecutionService {
         return this.dataService.registerSpcNumResults(request).then(result => result.data);
     }
 
-    listSpcSetups(request) {
-        return this.dataService.listSpcSetups(request).then(result => result.data);
+    getSpcSetup(request) {
+        return this.dataService.getSpcSetup(request).then(result => result.data);
     }
 
     listSpcCriteria(request) {
@@ -551,14 +551,14 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment":    'center',
-                "dataType":     'datetime',
+                "dataType":     'date',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeExpiration',
                 "caption":      lang.SHELF_LIFE_EXPIRATION
             },
             {
                 "alignment":    'center',
-                "dataType":     'datetime',
+                "dataType":     'date',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION
@@ -722,6 +722,12 @@ class ShopFloorExecutionService {
                     let cellvalue = ( data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true ) ? true : false;
                     return cellvalue;
                 }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llSupplyType',
+                "caption":      lang.LL_SUPPLY_TYPE,
+                "allowEditing": false
             }
         ];
         return columns;
@@ -1239,6 +1245,10 @@ class ShopFloorExecutionService {
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new ShopFloorExecutionService(dataService);
+    }
+
+    getItemMaster(params) {
+        return this.dataService.getItemMaster(params).then(result => result.data);
     }
 }
 

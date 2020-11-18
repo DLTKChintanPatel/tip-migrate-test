@@ -1,4 +1,4 @@
-// LINT_TAG 9275CEFCB0420A820DB16AE6CB0A0169B6435ACABE0082CFEA9CA184D9B6E897
+// LINT_TAG D9C8F2C7C28177D82C2DD0D8F0B4C03E401CF40333FA0B72AD056F244D901DF9
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -137,6 +137,8 @@ class CorrectiveActionController extends ComponentController {
                 let spec = {};
                 spec.elementId = this.lookUpUIElementById[element].elementId;
                 spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                spec.isLocked = this.lookUpUIElementById[element].isLocked ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById[element].canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -565,6 +567,10 @@ class CorrectiveActionController extends ComponentController {
     }
 
     selectCaGridRow ( index ) {
+        if ((this.domain.currentCaRecordIndex != index) && this.domain.getIsCaUpdating()) {
+            this.messageDialogBoxService(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX_OK);
+            return;
+        }
         if ( index > -1 ) {
             if ( this.domain.getCaRecord() && this.domain.getCaRecord().casn > 0 ) {
                 this.unlockCa( this.domain.getCaRecord().casn );
@@ -1272,6 +1278,16 @@ class CorrectiveActionController extends ComponentController {
                         self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
                         self.isCustomElementUpdated = true;
                     }
+                    if (self.name == "caIdentification") {
+                        if (self.lookUpUIElementById[key].orignalIsLocked != self.lookUpUIElementById[key].isLocked) {
+                            self.lookUpUIElementById[key].orignalIsLocked = self.lookUpUIElementById[key].isLocked;
+                            self.isCustomElementUpdated = true;
+                        }
+                        if (self.lookUpUIElementById[key].orignalCanFlowOver != self.lookUpUIElementById[key].canFlowOver) {
+                            self.lookUpUIElementById[key].orignalCanFlowOver = self.lookUpUIElementById[key].canFlowOver;
+                            self.isCustomElementUpdated = true;
+                        }
+                    }
                 }
             }
         }
@@ -1282,13 +1298,29 @@ class CorrectiveActionController extends ComponentController {
         elementToView.id = elementToView.elementId;
         elementToView.carryForwardData = elementToView.carryForwardData == "T" ? true : false;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+
+        if (this.name == "caIdentification") {
+            elementToView.isLocked = elementToView.isLocked === "T" ? true : false;
+            elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+            //copy original value for isLocked and canFlowOver
+            elementToView.orignalIsLocked = angular.copy(elementToView.isLocked);
+            elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
+        }
         if (this.isFromCaUIConfig) {
             elementToView.isRequiredIconVisible = true;
+            if (this.name == "caIdentification") {
+                elementToView.isLocked = elementToView.isLocked;
+                elementToView.canFlowOver = elementToView.canFlowOver;
+            }
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.updateCaType(this);
             };
+        }
+        if (this.name == "caIdentification") {
+            elementToView.isFlowOverIconVisible = true;
+            elementToView.isLockIconVisible = true;
         }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;

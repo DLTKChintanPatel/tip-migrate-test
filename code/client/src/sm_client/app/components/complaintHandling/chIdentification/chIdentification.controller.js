@@ -1,4 +1,4 @@
-// LINT_TAG DE5EA1016E55C9D47843798D6973FBFE07CBF74ECE63F77F43BD204FCD3D6625
+// LINT_TAG 53D969C2AC49C28E77B5BA856EAE10DE0612C447D3879D9DC9F62A54E35749F3
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1268,7 +1268,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessForChType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
-        if (validateValue == 'D') {
+        if (validateValue == 'D' && !(element == "fracasIdentifier" && this.chPwAdmin.allowFracasReporting != 'T')) {
             let alreadyHidden = false;
             for (let i = 0; i < this.CHDrawerView.length; i++) {
                 let hiddenElement = this.CHDrawerView[i];
@@ -1308,7 +1308,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : "F", this.chType.customerValidate, "F");
         this.setElementState("customerType", this.userData.restrictCustomer ? "T" : "F", this.chType.customerTypeValidate, "F");
         this.setElementState("sourceCode", "F", this.chType.sourceValidate, "F");
-        this.setElementState("fracasIdentifier", "F", this.chType.validateFracasIdentifier, "F");
+        this.setElementState("fracasIdentifier", "F", this.chPwAdmin.allowFracasReporting == 'T' ? this.chType.validateFracasIdentifier : "D", "F", !this.isFromChUIConfig ? "T" : "F");
         this.setElementState("institution", "F", this.chType.institutionValidate, this.chType.reqInstitution);
         // this.disableChQtyFldIfSerialized();
     }
@@ -1323,6 +1323,7 @@ class ChIdentificationController extends ComplaintHandlingController {
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType(scope) {
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.chType.forceChSummary = self.lookUpUIElementById.chSummary.forceRequired ? "T" : "F";
         self.chType.reqComplaintQuantity = self.lookUpUIElementById.chQtyCh.forceRequired ? "T" : "F";
         self.chType.customerValidate = self.lookUpUIElementById.customerNumber.validationType;
@@ -1755,7 +1756,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "id":                      "fracasIdentifier",
                 "elementType":             "dropdown",
                 "displayLabelID":          "FRACAS_IDENTIFIER",
-                "isVisible":               true,
+                "isVisible":               this.chPwAdmin.allowFracasReporting == 'T',
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSourceName":          "chRecord",
@@ -2139,7 +2140,11 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.chRecord.customerTypeList.sort((a, b) => (a.customerType > b.customerType) ? 1 : -1);
         }
 
-        this.chRecord.fracasIdentifierList = [ "" ];
+        if (this.chType.validateFracasIdentifier != 'V') {
+            this.chRecord.fracasIdentifierList = [ "" ];
+        } else {
+            this.chRecord.fracasIdentifierList = [];
+        }
 
         if (!super.objectIsEmpty(this.chData) && this.chData.gFracasIdentifierList) {
             this.chData.gFracasIdentifierList.forEach(function (code) {

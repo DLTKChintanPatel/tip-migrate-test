@@ -23,6 +23,14 @@
                         ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_CRITERIA_IMPORT, 'ENABLE_CRITERIA_IMPORT', '678be80f9cb481aeadf8a292975dd7042be08257a5fa9d131e8d073e561aea33:1')" />
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12 col-xs-12 ">
+                        <label>{{vm.vari[0].INCLUDE_IP_SPECIFIC_CRITERIA_IN_SFE_WORK_INSTRUCTION}}</label>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
+                        ng-model="vm.domain.selectedListRow.inclIpSpecCritInSfe"
+                        ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_IP_SPECIFIC_CRITERIA_IN_SFE_WORK_INSTRUCTION, 'INCLUDE_IP_SPECIFIC_CRITERIA_IN_SFE_WORK_INSTRUCTION', '678be80f9cb481aeadf8a292975dd7042be08257a5fa9d131e8d073e561aea33:2')" />
+                    </div>
+                </div>
             </fieldset>
         </div>
     </div>

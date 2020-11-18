@@ -1,4 +1,4 @@
-// LINT_TAG 396B63D031443B8AEBF476DB6D1FB9367279FDCA96F09D540EF86B6BC68354A
+// LINT_TAG EAB146FCA5A5DA7A5BF1CD9EACED3820CCAA03E295B1836406CDDFBC1C5D8521
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1242,7 +1242,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "id":                      "fracasIdentifier",
                 "elementType":             "dropdown",
                 "displayLabelID":          "FRACAS_IDENTIFIER",
-                "isVisible":               true,
+                "isVisible":               this.caPwadmin.allowFracasReporting == 'T',
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSourceName":          "caRecord",
@@ -1465,7 +1465,11 @@ class CaIdentificationController extends CorrectiveActionController {
 
     updatefracasIdentifierList() {
         let self = this;
-        this.caRecord.fracasIdentifierList = [ "" ];
+        if (this.caType.validateFracasIdentifier != 'V') {
+            this.caRecord.fracasIdentifierList = [ "" ];
+        } else {
+            this.caRecord.fracasIdentifierList = [];
+        }
 
         if (!super.objectIsEmpty(this.caData) && this.caData.gfracasIdentifierList) {
             this.caData.gfracasIdentifierList.forEach(function (code) {
@@ -1737,8 +1741,11 @@ class CaIdentificationController extends CorrectiveActionController {
                                     this.domain.setSelectedListRow(this.caRecord);
                                     this.domain.caData.caResults = this.caRecord;
                                     // this.eraseRedBorders();
-                                    this.saveCustomElementsData();
-                                    this.updateViews();
+                                    // this.saveCustomElementsData();
+                                    let dataSegmentSaved = this.saveCustomElementsData();
+                                    dataSegmentSaved.then(() => {
+                                        this.updateViews();
+                                    });
                                 } else {
                                     this.caRecord = this.caData.caResults = angular.copy(data.caRecord);
                                     super.setHeaderInfo(this.caRecord, this.parentScope);
@@ -1752,18 +1759,21 @@ class CaIdentificationController extends CorrectiveActionController {
                                     this.caData.subtierSuppliers = data.subtierSuppliers;
                                     this.caData.caCategories = data.caCategories;
                                     // this.eraseRedBorders();
-                                    this.saveCustomElementsData();
-                                    this.updateViews();
-                                    this.setIsStatusViewOnly(false);
+                                    // this.saveCustomElementsData();
+                                    let dataSegmentSaved = this.saveCustomElementsData();
+                                    dataSegmentSaved.then(() => {
+                                        this.updateViews();
+                                        this.setIsStatusViewOnly(false);
 
-                                    let CaList = this.domain.getCurrentGridResults();
-                                    CaList.push(this.caRecord);
-                                    this.domain.setCurrentGridResults(CaList);
-                                    this.domain.allSelectedListRows = [ this.caRecord ];
-                                    this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length - 1);
-                                    this.domain.setCaRecord(this.caRecord);
-                                    this.domain.setSelectedListRow(this.caRecord);
-                                    // this.caLinkedDocumentGridData = data.caLinkedDocuments;
+                                        let CaList = this.domain.getCurrentGridResults();
+                                        CaList.push(this.caRecord);
+                                        this.domain.setCurrentGridResults(CaList);
+                                        this.domain.allSelectedListRows = [ this.caRecord ];
+                                        this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length - 1);
+                                        this.domain.setCaRecord(this.caRecord);
+                                        this.domain.setSelectedListRow(this.caRecord);
+                                        // this.caLinkedDocumentGridData = data.caLinkedDocuments;
+                                    });
                                 }
                                 if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                                     this.unlockCa(this.domain.getCaRecord().casn);
@@ -2190,6 +2200,12 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
                 // this.drawAsterisks();
                 this.updateViews();
+                if (this.loadCustomDataFromOtherModule) {
+                    this.loadCustomDataFromOtherModule = false;
+                    if (this.stateParams.caDataInfo && this.stateParams.caDataInfo.caRecordParams && this.stateParams.caDataInfo.caRecordParams.customElementsData && this.stateParams.caDataInfo.caRecordParams.customElementsData.length > 0) {
+                        this.assignCustomDataToElement(this.stateParams.caDataInfo.caRecordParams.customElementsData);
+                    }
+                }
                 if (!this.caRecord) {
                     this.setScreenViewOnly();
                 }
@@ -2217,7 +2233,7 @@ class CaIdentificationController extends CorrectiveActionController {
         uiElement.isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
-        if (validateValue == 'D') {
+        if (validateValue == 'D' && !(element == "fracasIdentifier" && this.caPwadmin.allowFracasReporting != 'T')) {
             let alreadyHidden = false;
             for (let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
@@ -2276,7 +2292,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate == "P" ? "V" : this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);
             this.setElementState("customerNumber", !this.userData.restrictCustomer ? this.caType.lockCustomerNumber : "T", this.caType.customerNumberValidate, "F");
             this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, 'F', this.caType.editDateSubCustWoReverse);
-            this.setElementState("fracasIdentifier", "F'", this.caType.validateFracasIdentifier, "F", this.caType.editFracasWoReverse);
+            this.setElementState("fracasIdentifier", "F'", this.caPwadmin.allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
             this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
             this.setElementState("mfgPartNumber", "F", this.caType.manPartNumValidate, "F");
             this.setElementState("mslLevel", "T", this.caType.mslLevelIdentifier, "F");
@@ -2327,6 +2343,16 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate == "P" ? "V" : this.caType.custDueDateValidate, "F", "F");
                 this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, "F", "F");
                 this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F", "F");
+            }
+            //enable disable custom data elements based on isLocked param
+            if (this.lookUpUIElementById) {
+                for (var key in this.lookUpUIElementById) {
+                    if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                        if (this.lookUpUIElementById[key].isLocked == true) {
+                            this.lookUpUIElementById[key].isReadOnly = true;
+                        }
+                    }
+                }
             }
         }
     }
@@ -3867,6 +3893,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord.modLinkNum = this.stateParams.caDataInfo.caRecordParams.modLinkNum;
         this.caData.caResults = this.caRecord;
         this.caRecord.canumber = this.caRecord ? this.caRecord.caType + '-NEW' : 'CA-NEW';
+        this.loadCustomDataFromOtherModule = true;
     }
 
     handleCreatedCaRecordFromNC(caRecord) {
@@ -3886,6 +3913,12 @@ class CaIdentificationController extends CorrectiveActionController {
                         calineD.discrepSourceMtsn = parentLines[j].nclineMtsn;
                         calineD.discrepSourceBU = parentLines[j].businessUnit;
                         calineD.discrepSourceModule = this.stateParams.fromModule;
+                        calineD.attachmentGrp = parentLines[j].defaultAttachmentGrp;
+                    } else if (parentLines[j].loadDefaultDiscrepancyDesc) {
+                        calineD.discrepSourceMtsn = parentLines[j].discrepSourceMtsn;
+                        calineD.discrepSourceBU = parentLines[j].discrepSourceBU;
+                        calineD.discrepSourceModule = parentLines[j].discrepSourceModule;
+                        calineD.attachmentGrp = parentLines[j].defaultAttachmentGrp;
                     }
                     caLineDList.push(calineD);
                 }

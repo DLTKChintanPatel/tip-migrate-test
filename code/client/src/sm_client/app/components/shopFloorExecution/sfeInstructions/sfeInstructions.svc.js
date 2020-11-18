@@ -1,4 +1,4 @@
-// LINT_TAG 1D091D4122C075D53D5396B42448C05188EEE1E783B056A5ACE23C400D23F232
+// LINT_TAG 3EC06B3E31D608FE2C751AF29A3D6FE539862D7C11DA372B208AB6B885E184F4
 'use strict';
 import $log from 'hlog';
 
@@ -44,8 +44,8 @@ class sfeInstructionsService {
         return this.dataService.getAllCustomElements(params).then(result => result.data);
     }
 
-    listSpcSetups(request) {
-        return this.dataService.listSpcSetups(request).then(result => result.data);
+    getSpcSetup(request) {
+        return this.dataService.getSpcSetup(request).then(result => result.data);
     }
 
     listSpcCriteria(request) {

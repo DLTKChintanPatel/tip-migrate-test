@@ -1,4 +1,4 @@
-// LINT_TAG 4C82839E27671D15DDC1436B6D25AD4EFE5F5C64CEA3B341606F8BA7AD5B4970
+// LINT_TAG AF703A393B7888A421DDCF7D459D3EF4D472E9F2F0CDCA6FB1D792753BABFF5
 /**
  * Base controller class
  */
@@ -223,6 +223,11 @@ class ComponentController {
             { "status": this.vari[0].CLS, "code": "CLS", "index": "3" },
             { "status": this.vari[0].REL_AND_WIP, "code": "Both", "index": "4" }
         ];
+    }
+
+    setMegaColor(color) {
+        let root = document.querySelector(':root');
+        root.style.setProperty('--mega-color', color);
     }
 
     changes(data) {
@@ -451,7 +456,7 @@ class ComponentController {
         switch (eventType) {
             case "tip:download":
                 break;
-            case "tip:logout":    
+            case "tip:logout":
             case "unloadHandler":
                 this.removeOrAddListeners(false);
                 break;
@@ -525,6 +530,10 @@ class ComponentController {
                 }
                 if (i.isLocked) {
                     i.isLocked = false;
+                    updateType(self);
+                }
+                if (i.canFlowOver) {
+                    i.canFlowOver = false;
                     updateType(self);
                 }
             });
@@ -601,7 +610,7 @@ class ComponentController {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, helpName, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isFlowOverIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, helpName, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
@@ -781,6 +790,16 @@ class ComponentController {
                 if (element.ngfocusEventName) {
                     element.ngFocusEvent = (id) => {
                         this[element.ngfocusEventName](id);
+                    };
+                }
+                if (element.startDateFieldChangeEventName) {
+                    element.startDateFieldChangeEvent = (id, fromCalenderTool) => {
+                        this[element.startDateFieldChangeEventName](id, null, fromCalenderTool);
+                    };
+                }
+                if (element.stopDateFieldChangeEventName) {
+                    element.stopDateFieldChangeEvent = (id, fromCalenderTool) => {
+                        this[element.stopDateFieldChangeEventName](id, fromCalenderTool);
                     };
                 }
                 if (element.helpName) {
@@ -2252,6 +2271,17 @@ class ComponentController {
     //https://spin.atomicobject.com/2016/01/04/javascript-math-precision-decimals/
     roundDecimal(num) {
         return Math.round(num * 1e9) / 1e9;
+    }
+
+    validateDateRange(dateFrom, dateTo) {
+        if (!dateFrom || !dateTo) {
+            return 1;
+        }
+        const _MS_PER_DAY = 1000 * 60 * 60 * 24;
+        const utc1 = Date.UTC(dateFrom.getFullYear(), dateFrom.getMonth(), dateFrom.getDate());
+        const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
+
+        return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2BE4515500CE2D8D5284F629FF0F61CD5B1079DF975F38217E0F41AB9E35BBED
+// LINT_TAG 6E6D90A700180EF419C402CEC80368FAB11E240E326875A47C19333707ED6C5
 'use strict';
 
 import $log from 'hlog';
@@ -119,6 +119,15 @@ class AssetFamilyController extends ComponentController {
                     this.deleteSelectedRecord();
                 }
             });
+    }
+
+    reactivateRecordConfirmModal() {
+        let warningMessage = this.getVariMessage('ARE_YOU_SURE_YOU_WANT_TO_REACTIVATE_THIS_ASSET_FAMILY');
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.reactivateSelectedRecord();
+            }
+        });
     }
 
     reactivateSelectedRecord() {

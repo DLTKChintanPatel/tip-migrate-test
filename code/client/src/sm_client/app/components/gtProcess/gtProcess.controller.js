@@ -1,4 +1,4 @@
-// LINT_TAG 75A1A34EC1AAC09FFC77B2569055211A2BDBDCFDE204A4086E3DE335B4A21CC3
+// LINT_TAG 5DCAE4CCC047DE4A753C28D9A0BADB0F4F3D6E919537FEE969D61078135EF9AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -146,11 +146,11 @@ class GtProcessController extends ComponentController {
         if (gtTypeCalibParam == "N" || !gtTypeCalibParam) {
             return true;
         } else if (gtTypeCalibParam == "I" && !gtStatusIn.includes(this.domain.gtSelectRow.gtStatusCode)) {
-            let warning = this.vari[0].CANNOT_PERFORM_CALIBRATION;
-            this.messageDialogBoxService.show(warning.replace("%1%", this.domain.gtSelectRow.gtStatusCode), this.enums.MESSAGE_DIALOG_BOX.OK);
+            let warning = this.vari[0].CANNOT_PERFORM_CALIBRATION_NOT_IN_STATUS;
+            this.messageDialogBoxService.show(warning, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }  else if (gtTypeCalibParam == "P" && this.domain.listOfPreventStatusCode.includes(this.domain.gtSelectRow.gtStatusCode)) {
-            let warning = this.vari[0].CANNOT_PERFORM_CALIBRATION;
+            let warning = this.vari[0].CANNOT_PERFORM_CALIBRATION_FOR_PREVENT_STATUS;
             this.messageDialogBoxService.show(warning.replace("%1%", this.domain.gtSelectRow.gtStatusCode), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }

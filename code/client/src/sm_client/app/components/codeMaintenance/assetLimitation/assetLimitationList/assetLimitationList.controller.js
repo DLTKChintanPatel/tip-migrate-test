@@ -1,4 +1,4 @@
-// LINT_TAG 5C2DFA86EA81EABFEA068D846CB9FEC343877F8C67E96C9C1838FE27A90BF356
+// LINT_TAG 39AF43C3B15A4E420C25847BC009FAB952940C3FE9E3D3A440E0CB35CBB01E7
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
@@ -54,8 +54,10 @@ class AssetLimitationListController extends AssetLimitationController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain && self.domain.originalGridData && self.domain.originalGridData.length > 0) {
                 let filter = e.component.getCombinedFilter();

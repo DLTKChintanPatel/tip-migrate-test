@@ -1,5 +1,5 @@
 
-// LINT_TAG D2141D995D304E58DA9C74C42194F43BAC4531F6B621830441627150D85791F3
+// LINT_TAG B986A1F964BD1D72D31E2047C5BA8848A085BD10B34A946511338F7ED421C9FD
 'use strict';
 
 class Enums {
@@ -1051,6 +1051,8 @@ class Enums {
         this.CH_TYPE_REL_PROGRAM_CODE_GRID_GENERIC_NAME = 'chTypeRelProgramCodeGridGenericName';
         this.CH_TYPE_REL_COMPLAINT_CODE_GRID_CONTAINER = 'chTypeComplaintCodeGridContainer';
         this.CH_TYPE_REL_COMPLAINT_CODE_GRID_GENERIC_NAME = 'chTyperelComplaintCodeGridGenericName';
+        this.CH_TYPE_REL_APPROVAL_GROUP_GRID_CONTAINER = 'chTypeRelApprovalGroupGridContainer';
+        this.CH_TYPE_REL_APPROVAL_GROUP_GRID_GENERIC_NAME = 'chTypeRelArrovalGroupGridGenericName';
 
         this.DM_ESCALATION_LIST_GRID_CONTAINER = "dmEscalationListGridContainer";
         this.DM_ESCALATION_LIST_GENERIC_NAME = "dmEscalationListGenericName";
@@ -1453,6 +1455,12 @@ class Enums {
         // APQ Action History
         this.APQ_ACTION_HISTORY_GRID_CONTAINER = "apqActionHistoryGridContainer";
         this.APQ_ACTION_HISTORY_GENERIC_NAME = "apqActionHistoryGenericName";
+
+        // IP Skip Lot
+        this.IP_SKIP_LOT_LIST_GRID_CONTAINER = 'ipSkipLotListGridContainer';
+        this.IP_SKIP_LOT_LIST_GENERIC_NAME = 'ipSkipLotListGenericName';
+        this.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GRID_CONTAINER = 'ipSkipLotAuditTrailListGridContainer';
+        this.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GENERIC_NAME = 'ipSkipLotAuditTrailListGenericName';
 
         this.TIP_GANTT_THEME = {
             "RED_AND_BLUE": "tip-red-blue"

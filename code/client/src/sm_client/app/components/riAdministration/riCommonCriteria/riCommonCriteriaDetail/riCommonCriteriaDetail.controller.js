@@ -1762,6 +1762,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     getValidFloatingNumber(val) {
         if (this.isNullOrEmpty(val)) {
             return val;
+        } else if (val == '.') {
+            return '0' + val;
         } else {
             while (val.length > 0) {
                 let tmp = parseFloat(val);

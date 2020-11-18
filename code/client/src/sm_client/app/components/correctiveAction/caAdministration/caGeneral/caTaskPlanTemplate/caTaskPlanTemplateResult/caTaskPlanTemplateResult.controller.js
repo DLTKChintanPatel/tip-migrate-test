@@ -1,5 +1,5 @@
 
-// LINT_TAG 288D10899F5D0E1E6BF35E8B6C59DF103038424E0FD0783BF27E5AFFF210F464
+// LINT_TAG 4771F0AD8A3AB7E3F20BE84EDEBC1222EB689F981B61FC9B8F1019CDD64C2EBF
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -254,7 +254,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                         this.dateModified = this.frmtDateToDate(this.domain.selectedTemplateName.dateModified);
                         this.loadCaCodeTemplateData();
                     } else {
-                        this.domain.selectedTemplateName = {};
+                        this.domain.selectedTemplateName = null;
                         this.dataObject = this.domain.selectedTemplateName;
                         this.dateModified = null;
                         this.domain.taskPlanTemplateNameData = [];

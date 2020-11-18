@@ -1,4 +1,4 @@
-// LINT_TAG 2EF5D006A0A1852AB87B399EC0667BC4CCC0BCE2F52660120F6092A49D21DC6E
+// LINT_TAG 21B363D29A4D8EC380AF85C2FCDEF59190A84EF9A8A8895277516B9B3518653F
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -64,7 +64,7 @@ class SnParamsTraceableConfigController extends SnParamsController {
 
     openOperationFindFormModal () {
         let params = {
-            "appliesTo": [ "APPLIES_TO_SN" ]
+            "appliesTo": [ "APPLIES_TO_SN", "APPLIES_TO_TC" ]
         };
         openOperationFindForm(this, params, false);
     }

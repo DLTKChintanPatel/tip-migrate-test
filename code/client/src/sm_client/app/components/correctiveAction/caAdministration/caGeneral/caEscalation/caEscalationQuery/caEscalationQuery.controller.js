@@ -1,4 +1,4 @@
-// LINT_TAG 7FC9B6C008FC777B6C10078B30A68C7DE22E3B12D86C768B4EDEDCFCDAD52F2D
+// LINT_TAG B64A4AD42E3F565D06A39744DCEA486BB520AA621F9EDF4006B80857EAC0ABB7
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -125,6 +125,8 @@ class caEscalationQueryController extends caEscalationController {
 
     clearQueryData() {
         this.queryData = [];
+        this.allOpenStatusSelected = false;
+        this.selectAllOpenStatus();
     }
 }
 

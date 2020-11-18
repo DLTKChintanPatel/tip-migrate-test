@@ -1,4 +1,4 @@
-// LINT_TAG E400A571A6501DBFD4D728521ECF691133A2B76364808B9CD2140FED1B482A1D
+// LINT_TAG C200BE7CE74785298DF5EDD8D361960A3A148FA9342E189A94361F46D1BC99C0
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -423,6 +423,11 @@ class IpInspectResultController extends IpInspectController {
     }
 
     loadUILayout () {
+        if (this.iptypeparamsdomain && this.isFromIpUiConfig) {
+            this.myType =  this.iptypeparamsdomain.selectedListRow ? this.iptypeparamsdomain.selectedListRow : null;
+        } else {
+            this.myType = this.domain.getIsStateFromIpUIConfig() ? this.domain.ipType : this.domain.inspectDetails ? this.domain.inspectDetails.ipTypeObj : null;
+        }
         this.defaultUiFields();
         this.formatDate();
         this.assignViewDataSources( this.traceableRecord );
@@ -447,6 +452,10 @@ class IpInspectResultController extends IpInspectController {
                     }
                 });
             }
+        }
+
+        if (!this.canEditIP()) {
+            this.setScreenViewOnly();
         }
     }
     assignViewDataSources ( traceableRecord ) {
@@ -1368,12 +1377,12 @@ class IpInspectResultController extends IpInspectController {
     }
 
     getSpcSetup() {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             if (this.spcSetup) {
                 resolve(true);
             } else {
                 let params = { "businessUnit": this.userData.businessUnit };
-                this.ipInspectResultService.listSpcSetups(params).then(data => {
+                this.ipInspectResultService.getSpcSetup(params).then(data => {
                     if (data.message) {
                         reject(data.message);
                     } else if (data.spcSetupList.length > 0) {
@@ -1402,8 +1411,8 @@ class IpInspectResultController extends IpInspectController {
     }
 
     faiValidate () {
-        if ( this.inspectionData.ipRec.isSerialized == "T" ||
-                ( this.inspectionData.serialList != null && this.inspectionData.serialList.length > 0 ) ) {
+        if ( this.isSerialized() ||
+                ( this.inspectionData.serialList != null && this.inspectionData.serialList.filter( row => row.serialNum != null).length > 0 ) ) {
             if ( !this.faiSerialNumber ) {
                 this.warningMessage = this.vari[0].ENTER_VALID_SERIAL_NUMBER;
                 this.focusId = "faiSerialNumber";
@@ -1513,7 +1522,6 @@ class IpInspectResultController extends IpInspectController {
             this.focusId = "";
             this.validData = true;
             this.savedDataWarningMsgs = [];
-            this.domain.currentRecord.userAcceptedWarnings = [];
 
             let str = "";
             let errorMsg = "";
@@ -3138,7 +3146,7 @@ class IpInspectResultController extends IpInspectController {
         } else if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType != 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly);
         }
         return returnVal;
     }

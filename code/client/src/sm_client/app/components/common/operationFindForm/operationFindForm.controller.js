@@ -1,4 +1,4 @@
-// LINT_TAG 3FBC80E4CECA92216271259E1C7A90E52D496B3CDB56CC14FA91ED758E373F0
+// LINT_TAG A6A0A7979D95A01090310BD4C26174C7AF473AFCF98C3A126FBAF4B88B68768A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -90,7 +90,8 @@ class OperationFindFormController extends ComponentController {
             this.fixedAppliesTo = true;
             this.findForm.appliesToIp = lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1 ? true : undefined;
             this.findForm.appliesToRouting = lookupParams.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1 ? true : undefined;
-            this.findForm.appliesToTc = lookupParams.appliesTo.indexOf("APPLIES_TO_TC") != -1 ? true : undefined;
+            // TWJ-2061 All applies to need to be set to ignore with the exception of the "Traceable Configuration" that needs to be set to 'F' when not launched as described below
+            this.findForm.appliesToTc = lookupParams.appliesTo.indexOf("APPLIES_TO_TC") != -1 ? true : false;
             this.findForm.appliesToNc = lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1 ? true : undefined;
             this.findForm.appliesToMfg = lookupParams.appliesTo.indexOf("APPLIES_TO_MFG") != -1 ? true : undefined;
         } else if (!lookupParams.unsetAll) {
@@ -104,7 +105,8 @@ class OperationFindFormController extends ComponentController {
             this.fixedAppliesTo = undefined;
             this.findForm.appliesToIp = undefined;
             this.findForm.appliesToRouting = undefined;
-            this.findForm.appliesToTc = undefined;
+            // TWJ-2061 All applies to need to be set to ignore with the exception of the "Traceable Configuration" that needs to be set to 'F' when not launched as described below
+            this.findForm.appliesToTc = false;
             this.findForm.appliesToNc = undefined;
             this.findForm.appliesToMfg = undefined;
         }

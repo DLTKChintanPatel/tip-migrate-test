@@ -1,4 +1,4 @@
-// LINT_TAG FA1042CE989AC49DC8B5C3AC7E3F7EC362F83DFA7F3420B9864F7BB2C7FAFA2B
+// LINT_TAG 6BAD143A26B259A1C8C998F369BF48D33CF67F10CAF0AB2CD9DCC99511EA6F13
 'use strict';
 
 class ReceivingInspectionService {
@@ -62,8 +62,8 @@ class ReceivingInspectionService {
         return this.dataService.registerSpcNumResults(request).then(result => result.data);
     }
 
-    listSpcSetups(request) {
-        return this.dataService.listSpcSetups(request).then(result => result.data);
+    getSpcSetup(request) {
+        return this.dataService.getSpcSetup(request).then(result => result.data);
     }
 
     listSpcCriteria(request) {

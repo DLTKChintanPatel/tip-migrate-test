@@ -1,4 +1,4 @@
-// LINT_TAG DEDC8B135668328897B0C0595C9FBF5D165A6AE2253D323359293BDAD332458A
+// LINT_TAG FC2D1863D9D6ABD89CBFD08D0F9E4955D0153F231C8EDEC352B76684960B8D48
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -126,6 +126,21 @@ class DmEvaluationController extends dmProcessController {
         }
     }
 
+    updateCustomElementValidations(self) {
+        if (self.lookUpUIElementById) {
+            for (var key in self.lookUpUIElementById) {
+                if (self.lookUpUIElementById[key].isCustomElement) {
+                    if ( self.name == "dmParentDocument") {
+                        if (self.lookUpUIElementById[key].orignalCanFlowOver != self.lookUpUIElementById[key].canFlowOver) {
+                            self.lookUpUIElementById[key].orignalCanFlowOver = self.lookUpUIElementById[key].canFlowOver;
+                            self.isCustomElementUpdated = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     /**Call this function for each custom element */
     prepareElementToDisplay(elementToView) {
         elementToView.id = elementToView.elementId;
@@ -135,9 +150,31 @@ class DmEvaluationController extends dmProcessController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+
+        if (this.name == "dmParentDocument") {
+            elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+            //copy original value forcanFlowOver
+            elementToView.orignalCanFlowOver = angular.copy(elementToView.canFlowOver);
+        }
+
+        if (this.isFromUIConfiguration) {
+            if (this.name == "dmParentDocument") {
+                elementToView.canFlowOver = elementToView.canFlowOver;
+            }
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateDMType(this);
+            };
+        }
+
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }
+
+        if (this.name == "dmParentDocument") {
+            elementToView.isFlowOverIconVisible = true;
+        }
+
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
@@ -366,6 +403,7 @@ class DmEvaluationController extends dmProcessController {
                 let spec = {};
                 spec.elementId = this.lookUpUIElementById[element].elementId;
                 spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                spec.canFlowOver = this.lookUpUIElementById[element].canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }

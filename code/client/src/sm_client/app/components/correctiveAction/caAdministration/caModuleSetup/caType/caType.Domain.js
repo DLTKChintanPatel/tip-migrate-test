@@ -1,4 +1,4 @@
-// LINT_TAG F3B07638CA5ABDA3ADE10231B7F0B08BB178CDEE6015A7998FE1BA3B0E53A919
+// LINT_TAG EAEE7A2C4E3FAAFC79E51A59BD38D486712D7D4C912606BEEF67E3B91033C5F4
 'use strict';
 import $log from 'hlog';
 
@@ -32,7 +32,11 @@ class CaTypeDomain {
                 'sendTaskEmailApproved':   'F',
                 'sendTaskEmailPrior':      'F',
                 'ownerValidate':           'O',
-                "editOwnerWoReverseValue": false
+                "editOwnerWoReverseValue": false,
+                "discrepancyDesc":         null,
+                "discrepancyDescTable":    null,
+                "followUpDesc":            null,
+                "followUpDescTable":       null
             }
         };
         this.caTypeGridOriginalData = [];

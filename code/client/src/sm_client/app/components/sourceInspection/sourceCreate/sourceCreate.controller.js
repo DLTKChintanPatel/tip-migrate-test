@@ -529,6 +529,7 @@ class SourceCreateController extends ComponentController {
             this.validateSupplier(params).then(data => {
                 this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if (!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0) {
+                    this.siteCodeList.sort();
                     this.siteCode = this.siteCodeList[0];
                 }
                 //Remove the site code if it doesn't exist in populated list

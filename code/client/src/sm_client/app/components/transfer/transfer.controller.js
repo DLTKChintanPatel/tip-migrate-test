@@ -1,4 +1,4 @@
-// LINT_TAG 576F879920F400DE9B531E6F64E3C406A76F321504045B94D2634C86AD01DF55
+// LINT_TAG 8BC7FF1EE72F4B7451287A38F6B57FA927DCC5C20188E5D8C3C1E90D4F8EAF00
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -109,6 +109,7 @@ class TransferController extends ComponentController {
         $log.info("doTransfer");
         angular.element('#successForce').modal('hide');
         if (window.localStorage.getItem('moduleName')) {
+            $log.info("doTransferSSO");
             if (window.localStorage.getItem('groupId')) {
                 let params = {
                     "loginid":            localStorage.getItem('loginId'),
@@ -144,12 +145,36 @@ class TransferController extends ComponentController {
                 console.log("after validate approved group");
                 return;
             } else {
-                switch (window.localStorage.getItem("moduleName")) {
-                    case "CHANGE_PASSWORD":
-                        this.changePasswordTransfer();
-                        break;
-                    default:
-                        break;
+                if (window.localStorage.getItem("moduleName") && window.localStorage.getItem("moduleName") == "CHANGE_PASSWORD") {
+                    if (this.userData.loginId == window.localStorage.getItem('loginIdModify')) {
+                        let modifyPassword = {
+                            "loginId":                 localStorage.getItem('loginIdModify'),
+                            "password":                localStorage.getItem('password'),
+                            "newpassword":             localStorage.getItem('newpassword'),
+                            "confirmpassword":         localStorage.getItem('confirmpassword'),
+                            "chgPwNextLogin":          localStorage.getItem('chgPwNextLogin'),
+                            "loginIdToChangePassword": localStorage.getItem('loginIdToChangePassword'),
+                            "ssoUser":                 true
+                        };
+                        this.dataService.changeOtherPassword(modifyPassword).then(result => {
+                            let message = result.data.message;
+                            console.log(message);
+                            if (message == "SUCCESS") {
+                                this.warningMessage = this.vari[0].PW_CHANGE_SUCCESS;
+                                angular.element('#ssoLoginChangeAcc').modal('show');
+                            } else {
+                                if (message) {
+                                    self.error = self.vari[0][message];
+                                }
+                                //angular.element('#modifyPassword').modal('hide');
+                                angular.element('#pwChangeFailed').modal('show');
+                            }
+                        });
+                    } else {
+                        this.warningMessage = this.vari[0].PASSWORD_CHANCE_UNSUCESSFUL_TRY_AGAIN;
+                        angular.element( '#reAuthAttempt' ).modal( 'show' );
+                    }
+                    return;
                 }
             }
         }
@@ -365,8 +390,8 @@ class TransferController extends ComponentController {
 
     reAuthAttemptYes() {
         this.$timeout(() => {
-            window.localStorage.setItem('moduleName', 'module');
-            window.open("../saml/login", '_self');
+            window.open("../saml/login", '_blank');
+            $('#newuserDetectMessage').modal('show');
         }, 2000);
     }
 
@@ -436,6 +461,13 @@ class TransferController extends ComponentController {
                     }
                     angular.element( '#warningMessAppr' ).modal( 'show' );
                 } else {
+                    if (window.localStorage.getItem("approvalStatus") == "ACC") {
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                        angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
+                    } else {
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
+                        angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
+                    }
                     window.localStorage.removeItem('moduleSn');
                     window.localStorage.removeItem('ncType');
                     window.localStorage.removeItem('businessUnit');
@@ -446,9 +478,6 @@ class TransferController extends ComponentController {
                     window.localStorage.removeItem('revision');
                     window.localStorage.removeItem('markNoNaAppr');
                     window.localStorage.removeItem('apprGroup');
-                    this.$timeout(() => {
-                        window.close();
-                    }, 2000);
                 }
             });
     }
@@ -468,20 +497,35 @@ class TransferController extends ComponentController {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
         this.dataService.saveOrUpdateDmAppr(params).then(data => {
-            window.localStorage.removeItem('dmApprPk');
-            window.localStorage.removeItem('moduleSn');
-            window.localStorage.removeItem('docRev');
-            window.localStorage.removeItem('approvedBy');
-            window.localStorage.removeItem('businessUnit');
-            window.localStorage.removeItem('presp');
-            window.localStorage.removeItem('asmntOrder');
-            window.localStorage.removeItem('approvalStatus');
-            window.localStorage.removeItem('isNew');
-            window.localStorage.removeItem('moduleName');
-            window.localStorage.removeItem('groupId');
-            this.$timeout(() => {
-                window.close();
-            }, 2000);
+            data = data.data;
+            if ( data.message ) {
+                if (this.vari[0][data.message]) {
+                    this.warningMessage = this.vari[0][data.message];
+                    angular.element( '#warningMessAppr' ).modal( 'show' );
+                } else {
+                    this.warningMessage = data.message;
+                    angular.element( '#warningMessAppr' ).modal( 'show' );
+                }
+            } else {
+                if (window.localStorage.getItem("approvalStatus") == "ACC") {
+                    this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                    angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
+                } else {
+                    this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
+                    angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
+                }
+                window.localStorage.removeItem('dmApprPk');
+                window.localStorage.removeItem('moduleSn');
+                window.localStorage.removeItem('docRev');
+                window.localStorage.removeItem('approvedBy');
+                window.localStorage.removeItem('businessUnit');
+                window.localStorage.removeItem('presp');
+                window.localStorage.removeItem('asmntOrder');
+                window.localStorage.removeItem('approvalStatus');
+                window.localStorage.removeItem('isNew');
+                window.localStorage.removeItem('moduleName');
+                window.localStorage.removeItem('groupId');
+            }
         });
     }
 
@@ -500,7 +544,7 @@ class TransferController extends ComponentController {
         if (localStorage.getItem('asmntOrder') != 'null') {
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
-        this.dataService.markNotApplicable( params )
+        this.dataService.createOrUpdateCaApproval( params )
             .then( data => {
                 data = data.data;
                 $log.info( 'Received: ', data );
@@ -512,28 +556,33 @@ class TransferController extends ComponentController {
                         this.warningMessage = data.message;
                         angular.element( '#warningMessAppr' ).modal( 'show' );
                     }
+                } else {
+                    if (window.localStorage.getItem("approvalStatus") == "ACC") {
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                        angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
+                    } else {
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
+                        angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
+                    }
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('caType');
+                    window.localStorage.removeItem('businessUnit');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('caWhoResp');
+                    window.localStorage.removeItem('approvalStatus');
+                    window.localStorage.removeItem('caApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('isInsert');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('moduleName');
                 }
-                window.localStorage.removeItem('moduleSn');
-                window.localStorage.removeItem('caType');
-                window.localStorage.removeItem('businessUnit');
-                window.localStorage.removeItem('groupId');
-                window.localStorage.removeItem('caWhoResp');
-                window.localStorage.removeItem('approvalStatus');
-                window.localStorage.removeItem('caApprPk');
-                window.localStorage.removeItem('asmntOrder');
-                window.localStorage.removeItem('revision');
-                window.localStorage.removeItem('isInsert');
-                window.localStorage.removeItem('groupId');
-                window.localStorage.removeItem('moduleName');
-                this.$timeout(() => {
-                    window.close();
-                }, 2000);
             } );
     }
 
     chUpdateAppr() {
         let params = {
-            "chsn":           localStorage.getItem('chsn'),
+            "chsn":           localStorage.getItem('moduleSn'),
             "chType":         localStorage.getItem('chType'),
             "businessUnit":   localStorage.getItem('businessUnit'),
             "groupId":        localStorage.getItem('groupId'),
@@ -553,22 +602,27 @@ class TransferController extends ComponentController {
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     angular.element( '#warningMessAppr' ).modal( 'show' );
+                } else {
+                    if (window.localStorage.getItem("approvalStatus") == "ACC") {
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
+                        angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
+                    } else {
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
+                        angular.element( '#approvalSuccessfulModal' ).modal( 'show' );
+                    }
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('chType');
+                    window.localStorage.removeItem('businessUnit');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('chWhoResp');
+                    window.localStorage.removeItem('approvalStatus');
+                    window.localStorage.removeItem('chApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('isInsert');
+                    window.localStorage.removeItem('moduleName');
                 }
-                window.localStorage.removeItem('chsn');
-                window.localStorage.removeItem('chType');
-                window.localStorage.removeItem('businessUnit');
-                window.localStorage.removeItem('groupId');
-                window.localStorage.removeItem('chWhoResp');
-                window.localStorage.removeItem('approvalStatus');
-                window.localStorage.removeItem('chApprPk');
-                window.localStorage.removeItem('asmntOrder');
-                window.localStorage.removeItem('revision');
-                window.localStorage.removeItem('markNoNaAppr');
-                window.localStorage.removeItem('isInsert');
-                window.localStorage.removeItem('moduleName');
-                this.$timeout(() => {
-                    window.close();
-                }, 2000);
             } );
     }
 
@@ -581,36 +635,6 @@ class TransferController extends ComponentController {
         }, 200);
         //
         // this.doTransfer();
-    }
-
-    changePasswordTransfer() {
-        if (this.userData.loginId == localStorage.getItem('loginId')) {
-            let modifyPassword = {
-                "loginId":                 localStorage.getItem('loginId'),
-                "password":                localStorage.getItem('password'),
-                "newpassword":             localStorage.getItem('newpassword'),
-                "confirmpassword":         localStorage.getItem('confirmpassword'),
-                "chgPwNextLogin":          localStorage.getItem('chgPwNextLogin'),
-                "loginIdToChangePassword": localStorage.getItem('loginIdToChangePassword')
-            };
-            this.dataService.changeOtherPassword(modifyPassword).then(result => {
-                let message = result.data.message;
-                console.log(message);
-                if (message == "SUCCESS") {
-                    this.warningMessage = this.vari[0].PW_CHANGE_SUCCESS;
-                    angular.element('#ssoLoginChangeAcc').modal('show');
-                } else {
-                    if (message) {
-                        self.error = self.vari[0][message];
-                    }
-                    //angular.element('#modifyPassword').modal('hide');
-                    angular.element('#pwChangeError').modal('show');
-                }
-            });
-        } else {
-            this.warningMessage = this.vari[0].PASSWORD_CHANCE_UNSUCESSFUL_TRY_AGAIN;
-            angular.element( '#reAuthAttempt' ).modal( 'show' );
-        }
     }
 
     forceChangePSW() {

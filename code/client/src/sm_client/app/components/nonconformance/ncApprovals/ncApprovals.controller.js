@@ -1,4 +1,4 @@
-// LINT_TAG C2C807D126B988870F73AC9A4C8A5E9CB625F585BA1EA23A3E3AA1011E9009EF
+// LINT_TAG BF2C042F532FD65217BE50D0371FB8BEDDD22DE830827318FACE971C7F89357A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1002,6 +1002,7 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('moduleSn', this.ncRecord.ncsn);
 
                                 window.open("../saml/login", '_blank');
+                                $('#newuserDetectMessage').modal('show');
                             } else {
                                 angular.element( '#changeRejectModel' ).modal( 'show' );
                             }

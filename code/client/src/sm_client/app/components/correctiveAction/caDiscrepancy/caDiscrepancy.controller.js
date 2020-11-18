@@ -1,4 +1,4 @@
-// LINT_TAG 518147532D1B484A6AA591EBBA807EA74E1CAC12ECD9DF774640E99F0EE7F61D
+// LINT_TAG 38DB075E82E54204A78149D7D83688F2BC6473F8344AA96A2C2BAACAED13307E
 
 'use strict';
 import $log from 'hlog';
@@ -75,7 +75,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_CHANGED', function () {
             self.domain.clearMemoText();
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-            self.activate();
+            // self.activate();
         } );
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
@@ -1115,11 +1115,90 @@ class caDiscrepancyController extends CorrectiveActionController {
                     "isRiskAttachmentRevised":    'F',
                     "riskAssessmentLevel":        ''
                 };
-                this.caDiscrepancyData.calineD.push( this.caLineItem );
-                this.scope.letterHighest = this.caLineItem.caLetter;
-                this.updateViews();
+
+                if (this.shouldLoadDefaultDiscrepancyText()) {
+                    this.handleCaDiscrepancyLineLoad();
+                    this.handleDefaultDiscrepanyDesc(this.caType.caTypeExt).then(()=>{
+                        this.saveData();
+                    });
+                } else {
+                    this.handleCaDiscrepancyLineLoad();
+                    this.saveData();
+                }
             }
         } );
+    }
+
+    handleCaDiscrepancyLineLoad () {
+        this.caDiscrepancyData.calineD.push( this.caLineItem );
+        this.scope.letterHighest = this.caLineItem.caLetter;
+        this.updateViews();
+    }
+
+    shouldLoadDefaultDiscrepancyText () {
+        return this.caType.caTypeExt && this.caType.caTypeExt.discrepancyDesc && ((!this.isNullOrEmpty(this.caData.caResults.modLinkSn) && (!this.caData.caResults.discrepMtsn || this.caData.caResults.discrepMtsn == 0)) || this.isNullOrEmpty(this.caData.caResults.modLinkSn));
+    }
+
+    handleDefaultDiscrepanyDesc (caTypeExt) {
+        return this.getDefaultDiscrepanyDescData(caTypeExt.discrepancyDesc, caTypeExt.discrepancyDescTable).then(      (discrepancyDescData)=>{
+            this.caLineItem.discrepMtsn = discrepancyDescData.standMessMtsn || discrepancyDescData.standardTextMtsn;
+            this.caLineItem.discrepModuleType = discrepancyDescData.moduleType || "CA";
+            return this.getStandardTextMemo(discrepancyDescData).then(() => {
+                return this.actuallyAppendStandardText('R');
+            });
+        });
+    }
+
+    getDefaultDiscrepanyDescData (discrepancyDesc, discrepancyDescTable) {
+        if (discrepancyDescTable == 'CaStdLines') {
+            return this.getMessagenumFromCaStdLines (discrepancyDesc);
+        } else if (discrepancyDescTable == 'GStandardText') {
+            return this.getMessagenumFromGStandardText (discrepancyDesc);
+        }
+    }
+
+    getMessagenumFromCaStdLines (discrepancyDesc) {
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "caType":         this.caData.caTypes.type,
+            "useCaToStdText": this.caData.caTypes.useCaToStdText,
+            "messagenum":     discrepancyDesc
+        };
+
+        return this.caDiscrepancyService.getStandardText( params )
+            .then( data => {
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return {};
+                } else {
+                    return { ...data.standardTexts[0], "moduleType": "CA" } || {};
+                }
+            } );
+    }
+
+    getMessagenumFromGStandardText (discrepancyDesc) {
+        let params = {
+            "standardText": {
+                "appliesToCaDiscrepancy": 'T',
+                "businessUnit":           this.userData.businessUnit,
+                "RStatus":                'A',
+                "shortDesc":              discrepancyDesc
+            },
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      'A'
+        };
+
+        return this.caDiscrepancyService.getStandardTextList( params )
+            .then( data => {
+                if ( data.message ) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return {};
+                } else {
+                    return { ...data.standardTextList[0], "moduleType": "G" } || {};
+                }
+            } );
     }
 
     clickDelete () {
@@ -1215,8 +1294,10 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
-        this.loadMemoTextForLetter( this.caLineItem );
         this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
+        this.timeout(() => {
+            this.loadMemoTextForLetter( this.caLineItem );
+        }, 100);
     }
 
     updateViewsSave () {
@@ -1235,6 +1316,9 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
         this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
+        this.timeout(() => {
+            this.loadMemoTextForLetter( this.caLineItem );
+        }, 100);
     }
 
     updateMemosTextForLetter () {
@@ -1286,7 +1370,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     loadMemoTextForLetter ( caLineItem ) {
         let descriptionMemoReqDto = {
-            "moduleType":   "CA",
+            "moduleType":   caLineItem.discrepModuleType || "CA",
             "rStatus":      "A",
             "mtsn":         caLineItem.discrepMtsn,
             "businessUnit": this.userData.businessUnit
@@ -2017,11 +2101,12 @@ class caDiscrepancyController extends CorrectiveActionController {
         let standardTextMemoReqDto = {
             "moduleType":   selectedRowData.moduleType || "CA",
             "rStatus":      "A",
-            "mtsn":         selectedRowData.standMessMtsn,
+            "mtsn":         selectedRowData.standMessMtsn || selectedRowData.standardTextMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
+        let memoTextPromise = Promise.resolve();
         if ( standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0 ) {
-            this.caDiscrepancyService.getMemoText( standardTextMemoReqDto )
+            memoTextPromise = this.caDiscrepancyService.getMemoText( standardTextMemoReqDto )
                 .then( data => {
                     this.standardTextModalValue = data.text;
                 } );
@@ -2031,6 +2116,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardTextAttachSettings.moduleType = selectedRowData.moduleType || "CA";
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+        return memoTextPromise;
     }
 
     appendStandardText() {
@@ -2046,6 +2132,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     actuallyAppendStandardText (appendOrReplace) {
+        let responsePromise = Promise.resolve();
         if ( this.standardTextAttachSettings.attachmentGrp != 0 ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
@@ -2062,7 +2149,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
 
-            this.dataService.copyAttachments( copyAttachmentsDTO )
+            responsePromise = this.dataService.copyAttachments( copyAttachmentsDTO )
                 .then( result => {
                     this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
                     this.caLineItem.isAttachmentRevised = 'T';
@@ -2080,6 +2167,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 break;
         }
         this.updateDiscrepancyText();
+        return responsePromise;
     }
 
     getNextDateInRange () {

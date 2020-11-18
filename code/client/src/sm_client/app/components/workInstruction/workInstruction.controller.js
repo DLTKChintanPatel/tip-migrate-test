@@ -1,4 +1,4 @@
-// LINT_TAG AADCC2BC7582E084FE71A6B666F3709618DCD9F2322072F34F7521125C60AE33
+// LINT_TAG 1D071788D52C9EDD1730C810434C5F2DF77C89B270346CB3C976D88EB8FA02A
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -34,6 +34,10 @@ class WorkInstructionController extends ComponentController {
             this.domain.workInstructions = {};
             this.domain.workInstructions.header = {};
             this.clearSpecificInstructionDomain();
+        }
+
+        if (this.objectIsEmpty(this.domain.ipSetup) || !this.$state.previousState.name.includes('workinstruction')) {
+            this.getIpSetup();
         }
 
         this.activate();
@@ -452,6 +456,11 @@ class WorkInstructionController extends ComponentController {
                     flag = true;
                 }
             }
+            if (!this.objectIsEmpty(this.domain.workInstructions.header)
+                    && (this.domain.workInstructions.header.approvalStatus == 'NEW'
+                    || this.domain.workInstructions.header.planNumber != 0)) {
+                flag = false;
+            }
         }
         return flag;
     }
@@ -525,6 +534,8 @@ class WorkInstructionController extends ComponentController {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
                     "planItem":     "WORK ORDER",
+                    "planNumber":   this.domain.workInstructions.selectedWo.planNumber,
+                    "planRevision": this.domain.workInstructions.selectedWo.planRevision,
                     "itemValue":    this.domain.workInstructions.selectedWo.workOrder,
                     "businessUnit": this.userData.businessUnit
                 };
@@ -887,6 +898,23 @@ class WorkInstructionController extends ComponentController {
                     }
                 } );
         }
+    }
+
+    getIpSetup() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getIpSetup( params )
+            .then( data => {
+                $log.info( 'Get Ip Setup: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.ipSetup = data.data.ipSetup;
+                }
+            } );
     }
 }
 

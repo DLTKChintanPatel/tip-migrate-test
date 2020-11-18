@@ -1,4 +1,4 @@
-// LINT_TAG 25C61648D1E7F29728A59DA19157EE93EB8C0EC550B63D2F23DB8FBAD0EBE34E
+// LINT_TAG 6C091750E44E2E1AAC640EBD9A4517E15E17845B90E47BEF25FFF0FE1BEF2DC3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -40,7 +40,8 @@ class RITraceabilityController extends ReceivingInspectionController {
                         "tempKey":         this.RiTraceCount++,
                         "isNew":           true,
                         "qtySn":           shipment.lotQty,
-                        "hostOrderNumber": shipment.hostOrderNumber
+                        "hostOrderNumber": ((this.domain.modifiedRiIdentRec.riRecord &&
+                            this.domain.modifiedRiIdentRec.riRecord.traceFromHost) ? shipment.hostOrderNumber : null)
                     };
                     this.riTraceGridData.push(newTrace);
                     if (newTrace.tempKey == 0) {
@@ -156,12 +157,16 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
-        dataGrid.saveEditData().then(() => {
-            if (this.validateQty()) {
-                this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
-            }
-        });
+        if (this.traceabilityUpdated) {
+            let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+            dataGrid.saveEditData().then(() => {
+                if (this.validateQty()) {
+                    this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
+                }
+            });
+        } else {
+            angular.element('#riTraceabilityModal').modal('hide');
+        }
     }
 
     clickCancel() {
@@ -170,6 +175,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.refresh();
         angular.element('#riTraceabilityModal').modal('hide');
+        this.traceabilityUpdated = false;
         if (this.parentscope.cancelTraceableModal) {
             this.parentscope.cancelTraceableModal();
         }
@@ -194,6 +200,7 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     defaultTraceable() {
         if (this.riTraceGridData) {
+            this.traceabilityUpdated = true;
             let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
             let rows = dataGrid.getSelectedRowsData();
             for (let i = 0; i < rows.length; i++) {
@@ -319,6 +326,10 @@ class RITraceabilityController extends ReceivingInspectionController {
             }
         };
 
+        gridConfig.onRowUpdated = ( e ) => {
+            self.traceabilityUpdated = true;
+        };
+
         gridConfig.onRowInserting = ( e ) => {
             if ( e.data.lotCode ) {
                 e.data.lotCode = e.data.lotCode ? e.data.lotCode.toUpperCase() : null;
@@ -396,6 +407,7 @@ class RITraceabilityController extends ReceivingInspectionController {
             && (this.riTraceGridData[idx] && !this.riTraceGridData[idx].hostOrderNumber)
             && !this.riTraceGridData[idx].beginningSn) {
             this.riTraceGridData.splice(idx, 1);
+            this.traceabilityUpdated = true;
             dataGrid.refresh();
         }
     }
@@ -420,6 +432,7 @@ class RITraceabilityController extends ReceivingInspectionController {
 
 export function openRITraceabilityModal(childModal) {
     ritc.riTraceGridData = [];
+    ritc.traceabilityUpdated = false;
     if (childModal) {
         angular.element('#riTraceabilityModal').modal( { "backdrop": false } );
     }

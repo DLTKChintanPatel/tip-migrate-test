@@ -1,4 +1,4 @@
-// LINT_TAG 3C64C4F2951364717BB42C0C609B3EA5A1A62F4610BA1DF8A3204CEFCDA73DAB
+// LINT_TAG 4F358317A102FD48D4C0E66B41D329E4C8E6EB5208BBBF55671B42284DB158EA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -248,6 +248,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             self.setTypeCodes();
             return;
         }
+        self.updateCustomElementValidations(self);
         self.riParametersDomain.recordIsEdited = true;
         self.domain.riSetup.lockSiteCode = self.domain.lookUpUIElementById.siteCode.isLocked ? 'T' : 'F';
         self.domain.riSetup.lockPoFld = self.domain.lookUpUIElementById.poNumber.isLocked ? 'T' : 'F';
@@ -367,7 +368,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
                 angular.element('#warningMessRiIdent').modal('show');
             }
-            this.initializeUILayout();
+            // this.initializeUILayout();
         });
         //     }
         // });

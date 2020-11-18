@@ -1,4 +1,4 @@
-// LINT_TAG B4770A1C39A235ED3B0AEFC6B0020D5BDECFA7452DDFBFD261A8F14D33E7D5F
+// LINT_TAG 66516E456B34D3330068B1EE082C603CCBB89ED4DEC3520C0C40732BA1811883
 'use strict';
 
 class ReceivingInspectionListService {
@@ -532,6 +532,18 @@ class ReceivingInspectionListService {
             "dataField": 'modelNumber',
             "dataType":  'string',
             "caption":   lang.END_USE_PART_MODEL_NUM
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'approvedBy',
+            "dataType":  'string',
+            "caption":   lang.APPROVED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateApproved',
+            "dataType":  'string',
+            "caption":   lang.DATE_APPROVED
         }
         ];
         return columns;

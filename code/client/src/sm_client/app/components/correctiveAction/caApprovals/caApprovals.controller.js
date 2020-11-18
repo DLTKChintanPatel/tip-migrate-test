@@ -1,4 +1,4 @@
-// LINT_TAG F9C9E0BF76F15CD8F32B1BAA74789AB9EDD1ED087E065B8A20DAD0585282F0CD
+// LINT_TAG D2A15956A6EEFE105EC67DE62F19C5DFA229033A3CD190293192098FFD2A32DD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -632,17 +632,18 @@ class CaApprovalsController extends CorrectiveActionController {
                             window.localStorage.setItem('moduleSn', this.caRecord.casn);
                             window.localStorage.setItem('caType', this.caType.type);
                             window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-                            window.localStorage.setItem('groupId', selectedRowData.presp);
+                            window.localStorage.setItem('groupId', this.selectedRowData.presp);
                             window.localStorage.setItem('caWhoResp', this.ApprUserName ? this.ApprUserName : this.userData.loginId);
                             window.localStorage.setItem('approvalStatus', "ACC");
-                            window.localStorage.setItem('caApprPk', selectedRowData.caApprPk);
-                            window.localStorage.setItem('asmntOrder', selectedRowData.asmntOrder);
-                            window.localStorage.setItem('revision', selectedRowData.revision);
+                            window.localStorage.setItem('caApprPk', this.selectedRowData.caApprPk);
+                            window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                            window.localStorage.setItem('revision', this.selectedRowData.revision);
                             window.localStorage.setItem('isInsert', false);
                             window.localStorage.setItem('moduleName', 'CA');
                             window.localStorage.setItem('userChanged', true);
 
                             window.open("../saml/login", '_blank');
+                            $('#newuserDetectMessage').modal('show');
                         } else {
                             this.changeApprovalType = "APR";
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
@@ -679,17 +680,18 @@ class CaApprovalsController extends CorrectiveActionController {
                             window.localStorage.setItem('moduleSn', this.caRecord.casn);
                             window.localStorage.setItem('caType', this.caType.type);
                             window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-                            window.localStorage.setItem('groupId', selectedRowData.presp);
+                            window.localStorage.setItem('groupId', this.selectedRowData.presp);
                             window.localStorage.setItem('caWhoResp', this.ApprUserName ? this.ApprUserName : this.userData.loginId);
                             window.localStorage.setItem('approvalStatus', "REJ");
-                            window.localStorage.setItem('caApprPk', selectedRowData.caApprPk);
-                            window.localStorage.setItem('asmntOrder', selectedRowData.asmntOrder);
-                            window.localStorage.setItem('revision', selectedRowData.revision);
+                            window.localStorage.setItem('caApprPk', this.selectedRowData.caApprPk);
+                            window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
+                            window.localStorage.setItem('revision', this.selectedRowData.revision);
                             window.localStorage.setItem('isInsert', false);
                             window.localStorage.setItem('moduleName', 'CA');
                             window.localStorage.setItem('userChanged', true);
 
                             window.open("../saml/login", '_blank');
+                            $('#newuserDetectMessage').modal('show');
                         } else {
                             this.changeApprovalType = "REJ";
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
@@ -1035,6 +1037,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsFollowup336) || this.userData.menuAccessMap.CAtsFollowup336 == 'N') {
                     this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
                 } else {
+                    this.domain.canLoadFollowUpCommentData = true;
                     this.$state.go( 'app.correctiveaction.cafollowup', params );
                 }
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
