@@ -2972,6 +2972,7 @@ public class InspectionService {
                     fai.setReason( req.getFaiReason() );
                     fai.setCompletedBy(req.getInspBy());
                     fai.setDateCompleted(currentDBDate);
+                    fai.setFirstDate(currentDBDate);
 
                     FaiDTO newFai = saveFirstReceipt( fai );
                     if ( newFai != null && StringUtils.isEmpty( newFai.getMessage() ) ) {
