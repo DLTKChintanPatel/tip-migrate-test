@@ -2215,7 +2215,7 @@ class AuditResultController extends AuditProcessController {
     loadCustomElementsforCA () {
         let deferred = this.$q.defer();
         let params = {
-            "moduleFk": this.domain.getAmType().amTypePk,
+            "moduleFk": this.domain.getAmType().amTypeKey,
             "moduleRev": this.domain.getAmType().typeRev,
             "moduleSn":  this.domain.amRecord.amsn,
             "businessUnit": this.userData.businessUnit,
