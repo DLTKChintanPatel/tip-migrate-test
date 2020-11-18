@@ -1,4 +1,4 @@
-// LINT_TAG F808BB47FE02230D163E7DFC6EFBD82743D4C2544EEB2D007EACDBCFFAB305BE
+// LINT_TAG 47F1C9E548E6DF6DB72F4121A85ADC8927F5164FED9B4CCACD5B24E5E797406F
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -24,6 +24,7 @@ public class SnSpecInstructionsDTO {
     private boolean editedSn = false;
     private String RStatus;
     private String segmentList;
+    private Long changeEventNum;
 
     public SnSpecInstructionsDTO() {
     }
@@ -114,5 +115,13 @@ public class SnSpecInstructionsDTO {
 
     public void setSegmentList(String segmentList) {
         this.segmentList = segmentList;
+    }
+
+    public Long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(Long changeEventNum) {
+        this.changeEventNum = changeEventNum;
     }
 }

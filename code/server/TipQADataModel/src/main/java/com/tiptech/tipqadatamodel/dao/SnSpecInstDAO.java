@@ -1,4 +1,4 @@
-// LINT_TAG 540351878FF735870517912B3E6C25E8A3C22EA288F40DC65412D1440E91E05B
+// LINT_TAG 9A337BEA23BEBB326088A966BF5D5940B2DD0864726DB3A643E02D74B4C5A57
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -69,13 +69,13 @@ public class SnSpecInstDAO extends BaseDAO {
         return qlist;
     }
 
-    public SnSpecInstructions getSnSpecInstructionForChangeEvent(String workOrder, String businessUnit,
+    public List<SnSpecInstructions> getSnSpecInstructionForChangeEvent(String workOrder, String businessUnit,
                                                                  String operationCode, long stepOrder,
                                                                  long stepOrderSub, long changeEventNum) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(
                 " SELECT * FROM SN_SPEC_INSTRUCTIONS sn1  " +
-                        " WHERE WORK_ORDER = :workOrder  \n" +
+                        " WHERE sn1.WORK_ORDER IN :woList  \n" +
                         " AND sn1.BUSINESS_UNIT = :businessUnit \n" +
                         " AND sn1.STEP_ORDER = :stepOrder \n" +
                         " AND sn1.STEP_ORDER_SUB = :stepOrderSub \n" +
@@ -86,13 +86,20 @@ public class SnSpecInstDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(SnSpecInstructions.class);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("workOrder", workOrder);
+
+        List<String> woList = new ArrayList<>();
+        woList.add(workOrder);
+        woList.add("N/A");
+        query.setParameter("woList", woList);
+
         query.setParameter("operationCode", operationCode);
         query.setParameter("stepOrder", stepOrder);
         query.setParameter("stepOrderSub", stepOrderSub);
         query.setParameter("changeEventNum", changeEventNum);
-        SnSpecInstructions q = (SnSpecInstructions) query.uniqueResult();
-        return q;
+
+        List<SnSpecInstructions> snSpecInstructionsList = query.list();
+
+        return snSpecInstructionsList;
     }
 
     public SnSpecInstructionsExt getSpecificInstructionExt(long specInstSn, long specInstRev, String businessUnit,
