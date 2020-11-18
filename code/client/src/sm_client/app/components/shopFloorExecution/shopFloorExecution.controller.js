@@ -1,4 +1,4 @@
-// LINT_TAG 646FFCFDA790BF990828021E7736074C97162BE8812F308076E9EF02C06EAE30
+// LINT_TAG A235EED0EC8A229460C1EEE29465C140A7F9E83672A9D7B52124107898D63CDC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10634,6 +10634,12 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectInventoryItemNumber () {
+        if (this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                angular.element('#inventoryItemNumberPrompt').modal('show');
+            });
+            return;
+        }
         let params = {
             "inventoryItemNumber": this.selectedInventoryItemNumber
         };
