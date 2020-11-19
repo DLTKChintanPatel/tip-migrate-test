@@ -1,4 +1,4 @@
-// LINT_TAG 8956AC14C538BDCF9235EFF6CCFC6583D381FE71679EE4615952BF218016DD40
+// LINT_TAG 7E6DB0DF6C33620BE7E93F6006C571B879E1DF0163201099BF5CD68D537CB861
 'use strict';
 import $log from 'hlog';
 
@@ -32,7 +32,7 @@ class acSecurityGroupListService {
             {
                 "alignment": 'center',
                 "dataField": 'denyAppAccess',
-                "caption":   lang.DO_NOT_ALLOW_APP_ACCESS 
+                "caption":   lang.DO_NOT_ALLOW_APP_ACCESS
             },
             {
                 "alignment": 'center',

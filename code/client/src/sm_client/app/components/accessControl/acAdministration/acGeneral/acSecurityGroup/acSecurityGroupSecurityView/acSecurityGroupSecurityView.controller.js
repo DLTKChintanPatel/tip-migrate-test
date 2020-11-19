@@ -1,4 +1,4 @@
-// LINT_TAG 942071CCCC6FDC2B789BC2BDF455C8C269BA4F599D871B92F7D43579591B43F9
+// LINT_TAG C6AA1CE7380CE3CD648D261936FB42103261666710FBDEF21762AA8F09AC8B8A
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -82,7 +82,7 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             "performSkillOverride":        "F",
             "allowAcAuditTrail":           "T",
             "allowAcLabelPrint":           "T",
-            "viewOnlySecurityGroup" :      "T",
+            "viewOnlySecurityGroup":       "T",
             "businessUnit":                this.userData.businessUnit,
             "allowFreeformToUser":         "F",
             "allowDenyApqType":            "D",

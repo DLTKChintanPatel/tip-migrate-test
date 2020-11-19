@@ -1,4 +1,4 @@
-// LINT_TAG 91FCC2A4432B623E7D39E99EB780FD41A23E5CB1D0DCCC7277665C23AD3D3882
+// LINT_TAG FCA637694ECEEB1EEB520CF7ED761E9C2900C57CC528065BAB1DC51981F7E2EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1760,7 +1760,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.overrideInv) {
             this.clearCurrentOverrideHistory();
             this.savedInventoryItemData = this.tempInventoryGridData;
-            this.transactMaterialModalClickTransactMain();
+            this.actualOpenTransactMaterialModal(this.savedInventoryItemData.lotCode);
             this.overrideInv = false;
             this.expirationWarningFromMaterialAllocationLoad = false;
         }
@@ -10154,7 +10154,12 @@ class ShopFloorExecutionController extends ComponentController {
             $log.info( 'onContentReady - getLowerLevelTransactionMaterialGridConfig', e );
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
+            if ( keys.length == 0) {
+                if (this.appliedThroughInventoryItemNumber
+                    && this.lowerLevelTransactMaterialGridData
+                    && this.lowerLevelTransactMaterialGridData.length > 1) {
+                    return;
+                }
                 e.component.selectRowsByIndexes( 0 );
                 self.timeout(() => {
                     self.useLowerLevelTransactionMaterial(e.component.getSelectedRowsData()[0]);
@@ -10174,8 +10179,20 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openTransactMaterialModal() {
-        this.hideAvailableQuantity = false;
         this.currentLowerRecord = this.getSelectedRow();
+        if (this.currentLowerRecord) {
+            if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') {
+                this.appliedThroughInventoryItemNumber = true;
+                this.openInventoryItemNumberPrompt();
+            } else {
+                this.appliedThroughInventoryItemNumber = false;
+                this.actualOpenTransactMaterialModal();
+            }
+        }
+    }
+
+    actualOpenTransactMaterialModal(inventoryItemLotCode) {
+        this.hideAvailableQuantity = false;
         if (this.currentLowerRecord) {
             this.llQuantity = this.currentLowerRecord.llQuantity ? this.currentLowerRecord.llQuantity : 1;
         } else {
@@ -10185,7 +10202,10 @@ class ShopFloorExecutionController extends ComponentController {
             this.lowerLevelTransactMaterialGridConfig = this.getLowerLevelTransactionMaterialGridConfig();
         }
         this.lowerLevelTransactionTypeList = this.getLowerLevelTransactionTypeList();
-        this.getLowerLevelTransactMaterialGridData({ "lotNumber": this.currentLowerRecord.lotCode, "serialnum": this.currentLowerRecord.llSerialNumber })
+        this.getLowerLevelTransactMaterialGridData({
+            "lotNumber": inventoryItemLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode,
+            "serialnum": this.currentLowerRecord.llSerialNumber
+        })
             .then(data => {
                 if (!this.isSerialized) {
                     this.workingQty = this.domain.selectedWorkOrderData.orderQty;
@@ -10627,19 +10647,14 @@ class ShopFloorExecutionController extends ComponentController {
             let currentTransactionType = this.lowerLevelTransactionTypeList.find(row => {
                 return row.allocStatus === this.lowerLevelTransactionType;
             });
-            if (this.currentLowerRecord.traceByInventoryItemNumber == "T" && currentTransactionType.transactionType != 'N') {
-                this.appliedThroughInventoryItemNumber = true;
-                this.openInventoryItemNumberPrompt();
-            } else {
-                this.appliedThroughInventoryItemNumber = false;
-                this.applyTraceability(this.currentSelectedTransactionModalRecord);
-                this.transactMaterialModalClickTransactMain();
-            }
+            this.applyTraceability(this.currentSelectedTransactionModalRecord);
+            this.transactMaterialModalClickTransactMain();
         }
     }
 
     openInventoryItemNumberPrompt () {
         this.selectedInventoryItemNumber = null;
+        this.setFocusToBarcodeInput("selectedInventoryItemNumber");
         angular.element('#inventoryItemNumberPrompt').modal('show');
     }
 
@@ -10711,12 +10726,12 @@ class ShopFloorExecutionController extends ComponentController {
                         });
                         return;
                     }
-                    if (lotCodeList.indexOf(this.currentSelectedTransactionModalRecord.lotNumber) == -1) {
-                        this.domain.messageDialogBoxService.show(this.getVariMessage('LOT_CODE_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.openInventoryItemNumberPrompt();
-                        });
-                        return;
-                    }
+                    // if (lotCodeList.indexOf(this.currentSelectedTransactionModalRecord.lotNumber) == -1) {
+                    //     this.domain.messageDialogBoxService.show(this.getVariMessage('LOT_CODE_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    //         this.openInventoryItemNumberPrompt();
+                    //     });
+                    //     return;
+                    // }
                     this.processInventoryItem(inventoryList[0]);
                 } else {
                     this.domain.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -14189,6 +14204,18 @@ class ShopFloorExecutionController extends ComponentController {
 
     sortTraceableGrid() {
         this.tcLowerLevelList = lodash.sortBy(this.tcLowerLevelList, [ "llUlsn", "llPartNumber", "snLowerLevelPk" ]);
+    }
+
+    inventoryItemNumberBarcodEvent(keyEvent) {
+        if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
+            let barCodeString = this.selectedInventoryItemNumber;
+            if (barCodeString && barCodeString.startsWith('PN:')) {
+                let keyValuePair = this.parseValueFromBarcodeString(barCodeString);
+                if (keyValuePair['INV']) {
+                    this.selectedInventoryItemNumber = keyValuePair['INV'];
+                }
+            }
+        }
     }
 }
 

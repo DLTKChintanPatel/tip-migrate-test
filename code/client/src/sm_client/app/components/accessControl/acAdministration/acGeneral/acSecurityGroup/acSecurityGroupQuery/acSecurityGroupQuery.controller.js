@@ -1,4 +1,4 @@
-// LINT_TAG D197306408A6C9D3479C1C0937A1EB5A7E0DEA208FC210D604B043497378D779
+// LINT_TAG 52B85ECF10C08D896CE0FDA6D6FA1ED1F7FE8B50A1A7510AEDDA05794553019D
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -41,8 +41,8 @@ class acSecurityGroupQueryController extends acSecurityGroupController {
             "allowViewArchive":            this.domain.queryData.allowViewArchive == true ? "T" : this.domain.queryData.allowViewArchive == false ? "F" : null,
             "allowQueryLbuCodeMaint":      this.domain.queryData.allowQueryLbuCodeMaint == true ? "T" : this.domain.queryData.allowQueryLbuCodeMaint == false ? "F" : null,
             "allowModifyAltOperation":     this.domain.queryData.allowModifyAltOperation == true ? "T" : this.domain.queryData.allowModifyAltOperation == false ? "F" : null,
-            "limitUserToCurrOp":           this.domain.queryData.limitUserToCurrOp == true ? "T" : this.domain.queryData.limitUserToCurrOp == false ? "F" : null,           
-            "RStatus":                     this.domain.active == true ? "A" : "I",            
+            "limitUserToCurrOp":           this.domain.queryData.limitUserToCurrOp == true ? "T" : this.domain.queryData.limitUserToCurrOp == false ? "F" : null,
+            "RStatus":                     this.domain.active == true ? "A" : "I",
             "viewOnlySecurityGroup":       this.domain.queryData.viewOnlySecurityGroup == true ? "T" : this.domain.queryData.viewOnlySecurityGroup == false ? "F" : null,
             "businessUnit":                this.userData.businessUnit,
             "allowFreeformToUser":         this.domain.queryData.allowDashboardConfig == true ? "T" : this.domain.queryData.allowDashboardConfig == false ? "F" : null
