@@ -1,4 +1,4 @@
-// LINT_TAG BABA13877679C2496E80F8AEA4B5C88E77033BF76E2650A7C364AFB03D226EBB
+// LINT_TAG 91FCC2A4432B623E7D39E99EB780FD41A23E5CB1D0DCCC7277665C23AD3D3882
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10281,6 +10281,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getBlankLowerRecordIfAvailable (lowerRecord) {
+        if (this.currentLowerLevelTransactionType.transactionType === 'N') {
+            return lowerRecord;
+        }
         let records = this.getSimilarLowerRecords(lowerRecord);
         for (let record of records) {
             if (!record.issuedQuantity) {
@@ -10288,6 +10291,16 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         return lowerRecord;
+    }
+
+    hasBlankLowerRecord (lowerRecord) {
+        let records = this.getSimilarLowerRecords(lowerRecord);
+        for (let record of records) {
+            if (!record.issuedQuantity) {
+                return true;
+            }
+        }
+        return false;
     }
 
     getSimilarLowerRecords (lowerRecord) {
@@ -10459,6 +10472,22 @@ class ShopFloorExecutionController extends ComponentController {
                 lowerRecord.shelfLifeWipExpiration = null;
                 deleteBlankRowIfExists();
                 this.deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord);
+            } else if (!this.hasBlankLowerRecord(lowerRecord)) {
+                let newRecord = angular.copy(lowerRecord);
+                newRecord.isModified = false;
+                newRecord.isInserted = true;
+                newRecord.snLowerLevelPk = 0;
+                newRecord.llSerialNumber = null;
+                newRecord.issuedQuantity = null;
+                newRecord.inventoryItemNumber = "";
+                newRecord.shelfLifeExpiration = null;
+                newRecord.shelfLifeWipExpiration = null;
+                newRecord.lotCode = "";
+                newRecord.dateCode = "";
+                newRecord.heatCode = "";
+                newRecord.traceCode = "";
+                newRecord.container = "";
+                this.tcLowerLevelList.push(newRecord);
             }
             this.transactCompleted = true;
             lowerRecord.isModified = true;
