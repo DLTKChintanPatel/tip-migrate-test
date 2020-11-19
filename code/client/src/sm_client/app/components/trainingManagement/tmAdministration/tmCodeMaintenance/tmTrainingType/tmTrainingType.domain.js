@@ -1,4 +1,4 @@
-// LINT_TAG 53BC208F81821A1F676724737D744263B4AFA4DE007E74EDAABD04CC9EF76210
+// LINT_TAG E123B7EE268C045C188EA247D22C6C93F40AC65155B7CD04F1903BA533608467
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,7 @@ class TmTrainingTypeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
         this.deselectAll = false;
     }
 
