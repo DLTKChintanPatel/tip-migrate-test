@@ -1,4 +1,4 @@
-// LINT_TAG 83121015E1DB35ABDB5F09BB448D57959590549A28F0EA535C166F923385F55F
+// LINT_TAG FCA637694ECEEB1EEB520CF7ED761E9C2900C57CC528065BAB1DC51981F7E2EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1756,6 +1756,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     continueTransaction() {
+        this.savedInventoryItemData = {};
         if (this.overrideInv) {
             this.clearCurrentOverrideHistory();
             this.savedInventoryItemData = this.tempInventoryGridData;
@@ -10284,7 +10285,7 @@ class ShopFloorExecutionController extends ComponentController {
     getTotalIssuedQuantity (lowerRecord) {
         let qty = 0;
         for (let row of this.tcLowerLevelList) {
-            if (row.llUlsn == lowerRecord.llUlsn) {
+            if (row.llUlsn == lowerRecord.llUlsn && row.llPartNumber == lowerRecord.llPartNumber) {
                 qty = qty + (row.issuedQuantity ? row.issuedQuantity : 0);
             }
         }
@@ -10297,6 +10298,29 @@ class ShopFloorExecutionController extends ComponentController {
             qty += row.issuedQuantity;
         }
         return qty;
+    }
+
+    getBlankLowerRecordIfAvailable (lowerRecord) {
+        if (this.currentLowerLevelTransactionType.transactionType === 'N') {
+            return lowerRecord;
+        }
+        let records = this.getSimilarLowerRecords(lowerRecord);
+        for (let record of records) {
+            if (!record.issuedQuantity) {
+                return record;
+            }
+        }
+        return lowerRecord;
+    }
+
+    hasBlankLowerRecord (lowerRecord) {
+        let records = this.getSimilarLowerRecords(lowerRecord);
+        for (let record of records) {
+            if (!record.issuedQuantity) {
+                return true;
+            }
+        }
+        return false;
     }
 
     getSimilarLowerRecords (lowerRecord) {
@@ -10396,9 +10420,20 @@ class ShopFloorExecutionController extends ComponentController {
         this.transactMaterialPartQuantity =
             serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
                 this.transactMaterialModalTransactionQuantity / serialNumbers.length;
-        for (let row of getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()) {
+        for (let row of this.getBlankLowerRecords()) {
             this.actuallyCalculateTransaction(row, forIssuedQuantity);
         }
+    }
+
+    getBlankLowerRecords () {
+        let rows = [];
+        for (let row of getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()) {
+            row = this.getBlankLowerRecordIfAvailable(row);
+            if (rows.indexOf(row) == -1) {
+                rows.push(row);
+            }
+        }
+        return rows;
     }
 
     deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord) {
@@ -10444,6 +10479,8 @@ class ShopFloorExecutionController extends ComponentController {
             }
         };
 
+        this.transactMaterialPartQuantity = Number(this.transactMaterialPartQuantity.toFixed(4));
+
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             lowerRecord.issuedQuantity = issuedQuantity - this.transactMaterialPartQuantity;
             if (lowerRecord.issuedQuantity === 0) {
@@ -10455,6 +10492,22 @@ class ShopFloorExecutionController extends ComponentController {
                 lowerRecord.shelfLifeWipExpiration = null;
                 deleteBlankRowIfExists();
                 this.deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord);
+            } else if (!this.hasBlankLowerRecord(lowerRecord)) {
+                let newRecord = angular.copy(lowerRecord);
+                newRecord.isModified = false;
+                newRecord.isInserted = true;
+                newRecord.snLowerLevelPk = 0;
+                newRecord.llSerialNumber = null;
+                newRecord.issuedQuantity = null;
+                newRecord.inventoryItemNumber = "";
+                newRecord.shelfLifeExpiration = null;
+                newRecord.shelfLifeWipExpiration = null;
+                newRecord.lotCode = "";
+                newRecord.dateCode = "";
+                newRecord.heatCode = "";
+                newRecord.traceCode = "";
+                newRecord.container = "";
+                this.tcLowerLevelList.push(newRecord);
             }
             this.transactCompleted = true;
             lowerRecord.isModified = true;
@@ -10569,7 +10622,6 @@ class ShopFloorExecutionController extends ComponentController {
             lowerRecord.container = this.savedInventoryItemData.container;
             lowerRecord.shelfLifeExpiration = this.savedInventoryItemData.shelfLifeExpirationDate;
             lowerRecord.shelfLifeWipExpiration = this.savedInventoryItemData.shelfLifeWipExpirationDate;
-            this.savedInventoryItemData = null;
         } else {
             lowerRecord.container = null;
         }
@@ -10650,6 +10702,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     selectInventoryItemNumber () {
         if (this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                angular.element('#inventoryItemNumberPrompt').modal('show');
+            });
             return;
         }
         let params = {
@@ -10706,7 +10761,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.transactMaterialPartQuantity =
             serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
                 this.transactMaterialModalTransactionQuantity / serialNumbers.length;
-        let rows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
+        let rows = this.getBlankLowerRecords();
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             for (let row of rows) {
                 let issuedQuantity = row.issuedQuantity ? row.issuedQuantity : 0;

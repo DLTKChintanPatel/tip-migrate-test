@@ -1,3 +1,4 @@
+// LINT_TAG AB3EE9B9BACF88EEFBD9CDCC98BF6215B448E894AB87B570CCD3E50B450E1447
 ﻿'use strict';
 
 class AcSecurityGroup {
@@ -27,6 +28,7 @@ class AcSecurityGroup {
         this.enablePartControl = null;
         this.itarAllowFindPartForm = null;
         this.itarAllowFindProcessForm = null;
+        this.licForViewOnlyAccess = null;
         this.limitUserToCurrOp = null;
         this.RStatus = null;
         this.securityDesc = null;

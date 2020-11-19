@@ -1,4 +1,4 @@
-// LINT_TAG FBB80AA4F5DC854F73237575DB5E684F3144EFC78A6B5AC7A1AD78FEAEC8AF41
+// LINT_TAG 9892D375A150CEF783B198D488A795275C8271D03872FD16821F8DA70BF2D7AD
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -656,6 +656,8 @@ class TcDetailController extends TraceableConfigurationController {
                 [ "traceBySerialNumber", true ],
                 "or",
                 [ "traceByShelfLife", true ],
+                "or",
+                [ "traceByInventoryItemNumber", true ],
                 "or",
                 [ "traceByTraceCode", true ],
                 "or",
@@ -2700,6 +2702,10 @@ class TcDetailController extends TraceableConfigurationController {
                     // }
                     if ( element.traceByShelfLife == "T" && element.lifeCycleDuration == null ) {
                         let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SHELF_LIFE;
+                        traceByList.push( traceby );
+                    }
+                    if ( element.traceByInventoryItemNumber == "T" && element.inventoryItemNumber == null ) {
+                        let traceby = element.llPartNumber + ": " + self.vari[0].INVENTORY_ITEM_NUMBER;
                         traceByList.push( traceby );
                     }
                 } );

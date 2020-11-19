@@ -1,5 +1,5 @@
 
-// LINT_TAG 94BA4E64B6D0B4791C27785D6CC97524E270A1FE10D0D57091BF1AF068D91CBA
+// LINT_TAG 31B9A864B5EAD4A073854247F4BCD049840C56E18C48D4E67C8C7B28F2D4B174
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8041,6 +8041,10 @@ class DataService {
 
     getRiTransactHistList(params) {
         return this.doPut('ri/getRiTransactHistList', params);
+    }
+
+    getRiTransactList(params) {
+        return this.doPut('ri/getRiTransactList', params);
     }
 
     getSampleMethodToSampleSizeList(params) {

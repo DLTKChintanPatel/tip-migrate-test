@@ -1,4 +1,4 @@
-// LINT_TAG 94747FFBFD5298BF33154F6C0119FE98F0F21B4B174A443DD610823841680BE0
+// LINT_TAG 5C89A8E35EE67EB014091B40FB91BA779746B8AD4517365A954025A75EA0943C
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -301,7 +301,8 @@ class ChListController extends ComplaintHandlingController {
             "enabled": false
         };
         gridConfig.paging = {
-            "enabled": false
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
@@ -357,8 +358,8 @@ class ChListController extends ComplaintHandlingController {
                                 $log.info('My filtered datasource', items);
                                 self_.domain.setCurrentGridResults(items);
                                 if (!self_.firstLoad) {
-                                    self_.domain.currentRecordIndex = 0;
-                                    self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex]), self.parentScope);
+                                    self_.domain.currentChRecordIndex = 0;
+                                    self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentChRecordIndex]), self.parentScope);
                                     self_.changeSelectedRow();
                                     // } else {
                                     //     self_.firstLoad = false;
@@ -497,7 +498,7 @@ class ChListController extends ComplaintHandlingController {
                         self.chPwAdmin = data.data.chPwadmin;
                         self.setGridOptions();
                         self.domain.setChList(data.data.chList);
-                        self.domain.currentRecordIndex = 0;
+                        self.domain.currentChRecordIndex = 0;
                         self.firstLoad = true;
                         self.domain.setSelectedListRow(null);
                         self.repaintGrid = true;
@@ -650,7 +651,10 @@ class ChListController extends ComplaintHandlingController {
             dataGrid.selectRows(this.domain.selectedListRow, false);
             this.domain.selectedRows = dataGrid.getSelectedRowsData();
             this.domain.rowCount = (this.domain.selectedRows ? this.domain.selectedRows.length : 0);
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentChRecordIndex);
+            if (this.oldChRecordIndex != this.domain.currentChRecordIndex) {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentChRecordIndex);
+                this.oldChRecordIndex = this.domain.currentChRecordIndex;
+            }
         }
     }
 

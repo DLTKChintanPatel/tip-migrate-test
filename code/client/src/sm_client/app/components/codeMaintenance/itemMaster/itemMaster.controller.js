@@ -1,4 +1,4 @@
-// LINT_TAG B902A88395468BF88CA35B367C5D937C5FCBC8739E696A69A7DCCBD1809C499B
+// LINT_TAG 65325FF4568DDFC04CA3100B5C0498CAF9C9E323E3647C00B3E0B14196A4705E
 
 'use strict';
 import $log from 'hlog';
@@ -331,6 +331,7 @@ class ItemMasterController extends ComponentController {
             || this.domain.modifiedItemMasterRecord.traceByUid != this.domain.selectedListRow.traceByUid
             || this.domain.modifiedItemMasterRecord.traceByWorkOrder != this.domain.selectedListRow.traceByWorkOrder
             || this.domain.modifiedItemMasterRecord.traceByShelfLife != this.domain.selectedListRow.traceByShelfLife
+            || this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber != this.domain.selectedListRow.traceByInventoryItemNumber
         );
     }
 

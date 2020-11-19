@@ -44,6 +44,14 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.securityDesc"  name="none" autocomplete="off"/>
                         </div>
                     </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{ vm.vari[0].LICENSED_FOR_VIEW_ONLY_ACCESS }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="dx-check-box" class="form-control input-sm " ng-model="vm.findForm.licForViewOnlyAccess"  name="none" />
+                        </div>
+                    </div>  
                 </div>
                 <div id="findSecurityGroupQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.securityGroupGridClickOK()">
                     <div class="row margin-btn-rows">
