@@ -1,4 +1,4 @@
-// LINT_TAG 83D39EB882D35738CEC5A990F59AAC692BD10BA935A74139DF0C603FA9F063E
+// LINT_TAG A002AAC4D18EB7670FD88F759CD15C14F0D03AA146F616DDFD2CE80B12341F4A
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -110,6 +110,7 @@ public class LowerConfigurationDTO {
     private int id;
     private Long stepOrder;
     private BigDecimal issuedQuantity;
+    private String llSupplyType;
     
     //From snLowerLevelExt
     private String container;
@@ -121,7 +122,7 @@ public class LowerConfigurationDTO {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date shelfLifeWipExpiration;
-    private Long stepOrderSub;;
+    private Long stepOrderSub;
     private Long cureStepOrder;
     private Long cureSubStepOrder;
 
@@ -886,6 +887,14 @@ public class LowerConfigurationDTO {
         this.cureSubStepOrder = cureSubStepOrder;
     }
 
+    public String getLlSupplyType() {
+        return llSupplyType;
+    }
+
+    public void setLlSupplyType(String llSupplyType) {
+        this.llSupplyType = llSupplyType;
+    }
+
     @Override
     public String toString() {
         return "LowerConfigurationDTO{" + "llSerialNumber=" + llSerialNumber +
@@ -1001,6 +1010,7 @@ public class LowerConfigurationDTO {
         hash = hash ^ Objects.hashCode(this.ecpNumber);
         hash = hash ^ Objects.hashCode(this.stepOrder);
         hash = hash ^ Objects.hashCode(this.stepOrderSub);
+        hash = hash ^ Objects.hashCode(this.llSupplyType);
     
         hash = 53 * hash + (this.validateDateCode ? 1 : 0);
         hash = 53 * hash + (this.validateTraceCode ? 1 : 0);
