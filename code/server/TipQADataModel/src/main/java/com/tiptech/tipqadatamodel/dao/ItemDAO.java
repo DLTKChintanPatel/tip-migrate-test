@@ -1,4 +1,4 @@
-// LINT_TAG 71846FB25C32356C5A8149957FC36D3681388C1308B17CD60076F689C3FC63D2
+// LINT_TAG 508EB47F0383DEC30BA0EA65C488ECE7B4D1871CA5CDB0E596874AB470086212
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2044,7 +2044,7 @@ public class ItemDAO extends BaseDAO {
     
     public GetItemMasterQueryResponseObject getItemMasterComplete(Session session, String partNumber, List<String> buList) {
         StringBuilder sql = new StringBuilder(2048);
-        
+
         sql.append("SELECT \n");
         int cnt = getGItemMasterFields(sql);
         logger.debug(cnt + " GItemMasterFields.");
@@ -2063,7 +2063,7 @@ public class ItemDAO extends BaseDAO {
         query.setParameterList("businessUnitList", buList);
 
         List<Object[]> resultList = query.list();
-        
+
         if(resultList.isEmpty()) {
             return null;
         }

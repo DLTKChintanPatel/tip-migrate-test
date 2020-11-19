@@ -1839,7 +1839,6 @@ COPY = Copy
 COPY_BOM=Copy BOM
 COPY_CRITERIA_RESULTS=Copy Criteria Results
 COPY_CRITERIA_WIZARD=Copy Criteria Wizard
-COPY_CURRENT_RECORD_WARNING = Do you wish to copy the current record as a new record?
 COPY_DEFECT=Copy Defect
 COPY_FROM=Copy From
 COPY_HEADER=Copy Header
@@ -10058,3 +10057,5 @@ DFLT_STOCK_ROOM_ASSET_TYPE_STORAGE_LOC_FILTER = Default Stock Room Asset Type St
 PLS_ENTER_A_VALID_ASSET_TYPE_STOCK_ROOM_COMBINATION = Please enter a valid Asset Type Stockroom combination
 PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING = Please enter a valid Inventory Item Number before continuing
 SCHEDULED_ASSETS_ONLY = Scheduled Assets OnlyCUSTOMER_REPORTABLE_ONLY = Customer Reportable Only
+COPY_CURRENT_RECORD_MULTIPLE_COPY_WARNING = Do you wish to copy the current record as one or more new records?
+NUMBER_OF_RECORDS_TO_CREATE = Number of Records to Create

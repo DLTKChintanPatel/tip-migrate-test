@@ -1,4 +1,4 @@
-// LINT_TAG 6081AEB22D21E7A55577041F0F9068D40B9219C4BA9056606A0AB0F73DD75EC8
+// LINT_TAG D1972615E7BD78F13BC06583C21BDA5471B297267934DDD0F6CC4810A53FFAEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,7 +20,7 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     private boolean isNew;
     private boolean validationSuppress;
     private boolean acceptedWarn;
-
+    private Long numberOfCopies;
 
     public TCMInventorySaveOrUpdateRequestDTO() {
     }
@@ -80,7 +80,11 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
         this.acceptedWarn = acceptedWarn;
     }
 
+    public Long getNumberOfCopies() {
+        return numberOfCopies;
+    }
 
-    
-    
+    public void setNumberOfCopies(Long numberOfCopies) {
+        this.numberOfCopies = numberOfCopies;
+    }
 }

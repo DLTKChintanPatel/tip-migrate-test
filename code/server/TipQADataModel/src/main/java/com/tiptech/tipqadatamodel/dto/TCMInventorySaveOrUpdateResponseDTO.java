@@ -1,4 +1,4 @@
-// LINT_TAG A6E769E313A0E6E8FC665BD35BE0A0E0E139476247F0646B4785854DB6320DB2
+// LINT_TAG 15EED81A82ACE6EC6244CE80A8322549C0400323BFAAFC6764222A047A0985C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,8 +18,7 @@ public class TCMInventorySaveOrUpdateResponseDTO extends BaseDTO {
     private String riLockedBy;
     private String fname;
     private String lname;
-    
-    private List<TcmInventory> existingInvRecs;
+    private List<TcmInventory> inventoryList;
 
     public TCMInventorySaveOrUpdateResponseDTO() {
     }
@@ -60,13 +59,12 @@ public class TCMInventorySaveOrUpdateResponseDTO extends BaseDTO {
         this.lname = lname;
     }
 
-    public List<TcmInventory> getExistingInvRecs() {
-        return existingInvRecs;
+    public List<TcmInventory> getInventoryList() {
+        return inventoryList;
     }
 
-    public void setExistingInvRecs(List<TcmInventory> existingInvRecs) {
-        this.existingInvRecs = existingInvRecs;
+    public void setInventoryList(List<TcmInventory> inventoryList) {
+        this.inventoryList = inventoryList;
     }
-    
-    
+
 }
