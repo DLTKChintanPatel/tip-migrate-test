@@ -1,4 +1,4 @@
-// LINT_TAG 858C7F414D8168ACADB26890F16EC3154EA4F496599185E41F46B144E6FCD0B9
+// LINT_TAG 6C82CF0F401C86F6989B21EC4F83053F5544F5DCFF229C4B481C3FD23EDD90A9
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1264,6 +1264,20 @@ class AuditIdentificationController extends AuditProcessController {
                 }
             });
     }
+
+    checkSummaryLength() {
+        if (this.auditIdentificationData.amRecord.summary && this.auditIdentificationData.amRecord.summary.length > 255) {
+            let characterLimit = '255';
+            let warningMessage = this.vari[0].FIELD_EXCEEDS_CHARACTER_LIMIT.replace('%1%', this.vari[0].AUDIT_SUMMARY).replace('%2%', characterLimit);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                $( '#' + this.criticalView[0].id ).focus();
+            });
+            return false;
+        } else {
+            return true;
+        }
+    }
+
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
     bindDataToScreen(data) {
         this.assignDataToElements(data);
@@ -1535,6 +1549,9 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     clickSaveIdentification() {
+        if (!this.checkSummaryLength()) {
+            return;
+        }
         //phase 2 implementation.
         if (this.validateFields()) {
             let amAuditToCommList = [];
