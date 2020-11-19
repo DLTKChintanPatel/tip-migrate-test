@@ -39,7 +39,7 @@ import org.apache.logging.log4j.Logger;
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "10.0.0.15";
+    public static final String TARGET_TIPQA_VERSION = "7.10.3";
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     
@@ -59,7 +59,7 @@ public class LicenseService {
         String qaVersion = TARGET_TIPQA_VERSION; 
         boolean isLogout = licenseRequestDTO.getIsLogout();
 
-        Boolean isVersionAbove77 = Boolean.FALSE;
+        Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);;
         TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;

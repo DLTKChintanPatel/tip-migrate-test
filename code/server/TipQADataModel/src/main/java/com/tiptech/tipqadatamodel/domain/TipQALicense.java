@@ -18,20 +18,23 @@ import java.util.Date;
 //The name of this subclass is important to mathup with incoming json
 public class TipQALicense {
 
-    @JsonProperty("version")
-    public String version;
+    @JsonProperty("Version")
+    public String version; //
 
     //@JsonFormat(shape=JsonFormat.Shape.STRING, pattern="yyyy-MM-dd HH:mm a z")
+    @JsonProperty("Expiration")
     public Date expiration;
-    @JsonProperty("instanceID")
+    @JsonProperty("InstanceID")
     public String instanceID;
-    @JsonProperty("siteName")
+    @JsonProperty("SiteName")
     public String siteName;
+    @JsonProperty("Location")
     public String location;
+    @JsonIgnore
     public boolean RSK;
 
     public boolean SPR;
-    @JsonProperty("modSeats")
+    @JsonProperty("ModSeats")
     public long modSeats;
 
     @JsonProperty("LicenseType")
@@ -145,19 +148,24 @@ public class TipQALicense {
     @JsonProperty("SFSSeats")
     public long sFSSeats;
 
-    @JsonProperty("FME")
+   // @JsonProperty("FME")
+   @JsonIgnore
     public boolean fme;
 
-    @JsonProperty("RSK")
+   // @JsonProperty("RSK")
+   @JsonIgnore
     public boolean rsk;
 
-    @JsonProperty("ViewOnly")
+    //@JsonProperty("ViewOnly")
+    @JsonIgnore
     public boolean viewonlylicense;
 
-    @JsonProperty("Customer")
+    //@JsonProperty("Customer")
+    @JsonIgnore
     public boolean customerlicense;
 
-    @JsonProperty("Supplier")
+    //@JsonProperty("Supplier")
+    @JsonIgnore
     public boolean supplierlicense;
     
     //Additional 7.7 properties and constructor:
@@ -176,13 +184,16 @@ public class TipQALicense {
     @JsonIgnore
     public String licenseString5;
 
-    @JsonProperty("customerseats")
+    //@JsonProperty("customerseats")
+    @JsonIgnore
     public int customerseats;
 
-    @JsonProperty("supplierseats")
+    //@JsonProperty("supplierseats")
+    @JsonIgnore
     public int supplierseats;
 
-    @JsonProperty("viewonlyseats")
+   // @JsonProperty("viewonlyseats")
+   @JsonIgnore
     public int viewonlyseats;
 
     public TipQALicense() {
