@@ -2715,6 +2715,11 @@ public class CorrectiveActionService extends BaseDAO {
                 for (int i = 0; i < request.getCustomElementsData().size(); i++) {
                     for (int j = 0; j < customElementsForCaIdentification.getElements().size(); j++) {
                         if (request.getCustomElementsData().get(i).getElementId() == customElementsForCaIdentification.getElements().get(j).getElementId()) {
+                            if (request.getCustomElementsData().get(i).getTextMtsn() != 0) {
+                                String memoText = memoService.getMemoText(new MemoRequestDTO("AM", "A", request.getCustomElementsData().get(i).getTextMtsn() ),createdCaInfo.getCaRecord().getBusinessUnit()).getText();
+                                request.getCustomElementsData().get(i).setMemoText(memoText);
+                                request.getCustomElementsData().get(i).setIsMemoTextChanged(true);
+                            }
                             saveCustomElementsData.add(request.getCustomElementsData().get(i));
                         }
                     }
