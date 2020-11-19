@@ -1,4 +1,4 @@
-// LINT_TAG CEECF82FD91E977D54FCC627A5A883541CDC63DE1FD942D34F07F48E4226647F
+// LINT_TAG 83121015E1DB35ABDB5F09BB448D57959590549A28F0EA535C166F923385F55F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10602,6 +10602,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     openInventoryItemNumberPrompt () {
         this.selectedInventoryItemNumber = null;
+        this.setFocusToBarcodeInput("selectedInventoryItemNumber");
         angular.element('#inventoryItemNumberPrompt').modal('show');
     }
 
@@ -10648,6 +10649,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectInventoryItemNumber () {
+        if (this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
+            return;
+        }
         let params = {
             "inventoryItemNumber": this.selectedInventoryItemNumber
         };
@@ -14145,6 +14149,18 @@ class ShopFloorExecutionController extends ComponentController {
 
     sortTraceableGrid() {
         this.tcLowerLevelList = lodash.sortBy(this.tcLowerLevelList, [ "llUlsn", "llPartNumber", "snLowerLevelPk" ]);
+    }
+
+    inventoryItemNumberBarcodEvent(keyEvent) {
+        if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
+            let barCodeString = this.selectedInventoryItemNumber;
+            if (barCodeString && barCodeString.startsWith('PN:')) {
+                let keyValuePair = this.parseValueFromBarcodeString(barCodeString);
+                if (keyValuePair['INV']) {
+                    this.selectedInventoryItemNumber = keyValuePair['INV'];
+                }
+            }
+        }
     }
 }
 

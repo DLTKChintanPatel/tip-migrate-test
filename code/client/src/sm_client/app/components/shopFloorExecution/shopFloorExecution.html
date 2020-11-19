@@ -1965,7 +1965,7 @@
                         <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" capitalize="true">
+                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true">
                     </div>
                 </div>
             </div>
