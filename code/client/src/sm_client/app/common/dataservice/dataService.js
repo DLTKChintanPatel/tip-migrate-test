@@ -1,5 +1,5 @@
 
-// LINT_TAG 31B9A864B5EAD4A073854247F4BCD049840C56E18C48D4E67C8C7B28F2D4B174
+// LINT_TAG 7E6EBADC992583D3466C646ECFE706ED50187C4C166DCC7B1BC728D75EE073B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9484,6 +9484,10 @@ class DataService {
 
     getIpSkipLotAuditTrail(params) {
         return this.doPut('ip/getIpSkipLotAuditTrail', params);
+    }
+
+    modifyBlankIpCriteria(params) {
+        return this.doPut('ip/modifyBlankIpCrit', params);
     }
 
     static factory($q, $http, restService) {
