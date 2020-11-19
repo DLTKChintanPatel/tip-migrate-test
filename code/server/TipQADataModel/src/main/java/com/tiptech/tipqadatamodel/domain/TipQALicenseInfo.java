@@ -7,13 +7,13 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreType;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.concurrent.TimeUnit;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  *
@@ -562,7 +562,7 @@ public class TipQALicenseInfo {
     }
     @JsonIgnore
     public boolean hasPSRLicense() {
-        return this.qaLicense.PSR;
+        return this.qaLicense.spr;
     }
 
 }
