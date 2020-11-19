@@ -251,8 +251,8 @@
         <property name="enableExternalTransLogging" type="string">
             <column length="1" name="ENABLE_EXTERNAL_TRANS_LOGGING" />
         </property>
-        <property name="storeAttachmentsToFile" type="string" not-null="true">
-            <column length="1" name="STORE_ATTACHMENTS_TO_FILE" />
+        <property name="storeAttachmentsToFile" type="string">
+            <column length="1" name="STORE_ATTACHMENTS_TO_FILE" not-null="true"/>
         </property>
         <property name="fileStoragePath" type="string">
             <column length="255" name="FILE_STORAGE_PATH" />
