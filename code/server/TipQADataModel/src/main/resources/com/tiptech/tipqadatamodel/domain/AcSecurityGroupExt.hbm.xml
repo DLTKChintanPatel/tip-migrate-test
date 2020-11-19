@@ -40,11 +40,11 @@
                 <comment>Deny user to access the application</comment>
             </column>
         </property>
-        <property name="viewOnlySecurityGroup" type="string">
+        <!--<property name="viewOnlySecurityGroup" type="string">
             <column length="1" name="VIEW_ONLY_SECURITY_GROUP" not-null="true" default="'F'">
                 <comment>If value is is T (True), user will have only read only access.</comment>
             </column>
-        </property>
+        </property>-->
     </class>
 
   <database-object>
