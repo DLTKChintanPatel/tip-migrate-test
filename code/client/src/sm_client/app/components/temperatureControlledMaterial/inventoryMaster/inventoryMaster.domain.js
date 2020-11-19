@@ -1,4 +1,4 @@
-// LINT_TAG 339A0F00C50BA6687A6248302E26F76B4248327B519659E39285BFEDF68F4C35
+// LINT_TAG 9F36F73845073F056CD13C852741A16936D8DCC81132CEAFEEB606660BFBD5A4
 'use strict';
 
 const AP = new WeakMap();
@@ -32,6 +32,7 @@ class InventoryMasterDomain {
         this.statusChangedBy = '';
         this.changeStatusComment = '';
         this.inventoryStatus = '';
+        this.numberOfCopies = 1;
 
         this.clearRequalificationData();
 
