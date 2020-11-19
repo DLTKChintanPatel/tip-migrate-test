@@ -348,6 +348,7 @@ class LinkedCaCreationPromptController {
                     "modLinkNum":           (this.parentModule == "NC" ? this.parentRecord.ncnumber : ""),
                     "screenName":           this.screenName,
                     "moduleSn":             this.moduleSn,
+                    "fromModuleName":       this.moduleName,
                     "customElementsData":   this.customElementsData
                 };
 

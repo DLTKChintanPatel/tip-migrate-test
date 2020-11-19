@@ -2251,10 +2251,11 @@ class NcIdentificationController extends NonconformanceController {
                 this.loadCustomElementsData();
                 this.updateViews();
                 if (this.loadCustomDataFromOtherModule) {
-                    this.loadCustomDataFromOtherModule = false;
                     if (this.stateParams.ncDataInfo && this.stateParams.ncDataInfo.ncRecordParams && this.stateParams.ncDataInfo.ncRecordParams.customElementsData && this.stateParams.ncDataInfo.ncRecordParams.customElementsData.length > 0) {
-                        this.assignCustomDataToElement(this.stateParams.ncDataInfo.ncRecordParams.customElementsData);
+                        let moduleNameforMemoText = this.stateParams.ncDataInfo.ncRecordParams.fromModuleName ? this.stateParams.ncDataInfo.ncRecordParams.fromModuleName : "NC";
+                        this.assignCustomDataToElement(this.stateParams.ncDataInfo.ncRecordParams.customElementsData, false, moduleNameforMemoText, this.loadCustomDataFromOtherModule);
                     }
+                    this.loadCustomDataFromOtherModule = false;
                 }
                 this.showHideQtySection();
             });

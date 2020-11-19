@@ -2914,7 +2914,7 @@ class NonconformanceController extends ComponentController {
         }
     }
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement(dataFromDb, validationOnly) {
+    assignCustomDataToElement(dataFromDb, validationOnly, moduleName, isfromOtherModule) {
         let customElementData = validationOnly ? {} : this.customElementData;
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
@@ -2934,11 +2934,19 @@ class NonconformanceController extends ComponentController {
                                         customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     } else {
                                         this.customElementMemoUpdating = true;
-                                        this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                            customElementData[dataFromDb[i].elementId] = data.text;
-                                            this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
-                                            this.customElementMemoUpdating = false;
-                                        });
+                                        if (isfromOtherModule) {
+                                            this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn).then(data => {
+                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                                this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
+                                                this.customElementMemoUpdating = false;
+                                            });
+                                        } else {
+                                            this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                                this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
+                                                this.customElementMemoUpdating = false;
+                                            });
+                                        }
                                         this.lookUpUIElementById[key].textMtsn = dataFromDb[i].textMtsn;
                                     }
                                 } else {
@@ -3068,6 +3076,21 @@ class NonconformanceController extends ComponentController {
         let ncParams = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'NC',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText(ncParams).then(data => {
+            if (data.data) {
+                return data.data;
+            }
+        });
+    }
+
+    // Return memotext for mtsn from other modules 
+    getMemoTextByMtsnFromOtheModule(mtsn, moduleName) {
+        let ncParams = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   moduleName,
             "rStatus":      'A',
             "mtsn":         mtsn
         };

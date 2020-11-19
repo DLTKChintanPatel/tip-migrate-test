@@ -2127,7 +2127,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb, validationOnly, caLetter ) {
+    assignCustomDataToElement ( dataFromDb, validationOnly, caLetter, moduleName, isfromOtherModule ) {
         let customElementData = validationOnly ? {} : this.customElementData;
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
@@ -2149,10 +2149,17 @@ class CorrectiveActionController extends ComponentController {
                                     if (validationOnly) {
                                         customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     } else {
-                                        this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                            customElementData[ dataFromDb[i].elementId ] = data.text;
-                                            this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[ dataFromDb[i].elementId ]);
-                                        });
+                                        if (isfromOtherModule) {
+                                            this.getMemoTextByMtsnFromOtheModule( dataFromDb[i].textMtsn, moduleName).then( data => {
+                                                customElementData[ dataFromDb[i].elementId ] = data.text;
+                                                this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[ dataFromDb[i].elementId ]);
+                                            });
+                                        } else {
+                                            this.getMemoTextByMtsn( dataFromDb[i].textMtsn).then( data => {
+                                                customElementData[ dataFromDb[i].elementId ] = data.text;
+                                                this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[ dataFromDb[i].elementId ]);
+                                            });
+                                        }
                                     }
                                 } else {
                                     customElementData[ dataFromDb[i].elementId ] = "";
@@ -2269,6 +2276,21 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
+    // Return memotext for mtsn from other modules 
+    getMemoTextByMtsnFromOtheModule( mtsn, moduleName ) {
+        let caParams = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   moduleName,
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.dataService.getMemoText( caParams ).then( data => {
+            if ( data.data ) {
+                return data.data;
+            }
+        } );
+    }
+
     /**Return memotext for mtsn*/
     getMemoTextByMtsn( mtsn ) {
         let caParams = {
@@ -2283,7 +2305,7 @@ class CorrectiveActionController extends ComponentController {
             }
         } );
     }
-
+    
     /**Save custom element data in DB*/
     saveCustomElementsData ( caLetter ) {
         return this.$q((resolve, reject) => {
