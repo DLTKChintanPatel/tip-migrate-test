@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.IPInspectionListDTO;
 import com.tiptech.tipqaservices.dto.InspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectListRequestForPartNumberDTO;
@@ -323,7 +324,7 @@ public class IPInspectionListingService {
     public InspectListResponseDTO queryIPInspectList(QueryRequestDTO req) throws Throwable {
         InspectListResponseDTO response = new InspectListResponseDTO();
 
-        GSetup setup = gSetupDAO.getGSetup();
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int)setup.getMaxRecordCount();
         int maxplus = 0;
         if(max > 0) {

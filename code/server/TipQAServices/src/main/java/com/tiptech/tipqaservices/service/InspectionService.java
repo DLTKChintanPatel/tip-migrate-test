@@ -1,4 +1,4 @@
-// LINT_TAG 95D82C161249291EE430BB54805F303D0ADBF2DDC4E818F5C9733B0080DF9A36
+// LINT_TAG AC6E45BB97F64247A0644E97E9283823DA8C2998549416FD281B604C33EDDE06
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -152,10 +152,12 @@ import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSaveCritDTO;
 import com.tiptech.tipqaservices.dto.IpCheckSkipLotRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.IpBlankCritRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.IpCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
@@ -2972,6 +2974,7 @@ public class InspectionService {
                     fai.setReason( req.getFaiReason() );
                     fai.setCompletedBy(req.getInspBy());
                     fai.setDateCompleted(currentDBDate);
+                    fai.setFirstDate(currentDBDate);
 
                     FaiDTO newFai = saveFirstReceipt( fai );
                     if ( newFai != null && StringUtils.isEmpty( newFai.getMessage() ) ) {
@@ -3302,6 +3305,49 @@ public class InspectionService {
             }
         }
         logger.debug( "saveInspectionRow End." );
+        return response;
+    }
+
+    @Transactional
+    public IpCriteriaListResponseDTO modifyBlankIpCriteria(IpBlankCritRequestDTO req) throws Exception {
+        IpCriteriaListResponseDTO response = new IpCriteriaListResponseDTO();
+        InspectionSaveCritDTO inspectionSaveCritDTO = req.getInspectionSaveCritDTO();
+        Session session = sessionFactory.getCurrentSession();
+        IpResult ipResult = inspectionDAO.getIpResultByPk(session, inspectionSaveCritDTO.getPk());
+        if(ipResult == null || !"X".equals(ipResult.getCritType())) {
+            response.setMessage("NOT_BLANK_CRITERIA");
+            return response;
+        }
+
+        boolean update = false;
+        if(StringUtils.isNotEmpty(req.getBlankCritDesc())) {
+            ipResult.setBlankCritDesc(req.getBlankCritDesc());
+            update = true;
+        }
+
+        if(req.isBlankInstChanged()) {
+            long existMtsn = (ipResult.getBlankInstMtsn() != null ? ipResult.getBlankInstMtsn() : 0);
+            long mtsn = memosDAO.updateMemo(session, "IP", req.getBlankInstText(), req.getBusinessUnit(), existMtsn);
+            ipResult.setBlankInstMtsn(mtsn);
+            update = true;
+        }
+        if(req.getInstAttachmentGrp() != ipResult.getInstAttachmentGrp()) {
+            ipResult.setInstAttachmentGrp(req.getInstAttachmentGrp());
+            update = true;
+        }
+
+        if(update) {
+            ipResult.setRevision(ipResult.getRevision() + 1);
+            ipResult.setLoginId(userInfo.getLoginId());
+            Date now = utilDAO.getDBCurrentDate(session);
+            ipResult.setRevisionDate(now);
+            inspectionDAO.saveIpResult(session, ipResult);
+        }
+        copyProperties(ipResult, inspectionSaveCritDTO);
+        inspectionSaveCritDTO.setCritDesc(inspectionSaveCritDTO.getBlankCritDesc());
+        inspectionSaveCritDTO.setBlankInstructionsMTSN(ipResult.getBlankInstMtsn());
+        inspectionSaveCritDTO.setAttachmentGrp(ipResult.getInstAttachmentGrp());
+        response.setInspectionCriteria(inspectionSaveCritDTO);
         return response;
     }
 
