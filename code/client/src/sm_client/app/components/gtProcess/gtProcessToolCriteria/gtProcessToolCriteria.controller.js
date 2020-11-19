@@ -1,4 +1,4 @@
-// LINT_TAG 8EC60F7D00F06E09A20EDB2F206B223EC0F5F071968DC17FC99C12790ABBEF9D
+// LINT_TAG 8739FFEB8E3A610A8CA7FE2462D21470A8AECBFC7181069EE1AD38D51C7C1A1E
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -589,11 +589,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "helpdoc_key": "RESULTS"
+            "helpdoc_key":         "RESULTS"
         };
         this.instructionEditAttachSettings = {
             "isViewOnly":          false,
-            "moduleType":          "IP",
+            "moduleType":          "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
