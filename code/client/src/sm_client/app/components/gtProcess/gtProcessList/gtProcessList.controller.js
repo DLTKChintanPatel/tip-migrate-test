@@ -1,6 +1,7 @@
-// LINT_TAG C3011059276B300180D5ACA18F2D9FA9C393260A2F293CE3FEEFADAE136669BB
+// LINT_TAG 882B4F191FCA7A6C0A07102075AFA5462950941A21EEAC9CC01108B9C4FC8A2
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import GtProcessController from '../gtProcess.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
@@ -35,6 +36,11 @@ class GtProcessListController extends GtProcessController {
         };
         this.addCol.active = {
             "display": 'ACTIVE',
+            "val":     true
+        };
+        this.addCol.scheduledAssetsOnly = {
+            "display": true,
+            "label":   'SCHEDULED_ASSETS_ONLY',
             "val":     true
         };
 
@@ -385,6 +391,7 @@ class GtProcessListController extends GtProcessController {
             params.stockRoom = this.userData.gtData.stockRoom;
             params.toolType = this.userData.gtData.gtype;
         }
+        params.scheduledAssetsOnly = lodash.get(this.addCol, 'scheduledAssetsOnly.val', true);
         let self = this;
         this.gtProcessListService.queryGtProcessList(params).then( data => {
             $log.info("queryGtProcess", data);
