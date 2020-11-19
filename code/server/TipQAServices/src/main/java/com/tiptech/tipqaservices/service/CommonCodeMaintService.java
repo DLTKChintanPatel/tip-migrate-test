@@ -1,4 +1,4 @@
-// LINT_TAG E3B3691D471C6010254733C040A2BDB71A4152310FBA3B67F92255ADAAB70614
+// LINT_TAG FE66FEE1E90FB093C7A5835DD971706A07A94D9AF573127DDBEC780C57C3EE1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3898,6 +3898,7 @@ public class CommonCodeMaintService {
                 //crit.setCritDesc("INFO");
                 crit.setPreloadQtyType("1");
                 crit.setInstructionMtsn(crit.getBlankInstMtsn());
+                useHistoryMtsn = false;
             }
 
             // get Memo Text
