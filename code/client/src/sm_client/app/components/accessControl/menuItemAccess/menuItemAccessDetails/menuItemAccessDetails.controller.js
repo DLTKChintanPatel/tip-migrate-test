@@ -33,7 +33,7 @@ import { openAdvProductQualityModule } from '../../../common/moduleSetup/advProd
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('menuItemAccessDetails', dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+        super('menuItemAccessDetails', dataService, menuItemAccessDomain,menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super.activate();
         this.dataService = dataService;
         this.menuItemAccessDetailsScope = $scope;
@@ -45,7 +45,8 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             this.initLanguage($timeout);
         }
         this.defaultAccessType = "N";
-        this.accessTypeOptions = [ "E", "V", "N" ];
+        this.viewonlyAccessType = "V";
+        //this.accessTypeOptions = [ "E", "V", "N" ];
         this.accessTypeOptions = [ {
             "id":   'E',
             "name": this.vari[0].EDIT_ACCESS
@@ -55,18 +56,17 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         }, {
             "id":   'N',
             "name": this.vari[0].NO_ACCESS
-        } ];
+        } ];        
         this.domain.accessTypeChanged = false;
         if (!this.domain.currentSelectedModule) {
             $state.go('app.accesscontrol.menuitemaccess.securitygrouplist');
         }
 
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
+        if ((this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") && (this.userData.consolidatedSecurityGroup.viewOnlySecurityGroup == "F")) {
             this.domain.viewOnlyUser = false;
         } else {
             this.domain.viewOnlyUser = true;
         }
-
         this.unChangedMenuItemAccessData = [];
         this.menuItemAccessListGridCanEdit = true;
         this.menuItemAccessListGridContainer = this.enums.MENU_ITEM_ACCESS_GRID_CONTAINER;
@@ -85,6 +85,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             self.initializeGrid();
         });
         $scope.$on('SECURITY_GROUP_RECORD_CHANGED', function (event, arg) {
+            //TODO - Selva check and define the array - accessTypeOptions
             self.initializeGrid();
         });
 
@@ -124,7 +125,13 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         // TODO: change all access type setup
         this.menuItemAccessGridData = this.menuItemAccessGridData.map(menuItem => {
             if (menuItem.menuType == 'S' || menuItem.menuType == 'M') return menuItem;
-            menuItem.accessType = this.defaultAccessType;
+            if(self.domain.currentSelectedSecurityGroupRecord.viewOnlySecurityGroup == "T") 
+            {
+                menuItem.accessType = this.viewonlyAccessType;
+            }
+            else {
+                menuItem.accessType = this.viewonlyAccessType;
+            }
             return menuItem;
         });
         this.domain.accessTypeChanged = true;
@@ -248,21 +255,21 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             angular.element('#warningNoToolStockroom').modal('show');
             this.menuItemAccessListGridConfig = this.listGetGridConfig(this);
             this.menuItemAccessGridData = [];
-            this.currentGridResults = [];
+            this.currentGridResults = [];            
+            this.domain.viewOnlyUser = this.domain.currentSelectedSecurityGroupRecord.viewOnlySecurityGroup == true ? "T" : "F";
             return;
         }
         let params = {
             "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "securityGroup": this.domain.currentSelectedSecurityGroupRecord.securityGroup,            
             "moduleType":    this.domain.currentSelectedModule,
             "acGtsn":        this.domain.gtTool.menuGtAccessRecord.acGtsn ?
-                this.domain.gtTool.menuGtAccessRecord.acGtsn : -1
+                this.domain.gtTool.menuGtAccessRecord.acGtsn : -1            
         };
         this.menuItemAccessDetailsService.getMenuItemAccessList(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);            } else {
                 if (data.menuItemAccessList) {
                     //TODO Archive maintenance and  Purge maintenance
                     //39580 Removed Archive maintenance and Purge maintenance and Archive/Purge submenu from list
@@ -287,7 +294,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     listGetGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.menuItemAccessDetailsService.getListGridColumns(self.vari[0]);
+        gridConfig.columns = self.menuItemAccessDetailsService.getListGridColumns(self.vari[0], self.viewonlysecgrp);
         gridConfig.columnAutoWidth = false;
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = false;

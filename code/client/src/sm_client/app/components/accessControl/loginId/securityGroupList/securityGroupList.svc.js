@@ -42,6 +42,11 @@ class securityGroupListService {
             "caption":   lang.DATE_REVISED,
             "dataType":  'datetime'
         },
+        {
+            "alignment": 'center',
+            "dataField": 'licForViewOnlyAccess',
+            "caption":   lang.LICENSED_FOR_VIEW_ONLY_ACCESS
+        },
         ];
         return columns;
     }

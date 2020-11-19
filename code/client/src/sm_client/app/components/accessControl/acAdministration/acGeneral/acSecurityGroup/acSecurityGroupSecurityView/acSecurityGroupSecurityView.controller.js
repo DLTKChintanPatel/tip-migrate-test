@@ -11,6 +11,7 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
         this.domain = acsecuritygroupdomain;
         this.acSecurityGroupSecurityViewService = acSecurityGroupSecurityViewService;
         this.userData = this.dataService.getUser().getUserData();
+        this.gSetup = this.dataService.getGSetup();
 
         if (this.domain.recordEdited) {
             this.createRecord();
@@ -81,6 +82,7 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             "performSkillOverride":        "F",
             "allowAcAuditTrail":           "T",
             "allowAcLabelPrint":           "T",
+            "viewOnlySecurityGroup" :      "T",
             "businessUnit":                this.userData.businessUnit,
             "allowFreeformToUser":         "F",
             "allowDenyApqType":            "D",
