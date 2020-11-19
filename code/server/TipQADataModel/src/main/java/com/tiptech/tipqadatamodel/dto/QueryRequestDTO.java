@@ -1,4 +1,4 @@
-// LINT_TAG E4FE6FB7D25203613D6F350AF9EFD7B1BC40F9672D22928113CDF7E29EFCE511
+// LINT_TAG 996FBAC1DEC00209B92FCBB0881619C10D7D41050051544D071DDC406140475B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ public class QueryRequestDTO extends RequestDTO {
     private String businessUnit;
     private String containerOpened;
     private String showGroupOp;
+    private Boolean scheduledAssetsOnly;
         
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
@@ -250,6 +251,13 @@ public class QueryRequestDTO extends RequestDTO {
         this.showGroupOp = showGroupOp;
     }
 
+    public Boolean getScheduledAssetsOnly() {
+        return scheduledAssetsOnly;
+    }
+
+    public void setScheduledAssetsOnly(Boolean scheduledAssetsOnly) {
+        this.scheduledAssetsOnly = scheduledAssetsOnly;
+    }
 
     @Override
     protected StringBuffer validateMsg() {

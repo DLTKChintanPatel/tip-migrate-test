@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.LoggedInUsersList;
 import com.tiptech.tipqadatamodel.dto.LoggedInUserHistObjDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.criterion.Order;
@@ -33,7 +34,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         
         final long ONE_MINUTE_IN_MILLIS = 60000;
-        short minute = gSetupDAO.getGSetup(session).getInactiveUserTime();
+        short minute = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER).getInactiveUserTime();
         if (minute < 1) {
             minute = 60;
         }

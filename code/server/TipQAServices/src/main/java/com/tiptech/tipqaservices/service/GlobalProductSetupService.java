@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
 import com.tiptech.tipqaservices.dto.GSetupHistDTO;
 import com.tiptech.tipqaservices.dto.GSetupModule;
@@ -118,7 +119,7 @@ public class GlobalProductSetupService {
 
     public GSetupDTO getGSetup(String client) throws Exception {
         GSetupDTO response = new GSetupDTO();
-        GSetup gSetup = gSetupDao.getGSetup();
+        GSetup gSetup = gSetupDao.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         BeanUtils.copyProperties(gSetup, response);
         
         List<GSetupModule> modList = modulesToList(response.getClientEnabledModules());
@@ -182,7 +183,7 @@ public class GlobalProductSetupService {
         Session session = sessionFactory.getCurrentSession();
 
         GSetupDTO response = new GSetupDTO();
-        GSetup gSetup = gSetupDao.getGSetup(session);
+        GSetup gSetup = gSetupDao.getGSetup(session,TipUtils.TIPWEB_IDENTIFIER);
 
         long newRevision = gSetup.getGsetupSn() + 1;
         Date now = utilDAO.getDBCurrentDate(session);

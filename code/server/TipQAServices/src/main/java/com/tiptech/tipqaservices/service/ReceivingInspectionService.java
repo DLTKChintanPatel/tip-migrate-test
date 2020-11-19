@@ -1,4 +1,4 @@
-// LINT_TAG 8ED2DAF1436A1272D251593CCE93E711DF2EFABF63F7B19BD6361F9442DAC653
+// LINT_TAG C80C53E7BC268582E889BB73205F77926C44A2ECE1E42D4A277A4A4FA709D2E9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -123,6 +123,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiTransactListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -184,6 +185,7 @@ import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
+import com.tiptech.tipqaservices.dto.GetRiTransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
@@ -1168,7 +1170,7 @@ public class ReceivingInspectionService {
         RIListResponseDTO response = new RIListResponseDTO();
         String skippable = req.getSkippable();
 
-        GSetup setup = gSetupDAO.getGSetup();
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int)setup.getMaxRecordCount();
         int maxplus = 0;
         if(max > 0) {
@@ -5896,6 +5898,14 @@ public class ReceivingInspectionService {
         return response;
     }
 
+    @Transactional
+    public GetRiTransactListResponseDTO getRiTransactList(GetRiTransactListRequestDTO req) throws Exception {
+        GetRiTransactListResponseDTO response = new GetRiTransactListResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<RiTransact> riTransactList = receivingDAO.getRiTransactList(session, req.getReceiverNum(), req.getBusinessUnit());
+        response.setRiTransactList(riTransactList);
+        return response;
+    }
 
     @Transactional
     public RIIdentificationRecordDTO reverseRiRecord(RIIdentificationRequestDTO req) throws Exception {
@@ -8517,30 +8527,29 @@ public class ReceivingInspectionService {
                                                  Map<String, String> notAutomatedReceivers, GBusinessUnit gBusinessUnit, boolean isFromInterface) throws Throwable {
         List<String> buList = getBusinessUnitList(gBusinessUnit);
         boolean newRiMaster = false;
-        if(riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster == null && !isNullorEmpty(riRecord.getPartGroup())) {
-            if(!isNullorEmpty(riRecord.getPartGroup())) {
-                RiSkipLotTmpl template = riSkipLotTmplDAO.getRiSkipLotTmpl(riRecord.getBusinessUnit(), riRecord.getPartGroup());
-                //Create RI Master record from template if it does not exist
-                if(template != null) {
-                    riMaster = new RiMaster();
-                    riMaster.setAllowSkipLotTmpl("T");  //Allow Automatic Updates From Skip Lot Template
-                    riMaster.setForceFOnNextR("F");
-                    riMaster.setRStatus("A");
-                    riMaster.setPartNumber(riRecord.getPartNumber());
-                    riMaster.setBusinessUnit(riRecord.getBusinessUnit());
-                    riMaster.setPartRevision(!isNull(riRecord.getPartRevision()) ? riRecord.getPartRevision() : "N/A");
-                    riMaster.setPartFamily(!isNull(riRecord.getPartFamily()) ? riRecord.getPartFamily() : "N/A");
-                    riMaster.setManufacturer(!isNull(riRecord.getManufacturer()) ? riRecord.getManufacturer() : "N/A");
-                    riMaster.setSupplier(!isNull(riRecord.getSupplier()) ? riRecord.getSupplier() : "N/A");
-                    riMaster.setSiteCode(!isNull(riRecord.getSiteCode()) ? riRecord.getSiteCode() : "N/A");
-                    riMaster.setUseAsSkipLot("T");  //Record Used In Skip Lot Checking
-                    riMaster.setUseAsFirstRcpt("F");
-                    riMaster.setSkipFrequency(template.getSkipFrequency());
-                    riMaster.setOverrideDays(template.getOverrideDays());
-                    riMaster.setQualLotsReq(template.getQualLotsReq());
-                    riMasterDAO.saveRiMaster(riMaster, isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
-                    newRiMaster = true;
-                }
+        if(riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster == null && !isNullorEmpty(riRecord.getPartGroup())
+                && !isNullorEmpty(riRecord.getPartGroup())) {
+            RiSkipLotTmpl template = riSkipLotTmplDAO.getRiSkipLotTmpl(riRecord.getBusinessUnit(), riRecord.getPartGroup());
+            //Create RI Master record from template if it does not exist
+            if(template != null) {
+                riMaster = new RiMaster();
+                riMaster.setAllowSkipLotTmpl("T");  //Allow Automatic Updates From Skip Lot Template
+                riMaster.setForceFOnNextR("F");
+                riMaster.setRStatus("A");
+                riMaster.setPartNumber(riRecord.getPartNumber());
+                riMaster.setBusinessUnit(riRecord.getBusinessUnit());
+                riMaster.setPartRevision(!isNull(riRecord.getPartRevision()) ? riRecord.getPartRevision() : "N/A");
+                riMaster.setPartFamily(!isNull(riRecord.getPartFamily()) ? riRecord.getPartFamily() : "N/A");
+                riMaster.setManufacturer(!isNull(riRecord.getManufacturer()) ? riRecord.getManufacturer() : "N/A");
+                riMaster.setSupplier(!isNull(riRecord.getSupplier()) ? riRecord.getSupplier() : "N/A");
+                riMaster.setSiteCode(!isNull(riRecord.getSiteCode()) ? riRecord.getSiteCode() : "N/A");
+                riMaster.setUseAsSkipLot("T");  //Record Used In Skip Lot Checking
+                riMaster.setUseAsFirstRcpt("F");
+                riMaster.setSkipFrequency(template.getSkipFrequency());
+                riMaster.setOverrideDays(template.getOverrideDays());
+                riMaster.setQualLotsReq(template.getQualLotsReq());
+                riMasterDAO.saveRiMaster(riMaster, isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
+                newRiMaster = true;
             }
         }
         if (riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster != null && "T".equals(riMaster.getUseAsSkipLot()) && riMaster.getQualLotsReq() != null && riMaster.getQualLotsReq() > -1) {
