@@ -1,4 +1,4 @@
-// LINT_TAG 841E32166F93B2DA859B978DF711F334E05E64672480563E2E61C7BDBC535CA9
+// LINT_TAG 622B18D1E3975E933A7177DFA8B0E87C48FDB4BDC7061070AC9819BD631894EF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -33,9 +33,11 @@ class SecurityGroupFindFormController {
         angular.element('#securityResult').trigger('click');
         this.securityGroupFindFormGridData = [];
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.findForm.securityGroup,
-            "securityDesc":  this.findForm.securityDesc
+            "businessUnit":    this.userData.businessUnit,
+            "securityGroup":   this.findForm.securityGroup,
+            "securityDesc":    this.findForm.securityDesc,
+            "viewonlyLicense": this.findForm.licForViewOnlyAccess
+
         };
 
         this.dataService.findSecurityGroupList(params).then(data =>{
@@ -90,6 +92,11 @@ class SecurityGroupFindFormController {
                 "alignment": 'center',
                 "dataField": 'securityDesc',
                 "caption":   lang.DESCRIPTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'licForViewOnlyAccess',
+                "caption":   lang.LICENSED_FOR_VIEW_ONLY_ACCESS,
             },
         ];
 

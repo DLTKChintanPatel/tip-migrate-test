@@ -78,8 +78,10 @@ rjw: Hide this for now, DPMO needs to be redesigned per Jim
                         ng-focus="vm.helpModalListener(vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS, 'Use_NC_Scales_for_Calculations', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:8')" >
                         {{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}
                     </label>
-                    <tipgrid gridcontainer="vm.gridDaysEarlyLate" gridconfig="vm.gridConfigEarlyLate"
-                        results="vm.domain.settings.srNcScales" gridcanedit='false'></tipgrid>
+                    <fieldset class="scheduler-border" style="padding: 13px !important;">
+                        <tipgrid gridcontainer="vm.gridDaysEarlyLate" gridconfig="vm.gridConfigEarlyLate"
+                            results="vm.domain.settings.srNcScales" gridcanedit='false'></tipgrid>
+                    </fieldset>
                 </div>
                 <div class="col-sm-12">&nbsp;</div>
 

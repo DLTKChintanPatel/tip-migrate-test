@@ -1,4 +1,4 @@
-// LINT_TAG 38DB075E82E54204A78149D7D83688F2BC6473F8344AA96A2C2BAACAED13307E
+// LINT_TAG 543E3C633F0A9ABF5AEC48D775B81563BFCABD4E8F243F85247E5ED8569D08F2
 
 'use strict';
 import $log from 'hlog';
@@ -1316,9 +1316,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
         this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
-        this.timeout(() => {
-            this.loadMemoTextForLetter( this.caLineItem );
-        }, 100);
+        // this.loadMemoTextForLetter( this.caLineItem );
     }
 
     updateMemosTextForLetter () {
