@@ -1,4 +1,4 @@
-// LINT_TAG FCA637694ECEEB1EEB520CF7ED761E9C2900C57CC528065BAB1DC51981F7E2EE
+// LINT_TAG 7DB231BFC5D8360239380A8B9C97FD7872C2C309E6E5FAD2029BA6B0CF4337B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10164,6 +10164,8 @@ class ShopFloorExecutionController extends ComponentController {
                 self.timeout(() => {
                     self.useLowerLevelTransactionMaterial(e.component.getSelectedRowsData()[0]);
                 }, 0);
+            } else if (this.appliedThroughInventoryItemNumber && this.lowerLevelTransactMaterialGridData && this.lowerLevelTransactMaterialGridData.length > 1) {
+                e.component.deselectRows(keys);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
