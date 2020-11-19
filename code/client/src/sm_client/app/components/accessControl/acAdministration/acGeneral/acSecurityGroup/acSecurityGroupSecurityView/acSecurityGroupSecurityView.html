@@ -106,6 +106,14 @@
                             <label>{{vm.vari[0].ALLOW_USER_TO_REPRINT_A_PREVIOUSLY_PRINTED_SERIAL_NUMBER_LABEL}}</label>
                         </div>
                     </div>
+                    <!-- <div class="row" ng-if="vm.userData.licenseInfo.viewonlyseats > 0" > -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.viewOnlySecurityGroup" ng-focus="vm.helpModalListener(vm.vari[0].LICENSED_FOR_VIEW_ONLY_ACCESS,'Licensed_For_View_Only_Access', 'd7d445ee48e5ba22dfd61263ec3d9a717eac2508797f00279d6393124a019c84:13')"/>
+                            <label>{{vm.vari[0].LICENSED_FOR_VIEW_ONLY_ACCESS}}</label>
+                        </div>
+                    </div>
+                 
                     <div class="row" ng-if="vm.userData.businessUnitObj.activateArchiveData == 'T'" >
                         <div class="col-md-12">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowViewArchive" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_VIEWING_OF_ARCHIVE_DATA,'ALLOW_VIEWING_OF_ARCHIVE_DATA', 'd7d445ee48e5ba22dfd61263ec3d9a717eac2508797f00279d6393124a019c84:13')"/>
