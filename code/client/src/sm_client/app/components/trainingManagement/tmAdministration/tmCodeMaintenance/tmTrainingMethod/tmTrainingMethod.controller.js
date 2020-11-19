@@ -1,4 +1,4 @@
-// LINT_TAG 1DEC227AD97D1A684CBAB6AFE9675B572F27FF736C49E9068AF75D4C2F79A792
+// LINT_TAG B7B9210C07CD4019E7C85AF75652814324A113B905A836699E7107A214F8CF92
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -49,6 +49,8 @@ class TmTrainingMethodController extends TrainingManagementController {
     }
 
     saveData(record) {
+        record = angular.copy(record);
+        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":                this.domain.newRecord,
             "trainingMethodRecord": record,
@@ -109,9 +111,11 @@ class TmTrainingMethodController extends TrainingManagementController {
     }
 
     deleteSegment() {
+        let record = angular.copy(this.domain.currentSelectedRecord);
+        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":                false,
-            "trainingMethodRecord": this.domain.currentSelectedRecord,
+            "trainingMethodRecord": record,
             "businessUnit":         this.userData.businessUnit
         };
         params.trainingMethodRecord.RStatus = "I";
@@ -152,9 +156,11 @@ class TmTrainingMethodController extends TrainingManagementController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let record = angular.copy(this.domain.currentSelectedRecord);
+                    record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
                     let params = {
                         "isNew":                false,
-                        "trainingMethodRecord": this.domain.currentSelectedRecord,
+                        "trainingMethodRecord": record,
                         "businessUnit":         this.userData.businessUnit
                     };
                     params.trainingMethodRecord.RStatus = "A";

@@ -373,9 +373,10 @@ class LinkedNcCreationPromptController {
                 "ncToolNum":            this.parentRecord[this.propertyMap.ncToolNum] ? this.parentRecord[this.propertyMap.ncToolNum] : '',
                 "gtCommRefNum":         this.parentRecord[this.propertyMap.gtCommRefNum] ? this.parentRecord[this.propertyMap.gtCommRefNum] : '',
             },
-                    "serialMaster": this.isSerialized || this.lotControlled  ? this.generateSerialList() : [],
-                    "customElementsData": this.customElementsData,
-                    "hasFlowOverData": true
+            "serialMaster":             this.isSerialized || this.lotControlled  ? this.generateSerialList() : [],
+            "customElementsData":       this.customElementsData,
+            "fromModuleName":           this.moduleName,
+            "hasFlowOverData":          true
         };
 
         if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
