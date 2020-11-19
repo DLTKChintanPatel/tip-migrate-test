@@ -60,7 +60,7 @@ public class LicenseService {
         boolean isLogout = licenseRequestDTO.getIsLogout();
 
         Boolean isVersionAbove77 = Boolean.FALSE;
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense1(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;
 

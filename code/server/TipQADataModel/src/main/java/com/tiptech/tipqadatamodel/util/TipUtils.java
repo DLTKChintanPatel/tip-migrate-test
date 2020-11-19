@@ -26,7 +26,7 @@ public final class TipUtils {
 
     public final static String DECLIC_PRIVATE_KEY = "TipTechWeb2020";
 
-    public final static String TIPWEB_IDENTIFIER = "WEB";
+    public final static String TIPWEB_IDENTIFIER = "TIP";
     
     public static void loadDependentLibs(String absoluteContextPath) {
         boolean isOSUnixBased = true;
