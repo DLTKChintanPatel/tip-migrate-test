@@ -10057,3 +10057,4 @@ SLD_WD_CUSTOMER_REPORTABLE=WD - Customer Reportable
 DFLT_STOCK_ROOM_ASSET_TYPE_STORAGE_LOC_FILTER = Default Stock Room Asset Type Storage Location Filter
 PLS_ENTER_A_VALID_ASSET_TYPE_STOCK_ROOM_COMBINATION = Please enter a valid Asset Type Stockroom combination
 PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING = Please enter a valid Inventory Item Number before continuing
+SCHEDULED_ASSETS_ONLY = Scheduled Assets Only
