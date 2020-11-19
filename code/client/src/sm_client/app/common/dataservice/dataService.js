@@ -1,5 +1,5 @@
 
-// LINT_TAG 94BA4E64B6D0B4791C27785D6CC97524E270A1FE10D0D57091BF1AF068D91CBA
+// LINT_TAG 7E6EBADC992583D3466C646ECFE706ED50187C4C166DCC7B1BC728D75EE073B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8043,6 +8043,10 @@ class DataService {
         return this.doPut('ri/getRiTransactHistList', params);
     }
 
+    getRiTransactList(params) {
+        return this.doPut('ri/getRiTransactList', params);
+    }
+
     getSampleMethodToSampleSizeList(params) {
         return this.doPut('cm/getSampleMethodToSampleSizeList', params);
     }
@@ -9480,6 +9484,10 @@ class DataService {
 
     getIpSkipLotAuditTrail(params) {
         return this.doPut('ip/getIpSkipLotAuditTrail', params);
+    }
+
+    modifyBlankIpCriteria(params) {
+        return this.doPut('ip/modifyBlankIpCrit', params);
     }
 
     static factory($q, $http, restService) {

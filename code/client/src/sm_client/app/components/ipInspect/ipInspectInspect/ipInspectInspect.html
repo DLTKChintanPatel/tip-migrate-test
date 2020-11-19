@@ -200,13 +200,13 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" ng-change="vm.changedMemotext()" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller"
+                            <textarea id="instructionsMemo" ng-change="vm.changedBlankInstText()" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller"
                             rows="5"  ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:8')" ></textarea>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <attachmentbar  settings="vm.instructionEditAttachSettings"
+                            <attachmentbar  settings="vm.instructionEditAttachSettings" save-parent="vm.saveEditInstructionsAttachments(attachmentGrp)"
                             ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:9')" ></attachmentbar>
                         </div>
                     </div>
@@ -214,7 +214,9 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" >{{vm.vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria && !vm.insertCriteriaObj.blankDescription" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" >{{vm.vari[0].DONE }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" 
+                    ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria 
+                    && !vm.insertCriteriaObj.blankDescription && !vm.updateBlankCriteria" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" >{{vm.vari[0].DONE }}</div></button>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 21425DB81EA0BC00C24A48F9B5A4FCF63DA36DB1CE5EBD161651C58E33533906
+// LINT_TAG 4301FDF0078C5829E67127BD8BCCB31BD4418654AE84294C84D2D82E58B859E9
 'use strict';
 import $log from 'hlog';
 import TmTrainingTypeController from '../tmTrainingType.controller';
@@ -58,41 +58,36 @@ class TmTrainingTypeListController extends TmTrainingTypeController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
-            let dataGrid = e.component;
-            var keys = dataGrid.getSelectedRowKeys();
+            $log.info('onContentReady', e);
+            superOnContentReady(e, true);
+            var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
-                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
-                    dataGrid.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    dataGrid.selectRows(self.domain.currentSelectedRecord);
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                }
-            }
-            let filter = dataGrid.getCombinedFilter();
-            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let filter = e.component.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-            if (self.mapSource) {
+                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
+                    e.component.selectRowsByIndexes( 0 );
+                    self.domain.currentRecordIndex = 0;
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                }
+
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.originalGridData = self.mapSource.store()._array.slice();
+
+                self.domain.currentGridResults = self.mapSource.store()._array.slice();
+
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
-                            self.domain.deselectAll = true;
-                            dataGrid.deselectAll();
-                            self.domain.originalGridData = items;
-
-                            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                            if (self.domain.currentRecordIndex < 0) {
-                                self.domain.currentRecordIndex = 0;
-                            }
-                            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentGridResults = items;
+                            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                             self.updateGridRow();
-                            self.domain.deselectAll = false;
                         });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.updateGridRow();
                 }
             }
         };
@@ -101,8 +96,8 @@ class TmTrainingTypeListController extends TmTrainingTypeController {
             $log.info( 'onSelectionChanged', e );
             if (!this.domain.deselectAll) {
                 superOnRowScroll(e);
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-                self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+                self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
             }
             this.domain.deselectAll = false;
         };
@@ -111,7 +106,7 @@ class TmTrainingTypeListController extends TmTrainingTypeController {
             if (gridDoubleClick(e)) {
                 self.navToFormViewTab();
             } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
             }
         };

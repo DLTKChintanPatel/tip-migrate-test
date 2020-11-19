@@ -1,4 +1,4 @@
-// LINT_TAG 23B42F0FBD75297B669849C9940B3ECDC15DC22989E2CB85604A98D89D9D31AE
+// LINT_TAG B62B784AF7AA2799B3A0A06DA7BE251BC3AC96D94539B056889614A46E9531F6
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -697,18 +697,44 @@ class InventoryMasterController extends ComponentController {
 
     // Copy Record Code
     copyRecordBtnClicked() {
-        let warningMessage = this.vari[0].COPY_CURRENT_RECORD_WARNING;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.startCopyRecord();
-                }
-            });
+        angular.element('#copyRecordModal').modal('show');
     }
 
     startCopyRecord() {
-        this.domain.copyRecordWIP = true;
-        this.createIm();
+        let numberOfCopiesValidation = this.validateNumberOfCopies();
+        if (numberOfCopiesValidation.validation) {
+            angular.element('#copyRecordModal').modal('hide');
+            this.domain.copyRecordWIP = true;
+            this.createIm();
+        } else {
+            angular.element('#copyRecordModal').modal('hide');
+            this.messageDialogBoxService.show(numberOfCopiesValidation.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                angular.element('#copyRecordModal').modal('show');
+            });
+        }
+    }
+
+    validateNumberOfCopies() {
+        let minNumber = 1, maxNumber = 999;
+        let validateResult = {
+            "validation":     true,
+            "warningMessage": ""
+        };
+
+        if (Number.isInteger(this.domain.numberOfCopies)) {
+            if (!(minNumber <= this.domain.numberOfCopies && this.domain.numberOfCopies <= maxNumber)) {
+                validateResult.validation = false;
+                validateResult.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', minNumber.toString()).replace('%2%', maxNumber.toString());
+            }
+        } else {
+            validateResult.validation = false;
+            validateResult.warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+        }
+        return validateResult;
+    }
+
+    closeCopyModal() {
+        this.domain.numberOfCopies = 1;
     }
 
     updateQRImage(record) {

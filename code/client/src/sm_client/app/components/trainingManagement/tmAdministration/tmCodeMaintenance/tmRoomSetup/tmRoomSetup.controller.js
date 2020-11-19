@@ -1,4 +1,4 @@
-// LINT_TAG 2DF1A3BE63F89A7D20BBF7B189D20828510C2B532ECECA3C0B62E8BA2CB6CCF6
+// LINT_TAG C064EA985FAD9023841B3E166DB60F527B97000E5C0E851CA130FED591DF4144
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -49,6 +49,8 @@ class TmRoomSetupController extends TrainingManagementController {
     }
 
     saveData(record) {
+        record = angular.copy(record);
+        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":           this.domain.newRecord,
             "roomSetupRecord": record,
@@ -109,9 +111,11 @@ class TmRoomSetupController extends TrainingManagementController {
     }
 
     deleteSegment() {
+        let record = angular.copy(this.domain.currentSelectedRecord);
+        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":           false,
-            "roomSetupRecord": this.domain.currentSelectedRecord,
+            "roomSetupRecord": record,
             "businessUnit":    this.userData.businessUnit
         };
         params.roomSetupRecord.RStatus = "I";
@@ -152,9 +156,11 @@ class TmRoomSetupController extends TrainingManagementController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let record = angular.copy(this.domain.currentSelectedRecord);
+                    record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
                     let params = {
                         "isNew":           false,
-                        "roomSetupRecord": this.domain.currentSelectedRecord,
+                        "roomSetupRecord": record,
                         "businessUnit":    this.userData.businessUnit
                     };
                     params.roomSetupRecord.RStatus = "A";

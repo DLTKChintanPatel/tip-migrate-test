@@ -1,4 +1,4 @@
-// LINT_TAG A9D5F09DB722D448542F458F32EDCF5C90A81BB8A6B984DF835045539F657A33
+// LINT_TAG C5F70F2312903EA64BC3F99127F175D8DE95284CCCD26033BCFDE26D8F6F590E
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2215,12 +2215,12 @@ class AuditResultController extends AuditProcessController {
     loadCustomElementsforCA () {
         let deferred = this.$q.defer();
         let params = {
-            "moduleFk": this.domain.getAmType().amTypeKey,
-            "moduleRev": this.domain.getAmType().typeRev,
-            "moduleSn":  this.domain.amRecord.amsn,
+            "moduleFk":     this.domain.getAmType().amTypeKey,
+            "moduleRev":    this.domain.getAmType().typeRev,
+            "moduleSn":     this.domain.amRecord.amsn,
             "businessUnit": this.userData.businessUnit,
-            "moduleName": "AM",
-            "screenName": "auditIdentification"
+            "moduleName":   "AM",
+            "screenName":   "auditIdentification"
         };
         // this.customDataCaptureView = [];
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -2369,7 +2369,7 @@ class AuditResultController extends AuditProcessController {
                             angular.element('#warningMess').modal('show');
                         } else {
                             let stateParams = {
-                                "caParams": data,
+                                "caParams":               data,
                                 "amIdentificationParams": this.params
                             };
                             this.$state.go('app.correctiveaction.caidentification', stateParams);
