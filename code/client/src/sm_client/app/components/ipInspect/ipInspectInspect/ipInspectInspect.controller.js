@@ -1,4 +1,4 @@
-// LINT_TAG FBB314ABAAF910B8488CD0591C23EAE6296BA7C7F368B5FAE11B69FE63321983
+// LINT_TAG 277997EDCB575C235C4F1DF2C912F362671DB29A3DD4ED310C4FD62D9144129C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1220,6 +1220,9 @@ class IpInspectInspectController extends IpInspectController {
 
     openInsertCriteria () {
         this.insertCriteriaObj = [];
+        this.updateBlankCriteria = false;
+        this.insertCriteriaObj.isBlankInstRevised = false;
+        this.insertCriteriaObj.blankInstAttachRevised = false;
         angular.element( "#ipInsertCriteria" ).modal( "show" );
     }
 
@@ -1230,6 +1233,17 @@ class IpInspectInspectController extends IpInspectController {
         } else {
             this.insertCriteriaObj.insertBlank = true;
         }
+    }
+
+    changedBlankInstText() {
+        this.updateBlankCriteria = true;
+        this.insertCriteriaObj.isBlankInstRevised = true;
+    }
+
+    saveEditInstructionsAttachments(attachmentGrp) {
+        this.updateBlankCriteria = true;
+        this.insertCriteriaObj.blankInstAttachRevised = true;
+        this.insertCriteriaObj.attachmentGrp = attachmentGrp;
     }
 
     insertCriteriaDone () {
@@ -1286,9 +1300,36 @@ class IpInspectInspectController extends IpInspectController {
 
             };
             this.saveRow( blankCriteria );
-        } else if ( this.insertCriteriaObj.blankDescription != null ) {
-            this.selectedCriteria.critDesc = this.insertCriteriaObj.blankDescription;
+        } else {
+            this.modifyBlankIpCriteria();
         }
+    }
+
+    modifyBlankIpCriteria() {
+        let params = {
+            "inspectionSaveCritDTO": this.selectedCriteria,
+            "businessUnit":          this.userData.businessUnit
+        };
+        if (this.insertCriteriaObj.blankDescription) {
+            params.blankCritDesc = this.insertCriteriaObj.blankDescription;
+        }
+        if (this.insertCriteriaObj.isBlankInstRevised) {
+            params.blankInstText = this.instructionsEditMemo;
+            params.blankInstChanged = true;
+        }
+        if (this.insertCriteriaObj.blankInstAttachRevised) {
+            params.instAttachmentGrp = this.insertCriteriaObj.attachmentGrp;
+        }
+        this.ipInspectService.modifyBlankIpCriteria(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.inspectionCriteria) {
+                this.ipInspectInspectionGridData[this.selectedRowIndex] = data.inspectionCriteria;
+                this.inspectionData.specificCriteriaDTOList[this.selectedRowIndex] = data.inspectionCriteria;
+                this.selectedCriteria = this.ipInspectInspectionGridData[this.selectedRowIndex];
+                this.loadInspectionData();
+            }
+        });
     }
 
     editCriteria ( description ) {
@@ -1297,6 +1338,7 @@ class IpInspectInspectController extends IpInspectController {
             this.insertCriteriaObj.editBlank = true;
         } else {
             this.insertCriteriaObj.editInstructions = true;
+            this.instructionsEditMemo = this.selectedCriteria.instructions;
         }
     }
 
@@ -1415,7 +1457,7 @@ class IpInspectInspectController extends IpInspectController {
             "memoRequestDTO":  {
                 "moduleType":   "IP",
                 "rStatus":      "A",
-                "mtsn":         this.selectedCriteria.instructionsMTSN,
+                "mtsn":         this.selectedCriteria.critType == 'X' ? this.selectedCriteria.blankInstructionsMTSN : this.selectedCriteria.instructionsMTSN,
                 "businessUnit": this.userData.businessUnit
             }
         };

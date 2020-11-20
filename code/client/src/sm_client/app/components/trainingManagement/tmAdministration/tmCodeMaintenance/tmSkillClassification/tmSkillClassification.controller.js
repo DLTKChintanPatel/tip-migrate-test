@@ -1,4 +1,4 @@
-// LINT_TAG F7156A227541BF736ECA29748DA1D7C2007D1361A289A6EE76679CC12EF9D606
+// LINT_TAG EACAC7952AED81F0D9D26E3B664F9CDA740556FAD05CA4E006CEBA0330497632
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -49,6 +49,8 @@ class TmSkillClassificationController extends TrainingManagementController {
     }
 
     saveData(record) {
+        record = angular.copy(record);
+        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":                     this.domain.newRecord,
             "skillClassificationRecord": record,
@@ -109,9 +111,11 @@ class TmSkillClassificationController extends TrainingManagementController {
     }
 
     deleteSegment() {
+        let record = angular.copy(this.domain.currentSelectedRecord);
+        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":                     false,
-            "skillClassificationRecord": this.domain.currentSelectedRecord,
+            "skillClassificationRecord": record,
             "businessUnit":              this.userData.businessUnit
         };
         params.skillClassificationRecord.RStatus = "I";
@@ -152,9 +156,11 @@ class TmSkillClassificationController extends TrainingManagementController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let record = angular.copy(this.domain.currentSelectedRecord);
+                    record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
                     let params = {
                         "isNew":                     false,
-                        "skillClassificationRecord": this.domain.currentSelectedRecord,
+                        "skillClassificationRecord": record,
                         "businessUnit":              this.userData.businessUnit
                     };
                     params.skillClassificationRecord.RStatus = "A";

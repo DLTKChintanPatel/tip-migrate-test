@@ -1,4 +1,4 @@
-// LINT_TAG 5211D949CF5D06FFED0F1CD6441A34AC9F1E54B170CAAE327275842ADEDB178
+// LINT_TAG ADD253FC7491D7E66DE223F54E858EDC905ED22956AEB39288385D9D1663B7E1
 'use strict';
 import $log from 'hlog';
 
@@ -611,6 +611,10 @@ class ipInspectInspectService {
 
     saveIpNumCustomDataCalcHist(params) {
         return this.dataService.saveIpNumCustomDataCalcHist(params).then(result => result.data);
+    }
+
+    modifyBlankIpCriteria(params) {
+        return this.dataService.modifyBlankIpCriteria(params).then(result => result.data);
     }
 
     static factory ( dataService, $q ) {

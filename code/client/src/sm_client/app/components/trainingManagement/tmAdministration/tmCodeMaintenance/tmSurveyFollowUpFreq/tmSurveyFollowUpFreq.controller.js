@@ -1,4 +1,4 @@
-// LINT_TAG D9A639969673D357172ABF744D7BC8D1B4AB647DAF5B9E4FBA3B1720695300F8
+// LINT_TAG C504F85896233246C13E3E63651EC401125E817B27A73D42E64D8382410A5856
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -49,6 +49,8 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
     }
 
     saveData(record) {
+        record = angular.copy(record);
+        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":                this.domain.newRecord,
             "surveyFollowUpRecord": record,
@@ -109,9 +111,11 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
     }
 
     deleteSegment() {
+        let record = angular.copy(this.domain.currentSelectedRecord);
+        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":                false,
-            "surveyFollowUpRecord": this.domain.currentSelectedRecord,
+            "surveyFollowUpRecord": record,
             "businessUnit":         this.userData.businessUnit
         };
         params.surveyFollowUpRecord.RStatus = "I";
@@ -152,9 +156,11 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let record = angular.copy(this.domain.currentSelectedRecord);
+                    record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
                     let params = {
                         "isNew":                false,
-                        "surveyFollowUpRecord": this.domain.currentSelectedRecord,
+                        "surveyFollowUpRecord": record,
                         "businessUnit":         this.userData.businessUnit
                     };
                     params.surveyFollowUpRecord.RStatus = "A";

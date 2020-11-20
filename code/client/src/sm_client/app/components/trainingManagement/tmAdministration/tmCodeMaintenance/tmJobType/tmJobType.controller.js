@@ -1,4 +1,4 @@
-// LINT_TAG C21F75912368DD5EB82AA214B912040E67E8CF9DD61EF1377038858EC2316B8E
+// LINT_TAG 63C05D64A7316185C0C0DB61E7FE2C11C8302C5EFB67745FEED390BCE097FB45
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -49,6 +49,8 @@ class TmJobTypeController extends TrainingManagementController {
     }
 
     saveData(record) {
+        record = angular.copy(record);
+        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":         this.domain.newRecord,
             "jobTypeRecord": record,
@@ -109,9 +111,11 @@ class TmJobTypeController extends TrainingManagementController {
     }
 
     deleteSegment() {
+        let record = angular.copy(this.domain.currentSelectedRecord);
+        record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
         let params = {
             "isNew":         false,
-            "jobTypeRecord": this.domain.currentSelectedRecord,
+            "jobTypeRecord": record,
             "businessUnit":  this.userData.businessUnit
         };
         params.jobTypeRecord.RStatus = "I";
@@ -152,9 +156,11 @@ class TmJobTypeController extends TrainingManagementController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let record = angular.copy(this.domain.currentSelectedRecord);
+                    record.dateRevised = this.dateToFrmtDateDetailed(record.dateRevised);
                     let params = {
                         "isNew":         false,
-                        "jobTypeRecord": this.domain.currentSelectedRecord,
+                        "jobTypeRecord": record,
                         "businessUnit":  this.userData.businessUnit
                     };
                     params.jobTypeRecord.RStatus = "A";

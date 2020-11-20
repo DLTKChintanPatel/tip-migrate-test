@@ -787,6 +787,9 @@ class TraceableResultController extends RIResultController {
             angular.element('#riTraceabilityModal').modal('hide');
             this.valueChanged();
             this.loadGridData();
+            if (this.scope && this.scope.vm && this.scope.vm.parentScope) {
+                this.scope.vm.parentScope.saveChanges();
+            }
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riTraceabilityModal').modal('hide');
