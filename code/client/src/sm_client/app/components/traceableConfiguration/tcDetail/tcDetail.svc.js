@@ -1,4 +1,4 @@
-// LINT_TAG 2494200A93090BA57BD48D6E3FBED2EFF0B3A4F21D11B68FB37EEBCC1FE735C0
+// LINT_TAG 493D89865CBE48F850FB2F08C56B5559F3EEE777FFAD0A73AF76B6557C20167C
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1768,7 +1768,8 @@ class tcDetailService {
             'stepOrderSub',
             'issuedQuantity',
             'cureStepOrder',
-            'cureSubStepOrder'
+            'cureSubStepOrder',
+            'llSupplyType'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;
