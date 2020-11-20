@@ -1164,7 +1164,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <input type="date" class="form-control input-sm" ng-model="vm.shelfLifeUpdateModalData.manufactureDate"/>
+                        <input type="date" class="form-control input-sm" ng-model="vm.shelfLifeUpdateModalData.manufactureDate" ng-change="vm.calculateShelfLifeExpirationDate()"/>
                     </div>
                     <div class="col-md-6">
                         <input type="date" class="form-control input-sm required-field" ng-model="vm.shelfLifeUpdateModalData.shelfLifeExpirationDate"/>

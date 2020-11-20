@@ -1,4 +1,4 @@
-// LINT_TAG 9777E1D4E0A3226E4F247707EB631DC0C5C7D74D691F9BF0EB3E79B00B2878AC
+// LINT_TAG 18F6A5986611F4D1F137DFE67355A3547606D7E4E40835141B3CC578EA4CE215
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4606,9 +4606,7 @@ class TcDetailController extends TraceableConfigurationController {
             } else {
                 this.shelfLifeUpdateModalData = data;
                 this.shelfLifeUpdateModalData.manufactureDate = new Date();
-                this.shelfLifeUpdateModalData.shelfLifeExpirationDate = this.shelfLifeUpdateModalData.manufactureDate;
-                this.shelfLifeUpdateModalData.shelfLifeExpirationDate.setDate(this.shelfLifeUpdateModalData.manufactureDate.getDate()
-                                                        + this.shelfLifeUpdateModalData.shelfLife);
+                this.calculateShelfLifeExpirationDate();
                 angular.element('#shelfLifeUpdateModal').modal('show');
             }
         });
@@ -4648,6 +4646,12 @@ class TcDetailController extends TraceableConfigurationController {
             angular.element('#shelfLifeUpdateModal').modal('hide');
             this.triggerDeviceApprovalAfterTcComplete();
         });
+    }
+
+    calculateShelfLifeExpirationDate() {
+        this.shelfLifeUpdateModalData.shelfLifeExpirationDate = angular.copy(this.shelfLifeUpdateModalData.manufactureDate);
+        this.shelfLifeUpdateModalData.shelfLifeExpirationDate.setDate(this.shelfLifeUpdateModalData.manufactureDate.getDate()
+                                                + this.shelfLifeUpdateModalData.shelfLife);
     }
 }
 
