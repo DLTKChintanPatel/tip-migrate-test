@@ -1,4 +1,4 @@
-// LINT_TAG 6D803D42AAD37C5D462118B3AC155758EC8092485563AAAB3AC9837CD3CB1F65
+// LINT_TAG 83ED16328C55AA27A0AD383E4E783E303845720010A2CDA5C068B92A7CD6E9AB
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -55,29 +55,31 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
     }
 
     validateIpTypeExist() {
-        if (this.domain.selectedListRow.typeCode == null || this.domain.selectedListRow.typeCode.trim() == "") {
-            this.scope.$broadcast('PREVENT_ADDING_EMPTY_INSPECTION_TYPE');
-        } else {
-            if (this.domain.allowIpTypeValidation && this.domain.selectedListRow.ipTypePk == 0) {
-                let params = {
-                    "businessUnit": this.userData.businessUnit,
-                    "typeCode":     this.domain.selectedListRow.typeCode
-                };
-                this.ipTypeParamsActivationService.validateIpTypeExist(params).then(data =>{
-                    if (data.message) {
-                        if (data.message == "ACTIVE_IP_TYPE_EXISTS") {
-                            this.warningMessage = this.vari[0].ACTIVE_IP_TYPE_EXISTS;
-                            angular.element("#ipTypeParamsActivationWarningModal").modal("show");
-                            this.domain.allowIpTypeValidation = false;
-                        } else if (data.message == "INACTIVE_IP_TYPE_EXISTS") {
-                            this.warningYesNoMessage =  this.vari[0].INACTIVE_IP_TYPE_EXISTS;
-                            angular.element("#ipTypeParamsActivationYesNoWarningModal").modal("show");
-                            this.inactiveIpType = data.ipTypeRecord;
-                            this.actiSoftWarningMessageClickYes = this.setInActiveRecord;
+        if (!this.domain.savingRecord) {
+            if (this.domain.selectedListRow.typeCode == null || this.domain.selectedListRow.typeCode.trim() == "") {
+                this.scope.$broadcast('PREVENT_ADDING_EMPTY_INSPECTION_TYPE');
+            } else {
+                if (this.domain.allowIpTypeValidation && this.domain.selectedListRow.ipTypePk == 0) {
+                    let params = {
+                        "businessUnit": this.userData.businessUnit,
+                        "typeCode":     this.domain.selectedListRow.typeCode
+                    };
+                    this.ipTypeParamsActivationService.validateIpTypeExist(params).then(data =>{
+                        if (data.message) {
+                            if (data.message == "ACTIVE_IP_TYPE_EXISTS") {
+                                this.warningMessage = this.vari[0].ACTIVE_IP_TYPE_EXISTS;
+                                angular.element("#ipTypeParamsActivationWarningModal").modal("show");
+                                this.domain.allowIpTypeValidation = false;
+                            } else if (data.message == "INACTIVE_IP_TYPE_EXISTS") {
+                                this.warningYesNoMessage =  this.vari[0].INACTIVE_IP_TYPE_EXISTS;
+                                angular.element("#ipTypeParamsActivationYesNoWarningModal").modal("show");
+                                this.inactiveIpType = data.ipTypeRecord;
+                                this.actiSoftWarningMessageClickYes = this.setInActiveRecord;
                             // this.domain.allowIpTypeValidation = false;
+                            }
                         }
-                    }
-                });
+                    });
+                }
             }
         }
     }
