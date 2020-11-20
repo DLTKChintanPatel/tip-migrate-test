@@ -1,4 +1,4 @@
-// LINT_TAG 52EE66D4571859F0996C4F32CB00C10BDACD1317F1F19AFC429E145C11AA5D1
+// LINT_TAG D8DB6CC04088D2122FD291BDC2CA71B33EEDB61CC07DB19696181A87381515A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -177,6 +177,7 @@ class IpTypeParamsController extends ComponentController {
                 });
         } else {
             this.saveDataToDb(false);
+            this.domain.savingRecord = true;
         }
     }
 
@@ -196,6 +197,7 @@ class IpTypeParamsController extends ComponentController {
         };
         this.dataService.saveIpdateDeleteIpType( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
+            this.domain.savingRecord = false;
             if ( data.data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
                     .then(() => {
