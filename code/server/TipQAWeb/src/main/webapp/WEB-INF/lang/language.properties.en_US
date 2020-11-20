@@ -10056,7 +10056,8 @@ SLD_WD_CUSTOMER_REPORTABLE=WD - Customer Reportable
 DFLT_STOCK_ROOM_ASSET_TYPE_STORAGE_LOC_FILTER = Default Stock Room Asset Type Storage Location Filter
 PLS_ENTER_A_VALID_ASSET_TYPE_STOCK_ROOM_COMBINATION = Please enter a valid Asset Type Stockroom combination
 PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING = Please enter a valid Inventory Item Number before continuing
-SCHEDULED_ASSETS_ONLY = Scheduled Assets OnlyCUSTOMER_REPORTABLE_ONLY = Customer Reportable Only
 COPY_CURRENT_RECORD_MULTIPLE_COPY_WARNING = Do you wish to copy the current record as one or more new records?
 NUMBER_OF_RECORDS_TO_CREATE = Number of Records to Create
 FIELD_EXCEEDS_CHARACTER_LIMIT = The %1% field exceeds character limit %2%.
+SCHEDULED_ASSETS_ONLY = Scheduled Assets Only
+CUSTOMER_REPORTABLE_ONLY = Customer Reportable Only
