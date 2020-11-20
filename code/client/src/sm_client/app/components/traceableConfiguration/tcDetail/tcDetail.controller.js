@@ -1,4 +1,4 @@
-// LINT_TAG 18F6A5986611F4D1F137DFE67355A3547606D7E4E40835141B3CC578EA4CE215
+// LINT_TAG 530D13D9C2E558AECA65529D5A3359038A66A75B086B29B36CEA1CCDC806029F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3282,7 +3282,7 @@ class TcDetailController extends TraceableConfigurationController {
                 || (this.itemMasterRec.traceByWorkOrder == 'T' && !this.modifyTcRecord.workOrder) || (this.itemMasterRec.traceByReceiverNumber == 'T' && !this.modifyTcRecord.ulReceiverNumber)))) { // DDD 3/2/2019 : Added this.domain.showTraceCodes param-check in the validation otherwise it will fail validation even when fields are hidden
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_TRACEABLE_ELEMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
-        } else if (this.itemMasterRec.traceByInventoryItemNumber && !this.modifyTcRecord.inventoryItemNumber) {
+        } else if (this.itemMasterRec.traceByInventoryItemNumber == 'T' && !this.modifyTcRecord.inventoryItemNumber) {
             this.warningMessage2 = this.vari[0].PLEASE_ENTER_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING;
             angular.element("#warningMessageTcDetail2").modal("show");
             return false;
@@ -3662,7 +3662,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.warningMessage2 = this.vari[0].PLEASE_ENTER_TRACEABLE_ELEMENT_BEFORE_CONTINUING;
             angular.element("#warningMessageTcDetail2").modal("show");
             return false;
-        } else if (this.itemMasterRec.traceByInventoryItemNumber && !this.newTcRecord.inventoryItemNumber) {
+        } else if (this.itemMasterRec.traceByInventoryItemNumber == 'T' && !this.newTcRecord.inventoryItemNumber) {
             this.warningMessage2 = this.vari[0].PLEASE_ENTER_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING;
             angular.element("#warningMessageTcDetail2").modal("show");
             return false;
