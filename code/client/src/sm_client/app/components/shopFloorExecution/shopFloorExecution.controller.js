@@ -1,4 +1,4 @@
-// LINT_TAG ED37218C7BC1B7798F6B70E7D6D5C2EAE4CC961D5EB0EB164D7D44633AC13A
+// LINT_TAG 147287DC70B3CB2324182661E6DF76772658FC6632B0FC5C40394ECC3D9B7A3A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10814,8 +10814,8 @@ class ShopFloorExecutionController extends ComponentController {
         let rows = this.getBlankLowerRecords();
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             for (let row of rows) {
-                let issuedQuantity = row.issuedQuantity ? row.issuedQuantity : 0;
-                if (this.transactMaterialPartQuantity > issuedQuantity) {
+                let rowIssuedQuantity = row.issuedQuantity ? row.issuedQuantity : 0;
+                if (this.transactMaterialPartQuantity > rowIssuedQuantity) {
                     let message = this.vari[0].CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED;
                     this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
