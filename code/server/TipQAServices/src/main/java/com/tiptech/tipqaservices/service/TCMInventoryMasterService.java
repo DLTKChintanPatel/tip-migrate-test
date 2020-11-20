@@ -1,4 +1,4 @@
-// LINT_TAG A28EE1A157D44BE06E5574CFFF8DA18BEE1D2B0EA6596F1CBFC1C01E581F2D79
+// LINT_TAG 8B60CF6AF2B65D3F42BFD3B16755FAF02159B6E899F4735118F13309A8CA6110
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
+import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoResponseDTO;
@@ -118,6 +119,7 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -242,6 +244,9 @@ public class TCMInventoryMasterService {
     @Autowired
     private ProjectDAO projectDAO;
 
+    @Autowired
+    private UtilService utilService;
+
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -260,16 +265,112 @@ public class TCMInventoryMasterService {
         response.setInventoryList(tList);
         return response;
     }
+
+    public TcmInventory createAndGetInventoryItemFromWorkOrder(String workOrder, String partNumber, String lotCode, String businessUnit, Date currentDate) throws Throwable {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+        TcmInventory inventory = new TcmInventory();
+        populateInventoryItemFieldsForWorkOrder(inventory, workOrder, partNumber, lotCode, businessUnit, currentDate, businessUnitList);
+        TCMInventorySaveOrUpdateRequestDTO inventoryCreateReq = getInventoryCreateRequestDtoForWorkOrder(inventory, businessUnit);
+        TCMInventorySaveOrUpdateResponseDTO response = saveOrUpdateInventoryFromWorkOrder(inventoryCreateReq);
+        return response == null ? null: response.getInventory();
+    }
+
+    private void populateInventoryItemFieldsForWorkOrder(TcmInventory inventory, String workOrder, String partNumber, String lotCode,
+                                                         String businessUnit, Date currentDate,
+                                                         List<String> businessUnitList) {
+        setDefaultValuesForNewInventory(inventory, businessUnit, currentDate, businessUnitList);
+        populatePartRelatedFieldsForInventory(inventory, partNumber, businessUnitList);
+        inventory.setWorkOrder(workOrder);
+        if(StringHelper.isNullorEmpty(lotCode)) {
+            lotCode = workOrder;
+        }
+        inventory.setLotCode(lotCode);
+        inventory.setContainer(String.valueOf(tcmInventoryDAO.getNextContainerVal(lotCode, businessUnit) + 1));
+        inventory.setInventoryItemNumber(inventory.getLotCode() + "/" + inventory.getContainer());
+    }
+
+    private TCMInventorySaveOrUpdateRequestDTO getInventoryCreateRequestDtoForWorkOrder(TcmInventory inventory, String businessUnit) {
+        TCMInventorySaveOrUpdateRequestDTO inventoryCreateReq = new TCMInventorySaveOrUpdateRequestDTO();
+        inventoryCreateReq.setInventory(inventory);
+        inventoryCreateReq.setIsNew(true);
+        inventoryCreateReq.setManufactureDateValidationIgnored(true);
+        inventoryCreateReq.setAcceptedWarn(true);
+        inventoryCreateReq.setBusinessUnit(businessUnit);
+        return inventoryCreateReq;
+    }
+
+    public void setDefaultValuesForNewInventory(TcmInventory inventory, String businessUnit, Date currentDate, List<String> businessUnitList) {
+        inventory.setBusinessUnit(businessUnit);
+        inventory.setrStatus("A");
+        String loginId = utilService.getCurrentLoginId();
+        inventory.setReceivedBy(loginId);
+        inventory.setRequalificationPerformed(0);
+        inventory.setRevision(1);
+        inventory.setRevisedBy(loginId);
+        inventory.setDateRevised(currentDate);
+
+        InvAndInStatusResponseDTO statusResponseDTO = temperatureControlledMaterialDAO.getInvAndInInventoryStatuses(businessUnitList);
+        inventory.setInventoryStatus(statusResponseDTO.getDefaultStatus());
+    }
+
+    public void populatePartRelatedFieldsForInventory(TcmInventory inventory, String partNumber, List<String> businessUnitList) {
+        inventory.setPartNumber(partNumber);
+        TCMInventoryPartDataDTO partReqDto = new TCMInventoryPartDataDTO();
+        partReqDto.setPartNumber(partNumber);
+        TCMInventoryPartResponseDTO additionalPartData = tcmInventoryDAO.getAdditionalPartData(partReqDto, businessUnitList);
+        if(additionalPartData != null) {
+            inventory.setPartBuyer(additionalPartData.getPartBuyer());
+            inventory.setPartPlanner(additionalPartData.getPartPlanner());
+            inventory.setMsdsNumber(additionalPartData.getMsdsNumber());
+            inventory.setRoomLifeMinutes(additionalPartData.getRoomLifeMinutes());
+            inventory.setLifeLimitDays(additionalPartData.getLifeLimitDays());
+            inventory.setRequalificationLimit(additionalPartData.getRequalificationLimit());
+            inventory.setShelfLifeWarningDays(additionalPartData.getShelfLifeWarningDays());
+            inventory.setMslLevel(additionalPartData.getMslLevel());
+            inventory.setShelfLifeDaysWip(additionalPartData.getShelfLifeDaysWip());
+            inventory.setRemainingRoomMinutes(additionalPartData.getRoomLifeMinutes());
+            inventory.setRoomLifeWarningMinutes(additionalPartData.getRoomLifeWarningMinutes());
+            inventory.setCoolerLifeMinutes(additionalPartData.getCoolerLifeMinutes());
+            inventory.setCoolerLifeWarningMinutes(additionalPartData.getCoolerLifeWarningMinutes());
+        }
+    }
+
+    public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventoryFromWorkOrder(TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
+        Session session = sessionFactory.openSession();
+        TCMInventorySaveOrUpdateResponseDTO response = null;
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            response = saveOrUpdateInventory(session, req, false);
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return response;
+    }
     
     @Transactional
     public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(TCMInventorySaveOrUpdateRequestDTO req, boolean shouldPerformRiRelatedUpdates) throws Throwable {
+        Session session = sessionFactory.getCurrentSession();
+        return saveOrUpdateInventory(session, req, shouldPerformRiRelatedUpdates);
+    }
+    public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(Session session, TCMInventorySaveOrUpdateRequestDTO req, boolean shouldPerformRiRelatedUpdates) throws Throwable {
         TCMInventorySaveOrUpdateResponseDTO response = new TCMInventorySaveOrUpdateResponseDTO();
         
         TcmInventory reqInventory = req.getInventory();
         
-        Session session = sessionFactory.getCurrentSession();
-        
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, req.getBusinessUnit());
+        List<String> buList;
+        try {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(session, req.getBusinessUnit());
+        } catch (Exception e) {
+            buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        }
         
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(session, buList, reqInventory.getPartNumber(), reqInventory.getInventoryItemNumber(), null);
         
@@ -292,7 +393,7 @@ public class TCMInventoryMasterService {
             }
         }
         if ( StringUtils.isEmpty(response.getMessage())&& "T".equals(partObj.getRequireManufactureDate()) 
-                && reqInventory.getManufactureDate() == null ) {
+                && reqInventory.getManufactureDate() == null && !req.isManufactureDateValidationIgnored()) {
             response.setMessage("PLEASE_ENTER_MANUFACTURE_DATE");
         }
 
@@ -319,6 +420,8 @@ public class TCMInventoryMasterService {
     private TCMInventorySaveOrUpdateResponseDTO processSaveOrUpdateInventory(Session session, TCMInventorySaveOrUpdateRequestDTO req,
                                                                              TcmInventory inventory, GetItemMasterQueryResponseObject partObj) throws Throwable {
         TCMInventorySaveOrUpdateResponseDTO response = new TCMInventorySaveOrUpdateResponseDTO();
+
+        String currentLoggedInUser = utilService.getCurrentLoginId();
         TcmInventory reqInventory = req.getInventory();
         if (req.isIsNew()) {
             inventory = new TcmInventory();
@@ -404,7 +507,7 @@ public class TCMInventoryMasterService {
 
         inventory.setRevision(inventory.getRevision() + 1);
         inventory.setDateRevised(now);
-        inventory.setRevisedBy(userInfo.getLoginId());
+        inventory.setRevisedBy(currentLoggedInUser);
 
         tcmInventoryDAO.saveOrUpdateInventory(session, inventory, req.isIsNew());
         response.setInventory(inventory);

@@ -1,4 +1,4 @@
-// LINT_TAG 90E10D58EF24FE1B15B794BD26CD967F3222BF3FA448E6E8FA50E9783F790F50
+// LINT_TAG 4576E67D4CEC8A4F34DC822FCD0BDDC9BCC5DBB0ABB287AC1CE3EF9BEE3C3427
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ public class TcCreateRequestDTO {
     private boolean onlyCreateSNUpper;
     private String receiverNum;
     private boolean isLotCode;
+    private String inventoryItemNumber;
 
     public boolean isIsLotCode() {
         return isLotCode;
@@ -220,7 +221,15 @@ public class TcCreateRequestDTO {
     public void setReceiverNum(String receiverNum) {
         this.receiverNum = receiverNum;
     }
-    
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || getPartNumber() == null) {
