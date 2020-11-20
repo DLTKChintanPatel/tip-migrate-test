@@ -1,4 +1,4 @@
-// LINT_TAG FEAB95BFA03AE5DE1642999339587DE8A5A344F316474F1EAAA67DFE61539807
+// LINT_TAG 567692DD986BBF7C36D95739458DBAAB1BAB98F23CF48237E394BD0FD2589D50
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -1003,7 +1003,7 @@ public class TrainingManagementDAO extends BaseDAO {
             sql.append("\n");
         }
         
-        sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList) ");
+        sql.append(" AND (TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList) OR TM_PERSONNEL_BUM.PISN IS NULL) ");
         String qStr = sql.toString();
         logger.debug(qStr);
                 
