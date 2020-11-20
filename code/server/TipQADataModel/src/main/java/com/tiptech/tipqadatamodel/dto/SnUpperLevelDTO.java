@@ -1,4 +1,4 @@
-// LINT_TAG AB805EE5E24D8D89D7BB631EFF1FBDC79771701018A3FD77D896078058F5675C
+// LINT_TAG C94DA97076B44375EF93F7802A237E03564E090FEB252ED725643BA915F99C1C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -59,6 +59,7 @@ public class SnUpperLevelDTO {
     private String partCriticality;
     private String externallyManaged;
     private String customerSerialNumber;
+    private String inventoryItemNumber;
     
     private List<CustomDataDTO> additionalFields;
 
@@ -104,6 +105,7 @@ public class SnUpperLevelDTO {
         externallyManaged = (String) record[38];
         partCriticality = (String) record[39];
         customerSerialNumber = (String) record[40];
+        inventoryItemNumber = (String) record[41];
     }
 
     public SnUpperLevelDTO() {
@@ -446,4 +448,11 @@ public class SnUpperLevelDTO {
         this.additionalFields = additionalFields;
     }
 
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
 }
