@@ -1,4 +1,4 @@
-// LINT_TAG C9280EA561DE6282B61507447B45FEFDAFB57311E4EEC3A1FA960A03A19877B
+// LINT_TAG EE7646194F424878835FA77D9C4F5FE7D2D5354ED66272C5576903E6006AE2EF
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -65,8 +65,8 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
             "classification":        this.domain.queryData.classification,
             "critCode":              this.domain.queryData.critCode,
             "critDesc":              this.domain.queryData.critDesc,
-            "newArticle":            this.domain.queryData.newArticle,
-            "calArticle":            this.domain.queryData.calArticle,
+            "newArticle":            this.domain.queryData.newArticle == true ? 'T' : (this.domain.queryData.newArticle == false ? 'F' : this.domain.queryData.newArticle),
+            "calArticle":            this.domain.queryData.calArticle == true ? 'T' : (this.domain.queryData.calArticle == false ? 'F' : this.domain.queryData.calArticle),
             "appliesToPmNewArticle": this.domain.queryData.appliesToPmNewArticle == true ? 'T' : (this.domain.queryData.appliesToPmNewArticle == false ? 'F' : this.domain.queryData.appliesToPmNewArticle),
             "appliesToPmQuarterly":  this.domain.queryData.appliesToPmQuarterly == true ? 'T' : (this.domain.queryData.appliesToPmQuarterly == false ? 'F' : this.domain.queryData.appliesToPmQuarterly),
             "appliesToPmUses":       this.domain.queryData.appliesToPmUses == true ? 'T' : (this.domain.queryData.appliesToPmUses == false ? 'F' : this.domain.queryData.appliesToPmUses),
@@ -102,8 +102,8 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
             "classification":        "",
             "critCode":              "",
             "critDesc":              "",
-            "newArticle":            "",
-            "calArticle":            "",
+            "newArticle":            undefined,
+            "calArticle":            undefined,
             "appliesToPmNewArticle": undefined,
             "appliesToPmQuarterly":  undefined,
             "appliesToPmUses":       undefined,

@@ -1,5 +1,5 @@
 
-// LINT_TAG 7E6EBADC992583D3466C646ECFE706ED50187C4C166DCC7B1BC728D75EE073B1
+// LINT_TAG C98443E46D2BDF8E921292C83636564D3CD09359A46276B59A06CDBC9E3D281C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9488,6 +9488,18 @@ class DataService {
 
     modifyBlankIpCriteria(params) {
         return this.doPut('ip/modifyBlankIpCrit', params);
+    }
+
+    getTcShelfLifeUpdateData(params) {
+        return this.doPut('tc/getTcShelfLifeUpdateData', params);
+    }
+
+    getLatestInventoryShelfLifeData(params) {
+        return this.doPut('tc/getLatestInventoryShelfLifeData', params);
+    }
+
+    updateInventoryFromTC(params) {
+        return this.doPut('tc/updateInventoryFromTC', params);
     }
 
     static factory($q, $http, restService) {
