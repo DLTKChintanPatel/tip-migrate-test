@@ -1,4 +1,4 @@
-// LINT_TAG 7DB231BFC5D8360239380A8B9C97FD7872C2C309E6E5FAD2029BA6B0CF4337B9
+// LINT_TAG FE5FE154C47A66579170F9F8617D3B46FA7E9E5B0B07BBB4603828279B4F4398
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -163,6 +163,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.sfeOperationQuickGridConfig = {};
         this.overrideInv = false;
         this.showDetailsForQty = false;
+        this.suppressingMatAllocForInventory = false;
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -10193,6 +10194,17 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    initialDataForTransactMaterialModal() {
+        if (!this.isSerialized) {
+            this.workingQty = this.domain.selectedWorkOrderData.orderQty;
+        } else {
+            this.workingQty = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData().length;
+        }
+        this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty;
+        this.transactMaterialModalTransactionQuantity = this.llQuantity * this.workingQty;
+        angular.element("#transactMaterialModal").modal("show");
+    }
+
     actualOpenTransactMaterialModal(inventoryItemLotCode) {
         this.hideAvailableQuantity = false;
         if (this.currentLowerRecord) {
@@ -10204,21 +10216,18 @@ class ShopFloorExecutionController extends ComponentController {
             this.lowerLevelTransactMaterialGridConfig = this.getLowerLevelTransactionMaterialGridConfig();
         }
         this.lowerLevelTransactionTypeList = this.getLowerLevelTransactionTypeList();
-        this.getLowerLevelTransactMaterialGridData({
-            "lotNumber": inventoryItemLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode,
-            "serialnum": this.currentLowerRecord.llSerialNumber
-        })
-            .then(data => {
-                if (!this.isSerialized) {
-                    this.workingQty = this.domain.selectedWorkOrderData.orderQty;
-                } else {
-                    this.workingQty = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData().length;
-                }
-                this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty;
-                this.transactMaterialModalTransactionQuantity = this.llQuantity * this.workingQty;
-                this.savedInventoryItemData = null;
-                angular.element("#transactMaterialModal").modal("show");
-            });
+        if (!this.suppressingMatAllocForInventory) {
+            this.getLowerLevelTransactMaterialGridData({
+                "lotNumber": inventoryItemLotCode ? inventoryItemLotCode : this.currentLowerRecord.lotCode,
+                "serialnum": this.currentLowerRecord.llSerialNumber
+            })
+                .then(data => {
+                    this.initialDataForTransactMaterialModal();
+                });
+        } else {
+            this.initialDataForTransactMaterialModal();
+            this.currentSelectedTransactionModalRecord = null;
+        }
     }
 
     validateWorkingQty () {
@@ -10336,49 +10345,74 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     updateTransaction (lowerRecord, insertPickList = true) {
-        let transactionRecord = angular.copy(this.currentSelectedTransactionModalRecord);
-        delete transactionRecord.isLotTransaction;
-        delete transactionRecord.project;
-        delete transactionRecord.task;
-        let params = {
-            "businessUnit":                  this.userData.businessUnit,
-            // "transactionRecord":             transactionRecord,
-            "sendEmailNotification":         this.sendTransactionEmailNotification,
-            "upperLevelWorkOrderPartNumber": this.domain.selectedWorkOrderData.partNumber,
-            "totalRequiredQuantity":         lowerRecord.totalRequiredQuantity,
-            "issuedQuantity":                lowerRecord.issuedQuantity,
-            "workOrder":                     this.domain.selectedWorkOrderData.workOrder,
-            "project":                       transactionRecord.project,
-            "lowerLevelPartNumber":          lowerRecord.llPartNumber
-        };
-        let pramasForWorkOrder = {
-            ...params,
-            ...transactionRecord
-        };
-        params.transactionRecord = transactionRecord;
-        if (this.currentSelectedTransactionModalRecord.isLotTransaction) {
-            this.shopFloorExecutionService.updateLotTransactionRecord(params).then(data => {
-                $log.info('Received: ', data);
-                if (data.message && data.messageType == 'ERROR') {
-                    this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            });
+        if (!this.currentSelectedTransactionModalRecord || this.suppressMatAllocToHost) {
+            let pramasForWorkOrder = {
+                "businessUnit":                  this.userData.businessUnit,
+                "sendEmailNotification":         this.sendTransactionEmailNotification,
+                "upperLevelWorkOrderPartNumber": this.domain.selectedWorkOrderData.partNumber,
+                "totalRequiredQuantity":         lowerRecord.totalRequiredQuantity,
+                "issuedQuantity":                lowerRecord.issuedQuantity,
+                "workOrder":                     this.domain.selectedWorkOrderData.workOrder,
+                "lowerLevelPartNumber":          lowerRecord.llPartNumber,
+                "lotCode":                       lowerRecord.lotCode,
+                "partNumber":                    this.lowerItemMaster.partNumber,
+                "rStatus":                       "A",
+                "partDesc":                      this.lowerItemMaster.partDesc
+            };
+            if (insertPickList) {
+                pramasForWorkOrder.issuedQuantity = this.transactMaterialPartQuantity ;
+                pramasForWorkOrder.llComponentBomConfigId = lowerRecord ? lowerRecord.llComponentBomConfigId : null;
+                pramasForWorkOrder.projectId = this.domain.selectedWorkOrderData.projectId;
+                pramasForWorkOrder.taskId = this.domain.selectedWorkOrderData.taskId;
+                this.shopFloorExecutionService.createOrUpdateGWorkOrdersPickListRecord(pramasForWorkOrder).then(data => {
+                    console.log("update WORK ORDERS PICK LIST RESPONSE " + data);
+                });
+            }
         } else {
-            this.shopFloorExecutionService.updateSnTransactionRecord(params).then(data => {
-                $log.info('Received: ', data);
-                if (data.message && data.messageType == 'ERROR') {
-                    this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            });
-        }
-        if (insertPickList) {
-            pramasForWorkOrder.issuedQuantity = this.transactMaterialPartQuantity ;
-            pramasForWorkOrder.llComponentBomConfigId = lowerRecord ? lowerRecord.llComponentBomConfigId : null;
-            pramasForWorkOrder.projectId = this.domain.selectedWorkOrderData.projectId;
-            pramasForWorkOrder.taskId = this.domain.selectedWorkOrderData.taskId;
-            this.shopFloorExecutionService.createOrUpdateGWorkOrdersPickListRecord(pramasForWorkOrder).then(data => {
-                console.log("update WORK ORDERS PICK LIST RESPONSE " + data);
-            });
+            let transactionRecord = angular.copy(this.currentSelectedTransactionModalRecord);
+            delete transactionRecord.isLotTransaction;
+            delete transactionRecord.project;
+            delete transactionRecord.task;
+            let params = {
+                "businessUnit":                  this.userData.businessUnit,
+                // "transactionRecord":             transactionRecord,
+                "sendEmailNotification":         this.sendTransactionEmailNotification,
+                "upperLevelWorkOrderPartNumber": this.domain.selectedWorkOrderData.partNumber,
+                "totalRequiredQuantity":         lowerRecord.totalRequiredQuantity,
+                "issuedQuantity":                lowerRecord.issuedQuantity,
+                "workOrder":                     this.domain.selectedWorkOrderData.workOrder,
+                "project":                       transactionRecord.project,
+                "lowerLevelPartNumber":          lowerRecord.llPartNumber
+            };
+            let pramasForWorkOrder = {
+                ...params,
+                ...transactionRecord
+            };
+            params.transactionRecord = transactionRecord;
+            if (this.currentSelectedTransactionModalRecord.isLotTransaction) {
+                this.shopFloorExecutionService.updateLotTransactionRecord(params).then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message && data.messageType == 'ERROR') {
+                        this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
+            } else {
+                this.shopFloorExecutionService.updateSnTransactionRecord(params).then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message && data.messageType == 'ERROR') {
+                        this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
+            }
+            if (insertPickList) {
+                pramasForWorkOrder.issuedQuantity = this.transactMaterialPartQuantity ;
+                pramasForWorkOrder.llComponentBomConfigId = lowerRecord ? lowerRecord.llComponentBomConfigId : null;
+                pramasForWorkOrder.projectId = this.domain.selectedWorkOrderData.projectId;
+                pramasForWorkOrder.taskId = this.domain.selectedWorkOrderData.taskId;
+                this.shopFloorExecutionService.createOrUpdateGWorkOrdersPickListRecord(pramasForWorkOrder).then(data => {
+                    console.log("update WORK ORDERS PICK LIST RESPONSE " + data);
+                });
+            }
         }
     }
 
@@ -10522,7 +10556,9 @@ class ShopFloorExecutionController extends ComponentController {
             if (!forIssuedQuantity) {
                 this.updateTransaction(lowerRecord, false);
                 this.clickApplyChanges();
-                this.createTransactOutBoundRecord(lowerRecord);
+                if (!this.suppressingMatAllocForInventory) {
+                    this.createTransactOutBoundRecord(lowerRecord);
+                }
             }
         } else {
             // if (this.currentSelectedTransactionModalRecord != null && (!this.isNullOrEmpty(lowerRecord.lotCode))
@@ -10609,7 +10645,9 @@ class ShopFloorExecutionController extends ComponentController {
                 this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
                 this.updateTransaction(lowerRecord);
                 this.clickApplyChanges();
-                this.createTransactOutBoundRecord(lowerRecord);
+                if (!this.suppressingMatAllocForInventory) {
+                    this.createTransactOutBoundRecord(lowerRecord);
+                }
             } else {
                 let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
                 dataGrid.selectRows(lowerRecord, false);
@@ -10645,13 +10683,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     transactMaterialModalClickTransact() {
-        if (this.currentSelectedTransactionModalRecord) {
-            let currentTransactionType = this.lowerLevelTransactionTypeList.find(row => {
-                return row.allocStatus === this.lowerLevelTransactionType;
-            });
-            this.applyTraceability(this.currentSelectedTransactionModalRecord);
-            this.transactMaterialModalClickTransactMain();
-        }
+        let currentTransactionType = this.lowerLevelTransactionTypeList.find(row => {
+            return row.allocStatus === this.lowerLevelTransactionType;
+        });
+        this.applyTraceability(this.currentSelectedTransactionModalRecord);
+        this.transactMaterialModalClickTransactMain();
     }
 
     openInventoryItemNumberPrompt () {
@@ -10667,6 +10703,7 @@ class ShopFloorExecutionController extends ComponentController {
     processInventoryItem(inventoryItem) {
         this.overrideInv = true;
         this.showDetailsForQty = true;
+        this.savedInventoryItemData = null;
         this.dataService.getCurrentDBTime().then(result => {
             if (!this.isNullOrEmpty(inventoryItem.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(inventoryItem.shelfLifeExpirationDate)) {
                 this.tempInventoryGridData = inventoryItem;
@@ -10720,8 +10757,8 @@ class ShopFloorExecutionController extends ComponentController {
                 if (inventoryList.length > 0) {
                     let pnList = inventoryList.map(item => item.partNumber);
                     let lotCodeList = inventoryList.map(item => item.lotCode);
-                    let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
-                    let rows = dataGrid.getSelectedRowsData();
+                    //let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
+                    //let rows = dataGrid.getSelectedRowsData();
                     if (pnList.indexOf(this.currentLowerRecord.llPartNumber) == -1) {
                         this.domain.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.openInventoryItemNumberPrompt();
@@ -10734,7 +10771,16 @@ class ShopFloorExecutionController extends ComponentController {
                     //     });
                     //     return;
                     // }
-                    this.processInventoryItem(inventoryList[0]);
+                    let params = {
+                        "businessUnit": this.currentLowerRecord.businessUnit,
+                        "partNumber":   this.currentLowerRecord.llPartNumber
+                    };
+                    this.shopFloorExecutionService.getItemMaster( params )
+                        .then( result => {
+                            this.lowerItemMaster = result.itemMaster;
+                            this.suppressingMatAllocForInventory = (result.itemMaster && result.itemMaster.suppressMatAllocToHost == 'T') ? true : false ;
+                            this.processInventoryItem(inventoryList[0]);
+                        });
                 } else {
                     this.domain.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -10776,7 +10822,7 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element("#transactMaterialModal").modal("hide");
             this.calculateTransaction(this.issuedQuantityValidation);
         } else {
-            if (this.currentSelectedTransactionModalRecord.transactionQuantity < this.transactMaterialModalTransactionQuantity) {
+            if ( this.currentSelectedTransactionModalRecord && this.currentSelectedTransactionModalRecord.transactionQuantity < this.transactMaterialModalTransactionQuantity) {
                 let message = this.getVariMessage("AVAILABLE_QUANTITY_LESS_THAN_QUANTITY_TO_ALLOCATE");
                 this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     angular.element('#transactMaterialModalTransactionQuantity').focus();

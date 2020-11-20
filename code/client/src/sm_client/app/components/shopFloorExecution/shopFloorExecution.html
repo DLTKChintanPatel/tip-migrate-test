@@ -1932,9 +1932,12 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="row">
-                    <div class='col-xs-12 margin-btn-rows'>
+                    <div ng-if = "vm.suppressingMatAllocForInventory == true" class='col-xs-12 margin-btn-rows'>
+                        <h4 style="text-align:right;">{{vm.vari[0].PLEASE_ENTER_TOTAL_QTY_TO_ALLOC}}</h4>
+                    </div>
+                    <div ng-if = "vm.suppressingMatAllocForInventory == false" class='col-xs-12 margin-btn-rows'>
                         <tipgrid 
                             gridcontainer="vm.sfeTransactMaterialGridContainer"
                             gridconfig="vm.lowerLevelTransactMaterialGridConfig" 
