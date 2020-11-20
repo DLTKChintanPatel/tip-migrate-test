@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 11/12/2020
+       date: 11/20/2020
    versions: 10.0.0.15
       issue: TWJ-2018
        desc: Add Inventory Item Number in Query Builder for traceable configuration upper level
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm201117y'
+select @filename = 'm201120b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
 if @res = 1
