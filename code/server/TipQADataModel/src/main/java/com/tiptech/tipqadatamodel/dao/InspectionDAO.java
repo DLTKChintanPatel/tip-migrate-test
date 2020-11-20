@@ -1,4 +1,4 @@
-// LINT_TAG 20DAA6B07921F2F74EFDD987C5576F10B8540A994158CA6F85EFB9C6B4178109
+// LINT_TAG 5DCB7DD6E825A55948DACAA98D7CDDBBC6B5CB3A4FA24328FE6A02B1B219EB9D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -351,9 +351,14 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public IpResult getIpResultByPk(long ipResultPk) {
+        Session session = sessionFactory.getCurrentSession();
+        return  getIpResultByPk(session, ipResultPk);
+    }
+
+    public IpResult getIpResultByPk(Session session, long ipResultPk) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "ipResultPk", ipResultPk));
-        IpResult ipResult = querySingle(IpResult.class, conditions);
+        IpResult ipResult = querySingle(session, IpResult.class, conditions);
         return ipResult;
     }
 

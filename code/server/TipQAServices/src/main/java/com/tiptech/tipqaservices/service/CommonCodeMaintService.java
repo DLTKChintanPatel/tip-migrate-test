@@ -1,4 +1,4 @@
-// LINT_TAG E3B3691D471C6010254733C040A2BDB71A4152310FBA3B67F92255ADAAB70614
+// LINT_TAG FE66FEE1E90FB093C7A5835DD971706A07A94D9AF573127DDBEC780C57C3EE1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -488,6 +488,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprRejectListResponseDTO;
@@ -2008,7 +2009,7 @@ public class CommonCodeMaintService {
 
     public GetWarehouseItemRelationListResponseDTO getWarehouseItemRelationDTOs(GetWarehouseItemRelationListRequestDTO request) {
         GetWarehouseItemRelationListResponseDTO response = new GetWarehouseItemRelationListResponseDTO();
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         List<WarehouseItemRelationDTO> warehouseItemRelationList = warehouseDAO.getWarehouseItemRelationDTOs(request.getWarehouse(), request.getBusinessUnit(), gSetup.getMaxRecordCount());
         response.setWarehouseItemRelationList(warehouseItemRelationList);
         return response;
@@ -3897,6 +3898,7 @@ public class CommonCodeMaintService {
                 //crit.setCritDesc("INFO");
                 crit.setPreloadQtyType("1");
                 crit.setInstructionMtsn(crit.getBlankInstMtsn());
+                useHistoryMtsn = false;
             }
 
             // get Memo Text

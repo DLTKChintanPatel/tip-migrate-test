@@ -1,4 +1,4 @@
-// LINT_TAG BCCCEB60CBF0CD48F663ED8BF0B18A262664C8863D6BDBBAA7C415293083B0F6
+// LINT_TAG C880D79EF5A01ECEF52FA0EA40180BDBA77A3C80A7BA059632B990E41A6B09C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -282,7 +284,8 @@ public class StgBomDAO {
         stgBomLower.setTraceByShelfLife("F");
         stgBomLower.setTraceByUid("F");
         stgBomLower.setTraceByWorkOrder("F");
-        
+        stgBomLower.setTraceByWorkOrder("F");
+
         if(queryResult[10]!= null){
             Long value = ((BigDecimal)queryResult[10]).longValue();
             stgBomLower.setStepOrder(value);
@@ -478,6 +481,9 @@ public class StgBomDAO {
         if(itemMasterExtList != null && itemMasterExtList.size() >= 1) {
             GItemMasterExt itemMasterExt = itemMasterExtList.get(0);
             snBomLowerExt.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber());
+        }
+        if(isNullorEmpty(snBomLowerExt.getTraceByInventoryItemNumber())) {
+            snBomLowerExt.setTraceByInventoryItemNumber("F");
         }
         return snBomLowerExt;
     }

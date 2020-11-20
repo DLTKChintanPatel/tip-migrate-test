@@ -26,6 +26,8 @@ import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AmRecordAndDescriptionDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
@@ -101,7 +103,7 @@ public class LoggingAspect {
         System.out.println("####### " + joinPoint.getSignature().getName() + " ended at : "+ es.toString());
         System.out.println("####### " + joinPoint.getSignature().getName() + " Total time the request took is : "+ ((endTime-startTime)/1000) + " seconds");
         
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         
         if (gSetup != null && ("T".equals(gSetup.getEnableExternalTransLogging()) && !StringUtils.isEmpty(userInfo.getRestrictSupplier()))) {
             String request = ((joinPoint.getArgs().length > 0) ? joinPoint.getArgs()[0].toString() : "");
@@ -132,7 +134,7 @@ public class LoggingAspect {
         
         Object result = joinPoint.proceed(); //continue on the intercepted method
         
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         
         AttachmentRequestDTO attachmentRequestInfo = new AttachmentRequestDTO();
         BeanUtils.copyProperties(attachmentRequestInfo, joinPoint.getArgs()[0]);
@@ -175,7 +177,7 @@ public class LoggingAspect {
         
         Object result = joinPoint.proceed(); //continue on the intercepted method
         
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         
         if (gSetup != null && ("T".equals(gSetup.getEnableExternalTransLogging()) && !StringUtils.isEmpty(userInfo.getRestrictSupplier()))) {
             GTransactLog transactLog = new GTransactLog();
@@ -220,7 +222,7 @@ public class LoggingAspect {
         
         Object result = joinPoint.proceed(); //continue on the intercepted method
         
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         
         if (gSetup != null && ("T".equals(gSetup.getEnableExternalTransLogging()) && !StringUtils.isEmpty(userInfo.getRestrictSupplier()))) {      
         
@@ -283,7 +285,7 @@ public class LoggingAspect {
         
         Object result = joinPoint.proceed(); //continue on the intercepted method
         
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         
         if (gSetup != null && ("T".equals(gSetup.getEnableExternalTransLogging()) && !StringUtils.isEmpty(userInfo.getRestrictSupplier()))) {      
         

@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -358,7 +359,7 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setDocViewed((String) attachment[11]);
             responseDTO.setCritAttachPk((BigDecimal) attachment[12]);
             responseDTO.setMessage("Success: ");
-            GSetup gSetup = gSetupDAO.getGSetup(session);
+            GSetup gSetup = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
             if(shouldFetchAttachmentFromFileStorage(gSetup, responseDTO)) {
                 boolean isSuccess = loadAttachmentFromFile(gSetup.getFileStoragePath(), getCritToAttachTableNameForModule(module), responseDTO);
                 if(!isSuccess) {
@@ -952,7 +953,7 @@ public class AttachmentsDAO extends BaseDAO {
 
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
 
-        GSetup gSetup = gSetupDAO.getGSetup(session);
+        GSetup gSetup = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
         if(shouldUseFileStorage(gSetup)
                 && aRequest.getAttachment() != null
         ) {
@@ -1044,7 +1045,7 @@ public class AttachmentsDAO extends BaseDAO {
     protected AttachmentResponseDTO insertAttachment(Session session, AttachmentUpdateRequestDTO aRequest, String critTableName) throws SQLException {
 
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
-        GSetup gSetup = gSetupDAO.getGSetup(session);
+        GSetup gSetup = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
         Long newAtSn = getNextAtSn(critTableName, aRequest.getBusinessUnit());
         Long newAtRev = 0L;
 
@@ -1254,7 +1255,7 @@ public class AttachmentsDAO extends BaseDAO {
             String tableName = getTableNameForCritClass(myClass);
             CritAttach critAttach = critList.get(0);
             if(!isNullorEmpty(tableName)) {
-                GSetup gSetup = gSetupDAO.getGSetup(session);
+                GSetup gSetup = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
                 if(shouldFetchAttachmentFromFileStorage(gSetup, critAttach.getDmsn(), critAttach.getStoreFile(), critAttach.getAttachment() == null)) {
                     getAttachmentAsBlobFromFile(gSetup.getFileStoragePath(), tableName, critAttach.getAtSn(), critAttach.getAtRev(), critAttach.getFilename(), critAttach.getBusinessUnit());
                 }
@@ -1296,7 +1297,7 @@ public class AttachmentsDAO extends BaseDAO {
         
         long newAtGrp = getNextAttachmentGrp(dstGrpTable, dstBusinessUnit);
 
-        GSetup gSetup= gSetupDAO.getGSetup(session);
+        GSetup gSetup= gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
         
         for (GrpToAttach item : grpList) {
             if (item.getAtSn() == 0) {
@@ -1345,7 +1346,7 @@ public class AttachmentsDAO extends BaseDAO {
             return 0;
         }
 
-        GSetup gSetup = gSetupDAO.getGSetup(session);
+        GSetup gSetup = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
 
         String grpTableName = moduleType + "_GRP_TO_ATTACH";
         String critTableName = moduleType + "_CRIT_ATTACH";
@@ -1594,7 +1595,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
     public boolean shouldFetchAttachmentFromFileStorage(GSetup gSetup, Long dmsn, String storeFile, boolean isAttachmentNull) {
         if(gSetup == null) {
-            gSetup = gSetupDAO.getGSetup();
+            gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         }
         return (dmsn == null || dmsn.equals(0L)) // if not a dm attachment
                 && "T".equals(storeFile) // if the attachment is a file
@@ -1604,7 +1605,7 @@ public class AttachmentsDAO extends BaseDAO {
 
     public boolean shouldUseFileStorage(GSetup gSetup) {
         if(gSetup == null) {
-            gSetup = gSetupDAO.getGSetup();
+            gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         }
         return "T".equals(gSetup.getStoreAttachmentsToFile());
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 17E5E987560072AC1463571B672B3543ED16A8DC857D9EF412D7A090BEB5C66A
+// LINT_TAG 6FA2345FFFA6285DD5BE5089FAF3BABAB1DCD453F005806124D00FBC973FD6BB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -50,9 +50,11 @@ import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCheckSkipLotRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.IpBlankCritRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.IpCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
@@ -1267,6 +1269,23 @@ public class IPInspectionController {
         } catch (Throwable e) {
             System.out.println(request.toString());
             logger.error("Exception Occured : " + e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ip//modifyBlankIpCrit", method = RequestMethod.PUT)
+    public IpCriteriaListResponseDTO modifyBlankIpCriteria(@RequestBody IpBlankCritRequestDTO req) {
+        IpCriteriaListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.modifyBlankIpCriteria(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new IpCriteriaListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG E242C760475060B38BA2C2F8016CF0127C94906166DBC52536AB59BDE7EECF6F
+// LINT_TAG 30D3BE32EED18D0A3CFF2F1571807F9BF18F72C8B7217C94575CC17FFD2E9065
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -1011,6 +1011,7 @@ public class TraceableConfigurationController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

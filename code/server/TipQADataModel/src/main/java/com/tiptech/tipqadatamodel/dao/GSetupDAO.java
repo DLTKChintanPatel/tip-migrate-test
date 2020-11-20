@@ -24,21 +24,22 @@ public class GSetupDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public GSetup getGSetup() {
+    public GSetup getGSetup(String menuHeading) {
         Session session = sessionFactory.getCurrentSession();
-        return getGSetup(session);
+        return getGSetup(session, menuHeading);
     }
     
-    public GSetup getGSetup(Session session) {
+    public GSetup getGSetup(Session session, String menuHeading) {
         Criteria cr = session.createCriteria(GSetup.class)
-                .add(Restrictions.eq("menuHeading", "TIP"))
+                .add(Restrictions.eq("menuHeading", menuHeading))
         .addOrder(Order.desc("gsetupSn"))
         .setMaxResults(1);
         
         GSetup result = (GSetup) cr.uniqueResult();
-        
-        DbVersionInfo versionInfo = new DbVersionInfo();
-        result.setDbVersionInfo(versionInfo.getDatabaeVersionInfo(session));
+        if (result != null) {
+            DbVersionInfo versionInfo = new DbVersionInfo();
+            result.setDbVersionInfo(versionInfo.getDatabaeVersionInfo(session));
+        }
         return result;
     }
     

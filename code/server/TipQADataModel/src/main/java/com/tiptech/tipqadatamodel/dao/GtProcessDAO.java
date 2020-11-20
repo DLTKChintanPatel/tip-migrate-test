@@ -1,4 +1,4 @@
-// LINT_TAG AA02D9D025BE6DD7958BC61EA73594BF5A001715221DDDCADE632F272C437898
+// LINT_TAG 1BF7BE82B7321218A61FC7391E8B520D063BEF6A48D4C2576F9C21793BC621D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -155,6 +155,11 @@ public class GtProcessDAO extends BaseDAO {
 
         sql.append( "WHERE GT_MASTER.BUSINESS_UNIT = :busUnit \n" );
         sql.append( "AND GT_MASTER.R_STATUS = 'A' \n" );
+        if(!StringHelper.isNullorEmpty(req.getStatus()) && "W".equals(req.getStatus()) && req.getScheduledAssetsOnly()) {
+            sql.append("AND GT_MASTER.CAL_DUE_DATE IS NOT NULL \n");
+        } else if(req.getScheduledAssetsOnly()) {
+            sql.append("AND GT_CAL_RECORD.CAL_DUE_DATE IS NOT NULL \n");
+        }
         
         if(StringUtils.isNotEmpty(statusOptions)) {
             sql.append(statusOptions);
