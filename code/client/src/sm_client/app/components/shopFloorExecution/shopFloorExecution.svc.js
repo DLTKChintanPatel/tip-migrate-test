@@ -1,4 +1,4 @@
-// LINT_TAG 8113EA1DD803EE5E07BEE0A1BAA3627930C424E371D90BD071B78A42DC92C099
+// LINT_TAG DFFB4661B1946244D0FED0145C5D5A9831D5F3BCA96FCFD7EA5DD769FC943AFB
 'use strict';
 import $log from 'hlog';
 
@@ -728,6 +728,11 @@ class ShopFloorExecutionService {
                 "dataField":    'llSupplyType',
                 "caption":      lang.LL_SUPPLY_TYPE,
                 "allowEditing": false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulInventoryItemNumber',
+                "caption":   lang.UPPER_LEVEL_INVENTORY_ITEM_NUMBER
             }
         ];
         return columns;

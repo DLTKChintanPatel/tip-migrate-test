@@ -1,4 +1,4 @@
-// LINT_TAG A4D6295D044FDDACAD0214F37F97FC72FC5BCE12555ECA5C2E60C780CA293886
+// LINT_TAG 2494200A93090BA57BD48D6E3FBED2EFF0B3A4F21D11B68FB37EEBCC1FE735C0
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1639,12 +1639,13 @@ class tcDetailService {
             }
             for ( let snLowerLevel of item.lowerConfigurationList ) {
                 let entry = {
-                    "ulSerialNumber":   item.snUpperLevel.ulSerialNumber,
-                    "ulLotCode":        item.snUpperLevel.ulLotCode,
-                    "ulPartNumber":     item.snUpperLevel.ulPartNumber,
-                    "partDescription":  item.snUpperLevel.partDescription,
-                    "ulQuantity":       item.snUpperLevel.ulQuantity,
-                    "isConfigComplete": item.snUpperLevel.isConfigComplete
+                    "ulSerialNumber":        item.snUpperLevel.ulSerialNumber,
+                    "ulLotCode":             item.snUpperLevel.ulLotCode,
+                    "ulPartNumber":          item.snUpperLevel.ulPartNumber,
+                    "partDescription":       item.snUpperLevel.partDescription,
+                    "ulQuantity":            item.snUpperLevel.ulQuantity,
+                    "isConfigComplete":      item.snUpperLevel.isConfigComplete,
+                    "ulInventoryItemNumber": item.snUpperLevel.inventoryItemNumber
                 };
                 for ( let key in snLowerLevel ) {
                     entry[key] = snLowerLevel[key];
@@ -2744,6 +2745,18 @@ class tcDetailService {
         } else {
             return null;
         }
+    }
+
+    getTcShelfLifeUpdateData(params) {
+        return this.dataService.getTcShelfLifeUpdateData(params).then(result => result.data);
+    }
+
+    updateInventoryFromTC(params) {
+        return this.dataService.updateInventoryFromTC(params).then(result => result.data);
+    }
+
+    getLatestInventoryShelfLifeData(params) {
+        return this.dataService.getLatestInventoryShelfLifeData(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
