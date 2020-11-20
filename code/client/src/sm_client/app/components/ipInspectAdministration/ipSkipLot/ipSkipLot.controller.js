@@ -1,4 +1,4 @@
-// LINT_TAG 6B855059CABF043C2318DD9D99D920043DF77EB775D994A0388066617F4185C0
+// LINT_TAG B50B910E74D8FCE9B87D1ECDB364D341B9FFF8682D713B40B9755BD2A78DB376
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -20,7 +20,7 @@ class IpSkipLotController extends ComponentController {
             this.initLanguage(this.timeout);
         }
 
-        if (this.userData && this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "E") {
+        if (this.userData && this.userData.menuAccessMap.IPfrmIpSkipLot121.accessType == "E") {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
