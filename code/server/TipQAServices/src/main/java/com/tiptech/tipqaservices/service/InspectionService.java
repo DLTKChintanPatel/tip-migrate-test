@@ -1,4 +1,4 @@
-// LINT_TAG AC6E45BB97F64247A0644E97E9283823DA8C2998549416FD281B604C33EDDE06
+// LINT_TAG BC30398B61288E151371BB19B89EB926A5050049955752F522CA895B7DA070C1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6172,8 +6172,7 @@ public class InspectionService {
 
     public IpSkipLotListResponseDTO getIpSkipLotList(IpSkipLotListRequestDTO request) {
         IpSkipLotListResponseDTO response = new IpSkipLotListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
-        response.setIpSkipLotList(ipSkipLotDAO.getIpSkipLotList(request, businessUnitList));
+        response.setIpSkipLotList(ipSkipLotDAO.getIpSkipLotList(request, request.getBusinessUnit()));
         return response;
     }
 
@@ -6182,7 +6181,6 @@ public class InspectionService {
         IpSkipLot ipSkipLotRecord = request.getIpSkipLotRecord();
         IpSetup ipSetup = ipSetupDAO.getIpSetup(request.getBusinessUnit());
         GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        List<String> buList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
 
         boolean controlSampleFaSkipInMbuParam = (bu != null && !"T".equals(bu.getBuIsMasterBu()) && !isNullorEmpty(bu.getParentBu()) && "T".equals(bu.getControlInspectionsAtMbu()));
 
@@ -6209,7 +6207,7 @@ public class InspectionService {
 
         IpSkipLot existingRecord = ipSkipLotDAO.getIpSkipLotRecord(ipSkipLotRecord.getPartGroup(),
                 ipSkipLotRecord.getPartNumber(), !controlSampleFaSkipInMbuParam ? null : ipSkipLotRecord.getOperationCode(), (!controlSampleFaSkipInMbuParam || "T".equals(ipSetup.getIgnorePartRev())) ? null : ipSkipLotRecord.getPartRevision(),
-                "A", buList, false);
+                "A", request.getBusinessUnit(), false);
 
         if (request.isNewRecord()) {
             if (!isNull(existingRecord)) {
@@ -6230,17 +6228,15 @@ public class InspectionService {
         }
         ipSkipLotRecord.setWhoModified(userInfo.getLoginId());
         ipSkipLotRecord.setDateModified(dateUtils.getCurrentDBDate());
-        response.setIpSkipLotRecord(saveAndFetchIpSkipLot(request.getIpSkipLotRecord(), request.isNewRecord(), buList));
+        response.setIpSkipLotRecord(saveAndFetchIpSkipLot(request.getIpSkipLotRecord(), request.isNewRecord(), request.getBusinessUnit()));
         return response;
     }
 
     public IpSkipLotSaveUpdateRequestResponseDTO ipCheckSkipLotRecord(IpCheckSkipLotRecordRequestDTO request) {
         IpSkipLotSaveUpdateRequestResponseDTO response = new IpSkipLotSaveUpdateRequestResponseDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
         IpSkipLot ipSkipLotRecord = ipSkipLotDAO.getIpSkipLotRecord(request.getPartGroup(),
                 request.getPartNumber(), request.getOperationCode(), request.getPartRevision(),
-                "A", businessUnitList, true);
+                "A", request.getBusinessUnit(), true);
         if (isNull(ipSkipLotRecord)) {
             return response;
         } else {
@@ -6255,7 +6251,7 @@ public class InspectionService {
                 newIpSkipLot.setOperationCode(request.getOperationCode());
                 newIpSkipLot.setWhoModified(userInfo.getLoginId());
                 newIpSkipLot.setDateModified(dateUtils.getCurrentDBDate());
-                ipSkipLotRecord = this.saveAndFetchIpSkipLot(newIpSkipLot, true, businessUnitList);
+                ipSkipLotRecord = this.saveAndFetchIpSkipLot(newIpSkipLot, true, request.getBusinessUnit());
             }
 
             if (ipSkipLotRecord.getQualLotsCompl() < ipSkipLotRecord.getQualLotsReq()) {
@@ -6353,11 +6349,11 @@ public class InspectionService {
         }
     }
 
-    private IpSkipLot saveAndFetchIpSkipLot(IpSkipLot ipSkipLot, boolean isNew, List<String> businessUnitList) {
+    private IpSkipLot saveAndFetchIpSkipLot(IpSkipLot ipSkipLot, boolean isNew, String businessUnit) {
         ipSkipLotDAO.saveOrUpdateIpSkipLot(ipSkipLot, isNew);
         return ipSkipLotDAO.getIpSkipLotRecord(null,
                 ipSkipLot.getPartNumber(), ipSkipLot.getOperationCode(), ipSkipLot.getPartRevision(),
-                "A", businessUnitList, false);
+                "A", businessUnit, false);
     }
 
     public IpSkipLotAuditTrailResponseDTO getIpSkipLotAuditTrail(IpSkipLotAuditTrailRequestDTO request) {
