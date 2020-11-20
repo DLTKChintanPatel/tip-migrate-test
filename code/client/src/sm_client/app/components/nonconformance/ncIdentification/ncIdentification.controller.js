@@ -2779,8 +2779,8 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncReferenceDoc = "";
             this.ncRecord.ncModelNumber = "";
             this.ncRecord.ncPartCriticality = "";
-            this.dataModified();
         }
+        this.dataModified();
     }
 
     defaultUiFields() {
@@ -3299,6 +3299,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              true, // never editable
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncPnRev",
+            "ngChangeEventName":       "dataModified",
             "maxlength":               20,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   true,
