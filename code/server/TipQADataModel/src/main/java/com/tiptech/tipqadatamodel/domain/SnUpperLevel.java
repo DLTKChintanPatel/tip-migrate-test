@@ -1,4 +1,4 @@
-// LINT_TAG B9A1CAF59CDBD2900C3408F0A8079C09964D193C506480EE073684F4E4432D00
+// LINT_TAG FB445C8E4C3CA1A05A1EA238E1D9B4BE219506308B32FA960160C37E97B5B382
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -59,6 +59,7 @@ public class SnUpperLevel  extends DomainBase {
      private String ulReceiverNumber;
      private String customerReportable;
      private String ulPartPlanner;
+     private String inventoryItemNumber;
 
     public SnUpperLevel() {
     }
@@ -382,9 +383,13 @@ public class SnUpperLevel  extends DomainBase {
         this.ulPartPlanner = ulPartPlanner;
     }
 
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
 
-
-
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
 }
 
 
