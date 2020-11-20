@@ -1,4 +1,4 @@
-// LINT_TAG 498CDBEF01F7321CA2B999A22647AEC2A6EB8E91C24E8C9ED76F3EF12F700D25
+// LINT_TAG 124869E184F3BA0AA7FBC47278390C2548421E83A155E61797A6131781ABF679
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -40,6 +40,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
                 "RStatus":        "A",
                 "validDl":        "F",
                 "devPlanCreated": "F",
+                "allowBuAccess":  "T"
             };
         }
 
@@ -73,6 +74,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
                 "RStatus":        "A",
                 "validDl":        "F",
                 "devPlanCreated": "F",
+                "allowBuAccess":  "T"
             };
             // $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
