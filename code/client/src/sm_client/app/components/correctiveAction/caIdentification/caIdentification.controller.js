@@ -1,4 +1,4 @@
-// LINT_TAG EAB146FCA5A5DA7A5BF1CD9EACED3820CCAA03E295B1836406CDDFBC1C5D8521
+// LINT_TAG 8EFB62F33BB6E94E42CF05A1D33541851A2C5973C22569FBE8F9CA7D00189730
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1321,7 +1321,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "bindValue":               "caPriority",
                 "ngChangeEventName":       "dataModified",
                 "maxlength":               30,
-                "isLockIconVisible":       false,
+                "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
@@ -2283,7 +2283,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("caLocation", this.caType.lockLocationFld, this.caType.locationValidate, "F", this.caType.editLocationCodeWoReverse);
             this.setElementState("caPartCriticality", "F", this.caType.partCriticalityValidate, "F");
             this.setElementState("caPn", this.caType.lockPnFld, this.caType.pnValidate, "F", this.caType.editPartWoReverse);
-            this.setElementState("caPriority", "F", this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F", this.caType.editCaPriorityWoReverse);
+            this.setElementState("caPriority", this.caType.lockPriorityFld, this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F", this.caType.editCaPriorityWoReverse);
             this.setElementState("caSummary", "F", "O", this.caType.forceCaSummary, this.caType.editSummaryWoReverse);
             // setTimeout(() =>{
             //     $('#caSummary').attr('contenteditable', !this.lookUpUIElementById["caSummary"].isReadOnly);
@@ -2340,7 +2340,7 @@ class CaIdentificationController extends CorrectiveActionController {
             if (!caRevsStat) {
                 this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F", "F");
                 this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F", "F");
-                this.setElementState("caPriority", "F", this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F", "F");
+                this.setElementState("caPriority", this.caType.lockPriorityFld, this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F", "F");
                 this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate == "P" ? "V" : this.caType.custDueDateValidate, "F", "F");
                 this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, "F", "F");
                 this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F", "F");
@@ -2387,6 +2387,7 @@ class CaIdentificationController extends CorrectiveActionController {
             self.caType.lockSupplierFld = self.lookUpUIElementById.caSupplier.isLocked ? "T" : "F";
             self.caType.lockWorkCntrFld = self.lookUpUIElementById.workCenter.isLocked ? "T" : "F";
             self.caType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
+            self.caType.lockPriorityFld = self.lookUpUIElementById.caPriority.isLocked ? "T" : "F";
             self.caType.forceCaSummary = self.lookUpUIElementById.caSummary.forceRequired ? "T" : "F";
             self.caType.pnValidate = self.lookUpUIElementById.caPn.validationType;
             self.caType.programValidate = self.lookUpUIElementById.caProgramcode.validationType;

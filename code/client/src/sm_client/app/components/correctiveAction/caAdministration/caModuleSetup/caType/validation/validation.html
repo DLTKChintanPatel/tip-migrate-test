@@ -60,7 +60,6 @@
                             <select class="form-control" ng-model="vm.domain.currentSelectedRecord.priorityRatingValidate" ng-change="vm.dataModified()"
                             ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
                             ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_PRIORITY_RATING, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:5')" ></select>
-                            <i class="fa fa-lock" ng-attr-title="{{vm.lang.V_TYPE_LOCKED}}" ng-click="vm.domain.currentSelectedRecord.lockPriorityFld = vm.domain.isScreenReadOnly ? vm.domain.currentSelectedRecord.lockPriorityFld : vm.domain.currentSelectedRecord.lockPriorityFld == 'T' ? 'F' : 'T'; vm.dataModified()" ng-class="{'active':vm.domain.currentSelectedRecord.lockPriorityFld == 'T', 'inactive':vm.domain.currentSelectedRecord.lockPriorityFld != 'T'}"></i>
                         </div>
                     </div>
                 </div>
