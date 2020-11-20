@@ -10061,3 +10061,4 @@ NUMBER_OF_RECORDS_TO_CREATE = Number of Records to Create
 FIELD_EXCEEDS_CHARACTER_LIMIT = The %1% field exceeds character limit %2%.
 SCHEDULED_ASSETS_ONLY = Scheduled Assets Only
 CUSTOMER_REPORTABLE_ONLY = Customer Reportable Only
+PLEASE_ENTER_TOTAL_QTY_TO_ALLOC = Please enter a Total Quantity to Allocate
