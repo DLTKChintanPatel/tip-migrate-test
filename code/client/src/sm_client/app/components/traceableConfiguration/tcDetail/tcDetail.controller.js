@@ -1,4 +1,4 @@
-// LINT_TAG 9892D375A150CEF783B198D488A795275C8271D03872FD16821F8DA70BF2D7AD
+// LINT_TAG 530D13D9C2E558AECA65529D5A3359038A66A75B086B29B36CEA1CCDC806029F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -10,6 +10,7 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { openSerialAssignFindForm } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 import { openUidForm } from '../../common/uidForm/uidForm.controller';
 
 class TcDetailController extends TraceableConfigurationController {
@@ -2554,7 +2555,12 @@ class TcDetailController extends TraceableConfigurationController {
                             // wait to apply filter so all is prepped before we do
                             self.$timeout( self.filterChange, 1000, true, self );
                             // this.deviceApproveClick();
-                            this.triggerDeviceApprovalAfterTcComplete();
+                            if (!this.isNullOrEmpty(this.snUpperLevel.inventoryItemNumber) &&
+                                !this.isNullOrEmpty(this.snUpperLevel.ulPartNumber)) {
+                                this.triggerShelfLifeUpdate();
+                            } else {
+                                this.triggerDeviceApprovalAfterTcComplete();
+                            }
                         }
                     } );
                 }, reason => {
@@ -3276,6 +3282,10 @@ class TcDetailController extends TraceableConfigurationController {
                 || (this.itemMasterRec.traceByWorkOrder == 'T' && !this.modifyTcRecord.workOrder) || (this.itemMasterRec.traceByReceiverNumber == 'T' && !this.modifyTcRecord.ulReceiverNumber)))) { // DDD 3/2/2019 : Added this.domain.showTraceCodes param-check in the validation otherwise it will fail validation even when fields are hidden
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_TRACEABLE_ELEMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
+        } else if (this.itemMasterRec.traceByInventoryItemNumber == 'T' && !this.modifyTcRecord.inventoryItemNumber) {
+            this.warningMessage2 = this.vari[0].PLEASE_ENTER_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING;
+            angular.element("#warningMessageTcDetail2").modal("show");
+            return false;
         }
         return true;
     }
@@ -3650,6 +3660,10 @@ class TcDetailController extends TraceableConfigurationController {
                 || (this.itemMasterRec.traceByWorkOrder == 'T' && !this.newTcRecord.workOrder) || (this.itemMasterRec.traceByReceiverNumber == 'T' && !this.newTcRecord.ulReceiverNumber)))
                 || (this.itemMasterRec.traceBySerialNumber == 'T' && !this.newTcRecord.ulSerialNumber)) { // DDD 3/2/2019 : Added this.domain.showTraceCodes param-check in the validation otherwise it will fail validation even when fields are hidden
             this.warningMessage2 = this.vari[0].PLEASE_ENTER_TRACEABLE_ELEMENT_BEFORE_CONTINUING;
+            angular.element("#warningMessageTcDetail2").modal("show");
+            return false;
+        } else if (this.itemMasterRec.traceByInventoryItemNumber == 'T' && !this.newTcRecord.inventoryItemNumber) {
+            this.warningMessage2 = this.vari[0].PLEASE_ENTER_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING;
             angular.element("#warningMessageTcDetail2").modal("show");
             return false;
         }
@@ -4563,6 +4577,81 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             }
         });
+    }
+
+    openInventoryItemNumberFindForm(forModifyKeyData = false) {
+        this.forModifyKeyData = forModifyKeyData;
+        openInventoryItemNumberFindForm(this);
+    }
+
+    selectInventoryItemNumberFind(data) {
+        if (this.forModifyKeyData) {
+            this.modifyTcRecord.inventoryItemNumber = data.inventoryItemNumber;
+        } else {
+            this.newTcRecord.inventoryItemNumber = data.inventoryItemNumber;
+        }
+    }
+
+    triggerShelfLifeUpdate() {
+        let params = {
+            "businessUnit":        this.userData.businessUnit,
+            "workOrder":           this.snUpperLevel.workOrder,
+            "partNumber":          this.snUpperLevel.ulPartNumber,
+            "inventoryItemNumber": this.snUpperLevel.inventoryItemNumber
+        };
+        this.tcDetailService.getTcShelfLifeUpdateData(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(message);
+                angular.element('#warningMessageTcMassDataEntry').modal( 'show' );
+            } else {
+                this.shelfLifeUpdateModalData = data;
+                this.shelfLifeUpdateModalData.manufactureDate = new Date();
+                this.calculateShelfLifeExpirationDate();
+                angular.element('#shelfLifeUpdateModal').modal('show');
+            }
+        });
+    }
+
+    shelfLifeUpdateModalClickUpdate() {
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "workOrder":      this.snUpperLevel.workOrder,
+            "tcmInventoryPk": this.shelfLifeUpdateModalData.tcmInventoryPk
+        };
+        this.tcDetailService.getLatestInventoryShelfLifeData(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(message);
+                angular.element('#warningMessageTcMassDataEntry').modal('show');
+            } else if (data.latestFound) {
+                this.shelfLifeUpdateModalData.manufactureDate = this.frmtDateToDate(data.manufactureDate);
+                this.shelfLifeUpdateModalData.shelfLifeExpirationDate = this.frmtDateToDate(data.shelfLifeExpirationDate);
+                this.shelfLifeUpdateModalData.remainingRoomMinutes = data.remainingRoomMinutes;
+            }
+        });
+    }
+
+    shelfLifeUpdateModalClickOk() {
+        let params = {
+            "businessUnit":            this.userData.businessUnit,
+            "tcmInventoryPk":          this.shelfLifeUpdateModalData.tcmInventoryPk,
+            "manufactureDate":         this.dateToFrmtDate(this.shelfLifeUpdateModalData.manufactureDate),
+            "shelfLifeExpirationDate": this.dateToFrmtDate(this.shelfLifeUpdateModalData.shelfLifeExpirationDate),
+            "remainingRoomMinutes":    this.shelfLifeUpdateModalData.remainingRoomMinutes
+        };
+        this.tcDetailService.updateInventoryFromTC(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(message);
+                angular.element('#warningMessageTcMassDataEntry').modal('show');
+            }
+            angular.element('#shelfLifeUpdateModal').modal('hide');
+            this.triggerDeviceApprovalAfterTcComplete();
+        });
+    }
+
+    calculateShelfLifeExpirationDate() {
+        this.shelfLifeUpdateModalData.shelfLifeExpirationDate = angular.copy(this.shelfLifeUpdateModalData.manufactureDate);
+        this.shelfLifeUpdateModalData.shelfLifeExpirationDate.setDate(this.shelfLifeUpdateModalData.manufactureDate.getDate()
+                                                + this.shelfLifeUpdateModalData.shelfLife);
     }
 }
 
