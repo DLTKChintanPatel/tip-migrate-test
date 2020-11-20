@@ -10063,3 +10063,7 @@ FIELD_EXCEEDS_CHARACTER_LIMIT = The %1% field exceeds character limit %2%.
 UPPER_LEVEL_INVENTORY_ITEM_NUMBER=Upper Level Inventory Item Number
 PLEASE_ENTER_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING=Please enter Inventory Item Number before continuing
 PLEASE_ENTER_VALID_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING=Please enter a valid Inventory Item Number before continuing
+INVENTORY_ITEM_NUMBER_UPDATE=Inventory Item Number Update
+ITEM_MASTER_SHELF_LIFE_DAYS=Item Master - Shelf Life Days
+ITEM_MASTER_ROOM_LIFE_MINUTES=Item Master - Room Life Minutes
+UPDATE_FROM_LAST_RECORD=Update from Last Record

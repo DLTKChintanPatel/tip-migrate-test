@@ -28,7 +28,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 		BEGIN
             INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
-            VALUES (957, 'UPPER_LEVEL_INVENTORY_ITEM_NUMBER', 'UPPER_LEVEL_GROUP', 'text', 'SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER', 'T');
+            VALUES (962, 'UPPER_LEVEL_INVENTORY_ITEM_NUMBER', 'UPPER_LEVEL_GROUP', 'text', 'SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER', 'T');
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 NULL;
@@ -36,7 +36,7 @@ BEGIN
       
         BEGIN
             INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER)
-            VALUES ('SN_TC', 961, 53);
+            VALUES ('SN_TC', 962, 53);
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 NULL;
@@ -44,7 +44,7 @@ BEGIN
       
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE , Q_FIELD_ID , Q_ORDER)
-            VALUES ('SN_TC', 961, 7);
+            VALUES ('SN_TC', 962, 7);
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 NULL;

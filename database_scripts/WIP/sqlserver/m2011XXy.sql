@@ -26,25 +26,25 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    select @cnt = count(1) from q_field where id = 961;
+    select @cnt = count(1) from q_field where id = 962;
     if @cnt < 1
     BEGIN
       INSERT INTO Q_FIELD (ID, DISPLAY_KEY , GROUPING_KEY , Q_OP_GROUP_NAME , DB_FIELD , FORCE_UPPER )
-      VALUES (961, 'UPPER_LEVEL_INVENTORY_ITEM_NUMBER', 'UPPER_LEVEL_GROUP', 'text', 'SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER', 'T');
+      VALUES (962, 'UPPER_LEVEL_INVENTORY_ITEM_NUMBER', 'UPPER_LEVEL_GROUP', 'text', 'SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER', 'T');
     End;
 
-    select @cnt = count(1) from q_type_fields where q_type = 'SN_TC' and q_field_id = 961;
+    select @cnt = count(1) from q_type_fields where q_type = 'SN_TC' and q_field_id = 962;
     if @cnt < 1
     BEGIN
       INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER  )
-      VALUES ('SN_TC', 961, 53);
+      VALUES ('SN_TC', 962, 53);
     End;
 
-    select @cnt = count(1) from q_type_quickfield where q_type = 'SN_TC' and q_field_id = 961;
+    select @cnt = count(1) from q_type_quickfield where q_type = 'SN_TC' and q_field_id = 962;
     if @cnt < 1
     BEGIN
-      INSERT INTO Q_TYPE_FIELDS (Q_TYPE , Q_FIELD_ID , Q_ORDER  )
-      VALUES ('SN_TC', 961, 7);
+      INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE , Q_FIELD_ID , Q_ORDER  )
+      VALUES ('SN_TC', 962, 7);
     End;
   
 	-- ----------------------------------------------------------------------

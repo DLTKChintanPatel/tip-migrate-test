@@ -1,4 +1,4 @@
-// LINT_TAG A3AF35F6E6F0E7D3F0BB2E8EB56749BE8C5B60E7CDD6C7B57D04197C0EEAE464
+// LINT_TAG E7AC69469F61F070607413B6B38A4264FD30A1054CD9CF65742B39771E8B0FC4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1569,5 +1569,27 @@ public class TcmInventoryDAO extends BaseDAO{
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<ImMaterialAllocation> inventory = session.createQuery(criteria).getResultList();
         return inventory;
+    }
+
+    @Transactional
+    public TcmInventory getLatestInventoryByUpperLevelWorkOrder(String workOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT TCM_INVENTORY.* FROM SN_UPPER_LEVEL SN_UPPER_LEVEL \n");
+        sql.append("    INNER JOIN TCM_INVENTORY TCM_INVENTORY \n");
+        sql.append("        ON TCM_INVENTORY.INVENTORY_ITEM_NUMBER = SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER \n");
+        sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT \n");
+        sql.append("        WHERE SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("        AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder \n");
+        sql.append("        AND TCM_INVENTORY.R_STATUS = 'A' \n");
+        sql.append("        ORDER BY TCM_INVENTORY.DATE_REVISED DESC");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), TcmInventory.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+
+        List<TcmInventory> inventoryList = query.list();
+
+        return inventoryList.get(0);
     }
 }
