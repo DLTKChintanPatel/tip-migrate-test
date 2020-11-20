@@ -1,4 +1,4 @@
-// LINT_TAG FE5FE154C47A66579170F9F8617D3B46FA7E9E5B0B07BBB4603828279B4F4398
+// LINT_TAG ED37218C7BC1B7798F6B70E7D6D5C2EAE4CC961D5EB0EB164D7D44633AC13A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7477,7 +7477,9 @@ class ShopFloorExecutionController extends ComponentController {
                         let datagrid = getGridInstance(this.tcLowerLevelGridContainer);
                         let newSelectedLowerRecord = this.getSimilarLowerRecords(prevCurrentRecord)
                             .find(r => (r.lotCode == null || r.lotCode == "") && (r.llSerialNumber == null || r.llSerialNumber == ""));
-                        datagrid.selectRowsByIndexes(this.getTcGridRowIndexByRecord(newSelectedLowerRecord));
+                        if (newSelectedLowerRecord) {
+                            datagrid.selectRowsByIndexes(this.getTcGridRowIndexByRecord(newSelectedLowerRecord));
+                        }
                     }
                 }, 300);
                 return deferred.resolve([]);
