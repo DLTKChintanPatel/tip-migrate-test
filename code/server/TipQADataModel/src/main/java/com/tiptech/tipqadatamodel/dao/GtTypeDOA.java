@@ -1,4 +1,4 @@
-// LINT_TAG FC0E499A739FE28979391AD942EE24D7A24BFFC7D4E6DF175550EEBEEB50AE05
+// LINT_TAG 82F9E52349E4EE46CA993C7B1D5AB324FBC80FED956E2B64C207D77EC53C72CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1132,5 +1132,12 @@ public class GtTypeDOA extends BaseDAO {
         
         return gtType;
     }
-    
+
+    public GtTypeHist getGtTypeHistByRevision(Session session, String gtype, long typeRev, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "gtype", gtype));
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", typeRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(session, GtTypeHist.class, conditions);
+    }
 }

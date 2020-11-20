@@ -1,4 +1,4 @@
-// LINT_TAG 21B9AEEE052564FD6EF9E459A4DA39FD681FA5FC2C1D34BAE857D47B23B69E9E
+// LINT_TAG 6EF1E229B2BA7FE2578D99A568581BE6A352D3C991BC7660D3FCC5420D814AF1
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -24,21 +24,22 @@ public class GSetupDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public GSetup getGSetup() {
+    public GSetup getGSetup(String menuHeading) {
         Session session = sessionFactory.getCurrentSession();
-        return getGSetup(session);
+        return getGSetup(session, menuHeading);
     }
     
-    public GSetup getGSetup(Session session) {
+    public GSetup getGSetup(Session session, String menuHeading) {
         Criteria cr = session.createCriteria(GSetup.class)
-                .add(Restrictions.eq("menuHeading", "TIP"))
+                .add(Restrictions.eq("menuHeading", menuHeading))
         .addOrder(Order.desc("gsetupSn"))
         .setMaxResults(1);
         
         GSetup result = (GSetup) cr.uniqueResult();
-        
-        DbVersionInfo versionInfo = new DbVersionInfo();
-        result.setDbVersionInfo(versionInfo.getDatabaeVersionInfo(session));
+        if (result != null) {
+            DbVersionInfo versionInfo = new DbVersionInfo();
+            result.setDbVersionInfo(versionInfo.getDatabaeVersionInfo(session));
+        }
         return result;
     }
     

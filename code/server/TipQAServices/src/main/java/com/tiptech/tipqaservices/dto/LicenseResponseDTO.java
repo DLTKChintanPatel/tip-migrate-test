@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -61,7 +62,55 @@ public class LicenseResponseDTO extends BaseDTO {
     private boolean isNamedUser;
     private long moduleSet;
     private int overageDelayInSeconds;
+    private boolean fme;
+    private boolean rsk;
+    public boolean viewonlylicense;
+    public boolean customerlicense;
+    public boolean supplierlicense;
+    private long viewonlyseats;
+    private long customerseats;
+    private long supplierseats;
 
+
+    public boolean isViewonlylicense() {
+        return viewonlylicense;
+    }
+
+    public void setViewonlylicense(boolean viewonlylicense) {
+        this.viewonlylicense = viewonlylicense;
+    }
+
+    public boolean isCustomerlicense() {
+        return customerlicense;
+    }
+
+    public void setCustomerlicense(boolean customerlicense) {
+        this.customerlicense = customerlicense;
+    }
+
+    public boolean isSupplierlicense() {
+        return supplierlicense;
+    }
+
+    public void setSupplierlicense(boolean supplierlicense) {
+        this.supplierlicense = supplierlicense;
+    }
+
+    public boolean isFme() {
+        return fme;
+    }
+
+    public void setFme(boolean fme) {
+        this.fme = fme;
+    }
+
+    public boolean isRsk() {
+        return rsk;
+    }
+
+    public void setRsk(boolean rsk) {
+        this.rsk = rsk;
+    }
 
     public LicenseResponseDTO() {
         overageDelayInSeconds = 0;
@@ -89,6 +138,30 @@ public class LicenseResponseDTO extends BaseDTO {
 
     public void setSfeSeats(long sfeSeats) {
         this.sfeSeats = sfeSeats;
+    }
+
+    public long getViewonlyseats() {
+        return viewonlyseats;
+    }
+
+    public void setViewonlyseats(long viewonlyseats) {
+        this.viewonlyseats = viewonlyseats;
+    }
+
+    public long getCustomerseats() {
+        return customerseats;
+    }
+
+    public void setCustomerseats(long customerseats) {
+        this.customerseats = customerseats;
+    }
+
+    public long getSupplierseats() {
+        return supplierseats;
+    }
+
+    public void setSupplierseats(long supplierseats) {
+        this.supplierseats = supplierseats;
     }
 
     public String getSiteName() {
@@ -394,4 +467,5 @@ public class LicenseResponseDTO extends BaseDTO {
     public void setApq(boolean apq) {
         this.apq = apq;
     }
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 878B7A6A66F1A477BE74B798922B794CF15EF10AFE747EDC20F9B17898D0C839
+// LINT_TAG C57F5D06A59805A2161B6769A97D8038856318B22FE36971646D9D4C6B63A31C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GetRiTransactListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
@@ -32,6 +33,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
+import com.tiptech.tipqaservices.dto.GetRiTransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
@@ -175,6 +177,21 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RiTransactHistListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/getRiTransactList", method = RequestMethod.PUT)
+    public GetRiTransactListResponseDTO getRiTransactList(@RequestBody GetRiTransactListRequestDTO req) {
+        GetRiTransactListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getRiTransactList(req);
+            }
+        } catch (Throwable e) {
+            response = new GetRiTransactListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

@@ -1,4 +1,4 @@
-// LINT_TAG A621D502BE4FBFE6D6ED99CFC0FB2A540BC7A736D9B48374B6B3B979DDE1E536
+// LINT_TAG 6AA6AA2FD6C2A675753629711309618204C4B393CA29BBCEC25D3B422C16965A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -63,6 +63,7 @@ import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
@@ -120,6 +121,7 @@ import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
+import com.tiptech.tipqaservices.dto.SnSpecInstructionsReportDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -3048,7 +3050,8 @@ public class ManufacturingPlanService {
         parameters.put("planData", fillManufacturingPlanPlanHeaderData(request, planComments, changeComments, planApproval, businessUnits, attachmentList));
         parameters.put("summaryChangeData", fillManufacturingPlanSummaryChangeData(request, businessUnits));
         parameters.put("approvalData", reportService.convertSingleObjectToJRBeanCollection(planApproval));
-        parameters.put("routingData", fillManufacturingPlanRouteData(request, attachmentList));
+        parameters.put("routingData", fillManufacturingPlanRouteData(request, attachmentList, false));
+        parameters.put("routingListData", fillManufacturingPlanRouteData(request, attachmentList, true));
         parameters.put("operationCodeData", fillManufacturingPlanOperationData(request, businessUnits));
         parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnits, attachmentList));
         parameters.put("planComments", planComments.toString());
@@ -3091,7 +3094,8 @@ public class ManufacturingPlanService {
                             routeCode.getAlternate());
     }
     
-    private JRBeanCollectionDataSource fillManufacturingPlanRouteData(GetSpecificInstructiosForPlanRequestDTO request, List <AttachmentRequestDTO> attachmentList) {
+    private JRBeanCollectionDataSource fillManufacturingPlanRouteData(GetSpecificInstructiosForPlanRequestDTO request
+            , List <AttachmentRequestDTO> attachmentList, boolean isRoutingListData) {
         RoutingStepRelationResponseDTO routeCodeDetails = getRouteCodeByManufacturingPlan(
                 request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit());
         ManufacturingPlanReportRouteDataDTO routeData = new ManufacturingPlanReportRouteDataDTO();
@@ -3100,7 +3104,11 @@ public class ManufacturingPlanService {
         if(routeCode != null) {
             copyProperties(routeCode, routeData);
             routeData.convertRouteTypeKeyToValue();
-            routeData.setRoutingStep(new JRBeanCollectionDataSource(getRouteOperationStepsDetailsForRoute(routeCode)));
+            List<GRouteOperationStepsDetailsDTO> routeOpStepData = getRouteOperationStepsDetailsForRoute(routeCode);
+            if(isRoutingListData){
+                convertOperationStepDataForMFGReport(routeOpStepData);
+            }
+            routeData.setRoutingStep(new JRBeanCollectionDataSource(routeOpStepData));
             fillManufacturingPlanGenericApprovalData(routeData, request, routeCode, attachmentList);
             routeDataSource = reportService.convertSingleObjectToJRBeanCollection(routeData);
         }
@@ -3216,9 +3224,18 @@ public class ManufacturingPlanService {
     }
     
     private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetSpecificInstructiosForPlanRequestDTO request, List<String> businessUnits, List <AttachmentRequestDTO> attachmentList) {
-        List<SnSpecInstructions>  specificInstructionData = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
-        attachmentList = new ArrayList<>(); 
+        List<SnSpecInstructionsReportDTO> specificInstructionData = new ArrayList<>();
+        attachmentList = new ArrayList<>();
         attachmentList.size();// To fix lint issue
+        List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
+        for(SnSpecInstructions specInstructions : specificInstructionList){
+            SnSpecInstructionsReportDTO specInstructionsReportDTO = new SnSpecInstructionsReportDTO();
+            copyProperties(specInstructions, specInstructionsReportDTO);
+            specInstructionsReportDTO.setSpecInstText(
+                    getTextForMfgReport(specInstructionsReportDTO.getSpecInstMtsn(), specInstructionsReportDTO.getBusinessUnit()));
+            specificInstructionData.add(specInstructionsReportDTO);
+        }
+
         return new JRBeanCollectionDataSource(specificInstructionData);
     }
     
@@ -3393,5 +3410,38 @@ public class ManufacturingPlanService {
             instruction.setAlternate(toPlan.getAlternate());
             instructionsList.add(instruction);
         }
+    }
+
+    private void convertOperationStepDataForMFGReport(List<GRouteOperationStepsDetailsDTO> routeOpRelList) {
+        for(int idx=0; idx<routeOpRelList.size(); idx++){
+            routeOpRelList.get(idx)
+                    .setLaunchExternalType(getFullFormOperationMethod(routeOpRelList.get(idx).getLaunchExternalType()));
+            switch(routeOpRelList.get(idx).getAltOperation()){
+                case "Y":
+                    routeOpRelList.get(idx).setAltOperation("Yes");
+                case "N":
+                    routeOpRelList.get(idx).setAltOperation("No");
+                default:
+            }
+        }
+    }
+
+    private String getFullFormOperationMethod(String opMethod){
+        switch (opMethod){
+            case "I":
+                return "I = " + PropertyUtil.getString("IN_PROCESS_INSPECTION");
+            case "S":
+                return "S = " + PropertyUtil.getString("SIMPLE_TEST_INSPECTION");
+            case "N":
+                return "N = " + PropertyUtil.getString("NORMAL_MANUFACTURING");
+            case "P":
+                return "P = " + PropertyUtil.getString("PARENT_OPERATION");
+            default:
+                return null;
+        }
+    }
+
+    private String getTextForMfgReport(Long mtsn, String businessUnit){
+        return reportService.getTextForReport(mtsn, businessUnit, true, "SN", "A");
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7E73F6F3EC83D216EFF21D6D099E9B30C5973819BD1517EE68C00BD703455921
+// LINT_TAG 1649F96A43E91BBBEFD57A163883C04C7ABFD27343A77401558FB4CDC9FC2505
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO 
     private List<DefectDTO> defects;
     private boolean userAcceptedAllWarnings;
     private List<NcCustomElementDataDTO> customElementsData;
+    private String fromModuleName;
 
     public long getParentSN() {
         return parentSN;
@@ -50,6 +51,14 @@ public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO 
 
     public void setCustomElementsData(List<NcCustomElementDataDTO> customElementsData) {
         this.customElementsData = customElementsData;
+    }
+
+    public String getFromModuleName() {
+        return fromModuleName;
+    }
+
+    public void setFromModuleName(String fromModuleName) {
+        this.fromModuleName = fromModuleName;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG 88E5FBF166A82E160AB2F55D95A17E1D41D4C8604A013BE19BD8F93C5D4B0DC0
+// LINT_TAG BA3249E3601664780DF6120978FE69BC000B63CE1F82E76282B67B0B0E1841FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1005,6 +1005,7 @@ public class InterfaceToTipQaDataService {
                                 response = stgBomDAO.saveOrUpdate(snBomUpperOld);
                             } catch (Exception ex) {
                                 response = false;
+                                ex.printStackTrace();
                                 String stackTrace =  AgentUtil.getStackTraceMessage(ex);
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         agentLogExceptionPrefix + ex.getMessage(), logs, stackTrace);
@@ -1039,6 +1040,7 @@ public class InterfaceToTipQaDataService {
                         response = stgBomDAO.saveOrUpdate(snBomUpper);
                     } catch (Exception ex) {
                         response = false;
+                        ex.printStackTrace();
                         String stackTrace =  AgentUtil.getStackTraceMessage(ex);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 agentLogExceptionPrefix + ex.getMessage(), logs, stackTrace);
@@ -1069,6 +1071,7 @@ public class InterfaceToTipQaDataService {
                             }
                             itemDAO.updateOrSaveObject(snBomUpper);
                         } catch (Exception ex) {
+                            ex.printStackTrace();
                             errorMessage = ex.getMessage();
                             String stackTrace =  AgentUtil.getStackTraceMessage(ex);
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -1091,6 +1094,7 @@ public class InterfaceToTipQaDataService {
                             setErrorStatusInParentStgTable(logId, logs, latestParentStgWorkOrder, stgWorkOrderDAO, agentInfo, workOrderExceptionPrefix);
                         }
                     } catch (Exception e) {
+                        e.printStackTrace();
                         String stackTrace =  AgentUtil.getStackTraceMessage(e);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 agentLogExceptionPrefix + e.getMessage(), logs, stackTrace);
@@ -1101,6 +1105,7 @@ public class InterfaceToTipQaDataService {
             response = true;
 
         } catch (Exception e) {
+            e.printStackTrace();
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     agentLogExceptionPrefix + (isErrorFromBOMLower? "Error in BOM Lower: ":"") + e.getMessage(), logs, stackTrace);
@@ -1291,6 +1296,7 @@ public class InterfaceToTipQaDataService {
                 } catch (Exception ex) {
                     lowerBomResponse = false;
                     errorMessage = ex.getMessage();
+                    ex.printStackTrace();
                     String stackTrace =  AgentUtil.getStackTraceMessage(ex);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             agentLogExceptionPrefix + ex.getMessage(), logs, stackTrace);
@@ -8482,6 +8488,7 @@ stgSpecificCriteria.getSiteCode() : null,
             newSnLowerLevel.setWorkOrder(stgSnConfig.getLlWorkOrder());
             newSnLowerLevel.setCustomerReportable(stgSnConfig.getLlCustomerReportable());
             newSnLowerLevel.setLineReplaceableUnit(stgSnConfig.getLlLineReplaceableUnit());
+            newSnLowerLevel.setLlSupplyType(stgSnConfig.getLlSupplyType());
             lowerLevelConfigForReq.add(newSnLowerLevel);
         }
 

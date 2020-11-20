@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
@@ -123,7 +124,7 @@ public class NotificationService {
     
     public void sendNotificationForSessionOut(String userName, String businessUnit) {
         try {
-            GSetup gSetup = gSetupDAO.getGSetup();
+            GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
             if(!StringHelper.isNullorEmpty(gSetup.getInactiveUserNotify())) {
                 AcIds acIds = accessControlDAO.getLoginId(gSetup.getInactiveUserNotify());
                 if(acIds != null && !StringHelper.isNullorEmpty(acIds.getEmail())) {

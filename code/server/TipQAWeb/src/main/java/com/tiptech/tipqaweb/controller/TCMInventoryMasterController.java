@@ -1,4 +1,4 @@
-// LINT_TAG C0ABEC764A852156C5974BC16568572126999E03668C32F1D9390F52D0A523D8
+// LINT_TAG 99B3FBFCB699FC7C60F9F0770D980002767BC6C9DEF8F344A86003A2E53DFBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,28 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ImSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryGetMaxContainerDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryValidatePoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
+import com.tiptech.tipqadatamodel.dto.TcmReQualificationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
@@ -25,7 +46,6 @@ import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -86,11 +106,7 @@ public class TCMInventoryMasterController {
         TCMInventorySaveOrUpdateResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
-                response = tcmInventoryMasterService.saveOrUpdateInventory(req);
-                
-                if(response.getInventory() != null && StringUtils.isNotEmpty(response.getInventory().getReceiverNumber()) ) {
-                    tcmInventoryMasterService.performRiRelatedUpdates(response, response.getInventory(), req.isIsNew());
-                }
+                response = tcmInventoryMasterService.saveOrUpdateInventory(req, true);
             }
         } catch (Throwable e) {
             response = new TCMInventorySaveOrUpdateResponseDTO();

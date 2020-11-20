@@ -1,4 +1,4 @@
-// LINT_TAG CD32BB6945E94F7A4232192D71734424FE789959832298A448BFECC8413CCC98
+// LINT_TAG DFF40667352010E98C3ECE8458DEC4C7C843FD0AEE832D55D84E28294339B04B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataResponseDTO;
@@ -998,7 +999,7 @@ public class NonconformanceListService {
         
         if(!isNull(ignoreSupplierRestriction)) {}
 
-        GSetup setup = gSetupDAO.getGSetup();
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int)setup.getMaxRecordCount();
         int maxplus = 0;
         if(max > 0) {

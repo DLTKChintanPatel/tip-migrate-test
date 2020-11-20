@@ -1,4 +1,4 @@
-// LINT_TAG A1E35A6F1B82D6CDEC81E03F717AFFCA9A42BF7F8ADBFDE12BC400CC48B188C6
+// LINT_TAG 5E4017F8E4414EC33E6CAA0E8C9A8E5E1AC9154719CD38781DAC19BBEE6A046E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -170,6 +170,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -1321,7 +1322,7 @@ public class ShopFloorService {
     }
     
     private void completeLoginValidate(AcIds acIds, SupervisorAuthenticateRequestDTO req, SupervisorAuthenticateResponseDTO response) throws SQLException, Exception{
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         if ( gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount() ) {
             response.setMessage( "CONTACT_SYSTEM_ADMIN" );
             return;
@@ -1364,7 +1365,7 @@ public class ShopFloorService {
                 return;
             }
 
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         if ( gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount() ) {
             response.setMessage( "CONTACT_SYSTEM_ADMIN" );
             return;
@@ -2438,7 +2439,7 @@ public class ShopFloorService {
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
         Integer dcnt = 0;
         
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int maxCnt = (int) gSetup.getMaxRecordCount();
 
         String customer = userInfo.getRestrictCustomer();

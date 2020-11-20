@@ -1,4 +1,4 @@
-// LINT_TAG 81852BEA154A23CF84BCA4D1C31095FD5E05E33CA590B488CD400CB97FA524DE
+// LINT_TAG B7C35959BA027B268B2E3CB429D4044822B1266C7CD2F1BD175FA355077D90D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SfePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
@@ -46,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.SfePriority;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -261,8 +263,9 @@ public class WorkOrderService {
 
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
-//    @Autowired
-//    private ShopFloorDAO shopFloorDAO;
+
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
 
     private static final String TRUE_FLAG = "T";
 
@@ -1226,37 +1229,49 @@ public class WorkOrderService {
 
 //            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
 //                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
-            SnSpecInstructions instruction = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(),
-                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum());
-            MemoRequestDTO memoReq = new MemoRequestDTO();
-            memoReq.setModuleType("SN");
-            memoReq.setBusinessUnit(req.getBusinessUnit());
-            memoReq.setrStatus("A");
-            SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
-            if(instruction != null){
-                PropertyHelper.copyProperties(instruction, iDto);
-                if(dto.getChangeEventNum() != null) {
-                    iDto.setEditedSn(dto.getChangeEventNum() != instruction.getChangeEventNum());
-                }
-                if(instruction.getSpecInstMtsn() != null) {
-                    memoReq.setMtsn(instruction.getSpecInstMtsn());
-                    MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
-                    iDto.setInstText(memo.getMemoHtml());
-                    CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(instruction.getSnSpecInstructionsPk(),
-                            instruction.getSpecInstRev(), instruction.getBusinessUnit(), "SN", "specificInstructions");
-                    CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
-                    if (!isNull(customElementResponse.getElements()) && !customElementResponse.getElements().isEmpty()) {
-                        StringBuilder sb = new StringBuilder(1024);
-                        sb.append("Custom Data Segments: \n");
-                        for (CustomElementDTO element : customElementResponse.getElements()) {
-                            sb.append(element.getLabel() + "\n");
+            List<SnSpecInstructions> instructionList = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(), req.getBusinessUnit(),
+                    dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum());
+
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList);
+            instructionList = instructionList.stream().filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn()).findFirst().isPresent()).collect(Collectors.toList());
+
+            List<SnSpecInstructionsDTO> specialList = new ArrayList<>();
+
+            for (SnSpecInstructions instruction : instructionList) {
+
+                MemoRequestDTO memoReq = new MemoRequestDTO();
+                memoReq.setModuleType("SN");
+                memoReq.setBusinessUnit(req.getBusinessUnit());
+                memoReq.setrStatus("A");
+                SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
+
+                if(instruction != null){
+                    PropertyHelper.copyProperties(instruction, iDto);
+                    if(dto.getChangeEventNum() != null) {
+                        iDto.setEditedSn(req.getChangeEventNum() != instruction.getChangeEventNum());
+                    }
+                    if(instruction.getSpecInstMtsn() != null) {
+                        memoReq.setMtsn(instruction.getSpecInstMtsn());
+                        MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
+                        iDto.setInstText(memo.getMemoHtml());
+                        CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(instruction.getSnSpecInstructionsPk(),
+                                instruction.getSpecInstRev(), instruction.getBusinessUnit(), "SN", "specificInstructions");
+                        CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
+                        if (!isNull(customElementResponse.getElements()) && !customElementResponse.getElements().isEmpty()) {
+                            StringBuilder sb = new StringBuilder(1024);
+                            sb.append("Custom Data Segments: \n");
+                            for (CustomElementDTO element : customElementResponse.getElements()) {
+                                sb.append(element.getLabel() + "\n");
+                            }
+                            iDto.setSegmentList(sb.toString());
                         }
-                        iDto.setSegmentList(sb.toString());
                     }
                 }
+                specialList.add(iDto);
             }
-            List<SnSpecInstructionsDTO> specialList = new ArrayList<>();
-            specialList.add(iDto);
+
+
 //            for (SnSpecInstructions inst : iList) {
 //                SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
 //                PropertyHelper.copyProperties(inst, iDto);

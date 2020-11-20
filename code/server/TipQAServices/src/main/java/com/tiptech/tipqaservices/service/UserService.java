@@ -1,4 +1,4 @@
-// LINT_TAG 7602CEE20D6C0FD33B41080077638CE7C634AD42BF752CAD057B55BBFDC8D129
+// LINT_TAG BC56DFFC60712707E669D011E03CE6A445D11757B68F5EFA2A10AEF78757F115
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -209,7 +209,7 @@ public class UserService {
             }
         }
 
-        GSetup gSetup = gSetupDAO.getGSetup();
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         gSetup.setFrcPasswordChg(new Long(90));
         short inactiveDays = 365; 
         gSetup.setPasswdInactiveNumDays(inactiveDays);
@@ -950,7 +950,7 @@ public class UserService {
             strPwErrorMessage = "PASSWORD_SAME_AS_CURRENT_ONE";
         } else {
 
-            GSetup gSetup = gSetupDAO.getGSetup();
+            GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
 
             if(gSetup.getPasswdMinLength() > 0 && newpassword.length() < gSetup.getPasswdMinLength()) {
                 strPwErrorMessage = "PASSWORD_LESSTHAN_REQUIRED_LENGTH";

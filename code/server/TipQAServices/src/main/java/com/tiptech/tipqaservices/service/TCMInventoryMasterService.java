@@ -1,4 +1,4 @@
-// LINT_TAG 555F6CEA2A108B5378F19049983F5E960FF86EF75E1FCF1F1C62169B9767218E
+// LINT_TAG A28EE1A157D44BE06E5574CFFF8DA18BEE1D2B0EA6596F1CBFC1C01E581F2D79
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-//import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
@@ -263,7 +262,7 @@ public class TCMInventoryMasterService {
     }
     
     @Transactional
-    public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
+    public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(TCMInventorySaveOrUpdateRequestDTO req, boolean shouldPerformRiRelatedUpdates) throws Throwable {
         TCMInventorySaveOrUpdateResponseDTO response = new TCMInventorySaveOrUpdateResponseDTO();
         
         TcmInventory reqInventory = req.getInventory();
@@ -296,103 +295,179 @@ public class TCMInventoryMasterService {
                 && reqInventory.getManufactureDate() == null ) {
             response.setMessage("PLEASE_ENTER_MANUFACTURE_DATE");
         }
+
+        TCMInventorySaveOrUpdateResponseDTO processedResponse = response;
             
         if(StringUtils.isEmpty(response.getMessage())) {
-            if (req.isIsNew()) {
-                inventory = new TcmInventory();
-                inventory.setBusinessUnit(req.getBusinessUnit());
-                inventory.setInventoryItemNumber(reqInventory.getInventoryItemNumber());
-                inventory.setCommentMtsn(0);
-                inventory.setRevision(0);
-            }
-            
-            String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision" };
-            PropertyHelper.copyProperties(reqInventory, inventory, exclude);
-            
-            if (StringHelper.isNullorEmpty(inventory.getContainerOpened())) {
-                inventory.setContainerOpened("F");
-            }
-            if (StringHelper.isNullorEmpty(inventory.getMslLevel())) {
-                inventory.setMslLevel("1");
-            }
-            
-            if(req.isIsNew()){
-                this.checkRiRelatedInfo(session, response, inventory);
-                if(!StringHelper.isNullorEmpty(response.getMessage())){
-                    return response;
-                }
-            }
-            
-            Date now = utilDAO.getDBCurrentDate(session);
-            if ( req.isIsNew() && inventory.getDateOfInventory() == null ) {
-                if ( StringUtils.isNotEmpty(inventory.getReceiverNumber()) ) {
-                    RiRecord riRecord = riRecordDAO.getRiRecordByReceiverNum(session, inventory.getReceiverNumber(), inventory.getBusinessUnit(), null);
-                    if (riRecord != null) {
-                        inventory.setDateOfInventory(riRecord.getDateRec());
-                    }
-                }
-                if (inventory.getDateOfInventory() == null) {
-                    inventory.setDateOfInventory(now);
-                }
-            }
-            
-            Long warndays = partObj.getWarnDaysPastManufacture();
-            if (inventory.getManufactureDate() != null && warndays != null && warndays > 0 && !req.isAcceptedWarn()) {
-                Date manDate = inventory.getManufactureDate();
-                Date invDate = inventory.getDateOfInventory();
-                long milli = invDate.getTime() - manDate.getTime();
-                long dayDif = milli / 86400000;  //(1000 * 60 * 60 * 24)
-                if (dayDif > warndays) {
-                    throw new Exception("WARN_DAYS_PAST_MANUFACTURE_EXCEEDED");
-                }
-            }
-            
-            if(req.isCommentUpdated()){
-                inventory.setCommentMtsn(memosDAO.updateMemo(session, "TCM", req.getCommentText(), req.getBusinessUnit(), inventory.getCommentMtsn()));
-            }
-            
-            TipUtils.dateEqual(now, now);
-            Long days = partObj.getShelfLife();
-            if ((days != null && days > 0) || (req.isIsNew() && reqInventory.getShelfLifeExpirationDate() == null)) {
-                int idays = (days == null) ? 0 : days.intValue();
-                Calendar cal = Calendar.getInstance();
-                if ( inventory.getManufactureDate() != null ) {
-                    cal.setTime(inventory.getManufactureDate());
-                } else {
-                    cal.setTime(inventory.getDateOfInventory());
-                }
-                cal.add(Calendar.DAY_OF_YEAR, idays);
-                inventory.setShelfLifeExpirationDate(cal.getTime());
-            }
-            inventory.setLifeLimitDays(partObj.getLifeLimitDays());
-            Long lifeLimitDays = partObj.getLifeLimitDays();
-            if (lifeLimitDays != null && lifeLimitDays > 0 && req.isIsNew()) {
-                int idays = (lifeLimitDays == null) ? 0 : lifeLimitDays.intValue();
-                Calendar cal = Calendar.getInstance();
-                if ( inventory.getManufactureDate() != null ) {
-                    cal.setTime(inventory.getManufactureDate());
-                } else {
-                    cal.setTime(inventory.getDateOfInventory());
-                }
-                cal.add(Calendar.DAY_OF_YEAR, idays);
-                inventory.setLifeLimitExpDate(cal.getTime());
-            }
+            processedResponse = processSaveOrUpdateInventory(session,  req, inventory, partObj);
 
-            inventory.setRevision(inventory.getRevision() + 1);
-            inventory.setDateRevised(now);
-            inventory.setRevisedBy(userInfo.getLoginId());
-            
-            tcmInventoryDAO.saveOrUpdateInventory(session, inventory, req.isIsNew());
-             
-            response.setInventory(inventory);
-            
-            //performRiRelatedUpdates(response, inventory);  moved to Controller
-            
+            if(shouldPerformRiRelatedUpdates && processedResponse.getInventory() != null && StringUtils.isNotEmpty(processedResponse.getInventory().getReceiverNumber()) ) {
+                performRiRelatedUpdates(processedResponse, processedResponse.getInventory(), req.isIsNew());
+            }
+        }
+
+        if(StringUtils.isEmpty(processedResponse.getMessage()) && !isNull(req.getNumberOfCopies()) && req.getNumberOfCopies() > 1) {
+            List<TcmInventory> inventoryList = processMultipleRecordCopy(session, req, processedResponse, partObj, shouldPerformRiRelatedUpdates);
+            response.setInventoryList(inventoryList);
+        } else {
+            response = processedResponse;
         }
         
         return response;
     }
-    
+
+    private TCMInventorySaveOrUpdateResponseDTO processSaveOrUpdateInventory(Session session, TCMInventorySaveOrUpdateRequestDTO req,
+                                                                             TcmInventory inventory, GetItemMasterQueryResponseObject partObj) throws Throwable {
+        TCMInventorySaveOrUpdateResponseDTO response = new TCMInventorySaveOrUpdateResponseDTO();
+        TcmInventory reqInventory = req.getInventory();
+        if (req.isIsNew()) {
+            inventory = new TcmInventory();
+            inventory.setBusinessUnit(req.getBusinessUnit());
+            inventory.setInventoryItemNumber(reqInventory.getInventoryItemNumber());
+            inventory.setCommentMtsn(0);
+            inventory.setRevision(0);
+        }
+
+        String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision" };
+        PropertyHelper.copyProperties(reqInventory, inventory, exclude);
+
+        if (StringHelper.isNullorEmpty(inventory.getContainerOpened())) {
+            inventory.setContainerOpened("F");
+        }
+
+        if (StringHelper.isNullorEmpty(inventory.getMslLevel())) {
+            inventory.setMslLevel("1");
+        }
+
+        if(req.isIsNew()){
+            this.checkRiRelatedInfo(session, response, inventory);
+            if(!StringHelper.isNullorEmpty(response.getMessage())){
+                return response;
+            }
+        }
+
+        Date now = utilDAO.getDBCurrentDate(session);
+        if ( req.isIsNew() && inventory.getDateOfInventory() == null ) {
+            if ( StringUtils.isNotEmpty(inventory.getReceiverNumber()) ) {
+                RiRecord riRecord = riRecordDAO.getRiRecordByReceiverNum(session, inventory.getReceiverNumber(), inventory.getBusinessUnit(), null);
+                if (riRecord != null) {
+                    inventory.setDateOfInventory(riRecord.getDateRec());
+                }
+            }
+            if (inventory.getDateOfInventory() == null) {
+                inventory.setDateOfInventory(now);
+            }
+        }
+
+        Long warndays = partObj.getWarnDaysPastManufacture();
+        if (inventory.getManufactureDate() != null && warndays != null && warndays > 0 && !req.isAcceptedWarn()) {
+            Date manDate = inventory.getManufactureDate();
+            Date invDate = inventory.getDateOfInventory();
+            long milli = invDate.getTime() - manDate.getTime();
+            long dayDif = milli / 86400000;  //(1000 * 60 * 60 * 24)
+            if (dayDif > warndays) {
+                throw new Exception("WARN_DAYS_PAST_MANUFACTURE_EXCEEDED");
+            }
+        }
+
+        if(req.isCommentUpdated()){
+            inventory.setCommentMtsn(memosDAO.updateMemo(session, "TCM", req.getCommentText(), req.getBusinessUnit(), inventory.getCommentMtsn()));
+        }
+
+        TipUtils.dateEqual(now, now);
+        Long days = partObj.getShelfLife();
+        if ((days != null && days > 0) || (req.isIsNew() && reqInventory.getShelfLifeExpirationDate() == null)) {
+            int idays = (days == null) ? 0 : days.intValue();
+            Calendar cal = Calendar.getInstance();
+            if ( inventory.getManufactureDate() != null ) {
+                cal.setTime(inventory.getManufactureDate());
+            } else {
+                cal.setTime(inventory.getDateOfInventory());
+            }
+            cal.add(Calendar.DAY_OF_YEAR, idays);
+            inventory.setShelfLifeExpirationDate(cal.getTime());
+        }
+
+        inventory.setLifeLimitDays(partObj.getLifeLimitDays());
+        Long lifeLimitDays = partObj.getLifeLimitDays();
+        if (lifeLimitDays != null && lifeLimitDays > 0 && req.isIsNew()) {
+            int idays = (lifeLimitDays == null) ? 0 : lifeLimitDays.intValue();
+            Calendar cal = Calendar.getInstance();
+            if ( inventory.getManufactureDate() != null ) {
+                cal.setTime(inventory.getManufactureDate());
+            } else {
+                cal.setTime(inventory.getDateOfInventory());
+            }
+            cal.add(Calendar.DAY_OF_YEAR, idays);
+            inventory.setLifeLimitExpDate(cal.getTime());
+        }
+
+        inventory.setRevision(inventory.getRevision() + 1);
+        inventory.setDateRevised(now);
+        inventory.setRevisedBy(userInfo.getLoginId());
+
+        tcmInventoryDAO.saveOrUpdateInventory(session, inventory, req.isIsNew());
+        response.setInventory(inventory);
+
+        return response;
+    }
+
+    private List<TcmInventory> processMultipleRecordCopy(Session session, TCMInventorySaveOrUpdateRequestDTO req,
+                                                         TCMInventorySaveOrUpdateResponseDTO processedResponse,
+                                                         GetItemMasterQueryResponseObject partObj,
+                                                         boolean shouldPerformRiRelatedUpdates) throws Throwable {
+        List<TcmInventory> inventoryList = new ArrayList<TcmInventory>();
+        String container;
+        String lotCode;
+
+        inventoryList.add(processedResponse.getInventory());
+        Long numberOfCopies = req.getNumberOfCopies();
+        TcmInventory inventory = req.getInventory();
+
+        for (Long index = 2L; index <=  numberOfCopies; index++) {
+            container = inventory.getContainer();
+            Long nextContainerNumber = tcmInventoryDAO.stringToNumberConversion(container) + 1L;
+            container = nextContainerNumber.toString();
+            inventory.setContainer(container);
+
+            lotCode = inventory.getLotCode();
+            inventory.setInventoryItemNumber(lotCode + '/' + container);
+            Long attachmentGrp = generateCopyOfAttachments(inventory);
+            inventory.setAttachmentGrp(attachmentGrp);
+            req.setInventory(inventory);
+
+            processedResponse = processSaveOrUpdateInventory(session,  req, null, partObj);
+            inventoryList.add(processedResponse.getInventory());
+
+            if(shouldPerformRiRelatedUpdates && processedResponse.getInventory() != null && StringUtils.isNotEmpty(processedResponse.getInventory().getReceiverNumber()) ) {
+                performRiRelatedUpdates(processedResponse, processedResponse.getInventory(), req.isIsNew());
+            }
+        }
+        return inventoryList;
+    }
+
+    private Long generateCopyOfAttachments(TcmInventory inventory) throws SQLException {
+        if(isNull(inventory.getAttachmentGrp()) || inventory.getAttachmentGrp() == 0) {
+            return 0L;
+        }
+        AttachmentCopyRequestDTO copyAttachmentsDTO = new AttachmentCopyRequestDTO();
+
+        copyAttachmentsDTO.setCopyFromAttachmentDTO(new AttachmentRequestDTO());
+        copyAttachmentsDTO.getCopyFromAttachmentDTO().setModuleType("TCM");
+        copyAttachmentsDTO.getCopyFromAttachmentDTO().setrStatus("A");
+        copyAttachmentsDTO.getCopyFromAttachmentDTO().setBusinessUnit(inventory.getBusinessUnit());
+        copyAttachmentsDTO.getCopyFromAttachmentDTO().setAttachmentGrp(inventory.getAttachmentGrp());
+
+        copyAttachmentsDTO.setCopyToAttachmentDTO(new AttachmentRequestDTO());
+        copyAttachmentsDTO.getCopyToAttachmentDTO().setModuleType("TCM");
+        copyAttachmentsDTO.getCopyToAttachmentDTO().setrStatus("A");
+        copyAttachmentsDTO.getCopyToAttachmentDTO().setBusinessUnit(inventory.getBusinessUnit());
+        copyAttachmentsDTO.getCopyToAttachmentDTO().setAttachmentGrp(0);
+
+        long attachmentGrp = attachmentService.copyAttachments(copyAttachmentsDTO);
+        return Long.valueOf(attachmentGrp);
+    }
+
     private void checkRiRelatedInfo(Session session, TCMInventorySaveOrUpdateResponseDTO response, TcmInventory tcmInventory){
         if(!StringHelper.isNullorEmpty(tcmInventory.getReceiverNumber())){
             List<String> buList = businessUnitService.getBusinessUnitList(session, tcmInventory.getBusinessUnit());

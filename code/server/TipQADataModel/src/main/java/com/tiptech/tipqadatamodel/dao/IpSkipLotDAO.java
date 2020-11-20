@@ -1,4 +1,4 @@
-// LINT_TAG D00ACC669A810BB08B5B76CC532D6323A6FBFD6788757EAC77DAB41E9861A40B
+// LINT_TAG F0CFC3964B4E6DD5289BCFD82B92A87C796390748D8A4EADE4A1A1E4887377D3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSkipLot;
@@ -20,9 +20,9 @@ import static java.util.Objects.isNull;;
 @Transactional
 public class IpSkipLotDAO extends BaseDAO{
 
-    public List<IpSkipLot> getIpSkipLotList(IpSkipLotListRequestDTO request, List<String> businessUnits) {
+    public List<IpSkipLot> getIpSkipLotList(IpSkipLotListRequestDTO request, String businessUnit) {
         List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "rStatus", request.getrStatus()));
         if (!isNullorEmpty(request.getPartNumber())) {
             conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partNumber", request.getPartNumber()));
@@ -75,10 +75,10 @@ public class IpSkipLotDAO extends BaseDAO{
     }
 
     public IpSkipLot getIpSkipLotRecord(String partGroup, String partNumber, String operationCode, String partRevision,
-                                        String rStatus, List<String> businessUnits, boolean isForSkipping) {
+                                        String rStatus, String businessUnit, boolean isForSkipping) {
         Session session = sessionFactory.getCurrentSession();
         List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new BaseDAO.QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new BaseDAO.QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "rStatus", rStatus));
         if (!isNullorEmpty(partGroup)) {
             conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "partGroup", partGroup));

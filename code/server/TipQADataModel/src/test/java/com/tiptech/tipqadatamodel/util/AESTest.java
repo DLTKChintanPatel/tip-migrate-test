@@ -16,10 +16,12 @@ public class AESTest {
     private static SecretKeySpec secretKey;
 
     public static void main(String[] args) throws Exception  {
-        String originalString = "The quick brown fox jumps over the lazy dog. \uD83D\uDC7B \uD83D\uDC7B";
-        String secret = "TipTechWeb2020";
-        String cipherText = "U2FsdGVkX1+tsmZvCEFa/iGeSA0K7gvgs9KXeZKwbCDNCs2zPo+BXjvKYLrJutMK+hxTwl/hyaQLOaD7LLIRo2I5fyeRMPnroo6k8N9uwKk=";
-
+        String originalString = "\"{TQALicense:{\"RegistrationID\":\"207\",\"RegistrationID\":\"207\",\"Registration Description\":\"Test\",\" InstanceID\":\"TIP_TQA\",\"Number of Users\":\"100\",\"Location\":\"Evaluation\",\"Expiration\":\"2021-03-02\",\"AC\":\"true\",\"AM\":\"true\",\"CA\":\"true\",\"GT\":\"true\",\"IP\":\"true\",\"NC\":\"true\",\"RI\":\"true\",\"SN\":\"true\",\"SPC\":\"true\",\"SR\":\"true\",\"CH\":\"true\",\"TM\":\"true\",\"DM\":\"true\",\"APQ\":\"false\",\"FME\":\"false\",\"TCM\":\"false\",\"RSK\":\"false\",\"SPR\":\"true\",\"IManu\":\"true\",\"IGeneric\":\"true\",\"IOracle\":\"true\",\"IDeltek\":\"true\",\"ISAP\":\"true\",\"SFE\":\"true\",\"SFESeats\":\"100\",\"ViewOnly\":\"true\",\"ViewOnlySeats\":\"55\",\"Supplier\":\"true\",\"SuppplierSeats\":\"105\",\"Customer\":\"true\",\"CustomerSeats\":\"125\",}}\"";
+        //String secret = "René Über"; //
+        // "TipTechWeb2020";
+       // String cipherText = "U2FsdGVkX1+tsmZvCEFa/iGeSA0K7gvgs9KXeZKwbCDNCs2zPo+BXjvKYLrJutMK+hxTwl/hyaQLOaD7LLIRo2I5fyeRMPnroo6k8N9uwKk=";
+        String secret = "TipTechWeb2020"; //
+        String cipherText ="U2FsdGVkX1+owUv6jzBftwyUMOaXMQpWQtXyG8IuwrlVTuypdmsqiGhZRSuia+s5GMMSuDdbHJmQgTbSFKfV0D9IGDuUrlyuyV7+il587Dz1o0Qz3VeEAnLQmsSIBvICt6WImP/iem1yTWcfQg39ZXU0R6Ut0NUXYMKsrVpGgDVX0Rr3ZVSwC9qqToqqvPgfMdhxutzBzwtN3y1tAnaVoP9miTAR6ZFhX5oKVO3QQg1ll3ED4hlyrZ9NY+iA7cNFeqXwCZRYrOZPml+3Evmll9SJOXi7S3EgFLrxXqnjKF4jJkcydWYP0lAvQJ0jDzhUSjvk+sLVr57jaLhhM5ejb9qagi2PBvK+61FuseH2gxUOYlpMS0cYACbxObv8o0pVQJbavv7eFWphwEs9rPHJt3SyfC/UAEuEV1/Gg6AIq4CX7h/L/XC/3ljWNeJVWlyDJS/LoO4hwFKQf10PFRllp5bK7z2UfrCIqCoojNduZWv9lUdWBItABm0bwHx2fG9kULzgwTkCHsKhc00DVRHJgpM1PHrQmq8H2nBz3nBZDanyiTr3ocwys34lbFQyvtSrJZD+6Bk3v2/XSmGx1GIZHRNTtRoMvZPd4XcKcv+5ZnKhrYuqgPn6Uch+EakI1uCYDDSZ4nw5VbqKmMarglrhJNJIaf87VaW/9EdGQCTj5XfR+GQLfSi3478kcCkkiEjSguImA/nJzZGFQeFkEpFfo+X30wkzUIDA9xOV8sAoHdVS4QCAWCUTZjU3ldEygJBd5Xja22jVVYbif90MvzT9KAuWrKjJ64L3Xq51g8edXAYdfMpeFOm6h0AJ2TyXA0vNZUWqfERrhp0erq9SjvlhL6Yq8GdRRpQnD7rsq0/0zNjx77QUV4Wi5aXDBoGQatmg";
         byte[] cipherData = Base64.getDecoder().decode(cipherText);
         byte[] saltData = Arrays.copyOfRange(cipherData, 8, 16);
 

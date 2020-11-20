@@ -1,4 +1,4 @@
-// LINT_TAG C3A2E9DC80760C42844B820835CF1C4B64CB784C525EDF949FEB9F6E911FFB3D
+// LINT_TAG 7E8A0B4176685A5AEA8B2AC3B848D27F50755F6B95D2D6FE6ABCEFA0B4BD6775
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,7 @@ public class TcmInventoryController {
         TCMInventorySaveOrUpdateResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = tcmInventoryMasterService.saveOrUpdateInventory(req);
+                response = tcmInventoryMasterService.saveOrUpdateInventory(req, false);
             }
         } catch (Exception e) {
             response = new TCMInventorySaveOrUpdateResponseDTO();

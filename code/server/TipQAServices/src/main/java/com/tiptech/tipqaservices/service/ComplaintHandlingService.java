@@ -1,4 +1,4 @@
-// LINT_TAG C401297F0CC116FA92B97210D9FFE087204E15D1F1C02173628F954946EFC835
+// LINT_TAG 6679CCF244683D198B712AAC1AD7FEDFA1B1226AA8E36AE7B699E1971D4CFFF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,6 +115,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsResponseDTO;
@@ -2419,7 +2420,7 @@ public class ComplaintHandlingService {
         
         ChListResponseDTO response = new ChListResponseDTO();
 
-        GSetup setup = gSetupDAO.getGSetup();
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int)setup.getMaxRecordCount();
         int maxplus = 0;
         if(max > 0) {

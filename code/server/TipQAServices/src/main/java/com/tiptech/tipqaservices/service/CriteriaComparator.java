@@ -1,4 +1,4 @@
-// LINT_TAG 88779DD31F68D7BA087981DF6062147F72F6A520B556B5C8AB5D0DCD664F0FA6
+// LINT_TAG 98DAD3DF98C6C8459950922A69F985DE032E6F26FAA2C4A696B4E30F63FE5987
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;

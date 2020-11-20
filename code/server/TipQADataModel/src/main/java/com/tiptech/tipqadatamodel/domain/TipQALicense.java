@@ -1,4 +1,4 @@
-// LINT_TAG FC28CACB3501A01B5C894967D4C9E655EEE3030656FA62CD8AC73D9F0F6EE6BB
+// LINT_TAG BFBB05044E72AF2879E753E0DBFB25232667810673BAC08909057EBB4BB4810E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 
@@ -17,21 +18,30 @@ import java.util.Date;
 //The name of this subclass is important to mathup with incoming json
 public class TipQALicense {
 
-
-    public String version;
+    @JsonProperty("Version")
+    public String version; //
 
     //@JsonFormat(shape=JsonFormat.Shape.STRING, pattern="yyyy-MM-dd HH:mm a z")
+    @JsonProperty("Expiration")
     public Date expiration;
-
+    @JsonProperty("InstanceID")
     public String instanceID;
+    @JsonProperty("SiteName")
     public String siteName;
+    @JsonProperty("Location")
     public String location;
+    @JsonIgnore
     public boolean RSK;
-    public boolean PSR;
+
+    public boolean SPR;
+    @JsonProperty("ModSeats")
     public long modSeats;
 
     @JsonProperty("LicenseType")
     public String licenseType;
+
+    @JsonIgnoreProperties("RegistrationID")
+    private int RegistrationID;
 
     @JsonProperty("PSSeats")
     public long psSeats;
@@ -138,22 +148,24 @@ public class TipQALicense {
     @JsonProperty("SFSSeats")
     public long sFSSeats;
 
-    @JsonProperty("FME")
+   // @JsonProperty("FME")
+   @JsonIgnore
     public boolean fme;
 
-    @JsonProperty("RSK")
+   // @JsonProperty("RSK")
+   @JsonIgnore
     public boolean rsk;
 
-    @JsonProperty("PSR")
-    public boolean psr;
-
-    @JsonProperty("ViewOnlyLicense")
+    //@JsonProperty("ViewOnly")
+    @JsonIgnore
     public boolean viewonlylicense;
 
-    @JsonProperty("CustomerLicense")
+    //@JsonProperty("Customer")
+    @JsonIgnore
     public boolean customerlicense;
 
-    @JsonProperty("SupplierLicense")
+    //@JsonProperty("Supplier")
+    @JsonIgnore
     public boolean supplierlicense;
     
     //Additional 7.7 properties and constructor:
@@ -171,14 +183,18 @@ public class TipQALicense {
 
     @JsonIgnore
     public String licenseString5;
-    @JsonIgnore
-    public int CustomerSeats;
 
+    //@JsonProperty("customerseats")
     @JsonIgnore
-    public int SupplierSetas;
-    @JsonIgnore
-    public int ViewOnlySeats;
+    public int customerseats;
 
+    //@JsonProperty("supplierseats")
+    @JsonIgnore
+    public int supplierseats;
+
+   // @JsonProperty("viewonlyseats")
+   @JsonIgnore
+    public int viewonlyseats;
 
     public TipQALicense() {
     }
