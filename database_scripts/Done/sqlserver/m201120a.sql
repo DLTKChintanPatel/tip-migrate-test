@@ -25,7 +25,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    set @res = dbo.columnExists('STG_BOM_LOWER', 'INVENTORY_ITEM_NUMBER');
+    set @res = dbo.columnExists('SN_UPPER_LEVEL', 'INVENTORY_ITEM_NUMBER');
     if @res < 1
     begin
         ALTER TABLE SN_UPPER_LEVEL ADD INVENTORY_ITEM_NUMBER NVARCHAR(60) NULL;
