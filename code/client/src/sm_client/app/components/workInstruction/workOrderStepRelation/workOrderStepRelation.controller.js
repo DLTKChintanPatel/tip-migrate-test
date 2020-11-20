@@ -1,4 +1,4 @@
-// LINT_TAG 18351C11BFA5719BB662A3CA4007F6F8433BF41FA53F30D47DFB9E3DB7996AF8
+// LINT_TAG 21355AA28B6F422AA7F11615BEC473D449B55050B6CFC802A03FB3C613AF0BC1
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -984,6 +984,7 @@ class WOOpStepRelController extends WorkInstructionController {
         datagrid.selectRows(this.selectedStep, false);
         let params = {
         };
+        params.appliesTo = [ 'APPLIES_TO_MFG' ];
         if (!this.preventPriorCompleteForOperationSteps(this.selectedStep)) {
             openOperationFindForm(this, params, false);
         }
