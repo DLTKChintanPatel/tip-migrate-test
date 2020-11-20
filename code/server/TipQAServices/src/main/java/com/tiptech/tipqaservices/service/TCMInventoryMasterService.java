@@ -1,4 +1,4 @@
-// LINT_TAG 8B60CF6AF2B65D3F42BFD3B16755FAF02159B6E899F4735118F13309A8CA6110
+// LINT_TAG 20681CF5644EFF3E01762DBC6BF7C32949B80384A59B54A09A4FEACCE2E4C1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -403,7 +403,7 @@ public class TCMInventoryMasterService {
             processedResponse = processSaveOrUpdateInventory(session,  req, inventory, partObj);
 
             if(shouldPerformRiRelatedUpdates && processedResponse.getInventory() != null && StringUtils.isNotEmpty(processedResponse.getInventory().getReceiverNumber()) ) {
-                performRiRelatedUpdates(processedResponse, processedResponse.getInventory(), req.isIsNew());
+                performRiRelatedUpdates(session, processedResponse, processedResponse.getInventory(), req.isIsNew());
             }
         }
 
@@ -543,7 +543,7 @@ public class TCMInventoryMasterService {
             inventoryList.add(processedResponse.getInventory());
 
             if(shouldPerformRiRelatedUpdates && processedResponse.getInventory() != null && StringUtils.isNotEmpty(processedResponse.getInventory().getReceiverNumber()) ) {
-                performRiRelatedUpdates(processedResponse, processedResponse.getInventory(), req.isIsNew());
+                performRiRelatedUpdates(session, processedResponse, processedResponse.getInventory(), req.isIsNew());
             }
         }
         return inventoryList;
@@ -594,7 +594,7 @@ public class TCMInventoryMasterService {
                 for(RiTransact trans : transList) {
                     transQty = transQty.add(trans.getQtySn());
                 }
-                RiTransact rTrans = riTransactDAO.getRiTransactRec(riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), "");
+                RiTransact rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), "");
                 if((riRecord.getLotQty().compareTo(transQty) == -1 || riRecord.getLotQty().compareTo(transQty) == 0) && isNull(rTrans)) {
                     response.setMessage("RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT");
                 }
@@ -602,20 +602,20 @@ public class TCMInventoryMasterService {
         }
     }
     
-    public void performRiRelatedUpdates(TCMInventorySaveOrUpdateResponseDTO response, TcmInventory tcmInventory, boolean isNew) throws Exception, Throwable{
+    public void performRiRelatedUpdates(Session session, TCMInventorySaveOrUpdateResponseDTO response, TcmInventory tcmInventory, boolean isNew) throws Exception, Throwable{
         if(!StringHelper.isNullorEmpty(tcmInventory.getReceiverNumber())){
 //            List<String> buList = businessUnitService.getBusinessUnitList(tcmInventory.getBusinessUnit());
-            RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(tcmInventory.getReceiverNumber(), tcmInventory.getBusinessUnit(), "A");
+            RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(session, tcmInventory.getReceiverNumber(), tcmInventory.getBusinessUnit(), "A");
             if(!isNull(riRecord)){
                 if("C".equals(riRecord.getInspStatus())){
                     response.setMessage("ASSOCIATED_CURRENTLY_CLOSED_AND_CANNOT_BE_UPDATED");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
                 else{
-                    RiTransact rTrans = riTransactDAO.getRiTransactRec(riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), isNew ? "" : tcmInventory.getInventoryItemNumber());
+                    RiTransact rTrans = riTransactDAO.getRiTransactRec(session, riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber(), isNew ? "" : tcmInventory.getInventoryItemNumber());
 
                      if(isNull(rTrans)){
-                         this.insertRiTransactRecord(tcmInventory, riRecord);
+                         this.insertRiTransactRecord(session, tcmInventory, riRecord);
                      }
                      else{
                          //42184 TCM: Edits to Receiver Associated Inventory Master Records Insert New Rows on Receiver. Should only happen on Insert of a new IM
@@ -625,7 +625,7 @@ public class TCMInventoryMasterService {
                                  rTrans.setRevision(rTrans.getRevision() + 1);
                                  rTrans.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
                                  riTransactDAO.saveRiTransactRec(rTrans);
-                                 this.updateTcmInventoryRecDis(tcmInventory, rTrans);
+                                 this.updateTcmInventoryRecDis(session, tcmInventory, rTrans);
                              } else if (res == 1) {
                                  RiTransact rTransNew = new RiTransact();
                                  String[] excludedProperties = {"riTransactPk", "qtySn", "riTransactSn", "dateTransact"};
@@ -640,14 +640,14 @@ public class TCMInventoryMasterService {
                                  BigDecimal newQty = rTrans.getQtySn().subtract(BigDecimal.ONE);
                                  rTrans.setQtySn(newQty);
                                  riTransactDAO.saveRiTransactRec(rTrans);
-                                 this.updateTcmInventoryRecDis(tcmInventory, rTrans);
+                                 this.updateTcmInventoryRecDis(session, tcmInventory, rTrans);
                              }
                          } else {
                              rTrans.setRevision(rTrans.getRevision() + 1);
                              rTrans.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
                              rTrans.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
-                             riTransactDAO.saveRiTransactRec(rTrans);
-                             this.updateTcmInventoryRecDis(tcmInventory, rTrans);
+                             riTransactDAO.saveRiTransact(session, rTrans);
+                             this.updateTcmInventoryRecDis(session, tcmInventory, rTrans);
                          }
                      }
                 }
@@ -655,7 +655,7 @@ public class TCMInventoryMasterService {
         }
     }
     
-    private void insertRiTransactRecord(TcmInventory tcmInventory, RiRecord riRecord) throws SQLException, Exception, Throwable{
+    private void insertRiTransactRecord(Session session, TcmInventory tcmInventory, RiRecord riRecord) throws SQLException, Exception, Throwable{
         RiTransact riTransact = new RiTransact();
         riTransact.setUidConfirmed("F");
         riTransact.setRiTransactPk(0);
@@ -676,13 +676,13 @@ public class TCMInventoryMasterService {
         riRecord.setWhoModified(userInfo.getLoginId());
         riRecord.setDateModified(dateUtils.getCurrentDBDate());
         riRecord.setRevision(riRecord.getRevision() + 1);
-        riRecordDAO.UpdateSIRecord(riRecord);
-        this.updateTcmInventoryRecDis(tcmInventory, riTransact);
+        riRecordDAO.UpdateSIRecord(session, riRecord);
+        this.updateTcmInventoryRecDis(session, tcmInventory, riTransact);
     }
     
-    private void updateTcmInventoryRecDis(TcmInventory tcmInventory, RiTransact riTransact) throws Throwable{
+    private void updateTcmInventoryRecDis(Session session, TcmInventory tcmInventory, RiTransact riTransact) throws Throwable{
         tcmInventory.setReceiverDisposition(riTransact.getAction());
-        tcmInventoryDAO.saveOrUpdateInventory(tcmInventory, false);
+        tcmInventoryDAO.saveOrUpdateInventory(session, tcmInventory, false);
     }
 
     public long getMaxContainerVal(String lotCode) {
