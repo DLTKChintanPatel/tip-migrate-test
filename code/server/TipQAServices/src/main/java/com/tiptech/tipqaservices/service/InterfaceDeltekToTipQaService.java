@@ -1,4 +1,4 @@
-// LINT_TAG D5E93E836198AAA75A3C2083B2AB14DC484641E9329217AB14ADD1352FA47275
+// LINT_TAG C3DAB9B9467F9DFFE2E40C572D790107A2D819C4C75895FD724E60EDA0D8DD88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1581,7 +1581,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date hostRecordDate = null;
             Date currentDate = null;
             String mainViewName = "TIPQA_WO_ROUTINGS_V";
-            String operationStepViewName = "TIPQA_WO_OPERATIONS_V ";
+            String operationStepViewName = "TIPQA_WO_OPERATIONS_V";
             String tableName = "WO_ROUTING";
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
             lastRan = hostDateObj.getDateModified();
