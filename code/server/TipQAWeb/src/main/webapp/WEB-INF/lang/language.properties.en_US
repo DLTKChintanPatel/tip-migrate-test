@@ -10069,3 +10069,4 @@ INVENTORY_ITEM_NUMBER_UPDATE=Inventory Item Number Update
 ITEM_MASTER_SHELF_LIFE_DAYS=Item Master - Shelf Life Days
 ITEM_MASTER_ROOM_LIFE_MINUTES=Item Master - Room Life Minutes
 UPDATE_FROM_LAST_RECORD=Update from Last Record
+GROUP_NOTE_APPLIED_TO_ALL_OPERATIONS=Group Note (Applied to all Operations)

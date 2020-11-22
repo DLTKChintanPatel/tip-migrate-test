@@ -1,4 +1,4 @@
-// LINT_TAG AACF6EB6E6A1F18B6AC53908CF47D05E59CF2410BB4B317883BB37006F38CBF9
+// LINT_TAG 4149B0B40E105AD723EFC445E33967D557C02E727F3D8B9B30D8DCA76FD3FA9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,7 @@ import com.tiptech.tipqaservices.dto.GetSfeBatchesByPksRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveSfeGroupNotesRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructinoDataForGroupManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeInstructionDataForGroupManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityRequestDTO;
@@ -1318,6 +1319,22 @@ public class ShopFloorController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SfeSetWorkingQuantityResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/saveSfeGroupNotes", method =  RequestMethod.PUT)
+    public SfeWorkOrderGroupsCreateResponseDTO saveSfeGroupNotes(@RequestBody SaveSfeGroupNotesRequestDTO request) {
+        SfeWorkOrderGroupsCreateResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = shopFloorService.saveSfeGroupNotes(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SfeWorkOrderGroupsCreateResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 380A050A38978C32B8348346CEF4B8DD826BD16FE29CD62CCF24583EE9A3FB5A
+// LINT_TAG 6CC25A3A86EF691E4895AB885106FFB73E0CF29A02E2B1191841C2B74DBEE6EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,8 @@ public class SfeWorkOrderGroups extends DomainBase {
     @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date stopDateTime;
     private String batchNumber;
+    private long groupNoteMtsn;
+    private long groupNoteAttachGrp;
 
     public long getSfeWorkOrderGroupsPk() {
         return sfeWorkOrderGroupsPk;
@@ -144,5 +146,21 @@ public class SfeWorkOrderGroups extends DomainBase {
 
     public void setBatchNumber(String batchNumber) {
         this.batchNumber = batchNumber;
+    }
+
+    public long getGroupNoteMtsn() {
+        return groupNoteMtsn;
+    }
+
+    public void setGroupNoteMtsn(long groupNoteMtsn) {
+        this.groupNoteMtsn = groupNoteMtsn;
+    }
+
+    public long getGroupNoteAttachGrp() {
+        return groupNoteAttachGrp;
+    }
+
+    public void setGroupNoteAttachGrp(long groupNoteAttachGrp) {
+        this.groupNoteAttachGrp = groupNoteAttachGrp;
     }
 }
