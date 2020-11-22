@@ -2648,7 +2648,7 @@
                         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableStopAndCompleteGroup()" ng-click="vm.startOrStopGroup('stop')"> {{ vm.vari[0].STOP_GROUP }}</button>                        
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary"> {{ vm.vari[0].GROUP_NOTE }}</button>                        
+                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.openGroupNoteModal()"> {{ vm.vari[0].GROUP_NOTE }}</button>                        
                     </div>
                     <div class="col-md-2">
                         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableStopAndCompleteGroup()" ng-click="vm.completeGroup()"> {{ vm.vari[0].COMPLETE_GROUP }}</button>                        
@@ -2662,3 +2662,27 @@
 </div>
 
 <!--SFE GROUP MANAGEMENT MODAL  END-->
+
+<!-- Group Note Modal -->
+<div class="modal2" id="groupNoteModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="col-sm-9">
+                    <h5 class="modal-title">{{vm.vari[0].GROUP_NOTE_APPLIED_TO_ALL_OPERATIONS}}</h5>
+                </div>
+                <div class="col-sm-3">
+                    <button class="btn btn-md btn-sm btn-primary pull-right" ng-click="vm.groupNoteModalOkClicked()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="slimAttachmentBar col-md-12 col-sm-12">
+                        <textarea  class="form-control" rows="15" ng-model="vm.groupNoteText" ng-change="vm.groupTextModified()"></textarea>
+                        <attachmentbar class="dropup" settings="vm.groupNoteAttachSettings" save-parent="vm.saveGroupNoteAttachment(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

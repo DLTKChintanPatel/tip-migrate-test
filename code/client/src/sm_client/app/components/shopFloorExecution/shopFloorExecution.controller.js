@@ -1,4 +1,4 @@
-// LINT_TAG 147287DC70B3CB2324182661E6DF76772658FC6632B0FC5C40394ECC3D9B7A3A
+// LINT_TAG AE7C446E273FBE71EA41FECD10E281008B6B1D483184D25557FA98AEDDBDFBAD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5992,7 +5992,9 @@ class ShopFloorExecutionController extends ComponentController {
             "stopLoginId":          groupManagementWoGridRow.stopLoginId,
             "startDateTime":        groupManagementWoGridRow.startDateTime,
             "stopDateTime":         groupManagementWoGridRow.stopDateTime,
-            "groupQuantity":        groupManagementWoGridRow.groupQuantity
+            "groupQuantity":        groupManagementWoGridRow.groupQuantity,
+            "groupNoteMtsn":        groupManagementWoGridRow.groupNoteMtsn,
+            "groupNoteAttachGrp":   groupManagementWoGridRow.groupNoteAttachGrp
         };
         return groupRecord;
     }
@@ -12630,6 +12632,18 @@ class ShopFloorExecutionController extends ComponentController {
             "attachmentGrpList":   null,
             "viewingDoc":          false
         };
+        this.groupNoteAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "attachmentGrpList":   null,
+            "viewingDoc":          false
+        };
         this.domain.customElementDtoList = [];
         this.domain.instructionDataList = [];
         this.customDataCaptureView = [];
@@ -12659,7 +12673,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.data.groupListing && data.data.groupListing.length > 0) {
                     this.domain.groupManagementWoGridData = data.data.groupListing;
-
+                    this.groupNoteText = this.domain.groupManagementWoGridData[0].groupNoteText;
+                    this.groupNoteAttachSettings.businessUnit = this.domain.groupManagementWoGridData[0].businessUnit;
+                    this.groupNoteAttachSettings.attachmentGrp = this.domain.groupManagementWoGridData[0].groupNoteAttachGrp;
                     if (!keepPrevSelection || this.objectIsEmpty(this.domain.selectedGroupManagementWoTabListingRow)) {
                         this.domain.groupManagementWoTabListingSelectedIdx = 0;
                         this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[this.domain.groupManagementWoTabListingSelectedIdx];
@@ -14266,6 +14282,49 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         }
+    }
+
+    openGroupNoteModal() {
+        this.isGroupAttRevised = false;
+        this.isGroupTextRevised = false;
+        angular.element("#groupNoteModal").modal("show");
+    }
+
+    groupNoteModalOkClicked() {
+        if (this.isGroupAttRevised || this.isGroupTextRevised) {
+            let params = {
+                "groupList":     [],
+                "groupNoteText": this.isGroupTextRevised ? this.groupNoteText : null,
+                "businessUnit":  this.userData.businessUnit
+            };
+            this.domain.groupManagementWoGridData.forEach(row => {
+                params.groupList.push(this.prepareGroupRecordParam(row));
+            });
+
+            this.dataService.saveSfeGroupNotes(params).then(data => {
+                if (data.data.message) {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.sfeWorkOrderGroupList && data.data.sfeWorkOrderGroupList.length > 0) {
+                    this.domain.groupManagementWoGridData.forEach(row => {
+                        let group = data.data.sfeWorkOrderGroupList.find(grp => row.sfeWorkOrderGroupsPk === grp.sfeWorkOrderGroupsPk);
+                        row.groupNoteAttachGrp = group.groupNoteAttachGrp;
+                        row.groupNoteMtsn = group.groupNoteMtsn;
+                        row.revision = group.revision;
+                    });
+                }
+            });
+        }
+    }
+
+    groupTextModified() {
+        this.isGroupTextRevised = true;
+    }
+
+    saveGroupNoteAttachment(attachmentGrp) {
+        this.domain.groupManagementWoGridData.forEach(row => {
+            row.groupNoteAttachGrp = attachmentGrp;
+        });
+        this.isGroupAttRevised = true;
     }
 }
 
