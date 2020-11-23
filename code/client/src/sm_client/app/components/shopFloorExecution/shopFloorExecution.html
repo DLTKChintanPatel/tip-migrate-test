@@ -1968,7 +1968,39 @@
                         <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true">
+                        <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" ng-model="vm.selectedInventoryItemNumber" ng-blur="vm.prepareTempInventoryItemDataOnBlur()" ng-keydown="vm.inventoryItemNumberBarcodEvent($event)" capitalize="true">
+                    </div>
+                </div>
+                <div class="row" style="padding-top: 5px;">
+                    <div class="col-md-4" style="padding-top: 5px; text-align: right;">
+                        <label id="shelfLifeExpiration">{{vm.vari[0].SHELF_LIFE_EXPIRATION}}</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" ng-disabled="true" type="text" ng-model="vm.dateToFrmtDate(vm.tempInventoryItemData.shelfLifeExpirationDate)" id="shelfLifeExpirationDate">
+                    </div>
+                </div>
+                <div class="row" style="padding-top: 5px;">
+                    <div class="col-md-4" style="padding-top: 5px; text-align: right;">
+                        <label id="shelfLifeWIPExpiration">{{vm.vari[0].SHELF_LIFE_WIP_EXPIRATION}}</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" ng-disabled="true" type="text" ng-model="vm.dateToFrmtDateDetailedCorrectHours(vm.tempInventoryItemData.shelfLifeWipExpirationDate)" id="shelfLifeWIPExpirationDate">
+                    </div>
+                </div>
+                <div class="row" style="padding-top: 5px;">
+                    <div class="col-md-4" style="padding-top: 5px; text-align: right;">
+                        <label>{{vm.vari[0].DATE_CONTAINER_OPENED}}</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input class="form-control" ng-disabled="!vm.isDateContainerOpenedEdit" type="datetime-local" ng-change="vm.dateContainerOpenedChanged()" ng-model="vm.tempInventoryItemData.dateContainerOpened">
+                    </div>
+                </div>
+                <div class="row" style="padding-top: 5px;">
+                    <div class="col-md-4" style="padding-top: 5px; text-align: right;">
+                        <label>{{vm.vari[0].CONTAINER_OPENED}}</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input type="checkbox" ng-model="vm.tempInventoryItemData.containerOpened" ng-disabled="true" ng-true-value="'T'" ng-false-value = "'F'">
                     </div>
                 </div>
             </div>
@@ -1976,7 +2008,7 @@
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.selectInventoryItemNumber()" ng-attr-title="{{vm.vari[0].OK }}">
                     <div>{{vm.vari[0].OK }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                <button type="button" class="btn btn-primary" data-dismiss="modal"  ng-click="vm.clearInventoryItemNumberdata()"  ng-attr-title="{{vm.vari[0].CANCEL }}">
                     <div>{{vm.vari[0].CANCEL }}</div>
                 </button>
             </div>

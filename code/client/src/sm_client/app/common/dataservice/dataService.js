@@ -1,5 +1,5 @@
 
-// LINT_TAG D0976109DDF31ECBAA626AAAE41A1B482FA438CED83C893E373D2A131C611093
+// LINT_TAG 725EBCFF942676027B310837FABFDB2CF61CAD5FBFD4CE50CFDB28BCDDB040E9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9488,6 +9488,10 @@ class DataService {
 
     modifyBlankIpCriteria(params) {
         return this.doPut('ip/modifyBlankIpCrit', params);
+    }
+
+    getInventoryList(params) {
+        return this.doPut('tcm/getInventoryList', params);
     }
 
     getTcShelfLifeUpdateData(params) {
