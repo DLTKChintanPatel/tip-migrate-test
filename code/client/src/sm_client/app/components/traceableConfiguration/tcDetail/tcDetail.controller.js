@@ -1,4 +1,4 @@
-// LINT_TAG 530D13D9C2E558AECA65529D5A3359038A66A75B086B29B36CEA1CCDC806029F
+// LINT_TAG 917310EABCAA38AB39B32E62E8E51D4205667E800E730BCD38BB4CA6379893DF
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2069,18 +2069,19 @@ class TcDetailController extends TraceableConfigurationController {
     checkDeviceApprovalForUpperLevel(selectedUpperLevel) {
         $log.info('onclickExceptions Onclick');
         let param = {
-            "loginId":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "masterBusinessUnit": this.userData.masterBusinessUnit,
-            "orderNum":           selectedUpperLevel.workOrder,
-            "partNumber":         selectedUpperLevel.ulPartNumber,
-            "serialNumber":       selectedUpperLevel.ulSerialNumber,
-            "dateCode":           selectedUpperLevel.ulDateCode,
-            "heatCode":           selectedUpperLevel.ulHeatCode,
-            "lotCode":            selectedUpperLevel.ulLotCode,
-            "traceCode":          selectedUpperLevel.ulTraceCode,
-            "checkException":     true,
-            "isSerialised":       this.isSerialized, // the spelling is incorrect in the endpoint request dto too
+            "loginId":             this.userData.loginId,
+            "businessUnit":        this.userData.businessUnit,
+            "masterBusinessUnit":  this.userData.masterBusinessUnit,
+            "orderNum":            selectedUpperLevel.workOrder,
+            "partNumber":          selectedUpperLevel.ulPartNumber,
+            "serialNumber":        selectedUpperLevel.ulSerialNumber,
+            "dateCode":            selectedUpperLevel.ulDateCode,
+            "heatCode":            selectedUpperLevel.ulHeatCode,
+            "lotCode":             selectedUpperLevel.ulLotCode,
+            "traceCode":           selectedUpperLevel.ulTraceCode,
+            "inventoryItemNumber": selectedUpperLevel.inventoryItemNumber,
+            "checkException":      true,
+            "isSerialised":        this.isSerialized, // the spelling is incorrect in the endpoint request dto too
         };
         return this.dataService.getCheckDeviceApproval(param)
             .then(result => result.data)
@@ -2674,6 +2675,9 @@ class TcDetailController extends TraceableConfigurationController {
             if ( self.domain.snSetup.invokeTraceControl == "M" || self.domain.snSetup.invokeTraceControl == "P" ) {
                 var traceByList = [];
                 list.forEach( function ( element ) {
+                    if ( element.llSupplyType == 'Bulk' ) {
+                        return;
+                    }
                     if ( element.traceBySerialNumber == "T" && element.llSerialNumber == null ) {
                         let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SERIAL_NUMBER;
                         traceByList.push( traceby );
@@ -2755,6 +2759,9 @@ class TcDetailController extends TraceableConfigurationController {
             var lowerQaConfList = [];
             if ( self.domain.snSetup.enableLowerQaConfirm == "T" ) {
                 list.forEach( function ( element ) {
+                    if ( element.llSupplyType == 'Bulk' ) {
+                        return;
+                    }
                     if ( element.qaConfirmed == "F" ) {
                         lowerQaConfList.push( element.llPartNumber );
                     }
@@ -2782,6 +2789,9 @@ class TcDetailController extends TraceableConfigurationController {
             if ( self.domain.snSetup.activateRevDiffCheck == "T" ) {
                 let elementList = [];
                 list.forEach( function ( element ) {
+                    if ( element.llSupplyType == 'Bulk' ) {
+                        return;
+                    }
                     if ( element.allowRevDifference == "F" ) {
                         if ( element.llDesignRevision != element.llPartRevision ) {
                             elementList.push( element.llPartNumber );
@@ -2928,6 +2938,9 @@ class TcDetailController extends TraceableConfigurationController {
         return self.$q( function ( resolve, reject ) {
             var softwareList = [];
             self.tcLowerLevelList.forEach( function ( element ) {
+                if ( element.llSupplyType == 'Bulk' ) {
+                    return;
+                }
                 if ( element.softwareRequired == "T" && element.softwareCscName == null && element.softwareVersion == null ) {
                     softwareList.push( element.llPartNumber );
                 }

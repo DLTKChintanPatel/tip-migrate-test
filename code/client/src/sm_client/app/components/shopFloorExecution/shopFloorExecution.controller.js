@@ -10439,7 +10439,7 @@ class ShopFloorExecutionController extends ComponentController {
             "workOrder":               this.domain.selectedWorkOrderData.workOrder,
             "stepOrder":               lowerRecord.stepOrder,
             "transactionTypeId":       this.currentLowerLevelTransactionType.hostTransactionTypeId,
-            "transactionQuantity":     this.transactMaterialModalTransactionQuantity,
+            "transactionQuantity":     this.transactMaterialPartQuantity,
             "transactionType":         this.currentLowerLevelTransactionType.transactionType,
             "transactionMaterialList": transactionMaterialList.map(item => {
                 item = angular.copy(item);
@@ -10458,8 +10458,11 @@ class ShopFloorExecutionController extends ComponentController {
     getSelectedUlSerialNumbers () {
         let serialNumbers = [];
         for (let row of getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()) {
-            if  (serialNumbers.indexOf(row.ulSerialNumber) == -1) {
+            if  (row.ulSerialNumber != null && serialNumbers.indexOf(row.ulSerialNumber) == -1) {
                 serialNumbers.push(row.ulSerialNumber);
+            }
+            if (row.ulSerialNumber == null && row.ulInventoryItemNumber != null && serialNumbers.indexOf(row.ulInventoryItemNumber) == -1 ) {
+                serialNumbers.push(row.ulInventoryItemNumber);
             }
         }
         return serialNumbers;
@@ -10488,14 +10491,14 @@ class ShopFloorExecutionController extends ComponentController {
                     this.tempInventoryItemData = {};
                 }
 
-                for (let row of this.getBlankLowerRecords()) {
-                    this.actuallyCalculateTransaction(row, forIssuedQuantity);
-                }
+        for (let row of this.getBlankLowerRecords()) {
+            this.actuallyCalculateTransaction(row, forIssuedQuantity);
+        }
             });
         } else {
             for (let row of this.getBlankLowerRecords()) {
                 this.actuallyCalculateTransaction(row, forIssuedQuantity);
-            }
+    }
         }
     }
 
@@ -10803,7 +10806,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.expirationWarningFromMaterialAllocationLoad = true;
                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                     openMaterialExpirationWarningMessages(this, warningMessage, [ this.tempInventoryItemData ]);
-                }
+        }
             });
         }
 
@@ -15311,7 +15314,7 @@ class ShopFloorExecutionController extends ComponentController {
         return this.isNullOrEmpty(dataRow.workOrder) && this.isNullOrEmpty(dataRow.serialNmber)
             && this.isNullOrEmpty(dataRow.stepOrder) && this.isNullOrEmpty(dataRow.stepOrderSub)
             && this.isNullOrEmpty(dataRow.serialNum);
-    }
+}
 
     disableSerializedGroupCreateOk() {
         return !(this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0);
