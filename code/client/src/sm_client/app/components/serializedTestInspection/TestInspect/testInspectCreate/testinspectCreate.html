@@ -137,7 +137,7 @@
                             </div>
                             <div class="has-feedback">
                                 <label>{{vm.vari[0].PART_NUMBER}}</label> <span class="required"> *</span>
-                                <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" ng-model="vm.dataObject.partNumber" list="partNumberMRUList" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.getPartNumber()" name="none" autocomplete="off">
+                                <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" ng-model="vm.dataObject.partNumber" list="partNumberMRUList" ng-disabled="vm.inspectionViewOnly || vm.dataObject.snSetup.snUniqueOrSnPn == 'S'" ng-blur="vm.getPartNumber()" name="none" autocomplete="off">
                                 <datalist id="partNumberMRUList" ng-disabled="vm.inspectionViewOnly">
                                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                 </datalist>

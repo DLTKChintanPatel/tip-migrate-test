@@ -3318,6 +3318,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.newTcRecord.ulLotCode = angular.copy(this.newTcRecord.workOrder);
         }
         this.itemMasterRec = {};
+        this.skipValidation = false;
         angular.element("#tcCreateModal").modal("show");
         this.checkForSessionVariable();
     }
@@ -3451,12 +3452,16 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
+    tcCreateModalCancelClick() {
+        this.skipValidation = true;
+    }
+
     operationCodeBlurred (newTcRecord) {
         let params = {
             "operation":    newTcRecord ? this.newTcRecord.ulOperation : this.modifyTcRecord.ulOperation,
             "businessUnit": this.userData.businessUnit
         };
-        if (params.operation) {
+        if (params.operation && !this.skipValidation) {
             this.dataService.getOperation(params).then(result => result.data).then(data => {
                 if (data && data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
