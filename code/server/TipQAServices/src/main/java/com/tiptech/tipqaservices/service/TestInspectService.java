@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnDevHistRpt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
@@ -303,8 +304,15 @@ public class TestInspectService {
     public TestInspectSerialResponseDTO getSerialAssing(TestInspectSerialRequestDTO req) {
         TestInspectSerialResponseDTO response = new TestInspectSerialResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GSerialAssign gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(req.getSerialNumber(),
-                req.getPartNumber(), req.getBusinessUnit());
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup(req.getBusinessUnit());
+        GSerialAssign gSerialAssign = null;
+        if(snSetup == null) {
+            gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(req.getSerialNumber(),
+                    req.getPartNumber(), req.getBusinessUnit());
+        } else {
+            gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(req.getSerialNumber(),
+                    req.getPartNumber(), req.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
+        }
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(gSerialAssign.getWorkOrder(), businessUnits);
         response.setgWorkOrders(gWorkOrders);
         response.setgSerialAssign(gSerialAssign);
