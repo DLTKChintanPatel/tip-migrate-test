@@ -1,3 +1,4 @@
+// LINT_TAG 229648180F66C43E5CE5990E9822AB3D38573731F74597D2275B01A02071432
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +64,7 @@ public class UpdateSnUpperLevelRequestDTO {
     private String ulPartPlanner;
     private String upperLevelComments;
     private boolean isUpperLevelCommentsChange;
+    private String inventoryItemNumber;
 
     public long getSnUpperLevelPk() {
         return snUpperLevelPk;
@@ -374,6 +376,14 @@ public class UpdateSnUpperLevelRequestDTO {
 
     public void setIsUpperLevelCommentsChange(boolean isUpperLevelCommentsChange) {
         this.isUpperLevelCommentsChange = isUpperLevelCommentsChange;
+    }
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
     }
 
     @Override

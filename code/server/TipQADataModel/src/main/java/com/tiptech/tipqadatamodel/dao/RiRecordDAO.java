@@ -1,4 +1,4 @@
-// LINT_TAG E81024C51F4191088FB483CEFA7B5B6AF1E7D3E32CA2CC17850ECD942D61AD90
+// LINT_TAG 5B6382DE56E44AA51C85CDA31C8A3ED019B75AD18A855394889970250DDE3BB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -377,7 +377,8 @@ public class RiRecordDAO extends BaseDAO{
     
     public void UpdateSIRecord(RiRecord siRecord) throws Exception {
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try{
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             
@@ -390,6 +391,8 @@ public class RiRecordDAO extends BaseDAO{
                 tx.rollback();
             }
             throw(e);
+        } finally {
+            session.close();
         }
     }
 

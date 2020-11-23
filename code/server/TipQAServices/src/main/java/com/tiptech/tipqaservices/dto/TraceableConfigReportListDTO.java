@@ -1,4 +1,4 @@
-// LINT_TAG 4C980F06583948D2F7B31BB72C796B47AC7A51C12B151E620957A8DE1A597365
+// LINT_TAG D8F18E3614165D77C7C04E0F02E9911C1F0CCA2840F90CD2F1F94A12FA0A5BDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ public class TraceableConfigReportListDTO {
     private String lotCode;
     private String folderLoc;
     private Long level;
+    private String inventoryItemNumber;
 
     public String getLlPartNumber() {
         return llPartNumber;
@@ -61,5 +62,13 @@ public class TraceableConfigReportListDTO {
 
     public void setLevel(Long level) {
         this.level = level;
+    }
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
     }
 }
