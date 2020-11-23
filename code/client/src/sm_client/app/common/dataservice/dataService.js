@@ -1,5 +1,5 @@
 
-// LINT_TAG C98443E46D2BDF8E921292C83636564D3CD09359A46276B59A06CDBC9E3D281C
+// LINT_TAG D0976109DDF31ECBAA626AAAE41A1B482FA438CED83C893E373D2A131C611093
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9500,6 +9500,14 @@ class DataService {
 
     updateInventoryFromTC(params) {
         return this.doPut('tc/updateInventoryFromTC', params);
+    }
+
+    saveSfeGroupNotes(params) {
+        return this.doPut('sf/saveSfeGroupNotes', params);
+    }
+
+    verifyOpAndGetStepsListForGroupCreation(params) {
+        return this.doPut('sf/verifyOpAndGetStepsListForGroupCreation', params);
     }
 
     static factory($q, $http, restService) {
