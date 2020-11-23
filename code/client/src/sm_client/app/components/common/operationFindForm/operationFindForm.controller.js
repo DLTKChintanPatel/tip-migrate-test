@@ -1,4 +1,4 @@
-// LINT_TAG A6A0A7979D95A01090310BD4C26174C7AF473AFCF98C3A126FBAF4B88B68768A
+// LINT_TAG F0682D092481677655C5728836EB3F04E2FE60424CE08DD7181DE554070D34CA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -117,6 +117,9 @@ class OperationFindFormController extends ComponentController {
         this.findForm.opControlOsp = undefined;
         this.fixedPlanNumber = lookupParams.fixedPlanNumber;
         this.disableAllAppliesToFields = lookupParams.disableAllAppliesToFields && lookupParams.disableAllAppliesToFields == "T" ? true : false;
+        if (lookupParams.allowGrpOpCompletion) {
+            this.findForm.allowGrpOpCompletion = lookupParams.allowGrpOpCompletion;
+        }
     }
 
     findOperation(e) {
@@ -153,6 +156,7 @@ class OperationFindFormController extends ComponentController {
                 "workOrder":              (lookupParams.workOrder) ? lookupParams.workOrder : "",
                 "onlyLBURecord":          lookupParams.onlyLBURecord,
                 "nonUniqueOpcode":        lookupParams.nonUniqueOpcode,
+                "allowGrpOpCompletion":   this.findForm.allowGrpOpCompletion
                 // "nullPlanNumber":         lookupParams.nullPlanNumber
                 // "rStatus":                "A"
             };

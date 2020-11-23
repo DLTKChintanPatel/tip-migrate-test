@@ -1,5 +1,5 @@
 
-// LINT_TAG C98443E46D2BDF8E921292C83636564D3CD09359A46276B59A06CDBC9E3D281C
+// LINT_TAG 725EBCFF942676027B310837FABFDB2CF61CAD5FBFD4CE50CFDB28BCDDB040E9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9490,6 +9490,10 @@ class DataService {
         return this.doPut('ip/modifyBlankIpCrit', params);
     }
 
+    getInventoryList(params) {
+        return this.doPut('tcm/getInventoryList', params);
+    }
+
     getTcShelfLifeUpdateData(params) {
         return this.doPut('tc/getTcShelfLifeUpdateData', params);
     }
@@ -9500,6 +9504,14 @@ class DataService {
 
     updateInventoryFromTC(params) {
         return this.doPut('tc/updateInventoryFromTC', params);
+    }
+
+    saveSfeGroupNotes(params) {
+        return this.doPut('sf/saveSfeGroupNotes', params);
+    }
+
+    verifyOpAndGetStepsListForGroupCreation(params) {
+        return this.doPut('sf/verifyOpAndGetStepsListForGroupCreation', params);
     }
 
     static factory($q, $http, restService) {
