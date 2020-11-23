@@ -360,12 +360,12 @@
       <column length="3" name="BATCH_NUMBER"/>
     </property>
     <property name="groupNoteMtsn" type="long">
-      <column name="GROUP_NOTE_MTSN" not-null="true" precision="10" scale="0">
+      <column name="GROUP_NOTE_MTSN" not-null="true" precision="10" scale="0" default="0">
         <comment>A numerical value used to reference the Group Note memo field</comment>
       </column>
     </property>
     <property name="groupNoteAttachGrp" type="long">
-      <column name="GROUP_NOTE_ATTACH_GRP" not-null="true" precision="10" scale="0">
+      <column name="GROUP_NOTE_ATTACH_GRP" not-null="true" precision="10" scale="0" default="0">
         <comment>A numerical value used to reference the Group Note attachment information</comment>
       </column>
     </property>
