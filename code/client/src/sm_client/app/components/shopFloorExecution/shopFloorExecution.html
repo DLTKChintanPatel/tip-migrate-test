@@ -2582,7 +2582,7 @@
             <div class="modal-footer">
                 <div class="row pull-right">
                     <div class="col-md-2">
-                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.makeParamForSfeWorkOrderGroupCreation('serializedCreationPrompt')">{{vm.vari[0].OK}}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.disableSerializedGroupCreateOk()" ng-click="vm.makeParamForSfeWorkOrderGroupCreation('serializedCreationPrompt')">{{vm.vari[0].OK}}</button>
                     </div>
                     <div class="col-md-2"></div>
                     <div class="col-md-2">

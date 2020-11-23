@@ -1,4 +1,4 @@
-// LINT_TAG 446FB197866A2B94A64FB5BFF98405AD4ADA3DB84A469B711813CD0A5432A5B
+// LINT_TAG EBCB5F65549A1380BA6944A5AE8931A27E295DBEC5435E98E393B3139E06116C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13388,11 +13388,9 @@ class ShopFloorExecutionController extends ComponentController {
     disableNewGroupWoRow() {
         let disableNew = true;
         if (this.domain.groupManagementWoGridData && this.domain.groupManagementWoGridData.length > 0) {
-            let completedGroup = this.domain.groupManagementWoGridData.filter(woGridRow => {
-                woGridRow.groupStatus != 'C';
-            });
+            let completedGroup = this.domain.groupManagementWoGridData.filter(woGridRow => woGridRow.groupStatus != 'C');
             if (completedGroup && completedGroup.length > 0) {
-                disableNew == false;
+                disableNew = false;
             }
         }
         return !this.domain.serializedGroup || disableNew;
@@ -13534,7 +13532,7 @@ class ShopFloorExecutionController extends ComponentController {
                     });
                 } else {
                     //TODO: Need to discuss and change the message to language variable
-                    this.domain.messageDialogBoxService.show(this.getVariMessage("Populate all the cells before continuing.."), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALID_WORK_ORDER_SERIAL_NUMBER_COMBINATION_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         } else if (groupCreateOption == 'regularSelectedRecord') {
@@ -13565,7 +13563,7 @@ class ShopFloorExecutionController extends ComponentController {
                         groupCreateDtoList.push(groupCreateDto);
                     });
                 } else {
-                    this.domain.messageDialogBoxService.show(this.getVariMessage("Populate all the cells before continuing.."), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALID_WORK_ORDER_SERIAL_NUMBER_COMBINATION_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.domain.allowGroupManagementWoGridCellEdit = false;
@@ -15297,13 +15295,26 @@ class ShopFloorExecutionController extends ComponentController {
     validateSerializedGroupCreateRowEntries(enteredRows) {
         let allValueInsertedProperly = true;
         enteredRows.forEach(serializedGroupRow => {
-            if (this.isNullOrEmpty(serializedGroupRow.workOrder)
+            if (this.checkForEmptySerializedGroupRow(serializedGroupRow)) {
+                let idx = enteredRows.indexOf(serializedGroupRow);
+                enteredRows.splice(idx, 1);
+            } else if (this.isNullOrEmpty(serializedGroupRow.workOrder)
                 || (this.isNullOrEmpty(serializedGroupRow.serialNumber) && this.isNullOrEmpty(serializedGroupRow.serialNum))
                 || this.isNullOrEmpty(serializedGroupRow.stepOrder) || this.isNullOrEmpty(serializedGroupRow.stepOrderSub)) {
                 allValueInsertedProperly = false;
             }
         });
         return allValueInsertedProperly;
+    }
+
+    checkForEmptySerializedGroupRow(dataRow) {
+        return this.isNullOrEmpty(dataRow.workOrder) && this.isNullOrEmpty(dataRow.serialNmber)
+            && this.isNullOrEmpty(dataRow.stepOrder) && this.isNullOrEmpty(dataRow.stepOrderSub)
+            && this.isNullOrEmpty(dataRow.serialNum);
+    }
+
+    disableSerializedGroupCreateOk() {
+        return !(this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0);
     }
 }
 
