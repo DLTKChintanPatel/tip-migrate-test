@@ -1,4 +1,4 @@
-// LINT_TAG D981D214959A9C7D06ED050FE0AE55E6BE5159719A85C1288CD450DB5CBED8E6
+// LINT_TAG 367DAF765E5B103835371EE3F7F7E3CC91CDD40DED2725DC9E4290ADE59490E1
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -63,6 +63,7 @@ public class OperationStepBatchDTO {
     private long groupNoteMtsn;
     private long groupNoteAttachGrp;
     private String groupNoteText;
+    private String serialNum;
 
     //work order related fields
     private String workOrder;
@@ -558,5 +559,13 @@ public class OperationStepBatchDTO {
 
     public void setGroupNoteText(String groupNoteText) {
         this.groupNoteText = groupNoteText;
+    }
+
+    public String getSerialNum() {
+        return serialNum;
+    }
+
+    public void setSerialNum(String serialNum) {
+        this.serialNum = serialNum;
     }
 }

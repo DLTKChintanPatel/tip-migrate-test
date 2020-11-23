@@ -1,4 +1,4 @@
-// LINT_TAG 4149B0B40E105AD723EFC445E33967D557C02E727F3D8B9B30D8DCA76FD3FA9D
+// LINT_TAG 34DA66E65CAD92D02E0BB6DDFF63A46FC358BC6EB61C47D74BA561750C0CD0CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
@@ -1337,6 +1339,20 @@ public class ShopFloorController {
             response = new SfeWorkOrderGroupsCreateResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+  @RequestMapping(value = "sf/verifyOpAndGetStepsListForGroupCreation", method = RequestMethod.PUT)
+    public GetOpStepsInfoListForGroupCreationResponseDTO setWorkingQuantity(@RequestBody GetOpStepsInfoListForGroupCreationRequestDTO request) {
+        GetOpStepsInfoListForGroupCreationResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.verifyOpAndGetStepsListForGroupCreation(request);
+            }
+        } catch(Exception e) {
+            response = new GetOpStepsInfoListForGroupCreationResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG CCA0DCA1DA08F7C63173068D892C997DC76E1BDD7F9C9494333057D49A7C0794
+// LINT_TAG 3837C2564BF09C00F40B3513D03A18ABD1B8F4B4FC74E8589EF0CED31D82A3EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ public class SfeWorkOrderGroupsHist extends DomainBase {
     private String batchNumber;
     private long groupNoteMtsn;
     private long groupNoteAttachGrp;
+    private String serialNum;
 
     public String getBatchNumber() {
         return batchNumber;
@@ -172,5 +173,13 @@ public class SfeWorkOrderGroupsHist extends DomainBase {
 
     public void setGroupNoteAttachGrp(long groupNoteAttachGrp) {
         this.groupNoteAttachGrp = groupNoteAttachGrp;
+    }
+
+    public String getSerialNum() {
+        return serialNum;
+    }
+
+    public void setSerialNum(String serialNum) {
+        this.serialNum = serialNum;
     }
 }

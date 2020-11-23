@@ -83,6 +83,11 @@
                   <comment>A numerical value used to reference the Group Note attachment information</comment>
               </column>
           </property>
+          <property name="serialNum" type="string">
+              <column length="40" name="SERIALNUM">
+                  <comment>Serial Number associated to the group for serialized groups</comment>
+              </column>
+          </property>
   </class>
 
     <database-object>

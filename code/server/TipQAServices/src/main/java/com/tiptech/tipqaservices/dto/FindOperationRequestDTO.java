@@ -1,4 +1,4 @@
-// LINT_TAG A94633B8728507EF5D5DAF7A24E46B7EA9738DB76DF74F67823748F18C9EB10A
+// LINT_TAG 7DE76A141F515D65D5CCDF252B73FFDE1E4152C46C286091678E09DBD47135BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ public class FindOperationRequestDTO extends BaseRequestDTO {
     private Long planNumber;
     private String commonOperation;
     private Boolean nonUniqueOpcode;
+    private String allowGrpOpCompletion;
     
 
     public FindOperationRequestDTO() {
@@ -206,6 +207,14 @@ public class FindOperationRequestDTO extends BaseRequestDTO {
 
     public void setNonUniqueOpcode(Boolean nonUniqueOpcode) {
         this.nonUniqueOpcode = nonUniqueOpcode;
+    }
+
+    public String getAllowGrpOpCompletion() {
+        return allowGrpOpCompletion;
+    }
+
+    public void setAllowGrpOpCompletion(String allowGrpOpCompletion) {
+        this.allowGrpOpCompletion = allowGrpOpCompletion;
     }
 
 }
