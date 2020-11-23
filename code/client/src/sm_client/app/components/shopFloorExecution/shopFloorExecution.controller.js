@@ -1,4 +1,4 @@
-// LINT_TAG 34E829FA40547961921CBC6B5361695FE5E34EEEE3EB40DCF22474390F30D268
+// LINT_TAG EBCB5F65549A1380BA6944A5AE8931A27E295DBEC5435E98E393B3139E06116C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10264,6 +10264,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.traceabilityEdited) {
             this.cancelRecordTraceability();
         }
+        this.clearInventoryItemNumberdata();
         angular.element("#transactMaterialModal").modal("hide");
     }
 
@@ -10473,8 +10474,31 @@ class ShopFloorExecutionController extends ComponentController {
         this.transactMaterialPartQuantity =
             serialNumbers.length == 0 ? this.transactMaterialModalTransactionQuantity :
                 this.transactMaterialModalTransactionQuantity / serialNumbers.length;
+
+        if (!this.objectIsEmpty(this.tempInventoryItemData)) {
+            let params = {
+                "inventory":                        { ...this.tempInventoryItemData },
+                "businessUnit":                     this.userData.businessUnit,
+                "manufactureDateValidationIgnored": true,
+                "isNew":                            false
+            };
+
+            this.formateBeforeSaving(params);
+
+            this.dataService.saveOrUpdateInventory(params).then(data => {
+                if (data.data.inventory) {
+                    this.savedInventoryItemData = angular.copy(data.data.inventory);
+                    this.tempInventoryItemData = {};
+                }
+
         for (let row of this.getBlankLowerRecords()) {
             this.actuallyCalculateTransaction(row, forIssuedQuantity);
+        }
+            });
+        } else {
+            for (let row of this.getBlankLowerRecords()) {
+                this.actuallyCalculateTransaction(row, forIssuedQuantity);
+    }
         }
     }
 
@@ -10710,8 +10734,17 @@ class ShopFloorExecutionController extends ComponentController {
 
     openInventoryItemNumberPrompt () {
         this.selectedInventoryItemNumber = null;
+        this.clearInventoryItemNumberdata();
         this.setFocusToBarcodeInput("selectedInventoryItemNumber");
         angular.element('#inventoryItemNumberPrompt').modal('show');
+    }
+
+    clearInventoryItemNumberdata() {
+        this.tempInventoryItemData = {};
+        this.tempshelfLifeDaysWip = null;
+        this.isDateContainerOpenedEdit  = false;
+        $("#shelfLifeExpiration").css("color", "black");
+        $("#shelfLifeWIPExpiration").css("color", "black");
     }
 
     isNull(field) {
@@ -10763,7 +10796,20 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element('#inventoryItemNumberPrompt').modal('show');
             });
             return;
+        } else {
+            this.dataService.getCurrentDBTime().then(result => {
+                if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(this.tempInventoryItemData.shelfLifeExpirationDate)) {
+                    this.expirationWarningFromMaterialAllocationLoad = true;
+                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                    openMaterialExpirationWarningMessages(this, warningMessage, [ this.tempInventoryItemData ]);
+                } else if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate) && new Date(result.data.currentDate) > new Date(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
+                    this.expirationWarningFromMaterialAllocationLoad = true;
+                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                    openMaterialExpirationWarningMessages(this, warningMessage, [ this.tempInventoryItemData ]);
         }
+            });
+        }
+
         let params = {
             "inventoryItemNumber": this.selectedInventoryItemNumber
         };
@@ -10804,6 +10850,57 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         });
+    }
+
+    prepareTempInventoryItemDataOnBlur() {
+        if (!this.isNullOrEmpty(this.selectedInventoryItemNumber)) {
+            this.clearInventoryItemNumberdata();
+            let params = {
+                "inventoryItemNumber": this.selectedInventoryItemNumber
+            };
+            this.dataService.getInventoryList(params).then(result => result.data).then(data => {
+                if (!data.message && data.inventoryLists.length > 0) {
+                    this.tempInventoryItemData = data.inventoryLists[0];
+                    this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
+
+                    this.dataService.getCurrentDBTime().then(result => {
+                        if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(this.tempInventoryItemData.shelfLifeExpirationDate)) {
+                            $("#shelfLifeExpiration").css("color", "red");
+                        }
+
+                        if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
+                            if (new Date(result.data.currentDate) > new Date(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
+                                $("#shelfLifeWIPExpiration").css("color", "red");
+                            }
+                        } else {
+                            let params = {
+                                "businessUnit": this.tempInventoryItemData.businessUnit,
+                                "partNumber":   this.tempInventoryItemData.partNumber
+                            };
+                            this.shopFloorExecutionService.getItemMaster( params ).then( result =>{
+                                if (!data.message) {
+                                    let itemMaster = result.itemMaster;
+                                    if (itemMaster.shelfLifeDaysWip && itemMaster.shelfLifeDaysWip > 0) {
+                                        this.tempshelfLifeDaysWip = itemMaster.shelfLifeDaysWip;
+                                        this.tempInventoryItemData.dateContainerOpened = new Date();
+                                        this.tempInventoryItemData.shelfLifeWipExpirationDate = new Date();
+                                        this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.shelfLifeWipExpirationDate.getDate() + this.tempshelfLifeDaysWip);
+                                        this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
+                                        this.isDateContainerOpenedEdit = true;
+                                    }
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+        }
+    }
+
+    dateContainerOpenedChanged() {
+        if (!this.isNullOrEmpty(this.tempInventoryItemData.dateContainerOpened) && !this.isNullOrEmpty(this.tempshelfLifeDaysWip)) {
+            this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.dateContainerOpened.getDate() + this.tempshelfLifeDaysWip);
+        }
     }
 
     transactMaterialModalClickTransactMain (issuedQuantity) {
@@ -13294,11 +13391,9 @@ class ShopFloorExecutionController extends ComponentController {
     disableNewGroupWoRow() {
         let disableNew = true;
         if (this.domain.groupManagementWoGridData && this.domain.groupManagementWoGridData.length > 0) {
-            let completedGroup = this.domain.groupManagementWoGridData.filter(woGridRow => {
-                woGridRow.groupStatus != 'C';
-            });
+            let completedGroup = this.domain.groupManagementWoGridData.filter(woGridRow => woGridRow.groupStatus != 'C');
             if (completedGroup && completedGroup.length > 0) {
-                disableNew == false;
+                disableNew = false;
             }
         }
         return !this.domain.serializedGroup || disableNew;
@@ -13440,7 +13535,7 @@ class ShopFloorExecutionController extends ComponentController {
                     });
                 } else {
                     //TODO: Need to discuss and change the message to language variable
-                    this.domain.messageDialogBoxService.show(this.getVariMessage("Populate all the cells before continuing.."), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALID_WORK_ORDER_SERIAL_NUMBER_COMBINATION_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         } else if (groupCreateOption == 'regularSelectedRecord') {
@@ -13471,7 +13566,7 @@ class ShopFloorExecutionController extends ComponentController {
                         groupCreateDtoList.push(groupCreateDto);
                     });
                 } else {
-                    this.domain.messageDialogBoxService.show(this.getVariMessage("Populate all the cells before continuing.."), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALID_WORK_ORDER_SERIAL_NUMBER_COMBINATION_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.domain.allowGroupManagementWoGridCellEdit = false;
@@ -14552,6 +14647,43 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         }
+
+        this.prepareTempInventoryItemDataOnBlur();
+    }
+
+    formateBeforeSaving(params) {
+        const self = this;
+        if (typeof params.inventory.dateOfInventory === 'object') {
+            params.inventory.dateOfInventory = self.dateToFrmtDate(params.inventory.dateOfInventory);
+        }
+
+        if (typeof params.inventory.dateRevised === 'object') {
+            params.inventory.dateRevised = self.dateToFrmtDateDetailed(params.inventory.dateRevised);
+        }
+
+        if (typeof params.inventory.shelfLifeExpirationDate === 'object') {
+            params.inventory.shelfLifeExpirationDate = self.dateToFrmtDate(params.inventory.shelfLifeExpirationDate);
+        }
+
+        if (typeof params.inventory.dateReceiverCompleted === 'object') {
+            params.inventory.dateReceiverCompleted = self.dateToFrmtDate(params.inventory.dateReceiverCompleted);
+        }
+
+        if (typeof params.inventory.manufactureDate === 'object') {
+            params.inventory.manufactureDate = self.dateToFrmtDate(params.inventory.manufactureDate);
+        }
+
+        if (typeof params.inventory.shelfLifeWipExpirationDate === 'object') {
+            params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDateDetailed(params.inventory.shelfLifeWipExpirationDate);
+        }
+
+        if (typeof params.inventory.dateContainerOpened === 'object') {
+            params.inventory.dateContainerOpened = self.dateToFrmtDateDetailed(params.inventory.dateContainerOpened);
+        }
+
+        if (typeof params.inventory.lifeLimitExpDate === 'object') {
+            params.inventory.lifeLimitExpDate = self.dateToFrmtDate(params.inventory.lifeLimitExpDate);
+        }
     }
 
     openGroupNoteModal() {
@@ -15166,13 +15298,26 @@ class ShopFloorExecutionController extends ComponentController {
     validateSerializedGroupCreateRowEntries(enteredRows) {
         let allValueInsertedProperly = true;
         enteredRows.forEach(serializedGroupRow => {
-            if (this.isNullOrEmpty(serializedGroupRow.workOrder)
+            if (this.checkForEmptySerializedGroupRow(serializedGroupRow)) {
+                let idx = enteredRows.indexOf(serializedGroupRow);
+                enteredRows.splice(idx, 1);
+            } else if (this.isNullOrEmpty(serializedGroupRow.workOrder)
                 || (this.isNullOrEmpty(serializedGroupRow.serialNumber) && this.isNullOrEmpty(serializedGroupRow.serialNum))
                 || this.isNullOrEmpty(serializedGroupRow.stepOrder) || this.isNullOrEmpty(serializedGroupRow.stepOrderSub)) {
                 allValueInsertedProperly = false;
             }
         });
         return allValueInsertedProperly;
+    }
+
+    checkForEmptySerializedGroupRow(dataRow) {
+        return this.isNullOrEmpty(dataRow.workOrder) && this.isNullOrEmpty(dataRow.serialNmber)
+            && this.isNullOrEmpty(dataRow.stepOrder) && this.isNullOrEmpty(dataRow.stepOrderSub)
+            && this.isNullOrEmpty(dataRow.serialNum);
+}
+
+    disableSerializedGroupCreateOk() {
+        return !(this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0);
     }
 }
 

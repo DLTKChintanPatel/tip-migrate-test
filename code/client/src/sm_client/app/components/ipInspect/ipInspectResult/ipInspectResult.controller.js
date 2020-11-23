@@ -1,4 +1,4 @@
-// LINT_TAG C200BE7CE74785298DF5EDD8D361960A3A148FA9342E189A94361F46D1BC99C0
+// LINT_TAG 4087E9D7E7C80B9F2B7FC0AB8AB2FFF39E25B40B23F0E54C1D84B5986DABCB22
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2057,7 +2057,7 @@ class IpInspectResultController extends IpInspectController {
         if ( this.traceableRecord && this.criteriaSelectGridData && this.criteriaSelectGridData.length > 1 ) {
             angular.element( '#ipCriteriaSelectModal' ).modal( 'show' );
             this.selectCriteriaGridConfig = this.getSelectCriteriaGridConfig();
-            setTimeout( () => {
+            this.timeout( () => {
                 getGridInstance( this.selectCriteriaGridContainer ).refresh();
             }
                 , 2000 );
