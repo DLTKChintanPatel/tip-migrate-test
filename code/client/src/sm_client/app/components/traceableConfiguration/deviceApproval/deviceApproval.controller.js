@@ -1,4 +1,4 @@
-// LINT_TAG 6153FD22E01A45C50E61CC029A41A1B81F5AE9A56FC27582FA59CB2F2682712E
+// LINT_TAG 14FAFEA8764BD03117776AD081A81160471801FCEBCEBADE39166B74A54C2975
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -123,6 +123,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
             "lotCode":                     this.selectedUpperLevel.ulLotCode,
             // lotCode: this.tcdata.isSerialized? null : this.tcdata.ulLotCode,
             "traceCode":                   this.selectedUpperLevel.ulTraceCode,
+            "inventoryItemNumber":         this.selectedUpperLevel.inventoryItemNumber,
             "checkException":              true,
             "useDeviceHistoryRecordsOnly": this.useDeviceHistoryRecordsOnly,
             // isSerialised : this.tcdata.isSerialized
@@ -147,18 +148,19 @@ class DeviceApprovalController extends TraceableConfigurationController {
     onclickApproval() {
         $log.info('onclickApproval Onclick');
         let param = {
-            "loginId":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "masterBusinessUnit": this.userData.masterBusinessUnit,
-            "orderNum":           this.selectedUpperLevel.workOrder,
-            "partNumber":         this.selectedUpperLevel.ulPartNumber,
-            "serialNumber":       this.selectedUpperLevel.ulSerialNumber,
-            "dateCode":           this.selectedUpperLevel.ulDateCode,
-            "heatCode":           this.selectedUpperLevel.ulHeatCode,
-            "lotCode":            this.selectedUpperLevel.ullotCode,
+            "loginId":             this.userData.loginId,
+            "businessUnit":        this.userData.businessUnit,
+            "masterBusinessUnit":  this.userData.masterBusinessUnit,
+            "orderNum":            this.selectedUpperLevel.workOrder,
+            "partNumber":          this.selectedUpperLevel.ulPartNumber,
+            "serialNumber":        this.selectedUpperLevel.ulSerialNumber,
+            "dateCode":            this.selectedUpperLevel.ulDateCode,
+            "heatCode":            this.selectedUpperLevel.ulHeatCode,
+            "lotCode":             this.selectedUpperLevel.ullotCode,
             // lotCode: this.tcdata.isSerialized? null :  this.tcdata.ulLotCode,
-            "traceCode":          this.selectedUpperLevel.ulTraceCode,
-            "approved":           !this.deviceApproved
+            "traceCode":           this.selectedUpperLevel.ulTraceCode,
+            "inventoryItemNumber": this.selectedUpperLevel.inventoryItemNumber,
+            "approved":            !this.deviceApproved
         };
         this.deviceapprovalservice.getapproveDeviceApproval(param).then(response => {
             this.deviceApproved = !this.deviceApproved;

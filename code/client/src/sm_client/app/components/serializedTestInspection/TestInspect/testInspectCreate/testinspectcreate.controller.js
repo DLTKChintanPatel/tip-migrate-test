@@ -1995,7 +1995,7 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     getWorkOrder() {
-        if (this.dataObject.startingSerial && this.dataObject.partNumber) {
+        if ((this.dataObject.startingSerial && this.dataObject.snSetup.snUniqueOrSnPn == 'S') || (this.dataObject.startingSerial && this.dataObject.partNumber)) {
             let params = {
                 'serialNumber': this.dataObject.startingSerial,
                 'partNumber':   this.dataObject.partNumber,
@@ -2013,6 +2013,7 @@ class TetsInspectionCreateController extends TestInspectController {
                     } else {
                         this.workOrder = data.gWorkOrders;
                         this.dataObject.workOrder = data.gWorkOrders.workOrder;
+                        this.dataObject.partNumber = data.gWorkOrders.partNumber;
                         this.getSelectedSerials();
                         if (!this.dataObject.isSerialOnly) {
                             this.openWorkOrderOperationStepFindForm();
