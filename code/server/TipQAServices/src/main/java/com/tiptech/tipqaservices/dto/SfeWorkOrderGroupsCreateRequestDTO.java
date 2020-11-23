@@ -1,18 +1,29 @@
-// LINT_TAG 22E50F08671C25582D6FDBE15017CD09491222E44449FEA73D52A20FC260BE0C
+// LINT_TAG 6D2D685296F1CC4913AADF03E93415818F832A794881AACD4905C895C2F799EF
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SfeGroupCreateDTO;
 
 import java.util.List;
 
 public class SfeWorkOrderGroupsCreateRequestDTO extends BaseRequestDTO {
-    private List<Long> minStepSnList;
-
-    public List<Long> getMinStepSnList() {
-        return minStepSnList;
+    private String groupNumber;
+    private List<SfeGroupCreateDTO> groupCreateInfoList;
+    
+    public List<SfeGroupCreateDTO> getGroupCreateInfoList() {
+        return groupCreateInfoList;
     }
 
-    public void setMinStepSnList(List<Long> minStepSnList) {
-        this.minStepSnList = minStepSnList;
+    public void setGroupCreateInfoList(List<SfeGroupCreateDTO> groupCreateInfoList) {
+        this.groupCreateInfoList = groupCreateInfoList;
     }
+    public String getGroupNumber() {
+        return groupNumber;
+    }
+
+    public void setGroupNumber(String groupNumber) {
+        this.groupNumber = groupNumber;
+    }
+
+
 }

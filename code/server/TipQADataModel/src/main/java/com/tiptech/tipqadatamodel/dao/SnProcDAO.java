@@ -1,4 +1,4 @@
-// LINT_TAG A14C1709D1945F01DB9E9E14C38730ADAC778A093E91E601CC47E203E7231643
+// LINT_TAG 66483D1BF2D0CB4982BA7E983C14733A5A958AAB88E9657C3EA433B89DC330DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransHistParamsFromSfeDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
@@ -245,7 +246,7 @@ public class SnProcDAO extends BaseDAO {
         return savedCurr;
     }
 
-    public SnTransSnDTO saveSnTransCurrWithBatch ( SnTransCurr snTransCurr, SnProcRequestDTO aRequest, String batchNumber) throws Exception {
+    public SnTransSnDTO saveSnTransCurrWithBatch ( SnTransCurr snTransCurr, SnProcRequestDTO aRequest, SnTransHistParamsFromSfeDTO sfeParams) throws Exception {
         SnTransSnDTO response = new SnTransSnDTO();
         Session session = sessionFactory.getCurrentSession();
         ZNextId zNextId = null;
@@ -285,7 +286,9 @@ public class SnProcDAO extends BaseDAO {
             snTransHist.setPartRev( snTransCurr.getPartRevision() );
             snTransHist.setDefectnum( "0" );
             snTransHist.setRetestInsp( snTransCurr.getReworkStep() );
-            snTransHist.setBatchNumber(batchNumber);
+            if (!isNull(sfeParams)) {
+                PropertyHelper.copyProperties( sfeParams, snTransHist );
+            }
             
             if(aRequest != null){
                 snTransHist.setOperation(aRequest.getOperationCode());

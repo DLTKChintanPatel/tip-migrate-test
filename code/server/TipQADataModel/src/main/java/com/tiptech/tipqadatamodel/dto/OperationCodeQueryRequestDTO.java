@@ -1,4 +1,4 @@
-// LINT_TAG EB065C972C0A35D4BA23E5C5925EEA9EACA2F2A3C86DFEB30537C0597ECE1815
+// LINT_TAG 988A408A84BA2AF28504F5770DFD66F90CAC1F7BADB36F5F4F158FE8DD0834B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,7 @@ public class OperationCodeQueryRequestDTO {
     private List<String> opCodeList = new ArrayList<>();
     private String filterOpcodeFindForm;
     private String allowProcessPreReleaseTcm;
+    private String allowGrpOpCompletion;
 
     public long getGOperationPk() {
         return GOperationPk;
@@ -328,4 +329,13 @@ public class OperationCodeQueryRequestDTO {
     public void setAllowProcessPreReleaseTcm(String allowProcessPreReleaseTcm) {
         this.allowProcessPreReleaseTcm = allowProcessPreReleaseTcm;
     }
+
+    public String getAllowGrpOpCompletion() {
+        return allowGrpOpCompletion;
+    }
+
+    public void setAllowGrpOpCompletion(String allowGrpOpCompletion) {
+        this.allowGrpOpCompletion = allowGrpOpCompletion;
+    }
+
 }
