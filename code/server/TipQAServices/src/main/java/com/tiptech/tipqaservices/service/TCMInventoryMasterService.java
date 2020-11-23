@@ -1,4 +1,4 @@
-// LINT_TAG 20681CF5644EFF3E01762DBC6BF7C32949B80384A59B54A09A4FEACCE2E4C1A
+// LINT_TAG E35B88F5A19F9357F755B1A9601BBF2E8609E14B8D36887A7F3CE6F5F7060E2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -407,7 +407,11 @@ public class TCMInventoryMasterService {
             }
         }
 
-        if(StringUtils.isEmpty(processedResponse.getMessage()) && !isNull(req.getNumberOfCopies()) && req.getNumberOfCopies() > 1) {
+        if((StringUtils.isEmpty(processedResponse.getMessage()) || processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)) && !isNull(req.getNumberOfCopies()) && req.getNumberOfCopies() > 1) {
+            if(processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)) {
+                response.setMessage(processedResponse.getMessage());
+                response.setMessageType(processedResponse.getMessageType());
+            }
             List<TcmInventory> inventoryList = processMultipleRecordCopy(session, req, processedResponse, partObj, shouldPerformRiRelatedUpdates);
             response.setInventoryList(inventoryList);
         } else {
