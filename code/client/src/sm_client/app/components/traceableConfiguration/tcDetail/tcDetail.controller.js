@@ -1,4 +1,4 @@
-// LINT_TAG 530D13D9C2E558AECA65529D5A3359038A66A75B086B29B36CEA1CCDC806029F
+// LINT_TAG D2E23F1CC4D0B8104D758535E38AD1763567E2909074B612C64EAE1F33861117
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2674,6 +2674,9 @@ class TcDetailController extends TraceableConfigurationController {
             if ( self.domain.snSetup.invokeTraceControl == "M" || self.domain.snSetup.invokeTraceControl == "P" ) {
                 var traceByList = [];
                 list.forEach( function ( element ) {
+                    if ( element.llSupplyType == 'Bulk' ) {
+                        return;
+                    }
                     if ( element.traceBySerialNumber == "T" && element.llSerialNumber == null ) {
                         let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SERIAL_NUMBER;
                         traceByList.push( traceby );
@@ -2755,6 +2758,9 @@ class TcDetailController extends TraceableConfigurationController {
             var lowerQaConfList = [];
             if ( self.domain.snSetup.enableLowerQaConfirm == "T" ) {
                 list.forEach( function ( element ) {
+                    if ( element.llSupplyType == 'Bulk' ) {
+                        return;
+                    }
                     if ( element.qaConfirmed == "F" ) {
                         lowerQaConfList.push( element.llPartNumber );
                     }
@@ -2782,6 +2788,9 @@ class TcDetailController extends TraceableConfigurationController {
             if ( self.domain.snSetup.activateRevDiffCheck == "T" ) {
                 let elementList = [];
                 list.forEach( function ( element ) {
+                    if ( element.llSupplyType == 'Bulk' ) {
+                        return;
+                    }
                     if ( element.allowRevDifference == "F" ) {
                         if ( element.llDesignRevision != element.llPartRevision ) {
                             elementList.push( element.llPartNumber );
@@ -2928,6 +2937,9 @@ class TcDetailController extends TraceableConfigurationController {
         return self.$q( function ( resolve, reject ) {
             var softwareList = [];
             self.tcLowerLevelList.forEach( function ( element ) {
+                if ( element.llSupplyType == 'Bulk' ) {
+                    return;
+                }
                 if ( element.softwareRequired == "T" && element.softwareCscName == null && element.softwareVersion == null ) {
                     softwareList.push( element.llPartNumber );
                 }
