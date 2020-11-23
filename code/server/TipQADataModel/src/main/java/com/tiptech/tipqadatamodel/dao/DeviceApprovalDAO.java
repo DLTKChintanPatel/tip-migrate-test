@@ -1,4 +1,4 @@
-// LINT_TAG 7FE78A293A9F36A57133758B670AE684319A3B66331ABB0883659C4F9F52311C
+// LINT_TAG EFD0104DD79129D7EFC931FE15E69AED5A9AC37B924FCF69BC941F0122981002
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -12,13 +12,6 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderStepRoutingDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -28,6 +21,15 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -90,6 +92,11 @@ public class DeviceApprovalDAO {
                 cr.add(Restrictions.or(Restrictions.isNull("ulTraceCode"), Restrictions.eq("ulTraceCode", "")));
             } else {
                 cr.add(Restrictions.eq("ulTraceCode", aRequest.getTraceCode()));
+            }
+            if (nullOrEmpty(aRequest.getTraceCode())) {
+                cr.add(Restrictions.or(Restrictions.isNull("inventoryItemNumber"), Restrictions.eq("inventoryItemNumber", "")));
+            } else {
+                cr.add(Restrictions.eq("inventoryItemNumber", aRequest.getInventoryItemNumber()));
             }
         }
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
