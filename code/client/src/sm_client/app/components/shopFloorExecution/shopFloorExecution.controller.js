@@ -1,4 +1,4 @@
-// LINT_TAG C0CC710A45FF4B60C155CC990C60BEBE68C5830A07D440F334DFDAAC63ADA65
+// LINT_TAG 7EF4FDF8D4941EF4A33D2FACC909506F82098FB850AAC92C080198C9A11696CB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10676,6 +10676,7 @@ class ShopFloorExecutionController extends ComponentController {
             lowerRecord.container = this.savedInventoryItemData.container;
             lowerRecord.shelfLifeExpiration = this.savedInventoryItemData.shelfLifeExpirationDate;
             lowerRecord.shelfLifeWipExpiration = this.savedInventoryItemData.shelfLifeWipExpirationDate;
+            lowerRecord.lotCode = this.savedInventoryItemData.lotCode;
         } else {
             lowerRecord.container = null;
         }
