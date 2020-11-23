@@ -260,7 +260,7 @@
         <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         <!-- for witness, remove operationStatus== 'S' if not needed-->
         <button id="witnessButton" class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.domain.selectedWorkOrderData || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-hide="vm.userData.businessUnitObj.activateOpWitness != 'T'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
-        <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableGroupManagement()"  ng-click="vm.groupManagementClickedt()" ng-hide="vm.userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vm.vari[0].GROUP_MANAGEMENT }}</button>
+        <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableGroupManagement()"  ng-click="vm.groupManagementClicked()" ng-hide="vm.userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vm.vari[0].GROUP_MANAGEMENT }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button id="multiTimeClockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || vm.userData.businessUnitObj.allowMultiTime != 'T'"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performMultiClock()"> <span class="glyphicon glyphicon-time"></button>
             <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
@@ -2458,7 +2458,7 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-md-4">
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.disableCreateNewGroup()" ng-click="vm.createSfeWorkOrderGroupsForSelectedSteps()">{{vm.vari[0].CREATE_NEW_GROUP}}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.disableCreateNewGroup()" ng-click="vm.openGroupCreationOptionPrompt()">{{vm.vari[0].CREATE_NEW_GROUP}}</button>
                     </div>
                     <div class="col-md-4">
                         <button type="button" class="btn btn-sm btn-primary" ng-click="vm.viewExistingGroups()">{{vm.vari[0].VIEW_EXISTING_GROUPS}}</button>
@@ -2474,6 +2474,94 @@
     </div>
 </div>
 
+<!--Group Creation Prompt-->
+<div class="modal2" id="createGroupModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>{{ vm.vari[0].PLEASE_SELECT_THE_GROUP_CREATION_METHOD  }}</span>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.disableCreateGroupByUsingSelectedRecords()" ng-click="vm.makeParamForSfeWorkOrderGroupCreation('regularSelectedRecord')">{{vm.vari[0].USE_SELECTED_RECORDS}}</button>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.createSfeWorkOrderGroupsBySelectingSerialNum()">{{vm.vari[0].SELECT_BY_SERIAL_NUMBER}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="col-md-2 pull-right">
+                        <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    </div>
+                </div>               
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal" id="createGroupBySelectSerialModal" tabindex="-1" style="z-index: 1049;" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div id="createGroupBySelectSerialDocument" class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
+        <div id="createGroupBySelectSerialContent" class="modal-content">
+            <div class="modal-header">
+                <div class=row>
+                    <h5 class="modal-title text-left pull-left" style="margin-left: 10px !important;">{{vm.vari[0].SCAN_OR_ENTER_WORK_ORDER_AND_SERIAL_NUMBER_TO_ADD_TO_THE_GROUP}}</h5>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">
+                                {{vm.vari[0].OPERATION_CODE}}
+                            </label>
+                            <input type="text" id="createGroupBySerialOpCode" class="form-control uppercase" ng-model="vm.domain.opCodeForGroup" maxlength="15" capitalize="true" name="none" autocomplete="off" ng-blur="vm.verifyOpCodeAndFetchValidStepsListForGroupCreation(vm.domain.opCodeForGroup)" ng-keydown="vm.serializedGroupCreateOpCodeBarCodeEvent($event)" >
+                            <span ng-click="vm.openOperationFind(true)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4"></div>
+                    <div class="col-md-4">
+                        <div class="pull-right" style="display:inline-block; margin-left:10px">
+                            <button class="btn btn-md btn-sm btn-default" title="Beginning" ng-disabled="vm.disableNavBackInSerializedGroupCreate()" ng-click="vm.navToFirstInSerializedGroupCreate()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="vm.disableNavBackInSerializedGroupCreate()" ng-click="vm.navBackInSerializedGroupCreate()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="vm.disableNavForwardInSerializedGroupCreate()" ng-click="vm.navForwardInSerializedGroupCreate()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="vm.disableNavForwardInSerializedGroupCreate()" ng-click="vm.navToLastInSerializedGroupCreate()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="New" ng-click="vm.addNewSerializedGroupCreationRow()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Delete" ng-disabled="vm.disableDeleteSerializedGroupCreateRow()" ng-click="vm.initiateDeleteSerializedGroupCreationGridRow({'container':vm.domain.sfeSerialListingForGroupCreationGridContainer, 'gridData':vm.domain.sfeSerialListingForGroupCreationGridData})"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.domain.sfeSerialListingForGroupCreationGridContainer"
+                            gridconfig="vm.domain.sfeSerialListingForGroupCreationGridConfig"
+                            results="vm.domain.sfeSerialListingForGroupCreationGridData"
+                            stategenericname="vm.domain.sfeSerialListingForGroupCreationGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.domain.sfeSerialListingForGroupCreationGridContainer]"
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row pull-right">
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.makeParamForSfeWorkOrderGroupCreation('serializedCreationPrompt')">{{vm.vari[0].OK}}</button>
+                    </div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.cancelSerializedGroupCreation()">{{vm.vari[0].CANCEL}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!--SFE GROUP MANAGEMENT MODAL  START-->
 
 <div class="modal" id="sfeGroupManagement" tabindex="-1"  style="z-index: 1049;" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -2483,7 +2571,7 @@
                 <h5 class="modal-title text-left pull-left">{{vm.vari[0].WORK_ORDER_GROUP_MANAGEMENT}}</h5>
                 <div class="pull-right">
                     <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal" ng-click="vm.groupManagementCancelClicked()">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].OK}}" data-dismiss="modal" ng-click="vm.groupManagementOkClick()">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.groupManagementOkClick()">{{vm.vari[0].OK}}</button>
                     <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.toggleBetweenFullScreenAndModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
                 </div>
             </div>
@@ -2535,7 +2623,10 @@
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="vm.disableGroupNavFirst('groupManagementWo')" ng-click="vm.navThroughGroupListPrev('groupManagementWo')"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="vm.disableGroupNavLast('groupManagementWo')" ng-click="vm.navThroughGroupListNext('groupManagementWo')"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="vm.disableGroupNavLast('groupManagementWo')" ng-click="vm.navThroughGroupListLast('groupManagementWo')"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="Delete" ng-disabled="vm.disableDeleteGroupWoRow()" ng-click="vm.deleteGroupManagementWoRow()"><i class="glyphicon glyphicon-minus noMargin"></i></button>      
+                            <button class="btn btn-md btn-sm btn-default" title="New" ng-hide="!vm.domain.serializedGroup" ng-disabled="vm.disableNewGroupWoRow()" ng-click="vm.addNewRowUnderAGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Delete" ng-disabled="vm.disableDeleteGroupWoRow()" ng-click="vm.deleteGroupManagementWoRow()"><i class="glyphicon glyphicon-minus noMargin"></i></button> 
+                            <button class="btn btn-md btn-sm btn-default" title="save" ng-disabled="!vm.domain.allowGroupManagementWoGridCellEdit"  ng-click="vm.makeParamForSfeWorkOrderGroupCreation('addNewRowUnderGroup')"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-disabled="!vm.domain.allowGroupManagementWoGridCellEdit" ng-click="vm.cancelGroupMangementWoGridChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>      
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -2556,7 +2647,6 @@
                     <div class='row'>
                         <div class="col-md-12">
                             <div class="row">
-                                <!--TODO: Need to change ng-properties according to previous implementation-->
                                 <div class="col-md-3">
                                     <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.domain.workOrderSerializable" ng-disabled = "vm.disableSelectSerialButton(vm.domain.selectedGroupManagementWoTabListingRow)" ng-click="vm.selectSerialClicked(vm.domain.selectedGroupManagementWoTabListingRow)"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
                                 </div>
@@ -2639,12 +2729,12 @@
                 </div>
                 <div class="row" style="margin-top: 10px" ng-if="vm.domain.showGroupManagementFooter">
                     <div class="col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableSetWorkingQuantity()" ng-click="vm.setWorkingQuantity()"> {{ vm.vari[0].SET_WORKING_QUANTITY }}</button>                        
+                        <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.domain.serializedGroup" ng-disabled="vm.disableSetWorkingQuantity()" ng-click="vm.setWorkingQuantity()"> {{ vm.vari[0].SET_WORKING_QUANTITY }}</button>                        
                     </div>
                     <div class="col-md-2">
                         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableStartGroup()" ng-click="vm.startOrStopGroup('start')"> {{ vm.vari[0].START_GROUP }}</button>                        
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-2" ng-if="!vm.domain.serializedGroup">
                         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableStopAndCompleteGroup()" ng-click="vm.startOrStopGroup('stop')"> {{ vm.vari[0].STOP_GROUP }}</button>                        
                     </div>
                     <div class="col-md-2">

@@ -1,5 +1,5 @@
 
-// LINT_TAG E5B75A500A18B174EEB6284913502587CB6DC6A57CCFF70DFDFE124FE7C38FFE
+// LINT_TAG D0976109DDF31ECBAA626AAAE41A1B482FA438CED83C893E373D2A131C611093
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9504,6 +9504,10 @@ class DataService {
 
     saveSfeGroupNotes(params) {
         return this.doPut('sf/saveSfeGroupNotes', params);
+    }
+
+    verifyOpAndGetStepsListForGroupCreation(params) {
+        return this.doPut('sf/verifyOpAndGetStepsListForGroupCreation', params);
     }
 
     static factory($q, $http, restService) {

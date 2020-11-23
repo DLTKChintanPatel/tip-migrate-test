@@ -1,5 +1,5 @@
 
-// LINT_TAG B986A1F964BD1D72D31E2047C5BA8848A085BD10B34A946511338F7ED421C9FD
+// LINT_TAG ED87AB7F4FAFEDC9B9D8F70F880CBCFBAD5B6B2273689B176033733211EE308D
 'use strict';
 
 class Enums {
@@ -1465,6 +1465,10 @@ class Enums {
         this.TIP_GANTT_THEME = {
             "RED_AND_BLUE": "tip-red-blue"
         };
+
+        //SFE Group Creation For serial number grid
+        this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER = "sfeSerialListingForGroupCreationGridContainer";
+        this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME = "sfeSerialListingForGroupCreationGridGenericName";
     }
 }
 
