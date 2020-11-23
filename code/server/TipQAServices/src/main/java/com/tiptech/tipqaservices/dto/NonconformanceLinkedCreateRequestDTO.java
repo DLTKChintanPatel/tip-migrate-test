@@ -19,6 +19,7 @@ public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO 
     private List<DefectDTO> defects;
     private boolean userAcceptedAllWarnings;
     private List<NcCustomElementDataDTO> customElementsData;
+    private String fromModuleName;
 
     public long getParentSN() {
         return parentSN;
@@ -50,6 +51,14 @@ public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO 
 
     public void setCustomElementsData(List<NcCustomElementDataDTO> customElementsData) {
         this.customElementsData = customElementsData;
+    }
+
+    public String getFromModuleName() {
+        return fromModuleName;
+    }
+
+    public void setFromModuleName(String fromModuleName) {
+        this.fromModuleName = fromModuleName;
     }
 
     @Override

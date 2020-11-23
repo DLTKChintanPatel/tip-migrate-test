@@ -1,4 +1,4 @@
-// LINT_TAG 285988E47A7D45A9F9607C6B21411B5C8EC72B629B26008E3AEAE045B27ECBF
+// LINT_TAG F9626EAE7494B8ACEFDB466ED72E1FED70869E421AE3E766966CF03DA37E0E19
 package com.tiptech.tipqaservices.dto;
 
 import java.util.Date;
@@ -19,6 +19,9 @@ public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReport
     private String planApprovalStatus;
     private String routeReleased;
     private JRBeanCollectionDataSource routingStep;
+
+    //For Routing List
+    private String alternate;
 
     public ManufacturingPlanReportRouteDataDTO() {
         super();
@@ -153,5 +156,13 @@ public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReport
 
     public void setRoutingStep(JRBeanCollectionDataSource routingStep) {
         this.routingStep = routingStep;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
     }
 }

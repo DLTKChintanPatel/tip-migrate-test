@@ -1,10 +1,15 @@
-// LINT_TAG 30D3BE32EED18D0A3CFF2F1571807F9BF18F72C8B7217C94575CC17FFD2E9065
+// LINT_TAG 7489AF77619D5292E824FA385D0B59C36C21220C12CBD190D3958DF0DC3B8391
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
+import com.tiptech.tipqaservices.dto.TcInventoryUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TcLatestInventoryShelfLifeDataResponseDTO;
+import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TcShelfLifeUpdateDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
@@ -1017,5 +1022,52 @@ public class TraceableConfigurationController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "tc/getTcShelfLifeUpdateData", method = RequestMethod.PUT)
+    public @ResponseBody
+    TcShelfLifeUpdateDataResponseDTO getTcShelfLifeUpdateData(@RequestBody TcShelfLifeUpdateDataRequestDTO request) {
+        TcShelfLifeUpdateDataResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTcShelfLifeUpdateData(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/getLatestInventoryShelfLifeData", method = RequestMethod.PUT)
+    public @ResponseBody
+    TcLatestInventoryShelfLifeDataResponseDTO getLatestInventoryShelfLifeData(@RequestBody TcLatestInventoryShelfLifeDataRequestDTO request) {
+        TcLatestInventoryShelfLifeDataResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getLatestInventoryShelfLifeData(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/updateInventoryFromTC", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO updateInventoryFromTC(@RequestBody TcInventoryUpdateRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.updateInventoryFromTC(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 200C95B0596478D803021957A8A52764E5A25F01771CA76D5A445BE523B3DC41
+// LINT_TAG D28E71FE276D741F4568EFD14A461F477813A5E18FB4AF00478C40983C6823A0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -703,6 +703,12 @@ public class OperationDAO extends BaseDAO {
             operations = operations.stream()
                 .filter(item -> { return request.getAllowProcessPreReleaseTcm().equals(item.getAllowProcessPreReleaseTcm()); })
                 .collect(Collectors.toList());
+        }
+
+        if(request.getAllowGrpOpCompletion() != null){
+            operations = operations.stream()
+                    .filter(item -> request.getAllowGrpOpCompletion().equals(item.getAllowGroupOpCompletion()))
+                    .collect(Collectors.toList());
         }
         
         List<Long> operationPkList = operations.stream().map(GOperation::getGOperationPk).collect(Collectors.toList());

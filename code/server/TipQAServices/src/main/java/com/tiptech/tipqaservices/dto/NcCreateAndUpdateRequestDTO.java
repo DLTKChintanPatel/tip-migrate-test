@@ -47,6 +47,7 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private boolean fromInterface;
     private boolean hasFlowOverData;
     private List<NcCustomElementDataDTO> customElementsData;
+    private String fromModuleName;
 
     public boolean isFromInterface() {
         return fromInterface;
@@ -286,6 +287,14 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
 
     public void setCustomElementsData(List<NcCustomElementDataDTO> customElementsData) {
         this.customElementsData = customElementsData;
+    }
+
+    public String getFromModuleName() {
+        return fromModuleName;
+    }
+
+    public void setFromModuleName(String fromModuleName) {
+        this.fromModuleName = fromModuleName;
     }
 
     @Override

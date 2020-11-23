@@ -1,4 +1,4 @@
-// LINT_TAG 5BA745DF3600DEDAFEBDF4C5AAFFF65CD035CB9928C1CB84EB33F05AE6EA28A4
+// LINT_TAG 367DAF765E5B103835371EE3F7F7E3CC91CDD40DED2725DC9E4290ADE59490E1
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -60,6 +60,10 @@ public class OperationStepBatchDTO {
     @JsonSerialize(using = JsonDateDetailedSerializer.class)
     @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date stopDateTime;
+    private long groupNoteMtsn;
+    private long groupNoteAttachGrp;
+    private String groupNoteText;
+    private String serialNum;
 
     //work order related fields
     private String workOrder;
@@ -533,5 +537,35 @@ public class OperationStepBatchDTO {
         this.manufacturingPlanRequired = manufacturingPlanRequired;
     }
 
+    public long getGroupNoteMtsn() {
+        return groupNoteMtsn;
+    }
 
+    public void setGroupNoteMtsn(long groupNoteMtsn) {
+        this.groupNoteMtsn = groupNoteMtsn;
+    }
+
+    public long getGroupNoteAttachGrp() {
+        return groupNoteAttachGrp;
+    }
+
+    public void setGroupNoteAttachGrp(long groupNoteAttachGrp) {
+        this.groupNoteAttachGrp = groupNoteAttachGrp;
+    }
+
+    public String getGroupNoteText() {
+        return groupNoteText;
+    }
+
+    public void setGroupNoteText(String groupNoteText) {
+        this.groupNoteText = groupNoteText;
+    }
+
+    public String getSerialNum() {
+        return serialNum;
+    }
+
+    public void setSerialNum(String serialNum) {
+        this.serialNum = serialNum;
+    }
 }

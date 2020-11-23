@@ -1,4 +1,4 @@
-// LINT_TAG 66D569B057EFC36DFB38B2E53D57AFD8A50FEE24D3B21A034E2A97742189B861
+// LINT_TAG 73517D68049E57C5974638C3C6B431E2DF2ED4C571FFBF31578F00190A39958E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2562,17 +2562,37 @@ public class ShopFloorDAO extends BaseDAO {
 
     }
 
-    public SfeWorkOrderGroups getWorkOrderGroupBySnsnAndGroupNumber(Session session, long snsn, String groupNumber, String businessUnit) {
-        List<QueryCondition> conditions = new ArrayList();
-        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "groupNumber", groupNumber));
-        return querySingle(session, SfeWorkOrderGroups.class, conditions);
+
+
+    public SfeWorkOrderGroups getWorkOrderGroupBySnsnAndGroupNumber(Session session, long snsn, String groupNumber, String businessUnit, String serialNum) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" Select swg.*\n");
+        sb.append(" From SFE_WORK_ORDER_GROUPS swg\n");
+        sb.append(" WHERE swg.SNSN = :snsn \n");
+        sb.append(" AND swg.BUSINESS_UNIT = :businessUnit \n");
+        sb.append(" AND swg.GROUP_NUMBER = :groupNumber \n");
+        if(serialNum != null) {
+            sb.append(" AND (swg.SERIALNUM = :serialNum OR swg.SERIALNUM IS NULL)\n");
+        } else {
+            sb.append(" AND swg.SERIALNUM is NULL\n");
+        }
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("snsn", snsn);
+        query.setParameter("groupNumber", groupNumber);
+        query.setParameter("businessUnit", businessUnit);
+        if(serialNum != null) {
+            query.setParameter("serialNum", serialNum);
+        }
+
+        query.addEntity(SfeWorkOrderGroups.class);
+        return (SfeWorkOrderGroups) query.uniqueResult();
     }
 
-    public SfeWorkOrderGroups getWorkOrderGroupBySnsnAndGroupNumber(long snsn, String groupNumber, String businessUnit) {
+    public SfeWorkOrderGroups getWorkOrderGroupBySnsnAndGroupNumber(long snsn, String groupNumber, String businessUnit, String serialNum) {
         Session session = sessionFactory.getCurrentSession();
-        return getWorkOrderGroupBySnsnAndGroupNumber(session, snsn, groupNumber, businessUnit);
+        return getWorkOrderGroupBySnsnAndGroupNumber(session, snsn, groupNumber, businessUnit, serialNum);
     }
 
     public List<SfeWorkOrderGroups> getWorkOrderGroupBySnsnAndBu(long snsn, String businessUnit) {

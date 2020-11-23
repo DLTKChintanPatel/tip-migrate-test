@@ -1,4 +1,4 @@
-// LINT_TAG 41498B49B227B715DEDF271D8C5C0A4B8395D43F142D20A9E3003CD58F28EBEB
+// LINT_TAG E0FA85B5FFB6F1D90431965706FB93D0315DED5F1D1ED1A57B9DCCE4AEA0016E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class SfeWorkOrderGroupDeleteRequestDTO extends BaseRequestDTO {
     private long snsn;
     private String groupNumber;
+    private String serialNum;
 
     public long getSnsn() {
         return snsn;
@@ -21,6 +22,14 @@ public class SfeWorkOrderGroupDeleteRequestDTO extends BaseRequestDTO {
 
     public void setGroupNumber(String groupNumber) {
         this.groupNumber = groupNumber;
+    }
+
+    public String getSerialNum() {
+        return serialNum;
+    }
+
+    public void setSerialNum(String serialNum) {
+        this.serialNum = serialNum;
     }
 
 }

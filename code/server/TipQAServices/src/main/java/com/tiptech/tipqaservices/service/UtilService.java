@@ -20,6 +20,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -110,5 +112,15 @@ public class UtilService {
         Date defaultDate = sdfo.parse("1970-01-01");
 
         return dateToBeCompared.compareTo(defaultDate);
+    }
+
+    public String getCurrentLoginId() {
+        String loginId;
+        try {
+            loginId = userInfo.getLoginId();
+        } catch (Exception ex) {
+            loginId = EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
+        }
+        return loginId;
     }
 }

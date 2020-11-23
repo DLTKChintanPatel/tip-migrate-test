@@ -1,4 +1,4 @@
-// LINT_TAG 381A20939ECF8A95EBF86AEFFC2D4007EFB2B8B680CAE34E6623211E56AD190F
+// LINT_TAG 1A8376D9670670CC86E1967ED87AD23B025F33900886FA30069D48D5CA0BAB30
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -243,7 +243,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append("G_ITEM_MASTER.PART_DESC, \n");
         sql.append("G_ITEM_MASTER.EXTERNALLY_MANAGED, \n");
         sql.append("G_ITEM_MASTER.PART_CRITICALITY_CODE, \n");
-        sql.append("G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER");
+        sql.append("G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER, \n");
+        sql.append("SN_UPPER_LEVEL.INVENTORY_ITEM_NUMBER\n");
     }
     
     private StringBuilder getSnUpperLevelQuery() {
@@ -764,6 +765,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         snUpperLevel.setUlTraceCode(request.getTraceCode());
         snUpperLevel.setUlOperation(request.getOperationCode());
         snUpperLevel.setBusinessUnit(request.getBusinessUnit());
+        snUpperLevel.setInventoryItemNumber(request.getInventoryItemNumber());
         snUpperLevel.setUlRev(new BigDecimal("1.001"));
         snUpperLevel.setRStatus("A");
         snUpperLevel.setAttachmentGrp(0);

@@ -1,4 +1,4 @@
-// LINT_TAG 6599458696D760B68BAC63DB2F596E4E86EFC852D98FAA0732CB119C61743A72
+// LINT_TAG DFA4B3EE018A0E6F767A5BE522EC67481F27275BAC28CB72533D4822F9DF49DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1107,15 +1107,15 @@ public class CustomDataCaptureService {
                 CustomElementSaveResponseDTO res = saveSnCustomData(req);
                 success = success && res.isSuccess();
             }
-            if(request.getGroupsToUpdate() != null && request.getGroupsToUpdate().size() > 0) {
-                for(SfeWorkOrderGroups group: request.getGroupsToUpdate()) {
-                    group.setRevision(group.getRevision() + 1);
-                    group.setWhoModified(userInfo.getLoginId());
-                    group.setDateModified(dateUtils.getCurrentDBDate());
-                }
-                shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(request.getGroupsToUpdate(), false);
-                response.setUpdatedGroups(request.getGroupsToUpdate());
+        }
+        if(request.getGroupsToUpdate() != null && request.getGroupsToUpdate().size() > 0) {
+            for(SfeWorkOrderGroups group: request.getGroupsToUpdate()) {
+                group.setRevision(group.getRevision() + 1);
+                group.setWhoModified(userInfo.getLoginId());
+                group.setDateModified(dateUtils.getCurrentDBDate());
             }
+            shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(request.getGroupsToUpdate(), false);
+            response.setUpdatedGroups(request.getGroupsToUpdate());
         }
         response.setSuccess(success);
         return response;
