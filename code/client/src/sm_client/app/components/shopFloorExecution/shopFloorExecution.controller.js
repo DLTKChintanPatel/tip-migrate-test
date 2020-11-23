@@ -1,4 +1,4 @@
-// LINT_TAG 7EF4FDF8D4941EF4A33D2FACC909506F82098FB850AAC92C080198C9A11696CB
+// LINT_TAG 34E829FA40547961921CBC6B5361695FE5E34EEEE3EB40DCF22474390F30D268
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10438,7 +10438,7 @@ class ShopFloorExecutionController extends ComponentController {
             "workOrder":               this.domain.selectedWorkOrderData.workOrder,
             "stepOrder":               lowerRecord.stepOrder,
             "transactionTypeId":       this.currentLowerLevelTransactionType.hostTransactionTypeId,
-            "transactionQuantity":     this.transactMaterialModalTransactionQuantity,
+            "transactionQuantity":     this.transactMaterialPartQuantity,
             "transactionType":         this.currentLowerLevelTransactionType.transactionType,
             "transactionMaterialList": transactionMaterialList.map(item => {
                 item = angular.copy(item);
@@ -10457,8 +10457,11 @@ class ShopFloorExecutionController extends ComponentController {
     getSelectedUlSerialNumbers () {
         let serialNumbers = [];
         for (let row of getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()) {
-            if  (serialNumbers.indexOf(row.ulSerialNumber) == -1) {
+            if  (row.ulSerialNumber != null && serialNumbers.indexOf(row.ulSerialNumber) == -1) {
                 serialNumbers.push(row.ulSerialNumber);
+            }
+            if (row.ulSerialNumber == null && row.ulInventoryItemNumber != null && serialNumbers.indexOf(row.ulInventoryItemNumber) == -1 ) {
+                serialNumbers.push(row.ulInventoryItemNumber);
             }
         }
         return serialNumbers;
