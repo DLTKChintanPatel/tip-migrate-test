@@ -1,4 +1,4 @@
-// LINT_TAG DFFB4661B1946244D0FED0145C5D5A9831D5F3BCA96FCFD7EA5DD769FC943AFB
+// LINT_TAG B434D69C8707E31FFBD438F575E2153C5BFAA3C929CA4E70FCEFFE1310BD774A
 'use strict';
 import $log from 'hlog';
 
@@ -730,9 +730,11 @@ class ShopFloorExecutionService {
                 "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'ulInventoryItemNumber',
-                "caption":   lang.UPPER_LEVEL_INVENTORY_ITEM_NUMBER
+                "alignment":    'center',
+                "dataField":    'ulInventoryItemNumber',
+                "caption":      lang.UPPER_LEVEL_INVENTORY_ITEM_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

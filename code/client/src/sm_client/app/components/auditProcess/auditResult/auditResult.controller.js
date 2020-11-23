@@ -1,4 +1,4 @@
-// LINT_TAG C5F70F2312903EA64BC3F99127F175D8DE95284CCCD26033BCFDE26D8F6F590E
+// LINT_TAG 9A65C68EB2E3415AB3290F24BFFDDA820D14C0CDFE2F312B980B9648E6576B06
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -393,10 +393,9 @@ class AuditResultController extends AuditProcessController {
                 if (e.selectedRowsData.length > 0 && e.selectedRowsData[0] && e.selectedRowsData[0].amResult.amResultPk != this.selRowData.amResult.amResultPk) {
                     let deferred = gridSaveEditData(this.gridContainer);
                     deferred.done(function (result) {
-                        cont = self1.saveCriteriaRow(self1.selRowData.amResult, self1.selRowData.amResult, self1.selRowKey);
-                        if (cont) {
+                        self1.saveCriteriaRow(self1.selRowData.amResult, self1.selRowData.amResult, self1.selRowKey).then(() => {
                             self1.changeRow(e.selectedRowKeys[0], dataGrid);
-                        }
+                        });
                     });
                 }
             } else {
@@ -734,15 +733,19 @@ class AuditResultController extends AuditProcessController {
             this.rowDataToSave = params; //Need to access params from html as vm.rowDataToSave
             this.updatedRow = key;
             result = this.validateRowSave(modifiedData, rowData, key, params);
+        } else {
+            return this.$q.resolve([]);
         }
         return result;
     }
 
     validateRowSave(modifiedData, rowData, key, rowDataToSave) {
         if (this.domain.recordChanged) {
-            this.doSave(rowDataToSave, key, true);
+            return this.doSave(rowDataToSave, key, true);
+        } else {
+            return this.$q.resolve([]);
         }
-        let contin = true;
+        // let contin = true;
         // let contin = false;
         // if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'P') {
         //     if (rowData.pfCode) {
@@ -772,7 +775,7 @@ class AuditResultController extends AuditProcessController {
         //     this.doSave(rowDataToSave, key, true);
         //     contin = true;
         // }
-        return contin;
+        // return contin;
     }
 
     canGoSupplier() {
@@ -832,7 +835,7 @@ class AuditResultController extends AuditProcessController {
             params1.amRecord.isAuditRemarkTextRevised = "T";
         }
         this.updateAmRecordOnSave(params1.amRecord);
-        this.dataService.createOrUpdateAudit(params1).then(response1 => {
+        return this.dataService.createOrUpdateAudit(params1).then(response1 => {
             let data1 = response1.data;
             if (data1.message) {
                 this.warningMessage = this.getVariMessage(data1.message);
@@ -843,12 +846,12 @@ class AuditResultController extends AuditProcessController {
             this.domain.selectedListRow = this.domain.amRecord;
             this.setHeaderInfo(this.domain.amRecord, this.parentScope);
             this.updateResultSection(this.domain.amRecord);
-            this.saveCriteriaRowData(rowDataToSave, hideLoadPanel, key);
+            return this.saveCriteriaRowData(rowDataToSave, hideLoadPanel, key);
         });
     }
 
     saveCriteriaRowData(rowDataToSave, hideLoadPanel, key) {
-        this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel)
+        return this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel)
             .then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -991,13 +994,16 @@ class AuditResultController extends AuditProcessController {
         // }
         let self2 = this;
         let deferred = gridSaveEditData(this.gridContainer);
+        let deferred1 = this.$q.defer();
         deferred.done(function (result) {
             let dataGrid = getGridInstance(self2.gridContainer);
             let selRowData = dataGrid.getSelectedRowsData();
             let selRowKey = gridGetSelectedRowKeys(self2.gridContainer)[0];
             let cont = false;
             if (selRowData && selRowData[0] && selRowKey) {
-                cont = self2.saveCriteriaRow(selRowData[0], selRowData[0].amResult, selRowKey);
+                self2.saveCriteriaRow(selRowData[0], selRowData[0].amResult, selRowKey).then(() => {
+                    deferred1.resolve([]);
+                });
                 //defaulted back to false because saveCriteriaRow also has save method and was causing duplicate history record error
                 cont = false;
             } else {
@@ -1021,8 +1027,13 @@ class AuditResultController extends AuditProcessController {
                     params.auditRemarksText = self2.uiDataSource.auditorsRemarks;
                     params.memoChanged = true;
                     if (cleanup) {
-                        self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
-                        self2.clearRecordChanged();
+                        self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup).then(() => {
+                            self2.clearRecordChanged();
+                            self2.saveCustomElementsData().then(() => {
+                                self2.unlockAudit();
+                                deferred1.resolve([]);
+                            });
+                        });
                     } else {
                         self2.auditResultService.saveAuditRecord(params).then(data => {
                             if (data.message) {
@@ -1031,17 +1042,25 @@ class AuditResultController extends AuditProcessController {
                             }
                             self2.clearRecordChanged();
                             self2.auditorsRemarksText = angular.copy(self2.uiDataSource.auditorsRemarks);
+                            self2.saveCustomElementsData().then(() => {
+                                self2.unlockAudit();
+                                deferred1.resolve([]);
+                            });
                         });
                     }
                 } else {
-                    self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
-                    self2.clearRecordChanged();
+                    self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup).then(() => {
+                        self2.clearRecordChanged();
+                        self2.saveCustomElementsData().then(() => {
+                            self2.unlockAudit();
+                            deferred1.resolve([]);
+                        });
+                    });
                 }
-                self2.saveCustomElementsData();
-                self2.unlockAudit();
+                self2.unsavedDataIsOk = true;
             }
-            self2.unsavedDataIsOk = true;
         });
+        return deferred1.promise;
     }
 
     getAuditCriteriaPassFailData(critCode) {
@@ -1315,53 +1334,55 @@ class AuditResultController extends AuditProcessController {
     }
 
     complete () {
-        if (this.auditCriteriaAndDetails.amType.reqApprovalBeforeComplete == 'T' && this.domain.amPwadmin.allowAuditApprove == 'T' && this.params.auditApproved != 'T') {
-            this.warningMessage = this.getVariMessage('AUDIT_MUST_BE_APPROVED_PRIOR_TO_COMPLETION');
-            angular.element('#warningMess').modal('show');
-            return;
-        }
-        let offendingRecords = [];
-        if (this.auditCriteriaAndDetails.amType.pventClsWOpnCa == 'T') {
-            for (let caRecord of this.auditToCaListGridData) {
-                if (caRecord.caStatus != 'CLS') {
-                    offendingRecords.push(caRecord.canumber);
-                }
-            }
-            if (offendingRecords.length > 0) {
-                this.warningMessage = this.getVariMessage('AUDIT_CANNOT_BE_COMPLETED_CA_DOCUMENTS_ARE_OPEN').replace('%1%', offendingRecords.join(', '));
+        this.saveAudit(false).then(() => {
+            if (this.auditCriteriaAndDetails.amType.reqApprovalBeforeComplete == 'T' && this.domain.amPwadmin.allowAuditApprove == 'T' && this.params.auditApproved != 'T') {
+                this.warningMessage = this.getVariMessage('AUDIT_MUST_BE_APPROVED_PRIOR_TO_COMPLETION');
                 angular.element('#warningMess').modal('show');
                 return;
             }
-        }
-        offendingRecords = [];
-        if (this.auditCriteriaAndDetails.amType.allowCompleteWithoutCa != 'N') {
-            for (let criteria of this.auditCriteriaGridData) {
-                if (criteria.amResult.caRequired == 'T' && !criteria.amResult.caNumber) {
-                    offendingRecords.push(criteria.amResult.critCode);
+            let offendingRecords = [];
+            if (this.auditCriteriaAndDetails.amType.pventClsWOpnCa == 'T') {
+                for (let caRecord of this.auditToCaListGridData) {
+                    if (caRecord.caStatus != 'CLS') {
+                        offendingRecords.push(caRecord.canumber);
+                    }
+                }
+                if (offendingRecords.length > 0) {
+                    this.warningMessage = this.getVariMessage('AUDIT_CANNOT_BE_COMPLETED_CA_DOCUMENTS_ARE_OPEN').replace('%1%', offendingRecords.join(', '));
+                    angular.element('#warningMess').modal('show');
+                    return;
                 }
             }
-            if (offendingRecords.length > 0) {
-                if (this.auditCriteriaAndDetails.amType.allowCompleteWithoutCa == 'M') {
-                    this.warningMessage = this.getVariMessage('CA_RECORD_IS_REQUIRED_FOR_CRITERIA_ROW_BUT_NONE_IS_RECORDED_CONTINUE').replace('%1%', offendingRecords.join(', '));
-                    this.clickNo = () => {};
-                    this.clickYes = () => {
-                        this.continueComplete();
-                    };
-                    angular.element('#OKCancelWarn').modal('show');
+            offendingRecords = [];
+            if (this.auditCriteriaAndDetails.amType.allowCompleteWithoutCa != 'N') {
+                for (let criteria of this.auditCriteriaGridData) {
+                    if (criteria.amResult.caRequired == 'T' && !criteria.amResult.caNumber) {
+                        offendingRecords.push(criteria.amResult.critCode);
+                    }
+                }
+                if (offendingRecords.length > 0) {
+                    if (this.auditCriteriaAndDetails.amType.allowCompleteWithoutCa == 'M') {
+                        this.warningMessage = this.getVariMessage('CA_RECORD_IS_REQUIRED_FOR_CRITERIA_ROW_BUT_NONE_IS_RECORDED_CONTINUE').replace('%1%', offendingRecords.join(', '));
+                        this.clickNo = () => {};
+                        this.clickYes = () => {
+                            this.continueComplete();
+                        };
+                        angular.element('#OKCancelWarn').modal('show');
+                    } else {
+                        this.warningMessage = this.getVariMessage('CA_RECORD_IS_REQUIRED_FOR_CRITERIA_ROW').replace('%1%', offendingRecords.join(', '));
+                        angular.element('#warningMess').modal('show');
+                    }
                 } else {
-                    this.warningMessage = this.getVariMessage('CA_RECORD_IS_REQUIRED_FOR_CRITERIA_ROW').replace('%1%', offendingRecords.join(', '));
-                    angular.element('#warningMess').modal('show');
+                    if (this.validateCritStatus()) {
+                        this.continueComplete();
+                    }
                 }
             } else {
                 if (this.validateCritStatus()) {
                     this.continueComplete();
                 }
             }
-        } else {
-            if (this.validateCritStatus()) {
-                this.continueComplete();
-            }
-        }
+        });
     }
 
     validateCritStatus() {

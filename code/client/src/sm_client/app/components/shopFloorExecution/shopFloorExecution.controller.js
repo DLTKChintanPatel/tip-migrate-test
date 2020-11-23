@@ -10304,7 +10304,7 @@ class ShopFloorExecutionController extends ComponentController {
                 qty = qty + (row.issuedQuantity ? row.issuedQuantity : 0);
             }
         }
-        return qty;
+        return Number(qty.toFixed(4));
     }
 
     getTotalIssuedQuantityForLl (lowerRecord) {

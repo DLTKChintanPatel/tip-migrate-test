@@ -1,4 +1,4 @@
-// LINT_TAG FFC13B2C97BCAF458E485B4FE14A7F47A3644E4F79DE97914D4DE2A7BFBD8F20
+// LINT_TAG 5D87F7464B0E2E16DA504F719DF88655AD9EEB8656B125295A82B5E3E1E43BF2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1153,13 +1153,15 @@ class AuditProcessController extends ComponentController {
                 "amsn":               this.domain.amRecord.amsn,
                 "screenName":         this.name,
             };
-            this.auditProcessService.saveCustomElementDataForAm(params).then(data => {
+            return this.auditProcessService.saveCustomElementDataForAm(params).then(data => {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
                 }
             });
+        } else {
+            return this.$q.resolve([]);
         }
     }
 
