@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 11/XX/2020
+       date: 11/23/2020
    versions: 10.0.0.15
       issue: TWJ-2038
        desc: Add columns to the SFE_WORK_ORDER_GROUPS, SFE_WORK_ORDER_GROUPS_HIST and SN_TRANS_HIST table
