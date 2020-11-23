@@ -1,4 +1,4 @@
-// LINT_TAG E857EE12854E7CFB517D98A40A5E240A182F5AC1E78EF832AA30E8ADF9144F52
+// LINT_TAG E42E8F3B0A0DCA30F2AAEBE221587A334DBBC817CD8DE174D7F9DCDFC4E66FCD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2134,6 +2134,9 @@ public class TraceableConfigurationListService {
 
         //checking lower level upperlevel and if config is complete 
         for(LowerLevelResponseDTO lowerList1 : lowerList) {
+            if("Bulk".equals(lowerList1.getLlSupplyType())) {
+                continue;
+            }
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
             if(upperLevel != null && upperLevel.getIsConfigComplete().equals("F")) {
