@@ -1,4 +1,4 @@
-// LINT_TAG EEBAA8624C59374AC401C87626721D56DBB1D1E6639E8560BB716A346D71D797
+// LINT_TAG 912FEC0B5E739A8EA8BD27996FB8CFE7399901F25716DFABAEB0C8AE53FC0E9E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7475,36 +7475,15 @@ class ShopFloorExecutionController extends ComponentController {
                     this.openingRecordTraceabilityModal = false;
                 }
                 this.updateTotalIssuedQuantities();
-                let prevCurrentRecord = angular.copy(this.oldSelectedLower);
                 setTimeout(() => {
                     self.filterChange(self);
+                    self.tcGridLoaded = true;
                     this.sortTraceableGrid();
-
-                    if (prevCurrentRecord) {
-                        let datagrid = getGridInstance(this.tcLowerLevelGridContainer);
-                        let newSelectedLowerRecord = this.getSimilarLowerRecords(prevCurrentRecord)
-                            .find(r => (r.lotCode == null || r.lotCode == "") && (r.llSerialNumber == null || r.llSerialNumber == ""));
-                        if (newSelectedLowerRecord) {
-                            datagrid.selectRowsByIndexes(this.getTcGridRowIndexByRecord(newSelectedLowerRecord));
-                        }
-                    }
                 }, 300);
                 return deferred.resolve([]);
             }
         });
         return deferred.promise;
-    }
-
-    getTcGridRowIndexByRecord(lowerRecord, propertyList = [ "snLowerLevelPk" ]) {
-        let datagrid = getGridInstance(this.tcLowerLevelGridContainer);
-        let list = datagrid.getDataSource()._items;
-        return list.findIndex((row) => {
-            let matched = true;
-            propertyList.forEach(property => {
-                matched &= (row[property] == lowerRecord[property]);
-            });
-            return matched;
-        });
     }
 
     getLowerLevelGridConfig(userCanEdit, isSerialized, areInventoryItemAndLotCodeLocked) {
@@ -7553,7 +7532,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.currentLowerRecord = row;
 
             let filters = e.component.getCombinedFilter(true);
-            if (this.isNullOrUndefined(filters) || filters.length == 0) {
+            if (this.tcGridLoaded && (this.isNullOrUndefined(filters) || filters.length == 0)) {
                 this.showTcmItemsOnly = false;
                 this.showOpenQuantityOnly = false;
                 this.showCurrentOperationSelected = false;
@@ -12164,6 +12143,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.snSetupObj) {
             this.getSnSetup();
         }
+        this.tcGridLoaded = false;
         this.showCurrentOperationSelected = true;
         this.showOpenQuantityOnly = false;
         this.showTcmItemsOnly = false;
