@@ -1,4 +1,4 @@
-// LINT_TAG E42E8F3B0A0DCA30F2AAEBE221587A334DBBC817CD8DE174D7F9DCDFC4E66FCD
+// LINT_TAG 1915E6D4B8AFB1A2A76C33328FEA7697A8FC8363EEA1C0223BAA3126903FEF65
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3789,6 +3789,7 @@ public class TraceableConfigurationListService {
             response.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
             response.setInventoryItemNumber(inventory.getInventoryItemNumber());
             response.setTcmInventoryPk(inventory.getTcmInventoryPk());
+            response.setToolNum(inventory.getToolNum());
         }
         return response;
     }
@@ -3804,6 +3805,7 @@ public class TraceableConfigurationListService {
             response.setManufactureDate(latestInventory.getManufactureDate());
             response.setRemainingRoomMinutes(latestInventory.getRemainingRoomMinutes());
             response.setShelfLifeExpirationDate(latestInventory.getShelfLifeExpirationDate());
+            response.setToolNum(latestInventory.getToolNum());
         } else {
             response.setLatestFound(false);
         }
@@ -3816,6 +3818,7 @@ public class TraceableConfigurationListService {
         inventory.setShelfLifeExpirationDate(request.getShelfLifeExpirationDate());
         inventory.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
         inventory.setManufactureDate(request.getManufactureDate());
+        inventory.setToolNum(request.getToolNum());
         inventory.setDateRevised(dateUtils.getCurrentDBDate());
         inventory.setRevisedBy(userInfo.getLoginId());
         inventory.setRevision(inventory.getRevision() + 1);

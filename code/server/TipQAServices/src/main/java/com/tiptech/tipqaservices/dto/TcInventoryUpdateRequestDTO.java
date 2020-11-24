@@ -1,4 +1,4 @@
-// LINT_TAG CAFB1FC0359EB50EEA19187F5FDD409FBBF53C5D81882A76885A5A4BF1F819A6
+// LINT_TAG 40735D2C7944D17C24979EAFBEF4696ED450F3A6AAA37D311BC27F2132077864
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -18,6 +18,7 @@ public class TcInventoryUpdateRequestDTO extends BaseRequestDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
     private Long remainingRoomMinutes;
+    private String toolNum;
 
     public long getTcmInventoryPk() {
         return tcmInventoryPk;
@@ -49,5 +50,13 @@ public class TcInventoryUpdateRequestDTO extends BaseRequestDTO {
 
     public void setRemainingRoomMinutes(Long remainingRoomMinutes) {
         this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
     }
 }
