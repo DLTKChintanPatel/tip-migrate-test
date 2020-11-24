@@ -1,4 +1,4 @@
-// LINT_TAG EBCB5F65549A1380BA6944A5AE8931A27E295DBEC5435E98E393B3139E06116C
+// LINT_TAG 96ECB903104149B561CBEB0E2D4BE87B8567C0B9D2C690215E93F1C1391BC63
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10209,11 +10209,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     initialDataForTransactMaterialModal() {
-        if (!this.isSerialized) {
-            this.workingQty = this.domain.selectedWorkOrderData.orderQty;
-        } else {
-            this.workingQty = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData().length;
-        }
+        this.workingQty = 0;
+        let selectedRows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
+        selectedRows.forEach(row => {
+            this.workingQty += row.ulQuantity;
+        });
         this.totalQtyRequired = this.llQuantity * this.domain.selectedWorkOrderData.orderQty;
         this.transactMaterialModalTransactionQuantity = this.llQuantity * this.workingQty;
         angular.element("#transactMaterialModal").modal("show");
@@ -10491,14 +10491,14 @@ class ShopFloorExecutionController extends ComponentController {
                     this.tempInventoryItemData = {};
                 }
 
-        for (let row of this.getBlankLowerRecords()) {
-            this.actuallyCalculateTransaction(row, forIssuedQuantity);
-        }
+                for (let row of this.getBlankLowerRecords()) {
+                    this.actuallyCalculateTransaction(row, forIssuedQuantity);
+                }
             });
         } else {
             for (let row of this.getBlankLowerRecords()) {
                 this.actuallyCalculateTransaction(row, forIssuedQuantity);
-    }
+            }
         }
     }
 
@@ -10806,7 +10806,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.expirationWarningFromMaterialAllocationLoad = true;
                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                     openMaterialExpirationWarningMessages(this, warningMessage, [ this.tempInventoryItemData ]);
-        }
+                }
             });
         }
 
@@ -15314,7 +15314,7 @@ class ShopFloorExecutionController extends ComponentController {
         return this.isNullOrEmpty(dataRow.workOrder) && this.isNullOrEmpty(dataRow.serialNmber)
             && this.isNullOrEmpty(dataRow.stepOrder) && this.isNullOrEmpty(dataRow.stepOrderSub)
             && this.isNullOrEmpty(dataRow.serialNum);
-}
+    }
 
     disableSerializedGroupCreateOk() {
         return !(this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0);
