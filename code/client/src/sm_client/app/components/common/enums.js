@@ -1,5 +1,5 @@
 
-// LINT_TAG ED87AB7F4FAFEDC9B9D8F70F880CBCFBAD5B6B2273689B176033733211EE308D
+// LINT_TAG A338E07318A4AA5F26605590E9791D7301DD86679EC08CE88BEE82E9BD1D98CE
 'use strict';
 
 class Enums {
@@ -1469,6 +1469,10 @@ class Enums {
         //SFE Group Creation For serial number grid
         this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_CONTAINER = "sfeSerialListingForGroupCreationGridContainer";
         this.SFE_SERIAL_LISTING_FOR_GROUP_CREATION_GRID_GENERIC_NAME = "sfeSerialListingForGroupCreationGridGenericName";
+
+        // CA Associated Part Numbers
+        this.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER = "associatedPartNumbersListContainer";
+        this.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME = "associatedPartNumbersListGenericName";
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG AB74422113BA979C18861AB2F8D510B44FB0347231890AD5539F063E107960D
+// LINT_TAG C48258FE9A9708CC16E66EE0118593CF4E2AE0DF7C7049A49BCE9348008696BC
 'use strict';
 
 class caIdentificationService {
@@ -129,6 +129,42 @@ class caIdentificationService {
             "businessUnit": userData.businessUnit
         };
         return this.dataService.getCaTypeList( request ).then( result => result.data );
+    }
+
+    getAssociatedPartNumbersColumns(lang, self) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'caAssociatedParts.partNumber',
+                "caption":      lang.PART_NUMBER,
+                "allowEditing": self.caRecord && self.caRecord.caStatus == 'NEW' && self.domain.userHasEditAccess
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partDescription',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partRevision',
+                "caption":      lang.PART_REVISION,
+                "allowEditing": false
+            }
+        ];
+        return columns;
+    }
+
+    getCaAssociatedPartNumbersList(params) {
+        return this.dataService.getCaAssociatedPartNumbersList(params).then(result => result.data);
+    }
+
+    saveCaAssociatedPartNumber(params) {
+        return this.dataService.saveCaAssociatedPartNumber(params).then(result => result.data);
+    }
+
+    deleteCaAssociatedPartNumber(params) {
+        return this.dataService.deleteCaAssociatedPartNumber(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
