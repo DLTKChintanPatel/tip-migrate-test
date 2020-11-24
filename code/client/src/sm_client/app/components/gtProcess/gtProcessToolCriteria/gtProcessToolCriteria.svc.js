@@ -1,4 +1,4 @@
-// LINT_TAG 280D0A0D5E5E5292E37ACB019B27EA668E7446A9EE7F0F03303CED1DF40E8F63
+// LINT_TAG 97455624B5EDFBDC0215395B4833EA7C5D1E2412FC41169A8644D1D9043DE241
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -140,15 +140,15 @@ class GtProcessToolCriteriaService {
                         if ((options.data.specMin || options.data.specMin === 0) && (options.data.specMax || options.data.specMax === 0)) {
                             if (options.data.measure || options.data.measure === 0) {
                                 if ((options.data.measure >= options.data.specMin) && (options.data.measure <= options.data.specMax)) {
-                                    container.css('background-color', '#01FF33');
+                                    container.addClass('tip-green-background');
                                 } else {
-                                    container.css('background-color', 'red');
+                                    container.addClass('tip-red-background');
                                 }
                             } else {
-                                container.css('background-color', 'yellow');
+                                container.addClass('tip-yellow-background');
                             }
                         } else {
-                            container.css('background-color', 'yellow');
+                            container.addClass('tip-yellow-background');
                         }
                     }
                 }
@@ -163,11 +163,11 @@ class GtProcessToolCriteriaService {
                         container.addClass('readonly');
                     } else {
                         if (options.data.attribute == 'PASS') {
-                            container.css('background-color', '#01FF33');
+                            container.addClass('tip-green-background');
                         } else if (options.data.attribute == 'FAIL') {
-                            container.css('background-color', 'red');
+                            container.addClass('tip-red-background');
                         } else {
-                            container.css('background-color', 'yellow');
+                            container.addClass('tip-yellow-background');
                         }
                     }
                 }

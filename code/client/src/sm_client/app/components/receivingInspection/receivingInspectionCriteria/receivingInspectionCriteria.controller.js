@@ -1,4 +1,4 @@
-// LINT_TAG ED52ED2C1766615DC60083CF387FC281386D7A41131198B4F62ACE5AC9F2E7A8
+// LINT_TAG FB42EB6EB2CFF3DF684C8633EBA262755B443AF64647723C6BE0E86BAD4267E2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2848,7 +2848,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     if ( options.data.retrievalMethod == 'Formula' ) {
                         container.addClass('readonly');
                     } else {
-                        container.css('background-color', '#ffef00');
+                        container.addClass('tip-yellow-background');
                     }
                     if (options.data.toleranceMin && options.data.toleranceMax) {
                         if (options.data.measure) {
@@ -2857,13 +2857,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             let maxVar = Number(options.data.toleranceMax);
                             if (measureVar >= minVar
                                 && measureVar <= maxVar) {
-                                container.css('background-color', 'green');
+                                container.addClass('tip-green-background');
                             } else {
-                                container.css('background-color', 'red');
+                                container.addClass('tip-red-background');
                             }
                         } else  {
                             if (options.data.retrievalMethod != 'Formula') {
-                                container.css('background-color', '#ffef00');
+                                container.addClass('tip-yellow-background');
                             }
                         }
                     }

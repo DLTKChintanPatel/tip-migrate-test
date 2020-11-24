@@ -235,11 +235,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 element.isRequired = (element.isRequired === "T" || element.isRequired == true) ? true : false;
                 element.mruCapable = element.mruCapable === "T" ? true : false;
                 if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
-                    element.isMachineCapable = element.machineCapable == 'T'; 
+                    element.isMachineCapable = element.machineCapable == 'T';
                     element.disableMachineEvent = this.isMachineDisabled;
                     element.machineEventName = 'machine';
                     element.acceptPolingValueEventName = 'acceptPolingValueForMachineFunction';
-              
                 }
                 if (this.domain.sfeViewOnly || this.recordIsViewOnly || this.objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber || this.domain.currentSelectedBatch.status == 'C') {
                     element.isReadOnly = true;
@@ -1646,9 +1645,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             let maxVar = Number(options.data.toleranceMax);
                             if (measureVar >= minVar
                                 && measureVar <= maxVar) {
-                                container.css('background-color', 'green');
+                                container.addClass('tip-green-background');
                             } else {
-                                container.css('background-color', 'red');
+                                container.addClass('tip-red-background');
                             }
                         }
                     }
@@ -1801,15 +1800,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     hideAcceptForMachine(element) {
-     return !element.isInPollingMode;      
         return !element.isInPollingMode;
-     return !element.isInPollingMode;      
-    }    
+        return !element.isInPollingMode;
+        return !element.isInPollingMode;
+    }
 
     disableMachineDataPromptOk(deviceId) {
         return !(deviceId != null && deviceId.length > 0);
     }
-    
+
     machineDataPromptClickOk(element) {
         angular.element("#sfeMachineModal").modal('hide');
         if (element.elementType == 'customDataCalculation') {
@@ -1823,7 +1822,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.initiateMachineFunction(element);
         }
     }
-    
+
     machineFunction(element, url, params, index) {
         this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
             if (data.message) {

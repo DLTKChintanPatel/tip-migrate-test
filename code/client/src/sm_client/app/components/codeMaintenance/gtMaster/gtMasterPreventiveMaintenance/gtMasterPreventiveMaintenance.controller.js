@@ -1,4 +1,4 @@
-// LINT_TAG CF38F4BA322E75E12E4280B41F401561ED6998BBA1774C50F447DE5C283D1FFB
+// LINT_TAG B0F14AA675406E34600FAE9151578EA93E6504050BA9DAD5D8A2259C9F5CE443
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -402,7 +402,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.intervalType ? options.data.intervalType : '');
                         if (options.data.pmType != 'Interval') {
-                            container.css('background-color', '#d2d2d2');
+                            container.addClass('tip-light-gray-background');
                         }
                     };
                 }
@@ -410,7 +410,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.pmFrequency ? options.data.pmFrequency : '');
                         if (options.data.pmType != 'Uses') {
-                            container.css('background-color', '#d2d2d2');
+                            container.addClass('tip-light-gray-background');
                         }
                     };
                 }
@@ -418,7 +418,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.pmCalUses ? options.data.pmCalUses : '');
                         if (options.data.pmType != 'Uses') {
-                            container.css('background-color', '#d2d2d2');
+                            container.addClass('tip-light-gray-background');
                         }
                     };
                 }
@@ -426,7 +426,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.pmTotalNumUses ? options.data.pmTotalNumUses : '');
                         if (options.data.pmType != 'Uses') {
-                            container.css('background-color', '#d2d2d2');
+                            container.addClass('tip-light-gray-background');
                         }
                     };
                 }
@@ -434,7 +434,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.intervalsQtyToDate ? options.data.intervalsQtyToDate : '');
                         if (options.data.pmType != 'Interval') {
-                            container.css('background-color', '#d2d2d2');
+                            container.addClass('tip-light-gray-background');
                         }
                     };
                 }
@@ -442,7 +442,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.pmLastIntervalCompleted ? options.data.pmLastIntervalCompleted : '');
                         if (options.data.pmType != 'Interval') {
-                            container.css('background-color', '#d2d2d2');
+                            container.addClass('tip-light-gray-background');
                         }
                     };
                 }
@@ -450,7 +450,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.pmIntervalFrequency ? options.data.pmIntervalFrequency : '');
                         if (options.data.pmType != 'Interval') {
-                            container.css('background-color', '#d2d2d2');
+                            container.addClass('tip-light-gray-background');
                         }
                     };
                 }
@@ -458,7 +458,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.pmIntervalsDue ? options.data.pmIntervalsDue : '');
                         if (options.data.pmType != 'Interval') {
-                            container.css('background-color', '#d2d2d2');
+                            container.addClass('tip-light-gray-background');
                         }
                     };
                 }

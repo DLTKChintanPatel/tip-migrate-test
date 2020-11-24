@@ -1,4 +1,4 @@
-// LINT_TAG ADD253FC7491D7E66DE223F54E858EDC905ED22956AEB39288385D9D1663B7E1
+// LINT_TAG F89940948BC215220C5A4AACD3D956A209A192BFBAD512489F57719CC10E1C95
 'use strict';
 import $log from 'hlog';
 
@@ -392,9 +392,9 @@ class ipInspectInspectService {
                     } else if (options.data.measurementType == 'V') {
                         if (options.data.measure !== null && options.data.measure !== undefined) {
                             if (!options.data.isMeasurementFailed) {
-                                container.css('background-color', '#01FF33');
+                                container.addClass('tip-green-background');
                             } else {
-                                container.css('background-color', 'red');
+                                container.addClass('tip-red-background');
                             }
                         }
                     }
@@ -410,9 +410,9 @@ class ipInspectInspectService {
                         container.addClass('readonly');
                     } else {
                         if (options.data.attribute == 'PASS') {
-                            container.css('background-color', '#01FF33');
+                            container.addClass('tip-green-background');
                         } else if (options.data.attribute == 'FAIL') {
-                            container.css('background-color', 'red');
+                            container.addClass('tip-red-background');
                         }
                     }
                 }
@@ -537,7 +537,7 @@ class ipInspectInspectService {
                             && options.data.dataCollection
                             && options.data.alphaNumericTarget
                             && options.data.dataCollection != options.data.alphaNumericTarget) {
-                        container.css('background-color', 'red');
+                        container.addClass('tip-red-background');
                     }
                 }
             },

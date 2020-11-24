@@ -1,4 +1,4 @@
-// LINT_TAG 4AB0A6780F467991C72B5C2CEC6B9D0218D837BC9DC71405BE69822EDF9AAF2F
+// LINT_TAG DB41F441AACF0884AA1E981F4D3E977A78740B6370351B5DD08C7C7B37D0527F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -377,7 +377,7 @@ class IpInspectInspectController extends IpInspectController {
             if ( e.rowType == 'data' ) {
                 if (  self.inspectionData && self.inspectionData.ipTypeObj && self.inspectionData.ipTypeObj.activateFaiButton && self.inspectionData.ipTypeObj.activateFaiButton == 'T' && e.data.firstarticle == 'T' ) {
                     $log.info( 'firstarticle', e );
-                    e.rowElement.css( 'background', 'yellow' );
+                    e.rowElement.addClass('tip-yellow-background');
                 }
             }
         };
@@ -2670,7 +2670,7 @@ class IpInspectInspectController extends IpInspectController {
                     if ( options.data.retrievalMethod == 'Formula' ) {
                         container.addClass('readonly');
                     } else {
-                        container.css('background-color', '#ffef00');
+                        container.addClass('tip-yellow-background');
                     }
                     if (options.data.toleranceMin && options.data.toleranceMax) {
                         if (options.data.measure) {
@@ -2679,13 +2679,13 @@ class IpInspectInspectController extends IpInspectController {
                             let maxVar = Number(options.data.toleranceMax);
                             if (measureVar >= minVar
                                 && measureVar <= maxVar) {
-                                container.css('background-color', 'green');
+                                container.addClass('tip-green-background');
                             } else {
-                                container.css('background-color', 'red');
+                                container.addClass('tip-red-background');
                             }
                         } else  {
                             if (options.data.retrievalMethod != 'Formula') {
-                                container.css('background-color', '#ffef00');
+                                container.addClass('tip-yellow-background');
                             }
                         }
                     }
