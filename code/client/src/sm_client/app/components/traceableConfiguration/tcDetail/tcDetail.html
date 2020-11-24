@@ -1170,6 +1170,17 @@
                         <input type="date" class="form-control input-sm required-field" ng-model="vm.shelfLifeUpdateModalData.shelfLifeExpirationDate"/>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control uppercase" ng-model="vm.shelfLifeUpdateModalData.toolNum" ng-class="[{'required-field': vm.imSetup.reqToolNum == 'T' }]">
+                        <span ng-click="vm.openAssetNumberFindForm(true)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <div class="col-md-6">
@@ -1190,6 +1201,4 @@
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
 <tipuidform lang="vm.vari[0]" parentscope="vm"></tipuidform>
 <tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>
-
-
-
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
