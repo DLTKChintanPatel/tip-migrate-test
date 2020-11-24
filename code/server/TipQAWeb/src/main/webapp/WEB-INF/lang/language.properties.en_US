@@ -10080,3 +10080,4 @@ THE_WORK_ORDER_ENTERED_DOES_NOT_EXIST_ON_THE_ROUTING_WITH_AN_OPEN_OPERATION_STAT
 PLEASE_ENTER_A_WORK_ORDER_SERIAL_NUMBER_COMBINATION = Please enter a Work Order Serial Number CombinationA
 ALL_DATA_IN_THE_GRID_WILL_BE_REMOVED_AND_THE_GROUP_CREATION_WILL_BE_CANCELLED_DO_YOU_WISH_TO_CONTINUE = All data in the grid will be removed and the Group Creation will be cancelled. Do you wish to continue?
 PLEASE_ENTER_A_VALID_WORK_ORDER_SERIAL_NUMBER_COMBINATION_BEFORE_CONTINUING = Please enter a valid Work Order and Serial Number combination before continuing
+PART_NUMBER_ALREADY_ASSOCIATED_WITH_CA = Part Number already associated with current CA record

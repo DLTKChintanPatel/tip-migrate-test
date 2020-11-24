@@ -1,4 +1,4 @@
-// LINT_TAG 508EB47F0383DEC30BA0EA65C488ECE7B4D1871CA5CDB0E596874AB470086212
+// LINT_TAG 6E60DE696870FB9767443EC00A4A085C8DF4D41546D3403A98EA053D5D44FA68
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -4041,5 +4041,13 @@ public class ItemDAO extends BaseDAO {
             snBomUpper = snBomUpperList.get(0);
         }
         return snBomUpper;
+    }
+
+    @Transactional
+    public List<GItemMaster> getItemMasterList(List<String> partNumberList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "partNumber", partNumberList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GItemMaster.class, conditions);
     }
 }
