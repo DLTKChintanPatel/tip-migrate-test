@@ -3907,7 +3907,6 @@ LOCATION_COMMENTS=Location Comments
 ROUTING_REVISED_BY=Routing Revised By
 STOCK_ROOM=Stock Room
 ARCHIVE_MAINTENANCE=Archive Maintenance
-INSERT_CRITERIA_INSTRUCTION=Insert Criteria Instruction
 ADD_ELEMENT=Add Element
 REASON_CODE=Reason Code
 IGNORE_CHANGES_AND_RELOAD=Ignore my current changes and reload
