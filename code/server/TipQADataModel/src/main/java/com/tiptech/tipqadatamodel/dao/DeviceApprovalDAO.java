@@ -93,7 +93,7 @@ public class DeviceApprovalDAO {
             } else {
                 cr.add(Restrictions.eq("ulTraceCode", aRequest.getTraceCode()));
             }
-            if (nullOrEmpty(aRequest.getTraceCode())) {
+            if (nullOrEmpty(aRequest.getInventoryItemNumber())) {
                 cr.add(Restrictions.or(Restrictions.isNull("inventoryItemNumber"), Restrictions.eq("inventoryItemNumber", "")));
             } else {
                 cr.add(Restrictions.eq("inventoryItemNumber", aRequest.getInventoryItemNumber()));
@@ -110,7 +110,17 @@ public class DeviceApprovalDAO {
         cr.add(Restrictions.eq("llUlsn", snUpperLevel.getUlsn()));
         cr.add(Restrictions.eq("ulRev", snUpperLevel.getUlRev()));
         cr.add(Restrictions.eq("businessUnit", snUpperLevel.getBusinessUnit()));
+        List<SnLowerLevel> snLowerLevel = cr.list();
+        return snLowerLevel;
+    }
 
+    public List<SnLowerLevel> getSnLowerLevelCheck(SnUpperLevel snUpperLevel) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnLowerLevel.class);
+        cr.add(Restrictions.eq("llUlsn", snUpperLevel.getUlsn()));
+        cr.add(Restrictions.eq("ulRev", snUpperLevel.getUlRev()));
+        cr.add(Restrictions.eq("businessUnit", snUpperLevel.getBusinessUnit()));
+        cr.add(Restrictions.eq("ulRev", snUpperLevel.getUlRev()));
         List<SnLowerLevel> snLowerLevel = cr.list();
         return snLowerLevel;
     }

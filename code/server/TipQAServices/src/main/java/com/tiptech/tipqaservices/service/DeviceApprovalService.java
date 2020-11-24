@@ -413,6 +413,9 @@ public class DeviceApprovalService {
         for(SnLowerLevel newSnLowerLevel : snLowerLevelList) {
             indentLevel = indentLevel + 1;
 
+            if("Bulk".equals(newSnLowerLevel.getLlSupplyType())){
+                continue;
+            }
             // get from root request
             newRequest.setCheckException(aRequest.getCheckException());
             newRequest.setBusinessUnit(aRequest.getBusinessUnit());
@@ -689,6 +692,7 @@ public class DeviceApprovalService {
                     break;
                 case "R":
                 case "N":
+                case "D":
                 case "S":
                     status = "Reject";
                     break;
