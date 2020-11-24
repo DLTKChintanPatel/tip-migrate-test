@@ -965,7 +965,7 @@ class TcDetailController extends TraceableConfigurationController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            //$log.info('onEditorPreparing', e);
             const superOnValueChanged = e.editorOptions.onValueChanged;
             e.editorOptions.onValueChanged = function (args) {
                 this.lowerEditingStart = true;
