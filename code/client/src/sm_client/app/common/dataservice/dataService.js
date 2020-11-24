@@ -1,5 +1,5 @@
 
-// LINT_TAG 238637E51031C41B8407A11BC3EF190D965D556BC500C7B051BEF0840B6013CD
+// LINT_TAG 4E089B5173F7EB864B1EE98D8B490E8BDBC4766108611025A34D9B381D1C8450
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8830,6 +8830,14 @@ class DataService {
 
     getChProcessReport(params) {
         return this.doPut("ch/getProcessReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getIpFaiReport(params) {
+        return this.doPut("ip/getFaiReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getRiFaiReport(params) {
+        return this.doPut("ri/getFaiReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
     printIpLabel(params) {

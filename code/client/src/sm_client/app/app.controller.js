@@ -1,4 +1,4 @@
-// LINT_TAG DF12E362235948149C5AA02807F12BD18C57401F098CEC14CAC00B570EB25863
+// LINT_TAG A0C738854B70178986A5801D5B55ADF8030F7381218A1E9D0362162C4909A8BD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2558,6 +2558,13 @@ class AppController extends ComponentController {
                         {
                             "li": [
                                 {
+                                    "isVisible":  this.userCanViewPage('RIfrmRiFirstArticleRpt36'),
+                                    "name":       lang.FIRST_ARTICLE_INSPECTION,
+                                    "url":        "app.rifai",
+                                    "parentName": "app.rifai",
+                                    "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiFirstArticleRpt36 ? this.userData.menuAccessMap.RIfrmRiFirstArticleRpt36.accessType : "N"
+                                },
+                                {
                                     "isVisible":  this.userCanViewPage('RIfrmRiWarning36'),
                                     "name":       lang.RI_WARNING,
                                     "url":        "app.riwarning.riwarningschedule",
@@ -2814,7 +2821,18 @@ class AppController extends ComponentController {
 
                     },
                     {
-                        "menuName": lang.REPORTS
+                        "menuName": lang.REPORTS,
+                        "ul":       [ {
+                            "li": [
+                                {
+                                    "isVisible":  this.userCanViewPage("IPfrmIpFirstArticleRpt1092"),
+                                    "name":       lang.FIRST_ARTICLE_INSPECTION,
+                                    "url":        "app.ipfai",
+                                    "parentName": "app.ipfai",
+                                    "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpFirstArticleRpt1092 ? this.userData.menuAccessMap.IPfrmIpFirstArticleRpt1092.accessType : "N"
+                                }
+                            ]
+                        } ]
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
