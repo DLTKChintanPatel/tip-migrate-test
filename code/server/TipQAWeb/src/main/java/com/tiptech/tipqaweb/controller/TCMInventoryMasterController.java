@@ -1,4 +1,4 @@
-// LINT_TAG 99B3FBFCB699FC7C60F9F0770D980002767BC6C9DEF8F344A86003A2E53DFBF
+// LINT_TAG B940DE514D5583509270757C16165FF3DAA5EF187EE4C8A4E989039DAC29FE3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryGetMaxContainerDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
@@ -95,6 +96,21 @@ public class TCMInventoryMasterController {
             }
         } catch (Throwable e) {
             response = new TCMInventoryListFindFormResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tcm/getInventoryList", method = RequestMethod.PUT)
+    public TCMInventoryListDTO getInventoryList(@RequestBody TCMInventoryFindFormQueryRequestDTO req) {
+        TCMInventoryListDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = tcmInventoryMasterService.getTcmInventoryList(req);
+            }
+        } catch (Throwable e) {
+            response = new TCMInventoryListDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

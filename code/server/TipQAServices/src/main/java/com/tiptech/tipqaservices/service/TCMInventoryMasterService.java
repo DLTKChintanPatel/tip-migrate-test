@@ -1,4 +1,4 @@
-// LINT_TAG E35B88F5A19F9357F755B1A9601BBF2E8609E14B8D36887A7F3CE6F5F7060E2B
+// LINT_TAG 7CF1A2840A70051F0C3F83F45598903151883BCA61FD96918F3960F91EE94C48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
@@ -1732,5 +1733,19 @@ public class TCMInventoryMasterService {
         String split[] = inventoryNumber.split("/");
         reportService.exportToPdf(reportList, response,  split[0] + "_" + split[1] + ".pdf");
         return response;
+    }
+
+    public TCMInventoryListDTO getTcmInventoryList(TCMInventoryFindFormQueryRequestDTO req) {
+        TCMInventoryListDTO tcmInventoryListDTO = new TCMInventoryListDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getInventoryItemNumber(), null);
+
+        if(!isNull(inventory)){
+            List<TcmInventory> inventoryList = new ArrayList<>();
+            inventoryList.add(inventory);
+            tcmInventoryListDTO.setInventoryList(inventoryList);
+        }
+
+        return tcmInventoryListDTO;
     }
 }
