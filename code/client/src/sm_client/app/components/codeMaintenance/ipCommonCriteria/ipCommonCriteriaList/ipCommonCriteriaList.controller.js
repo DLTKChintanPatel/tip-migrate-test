@@ -1,4 +1,4 @@
-// LINT_TAG 3B28767C28D8F2E1ED9AB1812A626CD29ED93A4A102FC7EA27B6877A5A6C0B4E
+// LINT_TAG F5BEBCCE06DC025380C96C542399728376B75B4F1B2124D334C862A007D9E0CA
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -129,6 +129,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( this.critRowData );
                     dataGrid.option("focusedRowIndex", this.ipcommoncriteriadomain.currentCritRecordIndex );
                 } else if ( lastSelectedRow ) {
+                    this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( lastSelectedRow );
                     this.changeSelectedRow();
                 }
 
@@ -145,7 +146,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                             $log.info( 'My filtered datasource', items );
                             this.ipcommoncriteriadomain.setCurrentGridResults( items );
                             if ( !this.firstLoad ) {
-                                this.ipcommoncriteriadomain.currentRecordIndex = 0;
+                                this.ipcommoncriteriadomain.currentRecordIndex = this.ipcommoncriteriadomain.currentCritRecordIndex || 0;
                                 this.setRecord( ( this.ipcommoncriteriadomain.getCurrentGridResults()[this.ipcommoncriteriadomain.currentRecordIndex] ), this.parentScope );
                                 this.changeSelectedRow();
                             // } else {
@@ -199,7 +200,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
-        dataGrid.selectRows( this.ipcommoncriteriadomain.selectedListRow, false );
+        // dataGrid.selectRows( this.ipcommoncriteriadomain.selectedListRow, false );
+        let key = [ this.ipcommoncriteriadomain.selectedListRow.ipCommCritPk, this.ipcommoncriteriadomain.selectedListRow.businessUnit ];
+        dataGrid.selectRows([ key ], false);
         // this.scrollToSelectedListRow( this.ipcommoncriteriadomain.currentCritRecordIndex );
         dataGrid.option("focusedRowIndex", this.ipcommoncriteriadomain.currentCritRecordIndex );
         this.updateHeaderInfo( this.ipcommoncriteriadomain.selectedListRow );
