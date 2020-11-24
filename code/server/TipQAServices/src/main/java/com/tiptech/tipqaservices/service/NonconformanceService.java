@@ -1,4 +1,4 @@
-// LINT_TAG 29D746CD0992CFBF88CBE741BDC4923C25A055AD6DCFFA3D20F0270E36EE21C4
+// LINT_TAG 378ED636411705FBE012E69D55F6A76B08878E41373460E3330F98B0EEF4D5BC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2850,8 +2850,8 @@ public class NonconformanceService {
             List<NcSerialMaster> serialMarsterRecords = new ArrayList<>();
             for (String serial : serials) {
                 serialForQuery.add(serial);
-                // Query cannot handle more than 2100 parameters
-                if (serialForQuery.size() == 1500) {
+                // Query cannot handle more than 1000 parameters
+                if (serialForQuery.size() == 900) {
                     List<NcSerialMaster> res = nonconformanceDAO.getNcPerSerials(serialForQuery, ncRecord.getBusinessUnit());
                     if (res != null) {
                         serialMarsterRecords.addAll(res);
@@ -3708,7 +3708,7 @@ public class NonconformanceService {
 
         for (NcSerialDisp ncSerialDisp : req.getNcSerialDispList()) {
             ncTransSnList.add(ncSerialDisp.getNcTransactSn());
-            if (ncTransSnList.size() == 1500) {
+            if (ncTransSnList.size() == 900) {
                 List<NcSerialDisp> ncSerialDispList = nonconformanceDAO.getNcSerialDispList(ncsn, letter, ncTransSnList, businessUnit);
                 for (NcSerialDisp item : ncSerialDispList) {
                     ncSerialDispMap.put(item.getNcTransactSn(), item);
@@ -4959,7 +4959,6 @@ public class NonconformanceService {
             List<NcSerialCls> ncSerialClsList = nonconformanceDAO.getNcSerialClsList(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
             for (NcSerialDisp ncSerialDisp: ncSerialDispList) {
                 if(!usedSerials.contains(ncSerialDisp.getNcTransactSn())) {
-                    boolean update = true;
                     NcSerialCls record = null;
                     if (ncSerialClsList != null) {
                         for (NcSerialCls x : ncSerialClsList) {
@@ -4975,7 +4974,6 @@ public class NonconformanceService {
                         }
                     }
                     if(record == null) {
-                        update = false;
                         record = new NcSerialCls();
                     }
                     BigDecimal physicalQty;

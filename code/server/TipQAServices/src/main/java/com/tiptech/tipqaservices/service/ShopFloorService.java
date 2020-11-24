@@ -1,4 +1,4 @@
-// LINT_TAG 489811EDCE09C1920295A2168DA9A1EC5C2DE98F9F8F15ECE2034F2409CBEB23
+// LINT_TAG C2AC7FB1380AA4B626127EC36F089C9DADF61D311E42109C4F5814F94CD59541
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2803,7 +2803,8 @@ public class ShopFloorService {
                         }
                     }
                     SnTransHistParamsFromSfeDTO sfeParams = new SnTransHistParamsFromSfeDTO(batchNumber,
-                            workOrderGroupRecord.getGroupNoteMtsn(), workOrderGroupRecord.getGroupNoteAttachGrp());
+                            workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteMtsn() : 0,
+                            workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteAttachGrp() : 0);
                     SnTransSnDTO transactionRecord = snProcDAO.saveSnTransCurrWithBatch(snTransCurrRecord, null, sfeParams);
                     //Update SnCustomData
                     if (transactionRecord.getSnTransHistSn() != null) {
