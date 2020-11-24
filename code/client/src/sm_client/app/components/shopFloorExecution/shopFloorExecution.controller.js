@@ -1,4 +1,4 @@
-// LINT_TAG 7B69E2B19D786B713DCDA7D148F08068F9B87C7A0119409DCFA17B8DA79E923E
+// LINT_TAG EEBAA8624C59374AC401C87626721D56DBB1D1E6639E8560BB716A346D71D797
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10484,6 +10484,10 @@ class ShopFloorExecutionController extends ComponentController {
                 this.transactMaterialModalTransactionQuantity / serialNumbers.length;
 
         if (!this.objectIsEmpty(this.tempInventoryItemData)) {
+            if (this.isDateContainerOpenedEdit) {
+                this.tempInventoryItemData.containerOpened = 'T';
+            }
+
             let params = {
                 "inventory":                        { ...this.tempInventoryItemData },
                 "businessUnit":                     this.userData.businessUnit,
