@@ -1,4 +1,4 @@
-// LINT_TAG BF55E1D4321683B1CDA01443941321F1C76FE96FF29593DDA991CF1E4B7AC318
+// LINT_TAG 5222BA25B975A8D7ADCAE2423C3FF75B496276F39677994BEF50F2BC374F4425
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,46 +6,33 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.chilkatsoft.CkCrypt2;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.DeserializationConfig;
 import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
-import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import org.hibernate.SQLQuery;
-import org.hibernate.Session;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.domain.GAudit;
-import java.net.InetAddress;
-import org.hibernate.Criteria;
-import org.hibernate.criterion.Restrictions;
-
-import java.nio.charset.StandardCharsets;
-import java.security.DigestException;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.InvalidKeyException;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.Arrays;
-import java.util.Base64;
-import java.util.List;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import com.chilkatsoft.CkCrypt2;
+import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import java.util.ArrayList;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Criterion;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
@@ -53,6 +40,17 @@ import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
+import java.net.InetAddress;
+import java.nio.charset.StandardCharsets;
+import java.security.DigestException;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.InvalidKeyException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.List;
 
 
 /**
@@ -80,36 +78,35 @@ public class LicenseDAO extends BaseDAO {
         TipQALicenseInfo licenseInfo = null;
         GSetup gSetup = gSetupDAO.getGSetup("WEB");
         String secret = "TipTechWeb2020";
-        if (gSetup != null) {
-            if (gSetup.getSerialNum() != null) {  //For Global license
-               licenseInString = gSetup.getSerialNum();              
-                String lic = decryptLicKey(licenseInString, secret);
-                System.out.println("Decrypted License String is : " + lic);
+        if (gSetup != null && gSetup.getSerialNum() != null) {  //For Global license
+            licenseInString = gSetup.getSerialNum();
+            String lic = decryptLicKey(licenseInString, secret);
+            System.out.println("Decrypted License String is : " + lic);
 
-                ObjectMapper mapper = new ObjectMapper();
-                mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
-               // mapper.configure(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES, false);
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
+            // mapper.configure(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES, false);
 
-                //mapper.setPropertyNamingStrategy(PropertyNamingStrategy.PASCAL_CASE_TO_CAMEL_CASE);
-                //Also using @JsonProperty annotation in TipQALicenseInfo and TipQALicense classes to matchup the JSON coming from Delphi with mixed-case.
-                //Alternatively, we can modify in Delphi to matchup with java-style JSON as well.
-                /*mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.UpperCamelCaseStrategy() {
-                    @Override
-                    public String nameForGetterMethod(final MapperConfig<?> config, final AnnotatedMethod method, final String defaultName) {
-                        final JsonProperty annotation = method.getAnnotation(JsonProperty.class);
-                        if (annotation != null) {
-                            return annotation.value();
-                        }
-                        return super.nameForGetterMethod(config, method, defaultName);
+            //mapper.setPropertyNamingStrategy(PropertyNamingStrategy.PASCAL_CASE_TO_CAMEL_CASE);
+            //Also using @JsonProperty annotation in TipQALicenseInfo and TipQALicense classes to matchup the JSON coming from Delphi with mixed-case.
+            //Alternatively, we can modify in Delphi to matchup with java-style JSON as well.
+            /*mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.UpperCamelCaseStrategy() {
+                @Override
+                public String nameForGetterMethod(final MapperConfig<?> config, final AnnotatedMethod method, final String defaultName) {
+                    final JsonProperty annotation = method.getAnnotation(JsonProperty.class);
+                    if (annotation != null) {
+                        return annotation.value();
                     }
-                });*/
-          //  String lic1 = "{\"TQALicense\":{\"RegistrationID\":\"452\",\"RegistrationID\":\"452\",\"Registration Description\":\"Internal Testing\",\" instanceID\":\"TIP_TEST\",\"Number of Users\":\"100\",\"Location\":\"Pewaukee\",\"expiration\":\"2021-03-14\",\"AC\":true,\"AM\":true,\"CA\":true,\"GT\":true,\"IP\":true,\"NC\":true,\"RI\":true,\"SN\":true,\"SPC\":true,\"SR\":true,\"CH\":true,\"TM\":true,\"DM\":true,\"APQ\":true,\"FME\":true,\"TCM\":false,\"RSK\":false,\"SPR\":true,\"IManu\":true,\"IGeneric\":true,\"IOracle\":true,\"IDeltek\":true,\"ISAP\":true,\"SFE\":true,\"SFESeats\":\"100\",\"ViewOnly\":false,\"ViewOnlySeats\":\"\",\"Supplier\":false,\"SuppplierSeats\":\"\",\"Customer\":false,\"CustomerSeats\":\"\"}}";
-          //  String lic2 = "{\"TQALicense\":{\"RegistrationID\":\"452\",\"Registration Description\":\"Internal Testing\",\"instanceID\":\"TIP_TEST\",\"licenseType\":\"sTEST\",\"version\":\"10.0.0.15\",\"siteName\":\"Test Field\",\"modSeats\":\"100\",\"location\":\"Pewaukee\",\"expiration\":\"2021-03-14\",\"AC\":true,\"AM\":true,\"CA\":true,\"GT\":true,\"IP\":true,\"NC\":true,\"RI\":true,\"SN\":true,\"SPC\":true,\"SR\":true,\"CH\":true,\"TM\":true,\"DM\":true,\"APQ\":true,\"FME\":true,\"TCM\":false,\"RSK\":false,\"SPR\":true,\"IManu\":true,\"IGeneric\":true,\"IOracle\":true,\"IDeltek\":true,\"ISAP\":true,\"SFE\":true,\"SFESeats\":\"100\",\"ViewOnly\":true,\"viewonlyseats\":\"100\",\"Supplier\":true,\"suppplierseats\":\"150\",\"Customer\":true,\"customerseats\":\"100\"}}";
+                    return super.nameForGetterMethod(config, method, defaultName);
+                }
+            });*/
+            //  String lic1 = "{\"TQALicense\":{\"RegistrationID\":\"452\",\"RegistrationID\":\"452\",\"Registration Description\":\"Internal Testing\",\" instanceID\":\"TIP_TEST\",\"Number of Users\":\"100\",\"Location\":\"Pewaukee\",\"expiration\":\"2021-03-14\",\"AC\":true,\"AM\":true,\"CA\":true,\"GT\":true,\"IP\":true,\"NC\":true,\"RI\":true,\"SN\":true,\"SPC\":true,\"SR\":true,\"CH\":true,\"TM\":true,\"DM\":true,\"APQ\":true,\"FME\":true,\"TCM\":false,\"RSK\":false,\"SPR\":true,\"IManu\":true,\"IGeneric\":true,\"IOracle\":true,\"IDeltek\":true,\"ISAP\":true,\"SFE\":true,\"SFESeats\":\"100\",\"ViewOnly\":false,\"ViewOnlySeats\":\"\",\"Supplier\":false,\"SuppplierSeats\":\"\",\"Customer\":false,\"CustomerSeats\":\"\"}}";
+            //  String lic2 = "{\"TQALicense\":{\"RegistrationID\":\"452\",\"Registration Description\":\"Internal Testing\",\"instanceID\":\"TIP_TEST\",\"licenseType\":\"sTEST\",\"version\":\"10.0.0.15\",\"siteName\":\"Test Field\",\"modSeats\":\"100\",\"location\":\"Pewaukee\",\"expiration\":\"2021-03-14\",\"AC\":true,\"AM\":true,\"CA\":true,\"GT\":true,\"IP\":true,\"NC\":true,\"RI\":true,\"SN\":true,\"SPC\":true,\"SR\":true,\"CH\":true,\"TM\":true,\"DM\":true,\"APQ\":true,\"FME\":true,\"TCM\":false,\"RSK\":false,\"SPR\":true,\"IManu\":true,\"IGeneric\":true,\"IOracle\":true,\"IDeltek\":true,\"ISAP\":true,\"SFE\":true,\"SFESeats\":\"100\",\"ViewOnly\":true,\"viewonlyseats\":\"100\",\"Supplier\":true,\"suppplierseats\":\"150\",\"Customer\":true,\"customerseats\":\"100\"}}";
             licenseInfo = mapper.readValue(lic, TipQALicenseInfo.class);
-                logger.debug(licenseInfo.qaLicense.version);
-                licenseInfo.setCompanyId(gSetup.getCompanyId());
-                licenseInfo.setMaxLoginComputers(gSetup.getMaxLoginComputers());
-            }
+            logger.debug(licenseInfo.qaLicense.version);
+            licenseInfo.setCompanyId(gSetup.getCompanyId());
+            licenseInfo.setMaxLoginComputers(gSetup.getMaxLoginComputers());
+
         }
         return licenseInfo;
     }
@@ -417,11 +414,13 @@ public class LicenseDAO extends BaseDAO {
             while (generatedLength < keyLength + ivLength) {
 
                 // Digest data (last digest if available, password data, salt if available)
-                if (generatedLength > 0)
+                if (generatedLength > 0) {
                     md.update(generatedData, generatedLength - digestLength, digestLength);
+                }
                 md.update(password);
-                if (salt != null)
+                if (salt != null) {
                     md.update(salt, 0, 8);
+                }
                 md.digest(generatedData, generatedLength, digestLength);
 
                 // additional rounds
@@ -436,9 +435,9 @@ public class LicenseDAO extends BaseDAO {
             // Copy key and IV into separate byte arrays
             byte[][] result = new byte[2][];
             result[0] = Arrays.copyOfRange(generatedData, 0, keyLength);
-            if (ivLength > 0)
+            if (ivLength > 0) {
                 result[1] = Arrays.copyOfRange(generatedData, keyLength, keyLength + ivLength);
-
+            }
             return result;
 
         } catch (DigestException e) {

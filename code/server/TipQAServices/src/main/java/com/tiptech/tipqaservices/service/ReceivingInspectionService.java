@@ -1,4 +1,4 @@
-// LINT_TAG C80C53E7BC268582E889BB73205F77926C44A2ECE1E42D4A277A4A4FA709D2E9
+// LINT_TAG BA41EDDA6C7976723780AE18FDC5EC2360B9549D9DCF73E4168D3336537A8B27
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.RiSkipLotTmplDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPartCertificationsDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
@@ -83,6 +84,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.ReceiverResult;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
@@ -101,6 +103,7 @@ import com.tiptech.tipqadatamodel.domain.RiReceiverClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.RiResult;
+import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
@@ -109,6 +112,7 @@ import com.tiptech.tipqadatamodel.domain.RiSubTierAssoAudit;
 import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
@@ -144,6 +148,7 @@ import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.RiClauseDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
@@ -169,6 +174,10 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.as9102DTO;
+import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
+import com.tiptech.tipqadatamodel.dto.as9102form2DTO;
+import com.tiptech.tipqadatamodel.dto.as9102form3DTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -215,6 +224,7 @@ import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReprocessForAutomationReqDTO;
 import com.tiptech.tipqaservices.dto.ReprocessForAutomationRespDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
@@ -258,9 +268,15 @@ import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateSiRecordTotalQtyRequestDTO;
+import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -290,6 +306,7 @@ import java.sql.SQLException;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -395,6 +412,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private ReceivingDAO receivingDAO;
+
+    @Autowired
+    private ReportService reportService;
 
     @Autowired
     private RiCommCritDAO riCommCritDAO;
@@ -509,6 +529,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private ServletContext context;
+
+    @Autowired
+    private SnUpperLevelDAO snUpperLevelDAO;
 
     @Autowired
     LookupService lookupService;
@@ -9068,6 +9091,327 @@ public class ReceivingInspectionService {
         riPwadmin = PropertyHelper.consolidateSecurityProperties(riPwadmins, RiPwadmin.class);
         RiPwadminResponseDTO response = new RiPwadminResponseDTO();
         response.setRiPwadmin(riPwadmin);
+        return response;
+    }
+
+    private String getCurrentLocalDateTimeStamp() throws SQLException {
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+    }
+
+    public List<as9102form1DTO> getAs9102Form1Data(as9102DTO rec, List<String> buList) {
+        List<SnUpperLevel> snUpperList = snUpperLevelDAO.getSnUpperLevelByTraceability(null, null, null, null, null,
+                null, rec.getBusinessUnit(), rec.getPartNumber(), null, "A", null );
+        SnUpperLevel snUpper = null;
+        List<as9102form1DTO> list = null;
+        if (snUpperList != null && !snUpperList.isEmpty()) {
+            if (snUpperList.size() == 1) {
+                snUpper = snUpperList.get(0);
+            } else {
+                List<SnUpperLevel> shortList = new ArrayList<>();
+                shortList.addAll(snUpperList);
+                List<SnUpperLevel> resList = null;
+                if (StringUtils.isNotEmpty(rec.getSerialNum())) {
+                    resList = shortList.stream().filter( item -> rec.getSerialNum().equals(item.getUlSerialNumber()) ).collect(Collectors.toList());
+                    if (resList != null && !resList.isEmpty()) {
+                        shortList.clear();
+                        shortList.addAll(resList);
+                    }
+                }
+                if (shortList.size() == 1) {
+                    snUpper = shortList.get(0);
+                }
+                resList = null;
+                if (snUpper == null && StringUtils.isNotEmpty(rec.getPartRevision())) {
+                    resList = shortList.stream().filter( item -> rec.getPartRevision().equals(item.getUlPartRev()) ).collect(
+                            Collectors.toList());
+                    if (resList != null && !resList.isEmpty()) {
+                        shortList.clear();
+                        shortList.addAll(resList);
+                    }
+                }
+                if (shortList.size() == 1) {
+                    snUpper = shortList.get(0);
+                }
+                resList = null;
+                if (snUpper == null && StringUtils.isNotEmpty(rec.getWorkOrder())) {
+                    resList = shortList.stream().filter( item -> rec.getWorkOrder().equals(item.getWorkOrder()) ).collect(
+                            Collectors.toList());
+                    if (resList != null && !resList.isEmpty()) {
+                        shortList.clear();
+                        shortList.addAll(resList);
+                    }
+                }
+                if (shortList.size() == 1) {
+                    snUpper = shortList.get(0);
+                }
+                resList = null;
+                if (snUpper == null && StringUtils.isNotEmpty(rec.getDrawingNumber())) {
+                    resList = shortList.stream().filter( item -> rec.getDrawingNumber().equals(item.getDrawingNumber()) ).collect(
+                            Collectors.toList());
+                    if (resList != null && !resList.isEmpty()) {
+                        shortList.clear();
+                        shortList.addAll(resList);
+                    }
+                }
+                if (shortList.size() == 1) {
+                    snUpper = shortList.get(0);
+                }
+                resList = null;
+                if (snUpper == null && StringUtils.isNotEmpty(rec.getDrawingRev())) {
+                    resList = shortList.stream().filter( item -> rec.getDrawingRev().equals(item.getDrawingRev()) ).collect(
+                            Collectors.toList());
+                    if (resList != null && !resList.isEmpty()) {
+                        shortList.clear();
+                        shortList.addAll(resList);
+                    }
+                }
+                if (shortList.size() == 1) {
+                    snUpper = shortList.get(0);
+                }
+                if (snUpper == null) {
+                    snUpper = shortList.get(0);
+                }
+            }
+
+            list = itemDAO.getSnLowerLevelAs9102(snUpper.getBusinessUnit(), snUpper.getUlsn(), snUpper.getUlRev(), buList);
+            list.stream().forEach( item -> item.setSn(rec.getSn()));
+        }
+
+        if (list == null) {
+            list = new ArrayList<>();
+        }
+        return list;
+    }
+
+    private JasperPrint fillAs9102Report(String compiledReportFilePath, boolean printAttach, as9102DTO rec, AttachmentManager attachMgr, List<String> buList) throws Exception {
+
+        long risn = Long.valueOf(rec.getSn());
+        RiRecord riRecord = receivingDAO.getRiRecord(rec.getBusinessUnit(), risn, null);
+        if (printAttach) {
+            if (riRecord.getAttachmentGrp() > 0) {
+                AttachmentRequestDTO attachReq = new AttachmentRequestDTO("RI", "A", riRecord.getAttachmentGrp(),
+                        riRecord.getBusinessUnit());
+                reportService.getAttachmentList(attachMgr, attachReq, true);
+            }
+            if ( riRecord.getPurchAttachmentGrp() > 0) {
+                AttachmentRequestDTO attachReq = new AttachmentRequestDTO("RI", "A", riRecord.getPurchAttachmentGrp(),
+                        riRecord.getBusinessUnit());
+                reportService.getAttachmentList(attachMgr, attachReq, true);
+            }
+        }
+
+        Map parameters = new HashMap();
+        parameters.put("partNumber", rec.getPartNumber());
+        parameters.put("partDesc", rec.getPartDesc());
+        parameters.put("serialNum", rec.getSerialNum());
+        parameters.put("sn", rec.getSn());
+        parameters.put("partRevision", rec.getPartRevision());
+        parameters.put("drawingNumber", rec.getDrawingNumber());
+        parameters.put("drawingRev", rec.getDrawingRev());
+        parameters.put("additionalChanges", rec.getAdditionalChanges());
+        parameters.put("organizationName", rec.getOrganizationName());
+        parameters.put("vNumber", rec.getvNumber());
+        parameters.put("poNumber", rec.getPoNumber());
+        parameters.put("mfgProcessRef", rec.getMfgProcessRef());
+        parameters.put("detailFAI", rec.getDetailFAI());
+        parameters.put("assemblyFAI", rec.getAssemblyFAI());
+        parameters.put("fullFAI", rec.getFullFAI());
+        parameters.put("partialFAI", rec.getPartialFAI());
+        parameters.put("reason", rec.getReason());
+        parameters.put("completeFAI", rec.getCompleteFAI());
+        parameters.put("incompleteFAI", rec.getIncompleteFAI());
+        parameters.put("completedBy", rec.getCompletedBy());
+        parameters.put("completedByName", rec.getCompletedByName());
+        parameters.put("completedByDate", rec.getCompletedByDate());
+        parameters.put("reviewedBy", rec.getReviewedBy());
+        parameters.put("reviewedByName", rec.getReviewedByName());
+        parameters.put("reviewedByDate", rec.getReviewedByDate());
+
+        List<as9102form1DTO> form1List = getAs9102Form1Data(rec, buList);
+        JRBeanCollectionDataSource form1Source = new JRBeanCollectionDataSource(form1List);
+        parameters.put("form1Source", form1Source);
+
+        List<RiResult> riResultList = receivingDAO.getRiResultList ( rec.getBusinessUnit(), risn );
+        List<as9102form2DTO> form2List = new ArrayList<>();
+        List<as9102form3DTO> form3List = new ArrayList<>();
+
+        String memoText = "";
+        if (riRecord.getLotResultMtsn() != null && riRecord.getLotResultMtsn() > 0) {
+            MemoRequestDTO memoReq = new MemoRequestDTO("RI", null, riRecord.getLotResultMtsn(), riRecord.getBusinessUnit());
+            MemoResponseDTO memoDTO = memoService.getMemoText(memoReq, riRecord.getBusinessUnit());
+            memoText = memoDTO.getMemoHtml();
+        }
+        parameters.put("f2Comments", memoText);
+
+        // for items 11 and 12 in form2
+        String functionalTest = null;
+        String acceptanceReport = null;
+
+        List<RiResultToolUsage> toolList = receivingDAO.getRiResultToolUsageList(risn, riRecord.getBusinessUnit());
+
+        for (RiResult res : riResultList) {
+            as9102form2DTO dto = new as9102form2DTO();
+            as9102form3DTO dto3 = new as9102form3DTO();
+
+            if (printAttach) {
+                if (res.getInstAttachmentGrp() > 0) {
+                    AttachmentRequestDTO attachReq = new AttachmentRequestDTO("RI", "A", res.getInstAttachmentGrp(),
+                            riRecord.getBusinessUnit());
+                    reportService.getAttachmentList(attachMgr, attachReq, true);
+                }
+                if (res.getResultAttachmentGrp() > 0) {
+                    AttachmentRequestDTO attachReq = new AttachmentRequestDTO("RI", "A", res.getResultAttachmentGrp(),
+                            riRecord.getBusinessUnit());
+                    reportService.getAttachmentList(attachMgr, attachReq, true);
+                }
+            }
+
+            String ncnumber = "";
+            if (res.getChildNcsn() != null && res.getChildNcsn() > 0) {
+                Nonconform nc = nonconformanceDAO.getNonconformance(res.getChildNcsn(), res.getBusinessUnit());
+                if (nc != null) {
+                    ncnumber = nc.getNcnumber();
+                }
+            }
+            dto3.setNcnumber(ncnumber);
+
+            if ( "X".equals(res.getCritType()) ) {
+                dto.setProcessName(res.getBlankCritDesc());
+            } else  if (res.getCritSn() != null && res.getCritSn() > 0) {
+                // regular criteria
+                RiCriteria crit = receivingDAO.getRiCriteria(res.getCritSn(), res.getCritRev(), res.getOriginatingBusinessUnit());
+                dto.setProcessName(crit.getCritDesc());
+                dto3.setCharNo(crit.getCritCode());
+                dto3.setRefLocation(crit.getReferenceLocation());
+                dto3.setDesignator(crit.getClassification());
+                dto3.setRequirement(crit.getCritDesc());
+                dto3.setResults(res.getFaiResultTrace());
+                String toolNum = toolList.stream()
+                        .filter( item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
+                        .map(obj -> obj.getToolNum() )
+                        .findFirst().orElse("");
+                dto3.setTooling(toolNum);
+
+//                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
+//                    List<RiNumResult> numList = receivingDAO.getRiNumResultByCrit ( risn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
+//                    int idx = 0;
+//                    while (functionalTest == null && idx < numList.size()) {
+//                        RiNumResult num = numList.get(idx);
+//                        if (StringUtils.isNotBlank(num.getDataCollection())) {
+//                            functionalTest = num.getDataCollection().trim();
+//                        }
+//                    }
+//                }
+//                if ("A".equals(crit.getAccountability()) && acceptanceReport == null) {
+//                    List<RiNumResult> numList = receivingDAO.getRiNumResultByCrit ( risn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
+//                    int idx = 0;
+//                    while (acceptanceReport == null && idx < numList.size()) {
+//                        RiNumResult num = numList.get(idx);
+//                        if (StringUtils.isNotBlank(num.getDataCollection())) {
+//                            acceptanceReport = num.getDataCollection().trim();
+//                        }
+//                    }
+//                }
+            } else {
+                // common criteria
+                RiCommCrit crit = receivingDAO.getRiCommCriteriaRecord(res.getCritCode(), res.getOriginatingBusinessUnit());
+                dto.setProcessName(crit.getCritDesc());
+                dto3.setCharNo(crit.getCritCode());
+                dto3.setRefLocation(crit.getReferenceLocation());
+                dto3.setDesignator(crit.getClassification());
+                dto3.setRequirement(crit.getCritDesc());
+                dto3.setResults(res.getFaiResultTrace());
+                String toolNum = toolList.stream()
+                        .filter( item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
+                        .map(obj -> obj.getToolNum() )
+                        .findFirst().orElse("");
+                dto3.setTooling(toolNum);
+
+//                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
+//                    List<RiNumResult> numList = receivingDAO.getRiNumResultByCrit ( risn, res.getBusinessUnit(), res.getCritCode(), 0, 0 );
+//                    int idx = 0;
+//                    while (functionalTest == null && idx < numList.size()) {
+//                        RiNumResult num = numList.get(idx);
+//                        if (StringUtils.isNotBlank(num.getDataCollection())) {
+//                            functionalTest = num.getDataCollection().trim();
+//                        }
+//                    }
+//                }
+//                if ("A".equals(crit.getAccountability()) && acceptanceReport == null) {
+//                    List<RiNumResult> numList = receivingDAO.getRiNumResultByCrit ( risn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
+//                    int idx = 0;
+//                    while (acceptanceReport == null && idx < numList.size()) {
+//                        RiNumResult num = numList.get(idx);
+//                        if (StringUtils.isNotBlank(num.getDataCollection())) {
+//                            acceptanceReport = num.getDataCollection().trim();
+//                        }
+//                    }
+//                }
+            }
+
+            dto.setProcessSpec("");
+            dto.setProcessCategory("");
+            dto.setSpecialProcess("");
+            dto.setCustomerApproval("");
+//            dto.setProcessSpec(res.getProcessSpec());
+//            dto.setProcessCategory(res.getProcessCategory());
+//            dto.setSpecialProcess(res.getSpecialProcess());
+//            dto.setCustomerApproval(res.getCustomerApproval());
+            dto.setCertificate(res.getFaiResultTrace());
+
+            form2List.add(dto);
+            form3List.add(dto3);
+        }
+        parameters.put("functionalTestNum", functionalTest == null ? "" : functionalTest);
+        parameters.put("acceptReportNum", acceptanceReport == null ? "" : acceptanceReport);
+
+        JRBeanCollectionDataSource form2Source = new JRBeanCollectionDataSource(form2List);
+        parameters.put("form2Source", form2Source);
+
+        JRBeanCollectionDataSource form3Source = new JRBeanCollectionDataSource(form3List);
+        parameters.put("form3Source", form3Source);
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                new JREmptyDataSource());
+
+        return jasperPrint;
+    }
+
+    public ReportResponseDTO getFaiReport(RiFaiReportRequestDTO req) throws Exception {
+        List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "as9102RevB" + File.separator + "as9102RevB.jasper";
+
+        List<as9102DTO> recList =  receivingDAO.getAs9102InitialData(req, buList);
+        if (recList.isEmpty()) {
+            throw new IllegalStateException("AS9102_NOT_FOUND_FOR_SEARCH");
+        }
+
+        GSetup gSetup = gSetupDAO.getGSetup("TIP");
+
+        String tempName = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
+                "as9102RevB";
+        //File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+        String strDate = getCurrentLocalDateTimeStamp();
+        String zipFileName = "as9102RevBreport";
+        String zipName = zipFileName + "_" + strDate;
+
+        List<Triple<String, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
+
+        for (as9102DTO rec : recList) {
+            rec.setOrganizationName(gSetup.getOrganizationName());
+
+            AttachmentManager attachMgr = new AttachmentManager();
+            JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList);
+            ReportResponseDTO responsePdf = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, responsePdf,
+                    rec.getName() + "_" + "As9102Report.pdf");
+            reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
+        }
+
+        ReportResponseDTO response = reportService.triplesToReportResponse(tempName, zipName, reports);
+
         return response;
     }
 

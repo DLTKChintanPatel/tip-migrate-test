@@ -1,4 +1,4 @@
-// LINT_TAG 6A1E6FD29E4DDB6BF0FC99959FA23480B7D0CC3CDEC3623BC5FE10192398A384
+// LINT_TAG 136A77401AB542EFFE61A22ED78002DD94E5E5A280B256DB877CA7E025FC1A28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,12 +12,15 @@ import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiMaintainLocByInspDTO;
 import com.tiptech.tipqadatamodel.domain.RiNumCustDataCalcHist;
+import com.tiptech.tipqadatamodel.domain.RiNumResult;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPriority;
 import com.tiptech.tipqadatamodel.domain.RiPriorityByInspDTO;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
+import com.tiptech.tipqadatamodel.domain.RiResult;
+import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
@@ -40,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.RiClauseDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
@@ -49,8 +53,10 @@ import com.tiptech.tipqadatamodel.dto.RiSetupHistDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.as9102DTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -75,10 +81,12 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.Clob;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collection;
 import java.util.Date;
 import java.util.List;
@@ -3689,5 +3697,293 @@ public class ReceivingDAO extends BaseDAO {
         List<RiPwadmin> pwadmins = query.list();
 
         return pwadmins;
+    }
+
+    @Transactional
+    public List<as9102DTO> getAs9102InitialData(RiFaiReportRequestDTO req, List<String> buList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select fr.part_number,  \n");
+        sql.append("prt.part_desc,  \n");
+        sql.append("fr.SERIAL_NUM,  \n");
+        sql.append("fr.risn,  \n");
+        sql.append("fr.PART_REVISION,  \n");
+        sql.append("rec.DRAWING_NUMBER,  \n");   // 5
+        sql.append("rec.DRAWING_REV,  \n");
+        sql.append("rec.ADDITIONAL_CHANGES,  \n");
+        sql.append("rec.MFG_PROCESS_REF,  \n");
+        sql.append("fr.FAI_ORG_CODE,  \n");
+        sql.append("fr.PO_NUMBER,  \n");   // 10
+        sql.append("fr.part_type,  \n");
+        sql.append("fr.fai_type,  \n");
+        sql.append("fr.reason,  \n");
+        sql.append("fr.FAI_COMPLETE, \n");
+        sql.append("fr.completed_by,  \n");   // 15
+        sql.append("usr1.firstname,  \n");
+        sql.append("usr1.lastname,  \n");
+        sql.append("fr.DATE_COMPLETED,  \n");
+        sql.append("fr.REVIEWED_BY,  \n");
+        sql.append("usr2.firstname firstname2,  \n");   // 20
+        sql.append("usr2.lastname lastname2,  \n");
+        sql.append("fr.REVIEW_DATE, \n");
+        sql.append("fr.BUSINESS_UNIT, \n");
+        sql.append("fr.RI_FIRST_ARTICLE_ID, \n");
+        sql.append("fr.REVISION, \n");   // 25
+        sql.append("rec.WORK_ORDER \n");
+        sql.append("from ri_first_article fr \n");
+        sql.append("inner join ri_record rec on rec.risn = fr.risn and rec.BUSINESS_UNIT = fr.BUSINESS_UNIT \n");
+        sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
+        sql.append("left join ac_ids usr1 on usr1.LOGINID = fr.COMPLETED_BY \n");
+        sql.append("left join ac_ids usr2 on usr2.LOGINID = fr.REVIEWED_BY \n");
+        sql.append("where fr.business_unit = :busUnit \n");
+        if (req.getRisn() != null && req.getRisn() > 0) {
+            sql.append("and fr.risn = :risn \n");
+        }
+        if (StringUtils.isNotBlank(req.getReceiverNum())) {
+            sql.append("and rec.RECEIVER_NUM like :receiverNum \n");
+        }
+        if (StringUtils.isNotBlank(req.getPartNumber())) {
+            sql.append("and fr.part_number like :partNumber \n");
+        }
+        if (StringUtils.isNotBlank(req.getPartRevision())) {
+            sql.append("and fr.part_revision like :partRev \n");
+        }
+        if (req.getFirstDateFrom() != null) {
+            sql.append("and fr.first_date >= :from \n");
+        }
+        if (req.getFirstDateTo() != null) {
+            sql.append("and fr.first_date < :to \n");
+        }
+        if (StringUtils.isNotBlank(req.getSerialNum())) {
+            sql.append("and fr.serial_num like :serial \n");
+        }
+        if (StringUtils.isNotBlank(req.getReviewedBy())) {
+            sql.append("and fr.reviewed_by like :reviewby \n");
+        }
+        if (StringUtils.isNotBlank(req.getManufacturer())) {
+            sql.append("and fr.manufacturer like :manufacturer \n");
+        }
+        if (StringUtils.isNotBlank(req.getvNumber())) {
+            sql.append("and fr.v_number like :vNumber \n");
+        }
+        if (StringUtils.isNotBlank(req.getSiteCode())) {
+            sql.append("and fr.site_code like :siteCode \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter( "busUnit", req.getBusinessUnit() );
+        query.setParameterList( "buList", buList );
+        if (req.getRisn() != null && req.getRisn() > 0) {
+            query.setParameter( "risn", req.getRisn() );
+        }
+        if (StringUtils.isNotBlank(req.getPartNumber())) {
+            query.setParameter( "partNumber", req.getPartNumber());
+        }
+        if (StringUtils.isNotBlank((req.getPartRevision()))) {
+            query.setParameter("partRev", req.getPartRevision());
+        }
+        if (req.getFirstDateFrom() != null) {
+            query.setParameter("from", req.getFirstDateFrom());
+        }
+        if (req.getFirstDateTo() != null) {
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(req.getFirstDateTo());
+            cal.add(Calendar.DATE, 1); //minus number would decrement the days
+            Date toDate = cal.getTime();
+            query.setParameter("to", toDate);
+        }
+        if (StringUtils.isNotBlank(req.getSerialNum())) {
+            query.setParameter("serial", req.getSerialNum());
+        }
+        if (StringUtils.isNotBlank(req.getReviewedBy())) {
+            query.setParameter("reviewby", req.getReviewedBy());
+        }
+        if (StringUtils.isNotBlank(req.getManufacturer())) {
+            query.setParameter("manufacturer", req.getManufacturer());
+        }
+        if (StringUtils.isNotBlank(req.getvNumber())) {
+            query.setParameter("vNumber", req.getvNumber());
+        }
+        if (StringUtils.isNotBlank(req.getSiteCode())) {
+            query.setParameter("siteCode", req.getSiteCode());
+        }
+
+        List<as9102DTO> resultList = new ArrayList<>();
+        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
+
+        List<Object[]> queryResult = query.list();
+        if (queryResult != null && !queryResult.isEmpty()) {
+            for (Object[] item : queryResult) {
+                as9102DTO dto = new as9102DTO();
+
+                dto.setPartNumber((String) item[0]);
+                dto.setPartDesc((String) item[1]);
+                dto.setSerialNum((String) item[2]);
+                dto.setSn( item[3].toString() );
+                dto.setPartRevision((String) item[4]);
+                dto.setDrawingNumber((String) item[5]);
+                dto.setDrawingRev((String) item[6]);
+                dto.setAdditionalChanges((String) item[7]);
+                dto.setMfgProcessRef((String) item[8]);
+                dto.setvNumber((String) item[9]);
+                dto.setPoNumber((String) item[10]);
+                String ptype = (String) item[11];
+                if ("D".equals(ptype)) {
+                    dto.setDetailFAI("X");
+                    dto.setAssemblyFAI(" ");
+                } else {
+                    dto.setDetailFAI(" ");
+                    dto.setAssemblyFAI("X");
+                }
+                String ftype = (String) item[12];
+                if ("F".equals(ftype)) {
+                    dto.setFullFAI("X");
+                    dto.setPartialFAI(" ");
+                } else {
+                    dto.setFullFAI(" ");
+                    dto.setPartialFAI("X");
+                }
+                dto.setReason((String) item[13]);
+                String complete = (String) item[14];
+                if ("T".equals(complete)) {
+                    dto.setCompleteFAI("X");
+                    dto.setIncompleteFAI(" ");
+                } else {
+                    dto.setCompleteFAI(" ");
+                    dto.setIncompleteFAI("X");
+                }
+                dto.setCompletedBy((String) item[15]);
+                String name = StringHelper.getConcatenatedString((String) item[16], (String) item[17]);
+                if (StringUtils.isNotBlank(name)) {
+                    dto.setCompletedByName(name);
+                }
+                if (item[18] != null) {
+                    dto.setCompletedByDate(sdf.format((Date) item[18]));
+                }
+                dto.setReviewedBy((String) item[19]);
+                name = StringHelper.getConcatenatedString((String) item[20], (String) item[21]);
+                if (StringUtils.isNotBlank(name)) {
+                    dto.setReviewedByName(name);
+                }
+                if (item[22] != null) {
+                    dto.setReviewedByDate(sdf.format((Date) item[22]));
+                }
+                dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
+                dto.setWorkOrder((String) item[26]);
+                dto.setBusinessUnit((String) item[23]);
+
+                resultList.add(dto);
+            }
+        }
+
+        return resultList;
+    }
+
+    @Transactional
+    public List<RiResult> getRiResultList (String busUnit, long risn ) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiResult> criteria = builder.createQuery(RiResult.class);
+        Root<RiResult> root = criteria.from(RiResult.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("risn"), risn));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+                builder.asc(root.get("critGroupOrder")),
+                builder.asc(root.get("critCodeOrder"))
+        );
+        List<RiResult> list = session.createQuery(criteria).getResultList();
+
+        return list;
+    }
+
+    @Transactional
+    public List<RiResultToolUsage> getRiResultToolUsageList(long risn, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiResultToolUsage> criteria = builder.createQuery(RiResultToolUsage.class);
+        Root<RiResultToolUsage> root = criteria.from(RiResultToolUsage.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("risn"), risn));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+                builder.asc(root.get("riResultToolUsagePk"))
+        );
+        List<RiResultToolUsage> list = session.createQuery(criteria).getResultList();
+
+        return list;
+    }
+
+    @Transactional
+    public RiCriteria getRiCriteria(long critSn, long critRev, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiCriteria> criteria = builder.createQuery(RiCriteria.class);
+        Root<RiCriteria> root = criteria.from(RiCriteria.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("critSn"), critSn));
+        predicates.add(builder.equal(root.get("critRev"), critRev));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+                builder.desc(root.get("riCriteriaPk"))
+        );
+
+        RiCriteria result = null;
+        List<RiCriteria> list = session.createQuery(criteria).getResultList();
+        if (!list.isEmpty()) {
+            result = list.get(0);
+        }
+
+        return result;
+    }
+
+    @Transactional
+    public List<RiNumResult> getRiNumResultByCrit (long risn, String busUnit, String critCode, long critSn, String critType) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiNumResult> criteria = builder.createQuery(RiNumResult.class);
+        Root<RiNumResult> root = criteria.from(RiNumResult.class);
+
+        final List<Predicate> predicates = new ArrayList<>(5);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("risn"), risn));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+        if (critSn > 0) {
+            predicates.add(builder.equal(root.get("critSn"), critSn));
+        }
+        if (StringUtils.isNotBlank(critType)) {
+            predicates.add(builder.equal(root.get("critType"), critType));
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+                builder.asc(root.get("riResultToolUsagePk"))
+        );
+
+        List<RiNumResult> list = session.createQuery(criteria).getResultList();
+
+        return list;
     }
 }

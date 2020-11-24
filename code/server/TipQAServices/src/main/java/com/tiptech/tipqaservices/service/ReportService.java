@@ -1,4 +1,4 @@
-// LINT_TAG 10E67FCE4746483762CA748D163BC788EBEEB7831357BFC38B4F6C2BB80A9536
+// LINT_TAG BEA387522E1E054FBF454FFC7DC3014520379991B548C4F63AC5B5E67B2E0F30
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
 import net.sf.jasperreports.export.SimpleXlsReportConfiguration;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -973,5 +974,76 @@ public class ReportService {
         }
 
         return taskData;
+    }
+
+    public ReportResponseDTO triplesToReportResponse(String tempName, String zipName, List<Triple<String, ReportResponseDTO, AttachmentManager>> reports) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        if (reports.size() == 1 && reports.get(0).getRight().size() == 0) {
+            response = reports.get(0).getMiddle();
+        } else {
+            File tempFolder = new File(tempName);
+            File zipFolder = new File(zipName);
+            if (zipFolder.mkdirs() && tempFolder.exists() && tempFolder.canWrite() ) {
+                for (Triple<String, ReportResponseDTO, AttachmentManager> triple : reports) {
+                    AttachmentManager attachMgr = triple.getRight();
+                    ReportResponseDTO responsePdf = triple.getMiddle();
+                    String attachFolderName = triple.getLeft();
+
+                    // write PDF
+                    OutputStream pdfOutStream = new FileOutputStream(zipFolder + File.separator + responsePdf.getFilename());
+                    if (responsePdf.getAttachment() != null) {
+                        pdfOutStream.write(responsePdf.getAttachment());
+                    }
+                    pdfOutStream.close();
+
+                    // if attachments, create attachment folder and write them there
+                    if (attachMgr.size() > 0) {
+                        File insideFolder = new File(zipName + File.separator + attachFolderName);
+                        if (insideFolder.mkdir()) {
+                            for (int i = 0; i < attachMgr.size(); i++) {
+                                OutputStream attachOutStream = null;
+                                try {
+                                    attachOutStream = new FileOutputStream(zipName + File.separator + attachFolderName + File.separator + attachMgr.getNewName(
+                                            i));
+                                    AttachmentResponseDTO attach = attachMgr.getAttachment(i);
+                                    if (attach != null && attach.getAttachment() != null) {
+                                        attachOutStream.write(attach.getAttachment());
+                                    }
+                                    attachOutStream.close();
+                                } catch (FileNotFoundException fnfe) {
+                                    fnfe.printStackTrace(); //File does not exist
+                                    if (attachOutStream != null) {
+                                        attachOutStream.close();
+                                    }
+                                    attachOutStream = null;
+                                }
+                            }
+                        } else {
+                            //TODO
+                            throw new IOException("No write permission: " + insideFolder.getAbsolutePath());
+                        }
+                    }
+                }
+                // all written, wrap it up
+                ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(zipName + ".zip"));
+                this.convertToZipIncludingSubFolders(zipFolder, reportZip, tempName);
+                reportZip.close();
+                File zipFile = new File(zipName + ".zip");
+                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                response.setAttachment(zipByteArr);
+                response.setFilename(zipName + ".zip");
+                if (zipFolder.exists()) {
+                    FileUtils.forceDelete(zipFolder);
+                }
+                if (zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
+                }
+            } else {
+                //TODO
+                throw new IOException("No write permission: " + tempFolder.getAbsolutePath());
+            }
+        }
+
+        return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 5DCB7DD6E825A55948DACAA98D7CDDBBC6B5CB3A4FA24328FE6A02B1B219EB9D
+// LINT_TAG AE207929300E75BEA1F60D1649D52628AC85399E76C1751D4572DD1860F6386B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -41,12 +41,15 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
+import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.as9102DTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -67,7 +70,9 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.Clob;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
@@ -3475,4 +3480,177 @@ public class InspectionDAO extends BaseDAO {
         query.setParameter("ipsn", ipsn);
         query.executeUpdate();
     }
+
+    public List<as9102DTO> getAs9102InitialData(IpFaiReportRequestDTO req, List<String> buList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select fr.part_number,  \n");
+        sql.append("prt.part_desc,  \n");
+        sql.append("fr.SERIAL_NUM,  \n");
+        sql.append("fr.ipsn,  \n");
+        sql.append("fr.PART_REVISION,  \n");
+        sql.append("rec.DRAWING_NUMBER,  \n");   // 5
+        sql.append("rec.DRAWING_REV,  \n");
+        sql.append("rec.ADDITIONAL_CHANGES,  \n");
+        sql.append("rec.MFG_PROCESS_REF,  \n");
+        sql.append("fr.FAI_ORG_CODE,  \n");
+        sql.append("fr.PO_NUMBER,  \n");   // 10
+        sql.append("fr.part_type,  \n");
+        sql.append("fr.fai_type,  \n");
+        sql.append("fr.reason,  \n");
+        sql.append("fr.FAI_COMPLETE, \n");
+        sql.append("fr.completed_by,  \n");   // 15
+        sql.append("usr1.firstname,  \n");
+        sql.append("usr1.lastname,  \n");
+        sql.append("fr.DATE_COMPLETED,  \n");
+        sql.append("fr.REVIEWED_BY,  \n");
+        sql.append("usr2.firstname firstname2,  \n");   // 20
+        sql.append("usr2.lastname lastname2,  \n");
+        sql.append("fr.REVIEW_DATE, \n");
+        sql.append("fr.BUSINESS_UNIT, \n");
+        sql.append("fr.IP_FIRST_RECPT_ID, \n");
+        sql.append("fr.REVISION, \n");   // 25
+        sql.append("rec.WORK_ORDER \n");
+        sql.append("from ip_first_receipt fr \n");
+        sql.append("inner join ip_record rec on rec.ipsn = fr.ipsn and rec.BUSINESS_UNIT = fr.BUSINESS_UNIT \n");
+        sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
+        sql.append("left join ac_ids usr1 on usr1.LOGINID = fr.COMPLETED_BY \n");
+        sql.append("left join ac_ids usr2 on usr2.LOGINID = fr.REVIEWED_BY \n");
+        sql.append("where fr.business_unit = :busUnit \n");
+        if (req.getIpsn() != null && req.getIpsn() > 0) {
+            sql.append("and fr.ipsn = :ipsn \n");
+        }
+        if (StringUtils.isNotBlank(req.getPartNumber())) {
+            sql.append("and fr.part_number like :partNumber \n");
+        }
+        if (StringUtils.isNotBlank((req.getPartRevision()))) {
+            sql.append("and fr.part_revision like :partRev \n");
+        }
+        if (req.getFirstDateFrom() != null) {
+            sql.append("and fr.first_date >= :from \n");
+        }
+        if (req.getFirstDateTo() != null) {
+            sql.append("and fr.first_date < :to \n");
+        }
+        if (StringUtils.isNotBlank(req.getSerialNum())) {
+            sql.append("and fr.serial_num like :serial \n");
+        }
+        if (StringUtils.isNotBlank(req.getReviewedBy())) {
+            sql.append("and fr.reviewed_by like :reviewby \n");
+        }
+        if (StringUtils.isNotBlank(req.getMfgProcessRef())) {
+            sql.append("and fr.mfg_process_ref like :mfgprocref \n");
+        }
+        if (StringUtils.isNotBlank(req.getWorkOrder())) {
+            sql.append("and fr.work_order like :workorder \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter( "busUnit", req.getBusinessUnit() );
+        query.setParameterList( "buList", buList );
+        if (req.getIpsn() != null && req.getIpsn() > 0) {
+            query.setParameter( "ipsn", req.getIpsn() );
+        }
+        if (StringUtils.isNotBlank(req.getPartNumber())) {
+            query.setParameter( "partNumber", req.getPartNumber());
+        }
+        if (StringUtils.isNotBlank((req.getPartRevision()))) {
+            query.setParameter("partRev", req.getPartRevision());
+        }
+        if (req.getFirstDateFrom() != null) {
+            query.setParameter("from", req.getFirstDateFrom());
+        }
+        if (req.getFirstDateTo() != null) {
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(req.getFirstDateTo());
+            cal.add(Calendar.DATE, 1); //minus number would decrement the days
+            Date toDate = cal.getTime();
+            query.setParameter("to", toDate);
+        }
+        if (StringUtils.isNotBlank(req.getSerialNum())) {
+            query.setParameter("serial", req.getSerialNum());
+        }
+        if (StringUtils.isNotBlank(req.getReviewedBy())) {
+            query.setParameter("reviewby", req.getReviewedBy());
+        }
+        if (StringUtils.isNotBlank(req.getMfgProcessRef())) {
+            query.setParameter("mfgprocref", req.getMfgProcessRef());
+        }
+        if (StringUtils.isNotBlank(req.getWorkOrder())) {
+            query.setParameter("workorder", req.getWorkOrder());
+        }
+
+        List<as9102DTO> resultList = new ArrayList<>();
+        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
+
+        List<Object[]> queryResult = query.list();
+        if (queryResult != null && !queryResult.isEmpty()) {
+            for (Object[] item : queryResult) {
+                as9102DTO dto = new as9102DTO();
+
+                dto.setPartNumber((String) item[0]);
+                dto.setPartDesc((String) item[1]);
+                dto.setSerialNum((String) item[2]);
+                dto.setSn( item[3].toString() );
+                dto.setPartRevision((String) item[4]);
+                dto.setDrawingNumber((String) item[5]);
+                dto.setDrawingRev((String) item[6]);
+                dto.setAdditionalChanges((String) item[7]);
+                dto.setMfgProcessRef((String) item[8]);
+                dto.setvNumber((String) item[9]);
+                dto.setPoNumber((String) item[10]);
+                String ptype = (String) item[11];
+                if ("D".equals(ptype)) {
+                    dto.setDetailFAI("X");
+                    dto.setAssemblyFAI(" ");
+                } else {
+                    dto.setDetailFAI(" ");
+                    dto.setAssemblyFAI("X");
+                }
+                String ftype = (String) item[12];
+                if ("F".equals(ftype)) {
+                    dto.setFullFAI("X");
+                    dto.setPartialFAI(" ");
+                } else {
+                    dto.setFullFAI(" ");
+                    dto.setPartialFAI("X");
+                }
+                dto.setReason((String) item[13]);
+                String complete = (String) item[14];
+                if ("T".equals(complete)) {
+                    dto.setCompleteFAI("X");
+                    dto.setIncompleteFAI(" ");
+                } else {
+                    dto.setCompleteFAI(" ");
+                    dto.setIncompleteFAI("X");
+                }
+                dto.setCompletedBy((String) item[15]);
+                String name = StringHelper.getConcatenatedString((String) item[16], (String) item[17]);
+                if (StringUtils.isNotBlank(name)) {
+                    dto.setCompletedByName(name);
+                }
+                if (item[18] != null) {
+                    dto.setCompletedByDate(sdf.format((Date) item[18]));
+                }
+                dto.setReviewedBy((String) item[19]);
+                name = StringHelper.getConcatenatedString((String) item[20], (String) item[21]);
+                if (StringUtils.isNotBlank(name)) {
+                    dto.setReviewedByName(name);
+                }
+                if (item[22] != null) {
+                    dto.setReviewedByDate(sdf.format((Date) item[22]));
+                }
+                dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
+                dto.setWorkOrder((String) item[26]);
+                dto.setBusinessUnit((String) item[23]);
+
+                resultList.add(dto);
+            }
+        }
+
+        return resultList;
+    }
+
+
 }

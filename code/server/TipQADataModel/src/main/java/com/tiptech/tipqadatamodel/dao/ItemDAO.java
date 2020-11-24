@@ -1,4 +1,4 @@
-// LINT_TAG 6E60DE696870FB9767443EC00A4A085C8DF4D41546D3403A98EA053D5D44FA68
+// LINT_TAG FBF5D92489D65E1AAE9083067326F089A111CB8FB7BBF480DDF768663AD1B9E7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.as9102form1DTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -304,8 +305,7 @@ public class ItemDAO extends BaseDAO {
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
         return snUpperLevel;
     }
-    
-    @Transactional
+
     private StringBuilder getLowerLevelResponseSelect() {
         StringBuilder sb = new StringBuilder(512);
         sb.append(" SELECT SN_LOWER_LEVEL.LL_ULSN, SN_LOWER_LEVEL.LL_SERIAL_NUMBER, SN_LOWER_LEVEL.LL_PART_NUMBER, ");
@@ -450,6 +450,47 @@ public class ItemDAO extends BaseDAO {
             lowerLevelResponseDTO.add(new LowerLevelResponseDTO(queryResponse));
         }
         return lowerLevelResponseDTO;
+    }
+
+    @Transactional
+    public List<as9102form1DTO> getSnLowerLevelAs9102(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSnLowerLevelAs9102(session, businessUnit, ulsn, ulRev, buList);
+    }
+
+    public List<as9102form1DTO> getSnLowerLevelAs9102(Session session, String busUnit, Long ulsn, BigDecimal ulRev, List<String> buList) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("SELECT LL_PART_NUMBER, PART_DESC, LL_SERIAL_NUMBER \n");
+        sb.append("FROM SN_LOWER_LEVEL \n");
+        sb.append("LEFT JOIN G_ITEM_MASTER ON SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
+
+        sb.append(" WHERE SN_LOWER_LEVEL.LL_ULSN = :ulsn  ");
+        sb.append("   AND SN_LOWER_LEVEL.UL_REV = :ulRev ");
+        sb.append("   AND SN_LOWER_LEVEL.BUSINESS_UNIT = :busUnit ");
+        sb.append(" ORDER BY SN_LOWER_LEVEL.LL_ORDER ");
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("busUnit", busUnit);
+        query.setParameterList("buList", buList);
+        query.setParameter("ulsn", ulsn);
+        query.setParameter("ulRev", ulRev);
+
+        //Execute query and get as9102form1DTO:
+        List<Object[]> queryResultList = query.list();
+
+        List<as9102form1DTO> response = new ArrayList<>(queryResultList.size());
+
+        for (Object[] item : queryResultList) {
+            as9102form1DTO dto = new as9102form1DTO();
+
+            dto.setPartNumber((String) item[0]);
+            dto.setPartDesc((String) item[1]);
+            dto.setSerialNum((String) item[2]);
+
+            response.add(dto);
+        }
+
+        return response;
     }
 
     @Transactional
