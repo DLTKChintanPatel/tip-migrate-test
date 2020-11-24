@@ -3224,6 +3224,9 @@ public class ReceivingInspectionService {
                         receiverResult.setResultAttachmentGrp(first.getResultAttachmentGrp());
                         resultUpdated = true;
                     }
+                } else if(first.getResultAttachmentGrp() != receiverResult.getResultAttachmentGrp()) {
+                    receiverResult.setResultAttachmentGrp(first.getResultAttachmentGrp());
+                    resultUpdated = true;
                 }
 
                 if(!isNull(first.getChildNcsn()) && first.getChildNcsn().compareTo(BigDecimal.ZERO) != 0) {
