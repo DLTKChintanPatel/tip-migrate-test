@@ -1,4 +1,4 @@
-// LINT_TAG DB41F441AACF0884AA1E981F4D3E977A78740B6370351B5DD08C7C7B37D0527F
+// LINT_TAG 320B8EB568B877FEC23291D14E6E038A4DC75030C2E44825BA5F5664D9777371
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2172,8 +2172,19 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     calculatePassFailQty(data) {
-        //Variable Actual
-        if (data.measurementType == "V") {
+        if (data.critType == "X") {
+            if (data.attribute == "PASS") {
+                data.passQty = 1;
+                data.failQty = 0;
+            } else if (data.attribute == "FAIL") {
+                data.passQty = 0;
+                data.failQty = 1;
+            } else {
+                data.passQty = 0;
+                data.failQty = 0;
+            }
+        } else if (data.measurementType == "V") {
+            //Variable Actual
             let dupRows = [];
             for (let i = 0; i < this.ipInspectInspectionGridData.length; i++) {
                 if (this.ipInspectInspectionGridData[i].pk == data.pk) {
@@ -2242,10 +2253,8 @@ class IpInspectInspectController extends IpInspectController {
                     data.isMeasurementFailed = true;
                 }
             }
-        }
-
-        //Pass/Fail
-        if (data.measurementType == "A") {
+        } else if (data.measurementType == "A") {
+            //Pass/Fail
             let dupRows = [];
             for (let i = 0; i < this.ipInspectInspectionGridData.length;i++) {
                 if (this.ipInspectInspectionGridData[i].pk == data.pk) {
