@@ -1,4 +1,4 @@
-// LINT_TAG 86C8EB79729AC29DFA627B8DD28955A8D0C413F970D2AE7860AC8B4D2AC7142C
+// LINT_TAG 56FD71B760B3B2E522980744D912B4FA96CCBC14949A6841728C0DCE0B88EF9A
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -123,6 +123,11 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
             this.domain.currentBuRecord.escLimitExcContact = selectedRowData;
             this.dataModified();
         }
+    }
+
+    controlInspectionsAtMbuModified() {
+        this.domain.isControlInspectionsAtMbuModified = true;
+        this.dataModified();
     }
 }
 
