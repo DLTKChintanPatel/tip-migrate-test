@@ -1,4 +1,4 @@
-// LINT_TAG 1BF7BE82B7321218A61FC7391E8B520D063BEF6A48D4C2576F9C21793BC621D9
+// LINT_TAG DCA113F95239D10227CA6BB591560C82F3989AAF4A1E81830CD656B2394C06C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,16 +21,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
@@ -42,7 +33,18 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import org.apache.logging.log4j.Level;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -323,6 +325,27 @@ public class GtProcessDAO extends BaseDAO {
         List<GtNumResult> numList = cr.list();
         return numList;
     }
+
+    public List<GtNumResult> getGtNumResultList ( String businessUnit, long gtsn, String critCode, String critType, long critSn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtNumResult.class );
+        cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "critSn", critSn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critType", critType ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<GtNumResult> numList = cr.list();
+        return numList;
+    }
+
+    public List<GtNumResult> getGtNumResultListByGtsn ( String businessUnit, long gtsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtNumResult.class );
+        cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<GtNumResult> numList = cr.list();
+        return numList;
+    }
     
     public GtNumResult getGtNumResult ( String businessUnit, long numResultSn ) {
         Session session = sessionFactory.getCurrentSession();
@@ -383,6 +406,29 @@ public class GtProcessDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( GtCalResult.class );
         cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critType", critType ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        logger.log(Level.INFO, "27. About to check GtCalResult uniqueness");
+        //As there is no unique index defined on gtsn, critCode, critType and businessUnit on GT_CAL_RESULT table
+        //criteria.uniqueResult() may face exception
+        //That's why the list has been fetched and the first one has been returned to fix the exception temporarily
+        List<GtCalResult> inspections = cr.list();
+        if(inspections != null && inspections.size() > 0) {
+            return inspections.get(0);
+        } else {
+            return null;
+        }
+//        GtCalResult inspection = (GtCalResult) cr.uniqueResult();
+//        logger.log(Level.INFO, "28. Finished checking GtCalResult uniqueness :\n"+inspection);
+//        return inspection;
+    }
+
+    public GtCalResult getGtCalResult ( String businessUnit, long gtsn, String critCode, String critType, long critSn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GtCalResult.class );
+        cr.add( Restrictions.eq( "gtsn", gtsn ) );
+        cr.add( Restrictions.eq( "critSn", critSn ) );
         cr.add( Restrictions.eq( "critCode", critCode ) );
         cr.add( Restrictions.eq( "critType", critType ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
