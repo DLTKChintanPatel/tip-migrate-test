@@ -1,4 +1,4 @@
-// LINT_TAG BEA8E397CF7AE8CE8D48222EB7F0C77521568A78E9B4CC76A5997D9E5529E5AE
+// LINT_TAG 7B69E2B19D786B713DCDA7D148F08068F9B87C7A0119409DCFA17B8DA79E923E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9082,6 +9082,7 @@ class ShopFloorExecutionController extends ComponentController {
         let opFindParams = {};
         if (fromGroupCreationPrompt) {
             this.operationFindFormSelect = 'GroupCreationBySelectSerial';
+            opFindParams.unsetAll = true;
             opFindParams.allowGrpOpCompletion = 'T';
         } else {
             opFindParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
@@ -15144,6 +15145,7 @@ class ShopFloorExecutionController extends ComponentController {
             deferred.resolve();
             return deferred.promise;
         }
+        this.domain.serializedGroupOpVerified = true;
         let params = {
             "operationCode": operationCode,
             "businessUnit":  this.userData.businessUnit
@@ -15151,6 +15153,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.dataService.verifyOpAndGetStepsListForGroupCreation(params).then(data => {
             let message = data.data.message;
             if (message) {
+                this.domain.serializedGroupOpVerified = false;
                 this.domain.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     if (message == "PLEASE_ENTER_A_VALID_OPERATION_CODE_THAT_ALLOWS_GROUP_OPERATION_COMPLETION") {
                         this.domain.opCodeForGroup = "";
@@ -15159,7 +15162,6 @@ class ShopFloorExecutionController extends ComponentController {
                     deferred.resolve();
                 });
             } else if (data.data.stepsInfoList && data.data.stepsInfoList.length > 0) {
-                this.domain.serializedGroupOpVerified = true;
                 this.domain.selectedOperationRecordForGroupCreation = data.data.operationRecord;
                 this.domain.groupCreationStepsCandidateDetailInfo = data.data.stepsInfoList;
                 this.domain.validStepsCandidateForGroupCreate = this.domain.groupCreationStepsCandidateDetailInfo.map(record => record.workOrderOperationStep);
@@ -15171,6 +15173,18 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
         return deferred.promise;
+    }
+
+    opCodeForGroupCreationChange() {
+        this.domain.serializedGroupOpVerified = true;
+        if (this.domain.sfeSerialListingForGroupCreationGridData.length == 1) {
+            if (this.checkForEmptySerializedGroupRow(this.domain.sfeSerialListingForGroupCreationGridData[0])) {
+                this.domain.sfeSerialListingForGroupCreationGridData = [];
+                this.domain.serializedGroupOpVerified = false;
+            }
+        } else if (this.domain.sfeSerialListingForGroupCreationGridData.length == 0) {
+            this.domain.serializedGroupOpVerified = false;
+        }
     }
 
     addNewSerializedGroupCreationRow() {
