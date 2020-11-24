@@ -1,4 +1,4 @@
-// LINT_TAG 8A26E4C7AA55456578B4AEA4DF5E3B3E1DC7BFBE65656DC0B5E74C517B6203F6
+// LINT_TAG BEA8E397CF7AE8CE8D48222EB7F0C77521568A78E9B4CC76A5997D9E5529E5AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7551,6 +7551,13 @@ class ShopFloorExecutionController extends ComponentController {
             }
             let row = this.getSelectedRow();
             this.currentLowerRecord = row;
+
+            let filters = e.component.getCombinedFilter(true);
+            if (this.isNullOrUndefined(filters) || filters.length == 0) {
+                this.showTcmItemsOnly = false;
+                this.showOpenQuantityOnly = false;
+                this.showCurrentOperationSelected = false;
+            }
         };
         gridConfig.onEditingStart = (e) => {
             if (e.data.isConfigComplete === 'T') {
@@ -8042,6 +8049,9 @@ class ShopFloorExecutionController extends ComponentController {
         let tiOnlyFilter = null;
         let comboFilter = [];
 
+        let dataGrid = getGridInstance(self.tcLowerLevelGridContainer);
+        dataGrid.clearFilter("dataSource");
+
         if (self.showCurrentOperationSelected) {
             if (self.domain.currentOperationInfo.woOperationStepRecord) {
                 let currentOp = self.domain.currentOperationInfo.woOperationStepRecord;
@@ -8094,11 +8104,8 @@ class ShopFloorExecutionController extends ComponentController {
             comboFilter.push(tiOnlyFilter);
         }
 
-        let dataGrid = getGridInstance(self.tcLowerLevelGridContainer);
         if (dataGrid && comboFilter.length > 0) {
             dataGrid.filter(comboFilter);
-        } else if (dataGrid && comboFilter.length == 0) {
-            dataGrid.clearFilter();
         }
     }
 
