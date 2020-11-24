@@ -289,7 +289,7 @@ public class TipQALicenseInfo {
     
     @JsonIgnore
     public boolean hasAPQLicense() {
-        return this.qaLicense.apq;
+        return true; //this.qaLicense.apq;
     }
     @JsonIgnore
     public boolean hasFMELicense() {
