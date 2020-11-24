@@ -1,4 +1,4 @@
-// LINT_TAG 5EAB14251B64525ACE88EB651BB4731E0A923630BCD79DD2BC3DA0A272F68300
+// LINT_TAG 85E06C5AAD71AEDEB20B6AA2294761184AC4BC9FB43F7A73F03DAED2AC818D25
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -264,7 +264,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             $log.info( 'onRowPrepared', e );
             if ( e.rowType == 'data' ) {
                 if ( e.data.dmStatus != 'REL' ) {
-                    e.rowElement.css( 'background', 'gray' );
+                    e.rowElement.addClass('tip-gray-background');
                 }
             }
         };

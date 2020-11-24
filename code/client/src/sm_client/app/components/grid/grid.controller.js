@@ -1,4 +1,4 @@
-// LINT_TAG B63EBF5EC7E25F91B9E124DEE69D23F36E2C6855382F0BCD270F55F33A9DE4DD
+// LINT_TAG B711E7BE58D35A0BAD1370CC5FC1C99A2DE8B5B1F868347DFD56DCB2957BC957
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -467,6 +467,14 @@ class GridController {
                         $(item).closest('td').css('color', '#3178B9');
                     }
                 });
+                let visibleColumns = gridInstance.getVisibleColumns();
+                if (visibleColumns && visibleColumns.length > 0) {
+                    visibleColumns.forEach(column => {
+                        if (!column.allowEditing) {
+                            gridInstance.columnOption(column.dataField, "cssClass", 'readonly');
+                        }
+                    });
+                }
             },
             "onCellClick": (e) => {
                 console.info( 'onCellClick super' );
