@@ -1,4 +1,4 @@
-// LINT_TAG 277997EDCB575C235C4F1DF2C912F362671DB29A3DD4ED310C4FD62D9144129C
+// LINT_TAG 4AB0A6780F467991C72B5C2CEC6B9D0218D837BC9DC71405BE69822EDF9AAF2F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1370,7 +1370,7 @@ class IpInspectInspectController extends IpInspectController {
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.ipInspectInspectionGridData.splice( this.selectedRowIndex, 1 );
-                this.inspectionData.specificCriteriaDTOList.splice( this.selectedRowIndex, 1 );
+                // this.inspectionData.specificCriteriaDTOList.splice( this.selectedRowIndex, 1 );
                 for (let row of this.ipInspectInspectionGridData) {
                     this.calculatePassFailQty(row);
                 }
