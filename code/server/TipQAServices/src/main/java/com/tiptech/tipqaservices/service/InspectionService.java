@@ -1,4 +1,4 @@
-// LINT_TAG BC30398B61288E151371BB19B89EB926A5050049955752F522CA895B7DA070C1
+// LINT_TAG 83C47822756E2E17E1B84E23889502A3EA54E28E4F707E489B028E0A9285B0CD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2888,7 +2888,7 @@ public class InspectionService {
         }
         return response;
     }
-    
+
     public SaveInspectionRowRequestDTO saveInspectionRow ( SaveInspectionRowRequestDTO req ) throws IllegalAccessException, InvocationTargetException, Exception {
         if ( isNull(req ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString(req, SaveInspectionRowRequestDTO.class ) );
@@ -3199,6 +3199,17 @@ public class InspectionService {
                 } else {
                     ipResult.setRevisionDate( currentDBDate );
                 }
+
+                if (inspectionSaveCritDTO.isNewBlankCriteria()) {
+                    List<IpNumResult> ipNumResultList = inspectionDAO.getIpNumResultByIPSN(req.getIpsn(), req.getBusinessUnit());
+                    long critSn = 0;
+                    for (IpNumResult ipNumResult1 : ipNumResultList) {
+                        if (ipNumResult1.getCritSn() <= critSn) {
+                            critSn = ipNumResult1.getCritSn() - 1;
+                        }
+                    }
+                    inspectionSaveCritDTO.setCritSN(critSn);
+                }
                 
                 ipResult.setBlankInstMtsn( inspectionSaveCritDTO.getBlankInstructionsMTSN() == null ? 0 : inspectionSaveCritDTO.getBlankInstructionsMTSN() );
                 ipResult.setCritSn( inspectionSaveCritDTO.getCritSN() );
@@ -3222,6 +3233,7 @@ public class InspectionService {
                 if (inspectionSaveCritDTO.isNewBlankCriteria()) {
                     IpNumResult ipNumResult = new IpNumResult();
                     copyProperties(inspectionSaveCritDTO, ipNumResult);
+
                     ipNumResult.setNumResultSn(0);
                     ipNumResult.setCritSn(inspectionSaveCritDTO.getCritSN());
                     ipNumResult.setDisplayNumber(inspectionSaveCritDTO.getRowOrder());
