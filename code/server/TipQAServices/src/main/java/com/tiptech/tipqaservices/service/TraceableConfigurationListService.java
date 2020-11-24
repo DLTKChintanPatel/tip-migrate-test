@@ -1,4 +1,4 @@
-// LINT_TAG 1915E6D4B8AFB1A2A76C33328FEA7697A8FC8363EEA1C0223BAA3126903FEF65
+// LINT_TAG 2698AF573AF96061886907BBF7537D3D9736546822187F4904AFF5CA92B8AD01
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3111,12 +3111,12 @@ public class TraceableConfigurationListService {
     }
     
     
-    public ReportResponseDTO traceableConfigurationCsvGenerate(TraceableConfigurationReportRequestDTO request, 
+    public ReportResponseDTO traceableConfigurationCsvGenerate(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request,
             List<Pair <TraceableIndenturedTreeView, String>> printableList) {
         ReportResponseDTO reportResponse = new ReportResponseDTO();
         List<CSVField> header = getAllHeadersForTraceableConfigurationCSV(request);
         if(request.getTraceableIndenturedTreeView() != null && request.getTraceableIndenturedTreeView().size() > 0) {
-            List<Map<String, String>> entries = populateTraceableConfigurationCSVfields(request, printableList);
+            List<Map<String, String>> entries = populateTraceableConfigurationCSVfields(topLevelFolderPath, request, printableList);
             String fileName = request.getUpperLevelRecord().getUlPartNumber()
                 +"_"
                 +request.getUpperLevelRecord().getUlSerialNumber()
@@ -3206,10 +3206,12 @@ public class TraceableConfigurationListService {
         headers.add(new CSVField("phantomNextAssembly", "PHANTOM_NEXT_ASSEMBLY"));
         headers.add(new CSVField("ecpNumber", "ECP_NUMBER"));
         headers.add(new CSVField("inventoryItemNumber", "UPPER_LEVEL_INVENTORY_ITEM_NUMBER"));
+        headers.add(new CSVField("folderLocation", "Folder Location"));
         return headers;
     }
     
-    public List<Map<String, String>> populateTraceableConfigurationCSVfields(TraceableConfigurationReportRequestDTO request, List<Pair <TraceableIndenturedTreeView, String>> printableList) {
+    public List<Map<String, String>> populateTraceableConfigurationCSVfields(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request,
+                                                                             List<Pair <TraceableIndenturedTreeView, String>> printableList) {
         List<Map<String, String>> entries = new ArrayList();
         for(Pair <TraceableIndenturedTreeView, String> printableItem: printableList) {
             Map<String, String> entry = new HashMap();
@@ -3427,6 +3429,13 @@ public class TraceableConfigurationListService {
             if(printableItem.getLeft().getInventoryItemNumber()!= null) {
                 entry.put("inventoryItemNumber", printableItem.getLeft().getInventoryItemNumber());
             }
+            if(printableItem.getLeft().getParentId() != 0) {
+                String folderPath = printableItem.getRight();
+                if (topLevelFolderPath != null) {
+                    folderPath = folderPath.replace(topLevelFolderPath + File.separator, "");
+                }
+                entry.put("folderLocation", folderPath);
+            }
             entries.add(entry);
         }
         return entries;
@@ -3447,7 +3456,7 @@ public class TraceableConfigurationListService {
             if(directoriesCreated) {
                 logger.info("Folder Structure created");
                 ReportResponseDTO pdfReport = generateTraceableConfigurationReport(topLevelFolderPath, request, printableList);
-                ReportResponseDTO csvReport = traceableConfigurationCsvGenerate(request, printableList);
+                ReportResponseDTO csvReport = traceableConfigurationCsvGenerate(topLevelFolderPath, request, printableList);
                 writePdf(topLevelFolderPath + File.separator + pdfReport.getFilename(), pdfReport.getAttachment());
                 writeCsv(topLevelFolderPath + File.separator + csvReport.getFilename(), csvReport.getAttachment());
                 populateSubFoldersWithReport(printableList, request);
@@ -3523,7 +3532,7 @@ public class TraceableConfigurationListService {
                             risnList.add(ri.getRisn());
                             // The previous report had identification, result, purchase details and sql query sections
                             // Stopping other sections from showing
-                            riReportRequest.setIncludeInspectionCriteria(false);
+                            riReportRequest.setIncludeInspectionCriteria(true);
                             riReportRequest.setIncludeImageOnHeader(false);
                             riReportRequest.setIncludeToolNumbersList(false);
                             riReportRequest.setPrintRelatedAttachments(false);
