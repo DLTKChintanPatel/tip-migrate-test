@@ -30,67 +30,72 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
       BEGIN
-        EXECUTE IMMEDIATE 'DELETE srv FROM SR_VENDOR_RATE_ACTIVITY srv 
-		LEFT JOIN SR_VENDOR_RATE_ACTIVITY srvl 
-			ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
-				AND srv.V_NUMBER = srvl.V_NUMBER 
-				AND srv.SITE_CODE = srvl.SITE_CODE 
-				AND srv.RATING_TYPE = srvl.RATING_TYPE 
-				AND srv.PART_NUMBER = srvl.PART_NUMBER 
-				AND srv.COMM_REF = srvl.COMM_REF 
-				AND srv.R_YR = srvl.R_MNT 
-				AND srv.R_MNT = srvl.R_YR
-		WHERE srv.R_MNT > 12 AND srvl.V_NUMBER IS NOT NULL';
+        EXECUTE IMMEDIATE 'DELETE FROM SR_VENDOR_RATE_ACTIVITY where rowid in
+		  (select srv.rowid FROM SR_VENDOR_RATE_ACTIVITY srv
+				LEFT JOIN SR_VENDOR_RATE_ACTIVITY srvl 
+					ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
+						AND srv.V_NUMBER = srvl.V_NUMBER 
+						AND srv.SITE_CODE = srvl.SITE_CODE 
+						AND srv.RATING_TYPE = srvl.RATING_TYPE 
+						AND srv.PART_NUMBER = srvl.PART_NUMBER 
+						AND srv.COMM_REF = srvl.COMM_REF 
+						AND srv.R_YR = srvl.R_MNT 
+						AND srv.R_MNT = srvl.R_YR
+				WHERE srv.R_MNT > 12 AND srvl.V_NUMBER IS NOT NULL)';
       END;
 	  
 	  BEGIN
-        EXECUTE IMMEDIATE 'DELETE srv FROM SR_VENDOR_RATE_QM srv 
-		LEFT JOIN SR_VENDOR_RATE_QM srvl 
-			ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
-				AND srv.V_NUMBER = srvl.V_NUMBER 
-				AND srv.SITE_CODE = srvl.SITE_CODE 
-				AND srv.RATING_TYPE = srvl.RATING_TYPE 
-				AND srv.PART_NUMBER = srvl.PART_NUMBER 
-				AND srv.COMM_REF = srvl.COMM_REF 
-				AND srv.R_YR = srvl.R_MNT 
-				AND srv.R_MNT = srvl.R_YR
-		WHERE srv.R_MNT > 12 AND srvl.V_NUMBER IS NOT NULL';
+        EXECUTE IMMEDIATE 'DELETE FROM SR_VENDOR_RATE_QM where rowid in
+			(select srv .rowid FROM SR_VENDOR_RATE_QM srv 
+				LEFT JOIN SR_VENDOR_RATE_QM srvl 
+					ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
+						AND srv.V_NUMBER = srvl.V_NUMBER 
+						AND srv.SITE_CODE = srvl.SITE_CODE 
+						AND srv.RATING_TYPE = srvl.RATING_TYPE 
+						AND srv.PART_NUMBER = srvl.PART_NUMBER 
+						AND srv.COMM_REF = srvl.COMM_REF 
+						AND srv.R_YR = srvl.R_MNT 
+						AND srv.R_MNT = srvl.R_YR
+				WHERE srv.R_MNT > 12 AND srvl.V_NUMBER IS NOT NULL)';
       END;
 	  
 	  BEGIN
-        EXECUTE IMMEDIATE 'DELETE srv FROM SR_VENDOR_RATE_QIC srv 
-		LEFT JOIN SR_VENDOR_RATE_QIC srvl 
-			ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
-				AND srv.SUPPLIER_NUMBER = srvl.SUPPLIER_NUMBER 
-				AND srv.SITE_CODE = srvl.SITE_CODE 
-				AND srv.QIC_CODE = srvl.QIC_CODE 
-				AND srv.R_YR = srvl.R_MNT 
-				AND srv.R_MNT = srvl.R_YR
-		WHERE srv.R_MNT > 12 AND srvl.SUPPLIER_NUMBER IS NOT NULL';
+        EXECUTE IMMEDIATE 'DELETE FROM SR_VENDOR_RATE_QIC where rowid in  
+		(select srv.rowid FROM SR_VENDOR_RATE_QIC srv 
+				LEFT JOIN SR_VENDOR_RATE_QIC srvl 
+					ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
+						AND srv.SUPPLIER_NUMBER = srvl.SUPPLIER_NUMBER 
+						AND srv.SITE_CODE = srvl.SITE_CODE 
+						AND srv.QIC_CODE = srvl.QIC_CODE 
+						AND srv.R_YR = srvl.R_MNT 
+						AND srv.R_MNT = srvl.R_YR
+				WHERE srv.R_MNT > 12 AND srvl.SUPPLIER_NUMBER IS NOT NULL)';
       END;
 	  
 	  BEGIN
-        EXECUTE IMMEDIATE 'DELETE srv FROM SR_VENDOR_RATE_CC srv 
-		LEFT JOIN SR_VENDOR_RATE_CC srvl 
-			ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
-				AND srv.V_NUMBER = srvl.V_NUMBER 
-				AND srv.SITE_CODE = srvl.SITE_CODE 
-				AND srv.COMM_REF = srvl.COMM_REF 
-				AND srv.R_YR = srvl.R_MNT 
-				AND srv.R_MNT = srvl.R_YR
-		WHERE srv.R_MNT > 12 AND srvl.V_NUMBER IS NOT NULL';
+        EXECUTE IMMEDIATE 'DELETE FROM SR_VENDOR_RATE_CC where rowid in  
+		(select srv.rowid FROM SR_VENDOR_RATE_CC srv 
+				LEFT JOIN SR_VENDOR_RATE_CC srvl 
+					ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
+						AND srv.V_NUMBER = srvl.V_NUMBER 
+						AND srv.SITE_CODE = srvl.SITE_CODE 
+						AND srv.COMM_REF = srvl.COMM_REF 
+						AND srv.R_YR = srvl.R_MNT 
+						AND srv.R_MNT = srvl.R_YR
+				WHERE srv.R_MNT > 12 AND srvl.V_NUMBER IS NOT NULL)';
       END;
 	  
 	  BEGIN
-        EXECUTE IMMEDIATE 'DELETE srv FROM SR_VENDOR_RATE_PN srv 
-		LEFT JOIN SR_VENDOR_RATE_PN srvl 
-			ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
-				AND srv.V_NUMBER = srvl.V_NUMBER 
-				AND srv.SITE_CODE = srvl.SITE_CODE 
-				AND srv.PART_NUMBER = srvl.PART_NUMBER 
-				AND srv.R_YR = srvl.R_MNT 
-				AND srv.R_MNT = srvl.R_YR
-		WHERE srv.R_MNT > 12 AND srvl.V_NUMBER IS NOT NULL';
+        EXECUTE IMMEDIATE 'DELETE FROM SR_VENDOR_RATE_PN where rowid in
+		(select srv.rowid FROM SR_VENDOR_RATE_PN srv 
+				LEFT JOIN SR_VENDOR_RATE_PN srvl 
+					ON srv.BUSINESS_UNIT = srvl.BUSINESS_UNIT 
+						AND srv.V_NUMBER = srvl.V_NUMBER 
+						AND srv.SITE_CODE = srvl.SITE_CODE 
+						AND srv.PART_NUMBER = srvl.PART_NUMBER 
+						AND srv.R_YR = srvl.R_MNT 
+						AND srv.R_MNT = srvl.R_YR
+				WHERE srv.R_MNT > 12 AND srvl.V_NUMBER IS NOT NULL)';
       END;
 	  
 	  BEGIN
@@ -110,7 +115,7 @@ BEGIN
       END;
 	  
 	   BEGIN
-        EXECUTE IMMEDIATE 'SR_VENDOR_RATE_PN SET R_MNT = R_YR, R_YR = R_MNT WHERE R_MNT > 12';
+        EXECUTE IMMEDIATE 'UPDATE SR_VENDOR_RATE_PN SET R_MNT = R_YR, R_YR = R_MNT WHERE R_MNT > 12';
       END;
 
       
