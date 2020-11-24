@@ -1,4 +1,4 @@
-// LINT_TAG 96ECB903104149B561CBEB0E2D4BE87B8567C0B9D2C690215E93F1C1391BC63
+// LINT_TAG 8A26E4C7AA55456578B4AEA4DF5E3B3E1DC7BFBE65656DC0B5E74C517B6203F6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10859,7 +10859,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "inventoryItemNumber": this.selectedInventoryItemNumber
             };
             this.dataService.getInventoryList(params).then(result => result.data).then(data => {
-                if (!data.message && data.inventoryLists.length > 0) {
+                if (data.inventoryLists && data.inventoryLists.length > 0) {
                     this.tempInventoryItemData = data.inventoryLists[0];
                     this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
 
