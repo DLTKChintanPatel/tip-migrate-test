@@ -1,4 +1,4 @@
-// LINT_TAG 7489AF77619D5292E824FA385D0B59C36C21220C12CBD190D3958DF0DC3B8391
+// LINT_TAG BDFA50F2DBF8AB091EE2CF3666415BE00705A9CA864E46C35B16633CA1B623A6
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -937,7 +937,7 @@ public class TraceableConfigurationController {
     public ResponseEntity<byte[]> csvTransactionOutCsvGenerate(@RequestBody TraceableConfigurationReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
         try {
-            ReportResponseDTO attachment = traceableConfigurationListService.traceableConfigurationCsvGenerate(request, null);
+            ReportResponseDTO attachment = traceableConfigurationListService.traceableConfigurationCsvGenerate(null, request, null);
             byte[] contents = attachment.getAttachment();
 
             HttpHeaders headers = new HttpHeaders();
