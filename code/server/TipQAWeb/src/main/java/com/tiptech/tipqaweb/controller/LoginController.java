@@ -1,4 +1,4 @@
-// LINT_TAG 270E4FA30F6204979BA7DCD1DD40E73DF0C6DF21AE976846369F2B5B48F1FD50
+// LINT_TAG 4DE335497F4F8E381F3C453D29A5E5E0510F7557EE44BC74B003936AFA32F97E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -102,10 +102,14 @@ public class LoginController {
     }
 
     private void setSessionTimeout(UserLoginResponseDTO userLogin, HttpServletRequest request) {
-        if (!isNull(userLogin.getSetupObj()) && userLogin.getSetupObj().getInactiveUserTime() > 0) {
+        if (!isNull(userLogin.getSetupObj())) {
+            short defaultInactiveUserTime = 120;
+            if (!isNull(userLogin.getSetupObj().getInactiveUserTime()) && userLogin.getSetupObj().getInactiveUserTime() > 0) {
+                defaultInactiveUserTime =  userLogin.getSetupObj().getInactiveUserTime();
+            }
             HttpSession session = request.getSession(false);
             if (session != null) {
-                session.setMaxInactiveInterval(userLogin.getSetupObj().getInactiveUserTime() * 60);
+                session.setMaxInactiveInterval(defaultInactiveUserTime * 60);
             }
         }
     }
