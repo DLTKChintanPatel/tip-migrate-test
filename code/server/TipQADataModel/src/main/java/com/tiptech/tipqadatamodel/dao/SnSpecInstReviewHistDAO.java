@@ -1,4 +1,4 @@
-// LINT_TAG AEEC39851F45958A5400EF52ECAFF30FC7611B2EE8D4043F11E2D9BB938893C5
+// LINT_TAG 20502DDCA812EB8BEEC5F181B59ED72F60CCA04463535EEF51BB2F6A5E018A97
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SnSpecInstReviewHist;
@@ -22,7 +22,7 @@ public class SnSpecInstReviewHistDAO extends BaseDAO {
     }
 
     public SnSpecInstReviewHist getSnSpecInstReviewHist(Session session, SnSpecInstReviewHist req) {
-        return getSnSpecInstReviewHist(req.getWorkOrder(),
+        return getSnSpecInstReviewHist(session, req.getWorkOrder(),
                 req.getStepOrder(),
                 req.getStepOrderSub(),
                 req.getOperationCode(),
@@ -59,7 +59,8 @@ public class SnSpecInstReviewHistDAO extends BaseDAO {
     public boolean saveOrUpdateSnSpecInstReviewHist(SnSpecInstReviewHist snSpecInstReviewHist) throws Exception {
         Transaction tx = null;
         Boolean isSuccess = false;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             SnSpecInstReviewHist dbObject = getSnSpecInstReviewHist(session, snSpecInstReviewHist);
@@ -75,6 +76,8 @@ public class SnSpecInstReviewHistDAO extends BaseDAO {
                 tx.rollback();
             }
             throw ex;
+        } finally {
+             session.close();
         }
         return isSuccess;
     }
