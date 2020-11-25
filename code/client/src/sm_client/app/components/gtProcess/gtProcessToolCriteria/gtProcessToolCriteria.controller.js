@@ -1,4 +1,4 @@
-// LINT_TAG E7987320626583D2AE228328C18708DA44A4A4F1C7DF01A4E0A74C392A95C02
+// LINT_TAG D24ACE9569C3F0C4BEC5ACA6942D1FA80CB056E2804ACAA1C43E50D487719CEB
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -647,7 +647,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     processMatchCrit ( rowData ) {
         var critList = this.gtToolCriteriaGridData.filter( c =>{
-            return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+            return ( c.critCode === rowData.critCode ) && ( c.critSn === rowData.critSn ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
             e.passFail = rowData.passFail;
@@ -690,7 +690,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         rowData.isResultTextRevised = true;
         //set text to all other criteria lines?  Work around for master/detail issue.
         var critList = this.gtToolCriteriaGridData.filter( c =>{
-            return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+            return ( c.critCode === rowData.critCode ) && ( c.critSn === rowData.critSn ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
             e.resultText = rowData.resultText;
@@ -783,7 +783,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     processResultsAttachment(rowData) {
         var critList = this.gtToolCriteriaGridData.filter( c =>{
-            return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+            return ( c.critCode === rowData.critCode ) && ( c.critSn === rowData.critSn ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
             e.resultAttachmentGrp = rowData.resultAttachmentGrp;
@@ -829,7 +829,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         let numRows = this.getMeasurementQtyRows( this.selectedCriteria ).numRows;
         let measurementRows = 0;
         this.gtToolCriteriaGridData.forEach( c =>{
-            if ( ( c.critCode === this.selectedCriteria.critCode ) && ( c.critSN === this.selectedCriteria.critSN ) && ( c.critType === this.selectedCriteria.critType ) ) {
+            if ( ( c.critCode === this.selectedCriteria.critCode ) && ( c.critSn === this.selectedCriteria.critSn ) && ( c.critType === this.selectedCriteria.critType ) ) {
                 measurementRows++;
             }
         } );
@@ -1421,7 +1421,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     InstructionEditUpdate(rowData) {
         var critList = this.gtToolCriteriaGridData.filter( c =>{
-            return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+            return ( c.critCode === rowData.critCode ) && ( c.critSn === rowData.critSn ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
             e.instAttachmentGrp = rowData.instAttachmentGrp;
@@ -1621,7 +1621,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
             toolCriteriaFromDb.forEach(crit => {
                 let alreadyEnteredCrit = toolCriteria.find(row => row.gtsn == crit.gtsn && row.critCode == crit.critCode
                     && row.businessUnit == crit.businessUnit && row.rstatus == crit.rstatus
-                    && row.critType == crit.critType && row.critDesc == crit.critDesc);
+                    && row.critType == crit.critType && row.critDesc == crit.critDesc && row.critSn == crit.critSn);
                 if (this.isNullOrEmpty(alreadyEnteredCrit)) {
                     toolCriteria.push(crit);
                 }
