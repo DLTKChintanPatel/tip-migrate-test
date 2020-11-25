@@ -1,4 +1,4 @@
-// LINT_TAG F065E3D5E77985F86C90520CE9D4571E8E6024B454DBBBFAB8B3FA1D7F1779DB
+// LINT_TAG 965C8D160BA82DBDDD8C7BD1A09CD7310F8CB54E43619FE904379BCF980DFE23
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7479,6 +7479,16 @@ class ShopFloorExecutionController extends ComponentController {
                     self.filterChange(self);
                     self.tcGridLoaded = true;
                     this.sortTraceableGrid();
+                    let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                    dataGrid.repaint();
+
+                    if (this.oldSelectedLower) {
+                        let visibleLowerList = dataGrid.getVisibleRows().map(row => row.data);
+                        let index = visibleLowerList.findIndex(row => row.snLowerLevelPk == this.oldSelectedLower.snLowerLevelPk);
+                        if (index != -1) {
+                            dataGrid.selectRowsByIndexes(index);
+                        }
+                    }
                 }, 300);
                 return deferred.resolve([]);
             }
@@ -7499,9 +7509,15 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.selection = {
             "mode": 'multiple'
         };
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         gridConfig.height = 600;
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
             if (e.selectedRowsData.length > 0) {
                 let selectedRows = e.component.getSelectedRowsData();
                 let partNumber = selectedRows[0].llPartNumber;
