@@ -1,4 +1,4 @@
-// LINT_TAG ED514883BB2A1C1F1F64353615E6E7BBAEC36BC00B3FEED0CB27663302C29F22
+// LINT_TAG F065E3D5E77985F86C90520CE9D4571E8E6024B454DBBBFAB8B3FA1D7F1779DB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10463,10 +10463,6 @@ class ShopFloorExecutionController extends ComponentController {
                 this.transactMaterialModalTransactionQuantity / serialNumbers.length;
 
         if (!this.objectIsEmpty(this.tempInventoryItemData)) {
-            if (this.isDateContainerOpenedEdit) {
-                this.tempInventoryItemData.containerOpened = 'T';
-            }
-
             let params = {
                 "inventory":                        { ...this.tempInventoryItemData },
                 "businessUnit":                     this.userData.businessUnit,
@@ -10878,6 +10874,7 @@ class ShopFloorExecutionController extends ComponentController {
                                         this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.shelfLifeWipExpirationDate.getDate() + this.tempshelfLifeDaysWip);
                                         this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
                                         this.isDateContainerOpenedEdit = true;
+                                        this.tempInventoryItemData.containerOpened = 'T';
                                     }
                                 }
                             });
@@ -14648,9 +14645,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.selectedInventoryItemNumber = keyValuePair['INV'];
                 }
             }
-        }
 
-        this.prepareTempInventoryItemDataOnBlur();
+            this.prepareTempInventoryItemDataOnBlur();
+        }
     }
 
     formateBeforeSaving(params) {
