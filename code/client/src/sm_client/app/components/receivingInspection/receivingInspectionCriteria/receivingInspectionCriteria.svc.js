@@ -1,4 +1,4 @@
-// LINT_TAG 43B00B3598980AAEC3A66A2D3715655EFE7DE39F5ADE4B23499781A425FBA3FC
+// LINT_TAG 88A4049E6619782A4268F6D5F3333705B6F3902F24A9E68AC0158F28ED4CD04B
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -198,9 +198,9 @@ class ReceivingInspectionCriteriaService {
                 } else if (options.data.measurementType == 'V') {
                     if (options.data.measure !== null && options.data.measure !== undefined) {
                         if (!options.data.isMeasurementFailed) {
-                            container.css('background-color', '#01FF33' );
+                            container.addClass('tip-green-background');
                         } else {
-                            container.css('background-color', 'red');
+                            container.addClass('tip-red-background');
                         }
                     }
                 }
@@ -265,9 +265,9 @@ class ReceivingInspectionCriteriaService {
                     container.addClass('readonly');
                 } else {
                     if (options.data.attribute == 'PASS') {
-                        container.css('background-color', '#01FF33' );
+                        container.addClass('tip-green-background');
                     } else if (options.data.attribute == 'FAIL') {
-                        container.css('background-color', 'red');
+                        container.addClass('tip-red-background');
                     }
                 }
             },

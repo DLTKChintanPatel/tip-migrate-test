@@ -1,4 +1,4 @@
-// LINT_TAG 994ECEC9E85347C3A66C9CBDA2F6860BD732C60E154AD87F5BF9BFCF94A022E8
+// LINT_TAG 4AFC7E11AF53A671D13B65E8FE56F9A0AF5ACE8DC077B4B4215E2718B3C657DE
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -182,7 +182,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
 
             if (e.data.isHeader === "T") {
-                e.rowElement.css('background-color', 'lightgray');
+                e.rowElement.addClass('tip-light-gray-background');
             }
             e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 7ADCE358A08173FA4CC3493EE1A5145F09FC1FA48F0A3F3B46E350C8B6D20E44
+// LINT_TAG DF34B541B21FBA669A8C8069F3BF4C16C8620F07C3B7EFB62769CA677410E6D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1374,7 +1374,7 @@ class SmGeneralController extends SupplierMasterController {
     }
 
     loadGVendor() {
-        if (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
+        if (this.isFromSupplierCategoryUIConfig) {
             return;
         }
         let gVendorRequestDto = {

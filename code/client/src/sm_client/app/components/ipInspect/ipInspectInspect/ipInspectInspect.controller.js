@@ -1,4 +1,4 @@
-// LINT_TAG 4AB0A6780F467991C72B5C2CEC6B9D0218D837BC9DC71405BE69822EDF9AAF2F
+// LINT_TAG 320B8EB568B877FEC23291D14E6E038A4DC75030C2E44825BA5F5664D9777371
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -377,7 +377,7 @@ class IpInspectInspectController extends IpInspectController {
             if ( e.rowType == 'data' ) {
                 if (  self.inspectionData && self.inspectionData.ipTypeObj && self.inspectionData.ipTypeObj.activateFaiButton && self.inspectionData.ipTypeObj.activateFaiButton == 'T' && e.data.firstarticle == 'T' ) {
                     $log.info( 'firstarticle', e );
-                    e.rowElement.css( 'background', 'yellow' );
+                    e.rowElement.addClass('tip-yellow-background');
                 }
             }
         };
@@ -2172,8 +2172,19 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     calculatePassFailQty(data) {
-        //Variable Actual
-        if (data.measurementType == "V") {
+        if (data.critType == "X") {
+            if (data.attribute == "PASS") {
+                data.passQty = 1;
+                data.failQty = 0;
+            } else if (data.attribute == "FAIL") {
+                data.passQty = 0;
+                data.failQty = 1;
+            } else {
+                data.passQty = 0;
+                data.failQty = 0;
+            }
+        } else if (data.measurementType == "V") {
+            //Variable Actual
             let dupRows = [];
             for (let i = 0; i < this.ipInspectInspectionGridData.length; i++) {
                 if (this.ipInspectInspectionGridData[i].pk == data.pk) {
@@ -2242,10 +2253,8 @@ class IpInspectInspectController extends IpInspectController {
                     data.isMeasurementFailed = true;
                 }
             }
-        }
-
-        //Pass/Fail
-        if (data.measurementType == "A") {
+        } else if (data.measurementType == "A") {
+            //Pass/Fail
             let dupRows = [];
             for (let i = 0; i < this.ipInspectInspectionGridData.length;i++) {
                 if (this.ipInspectInspectionGridData[i].pk == data.pk) {
@@ -2670,7 +2679,7 @@ class IpInspectInspectController extends IpInspectController {
                     if ( options.data.retrievalMethod == 'Formula' ) {
                         container.addClass('readonly');
                     } else {
-                        container.css('background-color', '#ffef00');
+                        container.addClass('tip-yellow-background');
                     }
                     if (options.data.toleranceMin && options.data.toleranceMax) {
                         if (options.data.measure) {
@@ -2679,13 +2688,13 @@ class IpInspectInspectController extends IpInspectController {
                             let maxVar = Number(options.data.toleranceMax);
                             if (measureVar >= minVar
                                 && measureVar <= maxVar) {
-                                container.css('background-color', 'green');
+                                container.addClass('tip-green-background');
                             } else {
-                                container.css('background-color', 'red');
+                                container.addClass('tip-red-background');
                             }
                         } else  {
                             if (options.data.retrievalMethod != 'Formula') {
-                                container.css('background-color', '#ffef00');
+                                container.addClass('tip-yellow-background');
                             }
                         }
                     }

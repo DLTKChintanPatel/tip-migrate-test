@@ -1,4 +1,4 @@
-// LINT_TAG EDE7C8670479749560C92A66DD7E53D4EF407732269F1C09898F5F48B0C0AC61
+// LINT_TAG AEC5489779079F9BC49D971D23FE5B36C48338495A28D418F68D7EE9B2E09EB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1923,10 +1923,10 @@ class DashboardService {
                     container[0].innerText = options.data.value;
                     if ((options.data.alertLow != null && options.data.value < options.data.alertLow)
                         || (options.data.alertHigh != null && options.data.value > options.data.alertHigh)) {
-                        container.css('background-color', 'red');
+                        container.addClass('tip-red-background');
                     } else if ((options.data.alarmLow != null && options.data.value < options.data.alarmLow)
                     || (options.data.alarmHigh != null && options.data.value > options.data.alarmHigh))  {
-                        container.css('background-color', 'yellow');
+                        container.addClass('tip-yellow-background');
                     }
                 }
             },

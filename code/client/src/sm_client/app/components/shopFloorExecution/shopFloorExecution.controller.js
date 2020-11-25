@@ -1,4 +1,4 @@
-// LINT_TAG 912FEC0B5E739A8EA8BD27996FB8CFE7399901F25716DFABAEB0C8AE53FC0E9E
+// LINT_TAG 2148C52BF1FAA1AF18A869012D9B33BCC22636B690648E48C49AB0373A6309B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -869,7 +869,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (e.rowType == "data" && self.domain.stepsToColor) {
                 let index = self.domain.stepsToColor.findIndex(row => (row.stepOrder === e.data.stepOrder && row.stepOrderSub === e.data.stepOrderSub));
                 if (index > -1) {
-                    e.rowElement.css('background-color', '#b76e79');
+                    e.rowElement.addClass('tip-light-red-background');
                 }
             }
         };
@@ -3085,7 +3085,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (e.rowType == "data" && self.domain.stepsToColor) {
                 let index = self.domain.stepsToColor.findIndex(row => (row.stepOrder === e.data.stepOrder && row.stepOrderSub === e.data.stepOrderSub));
                 if (index > -1) {
-                    e.rowElement.css('background-color', '#b76e79');
+                    e.rowElement.addClass('tip-light-red-background');
                 }
             }
         };
@@ -7563,7 +7563,7 @@ class ShopFloorExecutionController extends ComponentController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openItemNumberFindForm('${options.rowIndex}')"></i>`)(self.scope));
                         }
                         if (options.data.traceByInventoryItemNumber === 'T') {
-                            container.css('background-color', '#3693F8');
+                            container.addClass('tip-required-traceability-blue-background');
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
@@ -7763,7 +7763,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onCellPrepared = (options) => {
             if (options.row && options.row.data && options.column.dataField == 'shelfLifeExpiration') {
                 if (options.row.data.traceByShelfLife == 'T') {
-                    options.cellElement.css('background-color', '#3693F8');
+                    options.cellElement.addClass('tip-required-traceability-blue-background');
                 }
             }
         };
@@ -9471,9 +9471,9 @@ class ShopFloorExecutionController extends ComponentController {
                             let maxVar = Number(options.data.toleranceMax);
                             if (measureVar >= minVar
                                 && measureVar <= maxVar) {
-                                container.css('background-color', 'green');
+                                container.addClass('tip-green-background');
                             } else {
-                                container.css('background-color', 'red');
+                                container.addClass('tip-red-background');
                             }
                         }
                     }
@@ -11489,7 +11489,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.data.status === 'Completed') {
-                e.rowElement.css('background-color', '#d2d2d2');
+                e.rowElement.addClass('tip-light-gray-background');
             }
         };
 
@@ -11537,7 +11537,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.data.isAssigned) {
-                e.rowElement.css('background-color', '#d2d2d2');
+                e.rowElement.addClass('tip-light-gray-background');
             }
         };
 
