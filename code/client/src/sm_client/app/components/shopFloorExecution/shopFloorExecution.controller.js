@@ -1,4 +1,4 @@
-// LINT_TAG 2148C52BF1FAA1AF18A869012D9B33BCC22636B690648E48C49AB0373A6309B1
+// LINT_TAG ED514883BB2A1C1F1F64353615E6E7BBAEC36BC00B3FEED0CB27663302C29F22
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -214,7 +214,7 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element('#gmListing').trigger('click');
                 angular.element('#groupManagementListingTab').addClass('active');
             });
-            self.populateGroupListing(self.domain.selectedWoRows);
+            self.populateGroupListing(self.domain.selectedWoRows, false, true);
         });
         this.allowQEFind = true;
 
@@ -12611,7 +12611,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    populateGroupListing(selectedRows, afterCreateGroup) {
+    populateGroupListing(selectedRows, afterCreateGroup, filterOutCompleteGroups) {
         this.domain.sfeGroupListingGridConfig = this.getGroupListingGridConfig(this);
         this.domain.currentlySelectedGroupManagementRow = {};
 
@@ -12627,6 +12627,10 @@ class ShopFloorExecutionController extends ComponentController {
                     return record;
                 }
             });
+        }
+
+        if (filterOutCompleteGroups) {
+            this.domain.groupListingGridData = this.domain.groupListingGridData.filter(record => record.groupStatus != 'C');
         }
 
         if (afterCreateGroup) {
@@ -12650,7 +12654,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.height = 500;
+        gridConfig.height = 300;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
@@ -12702,7 +12706,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.height = 500;
+        gridConfig.height = 300;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
@@ -12719,12 +12723,14 @@ class ShopFloorExecutionController extends ComponentController {
             }
             if (self.domain.focusWoTabWoCell) {
                 e.component.focus(e.component.getCellElement(self.domain.groupManagementWoTabListingSelectedIdx, 'workOrder'));
+                e.component.editCell(self.domain.groupManagementWoTabListingSelectedIdx, 'workOrder');
                 self.domain.woTabWoCellFocusCount += 1;
                 if (self.domain.woTabWoCellFocusCount >= 2) {
                     self.domain.focusWoTabWoCell = false;
                 }
             } else if (self.domain.focusWoTabSerialCell) {
                 e.component.focus(e.component.getCellElement(self.domain.groupManagementWoTabListingSelectedIdx, 'serialNum'));
+                e.component.editCell(self.domain.groupManagementWoTabListingSelectedIdx, 'serialNum');
                 self.domain.focusWoTabSerialCell = false;
             }
         };
@@ -12785,6 +12791,7 @@ class ShopFloorExecutionController extends ComponentController {
                         self.domain.focusWoTabWoCell = false;
                         self.domain.focusWoTabSerialCell = true;
                         focusGridCell(self.domain.sfeGroupManagementWoGridContainer, self.domain.selectedGroupManagementWoTabListingRow, 'serialNum');
+                        getGridInstance(self.domain.sfeGroupManagementWoGridContainer).editCell(self.domain.selectedGroupManagementWoTabListingRow, 'serialNum');
                     }
                     break;
                 case "Tab":
@@ -12796,6 +12803,7 @@ class ShopFloorExecutionController extends ComponentController {
                         self.domain.focusWoTabWoCell = false;
                         self.domain.focusWoTabSerialCell = true;
                         focusGridCell(self.domain.sfeGroupManagementWoGridContainer, self.domain.selectedGroupManagementWoTabListingRow, 'serialNum');
+                        getGridInstance(self.domain.sfeGroupManagementWoGridContainer).editCell(self.domain.selectedGroupManagementWoTabListingRow, 'serialNum');
                     }
                     break;
             }
@@ -12898,6 +12906,8 @@ class ShopFloorExecutionController extends ComponentController {
 
                     if (!keepPrevSelection || this.objectIsEmpty(this.domain.selectedGroupManagementWoTabListingRow)) {
                         this.domain.groupManagementWoTabListingSelectedIdx = 0;
+                        this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[this.domain.groupManagementWoTabListingSelectedIdx];
+                    } else {
                         this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[this.domain.groupManagementWoTabListingSelectedIdx];
                     }
 
@@ -13698,7 +13708,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.domain.groupManagementCompletionStatusAndMsg.forEach(obj => {
                                 if (obj.status == "failed") {
                                     let msg = this.getVariMessage("COMPLETE_GROUP_FAILURE_MESSAGE");
-                                    let rec = this.domain.groupManagementWoGridData.find(record => record.minStepSn == obj.stepSn);
+                                    let rec = this.domain.groupManagementWoGridData.find(record => record.sfeWorkOrderGroupsPk == obj.sfeWorkOrderGroupsPk);
                                     msg = msg.replace("%1%", rec.workOrder);
                                     msg = msg.replace("%2%", rec.stepOrder);
                                     msg = msg.replace("%3%", rec.stepOrderSub);
@@ -14777,12 +14787,14 @@ class ShopFloorExecutionController extends ComponentController {
             if (self.domain.focusWorkOrderCell) {
                 let cell = e.component.getCellElement(self.domain.currentSelectedSerailListingForGroupCreationIdx, 'workOrder');
                 e.component.focus(cell);
+                e.component.editCell(self.domain.currentSelectedSerailListingForGroupCreationIdx, 'workOrder');
                 self.domain.newRowWoCellFocusCount += 1;
                 if (self.domain.newRowWoCellFocusCount >= 2) {
                     self.domain.focusWorkOrderCell = false;
                 }
             } else if (self.domain.focusSerialNumberCell) {
                 let cell = e.component.getCellElement(self.domain.currentSelectedSerailListingForGroupCreationIdx, 'serialNumber');
+                e.component.editCell(self.domain.currentSelectedSerailListingForGroupCreationIdx, 'serialNumber');
                 e.component.focus(cell);
                 self.domain.focusSerialNumberCell = false;
             }
@@ -14845,6 +14857,7 @@ class ShopFloorExecutionController extends ComponentController {
                         e.handled = true;
                         self.domain.focusWorkOrderCell = false;
                         focusGridCell(self.domain.sfeSerialListingForGroupCreationGridContainer, self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
+                        getGridInstance(self.domain.sfeSerialListingForGroupCreationGridContainer).editCell(self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
                     }
                     break;
                 case "Tab":
@@ -14855,6 +14868,7 @@ class ShopFloorExecutionController extends ComponentController {
                         e.handled = true;
                         self.domain.focusWorkOrderCell = false;
                         focusGridCell(self.domain.sfeSerialListingForGroupCreationGridContainer, self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
+                        getGridInstance(self.domain.sfeSerialListingForGroupCreationGridContainer).editCell(self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
                     }
                     break;
             }
