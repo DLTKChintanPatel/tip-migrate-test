@@ -1,4 +1,4 @@
-// LINT_TAG E8E6AA4DE83C418E4F8C78BF31368556897336A3F35F6518A0FCE1F6AC385209
+// LINT_TAG D5F9E23185D7C6D89C6769D36C3A566CD08FF11C32CF8EF9FE40F84D9CB4E50A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4914,13 +4914,15 @@ public class ReceivingInspectionService {
 
         RiResult exist = riResultDAO.getRiResult(req.getAddAfter());
         long order = 0;
+        String critCode = "";
         if(exist != null) {
             order = (exist.getCritCodeOrder() != null ? exist.getCritCodeOrder() : 0);
+            critCode = exist.getCritCode();
         }
         order++;
 
         RiResult riResult = new RiResult();
-        riResult.setCritCode("");
+        riResult.setCritCode(critCode);
         riResult.setCritSn(critSn);
         riResult.setCritRev(1L);
         riResult.setRisn(req.getRisn());
@@ -4938,7 +4940,7 @@ public class ReceivingInspectionService {
         riResult.setBlankCritDesc(req.getBlankCritDesc());
         riResult.setInstAttachmentGrp(req.getInstAttachmentGrp());
 
-        RiNumResult riNumResult = buildNumResult(req.getRisn(), req.getBusinessUnit(), null, "", riResult.getCritSn(), "X", "A", null);
+        RiNumResult riNumResult = buildNumResult(req.getRisn(), req.getBusinessUnit(), null, riResult.getCritCode(), riResult.getCritSn(), "X", "A", null);
 
         Transaction tx = null;
         try(Session session = sessionFactory.openSession()) {
