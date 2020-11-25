@@ -6203,7 +6203,6 @@ PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS=Please review any additional records such a
 PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD = Please Save or Cancel changes to host integration record
 PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING=Please save or cancel your changes before continuing.
 PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_LEAVING_THIS_TAB=Please save or cancel your changes before leaving this tab.
-PLEASE_SELECT_AM_TYPE=Please Select Am Type
 PLEASE_SELECT_AN_CH_TYPE=Please Select an CH Type
 PLEASE_SELECT_AN_DM_TYPE=Please Select a DM Type
 PLEASE_SELECT_AN_INVENTORY_STATUS = Please select an Inventory Status
@@ -10081,3 +10080,4 @@ ALL_DATA_IN_THE_GRID_WILL_BE_REMOVED_AND_THE_GROUP_CREATION_WILL_BE_CANCELLED_DO
 PLEASE_ENTER_A_VALID_WORK_ORDER_SERIAL_NUMBER_COMBINATION_BEFORE_CONTINUING = Please enter a valid Work Order and Serial Number combination before continuing
 PART_NUMBER_ALREADY_ASSOCIATED_WITH_CA = Part Number already associated with current CA record
 INSERTED_CRITERIA_INSTRUCTION=Inserted Criteria Instruction
+PLEASE_SELECT_AM_TYPE = Please Select AM Type
