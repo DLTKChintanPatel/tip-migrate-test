@@ -2763,13 +2763,6 @@ legend.scheduler-border {
   color: #307abb !important;
 }
 
-.dx-datagrid-rowsview td[role=gridcell].readonly, .dx-datagrid-rowsview .dx-row:hover td[role=gridcell].readonly {
-  background-color: $tipweb-bg-clr-gray !important;
-  border-bottom: 1px solid $tipweb-bg-clr-gray;
-  border-top: 1px solid $tipweb-bg-clr-gray;
-  color: black !important;
-}
-
 .dx-scrollable-wrapper{
   padding-bottom: 20px !important;
 }
@@ -2790,19 +2783,6 @@ legend.scheduler-border {
 .dx-scrollbar-vertical .dx-scrollable-scroll {
   height: 50px !important;
   width: 20px !important;
-}
-
-.dx-datagrid-rowsview {
-  .dx-selection, .dx-selection.dx-row:hover{
-    td[role=gridcell]
-    {
-      .readonly{
-        color: $tipweb-normal-clr;
-        background-color: $tipweb-normal-bg-clr;
-      }
-      color: $tipweb-normal-clr;
-    }
-  }
 } 
 
 .tip-blue-background{
@@ -4933,5 +4913,30 @@ a.title, a > span.title {
   .tip-required-traceability-blue-background, .tip-light-red-background, 
   .tip-gray-background {
     color: $tipweb-normal-clr !important;
+  }
+}
+
+.dx-datagrid-rowsview{
+  .dx-row, .dx-row:hover{
+    td[role=gridcell].readonly{
+      background-color: $tipweb-bg-clr-gray;
+      border-bottom: 1px solid $tipweb-bg-clr-gray;
+      border-top: 1px solid $tipweb-bg-clr-gray;
+      color: black;
+    }
+  }
+}
+
+.dx-datagrid-rowsview {
+  .dx-selection.dx-row, .dx-selection.dx-row:hover{
+    td[role=gridcell].readonly
+    {
+      color: $tipweb-normal-clr;
+      background-color: $tipweb-normal-bg-clr;
+    }
+    td[role=gridcell]
+    {
+      color: $tipweb-normal-clr;
+    }
   }
 }
