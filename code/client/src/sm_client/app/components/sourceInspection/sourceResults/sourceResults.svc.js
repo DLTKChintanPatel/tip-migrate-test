@@ -1,4 +1,4 @@
-// LINT_TAG 8D33111EC03B3908CF46EEC27F45A607DE521754A88F6C9099951DCF0E51532F
+// LINT_TAG 5FF73B8335BA52971D94D01D1CD10D05A15E43DBA64BE60C264411FE17535A2E
 'use strict';
 import $log from 'hlog';
 
@@ -333,7 +333,7 @@ class sourceResultsService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.measurePassQty;
                     if (options.data.measurePassQty > 0) {
-                        container.css('background-color', '#01FF33');
+                        container.addClass('tip-green-background');
                     }
                 }
             },
@@ -345,7 +345,7 @@ class sourceResultsService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.measureFailQty;
                     if (options.data.measureFailQty > 0) {
-                        container.css('background-color', 'red');
+                        container.addClass('tip-red-background');
                     }
                 }
             },

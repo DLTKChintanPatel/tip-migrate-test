@@ -1,4 +1,4 @@
-// LINT_TAG E556873F96DA844E8D653CFF0A296B33F31AE581D6B1662A27FFB13DCAA77B9F
+// LINT_TAG C3A22FE9DBB44A16AA8B00FE0618C9D3342463FCBDE5ED57663325E9C399F4E2
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -10,6 +10,7 @@ import { openPartNumberFindForm } from "../../../common/partNumberFindForm/partN
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 // import { openUidForm } from '../../../common/uidForm/uidForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
 
 class TetsInspectionCreateController extends TestInspectController {
     constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
@@ -2211,6 +2212,16 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.dataObject.itemMasterPartRev = partNumberRecord.partRevision;
             this.getWorkOrder();
+        }
+    }
+
+    openWorkCenterFindFormModal() {
+        openWorkCenterFindForm(this);
+    }
+
+    workCenterFindFormGridClickOK(selectedRow) {
+        if (selectedRow && selectedRow.workCenter) {
+            this.dataObject.workCenter = selectedRow.workCenter;
         }
     }
 

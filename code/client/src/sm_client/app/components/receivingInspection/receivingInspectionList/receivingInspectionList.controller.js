@@ -48,6 +48,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         });
         this.receivingInspectionGridConfig = this.getListGridConfig(this);
 
+        this.autoLoad = (this.domain.receivingInspectionListData.length > 0 || this.passedQuery ) ? false : true;
         this.addCol = {};
         this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
         this.queryArg = {
@@ -55,7 +56,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.handleQuery,
-            "autoLoad":     true,
+            "autoLoad":     this.autoLoad,
             "ctx":          this,
             "addCol":       this.addCol
         };

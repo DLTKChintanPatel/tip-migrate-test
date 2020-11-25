@@ -130,6 +130,7 @@
                             <div>
                                 <label>{{vm.vari[0].WORK_CENTER}}</label>
                                 <input type="text" class="form-control input-sm uppercase" onchange="this.value = this.value.toUpperCase()" ng-model="vm.dataObject.workCenter" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
+                                <span ng-click="!vm.inspectionViewOnly && vm.openWorkCenterFindFormModal()" style="pointer-events:auto; cursor:pointer; left:calc(100% - 46px); top:25px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                             <div>
                                 <label>{{vm.vari[0].SUB_STEP_ORDER}}</label>
@@ -853,4 +854,5 @@
 <tipworkorderoperationstepsfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderoperationstepsfindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tipworkcenterfind lang="vm.vari[0]" pagescope="vm"></tipworkcenterfind>
 
