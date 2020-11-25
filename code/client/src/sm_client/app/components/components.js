@@ -1,4 +1,4 @@
-// LINT_TAG D8166E5478696ABF2C9303F3F5D5D14A9276711DFF42FAB4BB177DEC4DEEF9C7
+// LINT_TAG 2825DADA12C2F1DE4ECBC9360B62328BD81B88FBB1E91EC160B4AE89F2A5ABF3
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -178,6 +178,8 @@ import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 // import './fracas/fracas';
 import './accessControl/acAdministration/acGeneral/motd/motd';
+import './ipInspect/ipReport/ipFai/ipFai';
+import './receivingInspection/riReports/riFai/riFai';
 
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
@@ -373,6 +375,8 @@ export default angular.module('app.components', [
     caNotificationTemplate.name,
     amNotificationTemplate.name,
     "app.motd",
+    "app.ipfai",
+    "app.rifai",
     testInspection.name,
     'app.advproductquality',
     apqNotificationTemplate.name,

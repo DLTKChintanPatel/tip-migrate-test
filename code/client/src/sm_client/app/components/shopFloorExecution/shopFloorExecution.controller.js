@@ -1,4 +1,4 @@
-// LINT_TAG 2148C52BF1FAA1AF18A869012D9B33BCC22636B690648E48C49AB0373A6309B1
+// LINT_TAG 965C8D160BA82DBDDD8C7BD1A09CD7310F8CB54E43619FE904379BCF980DFE23
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -214,7 +214,7 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element('#gmListing').trigger('click');
                 angular.element('#groupManagementListingTab').addClass('active');
             });
-            self.populateGroupListing(self.domain.selectedWoRows);
+            self.populateGroupListing(self.domain.selectedWoRows, false, true);
         });
         this.allowQEFind = true;
 
@@ -7479,6 +7479,16 @@ class ShopFloorExecutionController extends ComponentController {
                     self.filterChange(self);
                     self.tcGridLoaded = true;
                     this.sortTraceableGrid();
+                    let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                    dataGrid.repaint();
+
+                    if (this.oldSelectedLower) {
+                        let visibleLowerList = dataGrid.getVisibleRows().map(row => row.data);
+                        let index = visibleLowerList.findIndex(row => row.snLowerLevelPk == this.oldSelectedLower.snLowerLevelPk);
+                        if (index != -1) {
+                            dataGrid.selectRowsByIndexes(index);
+                        }
+                    }
                 }, 300);
                 return deferred.resolve([]);
             }
@@ -7499,9 +7509,15 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.selection = {
             "mode": 'multiple'
         };
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         gridConfig.height = 600;
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
             if (e.selectedRowsData.length > 0) {
                 let selectedRows = e.component.getSelectedRowsData();
                 let partNumber = selectedRows[0].llPartNumber;
@@ -10463,10 +10479,6 @@ class ShopFloorExecutionController extends ComponentController {
                 this.transactMaterialModalTransactionQuantity / serialNumbers.length;
 
         if (!this.objectIsEmpty(this.tempInventoryItemData)) {
-            if (this.isDateContainerOpenedEdit) {
-                this.tempInventoryItemData.containerOpened = 'T';
-            }
-
             let params = {
                 "inventory":                        { ...this.tempInventoryItemData },
                 "businessUnit":                     this.userData.businessUnit,
@@ -10878,6 +10890,7 @@ class ShopFloorExecutionController extends ComponentController {
                                         this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.shelfLifeWipExpirationDate.getDate() + this.tempshelfLifeDaysWip);
                                         this.tempInventoryItemData.dateContainerOpened = this.frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
                                         this.isDateContainerOpenedEdit = true;
+                                        this.tempInventoryItemData.containerOpened = 'T';
                                     }
                                 }
                             });
@@ -12611,7 +12624,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    populateGroupListing(selectedRows, afterCreateGroup) {
+    populateGroupListing(selectedRows, afterCreateGroup, filterOutCompleteGroups) {
         this.domain.sfeGroupListingGridConfig = this.getGroupListingGridConfig(this);
         this.domain.currentlySelectedGroupManagementRow = {};
 
@@ -12627,6 +12640,10 @@ class ShopFloorExecutionController extends ComponentController {
                     return record;
                 }
             });
+        }
+
+        if (filterOutCompleteGroups) {
+            this.domain.groupListingGridData = this.domain.groupListingGridData.filter(record => record.groupStatus != 'C');
         }
 
         if (afterCreateGroup) {
@@ -12650,7 +12667,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.height = 500;
+        gridConfig.height = 300;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
@@ -12702,7 +12719,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.height = 500;
+        gridConfig.height = 300;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
@@ -12719,12 +12736,14 @@ class ShopFloorExecutionController extends ComponentController {
             }
             if (self.domain.focusWoTabWoCell) {
                 e.component.focus(e.component.getCellElement(self.domain.groupManagementWoTabListingSelectedIdx, 'workOrder'));
+                e.component.editCell(self.domain.groupManagementWoTabListingSelectedIdx, 'workOrder');
                 self.domain.woTabWoCellFocusCount += 1;
                 if (self.domain.woTabWoCellFocusCount >= 2) {
                     self.domain.focusWoTabWoCell = false;
                 }
             } else if (self.domain.focusWoTabSerialCell) {
                 e.component.focus(e.component.getCellElement(self.domain.groupManagementWoTabListingSelectedIdx, 'serialNum'));
+                e.component.editCell(self.domain.groupManagementWoTabListingSelectedIdx, 'serialNum');
                 self.domain.focusWoTabSerialCell = false;
             }
         };
@@ -12785,6 +12804,7 @@ class ShopFloorExecutionController extends ComponentController {
                         self.domain.focusWoTabWoCell = false;
                         self.domain.focusWoTabSerialCell = true;
                         focusGridCell(self.domain.sfeGroupManagementWoGridContainer, self.domain.selectedGroupManagementWoTabListingRow, 'serialNum');
+                        getGridInstance(self.domain.sfeGroupManagementWoGridContainer).editCell(self.domain.selectedGroupManagementWoTabListingRow, 'serialNum');
                     }
                     break;
                 case "Tab":
@@ -12796,6 +12816,7 @@ class ShopFloorExecutionController extends ComponentController {
                         self.domain.focusWoTabWoCell = false;
                         self.domain.focusWoTabSerialCell = true;
                         focusGridCell(self.domain.sfeGroupManagementWoGridContainer, self.domain.selectedGroupManagementWoTabListingRow, 'serialNum');
+                        getGridInstance(self.domain.sfeGroupManagementWoGridContainer).editCell(self.domain.selectedGroupManagementWoTabListingRow, 'serialNum');
                     }
                     break;
             }
@@ -12898,6 +12919,8 @@ class ShopFloorExecutionController extends ComponentController {
 
                     if (!keepPrevSelection || this.objectIsEmpty(this.domain.selectedGroupManagementWoTabListingRow)) {
                         this.domain.groupManagementWoTabListingSelectedIdx = 0;
+                        this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[this.domain.groupManagementWoTabListingSelectedIdx];
+                    } else {
                         this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[this.domain.groupManagementWoTabListingSelectedIdx];
                     }
 
@@ -13698,7 +13721,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.domain.groupManagementCompletionStatusAndMsg.forEach(obj => {
                                 if (obj.status == "failed") {
                                     let msg = this.getVariMessage("COMPLETE_GROUP_FAILURE_MESSAGE");
-                                    let rec = this.domain.groupManagementWoGridData.find(record => record.minStepSn == obj.stepSn);
+                                    let rec = this.domain.groupManagementWoGridData.find(record => record.sfeWorkOrderGroupsPk == obj.sfeWorkOrderGroupsPk);
                                     msg = msg.replace("%1%", rec.workOrder);
                                     msg = msg.replace("%2%", rec.stepOrder);
                                     msg = msg.replace("%3%", rec.stepOrderSub);
@@ -14638,9 +14661,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.selectedInventoryItemNumber = keyValuePair['INV'];
                 }
             }
-        }
 
-        this.prepareTempInventoryItemDataOnBlur();
+            this.prepareTempInventoryItemDataOnBlur();
+        }
     }
 
     formateBeforeSaving(params) {
@@ -14777,12 +14800,14 @@ class ShopFloorExecutionController extends ComponentController {
             if (self.domain.focusWorkOrderCell) {
                 let cell = e.component.getCellElement(self.domain.currentSelectedSerailListingForGroupCreationIdx, 'workOrder');
                 e.component.focus(cell);
+                e.component.editCell(self.domain.currentSelectedSerailListingForGroupCreationIdx, 'workOrder');
                 self.domain.newRowWoCellFocusCount += 1;
                 if (self.domain.newRowWoCellFocusCount >= 2) {
                     self.domain.focusWorkOrderCell = false;
                 }
             } else if (self.domain.focusSerialNumberCell) {
                 let cell = e.component.getCellElement(self.domain.currentSelectedSerailListingForGroupCreationIdx, 'serialNumber');
+                e.component.editCell(self.domain.currentSelectedSerailListingForGroupCreationIdx, 'serialNumber');
                 e.component.focus(cell);
                 self.domain.focusSerialNumberCell = false;
             }
@@ -14845,6 +14870,7 @@ class ShopFloorExecutionController extends ComponentController {
                         e.handled = true;
                         self.domain.focusWorkOrderCell = false;
                         focusGridCell(self.domain.sfeSerialListingForGroupCreationGridContainer, self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
+                        getGridInstance(self.domain.sfeSerialListingForGroupCreationGridContainer).editCell(self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
                     }
                     break;
                 case "Tab":
@@ -14855,6 +14881,7 @@ class ShopFloorExecutionController extends ComponentController {
                         e.handled = true;
                         self.domain.focusWorkOrderCell = false;
                         focusGridCell(self.domain.sfeSerialListingForGroupCreationGridContainer, self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
+                        getGridInstance(self.domain.sfeSerialListingForGroupCreationGridContainer).editCell(self.domain.currentSelectedSerialListingForGroupCreationRow, 'serialNumber');
                     }
                     break;
             }

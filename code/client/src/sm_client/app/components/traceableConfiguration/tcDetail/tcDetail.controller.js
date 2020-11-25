@@ -1,4 +1,4 @@
-// LINT_TAG 13269D307B9D7D3ECE750B466FCB38A30B711F5FCAD4C1D75B7B77426BF07D4C
+// LINT_TAG 9B1560CB3FA543F89C844CBF59A5DFE72BD85F3CBA17FF4BCEC228A6308BE46C
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4647,6 +4647,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.shelfLifeUpdateModalData.manufactureDate = this.frmtDateToDate(data.manufactureDate);
                 this.shelfLifeUpdateModalData.shelfLifeExpirationDate = this.frmtDateToDate(data.shelfLifeExpirationDate);
                 this.shelfLifeUpdateModalData.remainingRoomMinutes = data.remainingRoomMinutes;
+                this.shelfLifeUpdateModalData.toolNum = data.toolNum;
             }
         });
     }
