@@ -1800,9 +1800,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     hideAcceptForMachine(element) {
-        return !element.isInPollingMode;
-        return !element.isInPollingMode;
-        return !element.isInPollingMode;
+        return !element.isInPollingMode;    
     }
 
     disableMachineDataPromptOk(deviceId) {
@@ -1856,6 +1854,21 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 }
             }
         });
+    }
+
+    initiateMachineFunction(element) {
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let params = this.getMachineDataParams(element);
+            if (params.machineDataRetrievalMethod == 'S') {
+                this.machineFunction(element, url, params, element.selectedRowIndex);
+            } else if (params.machineDataRetrievalMethod == 'P') {
+                element.isInPollingMode = true;
+                this.machineFunction(element, url, params, element.selectedRowIndex);
+            }
+        } else {
+            return;
+        }
     }
 
     disableForwardCustom(customCalcElement) {
