@@ -1,4 +1,4 @@
-// LINT_TAG 2395D9C73CB04392C4EFEDA8EA3BC598648E53868596F87B83D935142FF9A5E2
+// LINT_TAG 707B9F27180D23FC048B0D669A5DF10F0848F98D81E65D572B21F0050D166EEC
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -179,7 +179,7 @@ class AllocationStatusListController extends AllocationStatusController {
                         modifiedData = data.allocationStatusList.map(row => {
                             //row.dateModifiedValue = this.dateToFrmtDateDetailed(row.dateModified);
                             row.preventMaterialUsage = (row.preventMaterialUsage == 'T') ? true : false;
-                            row.defaultForNewAlloc = (row.defaultForNewAlloc == 'T') ? true : false;
+                            row.defaultForNewAlloc = (row.defaultForNewAllocation == 'T') ? true : false;
                             row.revisedAt = this.dateToFrmtDateDetailed(row.authoredAt);
                             row.revisedBy = row.author;
                             return row;
