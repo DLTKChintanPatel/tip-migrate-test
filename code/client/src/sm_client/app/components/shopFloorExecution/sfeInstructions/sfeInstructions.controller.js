@@ -282,7 +282,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings();
                 }
-                if (element.elementType === 'spcDataEntry') {
+                if (element.elementType === 'spcDataEntry' || element.elementType === 'number') {
                     this.customElementInstData[element.bindValue] = true;
                     element.startSessionEventName = 'startSessionEvent';
                     element.viewPastResultsEventName = 'viewPastResultsEvent';
@@ -1724,9 +1724,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     hideMachineModal() {
-        this.currentMachineElement.isInPollingMode = false;
+        //this.currentMachineElement.isInPollingMode = false;
         angular.element("#sfeMachineModal").modal("hide");
-    }
+    } 
+   
 
     isMachineDisabled(element) {
         if (element.elementType === 'input' || element.elementType === 'number') {
@@ -1790,7 +1791,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         element.isInPollingMode = false;
         if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
             this.customeElementDataUpdated();
-            if (element.elementType === 'spcDataEntry') {
+            if (element.elementType === 'spcDataEntry' || element.elementType === 'number') {
                 this.setEditInfoInSpcDataGrid(element, element.selectedRowIndex);
                 getGridInstance(element.spcDataEntryListContainer).saveEditData();
             }
@@ -2291,6 +2292,13 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.customElementInstData = {};
         this.updateInstView(this.domain.customElementsInstDataFromDb, null, this.domain.currentSelectedBatch);
     }
+    doFocus() {
+        if (this.focusId) { //set focus for validation.
+            $('#' + this.focusId).focus();
+            this.focusId = "";
+        }
+    }
+
 }
 
 export default SfeInstructionsController;
