@@ -10985,6 +10985,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     machine(element) {
         this.setMachineData(element);
+        this.deviceId = element.machineDataDeviceId || "";
+        this.testName = element.machineDataTestName || "";
+        // this.machineVariableActual
         angular.element("#sfeMachineModal").modal('show');
         this.focusId = 'deviceId';
         this.doFocus();
@@ -11032,7 +11035,7 @@ class ShopFloorExecutionController extends ComponentController {
         element.isInPollingMode = false;
         if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
             this.customeElementDataUpdated();
-            if (element.elementType === 'spcDataEntry') {
+            if (element.elementType === 'spcDataEntry' || element.elementType === 'number') {
                 this.setEditInfoInSpcDataGrid(element, element.selectedRowIndex);
                 getGridInstance(element.spcDataEntryListContainer).saveEditData();
             }
@@ -13996,7 +13999,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings();
                 }
-                if (element.elementType === 'spcDataEntry') {
+                if (element.elementType === 'spcDataEntry' || element.elementType === 'number') {
                     this.customElementData[element.bindValue] = true;
                     element.startSessionEventName = 'startSessionEvent';
                     element.viewPastResultsEventName = 'viewPastResultsEvent';

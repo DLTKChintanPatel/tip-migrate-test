@@ -219,7 +219,7 @@
 		<div class="row" style="margin-top: 10px; margin-bottom: 10px;" ng-if="vm.element.isMachineCapable">
 			<div class="col-sm-6">
 				<div class="equal-margin">
-					<button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.element.isMachineCapable || vm.element.isInPollingMode"  ng-click="vm.element.machineEvent(vm.element)"> {{ vm.lang.MACHINE }}</button>
+					<button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.element.isMachineCapable || vm.element.isInPollingMode" ng-disabled="vm.element.disableMachineEvent(vm.element)"  ng-click="vm.element.machineEvent(vm.element)"> {{ vm.lang.MACHINE }}</button>
 					<button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.element.isMachineCapable || !vm.element.isInPollingMode" ng-click="vm.element.acceptPolingValueEvent(vm.element)"> {{ vm.lang.ACCEPT }}</button>
 				</div>
 			</div>
@@ -1207,7 +1207,7 @@
 	<span style="margin-bottom: 10px; display: block;" ng-if="vm.element.isMachineCapable">
 		<span>
 			<span>
-				<button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.element.isMachineCapable || vm.element.isInPollingMode"  ng-click="vm.element.machineEvent(vm.element)"> {{ vm.lang.MACHINE }}</button>
+				<button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.element.isMachineCapable || vm.element.isInPollingMode" ng-disabled="vm.element.disableMachineEvent(vm.element)" ng-click="vm.element.machineEvent(vm.element)"> {{ vm.lang.MACHINE }}</button>
 				<button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.element.isMachineCapable || !vm.element.isInPollingMode" ng-click="vm.element.acceptPolingValueEvent(vm.element)"> {{ vm.lang.ACCEPT }}</button>
 				                                              
 			</span>
