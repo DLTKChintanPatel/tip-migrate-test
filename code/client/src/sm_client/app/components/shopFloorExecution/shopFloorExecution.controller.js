@@ -1,4 +1,4 @@
-// LINT_TAG 965C8D160BA82DBDDD8C7BD1A09CD7310F8CB54E43619FE904379BCF980DFE23
+// LINT_TAG 77F112D2632037473C3C50A3DE69FE248414E5ABD0F5A222BB8C2380E4F3B521
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13279,7 +13279,7 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             let groupManagementWoGridRow = this.domain.groupManagementWoGridData[index];
             index += 1;
-            if (index == this.domain.customElementDtoList.length) {
+            if (index == this.domain.groupManagementWoGridData.length) {
                 this.startOrStopGroupOperationWithoutCustomElem(groupManagementWoGridRow, param, groupsToUpdate).then(() => {
                     deferred.resolve();
                 });
@@ -14827,6 +14827,7 @@ class ShopFloorExecutionController extends ComponentController {
                     "gridData":    self.domain.sfeSerialListingForGroupCreationGridData
                 };
                 if (e.dataField === "workOrder") {
+                    e.editorElement.addClass("uppercase");
                     e.editorOptions.onValueChanged =  (args) => {
                         this.domain.lastEditedSerializedGridCell = 'workOrder';
                         let message = self.validateSerializedGroupCreationGridFieldsEntry('workOrder', e.row.data, args.value, gridInfoObj.selectedRow);
@@ -14851,6 +14852,7 @@ class ShopFloorExecutionController extends ComponentController {
                     };
                 }
                 if (e.dataField == 'serialNumber') {
+                    e.editorElement.addClass("uppercase");
                     e.editorOptions.onValueChanged = (args) => {
                         this.domain.lastEditedSerializedGridCell = 'serialNumber';
                         self.takeActionOnSerialNumberValueGrpCreationGrid(e.row.data, args.value, gridInfoObj);
