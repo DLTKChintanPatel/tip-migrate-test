@@ -1193,12 +1193,12 @@
         </div>
     </div>
 </div>
-    
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
-<tipserialassignfindform lang="vm.vari[0]" pagescope="vm"></tipserialassignfindform>
-<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
-<tipuidform lang="vm.vari[0]" parentscope="vm"></tipuidform>
-<tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>
-<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+
+<tippartnumberfindform ng-if="vm.findFormLoaded.partNumber" lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipoperationfindform ng-if="vm.findFormLoaded.operation" lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tipserialassignfindform ng-if="vm.findFormLoaded.serialAssign" lang="vm.vari[0]" pagescope="vm"></tipserialassignfindform>
+<tipreceiverfindform ng-if="vm.findFormLoaded.receiver" lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
+<tipworkorderfindform ng-if="vm.findFormLoaded.workOrder" lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tipuidform ng-if="vm.findFormLoaded.uid" lang="vm.vari[0]" parentscope="vm"></tipuidform>
+<tipinventoryitemnumberfindform ng-if="vm.findFormLoaded.invNumber" lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>
+<tipassetnumberfindform ng-if="vm.findFormLoaded.assetNumber" lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>

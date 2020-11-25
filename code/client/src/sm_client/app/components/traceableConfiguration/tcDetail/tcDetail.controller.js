@@ -3380,7 +3380,10 @@ class TcDetailController extends TraceableConfigurationController {
         this.llPartNumberFindFormOpened = false;
         if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T') {
             //this.setLowerLevel = false;
-            openPartNumberFindForm(this, true);
+            this.findFormLoaded.partNumber = true;
+            setTimeout(() => {
+                openPartNumberFindForm(this, true);
+            }, 0);
         } else {
             this.warningMessage = this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED;
             angular.element("#warningMessageTcDetail").modal("show");
@@ -3388,7 +3391,10 @@ class TcDetailController extends TraceableConfigurationController {
     }
     openPartNumberFindFormModalForGrid() {
         this.llPartNumberFindFormOpened = true;
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRows) {
@@ -3449,7 +3455,10 @@ class TcDetailController extends TraceableConfigurationController {
         let params = {
             "appliesTo": [ "APPLIES_TO_TC" ]
         };
-        openOperationFindForm(this, params, false);
+        this.findFormLoaded.operation = true;
+        setTimeout(() => {
+            openOperationFindForm(this, params, false);
+        }, 0);
     }
 
     selectOperationFind(selectedRows) {
@@ -3500,7 +3509,10 @@ class TcDetailController extends TraceableConfigurationController {
 
     openSerialAssignFindFormModal() {
         angular.element("#serialAssignQuery").modal("show");
-        openSerialAssignFindForm(this, this.newTcRecord.ulPartNumber, this.newTcRecord.workOrder);
+        this.findFormLoaded.serialAssign = true;
+        setTimeout(() => {
+            openSerialAssignFindForm(this, this.newTcRecord.ulPartNumber, this.newTcRecord.workOrder);
+        }, 0);
     }
 
     serialAssignFindFormGridClickOK(selectedRow) {
@@ -3544,13 +3556,19 @@ class TcDetailController extends TraceableConfigurationController {
     openReceiverFindFormModal(forModifyKeyData = false) {
         this.forModifyKeyData = forModifyKeyData;
         angular.element("#receiverQuery").modal("show");
-        openReceiverFindForm(this, this.newTcRecord.ulPartNumber);
+        this.findFormLoaded.receiver = true;
+        setTimeout(() => {
+            openReceiverFindForm(this, this.newTcRecord.ulPartNumber);
+        }, 0);
     }
 
     openReceiverFindModlaFromGrid() {
         this.receiverFindFromLowerLevelGrid = true;
         angular.element("#receiverQuery").modal("show");
-        openReceiverFindForm(this, this.currentLowerRecord.llPartNumber);
+        this.findFormLoaded.receiver = true;
+        setTimeout(() => {
+            openReceiverFindForm(this, this.currentLowerRecord.llPartNumber);
+        }, 0);
     }
 
     receiverFindFormGridClickOK(selectedRow) {
@@ -3581,14 +3599,20 @@ class TcDetailController extends TraceableConfigurationController {
 
     openWorkOrderFindFormModal(forModifyKeyData = false) {
         this.forModifyKeyData = false;
-        angular.element("#WorkOrderFind").modal("show");
-        openWorkOrderFindForm(this, null, null);
+        this.findFormLoaded.workOrder = true;
+        setTimeout(() => {
+            angular.element("#WorkOrderFind").modal("show");
+            openWorkOrderFindForm(this, null, null);
+        }, 0);
     }
 
     openWorkOrderFindMoadlFromGrid() {
         this.woFindFromLowerLevelGrid = true;
-        angular.element("#WorkOrderFind").modal("show");
-        openWorkOrderFindForm(this, null, null);
+        this.findFormLoaded.workOrder = true;
+        setTimeout(() => {
+            angular.element("#WorkOrderFind").modal("show");
+            openWorkOrderFindForm(this, null, null);
+        }, 0);
     }
 
     selectWorkOrderFind(selectedRow) {
@@ -4485,7 +4509,10 @@ class TcDetailController extends TraceableConfigurationController {
             row.partNumber = row.ulPartNumber;
             row.dateUidConfirmed = row.dateConfirmed;
             row.whoUidConfirmed = row.whoConfirmed;
-            openUidForm(this, [ row ], true);
+            this.findFormLoaded.uid = true;
+            setTimeout(() => {
+                openUidForm(this, [ row ], true);
+            }, 0);
         } else {
             let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
             let rows = dataGrid.getSelectedRowsData();
@@ -4497,7 +4524,10 @@ class TcDetailController extends TraceableConfigurationController {
                     row.dateUidConfirmed = row.dateConfirmed;
                     row.whoUidConfirmed = row.whoConfirmed;
                 }
-                openUidForm(this, rows, true);
+                this.findFormLoaded.uid = true;
+                setTimeout(() => {
+                    openUidForm(this, rows, true);
+                }, 0);
             }
         }
     }
@@ -4600,7 +4630,10 @@ class TcDetailController extends TraceableConfigurationController {
 
     openInventoryItemNumberFindForm(forModifyKeyData = false) {
         this.forModifyKeyData = forModifyKeyData;
-        openInventoryItemNumberFindForm(this);
+        this.findFormLoaded.invNumber = true;
+        setTimeout(() => {
+            openInventoryItemNumberFindForm(this);
+        }, 0);
     }
 
     selectInventoryItemNumberFind(data) {
@@ -4746,12 +4779,15 @@ class TcDetailController extends TraceableConfigurationController {
             "stockRoom": this.imSetup.stockRoom,
             "readOnly":  false
         };
-        openAssetNumberFindForm(this, false, gtData);
-        angular.element('#assetNumberQuery').modal('show');
-        angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
+        this.findFormLoaded.assetNumber = true;
+        setTimeout(() => {
+            openAssetNumberFindForm(this, false, gtData);
+            angular.element('#assetNumberQuery').modal('show');
             angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
+                angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
+                });
             });
-        });
+        }, 0);
     }
 
     assetNumberFindFormGridClickOK(selectedRows) {
