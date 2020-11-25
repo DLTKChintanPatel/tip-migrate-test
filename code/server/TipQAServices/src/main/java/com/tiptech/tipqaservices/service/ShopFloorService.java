@@ -1,4 +1,4 @@
-// LINT_TAG C2AC7FB1380AA4B626127EC36F089C9DADF61D311E42109C4F5814F94CD59541
+// LINT_TAG 117032A638516AD179670974802BCB25693518DE0507A34AC5F0A41698BD24A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2842,6 +2842,8 @@ public class ShopFloorService {
                 workOrderGroupRecord.setGroupStatus("C");
                 workOrderGroupRecord.setWhoModified(userInfo.getLoginId());
                 workOrderGroupRecord.setDateModified(now);
+                workOrderGroupRecord.setStopDateTime(now);
+                workOrderGroupRecord.setStopLoginId(userInfo.getLoginId());
                 List<SfeWorkOrderGroups> groupsToUpdate = new ArrayList<>();
                 groupsToUpdate.add(workOrderGroupRecord);
                 shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupsToUpdate, false);
@@ -2936,6 +2938,8 @@ public class ShopFloorService {
                     workOrderGroupRecord.setGroupStatus("C");
                     workOrderGroupRecord.setWhoModified(userInfo.getLoginId());
                     workOrderGroupRecord.setDateModified(now);
+                    workOrderGroupRecord.setStopLoginId(userInfo.getLoginId());
+                    workOrderGroupRecord.setStopDateTime(now);
                     List<SfeWorkOrderGroups> groupsToUpdate = new ArrayList<>();
                     groupsToUpdate.add(workOrderGroupRecord);
                     shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupsToUpdate, false);

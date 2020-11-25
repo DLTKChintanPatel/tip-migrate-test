@@ -1,4 +1,4 @@
-// LINT_TAG E15F14C74163E4CF464839CECE95A6F51B3769B821922A5A9EFADE6F0AA9DAE4
+// LINT_TAG 719146C5CF41C885DAEA3708C76387F2AAABD9FCF50335144C7DFF98134B117F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -85,10 +85,14 @@ public class LoginController {
    }
     
     private void setSessionTimeout(UserLoginResponseDTO userLogin, HttpServletRequest request) {
-        if (!isNull(userLogin.getSetupObj()) && userLogin.getSetupObj().getInactiveUserTime() > 0) {
+        if (!isNull(userLogin.getSetupObj())) {
+            short defaultInactiveUserTime = 120;
+            if (!isNull(userLogin.getSetupObj().getInactiveUserTime()) && userLogin.getSetupObj().getInactiveUserTime() > 0) {
+                defaultInactiveUserTime =  userLogin.getSetupObj().getInactiveUserTime();
+            }
             HttpSession session = request.getSession(false);
             if (session != null) {
-                session.setMaxInactiveInterval(userLogin.getSetupObj().getInactiveUserTime() * 60);
+                session.setMaxInactiveInterval(defaultInactiveUserTime * 60);
             }
         }
     }

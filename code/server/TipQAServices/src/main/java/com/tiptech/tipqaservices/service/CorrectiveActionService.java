@@ -1,4 +1,4 @@
-// LINT_TAG C6988CC08D53A989B182FCF3FAA8410E26A40C47505364D80ECB1AE403E47E99
+// LINT_TAG 85CB6DA24F099DB86F1B4876BC1AA17A7E4C4D815084EEE978A31300E393BFD7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4166,7 +4166,10 @@ public class CorrectiveActionService extends BaseDAO {
                 }).collect(Collectors.toList());
 
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        List<GItemMaster> gItemMasterList = itemDAO.getItemMasterList(partNumberList, businessUnitList);
+        List<GItemMaster> gItemMasterList = new ArrayList<>();
+        if (partNumberList.size() > 0) {
+            gItemMasterList = itemDAO.getItemMasterList(partNumberList, businessUnitList);
+        }
 
         for (CaAssociatedParts item : caAssociatedPartsList) {
             GItemMaster gItemMaster = gItemMasterList.stream()

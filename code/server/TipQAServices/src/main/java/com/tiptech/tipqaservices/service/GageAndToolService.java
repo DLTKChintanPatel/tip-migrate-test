@@ -1,4 +1,4 @@
-// LINT_TAG 59A082D552880476A8A22A9E4738A2C8BEC132B90E2A9B2B4EFD6C1907131CCB
+// LINT_TAG 2349F78817D2416ADB03977824502DD66447977C1039F54EDFF24F66B23CF46D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3760,15 +3760,23 @@ public class GageAndToolService {
                     }
                 }
                 } else if(("X").equals(crit.getCritType())) {
+                    List<GtNumResult> gtNumResultList = gtProcessDAO.getGtNumResultListByGtsn(gtCalRecord.getBusinessUnit(), gtCalRecord.getGtsn());
+                    long critSn = 0;
+                    for (GtNumResult gtNumResult : gtNumResultList) {
+                        if (gtNumResult.getCritSn() <= critSn) {
+                            critSn = gtNumResult.getCritSn() - 1;
+                        }
+                    }
+
                     List<GtCriteriaDTO> newCritList = new ArrayList<>();
-                    GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO(0L, crit.getCritCode(), 1L, 0L, 0L, null, 0L, crit.getBusinessUnit(), "X");
+                    GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO(critSn, crit.getCritCode(), 1L, 0L, 0L, null, 0L, crit.getBusinessUnit(), "X");
                     gtCriteriaDTO.setPreloadQtyType("1");
                     gtCriteriaDTO.setMeasurementType(crit.getMeasurementType());
                     gtCriteriaDTO.setCritDesc(crit.getCritDesc());
                     newCritList.add(gtCriteriaDTO);
                     saveResponseDTO = createGtToolCriteria(gtCalRecord, newCritList);
                 }
-                GtCalResult newResult = gtProcessDAO.getGtCalResult(saveResponseDTO.get(0).getBusinessUnit(), saveResponseDTO.get(0).getGtsn(), saveResponseDTO.get(0).getCritCode(), saveResponseDTO.get(0).getCritType());
+                GtCalResult newResult = gtProcessDAO.getGtCalResult(saveResponseDTO.get(0).getBusinessUnit(), saveResponseDTO.get(0).getGtsn(), saveResponseDTO.get(0).getCritCode(), saveResponseDTO.get(0).getCritType(), saveResponseDTO.get(0).getCritSn());
                 if(newResult != null) {
                     copyProperties( newResult, updateCalRecord );
                 }
@@ -4918,12 +4926,12 @@ public class GageAndToolService {
         }
         
         if ( dto.isDeleteCriteria() ) {
-            GtCalResult gtCalResult = gtProcessDAO.getGtCalResult( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType() );
+            GtCalResult gtCalResult = gtProcessDAO.getGtCalResult( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType(), dto.getCritSn() );
             if(gtCalResult != null) {
                 gtProcessDAO.deleteObject(gtCalResult);
             }
 
-            List<GtNumResult> gtNumResultList = gtProcessDAO.getGtNumResultList( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType() );
+            List<GtNumResult> gtNumResultList = gtProcessDAO.getGtNumResultList( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType(), dto.getCritSn() );
             for ( GtNumResult gtr : gtNumResultList ) {
                 gtProcessDAO.deleteObject(gtr);
             }

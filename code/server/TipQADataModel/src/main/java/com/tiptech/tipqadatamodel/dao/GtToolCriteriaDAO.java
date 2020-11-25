@@ -1,4 +1,4 @@
-// LINT_TAG 395E7938A7FECAF99A59ACEA1D25A62038331895A89356A2E11B075F4B70B45
+// LINT_TAG 44130C1AF779D7CA6E619E8A47A0C53F3793250D7F3B97609FE470F975315CD1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -17,6 +15,9 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -63,7 +64,7 @@ public class GtToolCriteriaDAO extends BaseDAO{
         sql.append(" num.WHO_MODIFIED, num.DATE_MODIFIED, num.ACTION_CODE, num.FINDING_CODE, num.GT_NUM_RESULT_PK, num.DISPLAY_NUMBER \n");
         sql.append(" FROM GT_CAL_RESULT cal \n");
         sql.append(" LEFT JOIN GT_NUM_RESULT num ON cal.CRIT_CODE = num.CRIT_CODE AND cal.BUSINESS_UNIT = num.BUSINESS_UNIT \n");
-        sql.append("      AND cal.GTSN = num.GTSN and cal.CRIT_TYPE = num.CRIT_TYPE AND num.R_STATUS = 'A' \n");
+        sql.append("      AND cal.GTSN = num.GTSN and cal.CRIT_TYPE = num.CRIT_TYPE and cal.CRIT_SN = num.CRIT_SN AND num.R_STATUS = 'A' \n");
         sql.append(" WHERE cal.GTSN = :gtsn \n");
         sql.append(" AND cal.BUSINESS_UNIT IN (:businessUnits) \n");
         sql.append(" ORDER BY cal.CRIT_CODE_ORDER ASC ");

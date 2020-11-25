@@ -4049,7 +4049,6 @@ LOCATION_COMMENTS=Comentarios de ubicación
 ROUTING_REVISED_BY=Enrutamiento revisado por
 STOCK_ROOM=Sala de stock
 ARCHIVE_MAINTENANCE=Mantenimiento de archivos
-INSERT_CRITERIA_INSTRUCTION=Insertar instrucción de criterios
 ADD_ELEMENT=Agregar elemento
 IGNORE_CHANGES_AND_RELOAD=Ignora mis cambios actuales y vuelve a cargar
 REASON_CODE=Código de razón

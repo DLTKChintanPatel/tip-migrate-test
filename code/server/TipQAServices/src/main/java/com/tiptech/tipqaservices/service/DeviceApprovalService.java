@@ -1,4 +1,4 @@
-// LINT_TAG DD228AA404DE62BF8B87AD98CCEB700D0568B34EC41C3FC781BBFA63269693BF
+// LINT_TAG 95D4681F3EA3B7921CEB90ADB11954A6AA0002BC44B9BC17727FC624F134F221
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
@@ -413,6 +413,9 @@ public class DeviceApprovalService {
         for(SnLowerLevel newSnLowerLevel : snLowerLevelList) {
             indentLevel = indentLevel + 1;
 
+            if("Bulk".equals(newSnLowerLevel.getLlSupplyType())){
+                continue;
+            }
             // get from root request
             newRequest.setCheckException(aRequest.getCheckException());
             newRequest.setBusinessUnit(aRequest.getBusinessUnit());
@@ -467,7 +470,7 @@ public class DeviceApprovalService {
                     if(isNull(snLowerLevel.getQaConfirmed())) {
                         throw new IllegalArgumentException(snLowerLevel.toString());
                     }
-                    if(!snLowerLevel.getQaConfirmed().equalsIgnoreCase("T")) {
+                    if(!snLowerLevel.getQaConfirmed().equalsIgnoreCase("T") && !"Bulk".equals(snLowerLevel.getLlSupplyType())) {
                         resultList.add(getExcept(indentLevel, "UNCONFIRMED LOWER LEVEL: There are lower level records in the Traceable Configuration that have not been Confirmed"));
                         break search;
                     }
@@ -689,6 +692,7 @@ public class DeviceApprovalService {
                     break;
                 case "R":
                 case "N":
+                case "D":
                 case "S":
                     status = "Reject";
                     break;
