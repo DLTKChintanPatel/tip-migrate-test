@@ -1,3 +1,4 @@
+// LINT_TAG D208875689D08440F2086FD1397F7C90C1FB276A2862B87C42CE5F9A6928DAA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +10,12 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.LowerLevelAuditTrailDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelAuditTrailDTO;
-import org.hibernate.*;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,7 +56,7 @@ public class SnUpperLevelDAO extends BaseDAO {
 
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("ulsn", ulsn);
@@ -88,7 +93,7 @@ public class SnUpperLevelDAO extends BaseDAO {
 
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("ulSerialNumber", ulSerialNumber);
         query.setParameter("businessUnit", businessUnit);
@@ -129,38 +134,17 @@ public class SnUpperLevelDAO extends BaseDAO {
         return success;
     }
     
-     public List<SnUpperLevel> getSnUpperLevelByTraceability(String workOrder, String receiverNumber, String lotCode, String heatCode, String dateCode, String traceCode, String businessUnit, String partNumber, String serialNumber) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        if(!isNullorEmpty(receiverNumber)){
-            cr.add(Restrictions.eq("ulReceiverNumber", receiverNumber));
-        }
-        if(!isNullorEmpty(lotCode)){
-            cr.add(Restrictions.eq("ulLotCode", lotCode));
-        }
-        if(!isNullorEmpty(heatCode)){
-            cr.add(Restrictions.eq("ulHeatCode", heatCode));
-        }
-        if(!isNullorEmpty(dateCode)){
-            cr.add(Restrictions.eq("ulDateCode", dateCode));
-        }
-        if(!isNullorEmpty(traceCode)){
-            cr.add(Restrictions.eq("ulTraceCode", traceCode));
-        }
-        if(!isNullorEmpty(serialNumber)){
-            cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
-        }
-        if(!isNullorEmpty(partNumber)){
-            cr.add(Restrictions.eq("ulPartNumber", partNumber));
-        }
-        List<SnUpperLevel> snUpperLevelList = cr.list();
-        return snUpperLevelList;
+    public List<SnUpperLevel> getSnUpperLevelByTraceability(String workOrder, String receiverNumber, String lotCode, String heatCode, String dateCode, String traceCode, String businessUnit, String partNumber, String serialNumber) {
+        return getSnUpperLevelByTraceability(workOrder, receiverNumber, lotCode, heatCode, dateCode, traceCode, businessUnit, partNumber, serialNumber, null);
+    }
+
+    public List<SnUpperLevel> getSnUpperLevelByTraceability(String workOrder, String receiverNumber, String lotCode, String heatCode, String dateCode,
+                                                            String traceCode, String businessUnit, String partNumber, String serialNumber, String rStatus) {
+        return getSnUpperLevelByTraceability(workOrder, receiverNumber, lotCode, heatCode, dateCode, traceCode, businessUnit, partNumber, serialNumber, rStatus);
     }
      
     public List<SnUpperLevel> getSnUpperLevelByTraceability(String workOrder, String receiverNumber, String lotCode, String heatCode, String dateCode, 
-            String traceCode, String businessUnit, String partNumber, String serialNumber, String rStatus) {
+            String traceCode, String businessUnit, String partNumber, String serialNumber, String rStatus, String partRevision ) {
         
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -168,7 +152,12 @@ public class SnUpperLevelDAO extends BaseDAO {
         Root<SnUpperLevel> root = criteria.from(SnUpperLevel.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        predicates.add(builder.equal(root.get("workOrder"),  workOrder));
+        if (!isNullorEmpty(workOrder)) {
+            predicates.add(builder.equal(root.get("ulPartRev"), partRevision));
+        }
+        if (!isNullorEmpty(workOrder)) {
+            predicates.add(builder.equal(root.get("workOrder"), workOrder));
+        }
         if (!isNullorEmpty(receiverNumber)) {
             predicates.add(builder.equal(root.get("ulReceiverNumber"), receiverNumber));
         }

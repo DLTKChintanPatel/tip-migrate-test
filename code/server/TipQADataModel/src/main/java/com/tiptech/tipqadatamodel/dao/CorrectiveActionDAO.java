@@ -1,4 +1,4 @@
-// LINT_TAG 67EEEE8D082C8326C2E2567CF196C8AC501A5F8E6ECE0EB92904AC089C2FF8D4
+// LINT_TAG B5A50BE3BD609BF29E1588D0068E19420EDA52490923614DF5434B9220DF8EF8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.Ca6MPopupCodesRel;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
+import com.tiptech.tipqadatamodel.domain.CaAssociatedParts;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
@@ -30,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.CalineDHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BetterQueryOptionsDTO;
@@ -769,6 +771,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             }
             
             for ( String crit : qOptions.getCriteria() ) {
+                if (crit.contains("CORRECT.CA_PN")) {
+                    crit = crit + "OR" + crit.replace("CORRECT.CA_PN","CA_ASSOCIATED_PARTS.PART_NUMBER");
+                }
                 sql.append(crit);
                 if (!crit.isEmpty()) {
                     sql.append("\n");
@@ -4219,5 +4224,37 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         return sql.toString();
                 
+    }
+
+    public List<CaAssociatedParts> getCaAssociatedPartNumbersList(long casn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(CaAssociatedParts.class, conditions);
+    }
+
+    public CaAssociatedParts getCaAssociatedParts(long casn, String partNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(CaAssociatedParts.class, conditions);
+    }
+
+    public List<GItemMaster> getCaAssociatedPartsForReport(long casn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT * FROM G_ITEM_MASTER gim  \n");
+        sql.append(" WHERE gim.PART_NUMBER IN ( \n");
+        sql.append(" 	SELECT cap.PART_NUMBER FROM CA_ASSOCIATED_PARTS cap \n");
+        sql.append(" 	WHERE cap.CASN = :casn AND cap.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append(" AND gim.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GItemMaster.class);
+        query.setParameter("casn", casn);
+        query.setParameter("businessUnit", businessUnit);
+        List<GItemMaster> gItemMasterList = query.list();
+        return gItemMasterList;
     }
 }

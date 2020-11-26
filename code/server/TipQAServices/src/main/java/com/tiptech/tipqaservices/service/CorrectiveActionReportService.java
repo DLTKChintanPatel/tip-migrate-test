@@ -1,4 +1,4 @@
-// LINT_TAG 9142DC147661139B484A9FA7959CE3E6778D59CE8178E1C6AA0FDF35B8497C51
+// LINT_TAG 2D1548AD0D28EB613AF9C221CC9438A2B3E6813E3CC3660A3BC2819C1C6B9610
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -597,6 +598,15 @@ public class CorrectiveActionReportService {
         }
         JRBeanCollectionDataSource caIdentDataSource = new JRBeanCollectionDataSource(caIdentData);
 
+
+        //CA Associated Part Numbers
+        List<GItemMaster> caAssocParts = correctiveActionDAO.getCaAssociatedPartsForReport(caRecord.getCasn(), caRecord.getBusinessUnit());
+        JRBeanCollectionDataSource caIdentAssocPartsDataSource = null;
+        if (!caAssocParts.isEmpty()) {
+            caIdentAssocPartsDataSource = new JRBeanCollectionDataSource(caAssocParts);
+        }
+
+
         //CA Discrepancy Data
         JRBeanCollectionDataSource caDiscrepancyDataSource = null;
         if ("T".equals(reportType.getShowDiscrepancy())) {
@@ -775,6 +785,8 @@ public class CorrectiveActionReportService {
         //
         parameters.put("headerDataSource", headerDataSource);
         parameters.put("caIdentDataSource", caIdentDataSource);
+        parameters.put("caIdentAssocPartsDataSource", caIdentAssocPartsDataSource);
+
         if ("T".equals(reportType.getShowDiscrepancy())) {
             parameters.put("caDiscrepancyDataSource", caDiscrepancyDataSource);
         }

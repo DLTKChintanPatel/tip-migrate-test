@@ -1,4 +1,4 @@
-// LINT_TAG 88287925E5D6C1DF331ADBD51138843095C8FA440EEC4EAA70EDE4A828DF04E
+// LINT_TAG 3CA42F7B67E3A7D123A7141015AC3B494B16BC2F7BE718ADBF312586891C1D1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,14 +11,15 @@ import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
+import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
-import java.util.Objects;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.Objects;
 
 
 

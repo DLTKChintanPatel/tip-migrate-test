@@ -1,4 +1,4 @@
-// LINT_TAG F8628C2721701193B4A3B50CBAA6B2F59664823375FCC3E9DBEA225EA82D9CCE
+// LINT_TAG 1CEAD9C00419FBFBE4B63682431CAFB3BCBBD43783AEDE258522C92C51A6347
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1881,7 +1881,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                             if(request.isIncludeInspectionCriteria()) {
                                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                                 atReq.setAttachmentGrp(criteria.getResultAttachmentGrp());
-                                atReq.setModuleType("G");
+                                atReq.setModuleType("RI");
                                 attachmentList.add(atReq);
                             }
                         }

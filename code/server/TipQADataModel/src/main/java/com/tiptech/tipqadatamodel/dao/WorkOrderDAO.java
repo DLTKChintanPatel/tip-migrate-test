@@ -1,4 +1,4 @@
-// LINT_TAG 6DD32D83B1911C1EF023B939BDDC638996155D9BA9579B24C88A32772922FEC5
+// LINT_TAG 292949F001D2761437089DBCA992F8387376EA4C4D10A175CA769A520456951E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -3165,6 +3165,13 @@ public class WorkOrderDAO extends BaseDAO {
 
     }
 
-
+    public List<GWorkOrderOperationSteps> getOpenWoOpStepsListForASpecificOperationCode(String operationCode, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.NE, "operationStatus", "C"));
+        return queryList(GWorkOrderOperationSteps.class, conditions);
+    }
 
 }

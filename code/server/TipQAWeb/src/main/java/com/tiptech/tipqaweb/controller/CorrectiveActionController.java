@@ -1,4 +1,4 @@
-// LINT_TAG 485D7E89CFB4B05F974D4038B4457B8C2C05959E5336958715A74847C557F726
+// LINT_TAG 389F22CC2FF4D9E1931390BE5E78D9A99364C9C26FAAB0ACC390CBFB370DBD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,10 @@ import com.tiptech.tipqadatamodel.dto.CAToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToNCRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaClsLetterRequestDTO;
@@ -1798,6 +1802,51 @@ public class CorrectiveActionController {
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ca/getCaAssociatedPartNumbersList", method = RequestMethod.PUT)
+    public @ResponseBody CaAssociatedPartsListResponseDTO getCaAssociatedPartNumbersList(@RequestBody CaAssociatedPartsListRequestDTO request) {
+        CaAssociatedPartsListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = correctiveActionService.getCaAssociatedPartNumbersList(request);
+            }
+        } catch (Exception e) {
+            response = new CaAssociatedPartsListResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ca/saveCaAssociatedPartNumber", method = RequestMethod.PUT)
+    public @ResponseBody CaAssociatedPartsResponseDTO saveCaAssociatedPartNumber(@RequestBody CaAssociatedPartsRequestDTO request) {
+        CaAssociatedPartsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = correctiveActionService.saveCaAssociatedPartNumber(request);
+            }
+        } catch (Exception e) {
+            response = new CaAssociatedPartsResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ca/deleteCaAssociatedPartNumber", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO deleteCaAssociatedPartNumber(@RequestBody CaAssociatedPartsRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = correctiveActionService.deleteCaAssociatedPartNumber(request);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG F82CFB7B2BA69C727E925AC9A7A360618C1458316A8F1B61D715129DD6DDEAFA
+// LINT_TAG 4418012B62134B422D7DFCC92B7D15F85D9CA5C3DC30500174D1DE46A7680591
 package com.tiptech.tipqadatamodel.dto;
 
 
@@ -23,6 +23,7 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
     private Boolean printPartDesc;
 //    private Boolean isCheckOpenNC;
 //    private Boolean isCheckClosedNonAcceptedDispoNC;
+    private String inventoryItemNumber;
 
     public DeviceApprovalRequestDTO() {
         this.checkException = false;
@@ -145,6 +146,14 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
         this.printPartDesc = printPartDesc;
     }
 
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
+
     @Override
     public String toString() {
         StringBuffer strBuff = new StringBuffer(200)
@@ -185,6 +194,9 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
                 .append("\n")
                 .append("traceCode : ")
                 .append((traceCode != null) ? traceCode : "")
+                .append("\n")
+                .append("inventoryItemNumber : ")
+                .append((inventoryItemNumber != null) ? inventoryItemNumber : "")
                 .append("\n")
                 .append("checkException : ")
                 .append((checkException != null) ? checkException : "FALSE")

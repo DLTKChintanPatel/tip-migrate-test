@@ -1,4 +1,4 @@
-// LINT_TAG 370A264C77611E5B3DBEC3FB65A2AB2D4DB394B1464B5EBB395D6D5066294664
+// LINT_TAG 367E3C1EC6CACC5E3F6BBF7457460FDEA53B741A1F4DF5495E8D9D7F6588FFC7
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -10,6 +10,7 @@ public class TcShelfLifeUpdateDataResponseDTO extends BaseDTO {
     private Long roomLifeMinutes;
     private Long remainingRoomMinutes;
     private long tcmInventoryPk;
+    private String toolNum;
 
     public String getPartNumber() {
         return partNumber;
@@ -57,5 +58,13 @@ public class TcShelfLifeUpdateDataResponseDTO extends BaseDTO {
 
     public void setTcmInventoryPk(long tcmInventoryPk) {
         this.tcmInventoryPk = tcmInventoryPk;
+    }
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
     }
 }

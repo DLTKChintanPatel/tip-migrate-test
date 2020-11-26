@@ -2254,6 +2254,23 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </isFalse>
                     </ruleList>
                 </substitution>
+                <substitution>
+                    <pattern>&lt;!-- TIPTech HSTS Security Contraint --&gt;</pattern>
+                    <value>&lt;security-constraint&gt;
+		&lt;web-resource-collection&gt;
+			&lt;web-resource-name&gt;Protected Context&lt;/web-resource-name&gt;
+			&lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+		&lt;/web-resource-collection&gt;
+		&lt;user-data-constraint&gt;
+			&lt;transport-guarantee&gt;CONFIDENTIAL&lt;/transport-guarantee&gt;
+		&lt;/user-data-constraint&gt;
+	&lt;/security-constraint&gt;</value>
+                    <ruleList>
+                        <isFalse>
+                            <value>${onlyReplaceWarfile}</value>
+                        </isFalse>
+                    </ruleList>
+                </substitution>
             </substitutionList>
         </substitute>
         <substitute>

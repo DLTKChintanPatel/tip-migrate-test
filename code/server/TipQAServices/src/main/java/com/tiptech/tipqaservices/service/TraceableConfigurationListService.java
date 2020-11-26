@@ -1,4 +1,4 @@
-// LINT_TAG E857EE12854E7CFB517D98A40A5E240A182F5AC1E78EF832AA30E8ADF9144F52
+// LINT_TAG A3EE66B1CC870A871BBF91A1E0B38F1C83FBBDCC9E2CB7C1AD65DDBAC3265A4C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2134,6 +2134,9 @@ public class TraceableConfigurationListService {
 
         //checking lower level upperlevel and if config is complete 
         for(LowerLevelResponseDTO lowerList1 : lowerList) {
+            if("Bulk".equals(lowerList1.getLlSupplyType())) {
+                continue;
+            }
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
             if(upperLevel != null && upperLevel.getIsConfigComplete().equals("F")) {
@@ -2176,7 +2179,11 @@ public class TraceableConfigurationListService {
         List<LowerLevelResponseDTO> lowerLevelDTO = itemDAO.getSnLowerLevel(orgUpperLevel.getBusinessUnit(), orgUpperLevel.getUlsn(), orgUpperLevel.getUlRev(), businessUnits, null);
         for(LowerLevelResponseDTO lowerLevel1 : lowerLevelDTO) {
             SnLowerLevel lowerRecord = new SnLowerLevel();
+            SnLowerLevelExt lowerRecordExt = new SnLowerLevelExt();
             BeanUtils.copyProperties(lowerRecord, lowerLevel1);
+            BeanUtils.copyProperties(lowerRecordExt, lowerLevel1);
+            lowerRecord.setSnLowerLevelExt(lowerRecordExt);
+            lowerRecordExt.setSnLowerLevel(lowerRecord);
             lowerRecord.setUlRev(upperLevel.getUlRev());
             lowerRecord.setSnLowerLevelPk(0);
             itemDAO.insertSnLowerLevel(lowerRecord);
@@ -3108,12 +3115,12 @@ public class TraceableConfigurationListService {
     }
     
     
-    public ReportResponseDTO traceableConfigurationCsvGenerate(TraceableConfigurationReportRequestDTO request, 
+    public ReportResponseDTO traceableConfigurationCsvGenerate(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request,
             List<Pair <TraceableIndenturedTreeView, String>> printableList) {
         ReportResponseDTO reportResponse = new ReportResponseDTO();
         List<CSVField> header = getAllHeadersForTraceableConfigurationCSV(request);
         if(request.getTraceableIndenturedTreeView() != null && request.getTraceableIndenturedTreeView().size() > 0) {
-            List<Map<String, String>> entries = populateTraceableConfigurationCSVfields(request, printableList);
+            List<Map<String, String>> entries = populateTraceableConfigurationCSVfields(topLevelFolderPath, request, printableList);
             String fileName = request.getUpperLevelRecord().getUlPartNumber()
                 +"_"
                 +request.getUpperLevelRecord().getUlSerialNumber()
@@ -3203,10 +3210,12 @@ public class TraceableConfigurationListService {
         headers.add(new CSVField("phantomNextAssembly", "PHANTOM_NEXT_ASSEMBLY"));
         headers.add(new CSVField("ecpNumber", "ECP_NUMBER"));
         headers.add(new CSVField("inventoryItemNumber", "UPPER_LEVEL_INVENTORY_ITEM_NUMBER"));
+        headers.add(new CSVField("folderLocation", "Folder Location"));
         return headers;
     }
     
-    public List<Map<String, String>> populateTraceableConfigurationCSVfields(TraceableConfigurationReportRequestDTO request, List<Pair <TraceableIndenturedTreeView, String>> printableList) {
+    public List<Map<String, String>> populateTraceableConfigurationCSVfields(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request,
+                                                                             List<Pair <TraceableIndenturedTreeView, String>> printableList) {
         List<Map<String, String>> entries = new ArrayList();
         for(Pair <TraceableIndenturedTreeView, String> printableItem: printableList) {
             Map<String, String> entry = new HashMap();
@@ -3424,6 +3433,13 @@ public class TraceableConfigurationListService {
             if(printableItem.getLeft().getInventoryItemNumber()!= null) {
                 entry.put("inventoryItemNumber", printableItem.getLeft().getInventoryItemNumber());
             }
+            if(printableItem.getLeft().getParentId() != 0) {
+                String folderPath = printableItem.getRight();
+                if (topLevelFolderPath != null) {
+                    folderPath = folderPath.replace(topLevelFolderPath + File.separator, "");
+                }
+                entry.put("folderLocation", folderPath);
+            }
             entries.add(entry);
         }
         return entries;
@@ -3444,7 +3460,7 @@ public class TraceableConfigurationListService {
             if(directoriesCreated) {
                 logger.info("Folder Structure created");
                 ReportResponseDTO pdfReport = generateTraceableConfigurationReport(topLevelFolderPath, request, printableList);
-                ReportResponseDTO csvReport = traceableConfigurationCsvGenerate(request, printableList);
+                ReportResponseDTO csvReport = traceableConfigurationCsvGenerate(topLevelFolderPath, request, printableList);
                 writePdf(topLevelFolderPath + File.separator + pdfReport.getFilename(), pdfReport.getAttachment());
                 writeCsv(topLevelFolderPath + File.separator + csvReport.getFilename(), csvReport.getAttachment());
                 populateSubFoldersWithReport(printableList, request);
@@ -3520,7 +3536,7 @@ public class TraceableConfigurationListService {
                             risnList.add(ri.getRisn());
                             // The previous report had identification, result, purchase details and sql query sections
                             // Stopping other sections from showing
-                            riReportRequest.setIncludeInspectionCriteria(false);
+                            riReportRequest.setIncludeInspectionCriteria(true);
                             riReportRequest.setIncludeImageOnHeader(false);
                             riReportRequest.setIncludeToolNumbersList(false);
                             riReportRequest.setPrintRelatedAttachments(false);
@@ -3786,6 +3802,7 @@ public class TraceableConfigurationListService {
             response.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
             response.setInventoryItemNumber(inventory.getInventoryItemNumber());
             response.setTcmInventoryPk(inventory.getTcmInventoryPk());
+            response.setToolNum(inventory.getToolNum());
         }
         return response;
     }
@@ -3801,6 +3818,7 @@ public class TraceableConfigurationListService {
             response.setManufactureDate(latestInventory.getManufactureDate());
             response.setRemainingRoomMinutes(latestInventory.getRemainingRoomMinutes());
             response.setShelfLifeExpirationDate(latestInventory.getShelfLifeExpirationDate());
+            response.setToolNum(latestInventory.getToolNum());
         } else {
             response.setLatestFound(false);
         }
@@ -3813,6 +3831,7 @@ public class TraceableConfigurationListService {
         inventory.setShelfLifeExpirationDate(request.getShelfLifeExpirationDate());
         inventory.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
         inventory.setManufactureDate(request.getManufactureDate());
+        inventory.setToolNum(request.getToolNum());
         inventory.setDateRevised(dateUtils.getCurrentDBDate());
         inventory.setRevisedBy(userInfo.getLoginId());
         inventory.setRevision(inventory.getRevision() + 1);

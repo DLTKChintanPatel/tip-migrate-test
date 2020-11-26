@@ -1,4 +1,4 @@
-// LINT_TAG 726BE86A77C6CB5728DB2FE57083E1FDFB408BFFCBD33DE9A4A5B1C0777BCCA0
+// LINT_TAG 1088B2D40459D2C5201B7F5A8C9F585ED5C898BDA2509A5D4956B7B71711882A
 package com.tiptech.tipqaservices.service;
 
 
@@ -312,6 +312,7 @@ public class ComplaintHandlingReportService {
                 String actualfolderPath = reportTempFolder + File.separator + folderName;
                 File file = new File(actualfolderPath);
                 List<Triple<Long, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
+
                 if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
                     for (Long chsn : req.getChList()) {
                         AttachmentManager attachMgr = new AttachmentManager();

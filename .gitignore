@@ -29,3 +29,6 @@ CleanDBTool/cleandbtool/
 SQLViewUtilty/SQLViewUtiltyApplication/target/
 SQLViewUtilty/SQLViewUtiltyApplication/.idea/
 SQLViewUtilty/SQLViewUtiltyApplication/sqlviewutilty/
+**/.project
+**/.settings/
+**/.gitignore

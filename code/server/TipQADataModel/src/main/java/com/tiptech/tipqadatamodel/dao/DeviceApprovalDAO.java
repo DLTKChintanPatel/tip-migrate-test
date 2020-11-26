@@ -1,4 +1,4 @@
-// LINT_TAG 7FE78A293A9F36A57133758B670AE684319A3B66331ABB0883659C4F9F52311C
+// LINT_TAG AC27AB37895128803FC84030A2647A7C65C225B0170B0917B64648E26D2C340F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -12,13 +12,6 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderStepRoutingDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -28,6 +21,15 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -91,6 +93,11 @@ public class DeviceApprovalDAO {
             } else {
                 cr.add(Restrictions.eq("ulTraceCode", aRequest.getTraceCode()));
             }
+            if (nullOrEmpty(aRequest.getInventoryItemNumber())) {
+                cr.add(Restrictions.or(Restrictions.isNull("inventoryItemNumber"), Restrictions.eq("inventoryItemNumber", "")));
+            } else {
+                cr.add(Restrictions.eq("inventoryItemNumber", aRequest.getInventoryItemNumber()));
+            }
         }
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
 //        List<SnUpperLevel> snUpperLevel = cr.list();
@@ -103,7 +110,17 @@ public class DeviceApprovalDAO {
         cr.add(Restrictions.eq("llUlsn", snUpperLevel.getUlsn()));
         cr.add(Restrictions.eq("ulRev", snUpperLevel.getUlRev()));
         cr.add(Restrictions.eq("businessUnit", snUpperLevel.getBusinessUnit()));
+        List<SnLowerLevel> snLowerLevel = cr.list();
+        return snLowerLevel;
+    }
 
+    public List<SnLowerLevel> getSnLowerLevelCheck(SnUpperLevel snUpperLevel) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnLowerLevel.class);
+        cr.add(Restrictions.eq("llUlsn", snUpperLevel.getUlsn()));
+        cr.add(Restrictions.eq("ulRev", snUpperLevel.getUlRev()));
+        cr.add(Restrictions.eq("businessUnit", snUpperLevel.getBusinessUnit()));
+        cr.add(Restrictions.eq("ulRev", snUpperLevel.getUlRev()));
         List<SnLowerLevel> snLowerLevel = cr.list();
         return snLowerLevel;
     }

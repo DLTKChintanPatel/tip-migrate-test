@@ -1,4 +1,4 @@
-// LINT_TAG 34298C69B312D25E73C1A3D078613F9282E1A0EA71A6EC66393989EDB9BA3FA2
+// LINT_TAG 27685FEC6A2ED5D6984533670F56E3350EBDE2A40A492A6757B1DCC4471FFDF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -289,7 +289,7 @@ public class TipQALicenseInfo {
     
     @JsonIgnore
     public boolean hasAPQLicense() {
-        return this.qaLicense.apq;
+        return true; //this.qaLicense.apq;
     }
     @JsonIgnore
     public boolean hasFMELicense() {

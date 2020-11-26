@@ -1,4 +1,4 @@
-// LINT_TAG 6533D025362127B998D05532F9BBE463F0542617CC8BC2F667F810A4CF2B1A3D
+// LINT_TAG 2253304033933A9848E26DD4420F0B1ACB026AADA0B736F800A4827CD3030FBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ public class GetSfeBatchRecordsRequestDTO extends BaseRequestDTO {
     private String businessUnit;
     private boolean workOrderSerializable;
     private String groupNumber;
+    private String serialNumForGroup;
 
     public boolean isWorkOrderSerializable() {
         return workOrderSerializable;
@@ -46,6 +47,14 @@ public class GetSfeBatchRecordsRequestDTO extends BaseRequestDTO {
 
     public void setGroupNumber(String groupNumber) {
         this.groupNumber = groupNumber;
+    }
+
+    public String getSerialNumForGroup() {
+        return serialNumForGroup;
+    }
+
+    public void setSerialNumForGroup(String serialNumForGroup) {
+        this.serialNumForGroup = serialNumForGroup;
     }
 
 }

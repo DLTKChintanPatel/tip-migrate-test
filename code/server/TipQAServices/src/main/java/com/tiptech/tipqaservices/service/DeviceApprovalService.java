@@ -1,4 +1,4 @@
-// LINT_TAG 598B11C73F74D9C4437484F1C4BDAA51ADA71F66AE087DCA900FC59738B1064A
+// LINT_TAG 95D4681F3EA3B7921CEB90ADB11954A6AA0002BC44B9BC17727FC624F134F221
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
@@ -10,27 +10,32 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalCorrectDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalIpRecordDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalNonconformDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
-import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderStepRoutingDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import static com.tiptech.tipqadatamodel.util.DateUtils.formatDateTime;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
 import com.tiptech.tipqaservices.dto.SnSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SnSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.SnUpperLevelListRepsonseDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
-import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -42,14 +47,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.DateUtils.formatDateTime;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
-import org.apache.commons.beanutils.BeanUtils;
-import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
 
 /**
  *
@@ -216,6 +217,10 @@ public class DeviceApprovalService {
         sbDeviceInfo.append(" / Work Order ");
         if(!nullOrEmpty(aRequest.getOrderNum())) {
             sbDeviceInfo.append(aRequest.getOrderNum());
+        }
+        sbDeviceInfo.append(" / Inventory Item Number ");
+        if(!nullOrEmpty(aRequest.getInventoryItemNumber())) {
+            sbDeviceInfo.append(aRequest.getInventoryItemNumber());
         }
 
         DeviceApprovalResponseDTO responseDTO = new DeviceApprovalResponseDTO();
@@ -408,6 +413,9 @@ public class DeviceApprovalService {
         for(SnLowerLevel newSnLowerLevel : snLowerLevelList) {
             indentLevel = indentLevel + 1;
 
+            if("Bulk".equals(newSnLowerLevel.getLlSupplyType())){
+                continue;
+            }
             // get from root request
             newRequest.setCheckException(aRequest.getCheckException());
             newRequest.setBusinessUnit(aRequest.getBusinessUnit());
@@ -422,6 +430,7 @@ public class DeviceApprovalService {
             newRequest.setLotCode(newSnLowerLevel.getLotCode());
             newRequest.setTraceCode(newSnLowerLevel.getTraceCode());
             newRequest.setOrderNum(newSnLowerLevel.getWorkOrder());
+            newRequest.setInventoryItemNumber(aRequest.getInventoryItemNumber());
             lowerUpperLevel = deviceApprovalDAO.getSnUpperLevel(newRequest, true, snSetup);
 
             if(lowerUpperLevel == null) {
@@ -461,7 +470,7 @@ public class DeviceApprovalService {
                     if(isNull(snLowerLevel.getQaConfirmed())) {
                         throw new IllegalArgumentException(snLowerLevel.toString());
                     }
-                    if(!snLowerLevel.getQaConfirmed().equalsIgnoreCase("T")) {
+                    if(!snLowerLevel.getQaConfirmed().equalsIgnoreCase("T") && !"Bulk".equals(snLowerLevel.getLlSupplyType())) {
                         resultList.add(getExcept(indentLevel, "UNCONFIRMED LOWER LEVEL: There are lower level records in the Traceable Configuration that have not been Confirmed"));
                         break search;
                     }
@@ -683,6 +692,7 @@ public class DeviceApprovalService {
                     break;
                 case "R":
                 case "N":
+                case "D":
                 case "S":
                     status = "Reject";
                     break;

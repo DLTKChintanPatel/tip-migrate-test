@@ -1,4 +1,4 @@
-// LINT_TAG 6FA2345FFFA6285DD5BE5089FAF3BABAB1DCD453F005806124D00FBC973FD6BB
+// LINT_TAG 29B3D58665E06F95821BD900881D178AEF8491C99448974D438492EEF29D8B9B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListRequestDTO;
@@ -49,8 +50,8 @@ import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
-import com.tiptech.tipqaservices.dto.IpCheckSkipLotRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IpBlankCritRequestDTO;
+import com.tiptech.tipqaservices.dto.IpCheckSkipLotRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
@@ -95,9 +96,9 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -1275,20 +1276,52 @@ public class IPInspectionController {
         return response;
     }
 
-    @RequestMapping(value = "ip//modifyBlankIpCrit", method = RequestMethod.PUT)
+    @RequestMapping(value = "ip/modifyBlankIpCrit", method = RequestMethod.PUT)
     public IpCriteriaListResponseDTO modifyBlankIpCriteria(@RequestBody IpBlankCritRequestDTO req) {
         IpCriteriaListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = inspectionService.modifyBlankIpCriteria(req);
-            }
-        } catch (Exception e) {
-            System.out.println(req.toString());
-            logger.error(e.getMessage(), e);
-            response = new IpCriteriaListResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+			}
+		} catch (Exception e) {
+		            System.out.println(req.toString());
+		            logger.error(e.getMessage(), e);
+		            response = new IpCriteriaListResponseDTO();
+		            response.setMessage(e.getMessage());
+		            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
+	}
+
+    @RequestMapping(value = "ip/getFaiReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getFaiReport(@RequestBody IpFaiReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = inspectionService.getFaiReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            HttpHeaders headers = new HttpHeaders();
+            headers.add("Warning", message);
+            headers.add("Access-Control-Expose-Headers", "Warning");
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+		}
+        return response;
     }
+
 }
+

@@ -1,4 +1,4 @@
-// LINT_TAG A76A334D7371E4F96FA016D67DB8DAA622E72C9763418E1826EE5636729B5A08
+// LINT_TAG 85CB6DA24F099DB86F1B4876BC1AA17A7E4C4D815084EEE978A31300E393BFD7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.Ca6MPopupCodesRel;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
+import com.tiptech.tipqadatamodel.domain.CaAssociatedParts;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
@@ -94,6 +95,11 @@ import com.tiptech.tipqadatamodel.dto.CAHumanFactoryCategorySaveUpdateRequestDTO
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
+import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsDTO;
+import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaAssociatedPartsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaClsLetterRequestDTO;
@@ -192,7 +198,6 @@ import com.tiptech.tipqaservices.dto.CorrectHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
@@ -233,6 +238,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -4149,4 +4155,57 @@ public class CorrectiveActionService extends BaseDAO {
         return response;
     }
 
+    public CaAssociatedPartsListResponseDTO getCaAssociatedPartNumbersList(CaAssociatedPartsListRequestDTO request) {
+        CaAssociatedPartsListResponseDTO response = new CaAssociatedPartsListResponseDTO();
+        List<CaAssociatedParts> caAssociatedPartsList = correctiveActionDAO.getCaAssociatedPartNumbersList(request.getCasn(), request.getBusinessUnit());
+        List<CaAssociatedPartsDTO> caAssociatedPartsDTOList = new ArrayList();
+
+        List<String> partNumberList = caAssociatedPartsList.stream()
+                .map(x -> {
+                    return x.getPartNumber();
+                }).collect(Collectors.toList());
+
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<GItemMaster> gItemMasterList = new ArrayList<>();
+        if (partNumberList.size() > 0) {
+            gItemMasterList = itemDAO.getItemMasterList(partNumberList, businessUnitList);
+        }
+
+        for (CaAssociatedParts item : caAssociatedPartsList) {
+            GItemMaster gItemMaster = gItemMasterList.stream()
+                    .filter(x -> x.getPartNumber().equals(item.getPartNumber()))
+                    .findFirst().orElse(null);
+
+            if (gItemMaster != null) {
+                CaAssociatedPartsDTO caAssociatedPartsDTO = new CaAssociatedPartsDTO();
+                caAssociatedPartsDTO.setPartDescription(gItemMaster.getPartDesc());
+                caAssociatedPartsDTO.setPartRevision(gItemMaster.getPartRevision());
+                caAssociatedPartsDTO.setCaAssociatedParts(item);
+                caAssociatedPartsDTOList.add(caAssociatedPartsDTO);
+            }
+        }
+
+        response.setCaAssociatedPartsList(caAssociatedPartsDTOList);
+        return response;
+    }
+
+    public CaAssociatedPartsResponseDTO saveCaAssociatedPartNumber(CaAssociatedPartsRequestDTO request) {
+        CaAssociatedPartsResponseDTO response = new CaAssociatedPartsResponseDTO();
+        CaAssociatedParts caAssociatedParts = request.getCaAssociatedPartsDTO().getCaAssociatedParts();
+        correctiveActionDAO.saveOrUpdate(caAssociatedParts);
+        caAssociatedParts = correctiveActionDAO.getCaAssociatedParts(caAssociatedParts.getCasn(), caAssociatedParts.getPartNumber(), caAssociatedParts.getBusinessUnit());
+        CaAssociatedPartsDTO caAssociatedPartsDTO = request.getCaAssociatedPartsDTO();
+        caAssociatedPartsDTO.setCaAssociatedParts(caAssociatedParts);
+        response.setCaAssociatedPartsDTO(caAssociatedPartsDTO);
+        return response;
+    }
+
+    public BaseDTO deleteCaAssociatedPartNumber(CaAssociatedPartsRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        CaAssociatedParts caAssociatedParts = request.getCaAssociatedPartsDTO().getCaAssociatedParts();
+        if (!isNull(caAssociatedParts)) {
+            correctiveActionDAO.deleteObject(caAssociatedParts);
+        }
+        return response;
+    }
 }

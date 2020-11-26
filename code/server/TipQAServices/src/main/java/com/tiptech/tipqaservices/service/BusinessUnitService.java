@@ -1,4 +1,4 @@
-// LINT_TAG 24B26C755119C5658D28E9358EEF7BA3C4B6C14CA04C0B99AD0D0D75A85C8AC
+// LINT_TAG 41FE54F1EA1E12A8E6C0735EB3D510A24E9BD65FD1907A791C1ADC639273743F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -433,6 +433,25 @@ public class BusinessUnitService {
             buFromDbOld.setRStatus("I");
             businessUnitDao.updateBusinessUnit(session, buFromDb, request.getStrReportHeaderImage(), buFromDbOld);
             buFromDbOld.setReportHeaderImage(null);
+
+            if ("T".equals(buFromDb.getBuIsMasterBu()) && !buFromDbOld.getControlInspectionsAtMbu().equals(buFromDb.getControlInspectionsAtMbu())) {
+                List <GBusinessUnit> childBusinessUnitList = businessUnitDao.getGBusinessUnitChildren(session, buFromDb.getBusinessUnit());
+                if (!isNull(childBusinessUnitList) && !childBusinessUnitList.isEmpty()) {
+                    for (GBusinessUnit oldChildBu : childBusinessUnitList) {
+                        if (!oldChildBu.getBusinessUnit().equals(buFromDb.getBusinessUnit())) {
+                            GBusinessUnit newChildBu = new GBusinessUnit();
+                            BeanUtils.copyProperties(oldChildBu, newChildBu);
+                            newChildBu.setControlInspectionsAtMbu(buFromDb.getControlInspectionsAtMbu());
+                            newChildBu.setBusinessUnitRev(newChildBu.getBusinessUnitRev() + 1);
+                            newChildBu.setRevisedBy(userInfo.getLoginId());
+                            newChildBu.setDateRevised(utilDAO.getDBCurrentDate(session));
+                            newChildBu.setGBusinessUnitPk(0);
+                            oldChildBu.setRStatus("I");
+                            businessUnitDao.updateBusinessUnit(session, newChildBu, null, oldChildBu);
+                        }
+                    }
+                }
+            }
             
             /**
              * This is a one-time execution at the business unit. Once the parameter is
@@ -506,6 +525,9 @@ public class BusinessUnitService {
         businessUnit.setRevisedBy(userInfo.getLoginId());
         if ("T".equals(businessUnit.getBuIsMasterBu())) {
             businessUnit.setParentBu(businessUnit.getBusinessUnit());
+        } else if (!isNullorEmpty(businessUnit.getParentBu())) {
+            GBusinessUnit parentBu = businessUnitDao.getGBusinessUnit(businessUnit.getParentBu());
+            businessUnit.setControlInspectionsAtMbu(parentBu.getControlInspectionsAtMbu());
         }
         businessUnitHelperDao.createBusinessUnitInDb(businessUnit, lData, session);
         this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);

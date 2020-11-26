@@ -1,4 +1,4 @@
-// LINT_TAG 20681CF5644EFF3E01762DBC6BF7C32949B80384A59B54A09A4FEACCE2E4C1A
+// LINT_TAG 7CF1A2840A70051F0C3F83F45598903151883BCA61FD96918F3960F91EE94C48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
@@ -407,7 +408,11 @@ public class TCMInventoryMasterService {
             }
         }
 
-        if(StringUtils.isEmpty(processedResponse.getMessage()) && !isNull(req.getNumberOfCopies()) && req.getNumberOfCopies() > 1) {
+        if((StringUtils.isEmpty(processedResponse.getMessage()) || processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)) && !isNull(req.getNumberOfCopies()) && req.getNumberOfCopies() > 1) {
+            if(processedResponse.getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)) {
+                response.setMessage(processedResponse.getMessage());
+                response.setMessageType(processedResponse.getMessageType());
+            }
             List<TcmInventory> inventoryList = processMultipleRecordCopy(session, req, processedResponse, partObj, shouldPerformRiRelatedUpdates);
             response.setInventoryList(inventoryList);
         } else {
@@ -1728,5 +1733,19 @@ public class TCMInventoryMasterService {
         String split[] = inventoryNumber.split("/");
         reportService.exportToPdf(reportList, response,  split[0] + "_" + split[1] + ".pdf");
         return response;
+    }
+
+    public TCMInventoryListDTO getTcmInventoryList(TCMInventoryFindFormQueryRequestDTO req) {
+        TCMInventoryListDTO tcmInventoryListDTO = new TCMInventoryListDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getInventoryItemNumber(), null);
+
+        if(!isNull(inventory)){
+            List<TcmInventory> inventoryList = new ArrayList<>();
+            inventoryList.add(inventory);
+            tcmInventoryListDTO.setInventoryList(inventoryList);
+        }
+
+        return tcmInventoryListDTO;
     }
 }

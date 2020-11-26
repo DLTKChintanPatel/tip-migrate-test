@@ -1,4 +1,4 @@
-// LINT_TAG B2D96D7F9FF9A22D4D0F81602D99EBBE7577DB617E6C0E5589EA3B74AF422CA1
+// LINT_TAG F9A3D57592C79B822D4990A547F5BBA983AF510F4ABBE86641E92D74C7799F8A
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -18,6 +18,7 @@ public class TcLatestInventoryShelfLifeDataResponseDTO extends BaseDTO {
     private Date shelfLifeExpirationDate;
     private Long remainingRoomMinutes;
     private boolean latestFound;
+    private String toolNum;
 
     public Date getManufactureDate() {
         return manufactureDate;
@@ -49,5 +50,13 @@ public class TcLatestInventoryShelfLifeDataResponseDTO extends BaseDTO {
 
     public void setLatestFound(boolean latestFound) {
         this.latestFound = latestFound;
+    }
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
     }
 }

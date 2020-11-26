@@ -512,6 +512,23 @@ public class GSerialAssignDAO extends BaseDAO {
         return false;
     }
 
+    public GSerialAssign getGSerialAssignRecord(String serialnum, String partNumber, String businessUnit, String snUniqueOrSnPn) {
+        Session session = sessionFactory.getCurrentSession();
+        return getGSerialAssignRecord(session, serialnum, partNumber, businessUnit, snUniqueOrSnPn);
+    }
+
+    public GSerialAssign getGSerialAssignRecord(Session session, String serialnum, String partNumber, String businessUnit, String snUniqueOrSnPn) {
+        Criteria ca = session.createCriteria(GSerialAssign.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("serialnum", serialnum));
+        boolean includePart = (!isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
+        if(includePart) {
+            ca.add(Restrictions.eq("partNumber", partNumber));
+        }
+        GSerialAssign records = (GSerialAssign) ca.uniqueResult();
+        return records;
+    }
+
     public GSerialAssign getGSerialAssignRecord(String serialnum, String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getGSerialAssignRecord(session, serialnum, partNumber, businessUnit);
