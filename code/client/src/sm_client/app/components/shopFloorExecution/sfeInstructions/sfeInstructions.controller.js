@@ -1,4 +1,4 @@
-// LINT_TAG DC66479AB84962E0D87C8703ACAF8F2A9512C28D34A92A5D1025C3CB6D61D45D
+// LINT_TAG D2E12E7E5BAC23D63FAB3CF778B1F2240C3F2561521B2299CFEE19F21F163771
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1715,7 +1715,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     machine(element) {
         this.setMachineData(element);
-        angular.element("#sfeMachineModal").modal('show');
+        angular.element("#sfeInstructionMachineModal").modal('show');
         this.focusId = 'deviceId';
         this.doFocus();
         setTimeout(function () {
@@ -1725,9 +1725,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     hideMachineModal() {
         //this.currentMachineElement.isInPollingMode = false;
-        angular.element("#sfeMachineModal").modal("hide");
-    } 
-   
+        angular.element("#sfeInstructionMachineModal").modal("hide");
+    }
 
     isMachineDisabled(element) {
         if (element.elementType === 'input' || element.elementType === 'number') {
@@ -1801,7 +1800,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     hideAcceptForMachine(element) {
-        return !element.isInPollingMode;    
+        return !element.isInPollingMode;
     }
 
     disableMachineDataPromptOk(deviceId) {
@@ -1809,7 +1808,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     machineDataPromptClickOk(element) {
-        angular.element("#sfeMachineModal").modal('hide');
+        angular.element("#sfeInstructionMachineModal").modal('hide');
         if (element.elementType == 'customDataCalculation') {
             this.customDataCalcGridData[element.id][element.selectedRowIndex].measure = this.machineVariableActual;
             getGridInstance(this.customDataCalcGridContainer + element.id).saveEditData().then(() => {
@@ -2298,7 +2297,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.focusId = "";
         }
     }
-
 }
 
 export default SfeInstructionsController;
