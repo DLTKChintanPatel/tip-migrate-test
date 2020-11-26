@@ -3865,6 +3865,7 @@ div[dx-chart] {
   background-color: $tipweb-green-clr !important;
   border-bottom: 1px solid $tipweb-green-clr !important;
   border-top: 1px solid $tipweb-green-clr !important;
+  color: black !important;
 }
 
 .tip-yellow-background{
@@ -4908,8 +4909,7 @@ a.title, a > span.title {
 }
 
 .dx-selection.dx-row,.dx-selection.dx-row:hover{
-  .tip-light-gray-background, .tip-light-blue-background, .tip-red-background, .tip-green-background, 
-  .tip-yellow-background, .tip-purple-background, .tip-orange-background, 
+  .tip-red-background, .tip-purple-background, .tip-orange-background, 
   .tip-required-traceability-blue-background, .tip-light-red-background, 
   .tip-gray-background {
     color: $tipweb-normal-clr !important;
