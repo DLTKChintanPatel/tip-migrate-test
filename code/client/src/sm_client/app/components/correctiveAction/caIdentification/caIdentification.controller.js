@@ -1,6 +1,7 @@
-// LINT_TAG 103857E655502B1D1E0D288AFD9FA0C0E69E6EFAA8817A4783CC32C36CA0241B
+// LINT_TAG 87524F7BBB9742290154197E3C3E95C814FEF776893B567A2D280945B5BA271C
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import * as dx from 'DevExpress/dist/js/dx.all';
@@ -3037,6 +3038,18 @@ class CaIdentificationController extends CorrectiveActionController {
         angular.element('#warningMessCaIdent').modal('show');
     }
 
+    isCaCreatingFromNc() {
+        return (this.stateParams && this.stateParams.isCreateFromOtherMod && this.stateParams.fromModule === 'NC');
+    }
+
+    initializeCaLinkedDocModFromNC() {
+        let modLinkSn = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.modLinkSn');
+        let modLinkNum = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.modLinkNum');
+        let businessUnit = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.businessUnit');
+        this.insertAssociateDocRec("NC", modLinkSn, modLinkNum, businessUnit);
+        this.caLinkedDocumentGridDataOrig = angular.copy(this.caLinkedDocumentGridData);
+    }
+
     showCaLinkedDocuments () {
         if (!this.isFromCaUIConfig && this.caRecord) {
             if (!this.caLinkedDocumentGridConfig) {
@@ -3056,6 +3069,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 } else {
                     this.caLinkedDocumentGridData = data.linkedDocumentList;
                     this.caLinkedDocumentGridDataOrig = angular.copy(data.linkedDocumentList);
+                    if (this.isCaCreatingFromNc()) {
+                        this.initializeCaLinkedDocModFromNC();
+                    }
                 }
                 getGridInstance(this.caLinkedDocumentGridContainer).refresh();
             });
@@ -3330,12 +3346,12 @@ class CaIdentificationController extends CorrectiveActionController {
         }
     }
 
-    insertAssociateDocRec(module, moduleLinkSn, businessUnit) {
+    insertAssociateDocRec(module, moduleLinkSn, modLinkNum, businessUnit) {
         let caLinkedDocument = {
             "casn":         0,
             "modLinkFrom":  module,
             "modLinkSn":    moduleLinkSn,
-            "modLinkNum":   null,
+            "modLinkNum":   modLinkNum,
             "ismaster":     'T',
             "businessUnit": businessUnit
         };
