@@ -1,4 +1,4 @@
-// LINT_TAG 85CB6DA24F099DB86F1B4876BC1AA17A7E4C4D815084EEE978A31300E393BFD7
+// LINT_TAG 954177D6F70C9E3E89BF4CF03097FBC0AACD1A7D463C2E00B9F2269251744D38
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1272,6 +1272,7 @@ public class CorrectiveActionService extends BaseDAO {
                 canSave = true;
             }
             if ((request.isIsCaUpdating() || request.isIsCaCreating()) && isNullorEmpty(response.getMessage())) {
+                CaLinkedDocuments createdCaLinkedDocumentFromNC = null;
                 String[] excludedProperties1 = {"correctPk"};
                 BeanUtils.copyProperties(requestCaRecord, caRecord, excludedProperties1);
                 this.initializeOrUpdateCA(request, caRecord);
@@ -1371,6 +1372,7 @@ public class CorrectiveActionService extends BaseDAO {
                                     linkedDocument.setCasn(caRecord.getCasn());
                                     linkedDocument.setIsmaster("T");
                                     correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+                                    createdCaLinkedDocumentFromNC = linkedDocument;
                                 }
                             }
                         }
@@ -1426,8 +1428,13 @@ public class CorrectiveActionService extends BaseDAO {
 
                                     CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
                                     copyProperties(linkedDocumentFromRequest, linkedDocument);
-                                    correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
-                                    updateAssociatedCaLinkedDocument(linkedDocumentFromRequest);
+                                    //while creating CA from NC module, Link Document for NC has been already created i.e createdCaLinkedDocumentFromNC and should not save it again.
+                                    if (createdCaLinkedDocumentFromNC != null && isSameDocument(createdCaLinkedDocumentFromNC, linkedDocument)) {
+                                        linkedDocument = createdCaLinkedDocumentFromNC;
+                                    } else {
+                                        correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+                                        updateAssociatedCaLinkedDocument(linkedDocumentFromRequest);
+                                    }
                                     caLinkedDocList.add(linkedDocument);
                                 }
                             }
@@ -1442,6 +1449,17 @@ public class CorrectiveActionService extends BaseDAO {
             isSuccess = false;
         }
         response.setIsSuccess(isSuccess);
+        return response;
+    }
+
+    private boolean isSameDocument(CaLinkedDocuments createdCaLinkedDocumentFromNC, CaLinkedDocuments linkedDocument) {
+        boolean response = false;
+        if(createdCaLinkedDocumentFromNC.getCasn() == linkedDocument.getCasn()
+            && createdCaLinkedDocumentFromNC.getModLinkFrom().equals(linkedDocument.getModLinkFrom())
+            && createdCaLinkedDocumentFromNC.getModLinkSn() == linkedDocument.getModLinkSn()
+            && createdCaLinkedDocumentFromNC.getBusinessUnit().equals(linkedDocument.getBusinessUnit())) {
+            response = true;
+        }
         return response;
     }
 
