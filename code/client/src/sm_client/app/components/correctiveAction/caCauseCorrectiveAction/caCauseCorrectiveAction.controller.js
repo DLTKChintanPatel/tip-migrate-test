@@ -1,4 +1,4 @@
-// LINT_TAG 24E181FB1F5D33D002A728BD24FCFF354C51C24EB13ED600753ACB7E1E6EE7E9
+// LINT_TAG 2FF779FD472966FEB45D35BFC90007682EEE7A067F0E1DE93EB941AE83A9CBEC
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1631,9 +1631,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.savedDataWarningMsgs.length ) {
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
-            this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-            this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID] );
-            angular.element( '#warningMessYesNoCaCause' ).modal( 'show' );
+            this.timeout(() => {
+                this.warningMessage = this.vari[0].YES_NO_VARIABLE;
+                this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID] );
+                angular.element( '#warningMessYesNoCaCause' ).modal( 'show' );
+            }, 0);
             return false;
         } else {
             this.userAcceptedAllWarnings = true;
