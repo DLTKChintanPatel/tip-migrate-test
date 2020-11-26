@@ -2708,7 +2708,7 @@
                         <div id="resultInstructionsContainerGm" class="col-md-12">
                             <!-- <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigInsMemo()"></div> -->
                             <div style="display:inline-block; margin-bottom:2px">
-                                <div class="row">
+                                <div class="row" ng-if="vm.customDataCaptureInstView && vm.customDataCaptureInstView.length > 0">
                                     <!--TODO: need to update ng-properties according to prev implementation-->
                                     <div class="col-md-3" style="margin-top: 20px">
                                         <button class="btn" title="New" ng-click="vm.createBatchClicked(vm.domain.selectedGroupManagementWoTabListingRow)" ng-disabled="vm.domain.isBatchRecordEdited || (vm.domain.selectedGroupManagementWoTabListingRow && vm.domain.selectedGroupManagementWoTabListingRow.batchNumber)"

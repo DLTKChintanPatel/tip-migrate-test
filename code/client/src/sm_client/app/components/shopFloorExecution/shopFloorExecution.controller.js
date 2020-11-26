@@ -1,4 +1,4 @@
-// LINT_TAG 31E3D51B630BAC5C1784115064F4CA892A17C4509461A88D124740D2D2AF75FD
+// LINT_TAG F25E1C28528CD0E6B621875DF016E0DF1C1BBF7ED99EE01F6DBF278A9ABB8AF7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11141,30 +11141,43 @@ class ShopFloorExecutionController extends ComponentController {
             || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
             if (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0) {
                 let serials = angular.copy(this.domain.workOrderSerialNumbers);
-                this.domain.batchList.forEach(batchRecord =>  {
-                    if (this.domain.batchToSerialNumsMap[batchRecord.batchNumber] != null) {
-                        let batchSerialRecords = this.domain.batchToSerialNumsMap[batchRecord.batchNumber]
-                            .map(record => record.gSerialAssignPk);
-                        let batchSerials = this.domain.workOrderSerialNumbers.filter(function(x) {
-                            return batchSerialRecords.includes(x.gserialAssignPk);
-                        }).map(x => x.serialnum);
-                        serials  = serials.filter(function (x) {
-                            return !batchSerials.includes(x.serialnum);
-                        });
-                    }
-                });
-                //Unassigned serial numbers
-                this.domain.serialNumbers = serials.map(record => record.serialnum);
+                this.setOpenSerialsForCompletion(serials);
             }
-
             if (this.domain.currentBatchSerialNumbers && this.domain.currentBatchSerialNumbers.length > 0) {
                 this.domain.assignedSerialNumbers = this.domain.currentBatchSerialNumbers.map(record => record.serialnum);
             }
         } else {
-            this.domain.serialNumbers = this.domain.notCompletedSerials;
+            if (this.domain.batchList && this.domain.batchList.length > 0) {
+                //Filter out serials which will be processed under group management
+                let serials = this.domain.workOrderSerialNumbers.filter(serialRecord => this.domain.notCompletedSerials.includes(serialRecord.serialnum));
+                this.setOpenSerialsForCompletion(serials);
+            } else {
+                this.domain.serialNumbers = this.domain.notCompletedSerials;
+            }
         }
         this.domain.serialNumbersClickOK = this.selectSerialModalClickOk;
         angular.element("#serialCompletionModal").modal("show");
+    }
+
+    setOpenSerialsForCompletion(serialNumbers) {
+        if (serialNumbers && serialNumbers.length > 0) {
+            this.domain.batchList.forEach(batchRecord =>  {
+                if (this.domain.batchToSerialNumsMap[batchRecord.batchNumber] != null) {
+                    let batchSerialRecords = this.domain.batchToSerialNumsMap[batchRecord.batchNumber]
+                        .map(record => record.gSerialAssignPk);
+
+                    let batchSerials = this.domain.workOrderSerialNumbers.filter(function(x) {
+                        return batchSerialRecords.includes(x.gserialAssignPk);
+                    }).map(x => x.serialnum);
+
+                    serialNumbers  = serialNumbers.filter(function (x) {
+                        return !batchSerials.includes(x.serialnum);
+                    });
+                }
+            });
+            //Unassigned serial numbers
+            this.domain.serialNumbers = serialNumbers.map(record => record.serialnum);
+        }
     }
 
     selectSerialModalClickOk(groupManagementInfo) {
@@ -12613,25 +12626,45 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element('#groupManagementListingTab').addClass('active');
             });
             this.populateGroupListing(this.domain.selectedGroupOperationListRows);
+        } else {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getAllOpenGroupsByBusinessUnit(params).then(data => {
+                if (data.data.message) {
+                    this.domain.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    angular.element('#sfeGroupManagement').modal('show');
+                    this.timeout(function() {
+                        angular.element('#gmListing').trigger('click');
+                        angular.element('#groupManagementListingTab').addClass('active');
+                    });
+                    this.populateGroupListing(data.data.groupListingRecords, false, false, true);
+                }
+            });
         }
     }
 
-    populateGroupListing(selectedRows, afterCreateGroup, filterOutCompleteGroups) {
+    populateGroupListing(selectedRows, afterCreateGroup, filterOutCompleteGroups, useAllSelectedRowsWithoutFiltering) {
         this.domain.sfeGroupListingGridConfig = this.getGroupListingGridConfig(this);
         this.domain.currentlySelectedGroupManagementRow = {};
 
         if (selectedRows && selectedRows.length > 0) {
-            let selectedWorkOrders = selectedRows.map(row => row.workOrder);
-            let selectedOperations = null;
-            if (this.domain.showGroupOperationList || this.domain.serializedGroup) {
-                selectedOperations = selectedRows.map(row => row.operationCode);
-            }
-            this.domain.groupListingGridData = [];
-            this.domain.groupListingGridData = this.domain.completeGroupListingData.filter(record => {
-                if (selectedWorkOrders.includes(record.workOrder) && ((selectedOperations && selectedOperations.includes(record.operationCode)) || !selectedOperations)) {
-                    return record;
+            if (useAllSelectedRowsWithoutFiltering) {
+                this.domain.groupListingGridData = angular.copy(selectedRows);
+            } else {
+                let selectedWorkOrders = selectedRows.map(row => row.workOrder);
+                let selectedOperations = null;
+                if (this.domain.showGroupOperationList || this.domain.serializedGroup) {
+                    selectedOperations = selectedRows.map(row => row.operationCode);
                 }
-            });
+                this.domain.groupListingGridData = [];
+                this.domain.groupListingGridData = this.domain.completeGroupListingData.filter(record => {
+                    if (selectedWorkOrders.includes(record.workOrder) && ((selectedOperations && selectedOperations.includes(record.operationCode)) || !selectedOperations)) {
+                        return record;
+                    }
+                });
+            }
         }
 
         if (filterOutCompleteGroups) {
@@ -12752,6 +12785,7 @@ class ShopFloorExecutionController extends ComponentController {
                     "gridData":    self.domain.groupManagementWoGridData
                 };
                 if (e.dataField === "workOrder") {
+                    e.editorElement.addClass("uppercase");
                     e.editorOptions.onValueChanged =  (args) => {
                         this.domain.lastEditedWoTabGridCell = 'workOrder';
                         let message = self.validateSerializedGroupCreationGridFieldsEntry('workOrder', e.row.data, args.value, gridInfoObj.selectedRow);
@@ -12776,6 +12810,7 @@ class ShopFloorExecutionController extends ComponentController {
                     };
                 }
                 if (e.dataField == 'serialNum') {
+                    e.editorElement.addClass("uppercase");
                     e.editorOptions.onValueChanged = (args) => {
                         this.domain.lastEditedWoTabGridCell = 'serialNum';
                         self.takeActionOnSerialNumberValueGrpCreationGrid(e.row.data, args.value, gridInfoObj);
@@ -13654,10 +13689,15 @@ class ShopFloorExecutionController extends ComponentController {
                 if (this.domain.selectedGroupOperationListRows) {
                     selectedGroupsToShow = angular.copy(this.domain.selectedGroupOperationListRows);
                 }
-                if (this.domain.serializedGroup) {
+                if (this.domain.serializedGroup && this.domain.sfeSerialListingForGroupCreationGridData
+                    && this.domain.sfeSerialListingForGroupCreationGridData.length > 0) {
                     selectedGroupsToShow = selectedGroupsToShow.concat(this.domain.sfeSerialListingForGroupCreationGridData);
                 }
-                this.populateGroupListing(selectedGroupsToShow, true);
+                if (selectedGroupsToShow.length > 1) {
+                    this.populateGroupListing(selectedGroupsToShow, true);
+                } else {
+                    this.populateGroupListing(this.domain.completeGroupListingData, true, false, true);
+                }
                 deferred.resolve();
             }
         });
@@ -14859,7 +14899,6 @@ class ShopFloorExecutionController extends ComponentController {
                 case "Enter":
                     if (self.domain.lastEditedSerializedGridCell == 'serialNumber') {
                         e.handled = true;
-                        self.domain.focusWorkOrderCell = true;
                     } else if (self.domain.lastEditedSerializedGridCell == 'workOrder') {
                         e.handled = true;
                         self.domain.focusWorkOrderCell = false;
@@ -14870,7 +14909,6 @@ class ShopFloorExecutionController extends ComponentController {
                 case "Tab":
                     if (self.domain.lastEditedSerializedGridCell == 'serialNumber') {
                         e.handled = true;
-                        self.domain.focusWorkOrderCell = true;
                     } else if (self.domain.lastEditedSerializedGridCell == 'workOrder') {
                         e.handled = true;
                         self.domain.focusWorkOrderCell = false;
@@ -14902,7 +14940,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             gridInfoObj.selectedRow[fieldVerified] = previousFielValue;
         } else {
-            gridInfoObj.selectedRow[fieldVerified] = fieldValue;
+            gridInfoObj.selectedRow[fieldVerified] = fieldValue.toUpperCase();
             if (fieldVerified == 'workOrder') {
                 if (gridInfoObj.container == 'sfeSerialListingForGroupCreationGridContainer') {
                     this.domain.focusWorkOrderCell = false;
@@ -15006,11 +15044,11 @@ class ShopFloorExecutionController extends ComponentController {
 
     serializedGroupGridSerialNumberValidationPassAction(changedSerialValue, gridInfoObj) {
         if (gridInfoObj.container == 'sfeSerialListingForGroupCreationGridContainer') {
-            gridInfoObj.selectedRow.serialNumber = changedSerialValue;
+            gridInfoObj.selectedRow.serialNumber = changedSerialValue.toUpperCase();
             this.addAdditionalInfoForValidSerializedGroupCreateRow(gridInfoObj.selectedRow);
             this.addNewSerializedGroupCreationRow();
         } else {
-            gridInfoObj.selectedRow.serialNum = changedSerialValue;
+            gridInfoObj.selectedRow.serialNum = changedSerialValue.toUpperCase();
             this.addAdditionalInfoForValidSerializedGroupCreateRow(gridInfoObj.selectedRow);
             this.addNewRowUnderAGroup();
         }

@@ -1,5 +1,5 @@
 
-// LINT_TAG 4E089B5173F7EB864B1EE98D8B490E8BDBC4766108611025A34D9B381D1C8450
+// LINT_TAG 65E0EB849DC83BAD8A551F7EDA14B8FBE14C29A94562CB0F095D9E7A55A7313A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9532,6 +9532,10 @@ class DataService {
 
     deleteCaAssociatedPartNumber(params) {
         return this.doPut('ca/deleteCaAssociatedPartNumber', params);
+    }
+
+    getAllOpenGroupsByBusinessUnit(params) {
+        return this.doPut('sf/getAllOpenGroupsByBu', params);
     }
 
     static factory($q, $http, restService) {
