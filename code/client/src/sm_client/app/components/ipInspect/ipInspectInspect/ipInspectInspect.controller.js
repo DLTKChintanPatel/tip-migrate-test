@@ -1,4 +1,4 @@
-// LINT_TAG E5D37B54BF273717CAE6B86F0D9BA91FE169186697EAF4CD8FA45A5924754989
+// LINT_TAG 4490DA3AD7B437912024952CEDBF56530C869F1E955F7641572D93E46493EEA6
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2323,8 +2323,8 @@ class IpInspectInspectController extends IpInspectController {
                     data.passQty = 0;
                     data.failQty = data.sampleSize;
                 } else {
-                    // data.passQty = 0;
-                    // data.failQty = 0;
+                    data.passQty = 0;
+                    data.failQty = 0;
                 }
             }
         }
