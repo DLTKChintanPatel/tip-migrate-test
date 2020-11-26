@@ -1,4 +1,4 @@
-// LINT_TAG 117032A638516AD179670974802BCB25693518DE0507A34AC5F0A41698BD24A4
+// LINT_TAG 7101C8E50840FCE8FB4681C0411F902386FFE292437D6628A7D3D2921772E69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,6 +100,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
+import com.tiptech.tipqadatamodel.dto.GetAllOpenGroupsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetOpStepsInfoListForGroupCreationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
@@ -2884,8 +2885,16 @@ public class ShopFloorService {
             } else {
                 minStepSn = request.getCurrentWoOperationStep().getStepSn();
             }
+            SfeWorkOrderGroups workOrderGroupRecord = null;
+            if(request.getGroupNumber() != null) {
+                workOrderGroupRecord = shopFloorDAO.getWorkOrderGroupBySnsnAndGroupNumber(minStepSn, request.getGroupNumber(),
+                        request.getCurrentWoOperationStep().getBusinessUnit(), null);
+            }
+            SnTransHistParamsFromSfeDTO sfeParams = new SnTransHistParamsFromSfeDTO(request.getBatchNumber(),
+                    workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteMtsn() : 0,
+                    workOrderGroupRecord != null ? workOrderGroupRecord.getGroupNoteAttachGrp() : 0);
             if (request.getBatchNumber() != null) {
-                snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", request.getBatchNumber());
+                snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", sfeParams);
                 //Update SnCustomData
                 if (snTransHistSn != null) {
                     customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), null, request.getBatchNumber());
@@ -2909,7 +2918,7 @@ public class ShopFloorService {
                         currentOpBatchRecords = currentOpBatchRecords.stream().filter(record -> "O".equals(record.getStatus())).collect(Collectors.toList());
                         for (SfeBatchRecords batchRecord : currentOpBatchRecords) {
                             snTransHistRecord = new SnTransHist();
-                            snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", batchRecord.getBatchNumber());
+                            snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", sfeParams);
                             //Update SnCustomData
                             if (snTransHistSn != null) {
                                 customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), null, batchRecord.getBatchNumber());
@@ -2929,21 +2938,17 @@ public class ShopFloorService {
                 }
             }
 
-            if (request.getGroupNumber() != null) {
+            if (workOrderGroupRecord != null) {
                 //Completion from group management, update group status and revision
-                SfeWorkOrderGroups workOrderGroupRecord = shopFloorDAO.getWorkOrderGroupBySnsnAndGroupNumber(minStepSn, request.getGroupNumber(),
-                        request.getCurrentWoOperationStep().getBusinessUnit(), null);
-                if (workOrderGroupRecord != null) {
-                    workOrderGroupRecord.setRevision(workOrderGroupRecord.getRevision() + 1);
-                    workOrderGroupRecord.setGroupStatus("C");
-                    workOrderGroupRecord.setWhoModified(userInfo.getLoginId());
-                    workOrderGroupRecord.setDateModified(now);
-                    workOrderGroupRecord.setStopLoginId(userInfo.getLoginId());
-                    workOrderGroupRecord.setStopDateTime(now);
-                    List<SfeWorkOrderGroups> groupsToUpdate = new ArrayList<>();
-                    groupsToUpdate.add(workOrderGroupRecord);
-                    shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupsToUpdate, false);
-                }
+                workOrderGroupRecord.setRevision(workOrderGroupRecord.getRevision() + 1);
+                workOrderGroupRecord.setGroupStatus("C");
+                workOrderGroupRecord.setWhoModified(userInfo.getLoginId());
+                workOrderGroupRecord.setDateModified(now);
+                workOrderGroupRecord.setStopLoginId(userInfo.getLoginId());
+                workOrderGroupRecord.setStopDateTime(now);
+                List<SfeWorkOrderGroups> groupsToUpdate = new ArrayList<>();
+                groupsToUpdate.add(workOrderGroupRecord);
+                shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupsToUpdate, false);
             }
             this.updateSnTransToSpecificInstructionRelation(request);
             response = performCompletionUpdates(request, response);
@@ -3128,7 +3133,7 @@ public class ShopFloorService {
         }
     }
 
-    private Long saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber, String batchNumber) throws Exception{
+    private Long saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber, SnTransHistParamsFromSfeDTO sfeParams) throws Exception{
         snTransHistRecord.setAccepted("F");
         snTransHistRecord.setAttachmentGrp(0L);
         snTransHistRecord.setBusinessUnit(userInfo.getBusinessUnit());
@@ -3220,7 +3225,11 @@ public class ShopFloorService {
         snTransHistRecord.setWorkOrder(request.getWorkOrderOperationStep().getWorkOrder());
         AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit());
         snTransHistRecord.setWorkShift(acIdsBum.getWorkShift());
-        snTransHistRecord.setBatchNumber(batchNumber);
+        if(sfeParams != null) {
+            snTransHistRecord.setBatchNumber(sfeParams.getBatchNumber());
+            snTransHistRecord.setTransHistMtsn(sfeParams.getGroupNoteMtsn());
+            snTransHistRecord.setAttachmentGrp(sfeParams.getGroupNoteAttachGrp());
+        }
         return snProcDAO.saveSnTransHist(snTransHistRecord);
     }
     
@@ -5284,6 +5293,71 @@ public class ShopFloorService {
             shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(request.getGroupList(), false);
         }
         response.setSfeWorkOrderGroupList(request.getGroupList());
+        return response;
+    }
+
+
+    public GetAllOpenGroupsResponseDTO getAllOpenGroupsByBusinessUnit(BaseRequestDTO req) {
+        GetAllOpenGroupsResponseDTO response = new GetAllOpenGroupsResponseDTO();
+        List<OperationStepBatchDTO> openGroupRecords = new ArrayList<>();
+        List<SfeWorkOrderGroups> woGroups = shopFloorDAO.getAllOpenWoGroupsByBu(req.getBusinessUnit());
+        if(woGroups != null && woGroups.size() > 0) {
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(req.getBusinessUnit());
+
+            Map<String, GWorkOrders> workOrderFetchd = new HashMap<>();
+            Map<String, GItemMaster> partDetailFetched = new HashMap<>();
+            Map<Long, GWorkOrderOperationSteps> stepsFetched = new HashMap<>();
+
+            for(SfeWorkOrderGroups woGroup : woGroups) {
+
+                OperationStepBatchDTO singleGroupRecord = new OperationStepBatchDTO();
+                GWorkOrderOperationSteps specificStep = null;
+                GWorkOrders specificWo = null;
+                GItemMaster specificPart = null;
+
+                if(stepsFetched.get(woGroup.getSnsn()) == null) {
+                    specificStep  = workOrderDAO.getWorkOrderOperationStepBySnsnAndBu(woGroup.getSnsn(), woGroup.getBusinessUnit());
+                    stepsFetched.put(woGroup.getSnsn(), specificStep);
+                    if(specificStep != null) {
+                        if(workOrderFetchd.get(specificStep.getWorkOrder()) == null) {
+                            specificWo = workOrderDAO.getActiveWorkOrder(specificStep.getWorkOrder(), businessUnitList);
+                            workOrderFetchd.put(specificWo.getWorkOrder(), specificWo);
+                        } else {
+                            specificWo = workOrderFetchd.get(specificStep.getWorkOrder());
+                        }
+                        if(specificWo != null) {
+                            if(partDetailFetched.get(specificWo.getPartNumber()) == null && specificWo.getPartNumber() != null) {
+                                specificPart = itemDAO.getItemMaster(specificWo.getPartNumber(), specificWo.getBusinessUnit());
+                                partDetailFetched.put(specificPart.getPartNumber(), specificPart);
+                            } else {
+                                specificPart = partDetailFetched.get(specificWo.getPartNumber());
+                            }
+                        }
+                    }
+                } else {
+                    specificStep = stepsFetched.get(woGroup.getSnsn());
+                    specificWo = workOrderFetchd.get(specificStep.getWorkOrder());
+                    specificPart = partDetailFetched.get(specificWo.getPartNumber());
+                }
+
+                if(specificWo != null) {
+                    singleGroupRecord.setWorkOrderQty(specificWo.getOrderQty());
+                    singleGroupRecord.setWorkOrder(specificWo.getWorkOrder());
+                    singleGroupRecord.setPartNumber(specificWo.getPartNumber());
+                    singleGroupRecord.setPartDesc(specificPart != null ? specificPart.getPartDesc() : null);
+                }
+                if(specificStep != null) {
+                    BeanUtils.copyProperties(specificStep, singleGroupRecord);
+                    GOperation operationData = operationDAO.getOperationByRev(specificStep.getOperationCode(), businessUnitList, specificStep.getOpcodeRevision());
+                    singleGroupRecord.setOperationDesc(operationData != null ? operationData.getOperationDesc() : null);
+                }
+                BeanUtils.copyProperties(woGroup, singleGroupRecord);
+
+                openGroupRecords.add(singleGroupRecord);
+            }
+        }
+        response.setGroupListingRecords(openGroupRecords);
         return response;
     }
 

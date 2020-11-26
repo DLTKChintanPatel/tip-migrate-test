@@ -1,4 +1,4 @@
-// LINT_TAG 73517D68049E57C5974638C3C6B431E2DF2ED4C571FFBF31578F00190A39958E
+// LINT_TAG F8BF3F438DFD46A94D85E6F3A7D837FAFE7DDE496FBF5A24BA706675DE366B38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2743,5 +2743,12 @@ public class ShopFloorDAO extends BaseDAO {
 
         List<SnTransSpecInstRel> result = query.list();
         return result;
+    }
+
+    public List<SfeWorkOrderGroups> getAllOpenWoGroupsByBu(String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "groupStatus", "O"));
+        return queryList(SfeWorkOrderGroups.class, conditions);
     }
 }
