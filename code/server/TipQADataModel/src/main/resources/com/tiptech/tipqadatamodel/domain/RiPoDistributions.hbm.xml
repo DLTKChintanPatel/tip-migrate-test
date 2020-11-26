@@ -20,7 +20,7 @@
           <column name="R_STATUS" length="1" not-null="true"/>
         </property>
         <property name="project" type="string">
-          <column name="PROJECT" length="50" not-null="true"/>
+          <column name="PROJECT" length="50"/>
         </property>
         <property name="quantityOrdered" type="big_decimal">
           <column name="QUANTITY_ORDERED" precision="14" scale="4" not-null="true"/>

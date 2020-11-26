@@ -72,12 +72,12 @@
       <column length="7" name="NEXT_START_TIME"/>
     </property>
     <property name="trendLow" type="big_decimal">
-      <column name="TREND_LOW" precision="14" scale="4">
+      <column name="TREND_LOW" precision="10" scale="4">
         <comment>Lower bound of trend</comment>
       </column>
     </property>
     <property name="trendHigh" type="big_decimal">
-      <column name="TREND_HIGH" precision="14" scale="4">
+      <column name="TREND_HIGH" precision="10" scale="4">
         <comment>Higher bound of trend</comment>
       </column>
     </property>

@@ -466,10 +466,11 @@ public class MainMenuActionListeners implements ActionListener {
                                 continue;
                             }
                             
-                            if (properties.getColumnSize() != sourceProperty.getColumnSize() && 
+                            if (properties.getColumnSize() != sourceProperty.getColumnSize() &&
                                     !sourceProperty.getColmunType().toLowerCase().contains("date") && 
                                     !sourceProperty.getColmunType().toLowerCase().contains("blob") &&
                                     !sourceProperty.getColmunType().toLowerCase().contains("clob") &&
+                                    !sourceProperty.getColmunType().toLowerCase().contains("float") &&
                                     sourceProperty.getColumnSize() != 2147483647 ) {
                                 misMatchList.add(columnCount + ") Column Name: " + properties.getColumnName());
                                 alReadyErrorFound = true;
@@ -489,7 +490,6 @@ public class MainMenuActionListeners implements ActionListener {
                             boolean dataTypeMismatch = false;
                             if (properties.getColmunType().toLowerCase().contains("long") ||
                                     properties.getColmunType().toLowerCase().contains("int") ||
-                                    properties.getColmunType().toLowerCase().contains("decimal") ||
                                     properties.getColmunType().toLowerCase().contains("short") ||
                                     properties.getColmunType().toLowerCase().contains("byte") ||
                                     properties.getColmunType().toLowerCase().contains("integer")
@@ -503,9 +503,19 @@ public class MainMenuActionListeners implements ActionListener {
                                         dataTypeMismatch = true;
                                     }                                    
                                 }
+                            } else if (properties.getColmunType().toLowerCase().contains("decimal")) {
+                                if ("mssql".equalsIgnoreCase(databaseType)) {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("numeric") && !sourceProperty.getColmunType().toLowerCase().contains("float")) {
+                                        dataTypeMismatch = true;
+                                    }
+                                } else {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("number") && !sourceProperty.getColmunType().toLowerCase().contains("float")) {
+                                        dataTypeMismatch = true;
+                                    }
+                                }
                             } else if (properties.getColmunType().toLowerCase().contains("string")) {
                                 if("mssql".equalsIgnoreCase(databaseType)) {
-                                    if (!sourceProperty.getColmunType().toLowerCase().contains("nvarchar")) {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("nvarchar") && !sourceProperty.getColmunType().toLowerCase().contains("varchar")) {
                                         dataTypeMismatch = true;
                                     }
                                 } else {
@@ -516,7 +526,7 @@ public class MainMenuActionListeners implements ActionListener {
                                 }
                             } else if (properties.getColmunType().toLowerCase().contains("timestamp")) {
                                 if("mssql".equalsIgnoreCase(databaseType)) {
-                                    if (!sourceProperty.getColmunType().toLowerCase().contains("datetime")) {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("datetime") && !sourceProperty.getColmunType().toLowerCase().contains("date")) {
                                         dataTypeMismatch = true;
                                     }
                                 } else {
@@ -610,7 +620,7 @@ public class MainMenuActionListeners implements ActionListener {
                 ResultSet columnResultSet = metadata.getColumns(catalogName, schemaName, tableName, null);
                 HashMap<String, DatabaseColumnProperties>  tableProperTies = new HashMap<>();
                 while (columnResultSet.next()) {
-                    String columnName = columnResultSet.getString("COLUMN_NAME");
+                    String columnName = columnResultSet.getString("COLUMN_NAME").toUpperCase();
                     String columnType = columnResultSet.getString("TYPE_NAME");
                     int columnSize = columnResultSet.getInt("COLUMN_SIZE");
                     int isNullable = columnResultSet.getInt("NULLABLE");
@@ -648,7 +658,7 @@ public class MainMenuActionListeners implements ActionListener {
             } else {
                 columnSize = c.getAttribute("length");
             }
-            boolean isNullable = c.getAttribute("not-null").isEmpty();
+            boolean isNullable = c.getAttribute("not-null").isEmpty() || "false".equals(c.getAttribute("not-null"));
 
             if (columnSize.isEmpty()) {
                 columnSize = "0";
