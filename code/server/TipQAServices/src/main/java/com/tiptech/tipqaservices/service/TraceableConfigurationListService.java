@@ -1,4 +1,4 @@
-// LINT_TAG 2698AF573AF96061886907BBF7537D3D9736546822187F4904AFF5CA92B8AD01
+// LINT_TAG A3EE66B1CC870A871BBF91A1E0B38F1C83FBBDCC9E2CB7C1AD65DDBAC3265A4C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2179,7 +2179,11 @@ public class TraceableConfigurationListService {
         List<LowerLevelResponseDTO> lowerLevelDTO = itemDAO.getSnLowerLevel(orgUpperLevel.getBusinessUnit(), orgUpperLevel.getUlsn(), orgUpperLevel.getUlRev(), businessUnits, null);
         for(LowerLevelResponseDTO lowerLevel1 : lowerLevelDTO) {
             SnLowerLevel lowerRecord = new SnLowerLevel();
+            SnLowerLevelExt lowerRecordExt = new SnLowerLevelExt();
             BeanUtils.copyProperties(lowerRecord, lowerLevel1);
+            BeanUtils.copyProperties(lowerRecordExt, lowerLevel1);
+            lowerRecord.setSnLowerLevelExt(lowerRecordExt);
+            lowerRecordExt.setSnLowerLevel(lowerRecord);
             lowerRecord.setUlRev(upperLevel.getUlRev());
             lowerRecord.setSnLowerLevelPk(0);
             itemDAO.insertSnLowerLevel(lowerRecord);
