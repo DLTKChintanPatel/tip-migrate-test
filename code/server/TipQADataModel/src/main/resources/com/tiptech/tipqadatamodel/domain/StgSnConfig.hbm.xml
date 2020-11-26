@@ -114,7 +114,7 @@
             <column length="10" name="LL_REV"/>
         </property>
         <property name="llSerialNumber" type="string">
-            <column length="10" name="LL_SERIAL_NUMBER"/>
+            <column length="40" name="LL_SERIAL_NUMBER"/>
         </property>
         <property name="softwareCscName" type="string">
             <column length="20" name="SOFTWARE_CSC_NAME"/>
@@ -228,7 +228,7 @@
             <column length="60" name="UL_TRACE_CODE"/>
         </property>
         <property name="ulWorkOrder" type="string">
-            <column length="50" name="UL_WORK_ORDER" not-null="true"/>
+            <column length="50" name="UL_WORK_ORDER"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
             <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>

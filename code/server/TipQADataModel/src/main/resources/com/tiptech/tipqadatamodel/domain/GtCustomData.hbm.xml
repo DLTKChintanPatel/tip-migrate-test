@@ -44,7 +44,7 @@
             <column name="REVISION" precision="10" scale="0" not-null="true" />
         </property>
         <property name="toolNum" type="string">
-            <column name="TOOL_NUM" length="32" />
+            <column name="TOOL_NUM" length="32" not-null="true" />
         </property>
         <property name="screenName" type="string">
             <column name="SCREEN_NAME" length="80" not-null="true" />

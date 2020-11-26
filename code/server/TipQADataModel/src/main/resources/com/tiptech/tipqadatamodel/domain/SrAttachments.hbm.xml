@@ -28,7 +28,7 @@
             </column>
         </property>
         <property name="storeFile" type="string">
-            <column length="1" name="STORE_FILE" not-null="true">
+            <column length="1" name="STORE_FILE">
                 <comment>Flag to denote whether the attachment is embedded in the database or linked to a physical directory location.</comment>
             </column>
         </property>

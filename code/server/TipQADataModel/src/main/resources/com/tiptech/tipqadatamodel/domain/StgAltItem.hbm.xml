@@ -54,7 +54,7 @@
             </column>
         </property>
         <property name="supplierPartRev" type="string">
-            <column name="SUPPLIER_PART_REV" length="10">
+            <column name="SUPPLIER_PART_REV" length="20">
                 <comment>Supplier Part Revision.</comment>
             </column>
         </property>
@@ -70,7 +70,7 @@
             </column>
         </property>
         <property name="mfgPartRev" type="string">
-            <column name="MFG_PART_REV" length="10">
+            <column name="MFG_PART_REV" length="20">
                 <comment>Manufacturer Part Revision.</comment>
             </column>
         </property>

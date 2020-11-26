@@ -46,7 +46,7 @@
             <column name="V_NUMBER" length="30" not-null="true"/>
         </property>
         <property name="screenName" type="string">
-            <column name="SCREEN_NAME" length="80"/>
+            <column name="SCREEN_NAME" length="80" not-null="true"/>
         </property>
         <property name="GUiElementsFk" type="long">
             <column name="G_UI_ELEMENTS_FK" precision="10" scale="0" not-null="true" />

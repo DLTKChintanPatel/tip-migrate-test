@@ -51,7 +51,7 @@ Contributor(s):
                 </column>
             </key-property>
             <key-property name="joinText" type="string">
-                <column length="1024" name="JOIN_TEXT" not-null="true">
+                <column length="302" name="JOIN_TEXT" not-null="true">
                     <comment>This will be a join string for this qType/table</comment>
                 </column>
             </key-property>
