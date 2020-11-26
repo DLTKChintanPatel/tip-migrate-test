@@ -2005,7 +2005,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.selectInventoryItemNumber()" ng-attr-title="{{vm.vari[0].OK }}">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.objectIsEmpty(vm.tempInventoryItemData)" ng-click="vm.selectInventoryItemNumber()" ng-attr-title="{{vm.vari[0].OK }}">
                     <div>{{vm.vari[0].OK }}</div>
                 </button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal"  ng-click="vm.clearInventoryItemNumberdata()"  ng-attr-title="{{vm.vari[0].CANCEL }}">

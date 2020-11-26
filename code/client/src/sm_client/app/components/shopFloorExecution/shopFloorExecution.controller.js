@@ -1,4 +1,4 @@
-// LINT_TAG 77F112D2632037473C3C50A3DE69FE248414E5ABD0F5A222BB8C2380E4F3B521
+// LINT_TAG 31E3D51B630BAC5C1784115064F4CA892A17C4509461A88D124740D2D2AF75FD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -166,6 +166,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.overrideInv = false;
         this.showDetailsForQty = false;
         this.suppressingMatAllocForInventory = false;
+        this.tempInventoryItemData = {};
 
         if (this.vari) {
             if (this.domain.QEChoices.length == 0) {
@@ -10799,18 +10800,6 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element('#inventoryItemNumberPrompt').modal('show');
             });
             return;
-        } else {
-            this.dataService.getCurrentDBTime().then(result => {
-                if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeExpirationDate) && new Date(result.data.currentDate).setHours(0, 0, 0, 0) > new Date(this.tempInventoryItemData.shelfLifeExpirationDate)) {
-                    this.expirationWarningFromMaterialAllocationLoad = true;
-                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                    openMaterialExpirationWarningMessages(this, warningMessage, [ this.tempInventoryItemData ]);
-                } else if (!this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate) && new Date(result.data.currentDate) > new Date(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
-                    this.expirationWarningFromMaterialAllocationLoad = true;
-                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                    openMaterialExpirationWarningMessages(this, warningMessage, [ this.tempInventoryItemData ]);
-                }
-            });
         }
 
         let params = {
