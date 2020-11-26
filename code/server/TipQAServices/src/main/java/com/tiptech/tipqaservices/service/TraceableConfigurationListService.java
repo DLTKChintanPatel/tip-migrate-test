@@ -1,4 +1,4 @@
-// LINT_TAG A3EE66B1CC870A871BBF91A1E0B38F1C83FBBDCC9E2CB7C1AD65DDBAC3265A4C
+// LINT_TAG 264B1927BACB04B247BF43A1A44A51E00062F0BE09BB645973431FFDF900487E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2186,6 +2186,7 @@ public class TraceableConfigurationListService {
             lowerRecordExt.setSnLowerLevel(lowerRecord);
             lowerRecord.setUlRev(upperLevel.getUlRev());
             lowerRecord.setSnLowerLevelPk(0);
+            lowerRecordExt.setSnLowerLevelPk(0);
             itemDAO.insertSnLowerLevel(lowerRecord);
         }
 
