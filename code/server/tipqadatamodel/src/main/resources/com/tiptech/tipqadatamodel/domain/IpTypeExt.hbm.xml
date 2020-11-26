@@ -15,7 +15,7 @@
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="typeCode" type="string">
-            <column name="TYPE_CODE" length="2" not-null="true">
+            <column name="TYPE_CODE" length="10" not-null="true">
                 <comment>Type Code: The user-defined record types. A two position alpha character field.</comment>
             </column>
         </property>

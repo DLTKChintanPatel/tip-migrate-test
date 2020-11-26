@@ -23,7 +23,7 @@
             <column length="50" name="PART_NUMBER" not-null="true"/>
         </property>
         <property name="partRevision" type="string">
-            <column length="20" name="PART_REVISION" not-null="true"/>
+            <column length="20" name="PART_REVISION"/>
         </property>
         <property name="priorPlanOnHold" type="string">
             <column length="1" name="PRIOR_PLAN_ON_HOLD" not-null="true"/>

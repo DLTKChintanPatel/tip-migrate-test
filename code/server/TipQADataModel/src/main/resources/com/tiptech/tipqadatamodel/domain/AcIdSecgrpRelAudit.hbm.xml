@@ -49,7 +49,7 @@
       </column>
     </property>
     <property name="primarySecGroup" type="string">
-      <column length="1" name="PRIMARY_SEC_GROUP ">
+      <column length="1" name="PRIMARY_SEC_GROUP " default="'F'">
         <comment>Primary security group</comment>
       </column>
     </property>

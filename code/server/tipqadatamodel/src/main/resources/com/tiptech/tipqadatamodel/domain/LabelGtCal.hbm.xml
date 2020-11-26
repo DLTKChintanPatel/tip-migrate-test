@@ -41,7 +41,7 @@
             </column>
         </property>
         <property name="passFail" type="string">
-            <column name="PASS_FAIL" length="50">
+            <column name="PASS_FAIL" length="1">
                 <comment>Pass Fail Status: Denotes whether item / field has Passed or Failed</comment>
             </column>
         </property>

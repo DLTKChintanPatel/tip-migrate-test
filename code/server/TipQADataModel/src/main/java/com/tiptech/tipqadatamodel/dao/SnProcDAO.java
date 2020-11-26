@@ -1,4 +1,4 @@
-// LINT_TAG 66483D1BF2D0CB4982BA7E983C14733A5A958AAB88E9657C3EA433B89DC330DE
+// LINT_TAG 9DA897A1EE307FDB57176A0A57F4E1C21C82D698627A7F04E14CA98C47D4260C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -287,7 +287,9 @@ public class SnProcDAO extends BaseDAO {
             snTransHist.setDefectnum( "0" );
             snTransHist.setRetestInsp( snTransCurr.getReworkStep() );
             if (!isNull(sfeParams)) {
-                PropertyHelper.copyProperties( sfeParams, snTransHist );
+                snTransHist.setBatchNumber(sfeParams.getBatchNumber());
+                snTransHist.setTransHistMtsn(sfeParams.getGroupNoteMtsn());
+                snTransHist.setAttachmentGrp(sfeParams.getGroupNoteAttachGrp());
             }
             
             if(aRequest != null){

@@ -40,16 +40,16 @@
             </column>
         </property>
         <property name="period" type="string">
-            <column length="1" name="PERIOD"/>
+            <column length="10" name="PERIOD"/>
         </property>
         <property name="periodType" type="string">
-            <column length="1" name="PERIOD_TYPE"/>
+            <column length="10" name="PERIOD_TYPE"/>
         </property>
         <property name="trendAverage" type="string">
-            <column length="1" name="TREND_AVERAGE"/>
+            <column length="10" name="TREND_AVERAGE"/>
         </property>
         <property name="trendSum" type="string">
-            <column length="1" name="TREND_SUM"/>
+            <column length="10" name="TREND_SUM"/>
         </property>
         <property name="rStatus" type="string">
             <column length="1" name="R_STATUS" not-null="true"/>
@@ -81,12 +81,12 @@
             <column length="7" name="NEXT_START_TIME"/>
         </property>
         <property name="trendLow" type="big_decimal">
-            <column name="TREND_LOW" precision="14" scale="4" not-null="true">
+            <column name="TREND_LOW" precision="10" scale="4">
                 <comment>Lower bound of trend</comment>
             </column>
         </property>
         <property name="trendHigh" type="big_decimal">
-            <column name="TREND_HIGH" precision="14" scale="4">
+            <column name="TREND_HIGH" precision="10" scale="4">
                 <comment>Higher bound of trend</comment>
             </column>
         </property>

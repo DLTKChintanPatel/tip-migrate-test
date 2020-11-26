@@ -8,9 +8,9 @@ public class DatabaseColumnProperties {
     boolean foreignKey;
 
     public DatabaseColumnProperties(String columnName, int columnSize, String colmunType, Boolean isNullable) {
-        this.columnName = columnName;
+        this.columnName = (columnName == null) ? null : columnName.toUpperCase().trim();
         this.columnSize = columnSize;
-        this.colmunType = colmunType;
+        this.colmunType = (colmunType == null) ? null : colmunType.trim();
         this.isNullable = isNullable;
     }
 

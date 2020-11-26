@@ -1,4 +1,4 @@
-// LINT_TAG 1CEAD9C00419FBFBE4B63682431CAFB3BCBBD43783AEDE258522C92C51A6347
+// LINT_TAG 9D1BB0B1D0FB588CB545FF1C75840762F1BBF63411E23D9C3DBE520568D7A9AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1555,6 +1555,9 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             if (isNullorEmpty(riMaster.getSupplier())) {
                 riMaster.setSupplier(dfltKeyValue);
+            }
+            if (isNullorEmpty(riMaster.getSiteCode())) {
+                riMaster.setSiteCode(dfltKeyValue);
             }
             if (isNullorEmpty(riMaster.getManufacturer())) {
                 riMaster.setManufacturer(dfltKeyValue);

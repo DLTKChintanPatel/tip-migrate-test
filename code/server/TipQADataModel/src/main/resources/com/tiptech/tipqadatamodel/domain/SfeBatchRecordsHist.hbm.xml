@@ -10,7 +10,7 @@
             </generator>
         </id>
         <property name="sfeBatchRecordsPk" type="long">
-            <column name="SFE_BATCH_RECORDS_PK" precision="10" scale="0"/>
+            <column name="SFE_BATCH_RECORDS_PK" precision="10" scale="0" not-null="true"/>
         </property>
         <property name="whoModified" type="string">
             <column name="WHO_MODIFIED" length="8" not-null="true" />

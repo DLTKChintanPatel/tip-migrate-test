@@ -18,19 +18,19 @@
             </column>
         </property>
         <property name="receiverNum" type="string">
-            <column name="RECEIVER_NUM" length="50" not-null="true">
+            <column name="RECEIVER_NUM" length="50">
                 <comment>Receiver Number: The number of the Receiving Report on which the parts were received at the
                     site.
                 </comment>
             </column>
         </property>
         <property name="poNumber" type="string">
-            <column name="PO_NUMBER" length="20" not-null="true">
+            <column name="PO_NUMBER" length="20">
                 <comment>PO Number: Purchase Order Number (from Host).</comment>
             </column>
         </property>
         <property name="lineNumber" type="java.lang.Long">
-            <column name="LINE_NUMBER" precision="10" scale="0" not-null="true">
+            <column name="LINE_NUMBER" precision="10" scale="0">
                 <comment>PO Line Number: The number of the line item on the purchase order associated with a material
                     receipt (Purchase Order Line Number from Host).
                 </comment>
