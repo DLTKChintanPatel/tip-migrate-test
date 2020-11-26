@@ -1,4 +1,4 @@
-// LINT_TAG C3DAB9B9467F9DFFE2E40C572D790107A2D819C4C75895FD724E60EDA0D8DD88
+// LINT_TAG 20288FE098FE4DDFA3582EF172F80095BF9EE80E6D81D4BDC09762D52F578791
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1790,10 +1790,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             "Vendor record: vNumber " + vNumber,logs);
                     StgVendor stgVendor = new StgVendor();
                     stgVendor.setTransType("A");
-                    stgVendor.setvNumber(vNumber);
+                    stgVendor.setVNumber(vNumber);
                     stgVendor.setBusinessUnit(agentInfo.getBusinessUnit());
-                    stgVendor.setvName(vName);
-                    stgVendor.setvType(vType);
+                    stgVendor.setVName(vName);
+                    stgVendor.setVType(vType);
                     stgVendor.setSubtierType("P");
                     stgVendor.setrStatus("A");
                     stgVendor.setHostLastModifiedDate(hostRecordDate);

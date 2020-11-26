@@ -1,4 +1,4 @@
-// LINT_TAG AF77939E92096B0BC3BD6E89499302F61B5D60AD2C553A25FEA5803B982580BF
+// LINT_TAG C416712FFE4A6534E77797758AC6AC625E443755A0175A207DB1DC0C4A26ED92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4621,8 +4621,8 @@ public class InterfaceToTipQaDataService {
                     }
                     for (StgVendor stgVendor : stgVendors) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Vendor record: " + stgVendor.getvNumber(), logs);
-                        GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getvNumber());
+                                "Vendor record: " + stgVendor.getVNumber(), logs);
+                        GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getVNumber());
                         Boolean newRecord = !(gVendor.getGVendorPk() > 0L);
 
                             gVendor.setRStatus("A");
@@ -4672,13 +4672,13 @@ public class InterfaceToTipQaDataService {
                             if (saveResult && newRecord && "F".equals(ASBSC)) {
 
                                 GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit,
-                                        stgVendor.getvNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(),
+                                        stgVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(),
                                         false);
                                 if (gVendorSites.getGVendorSitesPk() == 0) {
                                     gVendorSites = getDefaultVendorSite(
                                             EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
                                     gVendorSites.setBusinessUnit(businessUnit);
-                                    gVendorSites.setVNumber(stgVendor.getvNumber());
+                                    gVendorSites.setVNumber(stgVendor.getVNumber());
                                     gVendorSitesDAO.saveOrUpdateGVendorSites(gVendorSites);
                                 }
                                 updateChildVendorsSites(businessUnit, gVendor.getVNumber(),
@@ -4686,7 +4686,7 @@ public class InterfaceToTipQaDataService {
                             }
 
                             ///if vendor type is not in SR_VENDOR_TYPE table then insert into SR_VENDOR_TYPE
-                            String vType = gVendor.getVType();
+                            String vType = gVendor.getVType().trim();
                             if (!isNull(vType) && !vendorTypeList.contains(vType)) {
                                 insetSrVendorType(vType, businessUnit);
                                 vendorTypeList.add(vType);

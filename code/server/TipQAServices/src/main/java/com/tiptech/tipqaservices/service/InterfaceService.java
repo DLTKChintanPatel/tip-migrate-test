@@ -1,4 +1,4 @@
-// LINT_TAG 5D25C41FD29485722F80B1369AB6E9B4634AB7E210B1EADE8E43C02FC52A3868
+// LINT_TAG 6D339C1108E37864588AAF08186420C45B74D9CF9BF41A98123B59A3F12BE4DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2410,7 +2410,7 @@ public class InterfaceService {
                     if(!stgVendorData.isEmpty()) {
                         List<FilterOptionsDTO> vendorChildTablesFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("vNumber", "=", "string");
-                        List<String> filterChildValues = stgVendorData.stream().map(StgVendor::getvNumber).collect(Collectors.toList());
+                        List<String> filterChildValues = stgVendorData.stream().map(StgVendor::getVNumber).collect(Collectors.toList());
                         childFilter.setStringValues(filterChildValues);
                         AgentMaintenanceGridDataQueryDTO<StgVendorSites> vendorSitesGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgVendorSites.class, request, false);
                         vendorSitesGridDataQueryDTO.setHostMrpType(null);

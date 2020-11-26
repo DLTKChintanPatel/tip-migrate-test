@@ -1,4 +1,4 @@
-// LINT_TAG DB5139FC117DC6BC705413D2028920171BF919A9DCB2990F9335C25D75CA8696
+// LINT_TAG 8ED0A01A45AA92A02771B8E6F2BAFBE51F03B0E17704F2515F65C3F080B7B2F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2616,10 +2616,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Vendor record: " + vNumber,logs);
                         StgVendor stgVendor = new StgVendor();
                         stgVendor.setTransType("A");
-                        stgVendor.setvNumber(vNumber);
+                        stgVendor.setVNumber(vNumber);
                         stgVendor.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgVendor.setvName(vName);
-                        stgVendor.setvType(vType);
+                        stgVendor.setVName(vName);
+                        stgVendor.setVType(vType);
                         stgVendor.setSubtierType("P");
 
                         Date currentDbDate = dateUtils.getCurrentDBDate();
