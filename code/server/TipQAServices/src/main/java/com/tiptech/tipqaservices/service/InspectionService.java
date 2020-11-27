@@ -1,4 +1,4 @@
-// LINT_TAG 1AF9FB4D33C62ABFCAFE0B3B1EB29980C220332FA9D17CE0A7735F195E7CC79A
+// LINT_TAG 413D1CF57536DBB9700E903CD9DEE0C2B9F48C6BF573853F9B1DE732F9789520
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -436,6 +436,9 @@ public class InspectionService {
 
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
+
+    @Autowired
+    private UtilService utilService;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -6019,7 +6022,7 @@ public class InspectionService {
                 memoRequest.setBusinessUnit(ipRecord.getBusinessUnit());
                 MemoResponseDTO memoResponseDTO = memoService.getMemoText( memoRequest, ipRecord.getBusinessUnit(), false );
                 if (!isNull(memoResponseDTO) && !isNullorEmpty(memoResponseDTO.getText())) {
-                    inspectorRemarks = memoResponseDTO.getText();
+                    inspectorRemarks = utilService.removeImageTagFromHtml(memoResponseDTO.getText());
                 }
             }
             for (InspectionCriteriaDTO ipCriteria : ipRecordDetail.getSpecificCriteriaDTOList()) {
@@ -6703,4 +6706,5 @@ public class InspectionService {
 
         return response;
     }
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9D1BB0B1D0FB588CB545FF1C75840762F1BBF63411E23D9C3DBE520568D7A9AE
+// LINT_TAG 959FBCC98EC38FFE0AF13C4B43486CABD93BDC626304A7F9D405D183C715D0D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -302,6 +302,9 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     @Autowired
     private RiSetupDAO riSetupDAO;
+
+    @Autowired
+    private UtilService utilService;
     
 
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
@@ -1877,8 +1880,10 @@ public class ReceivingInspectionCodeMaintenanceService {
                         if(criteria.getResultMtsn() == null) {
                             criteria.setResultMtsn(0L);
                         }
-                        criteria.setResultComments(getMemoHtmlForRI(criteria.getResultMtsn(), measure.getBusinessUnit()));
-                        criteria.setInstructionComments(getMemoHtmlForRiInstruction(criteria.getInstMtsn(), measure.getBusinessUnit(), criteria.getCritCode(), criteria.getCritRev(), measure.getCritSn(), measure.getCritType(), riSetup.getReqCritApproval()));
+                        String resultComment = getMemoHtmlForRI(criteria.getResultMtsn(), measure.getBusinessUnit());
+                        String instructionComment = getMemoHtmlForRiInstruction(criteria.getInstMtsn(), measure.getBusinessUnit(), criteria.getCritCode(), criteria.getCritRev(), measure.getCritSn(), measure.getCritType(), riSetup.getReqCritApproval());
+                        criteria.setResultComments(utilService.removeImageTagFromHtml(resultComment));
+                        criteria.setInstructionComments(utilService.removeImageTagFromHtml(instructionComment));
                         if (criteria.getResultAttachmentGrp() != 0) {
                             criteria.setResultAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getResultAttachmentGrp()), "G"));
                             if(request.isIncludeInspectionCriteria()) {
@@ -2425,4 +2430,5 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         return riMaster;
     }
+
 }
