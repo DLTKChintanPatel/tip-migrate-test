@@ -1,4 +1,4 @@
-// LINT_TAG F25E1C28528CD0E6B621875DF016E0DF1C1BBF7ED99EE01F6DBF278A9ABB8AF7
+// LINT_TAG 8D291B51CAB8DDAC4F6C6ADE0DC4B5FF7E8EB5C5E1EAEE4006471CC2B5A26B54
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3791,15 +3791,17 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = this.vari[0].NOT_WITNESSED_SN_WARN;
                     this.warningMessage = this.warningMessage.replace("%1%", notWitnessWarnList);
                     if (!this.objectIsEmpty(groupManagementInfo)) {
+                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, false);
                         this.fromGroupManagement = true;
                         this.completeGroupRow = groupManagementInfo;
+                    } else {
+                        angular.element("#notWitnessedSnWarn").modal("show");
                     }
-                    angular.element("#notWitnessedSnWarn").modal("show");
                 } else if (reqSfeWitness == 'P') {
                     this.warningMessage = this.vari[0].NOT_WITNESSED_SN_PREV;
                     this.warningMessage = this.warningMessage.replace("%1%", notWitnessWarnList);
                     if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
+                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
                     } else {
                         angular.element("#notWitnessedSnPrev").modal("show");
                     }
@@ -4001,11 +4003,16 @@ class ShopFloorExecutionController extends ComponentController {
                                             if (this.domain.workOrderSerializable && this.isLastStep(workOrderOperationStep, gridData)) {
                                                 this.materialAllocationCureValidation(workOrderOperationStep, serialNumberList).then(() => {
                                                     if (this.failedMatAllocs != null && this.failedMatAllocs.length > 0) {
-                                                        this.domain.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MAT_ALLOC_HAS_NOT_BEEN_CURED"), this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
-                                                            if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                                                                this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll, groupManagementInfo);
-                                                            }
-                                                        });
+                                                        let warningMessage = this.getVariMessage("ONE_OR_MAT_ALLOC_HAS_NOT_BEEN_CURED");
+                                                        if (!this.objectIsEmpty(groupMangementInfo)) {
+                                                            this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", warningMessage, false);
+                                                        } else {
+                                                            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+                                                                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                                                    this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll, groupManagementInfo);
+                                                                }
+                                                            });
+                                                        }
                                                     } else {
                                                         this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll, groupManagementInfo);
                                                     }
@@ -4189,7 +4196,7 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element("#sfeCompletePartialBatchSelctionPrompt").modal("hide");
             this.warningMessage = this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO;
             if (!this.objectIsEmpty(groupManagementInfo)) {
-                this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
+                this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
             } else {
                 angular.element("#warningModalParent").modal("show");
             }
@@ -4199,7 +4206,7 @@ class ShopFloorExecutionController extends ComponentController {
             let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace("%1%", completionQty);
             this.warningMessage = warningMessage.replace("%2%", workOrderQty - qtyMfg);
             if (!this.objectIsEmpty(groupManagementInfo)) {
-                this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
+                this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
             } else {
                 angular.element("#warningModalParent").modal("show");
             }
@@ -4222,16 +4229,18 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
                     //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     if (!this.objectIsEmpty(groupManagementInfo)) {
+                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, false);
                         this.fromGroupManagement = true;
                         this.completeGroupRow = groupManagementInfo;
+                    } else {
+                        angular.element("#notWitnessedQuantityWarn").modal("show");
                     }
-                    angular.element("#notWitnessedQuantityWarn").modal("show");
                     deferred.reject();
                 } else if (reqSfeWitness == 'P') {
                     this.warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_PREV;
                     //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
+                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
                     } else {
                         angular.element("#notWitnessedQuantityPrev").modal("show");
                     }
@@ -4309,7 +4318,7 @@ class ShopFloorExecutionController extends ComponentController {
                         });
                         warningMessage = warningMessage.replace('%1%', replaceMessage);
                         if (!this.objectIsEmpty(groupManagementInfo)) {
-                            this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", warningMessage);
+                            this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", warningMessage, true);
                         } else {
                             this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
@@ -4382,7 +4391,7 @@ class ShopFloorExecutionController extends ComponentController {
                             }
                         });
                         if (!this.objectIsEmpty(groupManagementInfo)) {
-                            self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMsg);
+                            self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMessage, true);
                         } else {
                             angular.element('#sfeWarningMessWithGrid').modal('show');
                         }
@@ -4391,14 +4400,16 @@ class ShopFloorExecutionController extends ComponentController {
                             self.warningMessage = self.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", data.data.openNcList.toString());
                             this.serialsForExtendCheck = serialNumberList;
                             if (!this.objectIsEmpty(groupManagementInfo)) {
+                                self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMessage, false);
                                 this.fromGroupManagement = true;
                                 this.completeGroupRow = groupManagementInfo;
+                            } else {
+                                angular.element("#serialValidationYesNoModal").modal("show");
                             }
-                            angular.element("#serialValidationYesNoModal").modal("show");
                         } else if (allowProWOpennc == "F" && (data.data.openNcList.length > 0)) {
                             self.warningMessage = self.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%1%", data.data.openNcList.toString());
                             if (!this.objectIsEmpty(groupManagementInfo)) {
-                                self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMsg);
+                                self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMsg, true);
                             } else {
                                 angular.element("#warningModalParent").modal("show");
                             }
@@ -4437,7 +4448,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (this.shopToolsGridData && this.shopToolsGridData.length < minToolsRequired) {
                     this.warningMessage = this.vari[0].MINIMUM_TOOLS_PREVENT;
                     if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
+                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
                     } else {
                         angular.element("#notWitnessedQuantityPrev").modal("show");
                     }
@@ -5893,7 +5904,7 @@ class ShopFloorExecutionController extends ComponentController {
                 deferred.resolve();
             } else {
                 if (!this.objectIsEmpty(groupManagementInfo)) {
-                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
+                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
                 } else {
                     if (this.domain.fromSfeInstruction) {
                         this.scope.$broadcast('OPERATION_CHANGED');
@@ -7082,7 +7093,7 @@ class ShopFloorExecutionController extends ComponentController {
                 } else if (spcDataEntries && spcDataEntries.length > 0) {
                     this.warningMessage = this.getVariMessage("NO_SPC_SETUP_AVAILABLE");
                     if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
+                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
                     } else {
                         this.openWarningModel();
                     }
@@ -8150,7 +8161,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
             if (!this.objectIsEmpty(groupManagementInfo)) {
-                this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
+                this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
             } else {
                 angular.element("#sfeWarningMessWithGrid").modal('show');
             }
@@ -9219,7 +9230,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (index > -1) {
                     this.warningMessage = this.vari[0].NO_TIME_LAPSE_END_TIME;
                     if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
+                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage, true);
                     } else {
                         angular.element('#sfeWarningMess').modal('show');
                     }
@@ -13427,7 +13438,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     disableDeleteGroupWoRow() {
-        return !(this.domain.groupManagementWoGridData && this.domain.groupManagementWoGridData.length > 0) || !this.domain.selectedGroupManagementWoTabListingRow || (this.domain.selectedGroupManagementWoTabListingRow.groupQuantity != 0 && !this.domain.selectedGroupManagementWoTabListingRow.isNew);
+        return !(this.domain.groupManagementWoGridData && this.domain.groupManagementWoGridData.length > 0) || !this.domain.selectedGroupManagementWoTabListingRow || (this.domain.selectedGroupManagementWoTabListingRow.groupStatus == 'C');
     }
 
     disableNewGroupWoRow() {
@@ -13576,7 +13587,6 @@ class ShopFloorExecutionController extends ComponentController {
                         groupCreateDtoList.push(groupCreateDto);
                     });
                 } else {
-                    //TODO: Need to discuss and change the message to language variable
                     this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALID_WORK_ORDER_SERIAL_NUMBER_COMBINATION_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -13704,74 +13714,105 @@ class ShopFloorExecutionController extends ComponentController {
         return deferred.promise;
     }
 
-    completeGroup() {
+    formCompletionFailMsg(message, rec) {
+        let msg = this.getVariMessage("COMPLETE_GROUP_FAILURE_MESSAGE");
+        msg = msg.replace("%1%", rec.workOrder);
+        msg = msg.replace("%2%", rec.stepOrder);
+        msg = msg.replace("%3%", rec.stepOrderSub);
+        msg = msg.replace("%4%", message);
+        return msg;
+    }
+
+    confirmCompleteGroup() {
         this.domain.messageDialogBoxService.show(this.getVariMessage("WOULD_YOU_LIKE_TO_PERFORM_COMPLETION_VALIDATAION_ON_ALL_OPERATION_STEPS"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                let saveDataGetReqDtos = [];
-                for (let i = 0; i < this.domain.groupManagementWoGridData.length; i++) {
-                    let groupManagementWoGridRow = this.domain.groupManagementWoGridData[i];
-                    if (groupManagementWoGridRow.groupStatus == 'O') {
-                        let elemsInStep = this.getAllElementsInAStepForGroupManagement(this.domain.customElementDtoList[i]);
-                        let elemIds = elemsInStep.map(elem => elem.elementId);
-                        let reqDto = {
-                            "elementId":    elemIds,
-                            "moduleSn":     groupManagementWoGridRow.minStepSn,
-                            "businessUnit": groupManagementWoGridRow.businessUnit
-                        };
-                        saveDataGetReqDtos.push(reqDto);
-                    }
-                }
-                let params = {
-                    "requestDtos":  saveDataGetReqDtos,
-                    "businessUnit": this.userData.businessUnit
+                this.completeGroup();
+            }
+        });
+    }
+
+    completeGroup() {
+        let saveDataGetReqDtos = [];
+        for (let i = 0; i < this.domain.groupManagementWoGridData.length; i++) {
+            let groupManagementWoGridRow = this.domain.groupManagementWoGridData[i];
+            if (groupManagementWoGridRow.groupStatus == 'O') {
+                let elemsInStep = this.getAllElementsInAStepForGroupManagement(this.domain.customElementDtoList[i]);
+                let elemIds = elemsInStep.map(elem => elem.elementId);
+                let reqDto = {
+                    "elementId":    elemIds,
+                    "moduleSn":     groupManagementWoGridRow.minStepSn,
+                    "businessUnit": groupManagementWoGridRow.businessUnit
                 };
-                this.dataService.getSavedElementDataForMultipleSn(params).then(data => {
-                    if (data.data.message) {
-                        let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (data.data.stepsCustomElementsData && data.data.stepsCustomElementsData.length > 0) {
-                            this.domain.saveElementDataForGroupManagment = data.data.stepsCustomElementsData;
-                        } else {
-                            this.domain.saveElementDataForGroupManagment = null;
+                saveDataGetReqDtos.push(reqDto);
+            }
+        }
+        let params = {
+            "requestDtos":  saveDataGetReqDtos,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getSavedElementDataForMultipleSn(params).then(data => {
+            if (data.data.message) {
+                let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.data.stepsCustomElementsData && data.data.stepsCustomElementsData.length > 0) {
+                    this.domain.saveElementDataForGroupManagment = data.data.stepsCustomElementsData;
+                } else {
+                    this.domain.saveElementDataForGroupManagment = null;
+                }
+                this.domain.groupManagementCompleteBatchDeferred = null;
+                this.domain.groupManagementCompletionStatusAndMsg = [];
+                this.domain.groupManagementWoGridData.forEach(row => {
+                    let statusObj = {
+                        "stepSn":               row.minStepSn,
+                        "status":               row.groupStatus == "O" && row.operationStatus != "C" ? "not started" : "completed",
+                        "warningMsg":           "",
+                        "failureMsg":           "",
+                        "sfeWorkOrderGroupsPk": row.sfeWorkOrderGroupsPk
+                    };
+                    this.domain.groupManagementCompletionStatusAndMsg.push(statusObj);
+                });
+                this.domain.preventCompletionInGroup = false;
+                this.performCompleteGroups().then(() => {
+                    this.fromGroupManagement = false;
+                    this.completeGroupRow = null;
+                    let failedMsg = "";
+                    this.domain.groupManagementCompletionStatusAndMsg.forEach(obj => {
+                        if (obj.status == "failed") {
+                            let rec = this.domain.groupManagementWoGridData.find(record => record.sfeWorkOrderGroupsPk == obj.sfeWorkOrderGroupsPk);
+                            if (this.domain.preventCompletionInGroup && !this.isNullOrEmpty(obj.failureMsg)) {
+                                failedMsg += this.formCompletionFailMsg(obj.failureMsg, rec);
+                            } else if (!this.domain.preventCompletionInGroup && !this.isNullOrEmpty(obj.warningMsg)) {
+                                failedMsg += this.formCompletionFailMsg(obj.warningMsg, rec);
+                            }
                         }
-                        this.domain.groupManagementCompleteBatchDeferred = null;
-                        this.domain.groupManagementCompletionStatusAndMsg = [];
-                        this.domain.groupManagementWoGridData.forEach(row => {
-                            let statusObj = {
-                                "stepSn":               row.minStepSn,
-                                "status":               row.groupStatus == "O" && row.operationStatus != "C" ? "not started" : "completed",
-                                "warningMsg":           "",
-                                "sfeWorkOrderGroupsPk": row.sfeWorkOrderGroupsPk
-                            };
-                            this.domain.groupManagementCompletionStatusAndMsg.push(statusObj);
-                        });
-                        this.performCompleteGroups().then(() => {
-                            this.fromGroupManagement = false;
-                            this.completeGroupRow = null;
-                            let failedMsg = "";
-                            this.domain.groupManagementCompletionStatusAndMsg.forEach(obj => {
-                                if (obj.status == "failed") {
-                                    let msg = this.getVariMessage("COMPLETE_GROUP_FAILURE_MESSAGE");
-                                    let rec = this.domain.groupManagementWoGridData.find(record => record.sfeWorkOrderGroupsPk == obj.sfeWorkOrderGroupsPk);
-                                    msg = msg.replace("%1%", rec.workOrder);
-                                    msg = msg.replace("%2%", rec.stepOrder);
-                                    msg = msg.replace("%3%", rec.stepOrderSub);
-                                    msg = msg.replace("%4%", obj.warningMsg);
-                                    failedMsg += msg;
+                    });
+                    if (failedMsg != "") {
+                        if (this.domain.preventCompletionInGroup) {
+                            this.domain.messageDialogBoxService.show(failedMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.actionAfterGroupCompletionProcessDone();
+                        } else {
+                            this.domain.messageDialogBoxService.show(failedMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.completeGroup();
+                                } else {
+                                    this.actionAfterGroupCompletionProcessDone();
                                 }
                             });
-                            if (failedMsg != "") {
-                                this.domain.messageDialogBoxService.show(failedMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            }
-                            this.setGroupManagementListingRows(this.domain.selectedGroupManagementWoTabListingRow);
-                            this.domain.showGroupManagementFooter = false;
-                            this.goToGroupManagementWorkOrderTab(true);
-                        });
+                        }
+                    } else {
+                        this.actionAfterGroupCompletionProcessDone();
                     }
                 });
             }
         });
+    }
+
+    actionAfterGroupCompletionProcessDone() {
+        this.domain.preventCompletionInGroup = false;
+        this.setGroupManagementListingRows(this.domain.selectedGroupManagementWoTabListingRow);
+        this.domain.showGroupManagementFooter = false;
+        this.goToGroupManagementWorkOrderTab(true);
     }
 
     performCompleteGroups() {
@@ -13787,12 +13828,20 @@ class ShopFloorExecutionController extends ComponentController {
         return this.domain.groupManagementCompleteBatchDeferred.promise;
     }
 
-    checkForGroupCompletionDeferResolve(groupManagementInfo, status, warningMsg) {
+    checkForGroupCompletionDeferResolve(groupManagementInfo, status, warningMsg, prevent) {
         if (!this.objectIsEmpty(groupManagementInfo)) {
             let statusObj = this.domain.groupManagementCompletionStatusAndMsg.find(record => record.sfeWorkOrderGroupsPk == groupManagementInfo.sfeWorkOrderGroupsPk);
             statusObj.status = status;
+            if (status == "completed") {
+                groupManagementInfo.groupStatus = 'C';
+            }
             if (warningMsg) {
-                statusObj.warningMsg = statusObj.warningMsg + warningMsg;
+                if (prevent) {
+                    this.domain.preventCompletionInGroup = true;
+                    statusObj.failureMsg = statusObj.failureMsg + warningMsg;
+                } else {
+                    statusObj.warningMsg = statusObj.warningMsg + warningMsg;
+                }
             }
             let allDone = true;
             for (let i = 0; i < this.domain.groupManagementCompletionStatusAndMsg.length; i++) {
@@ -14860,24 +14909,24 @@ class ShopFloorExecutionController extends ComponentController {
                 };
                 if (e.dataField === "workOrder") {
                     e.editorElement.addClass("uppercase");
+                    this.domain.lastEditedSerializedGridCell = 'workOrder';
                     e.editorOptions.onValueChanged =  (args) => {
-                        this.domain.lastEditedSerializedGridCell = 'workOrder';
                         let message = self.validateSerializedGroupCreationGridFieldsEntry('workOrder', e.row.data, args.value, gridInfoObj.selectedRow);
 
                         self.actionAfterValidatingGroupCreationGridFields(message, 'workOrder', args.value, args.previousValue, gridInfoObj);
                     };
                 }
                 if (e.dataField === "stepOrder") {
+                    this.domain.lastEditedSerializedGridCell = 'stepOrder';
                     e.editorOptions.onValueChanged =  (args) => {
-                        this.domain.lastEditedSerializedGridCell = 'stepOrder';
                         let message = self.validateSerializedGroupCreationGridFieldsEntry('stepOrder', e.row.data, args.value, gridInfoObj.selectedRow);
 
                         self.actionAfterValidatingGroupCreationGridFields(message, 'stepOrder', args.value, args.previousValue, gridInfoObj);
                     };
                 }
                 if (e.dataField === "stepOrderSub") {
+                    this.domain.lastEditedSerializedGridCell = 'stepOrderSub';
                     e.editorOptions.onValueChanged =  (args) => {
-                        this.domain.lastEditedSerializedGridCell = 'stepOrderSub';
                         let message = self.validateSerializedGroupCreationGridFieldsEntry('stepOrderSub', e.row.data, args.value, gridInfoObj.selectedRow);
 
                         self.actionAfterValidatingGroupCreationGridFields(message, 'stepOrderSub', args.value, args.previousValue, gridInfoObj);
@@ -14885,8 +14934,8 @@ class ShopFloorExecutionController extends ComponentController {
                 }
                 if (e.dataField == 'serialNumber') {
                     e.editorElement.addClass("uppercase");
+                    this.domain.lastEditedSerializedGridCell = 'serialNumber';
                     e.editorOptions.onValueChanged = (args) => {
-                        this.domain.lastEditedSerializedGridCell = 'serialNumber';
                         self.takeActionOnSerialNumberValueGrpCreationGrid(e.row.data, args.value, gridInfoObj);
                     };
                 }
@@ -14987,7 +15036,7 @@ class ShopFloorExecutionController extends ComponentController {
             let stepOrderSub = fieldToBeVerified == 'stepOrderSub' ? fieldValue : selectedRow.stepOrderSub;
             recordFound = this.domain.validStepsCandidateForGroupCreate.filter(record =>
                 record.workOrder == selectedRow.workOrder
-                && record.operationCode == this.domain.opCodeForGroup
+                && record.operationCode == this.domain.selectedOperationRecordForGroupCreation.operationCode
                 && record.stepOrder == stepOrder
                 && record.stepOrderSub == stepOrderSub);
         }
@@ -15016,25 +15065,12 @@ class ShopFloorExecutionController extends ComponentController {
 
     takeActionOnSerialNumberValueGrpCreationGrid(rowData, changedSerialValue, gridInfoObj) {
         this.validateSerialNumberForSerializedGroupCreation(rowData, changedSerialValue).then(errorObj => {
-            if (errorObj.message) {
-                if (errorObj.prevent) {
-                    this.domain.messageDialogBoxService.show(errorObj.message, this.enums.MESSAGE_DIALOG_BOX.OK)
-                        .then(() => {
-                            if (errorObj.deleteRow) {
-                                this.initiateDeleteSerializedGroupCreationGridRow(gridInfoObj, true);
-                            } else {
-                                this.domain.currentSelectedSerialListingForGroupCreationRow.serialNumber = changedSerialValue;
-                                getGridInstance(this.domain.sfeSerialListingForGroupCreationGridContainer).selectRows(this.domain.currentSelectedSerialListingForGroupCreationRow, false);
-                            }
-                        });
+            if (errorObj) {
+                if (errorObj.deleteRow) {
+                    this.initiateDeleteSerializedGroupCreationGridRow(gridInfoObj, true);
                 } else {
-                    this.domain.messageDialogBoxService.show(errorObj.message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.serializedGroupGridSerialNumberValidationPassAction(changedSerialValue, gridInfoObj);
-                        } else {
-                            this.initiateDeleteSerializedGroupCreationGridRow(gridInfoObj, true);
-                        }
-                    });
+                    this.domain.currentSelectedSerialListingForGroupCreationRow.serialNumber = changedSerialValue;
+                    getGridInstance(this.domain.sfeSerialListingForGroupCreationGridContainer).selectRows(this.domain.currentSelectedSerialListingForGroupCreationRow, false);
                 }
             } else {
                 this.serializedGroupGridSerialNumberValidationPassAction(changedSerialValue, gridInfoObj);
@@ -15057,8 +15093,6 @@ class ShopFloorExecutionController extends ComponentController {
     validateSerialNumberForSerializedGroupCreation(selectedRow, serialEntered) {
         var deferred = this.$q.defer();
         let errorObj = {
-            "message":   null,
-            "prevent":   true,
             "deleteRow": true
         };
         let failureMessage = this.getVariMessage("PLEASE_ENTER_A_WORK_ORDER_SERIAL_NUMBER_COMBINATION");
@@ -15067,7 +15101,7 @@ class ShopFloorExecutionController extends ComponentController {
         let stepSpecificCandidate = this.findSpecificStepFromAllCandidates(selectedRow);
         if (this.objectIsEmpty(stepSpecificCandidate) || !stepSpecificCandidate.serializedWorkOrder
             || !stepSpecificCandidate.gSerialUnassigned || stepSpecificCandidate.gSerialUnassigned.length == 0) {
-            errorObj.message = failureMessage;
+            this.domain.messageDialogBoxService.show(failureMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             deferred.resolve(errorObj);
             return deferred.promise;
         }
@@ -15086,23 +15120,45 @@ class ShopFloorExecutionController extends ComponentController {
                 .map(gSerial => gSerial.serialnum);
             availableSerials = stepSpecificCandidate.gSerialUnassigned.filter(serialNum => !assignedSerialsInBatch.includes(serialNum));
             if (!availableSerials || availableSerials.length == 0) {
-                errorObj.message = failureMessage;
+                this.domain.messageDialogBoxService.show(failureMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 deferred.resolve(errorObj);
                 return deferred.promise;
             }
         }
 
         if (!availableSerials.includes(serialEntered)) {
-            errorObj.message = failureMessage;
+            this.domain.messageDialogBoxService.show(failureMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             deferred.resolve(errorObj);
             return deferred.promise;
         }
 
         if (this.isNullOrEmpty(selectedRow.stepOrder) || this.isNullOrEmpty(selectedRow.stepOrderSub) || this.isNullOrEmpty(selectedRow.workOrder)) {
-            errorObj.message = failureMessage;
+            this.domain.messageDialogBoxService.show(failureMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             errorObj.deleteRow = false;
             deferred.resolve(errorObj);
             return deferred.promise;
+        }
+
+        //check for duplicate rows
+        if (this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0) {
+            let idx = 0;
+            let alreadyHaveThisCombination = false;
+            this.domain.sfeSerialListingForGroupCreationGridData.forEach(serializedGroupRow => {
+                let { workOrder, serialNumber, stepOrder, stepOrderSub } = serializedGroupRow;
+                if (idx != this.domain.currentSelectedSerailListingForGroupCreationIdx
+                    && workOrder == this.domain.currentSelectedSerialListingForGroupCreationRow.workOrder
+                    && serialNumber == serialEntered
+                    && stepOrder == this.domain.currentSelectedSerialListingForGroupCreationRow.stepOrder
+                    && stepOrderSub == this.domain.currentSelectedSerialListingForGroupCreationRow.stepOrderSub) {
+                    alreadyHaveThisCombination = true;
+                }
+            });
+            if (alreadyHaveThisCombination) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_WORK_ORDER_SERIAL_NUMBER_COMBINATION"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                deferred.resolve(errorObj);
+                return deferred.promise;
+            }
+            idx += 1;
         }
 
         //Serial completion validation, requiremnt no WR-TWJ-2038-JMW-0002.15
@@ -15121,18 +15177,28 @@ class ShopFloorExecutionController extends ComponentController {
         ];
         this.prevalidate(serialList, false, groupMangementInfo).then(() => {
             if (this.domain.failedOpSerialNumbers && this.domain.failedOpSerialNumbers.length > 0) {
-                errorObj.message = this.getVariMessage("WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE");
-                errorObj.prevent = true;
+                this.domain.messageDialogBoxService.show(this.getVariMessage("WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 errorObj.deleteRow = true;
+                deferred.resolve(errorObj);
             } else if (this.domain.openNcSerialNumbers && this.domain.openNcSerialNumbers.length > 0) {
                 if (this.domain.selectedOperationRecordForGroupCreation.warnOfOpenNc == 'T') {
-                    errorObj.message = this.getVariMessage("WARN_MSG_WHEN_OPEN_NC").replace("%1%", this.domain.openNcSerialNumbers.toString());
-                    errorObj.prevent = false;
+                    let message = this.getVariMessage("WARN_MSG_WHEN_OPEN_NC").replace("%1%", this.domain.openNcSerialNumbers.toString());
+                    this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                deferred.resolve(null);
+                            } else {
+                                deferred.resolve(errorObj);
+                            }
+                        });
                 } else if (this.domain.selectedOperationRecordForGroupCreation.allowProWOpennc == 'F') {
-                    errorObj.message = this.getVariMessage("ALLOW_PROCESS_WHEN_OPEN_NC_MSG").replace("%1%", this.domain.openNcSerialNumbers.toString());
+                    let message = this.getVariMessage("ALLOW_PROCESS_WHEN_OPEN_NC_MSG").replace("%1%", this.domain.openNcSerialNumbers.toString());
+                    this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    deferred.resolve(errorObj);
                 }
+            } else {
+                deferred.resolve(null);
             }
-            deferred.resolve(errorObj);
         });
 
         return deferred.promise;
