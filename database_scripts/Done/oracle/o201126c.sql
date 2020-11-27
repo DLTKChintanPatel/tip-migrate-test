@@ -12,8 +12,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  v_column_exists NUMBER := 0;
 BEGIN
   filename := 'o201126c';
   res := update_begin_step(filename, '10.0.0.15');
@@ -29,9 +28,24 @@ BEGIN
         --			Put all SQL statements here
         -- ----------------------------------------------------------------------
 
-        EXECUTE IMMEDIATE 'ALTER TABLE SN_TRANS_HIST DROP COLUMN GROUP_NOTE_MTSN';
+        Select count(*) into v_column_exists
+        from user_tab_cols
+        where upper(column_name) = 'GROUP_NOTE_MTSN'
+          and upper(table_name) = 'SN_TRANS_HIST';
+        
+        if (v_column_exists > 0) then
+          EXECUTE IMMEDIATE 'ALTER TABLE SN_TRANS_HIST DROP COLUMN GROUP_NOTE_MTSN';
+        end if;
 
-        EXECUTE IMMEDIATE 'ALTER TABLE SN_TRANS_HIST DROP COLUMN GROUP_NOTE_ATTACH_GRP';
+        Select count(*) into v_column_exists
+        from user_tab_cols
+        where upper(column_name) = 'GROUP_NOTE_ATTACH_GRP'
+          and upper(table_name) = 'SN_TRANS_HIST';
+        
+        if (v_column_exists > 0) then
+          EXECUTE IMMEDIATE 'ALTER TABLE SN_TRANS_HIST DROP COLUMN GROUP_NOTE_ATTACH_GRP';
+        end if;
+
 
         -- ----------------------------------------------------------------------
         -- This EXECUTE MUST be here to prevent this batch from running again
