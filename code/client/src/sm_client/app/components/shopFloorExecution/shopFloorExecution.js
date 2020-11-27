@@ -1,4 +1,4 @@
-// LINT_TAG 466BD47163D3429EC6C8F1EF6FCF776701E8565AA94DAFD8802B232D628048C8
+// LINT_TAG A04DF1FDC60C30B48CCB6263D567665879859C9246E55911CE31733C61743EE3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -34,6 +34,7 @@ import 'angular-ui-sortable';
 import tipqaUi from '../common/tipqaui/tipqaUi';
 import { NotificationService } from './../../common/notification/notification.svc';
 import materialExpirationWarningMessagesModule from '../common/materialExpirationWarningMessages/materialExpirationWarningMessages';
+import ncWorkflowHoldStatusPrompt from '../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt';
 
 let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     'ui.router',
@@ -59,7 +60,8 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     'sfeclock',
     spcPastResultDetailsStandalone.name,
     tipqaUi.name,
-    materialExpirationWarningMessagesModule.name
+    materialExpirationWarningMessagesModule.name,
+    ncWorkflowHoldStatusPrompt.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

@@ -631,7 +631,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" ng-disabled="vm.assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" ng-click="vm.clickSubmitSN()">{{vm.vari[0].OK}}</button>
+                <button type="button" ng-disabled="vm.assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" ng-click="vm.clickSubmitSNBeforeValidation()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -855,4 +855,6 @@
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
 <tipworkcenterfind lang="vm.vari[0]" pagescope="vm"></tipworkcenterfind>
+
+<tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm"></tipncworkflowholdstatusprompt>
 

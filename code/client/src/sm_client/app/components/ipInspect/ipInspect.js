@@ -1,4 +1,4 @@
-// LINT_TAG 4AA17BF5A8A9DA0B14DEDB3FA62019F379C83EC83E2981D80FD40B3B9903CB9A
+// LINT_TAG A1DFE4A0CE3B7199581EF655456039821767BCFB099306D6A19C7BAE0DA8D1B4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -36,6 +36,7 @@ import ipInspectDomain from './ipInspect.domain';
 import ipInspectService from './ipInspect.svc';
 
 import emailReport from '../common/emailReport/emailReport';
+import ncWorkflowHoldStatusPromptModule from '../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt';
 
 //'warehousefindform',
 let ipInspectModule = angular.module( 'app.ipinspect', [
@@ -50,7 +51,8 @@ let ipInspectModule = angular.module( 'app.ipinspect', [
     ipInspectList.name,
     messageDialogBox.name,
     offlineIpInspect.name,
-    emailReport.name
+    emailReport.name,
+    ncWorkflowHoldStatusPromptModule.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

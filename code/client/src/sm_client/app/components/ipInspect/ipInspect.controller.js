@@ -1,4 +1,4 @@
-// LINT_TAG 5E5B05BFDD7F8796694A8C34D4E39505FFE943F36C3970FA1CA87B8DA3F2B136
+// LINT_TAG 7F0107F039A408F069EF54D05DCD46F1E91EBA6FD760275274031AB22EB27E34
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,6 +23,7 @@ import { openEmailReport } from '../common/emailReport/emailReport.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
+import { openNcWorkflowHoldStatusPrompt } from '../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 
 class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -1563,17 +1564,19 @@ class IpInspectController extends ComponentController {
     }
 
     checkSaveRecord() {
-        this.workOrderLotInteg = false;
-        //check part hold sfe only atm
-        if (this.domain.locus == "SFE") {
-            if (this.newRec && this.domain.externalDomain.selectedWorkOrderData.partIsOnHold == 'T') {
-                checkItemMasterControl(this, this.newRec.partNumber, null, true );
+        this.checkSerialsForNcHoldStatusWorkflow(this.domain.ipDto.ipRec, this.domain.ipDto.serialList).then(() => {
+            this.workOrderLotInteg = false;
+            //check part hold sfe only atm
+            if (this.domain.locus == "SFE") {
+                if (this.newRec && this.domain.externalDomain.selectedWorkOrderData.partIsOnHold == 'T') {
+                    checkItemMasterControl(this, this.newRec.partNumber, null, true );
+                } else {
+                    this.checkForWorkOrderLotCodeIntegration();
+                }
             } else {
                 this.checkForWorkOrderLotCodeIntegration();
             }
-        } else {
-            this.checkForWorkOrderLotCodeIntegration();
-        }
+        });
     }
 
     checkForWorkOrderLotCodeIntegration() {
@@ -3267,7 +3270,9 @@ class IpInspectController extends ComponentController {
         } else if ( this.domain.IPAccess != 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly);
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) && !this.domain.ncHoldStatusWorkflow;
+        } else if (this.domain.ncHoldStatusWorkflow) {
+            returnVal = false;
         }
         return returnVal;
     }
@@ -3555,7 +3560,7 @@ class IpInspectController extends ComponentController {
 
     doRecordChange () {
         this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
-        this.scope.$broadcast( 'IP_RECORD_CHANGED' );
+        this.scope.$broadcast('IP_RECORD_CHANGED');
     }
 
     ipCreateSfeClockOnCheck () {
@@ -5055,6 +5060,36 @@ class IpInspectController extends ComponentController {
     skipLotModalSkipClicked() {
         this.domain.ipDto.ipSkipLotRecord = this.ipSkipLotRecord;
         this.continueSaveNewIpRecord(true);
+    }
+
+    checkSerialsForNcHoldStatusWorkflow(ipRec, serialList) {
+        let deferred = this.$q.defer();
+        let params = {
+            "workOrder":     ipRec.workOrder,
+            "operationCode": ipRec.operationCode,
+            "stepOrder":     ipRec.stepOrder,
+            "stepOrderSub":  ipRec.stepOrderSub,
+            "serialList":    serialList.map(item => item.serialNum),
+            "moduleType":    "IP",
+            "businessUnit":  this.userData.businessUnit
+        };
+        openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        return deferred.promise;
+    }
+
+    ncWorkFlowHoldStatusPromptOkClicked() {
+        let flag = $('#ipCreateModal').is(':visible');
+        if (!flag) {
+            this.domain.ncHoldStatusWorkflow = true;
+        }
+        if (!flag && this.$state.current.name.includes("app.ipinspect.ipinspectident")) {
+            this.scope.$broadcast('IP_RECORD_CHANGED');
+        }
+    }
+
+    checkNcWorkFlowValidation() {
+        this.domain.ncHoldStatusWorkflow = false;
+        return this.checkSerialsForNcHoldStatusWorkflow(this.domain.inspectDetails.ipRec, this.domain.inspectDetails.serialList);
     }
 }
 

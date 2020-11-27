@@ -1,5 +1,5 @@
 
-// LINT_TAG 65E0EB849DC83BAD8A551F7EDA14B8FBE14C29A94562CB0F095D9E7A55A7313A
+// LINT_TAG FA042457AF95EAEB990C2A9F5C88F93247A44741BC1CB14FF9A80F252B37863C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9536,6 +9536,10 @@ class DataService {
 
     getAllOpenGroupsByBusinessUnit(params) {
         return this.doPut('sf/getAllOpenGroupsByBu', params);
+    }
+
+    checkSerialsForNcHoldStatusWorkflow(params) {
+        return this.doPut('nc/checkSerialsForNcHoldStatusWorkflow', params);
     }
 
     static factory($q, $http, restService) {

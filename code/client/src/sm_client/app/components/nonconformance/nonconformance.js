@@ -1,4 +1,4 @@
-// LINT_TAG 19EC0AFC98027388D6B4ECF83D9F93A1D6E324089FD4913FC63134BB3703738D
+// LINT_TAG 6500E501443AC83EF74CCA78924D3B91D0F39B23D2FCEE03AD76F487DBFEFE79
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,6 +22,7 @@ import controller from './nonconformanceState.controller';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import StepOrderFindForm from '../common/stepOrderFindForm/stepOrderFindForm';
 import emailReport from './../common/emailReport/emailReport';
+import ncWorkflowHoldStatusPrompt from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt';
 
 let nonconformanceComponent = function () {
     return {
@@ -51,7 +52,8 @@ let nonconformance = angular.module( 'app.nonconformance', [
     'attachmentBar',
     messageDialogBox.name,
     StepOrderFindForm.name,
-    emailReport.name
+    emailReport.name,
+    ncWorkflowHoldStatusPrompt.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

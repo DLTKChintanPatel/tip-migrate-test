@@ -1,4 +1,4 @@
-// LINT_TAG 4087E9D7E7C80B9F2B7FC0AB8AB2FFF39E25B40B23F0E54C1D84B5986DABCB22
+// LINT_TAG EB06390441D9B758656758E0D205176DCEE70F6892A8564DBAECD901C2FFB1B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3146,7 +3146,9 @@ class IpInspectResultController extends IpInspectController {
         } else if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType != 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly);
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) && !this.domain.ncHoldStatusWorkflow;
+        } else if (this.domain.ncHoldStatusWorkflow) {
+            returnVal = false;
         }
         return returnVal;
     }

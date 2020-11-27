@@ -1,7 +1,7 @@
-// LINT_TAG FF732EF47BC6BC92BA0D75F995108CB6823985BD2036664146A9D7028DC42AB4
+// LINT_TAG CAFBE3965C489B0BCA161578836495337E67DBD9725616B8912884016F95E083
 'use strict';
 import $log from 'hlog';
-import lodash from 'lodash';
+import lodash, { defer } from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, initGridStateStoring, gridGetSelectedRowsDataAll, getToolBarConfig } from '../grid/grid.controller';
@@ -14,6 +14,7 @@ import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/l
 import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
 import * as dx from 'DevExpress/dist/js/dx.all';
+import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
@@ -3086,7 +3087,7 @@ class NonconformanceController extends ComponentController {
         });
     }
 
-    // Return memotext for mtsn from other modules 
+    // Return memotext for mtsn from other modules
     getMemoTextByMtsnFromOtheModule(mtsn, moduleName) {
         let ncParams = {
             "businessUnit": this.userData.businessUnit,
@@ -3656,49 +3657,51 @@ class NonconformanceController extends ComponentController {
     }
 
     saveNcData(rec) {
-        this.ncRecord = rec;
-        if (this.ncRecord.ncPo) {
-            this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
-        }
-        this.ncRecord.businessUnit = this.ncRecord.businessUnit ? this.ncRecord.businessUnit : this.userData.businessUnit;
-        this.ncRecord.ncType = this.ncRecord.ncType ? this.ncRecord.ncType : this.domain.getNcType().typeCode;
-        this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev ? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
+        this.validateNcWorkFlowHoldStatus(rec, this.serialMasterList).then(() => {
+            this.ncRecord = rec;
+            if (this.ncRecord.ncPo) {
+                this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
+            }
+            this.ncRecord.businessUnit = this.ncRecord.businessUnit ? this.ncRecord.businessUnit : this.userData.businessUnit;
+            this.ncRecord.ncType = this.ncRecord.ncType ? this.ncRecord.ncType : this.domain.getNcType().typeCode;
+            this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev ? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
 
-        let ncRecordParams = {};
-        ncRecordParams.nonconformance = angular.copy(this.ncRecord);
-        if (ncRecordParams.nonconformance.ncDateCreat) {
-            ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
-        } else {
-            ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
-        }
-        if (ncRecordParams.nonconformance.dueDate) {
-            ncRecordParams.nonconformance.dueDate = this.dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
-        } else {
-            ncRecordParams.nonconformance.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
-        }
+            let ncRecordParams = {};
+            ncRecordParams.nonconformance = angular.copy(this.ncRecord);
+            if (ncRecordParams.nonconformance.ncDateCreat) {
+                ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
+            } else {
+                ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
+            }
+            if (ncRecordParams.nonconformance.dueDate) {
+                ncRecordParams.nonconformance.dueDate = this.dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
+            } else {
+                ncRecordParams.nonconformance.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
+            }
 
-        ncRecordParams.loginId = this.userData.loginId;
-        ncRecordParams.businessUnit = this.userData.businessUnit;
-        ncRecordParams.isNcCreating = this.domain.isNcCreating;
-        ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
-        ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
-        ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
-        ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
+            ncRecordParams.loginId = this.userData.loginId;
+            ncRecordParams.businessUnit = this.userData.businessUnit;
+            ncRecordParams.isNcCreating = this.domain.isNcCreating;
+            ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
+            ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
+            ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
+            ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
 
-        //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
-        ncRecordParams.serialMaster = this.serialMasterList;
+            //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
+            ncRecordParams.serialMaster = this.serialMasterList;
 
-        this.dataService.saveNcIdentification(ncRecordParams)
-            .then(data => {
-                data = data.data;
-                $log.info('saveNcDataToDb Received: ', data);
-                let message = data.message;
-                if (message) {
-                    this.handleValidationErrors(message);
-                } else {
-                    this.domain.isNcUpdating = false;
-                }
-            });
+            this.dataService.saveNcIdentification(ncRecordParams)
+                .then(data => {
+                    data = data.data;
+                    $log.info('saveNcDataToDb Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        this.handleValidationErrors(message);
+                    } else {
+                        this.domain.isNcUpdating = false;
+                    }
+                });
+        });
     }
 
     workFlowActive() {
@@ -4436,6 +4439,32 @@ class NonconformanceController extends ComponentController {
                 this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
         }
+    }
+
+    validateNcWorkFlowHoldStatus(ncRecord, serialMasterList) {
+        let deferred = this.$q.defer();
+        if (!serialMasterList || serialMasterList.length == 0
+            || this.domain.ncType.enableNcHold == "F" || !this.domain.isNcCreating) {
+            deferred.resolve();
+        } else {
+            let serialList = [];
+            serialMasterList.forEach(serial => {
+                if (!this.isNullOrEmpty(serial.serialNumber)) {
+                    serialList.push(serial.serialNumber);
+                }
+            });
+            let params = {
+                "workOrder":     ncRecord.workOrder,
+                "operationCode": ncRecord.operationCode,
+                "stepOrder":     ncRecord.stepOrder,
+                "stepOrderSub":  ncRecord.stepOrderSub,
+                "serialList":    serialList,
+                "moduleType":    "NC",
+                "businessUnit":  this.userData.businessUnit
+            };
+            openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        }
+        return deferred.promise;
     }
 }
 
