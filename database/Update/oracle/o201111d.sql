@@ -11,6 +11,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
   
@@ -29,13 +30,14 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-
-	  BEGIN
-		Execute Immediate 'ALTER TABLE LABEL_IP_INSP RENAME COLUMN ACCEPTED_QTY TO QTY_ACCEPTED';
-	  EXCEPTION
-		WHEN column_not_exists THEN
-		NULL;
-	  END;
+    Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'ACCEPTED_QTY'
+		  and upper(table_name) = 'LABEL_IP_INSP';
+	  
+	  if (v_column_exists > 0) then
+		  Execute Immediate 'ALTER TABLE LABEL_IP_INSP RENAME COLUMN ACCEPTED_QTY TO QTY_ACCEPTED';
+	  end if;
 
     -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
