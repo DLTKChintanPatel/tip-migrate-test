@@ -1,4 +1,4 @@
-// LINT_TAG 413D1CF57536DBB9700E903CD9DEE0C2B9F48C6BF573853F9B1DE732F9789520
+// LINT_TAG CF50F7E9F1301F286DE52D8D377F3CB5C039F824BB4DA243EBA414C01B61CC1A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3029,6 +3029,7 @@ public class InspectionService {
                     //    }
                     boolean isPassed = ( serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase( "A" ) );
                     if ( serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase( "A" ) || serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase( "S" ) ) {
+                        BigDecimal serialQty = !isNull(serialNumberSaveDTO.getQuantity()) ? serialNumberSaveDTO.getQuantity() : BigDecimal.ONE;
                         BigDecimal qty = snProcService.quantityToAddOrRemoveForIp(
                                 ipRecord.getWorkOrder(),
                                 ipRecord.getOperationCode(),
@@ -3037,7 +3038,13 @@ public class InspectionService {
                                 serialNumberSaveDTO.getSerialNum(),
                                 ipRecord.getBusinessUnit(),
                                 isPassed );
-                        inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.add( qty );
+                        if ( req.getQtyAccepted() == null || !req.getQtyAccepted().equals( BigDecimal.ZERO ) ) {
+                            if ( qty.equals( BigDecimal.ONE ) ) {
+                                inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.add(serialQty);
+                            } else if ( qty.equals( ( BigDecimal.ZERO ).subtract( BigDecimal.ONE ) ) ) {
+                                inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.subtract(serialQty);
+                            }
+                        }
                         if(!isPassed) { //Don't worry if qty is accepted
                             BigDecimal qtyToScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(ipRecord.getWorkOrder(), 
                                                     ipRecord.getOperationCode(), 
@@ -3046,7 +3053,11 @@ public class InspectionService {
                                                     serialNumberSaveDTO.getSerialNum(), 
                                                     ipRecord.getBusinessUnit(), 
                                                     isPassed);
-                            inspectionQtyToScrap = inspectionQtyToScrap.add(qtyToScrap);
+                            if ( qtyToScrap.equals( BigDecimal.ONE ) ) {
+                                inspectionQtyToScrap = inspectionQtyToScrap.add(serialQty);
+                            } else if ( qtyToScrap.equals( ( BigDecimal.ZERO ).subtract( BigDecimal.ONE ) ) ) {
+                                inspectionQtyToScrap = inspectionQtyToScrap.subtract(serialQty);
+                            }
                         }
                     }
                 }
