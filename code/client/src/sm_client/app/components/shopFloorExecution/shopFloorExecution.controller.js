@@ -1,4 +1,4 @@
-// LINT_TAG B95B1B1FF48A20F83B4987F048F16A8D8EAFF7BAF2D5F81AA03270CDF2738320
+// LINT_TAG 94AED50B35DB332FE507A3E5ACF17031F9298FA0A28B299362D75DF4FECA94FD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2943,6 +2943,12 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#sfeWarningMess').modal('hide');
         this.doFocus();
     }
+
+    clickHideDomainWarning() {
+        $log.info('clickHideWarning');
+        angular.element('#sfeWarningMsgWithDomainMessage').modal('hide');
+    }
+
     clickHideWarningYesNo() {
         angular.element('#warningMessYesNo').modal('hide');
         this.toolNumEntry.toolNum = "";
@@ -15210,8 +15216,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     showValidationMsgForSerialNumberField(message) {
         this.focusId = "";
-        this.warningMessage = message;
-        angular.element('#sfeWarningMess').modal('show');
+        this.domain.warningMessage = message;
+        angular.element('#sfeWarningMsgWithDomainMessage').modal('show');
     }
 
     findSpecificStepFromAllCandidates(selectedRow) {
