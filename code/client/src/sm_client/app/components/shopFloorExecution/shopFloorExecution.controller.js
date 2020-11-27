@@ -1,4 +1,4 @@
-// LINT_TAG 8D291B51CAB8DDAC4F6C6ADE0DC4B5FF7E8EB5C5E1EAEE4006471CC2B5A26B54
+// LINT_TAG 24F681640C6DD042DEF2E30FB1EFB7E46CD4516A5960238F20CA5045DE8D7E60
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15101,7 +15101,7 @@ class ShopFloorExecutionController extends ComponentController {
         let stepSpecificCandidate = this.findSpecificStepFromAllCandidates(selectedRow);
         if (this.objectIsEmpty(stepSpecificCandidate) || !stepSpecificCandidate.serializedWorkOrder
             || !stepSpecificCandidate.gSerialUnassigned || stepSpecificCandidate.gSerialUnassigned.length == 0) {
-            this.domain.messageDialogBoxService.show(failureMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showValidationMsgForSerialNumberField(failureMessage);
             deferred.resolve(errorObj);
             return deferred.promise;
         }
@@ -15120,20 +15120,20 @@ class ShopFloorExecutionController extends ComponentController {
                 .map(gSerial => gSerial.serialnum);
             availableSerials = stepSpecificCandidate.gSerialUnassigned.filter(serialNum => !assignedSerialsInBatch.includes(serialNum));
             if (!availableSerials || availableSerials.length == 0) {
-                this.domain.messageDialogBoxService.show(failureMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showValidationMsgForSerialNumberField(failureMessage);
                 deferred.resolve(errorObj);
                 return deferred.promise;
             }
         }
 
         if (!availableSerials.includes(serialEntered)) {
-            this.domain.messageDialogBoxService.show(failureMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showValidationMsgForSerialNumberField(failureMessage);
             deferred.resolve(errorObj);
             return deferred.promise;
         }
 
         if (this.isNullOrEmpty(selectedRow.stepOrder) || this.isNullOrEmpty(selectedRow.stepOrderSub) || this.isNullOrEmpty(selectedRow.workOrder)) {
-            this.domain.messageDialogBoxService.show(failureMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showValidationMsgForSerialNumberField(failureMessage);
             errorObj.deleteRow = false;
             deferred.resolve(errorObj);
             return deferred.promise;
@@ -15154,7 +15154,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
             if (alreadyHaveThisCombination) {
-                this.domain.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_WORK_ORDER_SERIAL_NUMBER_COMBINATION"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showValidationMsgForSerialNumberField(this.getVariMessage("DUPLICATE_WORK_ORDER_SERIAL_NUMBER_COMBINATION"));
                 deferred.resolve(errorObj);
                 return deferred.promise;
             }
@@ -15177,7 +15177,7 @@ class ShopFloorExecutionController extends ComponentController {
         ];
         this.prevalidate(serialList, false, groupMangementInfo).then(() => {
             if (this.domain.failedOpSerialNumbers && this.domain.failedOpSerialNumbers.length > 0) {
-                this.domain.messageDialogBoxService.show(this.getVariMessage("WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showValidationMsgForSerialNumberField(this.getVariMessage("WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE"));
                 errorObj.deleteRow = true;
                 deferred.resolve(errorObj);
             } else if (this.domain.openNcSerialNumbers && this.domain.openNcSerialNumbers.length > 0) {
@@ -15193,7 +15193,7 @@ class ShopFloorExecutionController extends ComponentController {
                         });
                 } else if (this.domain.selectedOperationRecordForGroupCreation.allowProWOpennc == 'F') {
                     let message = this.getVariMessage("ALLOW_PROCESS_WHEN_OPEN_NC_MSG").replace("%1%", this.domain.openNcSerialNumbers.toString());
-                    this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showValidationMsgForSerialNumberField(message);
                     deferred.resolve(errorObj);
                 }
             } else {
@@ -15202,6 +15202,12 @@ class ShopFloorExecutionController extends ComponentController {
         });
 
         return deferred.promise;
+    }
+
+    showValidationMsgForSerialNumberField(message) {
+        this.focusId = "";
+        this.warningMessage = message;
+        angular.element('#sfeWarningMess').modal('show');
     }
 
     findSpecificStepFromAllCandidates(selectedRow) {
