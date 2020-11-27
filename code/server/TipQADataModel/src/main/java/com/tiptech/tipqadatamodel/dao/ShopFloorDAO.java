@@ -1,4 +1,4 @@
-// LINT_TAG F8BF3F438DFD46A94D85E6F3A7D837FAFE7DDE496FBF5A24BA706675DE366B38
+// LINT_TAG F47419F7F5B77816FC1F4B1F6F0B1FE9DF3F79C413A4375A76B6A2367C306996
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
 import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -2750,5 +2751,25 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "groupStatus", "O"));
         return queryList(SfeWorkOrderGroups.class, conditions);
+    }
+
+    public List<SfeBatchRecordsHist> getBatchRecordsHistoryByBatchPk(long sfeBatchRecordsPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "sfeBatchRecordsPk", sfeBatchRecordsPk));
+        return queryList(SfeBatchRecordsHist.class, conditions);
+    }
+
+    public List<SnCustomData> getCustomDataListBySnsnAndBatchNumber(long snsn, String batchNumber, String businessUnit) {
+        List<QueryCondition>  conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(SnCustomData.class, conditions);
+    }
+
+    public List<SfeWorkOrderGroupsHist> getGroupRecordsHistByGroupPk(long sfeWorkOrderGroupsPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "sfeWorkOrderGroupsPk", sfeWorkOrderGroupsPk));
+        return queryList(SfeWorkOrderGroupsHist.class, conditions);
     }
 }

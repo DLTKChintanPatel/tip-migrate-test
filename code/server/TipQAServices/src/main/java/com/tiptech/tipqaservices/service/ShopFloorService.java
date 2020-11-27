@@ -1,4 +1,4 @@
-// LINT_TAG 7101C8E50840FCE8FB4681C0411F902386FFE292437D6628A7D3D2921772E69
+// LINT_TAG A3369360718CABCFF6CE0447B68655F3757D1A94AD4D55AE0CFEB09FE6A9F21A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,11 +75,13 @@ import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
+import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
 import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
 import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -2793,6 +2795,7 @@ public class ShopFloorService {
                     snTransCurrRecord.setWorkOrder(request.getCurrentWoOperationStep().getWorkOrder());
                     snTransCurrRecord.setOperresp(userInfo.getLoginId());
                     snTransCurrRecord.setWorkShift(acIdsBum.getWorkShift());
+                    snTransCurrRecord.setOperator(userInfo.getLoginId());
                     String batchNumber = null;
                     GSerialAssign serialRecord = gSerialAssignDAO.getGSerialAssignRecord(serialNumber, request.getWorkOrderOperationStep().getPartNumber(),
                             request.getCurrentWoOperationStep().getBusinessUnit());
@@ -5118,9 +5121,33 @@ public class ShopFloorService {
     public BaseDTO deleteSfeWorkOrderGroupRow(SfeWorkOrderGroupDeleteRequestDTO request) {
         BaseDTO response = new BaseDTO();
         if(request.getGroupNumber() != null) {
+            List<Object> deleteObjects = new ArrayList<>();
             SfeWorkOrderGroups workOrderGroupRecord = shopFloorDAO.getWorkOrderGroupBySnsnAndGroupNumber(request.getSnsn(), request.getGroupNumber(), request.getBusinessUnit(), request.getSerialNum());
             if(workOrderGroupRecord != null) {
-                shopFloorDAO.deleteObject(workOrderGroupRecord);
+                if(workOrderGroupRecord.getBatchNumber() != null) {
+                    SfeBatchRecords assoicatedBatch = shopFloorDAO.getBatchRecordBySnsnAndBatchNumber(workOrderGroupRecord.getSnsn(), workOrderGroupRecord.getBatchNumber(), workOrderGroupRecord.getBusinessUnit());
+                    if(assoicatedBatch != null) {
+                        deleteObjects.add(assoicatedBatch);
+                        List<SfeBatchToSerialNums> associatedSerialRel = shopFloorDAO.getSerialNumbersListPerBatch(assoicatedBatch.getSfeBatchRecordsPk());
+                        if(associatedSerialRel != null && associatedSerialRel.size() > 0) {
+                            deleteObjects.addAll(associatedSerialRel);
+                        }
+                        List<SfeBatchRecordsHist> batchHistory = shopFloorDAO.getBatchRecordsHistoryByBatchPk(assoicatedBatch.getSfeBatchRecordsPk());
+                        if(batchHistory != null && batchHistory.size() > 0) {
+                            deleteObjects.addAll(batchHistory);
+                        }
+                        List<SnCustomData> customDataCollectedForTheBatch = shopFloorDAO.getCustomDataListBySnsnAndBatchNumber(assoicatedBatch.getSnsn(), assoicatedBatch.getBatchNumber(), assoicatedBatch.getBusinessUnit());
+                        if(customDataCollectedForTheBatch != null && customDataCollectedForTheBatch.size() > 0) {
+                            deleteObjects.addAll(customDataCollectedForTheBatch);
+                        }
+                    }
+                }
+                List<SfeWorkOrderGroupsHist> groupRecordHist = shopFloorDAO.getGroupRecordsHistByGroupPk(workOrderGroupRecord.getSfeWorkOrderGroupsPk());
+                if(groupRecordHist != null && groupRecordHist.size() > 0) {
+                    deleteObjects.addAll(groupRecordHist);
+                }
+                deleteObjects.add(workOrderGroupRecord);
+                shopFloorDAO.deleteObjects(deleteObjects);
             }
         }
         return response;
