@@ -1,4 +1,4 @@
-// LINT_TAG 7984DE54E51EB086463223CB9EB469501F5F46148E1EF9885302B6162E53471F
+// LINT_TAG C2F7FD9091210AB750AF19B01F9086FDD7DD851DDF36FC5ED9079DC776B2EB31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,6 +79,7 @@ import com.tiptech.tipqadatamodel.dto.NcToCaRelDataSourceDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.NcTraceableHistObj;
+import com.tiptech.tipqadatamodel.dto.NcWorkflowHoldSerialsDTO;
 import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
@@ -127,6 +128,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -5830,5 +5832,60 @@ public class NonconformanceDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(NcSerialCls.class, conditions);
+    }
+
+    public List<NcWorkflowHoldSerialsDTO> getNcWorkFlowHoldSerials(String operationCode, Long stepOrder, Long stepOrderSub,
+                                                                   List<String> serialList, List<String> ncStatusList,
+                                                                   List<String> businessUnitList, String moduleType) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT \n");
+        sql.append("	nsm.SN, \n");
+        sql.append("	non.NCNUMBER, \n");
+        sql.append("	non.NC_STATUS, \n");
+        sql.append("	non.NC_TYPE, \n");
+        sql.append("    non.BUSINESS_UNIT, \n");
+        sql.append("	non.NC_TYPE_REV, \n");
+        sql.append("	non.STEP_ORDER, \n");
+        sql.append("	non.STEP_ORDER_SUB, \n");
+        sql.append("	non.HOLD_STEP_ORDER, \n");
+        sql.append("	non.HOLD_STEP_ORDER_SUB, \n");
+        sql.append("	non.REWORK_STEP_ORDER, \n");
+        sql.append("	non.REWORK_STEP_ORDER_SUB \n");
+        sql.append("FROM \n");
+        sql.append("	NONCONFORM non \n");
+        sql.append("LEFT JOIN NC_SERIAL_MASTER nsm ON \n");
+        sql.append("	nsm.NCSN = non.NCSN \n");
+        sql.append("LEFT JOIN NC_TYPE nct ON \n");
+        sql.append("	nct.TYPE_CODE = non.NC_TYPE AND nct.TYPE_REV = non.NC_TYPE_REV \n");
+        sql.append("WHERE \n");
+        sql.append("	nsm.SN IN :serialList \n");
+        sql.append("	AND nct.ENABLE_NC_HOLD = 'T' \n");
+        sql.append("	AND (nct.ACTIVATE_NCA = 'F' OR non.NC_STATUS <> 'WCA') \n");
+
+        if ("SFE".equals(moduleType)) {
+            sql.append("	AND non.OPERATION_CODE = :operationCode \n");
+            sql.append("	AND non.STEP_ORDER = :stepOrder \n");
+            sql.append("	AND non.STEP_ORDER_SUB = :stepOrderSub \n");
+        }
+        sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");
+        sql.append("	AND nsm.BUSINESS_UNIT IN :businessUnitList \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if ("SFE".equals(moduleType)) {
+            query.setParameter("operationCode", operationCode);
+            query.setParameter("stepOrder", stepOrder);
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
+        query.setParameterList("serialList", serialList);
+        query.setParameterList("ncStatusList", ncStatusList);
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<Object[]> queryResult = query.list();
+        List<NcWorkflowHoldSerialsDTO> ncWorkflowHoldSerialsList = queryResult.stream()
+                .map(x -> new NcWorkflowHoldSerialsDTO(x))
+                .collect(Collectors.toList());
+
+        return ncWorkflowHoldSerialsList;
     }
 }
