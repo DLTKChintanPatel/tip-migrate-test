@@ -1,3 +1,4 @@
+// LINT_TAG 8379CA35BDB4FEE38456E3DC096F1F1E9CA2B8EFA9F4A5EC45C6C84C5AAB653A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +28,7 @@ public class DeviceApprovalRiRecordDTO {
     private String lotCode;
     private String inspStatus;
     private String serialNumber;
+    private String inventoryItemNumber;
 
     public long getRisn() {
         return risn;
@@ -143,7 +145,12 @@ public class DeviceApprovalRiRecordDTO {
     public void setSerialNumber(String serialNumber) {
         this.serialNumber = serialNumber;
     }
-    
-    
-    
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
 }

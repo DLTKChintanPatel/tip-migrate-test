@@ -1,4 +1,4 @@
-// LINT_TAG 95D4681F3EA3B7921CEB90ADB11954A6AA0002BC44B9BC17727FC624F134F221
+// LINT_TAG 679DE87D0E1EB60C4514162DE0E8DDA467EB74D7285A64024636C691A18F70A5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
@@ -304,6 +304,7 @@ public class DeviceApprovalService {
         snUpperLevel.setUlDateCode(snLowerLevel.getDateCode());
         snUpperLevel.setUlHeatCode(snLowerLevel.getHeatCode());
         snUpperLevel.setUlTraceCode(snLowerLevel.getTraceCode());
+        snUpperLevel.setInventoryItemNumber(!isNull(snLowerLevel.getSnLowerLevelExt()) ? snLowerLevel.getSnLowerLevelExt().getInventoryItemNumber() : null);
         snUpperLevel.setDeviceApproved(null);
 
         return snUpperLevel;
@@ -721,6 +722,8 @@ public class DeviceApprovalService {
                         .append(denull(receiver.getDateCode()))
                         .append("  Heat Code: ")
                         .append(denull(receiver.getHeatCode()))
+                        .append("  Inventory Item Number: ")
+                        .append(denull(receiver.getInventoryItemNumber()))
                         .append("  Date Completed: ")
                         .append(denull(formatDateTime(receiver.getDateCompleted())))
                         .append("  Completed By: ")
