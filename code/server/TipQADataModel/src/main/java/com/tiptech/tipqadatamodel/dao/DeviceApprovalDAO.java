@@ -1,4 +1,4 @@
-// LINT_TAG AC27AB37895128803FC84030A2647A7C65C225B0170B0917B64648E26D2C340F
+// LINT_TAG 406D48BF9FCD5FDC779AEDCF181F43FE51FDE0C14DE693502B33BF27A404E494
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -467,7 +467,7 @@ public class DeviceApprovalDAO {
         StringBuilder sb = new StringBuilder(200);
         sb.append("select ri.RISN, ri.RECEIVER_NUM, ");
         sb.append("ri.QTY_ACCEPTED, ri.QTY_REJECTED, ri.DATE_COMPLETED, ");
-        sb.append("ri.INSP_BY, ri.DATE_INSP, ri.PART_NUMBER, rs.ACTION, rs.LOT_CODE, rs.HEAT_CODE, rs.DATE_CODE, ri.INSP_STATUS, rs.BEGINNING_SN  ");
+        sb.append("ri.INSP_BY, ri.DATE_INSP, ri.PART_NUMBER, rs.ACTION, rs.LOT_CODE, rs.HEAT_CODE, rs.DATE_CODE, ri.INSP_STATUS, rs.BEGINNING_SN, rs.INVENTORY_ITEM_NUMBER ");
         sb.append("from RI_RECORD RI, RI_TRANSACT rs ");
         sb.append("where (ri.RECEIVER_NUM = rs.RECEIVER_NUM) ");
         sb.append("and (ri.BUSINESS_UNIT = rs.BUSINESS_UNIT) ");
@@ -504,6 +504,9 @@ public class DeviceApprovalDAO {
             if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
                 sb.append("and (rs.TRACE_CODE = :TRACE_CODE) ");
             }
+            if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
+                sb.append("and (rs.INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER) ");
+            }
         }
 
         sb.append("ORDER BY ri.DATE_INSP desc");
@@ -527,6 +530,9 @@ public class DeviceApprovalDAO {
             }
             if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
                 query.setParameter("TRACE_CODE", snUpperLevel.getUlTraceCode());
+            }
+            if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
+                query.setParameter("INVENTORY_ITEM_NUMBER", snUpperLevel.getInventoryItemNumber());
             }
         }
 
@@ -554,6 +560,7 @@ public class DeviceApprovalDAO {
             responseDTO.setDateCode((String) receiver[11]);
             responseDTO.setInspStatus((String) receiver[12]);
             responseDTO.setSerialNumber((String) receiver[13]);
+            responseDTO.setInventoryItemNumber((String) receiver[14]);
             return responseDTO;
         }).forEach((responseDTO) -> {
             responseList.add(responseDTO);
