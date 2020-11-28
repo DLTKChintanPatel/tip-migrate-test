@@ -1,4 +1,4 @@
-// LINT_TAG A3369360718CABCFF6CE0447B68655F3757D1A94AD4D55AE0CFEB09FE6A9F21A
+// LINT_TAG 1FE87BDCA076B7423F8EE54BAD52BCE37712D0C452548D5556ACDE790EF54932
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1514,7 +1514,9 @@ public class ShopFloorService {
             req.setWorkOrderOperationStep(workOrderOperationStep);
             req.getWorkOrderOperationStep().setPartNumber(wo.getPartNumber());
             req.getWorkOrderOperationStep().setPartRevision(wo.getPartRevision());
-            saveSnTransHistRecordForWo(new SnTransHist(), req, "", null);
+            if (!"I".equals(opStep.getLaunchExternalType())) {
+                saveSnTransHistRecordForWo(new SnTransHist(), req, "", null);
+            }
             updateSnTransToSpecificInstructionRelation(req);
         }
         return success;
