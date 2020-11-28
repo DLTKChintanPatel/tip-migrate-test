@@ -1,4 +1,4 @@
-// LINT_TAG 8B312876534A2561FA22E712BD8CECCF8C321A380C042DBA1D287E8DBDADFCF
+// LINT_TAG 5BCD1D4C466123767AB4F14690F5F4BF25DFDF413764DA0BA96E7F45F5186FC4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -286,8 +287,11 @@ public class GDashboardDAO {
         sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
         sql.append("FROM DM_DOCUMENT N \n");
         sql.append("INNER JOIN DM_APPR APPR ON APPR.DMSN = N.DMSN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT AND APPR.DOC_REV = N.DOC_REV \n");
-        sql.append("WHERE APPR.PRESP IN ( :approvers ) \n");
-
+        sql.append("WHERE APPR.PRESP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append("IN ( :approvers ) \n");
         if (dmTypes != null) {
             sql.append("AND N.DM_TYPE_CODE IN ( :typeList ) \n");
         }

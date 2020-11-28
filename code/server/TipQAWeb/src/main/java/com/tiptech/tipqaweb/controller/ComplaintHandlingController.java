@@ -1,4 +1,4 @@
-// LINT_TAG 25C7DB937BFCA7D8EA0237D03D608A9D6BF07E13CD249AFCB7D8FF0D77403886
+// LINT_TAG 8434A9C1FA85B30943508741328704397B09F7D5AD5E19D4754412AA76C2FDF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -294,7 +294,7 @@ public class ComplaintHandlingController {
     }
     
     @RequestMapping(value = "/ch/ApprovalsList", method = RequestMethod.PUT)
-    public @ResponseBody ChApprovalsListResponseDTO getNcApprovalsList(@RequestBody ChApprovalsListRequestDTO req) {
+    public @ResponseBody ChApprovalsListResponseDTO getChApprovalsList(@RequestBody ChApprovalsListRequestDTO req) {
         ChApprovalsListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
