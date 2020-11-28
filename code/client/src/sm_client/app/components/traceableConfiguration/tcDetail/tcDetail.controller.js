@@ -1,4 +1,4 @@
-// LINT_TAG CB523A630AFA84AF54602E10729B63ACCB4BE973345D8BA1A5B51AB4297BE984
+// LINT_TAG 2B316C6688516E29A1204B29582CF94A0D44B06D69A7A39B5AAF4402B566962F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -39,6 +39,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.lowerLevelWorkOrderEditingStart = false;
         this.defaultAllSelectedEdit = false;
         this.originalCurrentLowerRecord = {};
+        this.findFormLoaded = {};
 
         this.tcLowerAuditGridContainer = this.enums.TC_LOWER_AUDIT_GRID_CONTAINER;
         this.tcLowerAuditGridGenericName = this.enums.TC_LOWER_AUDIT_GRID_GENERIC_NAME;
@@ -881,10 +882,10 @@ class TcDetailController extends TraceableConfigurationController {
         var self = this;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
+
             superOnContentReady( e );
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
-
-            e.component.beginUpdate();
 
             if ( self.tcLowerLevelList.length > 0 && e.component._isReady ) {
                 let filter = dataGrid.getCombinedFilter();
