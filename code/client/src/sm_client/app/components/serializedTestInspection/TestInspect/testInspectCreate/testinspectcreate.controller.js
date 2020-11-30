@@ -1,4 +1,4 @@
-// LINT_TAG C3A22FE9DBB44A16AA8B00FE0618C9D3342463FCBDE5ED57663325E9C399F4E2
+// LINT_TAG 4DD3E51DD6358920FC96FAD69097F4EDB700DEB3A6E3E690239F9C75C52525F5
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -11,6 +11,7 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 // import { openUidForm } from '../../../common/uidForm/uidForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
+import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 
 class TetsInspectionCreateController extends TestInspectController {
     constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
@@ -2273,6 +2274,27 @@ class TetsInspectionCreateController extends TestInspectController {
     //         }
     //     }
     // }
+
+    clickSubmitSNBeforeValidation() {
+        this.checkSerialsForNcHoldStatusWorkflow().then(() => {
+            this.clickSubmitSN();
+        });
+    }
+
+    checkSerialsForNcHoldStatusWorkflow() {
+        let deferred = this.$q.defer();
+        let params = {
+            "workOrder":     this.dataObject.workOrder,
+            "operationCode": this.dataObject.operationCode,
+            "stepOrder":     this.dataObject.stepOrder,
+            "stepOrderSub":  this.dataObject.stepOrderSub,
+            "serialList":    this.assignedSerialNumbers,
+            "moduleType":    "TI",
+            "businessUnit":  this.userData.businessUnit
+        };
+        openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        return deferred.promise;
+    }
 }
 
 export default TetsInspectionCreateController;

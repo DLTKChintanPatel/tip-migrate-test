@@ -1,4 +1,4 @@
-// LINT_TAG E59B64CB49CD8B6B8C9319C8864732AE87CD62BEC1352EE5CBC899D9CEB2AF1C
+// LINT_TAG 5FF16E948C57C534435461C2C7B171A6DB48982F75BEB991399B2C4C142921A2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -734,7 +734,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     drilldownRevisedBy() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
@@ -4998,7 +4998,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     insertPartNumber () {
-        this.findFormLoaded.partNumber = true;
+        this.domain.findFormLoaded.partNumber = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openPartNumberFindForm( this, true );
         }, 0);

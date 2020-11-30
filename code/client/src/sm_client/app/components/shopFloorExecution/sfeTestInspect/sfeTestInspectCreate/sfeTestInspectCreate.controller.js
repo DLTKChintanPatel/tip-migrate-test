@@ -1,4 +1,4 @@
-// LINT_TAG 7BFD561D1FFC16D6DE6F10FA2831ACC2F76A0BE00B7EC9CB64B32C126852C409
+// LINT_TAG 4280AD07FBA7D802C987F985B3D82EE47D31A45984B90CCAE045C53A445D8D3D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,6 +7,7 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { runClockOff } from '../../../common/sfeClock/sfeClock.controller';
 import SfeTestInspectController from '../sfetestinspect.controller';
+import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -2306,6 +2307,27 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     updateSerialNumber(serialNumber) {
         this.componentDetails.serialNumber = serialNumber;
+    }
+
+    clickSubmitSNBeforeValidation() {
+        this.checkSerialsForNcHoldStatusWorkflow().then(() => {
+            this.clickSubmitSN();
+        });
+    }
+
+    checkSerialsForNcHoldStatusWorkflow() {
+        let deferred = this.$q.defer();
+        let params = {
+            "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+            "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "stepOrderSub":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "serialList":    this.assignedSerialNumbers,
+            "moduleType":    "TI",
+            "businessUnit":  this.userData.businessUnit
+        };
+        openNcWorkflowHoldStatusPrompt(this, params, deferred);
+        return deferred.promise;
     }
 }
 

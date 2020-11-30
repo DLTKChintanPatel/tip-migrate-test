@@ -1,7 +1,7 @@
-// LINT_TAG FF732EF47BC6BC92BA0D75F995108CB6823985BD2036664146A9D7028DC42AB4
+// LINT_TAG 57C80351EF82FC100E6CFB3E9AFE105ED1701234F246F44C429AF2870BD59065
 'use strict';
 import $log from 'hlog';
-import lodash from 'lodash';
+import lodash, { defer } from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, initGridStateStoring, gridGetSelectedRowsDataAll, getToolBarConfig } from '../grid/grid.controller';
@@ -14,6 +14,7 @@ import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/l
 import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
 import * as dx from 'DevExpress/dist/js/dx.all';
+import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
@@ -1226,7 +1227,7 @@ class NonconformanceController extends ComponentController {
             } else {
                 this.lockNc(this.domain.ncData.ncsn).then( data => {
                     if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
-                        this.findFormLoaded.reassign = true;
+                        this.domain.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             angular.element('#reassignModel').modal('show');
                             openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T');
@@ -2629,14 +2630,14 @@ class NonconformanceController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
     drilldownRevisedBy() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
@@ -2644,7 +2645,7 @@ class NonconformanceController extends ComponentController {
 
     openLoginIdFindForm(rowIndex) {
         if (!this.ncSubscriptionModified || this.getFilteredNcSubscriptionData()[rowIndex].ncSubscriptionRelationPk == this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
-            this.findFormLoaded.loginId = true;
+            this.domain.findFormLoaded.loginId = true;
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 this.loginIdRowIndex = rowIndex;
                 angular.element('#loginIdQuery').modal('show');
@@ -2655,7 +2656,7 @@ class NonconformanceController extends ComponentController {
 
     /**Called when user click on Add Data segment from NC Type setup */
     addDataSegment() {
-        this.findFormLoaded.dataSegment = true;
+        this.domain.findFormLoaded.dataSegment = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let findFormParams = {
                 "appliesTo": "NC"
@@ -3086,7 +3087,7 @@ class NonconformanceController extends ComponentController {
         });
     }
 
-    // Return memotext for mtsn from other modules 
+    // Return memotext for mtsn from other modules
     getMemoTextByMtsnFromOtheModule(mtsn, moduleName) {
         let ncParams = {
             "businessUnit": this.userData.businessUnit,
@@ -3344,7 +3345,7 @@ class NonconformanceController extends ComponentController {
         }
         this.lockNc(this.domain.ncData.ncRecord.ncsn).then( data => {
             if (this.domain.lockedNcsn == this.domain.ncData.ncRecord.ncsn && !this.domain.lockedByOther) {
-                this.findFormLoaded.linkedCaCreation = true;
+                this.domain.findFormLoaded.linkedCaCreation = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     openLinkedCaCreationPrompt( this, params);
                 }, 0);
@@ -3656,49 +3657,51 @@ class NonconformanceController extends ComponentController {
     }
 
     saveNcData(rec) {
-        this.ncRecord = rec;
-        if (this.ncRecord.ncPo) {
-            this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
-        }
-        this.ncRecord.businessUnit = this.ncRecord.businessUnit ? this.ncRecord.businessUnit : this.userData.businessUnit;
-        this.ncRecord.ncType = this.ncRecord.ncType ? this.ncRecord.ncType : this.domain.getNcType().typeCode;
-        this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev ? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
+        this.validateNcWorkFlowHoldStatus(rec, this.serialMasterList).then(() => {
+            this.ncRecord = rec;
+            if (this.ncRecord.ncPo) {
+                this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
+            }
+            this.ncRecord.businessUnit = this.ncRecord.businessUnit ? this.ncRecord.businessUnit : this.userData.businessUnit;
+            this.ncRecord.ncType = this.ncRecord.ncType ? this.ncRecord.ncType : this.domain.getNcType().typeCode;
+            this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev ? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
 
-        let ncRecordParams = {};
-        ncRecordParams.nonconformance = angular.copy(this.ncRecord);
-        if (ncRecordParams.nonconformance.ncDateCreat) {
-            ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
-        } else {
-            ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
-        }
-        if (ncRecordParams.nonconformance.dueDate) {
-            ncRecordParams.nonconformance.dueDate = this.dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
-        } else {
-            ncRecordParams.nonconformance.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
-        }
+            let ncRecordParams = {};
+            ncRecordParams.nonconformance = angular.copy(this.ncRecord);
+            if (ncRecordParams.nonconformance.ncDateCreat) {
+                ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
+            } else {
+                ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
+            }
+            if (ncRecordParams.nonconformance.dueDate) {
+                ncRecordParams.nonconformance.dueDate = this.dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
+            } else {
+                ncRecordParams.nonconformance.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
+            }
 
-        ncRecordParams.loginId = this.userData.loginId;
-        ncRecordParams.businessUnit = this.userData.businessUnit;
-        ncRecordParams.isNcCreating = this.domain.isNcCreating;
-        ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
-        ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
-        ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
-        ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
+            ncRecordParams.loginId = this.userData.loginId;
+            ncRecordParams.businessUnit = this.userData.businessUnit;
+            ncRecordParams.isNcCreating = this.domain.isNcCreating;
+            ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
+            ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
+            ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
+            ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
 
-        //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
-        ncRecordParams.serialMaster = this.serialMasterList;
+            //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
+            ncRecordParams.serialMaster = this.serialMasterList;
 
-        this.dataService.saveNcIdentification(ncRecordParams)
-            .then(data => {
-                data = data.data;
-                $log.info('saveNcDataToDb Received: ', data);
-                let message = data.message;
-                if (message) {
-                    this.handleValidationErrors(message);
-                } else {
-                    this.domain.isNcUpdating = false;
-                }
-            });
+            this.dataService.saveNcIdentification(ncRecordParams)
+                .then(data => {
+                    data = data.data;
+                    $log.info('saveNcDataToDb Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        this.handleValidationErrors(message);
+                    } else {
+                        this.domain.isNcUpdating = false;
+                    }
+                });
+        });
     }
 
     workFlowActive() {
@@ -3787,7 +3790,7 @@ class NonconformanceController extends ComponentController {
 
     stepOrderFindHold() {
         this.workFlowStepFind = "hold";
-        this.findFormLoaded.stepOrder = true;
+        this.domain.findFormLoaded.stepOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
         }, 0);
@@ -3795,7 +3798,7 @@ class NonconformanceController extends ComponentController {
 
     stepOrderFindRework() {
         this.workFlowStepFind = "rework";
-        this.findFormLoaded.stepOrder = true;
+        this.domain.findFormLoaded.stepOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
         }, 0);
@@ -4436,6 +4439,35 @@ class NonconformanceController extends ComponentController {
                 this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
         }
+    }
+
+    validateNcWorkFlowHoldStatus(ncRecord, serialMasterList) {
+        let deferred = this.$q.defer();
+        if (!serialMasterList || serialMasterList.length == 0
+            || this.domain.ncType.enableNcHold == "F" || !this.domain.isNcCreating) {
+            deferred.resolve();
+        } else {
+            let serialList = [];
+            serialMasterList.forEach(serial => {
+                if (!this.isNullOrEmpty(serial.serialNumber)) {
+                    serialList.push(serial.serialNumber);
+                }
+            });
+            let params = {
+                "workOrder":     ncRecord.workOrder,
+                "operationCode": ncRecord.operationCode,
+                "stepOrder":     ncRecord.stepOrder,
+                "stepOrderSub":  ncRecord.stepOrderSub,
+                "serialList":    serialList,
+                "moduleType":    "NC",
+                "businessUnit":  this.userData.businessUnit
+            };
+            this.domain.findFormLoaded.ncWorkflow = true;
+            setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
+                openNcWorkflowHoldStatusPrompt(this, params, deferred);
+            }, 0);
+        }
+        return deferred.promise;
     }
 }
 

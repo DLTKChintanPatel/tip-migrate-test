@@ -15,6 +15,7 @@ import ComponentController from '../components.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, gridRefresh, initGridStateStoring, gridDoubleClick, focusGridCell } from '../grid/grid.controller';
 import { hideFirstPane, showFirstPane, importingSplitterPosition, saveSplitterPosition } from '../splitter/splitter';
 import { openStandaloneSpcPastResultsDetails } from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
+import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 
 class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
@@ -2257,6 +2258,9 @@ class ShopFloorExecutionController extends ComponentController {
         let promise3 = this.getWorkOrderSerialNumbers();
         Promise.all([ promise1, promise2, promise3 ]).then(data => {
             this.dataCaptureIndex = this.snTransHistSnList.length - 1;
+            if (this.domain.workOrderSerializable) {
+                this.validateNcWorkFlowHoldStatus({}, this.domain.workOrderSerialNumbers.map(item => item.serialnum));
+            }
             this.getSavedElementsData();
             this.loadUILayout();
             this.loadPieceLevelDataCaptureGrid();
@@ -4339,92 +4343,94 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completionSerialNumbersValidation(serialNumberList, completeAll, groupManagementInfo) {
-        this.validatePreReleaseMaterial(serialNumberList, completeAll, groupManagementInfo).then(() => {
-            $log.info("clockOnValidateSerialNumbers");
-            let currentOp = this.domain.currentOperationInfo;
-            var params = {
-                "workOrder":     this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
-                "businessUnit":  this.userData.businessUnit,
-                "operation":     this.objectIsEmpty(groupManagementInfo) ? currentOp.woOperationStepRecord.operationCode : groupManagementInfo.operationCode,
-                "stepOrder":     this.objectIsEmpty(groupManagementInfo) ? currentOp.woOperationStepRecord.stepOrder : groupManagementInfo.stepOrder,
-                "subStepOrder":  this.objectIsEmpty(groupManagementInfo) ? currentOp.woOperationStepRecord.stepOrderSub : groupManagementInfo.stepOrderSub,
-                "serialNumbers": serialNumberList,
-            };
-            let nextIdx;
-            let nextOp;
-            if (!this.objectIsEmpty(groupManagementInfo) && groupManagementInfo.allOpStepsForWo && groupManagementInfo.allOpStepsForWo.length > 0) {
-                let currentOpIdx = groupManagementInfo.allOpStepsForWo.findIndex(record => record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
-                nextIdx = 1 + currentOpIdx;
-                nextOp = groupManagementInfo.allOpStepsForWo[nextIdx];
-                while (nextOp && nextOp.launchExternalType == 'P') {
-                    nextIdx++;
+        this.validateNcWorkFlowHoldStatus(groupManagementInfo, serialNumberList).then(() => {
+            this.validatePreReleaseMaterial(serialNumberList, completeAll, groupManagementInfo).then(() => {
+                $log.info("clockOnValidateSerialNumbers");
+                let currentOp = this.domain.currentOperationInfo;
+                var params = {
+                    "workOrder":     this.objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
+                    "businessUnit":  this.userData.businessUnit,
+                    "operation":     this.objectIsEmpty(groupManagementInfo) ? currentOp.woOperationStepRecord.operationCode : groupManagementInfo.operationCode,
+                    "stepOrder":     this.objectIsEmpty(groupManagementInfo) ? currentOp.woOperationStepRecord.stepOrder : groupManagementInfo.stepOrder,
+                    "subStepOrder":  this.objectIsEmpty(groupManagementInfo) ? currentOp.woOperationStepRecord.stepOrderSub : groupManagementInfo.stepOrderSub,
+                    "serialNumbers": serialNumberList,
+                };
+                let nextIdx;
+                let nextOp;
+                if (!this.objectIsEmpty(groupManagementInfo) && groupManagementInfo.allOpStepsForWo && groupManagementInfo.allOpStepsForWo.length > 0) {
+                    let currentOpIdx = groupManagementInfo.allOpStepsForWo.findIndex(record => record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
+                    nextIdx = 1 + currentOpIdx;
                     nextOp = groupManagementInfo.allOpStepsForWo[nextIdx];
-                }
-            } else {
-                nextIdx = 1 + this.domain.opGridResults.indexOf(currentOp.woOperationStepRecord);
-                nextOp = this.domain.opGridResults[nextIdx];
-                while (nextOp && nextOp.launchExternalType == 'P') {
-                    nextIdx++;
-                    nextOp = this.domain.opGridResults[nextIdx];
-                }
-            }
-
-            if (nextOp) {
-                params.nextOperation = nextOp.operationCode;
-                params.nextStepOrder = nextOp.stepOrder;
-                params.nextStepOrderSub = nextOp.stepOrderSub;
-            }
-            var self = this;
-            this.dataService.clockOnValidation(params).then(data => {
-                if (data.data.message) {
-                    self.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element('#warningModalParent').modal('show');
+                    while (nextOp && nextOp.launchExternalType == 'P') {
+                        nextIdx++;
+                        nextOp = groupManagementInfo.allOpStepsForWo[nextIdx];
+                    }
                 } else {
-                    let warnOfOpenNc = (this.objectIsEmpty(groupManagementInfo)) ? self.domain.currentOperationInfo.operation.warnOfOpenNc : groupManagementInfo.warnOfOpenNc;
-                    let preventIfPriorIncomplete = (this.objectIsEmpty(groupManagementInfo)) ? self.domain.currentOperationInfo.operation.preventIfPriorIncomplete : groupManagementInfo.preventIfPriorIncomplete;
-                    let allowProWOpennc = (this.objectIsEmpty(groupManagementInfo)) ? self.domain.currentOperationInfo.operation.allowProWOpennc : groupManagementInfo.allowProWOpennc;
-                    if (!groupManagementInfo) {
-                        self.domain.currentOperationInfo.operation.serialValidate = data.data;
-                    }
-                    if (preventIfPriorIncomplete == "T" && data.data.failedOpList.length > 0) {
-                        self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
-                        this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
-                        $("#incompOpGridContainer").dxDataGrid({
-                            "dataSource": {
-                                "store": {
-                                    "data": data.data.failedOpList
-                                }
-                            }
-                        });
-                        if (!this.objectIsEmpty(groupManagementInfo)) {
-                            self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMessage, true);
-                        } else {
-                            angular.element('#sfeWarningMessWithGrid').modal('show');
-                        }
-                    } else {
-                        if (warnOfOpenNc == "T" && (data.data.openNcList.length > 0)) {
-                            self.warningMessage = self.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", data.data.openNcList.toString());
-                            this.serialsForExtendCheck = serialNumberList;
-                            if (!this.objectIsEmpty(groupManagementInfo)) {
-                                self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMessage, false);
-                                this.fromGroupManagement = true;
-                                this.completeGroupRow = groupManagementInfo;
-                            } else {
-                                angular.element("#serialValidationYesNoModal").modal("show");
-                            }
-                        } else if (allowProWOpennc == "F" && (data.data.openNcList.length > 0)) {
-                            self.warningMessage = self.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%1%", data.data.openNcList.toString());
-                            if (!this.objectIsEmpty(groupManagementInfo)) {
-                                self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMsg, true);
-                            } else {
-                                angular.element("#warningModalParent").modal("show");
-                            }
-                        } else {
-                            //Proceed
-                            this.checkForDispositions(serialNumberList, completeAll, groupManagementInfo);
-                        }
+                    nextIdx = 1 + this.domain.opGridResults.indexOf(currentOp.woOperationStepRecord);
+                    nextOp = this.domain.opGridResults[nextIdx];
+                    while (nextOp && nextOp.launchExternalType == 'P') {
+                        nextIdx++;
+                        nextOp = this.domain.opGridResults[nextIdx];
                     }
                 }
+
+                if (nextOp) {
+                    params.nextOperation = nextOp.operationCode;
+                    params.nextStepOrder = nextOp.stepOrder;
+                    params.nextStepOrderSub = nextOp.stepOrderSub;
+                }
+                var self = this;
+                this.dataService.clockOnValidation(params).then(data => {
+                    if (data.data.message) {
+                        self.warningMessage = this.getVariMessage(data.data.message);
+                        angular.element('#warningModalParent').modal('show');
+                    } else {
+                        let warnOfOpenNc = (this.objectIsEmpty(groupManagementInfo)) ? self.domain.currentOperationInfo.operation.warnOfOpenNc : groupManagementInfo.warnOfOpenNc;
+                        let preventIfPriorIncomplete = (this.objectIsEmpty(groupManagementInfo)) ? self.domain.currentOperationInfo.operation.preventIfPriorIncomplete : groupManagementInfo.preventIfPriorIncomplete;
+                        let allowProWOpennc = (this.objectIsEmpty(groupManagementInfo)) ? self.domain.currentOperationInfo.operation.allowProWOpennc : groupManagementInfo.allowProWOpennc;
+                        if (!groupManagementInfo) {
+                            self.domain.currentOperationInfo.operation.serialValidate = data.data;
+                        }
+                        if (preventIfPriorIncomplete == "T" && data.data.failedOpList.length > 0) {
+                            self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
+                            this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
+                            $("#incompOpGridContainer").dxDataGrid({
+                                "dataSource": {
+                                    "store": {
+                                        "data": data.data.failedOpList
+                                    }
+                                }
+                            });
+                            if (!this.objectIsEmpty(groupManagementInfo)) {
+                                self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMessage, true);
+                            } else {
+                                angular.element('#sfeWarningMessWithGrid').modal('show');
+                            }
+                        } else {
+                            if (warnOfOpenNc == "T" && (data.data.openNcList.length > 0)) {
+                                self.warningMessage = self.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", data.data.openNcList.toString());
+                                this.serialsForExtendCheck = serialNumberList;
+                                if (!this.objectIsEmpty(groupManagementInfo)) {
+                                    self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMessage, false);
+                                    this.fromGroupManagement = true;
+                                    this.completeGroupRow = groupManagementInfo;
+                                } else {
+                                    angular.element("#serialValidationYesNoModal").modal("show");
+                                }
+                            } else if (allowProWOpennc == "F" && (data.data.openNcList.length > 0)) {
+                                self.warningMessage = self.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%1%", data.data.openNcList.toString());
+                                if (!this.objectIsEmpty(groupManagementInfo)) {
+                                    self.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", self.warningMsg, true);
+                                } else {
+                                    angular.element("#warningModalParent").modal("show");
+                                }
+                            } else {
+                                //Proceed
+                                this.checkForDispositions(serialNumberList, completeAll, groupManagementInfo);
+                            }
+                        }
+                    }
+                });
             });
         });
     }
@@ -15464,6 +15470,29 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableSerializedGroupCreateOk() {
         return !(this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0);
+    }
+
+    validateNcWorkFlowHoldStatus(groupManagementInfo, serialNumberList) {
+        let deferred = this.$q.defer();
+        if (!serialNumberList || serialNumberList.length == 0) {
+            deferred.resolve();
+        } else {
+            let params = {
+                "workOrder":     !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrder : this.domain.selectedWorkOrderData.workOrder,
+                "operationCode": !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                "stepOrder":     !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrder : this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "stepOrderSub":  !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrderSub : this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                "controlMfg":    !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opControlManufacturing : this.domain.currentOperationInfo.woOperationStepRecord.opControlManufacturing,
+                "serialList":    serialNumberList,
+                "moduleType":    "SFE",
+                "businessUnit":  this.userData.businessUnit
+            };
+            this.formLoaded.ncWorkFlowHoldStatus = true;
+            setTimeout(() => {
+                openNcWorkflowHoldStatusPrompt(this, params, deferred);
+            }, 0);
+        }
+        return deferred.promise;
     }
 }
 
