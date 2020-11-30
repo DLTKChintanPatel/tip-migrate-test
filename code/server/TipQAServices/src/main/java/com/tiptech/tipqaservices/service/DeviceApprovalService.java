@@ -1,4 +1,4 @@
-// LINT_TAG 679DE87D0E1EB60C4514162DE0E8DDA467EB74D7285A64024636C691A18F70A5
+// LINT_TAG 47674E2DE825300E75B84C1BB610620F8D4483141C2185711590969E5FDD38DF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
@@ -431,7 +431,7 @@ public class DeviceApprovalService {
             newRequest.setLotCode(newSnLowerLevel.getLotCode());
             newRequest.setTraceCode(newSnLowerLevel.getTraceCode());
             newRequest.setOrderNum(newSnLowerLevel.getWorkOrder());
-            newRequest.setInventoryItemNumber(aRequest.getInventoryItemNumber());
+            newRequest.setInventoryItemNumber(!isNull(newSnLowerLevel.getSnLowerLevelExt()) ? newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber() : null);
             lowerUpperLevel = deviceApprovalDAO.getSnUpperLevel(newRequest, true, snSetup);
 
             if(lowerUpperLevel == null) {
