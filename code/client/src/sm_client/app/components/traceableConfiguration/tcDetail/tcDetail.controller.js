@@ -1,4 +1,4 @@
-// LINT_TAG 9B1560CB3FA543F89C844CBF59A5DFE72BD85F3CBA17FF4BCEC228A6308BE46C
+// LINT_TAG 2B316C6688516E29A1204B29582CF94A0D44B06D69A7A39B5AAF4402B566962F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -39,6 +39,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.lowerLevelWorkOrderEditingStart = false;
         this.defaultAllSelectedEdit = false;
         this.originalCurrentLowerRecord = {};
+        this.findFormLoaded = {};
 
         this.tcLowerAuditGridContainer = this.enums.TC_LOWER_AUDIT_GRID_CONTAINER;
         this.tcLowerAuditGridGenericName = this.enums.TC_LOWER_AUDIT_GRID_GENERIC_NAME;
@@ -881,10 +882,10 @@ class TcDetailController extends TraceableConfigurationController {
         var self = this;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
+
             superOnContentReady( e );
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
-
-            e.component.beginUpdate();
 
             if ( self.tcLowerLevelList.length > 0 && e.component._isReady ) {
                 let filter = dataGrid.getCombinedFilter();
@@ -3381,7 +3382,7 @@ class TcDetailController extends TraceableConfigurationController {
         if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T') {
             //this.setLowerLevel = false;
             this.findFormLoaded.partNumber = true;
-            setTimeout(() => {
+            this.$timeout(() => {
                 openPartNumberFindForm(this, true);
             }, 0);
         } else {
@@ -3392,7 +3393,7 @@ class TcDetailController extends TraceableConfigurationController {
     openPartNumberFindFormModalForGrid() {
         this.llPartNumberFindFormOpened = true;
         this.findFormLoaded.partNumber = true;
-        setTimeout(() => {
+        this.$timeout(() => {
             openPartNumberFindForm(this, true);
         }, 0);
     }
@@ -3456,7 +3457,7 @@ class TcDetailController extends TraceableConfigurationController {
             "appliesTo": [ "APPLIES_TO_TC" ]
         };
         this.findFormLoaded.operation = true;
-        setTimeout(() => {
+        this.$timeout(() => {
             openOperationFindForm(this, params, false);
         }, 0);
     }
@@ -3510,7 +3511,7 @@ class TcDetailController extends TraceableConfigurationController {
     openSerialAssignFindFormModal() {
         angular.element("#serialAssignQuery").modal("show");
         this.findFormLoaded.serialAssign = true;
-        setTimeout(() => {
+        this.$timeout(() => {
             openSerialAssignFindForm(this, this.newTcRecord.ulPartNumber, this.newTcRecord.workOrder);
         }, 0);
     }
@@ -3557,7 +3558,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.forModifyKeyData = forModifyKeyData;
         angular.element("#receiverQuery").modal("show");
         this.findFormLoaded.receiver = true;
-        setTimeout(() => {
+        this.$timeout(() => {
             openReceiverFindForm(this, this.newTcRecord.ulPartNumber);
         }, 0);
     }
@@ -3566,7 +3567,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.receiverFindFromLowerLevelGrid = true;
         angular.element("#receiverQuery").modal("show");
         this.findFormLoaded.receiver = true;
-        setTimeout(() => {
+        this.$timeout(() => {
             openReceiverFindForm(this, this.currentLowerRecord.llPartNumber);
         }, 0);
     }
@@ -3600,7 +3601,7 @@ class TcDetailController extends TraceableConfigurationController {
     openWorkOrderFindFormModal(forModifyKeyData = false) {
         this.forModifyKeyData = false;
         this.findFormLoaded.workOrder = true;
-        setTimeout(() => {
+        this.$timeout(() => {
             angular.element("#WorkOrderFind").modal("show");
             openWorkOrderFindForm(this, null, null);
         }, 0);
@@ -3609,7 +3610,7 @@ class TcDetailController extends TraceableConfigurationController {
     openWorkOrderFindMoadlFromGrid() {
         this.woFindFromLowerLevelGrid = true;
         this.findFormLoaded.workOrder = true;
-        setTimeout(() => {
+        this.$timeout(() => {
             angular.element("#WorkOrderFind").modal("show");
             openWorkOrderFindForm(this, null, null);
         }, 0);
@@ -4510,7 +4511,7 @@ class TcDetailController extends TraceableConfigurationController {
             row.dateUidConfirmed = row.dateConfirmed;
             row.whoUidConfirmed = row.whoConfirmed;
             this.findFormLoaded.uid = true;
-            setTimeout(() => {
+            this.$timeout(() => {
                 openUidForm(this, [ row ], true);
             }, 0);
         } else {
@@ -4525,7 +4526,7 @@ class TcDetailController extends TraceableConfigurationController {
                     row.whoUidConfirmed = row.whoConfirmed;
                 }
                 this.findFormLoaded.uid = true;
-                setTimeout(() => {
+                this.$timeout(() => {
                     openUidForm(this, rows, true);
                 }, 0);
             }
@@ -4631,7 +4632,7 @@ class TcDetailController extends TraceableConfigurationController {
     openInventoryItemNumberFindForm(forModifyKeyData = false) {
         this.forModifyKeyData = forModifyKeyData;
         this.findFormLoaded.invNumber = true;
-        setTimeout(() => {
+        this.$timeout(() => {
             openInventoryItemNumberFindForm(this);
         }, 0);
     }
@@ -4780,7 +4781,7 @@ class TcDetailController extends TraceableConfigurationController {
             "readOnly":  false
         };
         this.findFormLoaded.assetNumber = true;
-        setTimeout(() => {
+        this.$timeout(() => {
             openAssetNumberFindForm(this, false, gtData);
             angular.element('#assetNumberQuery').modal('show');
             angular.element('#assetNumberQuery').on('hide.bs.modal', () => {

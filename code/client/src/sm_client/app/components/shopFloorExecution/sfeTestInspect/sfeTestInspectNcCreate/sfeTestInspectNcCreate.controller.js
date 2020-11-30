@@ -1,4 +1,4 @@
-// LINT_TAG CA9A175A7BC0382C5158B606DB15E4021B641FD748BE46A71FE557FEA93FA59E
+// LINT_TAG B53BD4762486BF8D6DEFE982E094C15951E04E3B7B63CF7A6056922D4FAA36A7
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -307,7 +307,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
             this.serialCreateList(i);
             this.createNcDefects(i);
         }
-        this.ncRecordParams.userAcceptedWarnings = accepted;
+        this.ncRecordParams.userAcceptedAllWarnings = accepted;
 
         // if(cleanup){
         //     if(!ncRecordParams.isNcCreating){
@@ -369,21 +369,18 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
 
             let str = "";
             let errorMsg = "";
-            let ekey = "";
-            let dkey = "";
 
             Object.keys( errors ).forEach( key => {
                 let valType = errors[key][0];
                 if ( valType == 'V' || valType == 'N' ) {
                     self.validData = false;
                     //
-                    ekey = errors[key][1];
-                    str = self.vari[0][ekey];
-                    dkey = self.lookupObj[key];
-                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ) + '\n' );
+                    str = self.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += ( str.replace( "%1%", key ) + '\n' );
                 } else {
-                    ekey = errors[key][1];
-                    let pair = [ key, ekey ];
+                    str = self.vari[0].YES_NO_VARIABLE;
+                    str = str.replace("%1%", key);
+                    let pair = [ key, str ];
                     self.domain.savedDataWarningMsgs.push( pair );
                 }
             } );
@@ -404,26 +401,22 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
     showNextWarningMessage () {
         if ( this.domain.savedDataWarningMsgs.length ) {
             let key = this.domain.savedDataWarningMsgs[0][0];
-            let ekey = this.domain.savedDataWarningMsgs[0][1];
-            let dkey = this.lookupObj[key];
+            let str = this.domain.savedDataWarningMsgs[0][1];
 
-            this.domain.focusId = key;
-            let createWarningMessage = this.vari[0][ekey];
-            this.warningYesNoMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            let warningMessage = str;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let self = this;
                     let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
-                        return element[0] == self.domain.focusId;
+                        return element[0] == key;
                     } );
 
                     if ( index > -1 ) {
                         this.domain.savedDataWarningMsgs.splice( index, 1 );
-                        this.domain.userAcceptedWarnings.push( this.domain.focusId );
+                        this.domain.userAcceptedWarnings.push( key );
                     }
                     this.showNextWarningMessage();
                 } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                    this.doFocus();
+                    //
                 }
             });
             return false;

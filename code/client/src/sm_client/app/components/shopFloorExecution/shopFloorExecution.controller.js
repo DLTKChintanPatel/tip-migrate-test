@@ -1,4 +1,4 @@
-// LINT_TAG C7C04D8FC4262587BE76C96BF276577010E43632F7E812B93AEBD20365377473
+// LINT_TAG 94AED50B35DB332FE507A3E5ACF17031F9298FA0A28B299362D75DF4FECA94FD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2947,6 +2947,12 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#sfeWarningMess').modal('hide');
         this.doFocus();
     }
+
+    clickHideDomainWarning() {
+        $log.info('clickHideWarning');
+        angular.element('#sfeWarningMsgWithDomainMessage').modal('hide');
+    }
+
     clickHideWarningYesNo() {
         angular.element('#warningMessYesNo').modal('hide');
         this.toolNumEntry.toolNum = "";
@@ -12805,6 +12811,7 @@ class ShopFloorExecutionController extends ComponentController {
                     e.editorElement.addClass("uppercase");
                     e.editorOptions.onValueChanged =  (args) => {
                         this.domain.lastEditedWoTabGridCell = 'workOrder';
+                        args.value = args.value.toUpperCase();
                         let message = self.validateSerializedGroupCreationGridFieldsEntry('workOrder', e.row.data, args.value, gridInfoObj.selectedRow);
 
                         self.actionAfterValidatingGroupCreationGridFields(message, 'workOrder', args.value, args.previousValue, gridInfoObj);
@@ -12829,6 +12836,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (e.dataField == 'serialNum') {
                     e.editorElement.addClass("uppercase");
                     e.editorOptions.onValueChanged = (args) => {
+                        args.value = args.value.toUpperCase();
                         this.domain.lastEditedWoTabGridCell = 'serialNum';
                         self.takeActionOnSerialNumberValueGrpCreationGrid(e.row.data, args.value, gridInfoObj);
                     };
@@ -14917,6 +14925,7 @@ class ShopFloorExecutionController extends ComponentController {
                     e.editorElement.addClass("uppercase");
                     this.domain.lastEditedSerializedGridCell = 'workOrder';
                     e.editorOptions.onValueChanged =  (args) => {
+                        args.value = args.value.toUpperCase();
                         let message = self.validateSerializedGroupCreationGridFieldsEntry('workOrder', e.row.data, args.value, gridInfoObj.selectedRow);
 
                         self.actionAfterValidatingGroupCreationGridFields(message, 'workOrder', args.value, args.previousValue, gridInfoObj);
@@ -14942,6 +14951,7 @@ class ShopFloorExecutionController extends ComponentController {
                     e.editorElement.addClass("uppercase");
                     this.domain.lastEditedSerializedGridCell = 'serialNumber';
                     e.editorOptions.onValueChanged = (args) => {
+                        args.value = args.value.toUpperCase();
                         self.takeActionOnSerialNumberValueGrpCreationGrid(e.row.data, args.value, gridInfoObj);
                     };
                 }
@@ -15070,7 +15080,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     takeActionOnSerialNumberValueGrpCreationGrid(rowData, changedSerialValue, gridInfoObj) {
-        this.validateSerialNumberForSerializedGroupCreation(rowData, changedSerialValue).then(errorObj => {
+        this.validateSerialNumberForSerializedGroupCreation(rowData, changedSerialValue, gridInfoObj).then(errorObj => {
             if (errorObj) {
                 if (errorObj.deleteRow) {
                     this.initiateDeleteSerializedGroupCreationGridRow(gridInfoObj, true);
@@ -15086,17 +15096,17 @@ class ShopFloorExecutionController extends ComponentController {
 
     serializedGroupGridSerialNumberValidationPassAction(changedSerialValue, gridInfoObj) {
         if (gridInfoObj.container == 'sfeSerialListingForGroupCreationGridContainer') {
-            gridInfoObj.selectedRow.serialNumber = changedSerialValue.toUpperCase();
+            gridInfoObj.selectedRow.serialNumber = changedSerialValue;
             this.addAdditionalInfoForValidSerializedGroupCreateRow(gridInfoObj.selectedRow);
             this.addNewSerializedGroupCreationRow();
         } else {
-            gridInfoObj.selectedRow.serialNum = changedSerialValue.toUpperCase();
+            gridInfoObj.selectedRow.serialNum = changedSerialValue;
             this.addAdditionalInfoForValidSerializedGroupCreateRow(gridInfoObj.selectedRow);
             this.addNewRowUnderAGroup();
         }
     }
 
-    validateSerialNumberForSerializedGroupCreation(selectedRow, serialEntered) {
+    validateSerialNumberForSerializedGroupCreation(selectedRow, serialEntered, gridInfoObj) {
         var deferred = this.$q.defer();
         let errorObj = {
             "deleteRow": true
@@ -15146,16 +15156,16 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         //check for duplicate rows
-        if (this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0) {
+        if (gridInfoObj.gridData && gridInfoObj.gridData.length > 0) {
             let idx = 0;
             let alreadyHaveThisCombination = false;
-            this.domain.sfeSerialListingForGroupCreationGridData.forEach(serializedGroupRow => {
-                let { workOrder, serialNumber, stepOrder, stepOrderSub } = serializedGroupRow;
+            gridInfoObj.gridData.forEach(serializedGroupRow => {
+                let { workOrder, serialNumber, stepOrder, stepOrderSub, serialNum } = serializedGroupRow;
                 if (idx != this.domain.currentSelectedSerailListingForGroupCreationIdx
-                    && workOrder == this.domain.currentSelectedSerialListingForGroupCreationRow.workOrder
-                    && serialNumber == serialEntered
-                    && stepOrder == this.domain.currentSelectedSerialListingForGroupCreationRow.stepOrder
-                    && stepOrderSub == this.domain.currentSelectedSerialListingForGroupCreationRow.stepOrderSub) {
+                    && workOrder == gridInfoObj.selectedRow.workOrder
+                    && (serialNumber == serialEntered || serialNum == serialEntered)
+                    && stepOrder == gridInfoObj.selectedRow.stepOrder
+                    && stepOrderSub == gridInfoObj.selectedRow.stepOrderSub) {
                     alreadyHaveThisCombination = true;
                 }
             });
@@ -15212,8 +15222,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     showValidationMsgForSerialNumberField(message) {
         this.focusId = "";
-        this.warningMessage = message;
-        angular.element('#sfeWarningMess').modal('show');
+        this.domain.warningMessage = message;
+        angular.element('#sfeWarningMsgWithDomainMessage').modal('show');
     }
 
     findSpecificStepFromAllCandidates(selectedRow) {
