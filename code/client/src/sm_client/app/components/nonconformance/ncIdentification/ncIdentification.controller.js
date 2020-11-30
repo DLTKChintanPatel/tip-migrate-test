@@ -1,4 +1,4 @@
-// LINT_TAG C2D911805DB2E16E9EF820EF5CC0E860D4DB32B693967FBB370E71F9484ABA83
+// LINT_TAG 7CC505D48576A64DDB3A4A124E72E3446FEF86952D98102EAFB26B9AEB01472B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4945,7 +4945,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openNcSupplierFindForm() {
-        this.findFormLoaded.supplier = true;
+        this.domain.findFormLoaded.supplier = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             if (!this.getIsStatusViewOnly()) {
                 angular.element('#supplierQuery').modal('show');
@@ -5052,7 +5052,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     insertPartNumber() {
-        this.findFormLoaded.partNumber = true;
+        this.domain.findFormLoaded.partNumber = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openPartNumberFindForm(this, true);
         }, 0);
@@ -5098,7 +5098,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     insertPoNumber() {
-        this.findFormLoaded.poNumber = true;
+        this.domain.findFormLoaded.poNumber = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#poNumberQuery').modal('show');
             openPoNumberFindForm(this, true);
@@ -5118,7 +5118,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     commodityFindForm() {
-        this.findFormLoaded.commodity = true;
+        this.domain.findFormLoaded.commodity = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#commodityQuery').modal('show');
             openCommodityFindForm(this, false);
@@ -5132,7 +5132,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     modelNumberFindForm() {
-        this.findFormLoaded.model = true;
+        this.domain.findFormLoaded.model = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#modelNumberQuery').modal('show');
             openModelNumberFindForm(this);
@@ -5146,7 +5146,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openCustomerFindForm() {
-        this.findFormLoaded.customer = true;
+        this.domain.findFormLoaded.customer = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#customerQuery').modal('show');
             openCustomerFindForm(this);
@@ -5160,7 +5160,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openNcReceiverFindForm() {
-        this.findFormLoaded.receiver = true;
+        this.domain.findFormLoaded.receiver = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#receiverQuery').modal('show');
             openReceiverFindForm(this);
@@ -5252,7 +5252,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openLocationForm() {
-        this.findFormLoaded.location = true;
+        this.domain.findFormLoaded.location = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#locationQuery').modal('show');
             this.locationFormFrom = "currentPhysAccountability";
@@ -5266,7 +5266,7 @@ class NcIdentificationController extends NonconformanceController {
     // }
 
     openWorkOrderFindForm() {
-        this.findFormLoaded.workOrder = true;
+        this.domain.findFormLoaded.workOrder = true;
         this.addingAssociatedWO = false;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#WorkOrderFind').modal('show');
@@ -5288,7 +5288,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openLoginIdFindForm() {
-        this.findFormLoaded.workSupervisor = true;
+        this.domain.findFormLoaded.workSupervisor = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);
@@ -5297,19 +5297,19 @@ class NcIdentificationController extends NonconformanceController {
 
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
-        if (this.findFormLoaded.workSupervisor) {
+        if (this.domain.findFormLoaded.workSupervisor) {
             this.ncRecord.workSupervisor = rows[0].loginId;
-            this.findFormLoaded.workSupervisor = false;
-        } else if (this.findFormLoaded.owner) {
+            this.domain.findFormLoaded.workSupervisor = false;
+        } else if (this.domain.findFormLoaded.owner) {
             this.ncRecord.owner = rows[0].loginId;
-            this.findFormLoaded.owner = false;
+            this.domain.findFormLoaded.owner = false;
             this.isOwnerValid = true;
         }
         this.dataModified();
     }
 
     openLocationFindForm() {
-        this.findFormLoaded.location = true;
+        this.domain.findFormLoaded.location = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.locationFormFrom = "iden";
             let findFormParams = {};
@@ -5333,7 +5333,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openBinLocationFindForm() {
-        this.findFormLoaded.binLocation = true;
+        this.domain.findFormLoaded.binLocation = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#binLocationQuery').modal('show');
             openBinLocationFindForm(this, this.ncRecord.ncLocation);
@@ -5349,7 +5349,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openProcessCodeFindForm() {
-        this.findFormLoaded.processCode = true;
+        this.domain.findFormLoaded.processCode = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#processCodeQuery').modal('show');
             openProcessCodeFindForm(this);
@@ -5363,7 +5363,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openProgramFindForm() {
-        this.findFormLoaded.program = true;
+        this.domain.findFormLoaded.program = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let findFormParams = {};
             findFormParams.moduleType = "NC";
@@ -5383,7 +5383,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openOperationFindForm() {
-        this.findFormLoaded.operation = true;
+        this.domain.findFormLoaded.operation = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let findFormParams = {};
             findFormParams.appliesTo = [ "APPLIES_TO_NC" ];
@@ -5429,7 +5429,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openSupPartFindForm() {
-        this.findFormLoaded.alternatePart = true;
+        this.domain.findFormLoaded.alternatePart = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.focusId = 'ncSupPn';
             angular.element('#alternatePartQuery').modal('show');
@@ -5438,7 +5438,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openMfgPartFindForm() {
-        this.findFormLoaded.alternatePart = true;
+        this.domain.findFormLoaded.alternatePart = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.focusId = 'mfgPartNumber';
             angular.element('#alternatePartQuery').modal('show');
@@ -5458,7 +5458,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openFactoryFindForm() {
-        this.findFormLoaded.factory = true;
+        this.domain.findFormLoaded.factory = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#factoryQuery').modal('show');
             openFactoryFindForm(this, "NC");
@@ -5472,7 +5472,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openProductGroupFindForm() {
-        this.findFormLoaded.productGroup = true;
+        this.domain.findFormLoaded.productGroup = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#productGroupQuery').modal('show');
             openProductGroupFindForm(this);
@@ -5486,7 +5486,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openProductSubGroupFindForm() {
-        this.findFormLoaded.productSubGroup = true;
+        this.domain.findFormLoaded.productSubGroup = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#productSubGroupQuery').modal('show');
             openProductSubGroupFindForm(this);
@@ -5500,7 +5500,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openWorkCenterFindForm() {
-        this.findFormLoaded.workCenter = true;
+        this.domain.findFormLoaded.workCenter = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#workCenterQuery').modal('show');
             openWorkCenterFindForm(this);
@@ -5515,7 +5515,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openProjectFindForm() {
-        this.findFormLoaded.project = true;
+        this.domain.findFormLoaded.project = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let findFormParams = {};
             findFormParams.useProgramToProject = this.ncType.useProgramToProject;
@@ -5536,7 +5536,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openContractFindForm() {
-        this.findFormLoaded.contract = true;
+        this.domain.findFormLoaded.contract = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#contractQuery').modal('show');
             openContractFindForm(this);
@@ -5553,7 +5553,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openStepOrderFindForm() {
-        this.findFormLoaded.stepOrder = true;
+        this.domain.findFormLoaded.stepOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
         }, 0);
@@ -5569,44 +5569,44 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     drilldownAuthor() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.ncRecord.ncInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
     drilldownSupervisor() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.ncRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
     drilldownBuyer() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.ncRecord.ncBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
         }, 0);
     }
     drilldownPlanner() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.ncRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
         }, 0);
     }
 
     phyAccDrilldownCheckedInBy() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedOutBy, vm.vari[0].CHECKED_OUT_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
     phyAccDrilldownCheckOutBy() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedInBy, vm.vari[0].CHECKED_IN_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
     phyAccDrilldownReleaseBy() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             vm.viewInfoDrilldown(vm.currentPhysAccountability.releasedBy, vm.vari[0].RELEASED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
@@ -5697,7 +5697,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     addNewReceivers() {
-        this.findFormLoaded.receiver = true;
+        this.domain.findFormLoaded.receiver = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.addNewReceiversFlag = true;
             angular.element("#associatedReceiverModal").modal("hide");
@@ -6188,7 +6188,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     addAssocWO() {
-        this.findFormLoaded.workOrder = true;
+        this.domain.findFormLoaded.workOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#WorkOrderFind').modal('show');
             openWorkOrderFindForm(this, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn);
@@ -6513,7 +6513,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openManufacturerFindForm() {
-        this.findFormLoaded.manufacturer = true;
+        this.domain.findFormLoaded.manufacturer = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#manufacturerQuery').modal('show');
             openManufacturerFindForm(this);
@@ -7160,7 +7160,7 @@ class NcIdentificationController extends NonconformanceController {
                 "businessUnit":    this.userData.businessUnit,
                 "drilldownType":   type
             };
-            this.findFormLoaded.infoDrillDown = true;
+            this.domain.findFormLoaded.infoDrillDown = true;
             this.timeout(() => {
                 showInfoDrilldown(this, caption, params);
             }, 0);
@@ -7199,7 +7199,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openOwnerFindForm() {
-        this.findFormLoaded.owner = true;
+        this.domain.findFormLoaded.owner = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);

@@ -1,4 +1,4 @@
-// LINT_TAG 81468268BCF002C3344BC526640F3AF14F1DBF35F9A3BD65539B74D094569EC9
+// LINT_TAG 57C80351EF82FC100E6CFB3E9AFE105ED1701234F246F44C429AF2870BD59065
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1227,7 +1227,7 @@ class NonconformanceController extends ComponentController {
             } else {
                 this.lockNc(this.domain.ncData.ncsn).then( data => {
                     if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
-                        this.findFormLoaded.reassign = true;
+                        this.domain.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             angular.element('#reassignModel').modal('show');
                             openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T');
@@ -2630,14 +2630,14 @@ class NonconformanceController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
     drilldownRevisedBy() {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
@@ -2645,7 +2645,7 @@ class NonconformanceController extends ComponentController {
 
     openLoginIdFindForm(rowIndex) {
         if (!this.ncSubscriptionModified || this.getFilteredNcSubscriptionData()[rowIndex].ncSubscriptionRelationPk == this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
-            this.findFormLoaded.loginId = true;
+            this.domain.findFormLoaded.loginId = true;
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 this.loginIdRowIndex = rowIndex;
                 angular.element('#loginIdQuery').modal('show');
@@ -2656,7 +2656,7 @@ class NonconformanceController extends ComponentController {
 
     /**Called when user click on Add Data segment from NC Type setup */
     addDataSegment() {
-        this.findFormLoaded.dataSegment = true;
+        this.domain.findFormLoaded.dataSegment = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let findFormParams = {
                 "appliesTo": "NC"
@@ -3345,7 +3345,7 @@ class NonconformanceController extends ComponentController {
         }
         this.lockNc(this.domain.ncData.ncRecord.ncsn).then( data => {
             if (this.domain.lockedNcsn == this.domain.ncData.ncRecord.ncsn && !this.domain.lockedByOther) {
-                this.findFormLoaded.linkedCaCreation = true;
+                this.domain.findFormLoaded.linkedCaCreation = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     openLinkedCaCreationPrompt( this, params);
                 }, 0);
@@ -3790,7 +3790,7 @@ class NonconformanceController extends ComponentController {
 
     stepOrderFindHold() {
         this.workFlowStepFind = "hold";
-        this.findFormLoaded.stepOrder = true;
+        this.domain.findFormLoaded.stepOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
         }, 0);
@@ -3798,7 +3798,7 @@ class NonconformanceController extends ComponentController {
 
     stepOrderFindRework() {
         this.workFlowStepFind = "rework";
-        this.findFormLoaded.stepOrder = true;
+        this.domain.findFormLoaded.stepOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
         }, 0);
