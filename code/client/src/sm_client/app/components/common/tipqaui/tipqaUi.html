@@ -66,6 +66,19 @@
 		</div>
 	</div>
 </div>
+<div ng-if="vm.element.elementType == 'inputWithOption'" ng-show="vm.element.isVisible">
+	<div class="row has-feedback">
+		<div class="col-sm-12">
+			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
+			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" ng-focus="vm.helpModalListener(vm.element.displayLabelID, vm.element.helpdoc_key, vm.element.helpdoc_key)" autocomplete="off"  name="{{vm.element.id}}" list = "listOfAvailableData"/>
+			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+			<datalist id="listOfAvailableData">
+				<option ng-repeat="listData in vm.element.dataSource[vm.element.optionValues]" value="{{listData}}"></option>
+			</datalist>
+		</div>
+	</div>
+</div>
 <div ng-if="vm.element.elementType == 'mixedcaseinput'" ng-show="vm.element.isVisible">
 	<div class="row has-feedback">
 		<div class="col-sm-12">
