@@ -1,4 +1,4 @@
-// LINT_TAG 4AFC7E11AF53A671D13B65E8FE56F9A0AF5ACE8DC077B4B4215E2718B3C657DE
+// LINT_TAG A04459D2EE03D980E152AF184050CFA4B00A3BF39D337998C08E2FFF4B827B43
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -141,7 +141,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
 
             if ( e.data ) {
-                if (e.data.isHeader === "T" || (e.column.dataField == 'daysRequired' && e.data.dateActionDue)
+                if ((e.column.dataField == 'daysRequired' && e.data.dateActionDue)
                     || (e.column.dataField == 'dateActionDue' && e.data.daysRequired && e.data.daysRequired > 0)
                     || (e.column.dataField == 'dateExtended' && !e.data.dateActionDue)) {
                     e.cancel = true;
@@ -181,9 +181,6 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 return;
             }
 
-            if (e.data.isHeader === "T") {
-                e.rowElement.addClass('tip-light-gray-background');
-            }
             e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
         };
 
