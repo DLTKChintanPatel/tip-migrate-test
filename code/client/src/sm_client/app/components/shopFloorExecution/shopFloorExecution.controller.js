@@ -1,4 +1,4 @@
-// LINT_TAG 94AED50B35DB332FE507A3E5ACF17031F9298FA0A28B299362D75DF4FECA94FD
+// LINT_TAG E75DD6F975314EB526FB0633C8615C7ECF2331CA14A4F374EB857013B2E66295
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10611,10 +10611,12 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.heatCode = "";
                 newRecord.traceCode = "";
                 newRecord.container = "";
+                this.unconfirmLowerLevel(newRecord);
                 this.tcLowerLevelList.push(newRecord);
             }
             this.transactCompleted = true;
             lowerRecord.isModified = true;
+            this.unconfirmLowerLevel(lowerRecord);
             this.traceabilityEdited = true;
             this.skipDupRowValidation = true;
             this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
@@ -10679,6 +10681,7 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.traceCode = "";
                 newRecord.container = "";
                 // deleteBlankRowIfExists();
+                this.unconfirmLowerLevel(newRecord);
                 this.tcLowerLevelList.push(newRecord);
             } else if (this.getTotalIssuedQuantityForLl(lowerRecord) >= lowerRecord.llQuantity) {
                 let newRecord = angular.copy(lowerRecord);
@@ -10749,6 +10752,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (!lowerRecord.isInserted) {
             lowerRecord.isModified = true;
         }
+        this.unconfirmLowerLevel(lowerRecord);
     }
 
     transactMaterialModalClickTransact() {
@@ -15493,6 +15497,12 @@ class ShopFloorExecutionController extends ComponentController {
             }, 0);
         }
         return deferred.promise;
+    }
+
+    unconfirmLowerLevel(lowerLevel) {
+        lowerLevel.qaConfirmed = 'F';
+        lowerLevel.whoQaConfirmed = null;
+        lowerLevel.dateQaConfirmed = null;
     }
 }
 
