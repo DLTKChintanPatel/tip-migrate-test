@@ -1,4 +1,4 @@
-// LINT_TAG C2F7FD9091210AB750AF19B01F9086FDD7DD851DDF36FC5ED9079DC776B2EB31
+// LINT_TAG AD9CF22EAC7C898617F5B58540813142BFC7AAE75F7392E8C917A7D898CD4E4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5855,7 +5855,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("	NONCONFORM non \n");
         sql.append("LEFT JOIN NC_SERIAL_MASTER nsm ON \n");
         sql.append("	nsm.NCSN = non.NCSN \n");
-        sql.append("LEFT JOIN NC_TYPE nct ON \n");
+        sql.append("LEFT JOIN NC_TYPE_HIST nct ON \n");
         sql.append("	nct.TYPE_CODE = non.NC_TYPE AND nct.TYPE_REV = non.NC_TYPE_REV \n");
         sql.append("WHERE \n");
         sql.append("	nsm.SN IN :serialList \n");
