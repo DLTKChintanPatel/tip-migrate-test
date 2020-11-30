@@ -1,4 +1,4 @@
-// LINT_TAG EB06390441D9B758656758E0D205176DCEE70F6892A8564DBAECD901C2FFB1B
+// LINT_TAG B11753665D09E6B2A825DC7E41FAE655D2B07EA7736F5BC483F8FBBE27383DB2
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -209,6 +209,7 @@ class IpInspectResultController extends IpInspectController {
                 this.inspectorRemarksAttachSettings.attachmentGrp = self.inspectionData.ipRec.attachmentGrp;
                 this.getTotalNcQtyForLinkedNC();
                 this.ipInspectResultgridCanEdit = (this.canEditIP() && this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
+                this.checkNcWorkFlowValidation();
             } );
         }
     }

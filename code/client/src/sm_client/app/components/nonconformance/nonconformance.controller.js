@@ -1,4 +1,4 @@
-// LINT_TAG CAFBE3965C489B0BCA161578836495337E67DBD9725616B8912884016F95E083
+// LINT_TAG 81468268BCF002C3344BC526640F3AF14F1DBF35F9A3BD65539B74D094569EC9
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -4462,7 +4462,10 @@ class NonconformanceController extends ComponentController {
                 "moduleType":    "NC",
                 "businessUnit":  this.userData.businessUnit
             };
-            openNcWorkflowHoldStatusPrompt(this, params, deferred);
+            this.domain.findFormLoaded.ncWorkflow = true;
+            setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
+                openNcWorkflowHoldStatusPrompt(this, params, deferred);
+            }, 0);
         }
         return deferred.promise;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 4490DA3AD7B437912024952CEDBF56530C869F1E955F7641572D93E46493EEA6
+// LINT_TAG 88804574F0FC1A73DF7EDEC747284EA3EE8DD62C89192DE85215DCA8539F60FC
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -286,6 +286,7 @@ class IpInspectInspectController extends IpInspectController {
                 this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
                 this.critRequiredTools = angular.copy(this.domain.inspectDetails.critRequiredTools);
                 this.activate();
+                this.checkNcWorkFlowValidation();
             } );
         }
     }
