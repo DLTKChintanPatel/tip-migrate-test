@@ -1,4 +1,4 @@
-// LINT_TAG F0E9DF0EA7AFD416BC12F3D61AEEA75A1105A917AFA95FA9E1BEDD19207D7DB9
+// LINT_TAG 63F6D0BB4535EE6C2360898BA120CC3413B2DAAC33B25DA820B7D99F361A14FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,6 +129,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCheckoutPreventValidInfo;
@@ -2290,7 +2291,7 @@ public class ValidationService {
             TraceableConfigurationPickListRequestDTO requestDTO, Map<String, List<Integer>> invalidFieldResultMap,
             Map<String, List<Integer>> notFoundFieldResultMap, Map<Integer, String> notValidSnPnCombination) throws Exception {
 
-        if (requestDTO.getLlSupplyType().equals("Bulk")) {
+        if (StringHelper.areEqual(requestDTO.getLlSupplyType(), "Bulk")) {
             LowerLevelRowValidationResponseDTO responseDTO = new LowerLevelRowValidationResponseDTO();
             responseDTO = new LowerLevelRowValidationResponseDTO();
             responseDTO.setIsValid(true);
