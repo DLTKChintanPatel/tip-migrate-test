@@ -154,7 +154,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
                     if (data.message) {
                         this.performNextStep = this.saveChanges;
-                        this.handleValidationErrors(data.message);
+                        this.handleValidationErrors(data.message, true);
                         preventCancelChanges = true;
                         resolve([]);
                     } else {
@@ -724,7 +724,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     // Validation part
 
-    handleValidationErrors(message) {
+    handleValidationErrors(message, isFromRiIdentificationSave) {
         let errors;
         let isJson = true;
         let self = this;
@@ -791,7 +791,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.showNextWarningMessage();
                 }
             }
-            this.scope.$broadcast('RECEIVING_INSPECTION_INITIALIZE_LAYOUT');
+            if (!isFromRiIdentificationSave) {
+                this.scope.$broadcast('RECEIVING_INSPECTION_INITIALIZE_LAYOUT');
+            }
         }
     }
 
