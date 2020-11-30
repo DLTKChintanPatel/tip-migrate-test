@@ -1,4 +1,4 @@
-// LINT_TAG 2B316C6688516E29A1204B29582CF94A0D44B06D69A7A39B5AAF4402B566962F
+// LINT_TAG 7ABBD9EAB65336474B3DCDD80DDF15772A9EA98E387966EA3A4B848522172F74
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -38,6 +38,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.lowerLevelReceiverNumEditingStart = false;
         this.lowerLevelWorkOrderEditingStart = false;
         this.defaultAllSelectedEdit = false;
+        this.domain.isRowUpdated = false;
         this.originalCurrentLowerRecord = {};
         this.findFormLoaded = {};
 
@@ -1263,6 +1264,7 @@ class TcDetailController extends TraceableConfigurationController {
                 // if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
                 this.newData.data = angular.copy(e.newData);
                 this.newData.rowId = angular.copy(e.oldData.id);
+                this.domain.isRowUpdated = true;
                 // thisScope.e = e;
                 this.tcDetailService.rowUpdating(e, this);
                 // } else {
@@ -2308,7 +2310,7 @@ class TcDetailController extends TraceableConfigurationController {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if (dataGrid) {
             return (dataGrid.hasEditData() || this.lowerLevelPartNumberEditingStart === true || this.defaultAllSelectedEdit === true || this.lowerLevelReceiverNumEditingStart
-            || this.lowerLevelWorkOrderEditingStart || this.rowConfirmationChanged);
+            || this.lowerLevelWorkOrderEditingStart || this.rowConfirmationChanged || this.domain.isRowUpdated === true);
         } else {
             return false;
         }
@@ -2334,6 +2336,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.originalCurrentLowerRecord = {};
         }
         this.defaultAllSelectedEdit = false;
+        this.domain.isRowUpdated = false;
     }
 
     confirmRow () {
@@ -3144,6 +3147,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.lowerLevelReceiverNumEditingStart = false;
                 this.lowerLevelWorkOrderEditingStart = false;
                 this.defaultAllSelectedEdit = false;
+                this.domain.isRowUpdated = false;
                 this.haveChangesBeenMade = true;
                 this.rowConfirmationChanged = false;
                 if (!this.massDataEntry) {

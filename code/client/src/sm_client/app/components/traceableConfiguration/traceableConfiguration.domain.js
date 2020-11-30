@@ -1,4 +1,4 @@
-// LINT_TAG 951423D354E1713E0C523C3523B2EC02A9217632792248365CCB0EEC68DA6936
+// LINT_TAG 618EF005FB22435C9BA7149CCE824B1AA6F6A5466FDF226C2D6DFF9D208EE58A
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,7 @@ class TraceableConfigurationDomain {
         this.currentGridResults = [];
         this.currentRowIndex = 0;
         this.tcSelectedRow = null;
+        this.isRowUpdated = false;
     }
 
     clear () {
