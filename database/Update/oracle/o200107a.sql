@@ -26,11 +26,17 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-		Execute Immediate
-		'INSERT INTO Q_FIELD VALUES(884, ''SUPPRESS_MAT_ALLOC_TO_HOST'', ''IM_VIEW_ALLOC_INFO_GROUP'', ''trueFalse'', ''IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST'',''F'')';
+    select count(1) into res from q_field where ID = 884;
+		if res = 0 then
+      Execute Immediate
+      'INSERT INTO Q_FIELD VALUES(884, ''SUPPRESS_MAT_ALLOC_TO_HOST'', ''IM_VIEW_ALLOC_INFO_GROUP'', ''trueFalse'', ''IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST'',''F'')';
+		end if;
 
-		Execute Immediate
-		'INSERT INTO Q_TYPE_FIELDS(Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME) VALUES(''IM_VIEW_ALLOC'', 884, 29, ''IM_VIEW_ALLOC_INFO_GROUP'', ''trueFalse'')';
+    select count(1) into res from Q_TYPE_FIELDS where Q_TYPE = 'IM_VIEW_ALLOC' and Q_FIELD_ID = 884;
+		if res = 0 then
+      Execute Immediate
+      'INSERT INTO Q_TYPE_FIELDS(Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME) VALUES(''IM_VIEW_ALLOC'', 884, 29, ''IM_VIEW_ALLOC_INFO_GROUP'', ''trueFalse'')';
+    end if;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

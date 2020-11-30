@@ -1,6 +1,7 @@
-// LINT_TAG 9272FEB39909470D0ED4B0D4395CFEE39F8D5B4FE250F585E160803400D5565D
+// LINT_TAG 7291A3396BAFDC56FDAB5638DF2D721A03DAD710B81431CD30177AEEA3165672
 package com.tiptech.tipqaservices.dto;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class SerialNumberSaveDTO {
@@ -17,16 +18,19 @@ public class SerialNumberSaveDTO {
     private String uidConfirmed;
     private String whoConfirmed;
     private Date dateConfirmed;
+    private BigDecimal quantity;
 
     public SerialNumberSaveDTO(String serialNum, String mrpStatus, long ipTransactSn) {
         this.serialNum = serialNum;
         this.mrpStatus = mrpStatus;
         this.ipTransactSn = ipTransactSn;
+        this.quantity = BigDecimal.ONE;
     }
 
     public SerialNumberSaveDTO(String serialNum, String mrpStatus) {
         this.serialNum = serialNum;
         this.mrpStatus = mrpStatus;
+        this.quantity = BigDecimal.ONE;
     }
 
     public SerialNumberSaveDTO() {
@@ -126,5 +130,13 @@ public class SerialNumberSaveDTO {
 
     public void setDateConfirmed(Date dateConfirmed) {
         this.dateConfirmed = dateConfirmed;
+    }
+
+    public BigDecimal getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(BigDecimal quantity) {
+        this.quantity = quantity;
     }
 }
