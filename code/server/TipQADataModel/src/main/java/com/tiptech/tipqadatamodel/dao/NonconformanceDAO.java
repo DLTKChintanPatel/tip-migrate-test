@@ -1,4 +1,4 @@
-// LINT_TAG AD9CF22EAC7C898617F5B58540813142BFC7AAE75F7392E8C917A7D898CD4E4F
+// LINT_TAG 6CA45F2274BB928060AEAB0BCF424836318A5AA7665B818F7650E410D1392D59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -696,6 +696,59 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NclineD> getNclinesD(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getNclinesD(session, ncsn, businessUnit);
+    }
+
+    public List<NclineD> getNclineDReportable(long ncsn, String businessUnit, String ncLetter, String customerReportable) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineD.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.add(Restrictions.eq("customerReportable", customerReportable));
+        List<NclineD> nclineDRecords = cr.list();
+        return nclineDRecords;
+    }
+
+    public boolean getNcLineCountForTcReport(long ncsn, String businessUnit, String sn, String lotCode, String dateCode, String heatCode) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT COUNT(nnd.NCSN)   \n");
+        sql.append(" FROM NCLINE_D nnd, nc_serial_master nsm, NC_SERIAL_DISP nsd  \n");
+        sql.append(" WHERE nnd.business_unit = :BUSINESS_UNIT   \n");
+        sql.append(" AND nnd.business_unit = nsm.business_unit  \n");
+        sql.append(" AND  nnd.ncsn = nsd.ncsn   \n");
+        sql.append(" AND nnd.business_unit = nsd.business_unit   \n");
+        sql.append(" AND  nnd.ncsn = nsm.ncsn  \n");
+        if(!StringHelper.isNullorEmpty(sn)) {
+            sql.append(" AND nsm.sn = :SN  \n");
+        }
+        if(!StringHelper.isNullorEmpty(lotCode)) {
+            sql.append(" AND nsm.LOT_CODE  = :LOT_CODE  \n");
+        }
+        if(!StringHelper.isNullorEmpty(dateCode)) {
+            sql.append(" AND nsm.DATE_CODE = :DATE_CODE  \n");
+        }
+        if(!StringHelper.isNullorEmpty(heatCode)) {
+            sql.append(" AND nsm.HEAT_CODE = :HEAT_CODE  \n");
+        }
+        sql.append(" AND nnd.ncsn = :NCSN  \n");
+        sql.append(" AND nsm.NC_TRANSACT_SN = nsd.NC_TRANSACT_SN  \n");
+        sql.append(" AND nsd.NC_LETTER = nnd.NC_LETTER   \n");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        if(!StringHelper.isNullorEmpty(sn)) {
+            query.setParameter("SN", sn);
+        }
+        if(!StringHelper.isNullorEmpty(lotCode)) {
+            query.setParameter("LOT_CODE", lotCode);
+        }
+        Object result = (Number)query.uniqueResult();
+        long count = Long.parseLong(result.toString());
+
+
+        return count > 0 ? true : false;
     }
 
     public List<NclineD> getNclinesD(Session session, long ncsn, String businessUnit) {

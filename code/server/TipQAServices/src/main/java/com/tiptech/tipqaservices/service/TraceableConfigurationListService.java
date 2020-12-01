@@ -1,4 +1,4 @@
-// LINT_TAG C8F849FB60F62385F141C7C82D297BD41E6F397EAE7ED7637BB92592ACC4D243
+// LINT_TAG 4544109CAF3AB757B139F6E678016EE15A056B2786D097A7EBA7DC913797CB0E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordRequestDTO;
@@ -69,7 +70,6 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
-import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SnBOMResponse;
 import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
@@ -3466,6 +3466,7 @@ public class TraceableConfigurationListService {
                 writeCsv(topLevelFolderPath + File.separator + csvReport.getFilename(), csvReport.getAttachment());
                 populateSubFoldersWithReport(printableList, request);
                 File topLevelDir = new File(topLevelTempFolderPath);
+                deleteEmptyDirectorys(topLevelDir);
                 ZipOutputStream configZip = new ZipOutputStream(new FileOutputStream(topLevelTempFolderPath+".zip"));
                 reportService.convertToZipIncludingSubFolders(topLevelDir, configZip, topLevelTempFolderPath);
                 configZip.close();
@@ -3486,6 +3487,19 @@ public class TraceableConfigurationListService {
             throw e;
         }
         return response;
+    }
+
+    private void deleteEmptyDirectorys(File levelDir) {
+        File[] listofFiles = levelDir.listFiles();
+        for (int j = 0; j < listofFiles.length; j++) {
+            File file = listofFiles[j];
+            if(file.isDirectory()) {
+                deleteEmptyDirectorys(file);
+            }
+            if (file.length() == 0) {
+                file.delete();
+            }
+        }
     }
     
     public Long findLevelForLowerRecord(TraceableIndenturedTreeView currentRecord, List<TraceableIndenturedTreeView> treeList) {
@@ -3526,11 +3540,18 @@ public class TraceableConfigurationListService {
                                 downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
                             } else {
                                 List<Long> attachmentList = new ArrayList<>();
-                                NcBaseDTO ncReq = new NcBaseDTO();
+                                NcKeyDataDTO ncReq = new NcKeyDataDTO();
                                 ncReq.setNcsn(nc.getNcsn());
                                 ncReq.setNcType(nc.getNcType());
                                 ncReq.setBusinessUnit(request.getBusinessUnit());
+                                ncReq.setSerialNum(serialNumber);
+                                ncReq.setDateCode(dateCode);
+                                ncReq.setHeatCode(heatCode);
+                                ncReq.setLotCode(lotCode);
                                 ReportResponseDTO response = nonconformanceReportService.generateNcReport(ncReq, attachmentList);
+                                if("SKIP".equals(response.getMessage())){
+                                    continue;
+                                }
                                 writePdf(filePath + ".pdf", response.getAttachment());
                                 List<AttachmentRequestDTO> attachmentRequestList = prepareAttachmentRequestDTO(attachmentList, request.getBusinessUnit(), "NC");
                                 downloadAttachments(filePath, request.getBusinessUnit(), attachmentRequestList);
