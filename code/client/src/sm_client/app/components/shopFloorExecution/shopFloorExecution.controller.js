@@ -1,4 +1,4 @@
-// LINT_TAG E75DD6F975314EB526FB0633C8615C7ECF2331CA14A4F374EB857013B2E66295
+// LINT_TAG C8E1DDDAB8DB30135B5189757768D034A1A87DE6380F38990C21EA72FC5FF029
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9103,6 +9103,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.operationFindFormSelect = 'GroupCreationBySelectSerial';
             opFindParams.unsetAll = true;
             opFindParams.allowGrpOpCompletion = 'T';
+            opFindParams.planNumber = 0;
+            opFindParams.fixedPlanNumber = true;
         } else {
             opFindParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
             this.operationFindFormSelect = 'TCC';

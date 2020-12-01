@@ -61,6 +61,7 @@
                                 <div class="col-sm-4 has-feedback">
                                     <input type="text" validate-number class="form-control input-sm " ng-disabled="vm.fixedPlanNumber" ng-model="vm.findForm.planNumber" autocomplete="off" name="none" /><span
                                         ng-click="vm.openMfgPlanFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
+                                        ng-hide="vm.fixedPlanNumber"
                                         class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
