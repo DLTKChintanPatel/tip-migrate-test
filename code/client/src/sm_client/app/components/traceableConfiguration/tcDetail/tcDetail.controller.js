@@ -1,4 +1,4 @@
-// LINT_TAG 7ABBD9EAB65336474B3DCDD80DDF15772A9EA98E387966EA3A4B848522172F74
+// LINT_TAG 905B8F0B8FF6362BA44826C71BF1E5477262398ED03AD86EDA9B6BE3C8D96547
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1557,7 +1557,7 @@ class TcDetailController extends TraceableConfigurationController {
                 self.userCanEditLower = false;
                 this.configurationComplete = true;
                 this.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
-                self.isScreenViewOnly = true;
+                // self.isScreenViewOnly = true;
                 self.gridCanEdit = self.userCanEditLower;
             }
             self.domain.snUpperLevel = self.snUpperLevel;
@@ -2052,7 +2052,7 @@ class TcDetailController extends TraceableConfigurationController {
             "serialNumber":       selectedUpperLevel.ulSerialNumber,
             "dateCode":           selectedUpperLevel.ulDateCode,
             "heatCode":           selectedUpperLevel.ulHeatCode,
-            "lotCode":            selectedUpperLevel.ullotCode,
+            "lotCode":            selectedUpperLevel.ulLotCode,
             "traceCode":          selectedUpperLevel.ulTraceCode,
             "approved":           selectedUpperLevel.deviceApproved  != "T"
         };
@@ -2557,7 +2557,8 @@ class TcDetailController extends TraceableConfigurationController {
                                 self.domain.snUpperLevel = self.snUpperLevel;
                             }
                             self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
-                            self.isScreenViewOnly = true;
+                            this.userCanEditLower = !this.configurationComplete;
+                            // self.isScreenViewOnly = true;
                             // wait to apply filter so all is prepped before we do
                             self.$timeout( self.filterChange, 1000, true, self );
                             // this.deviceApproveClick();
@@ -4482,6 +4483,18 @@ class TcDetailController extends TraceableConfigurationController {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if ( dataGrid ) {
             dataGrid.option("editing.allowUpdating", false);
+        }
+    }
+
+    unsetScreenViewOnly() {
+        this.isScreenViewOnly = false;
+        this.gridCanEdit = true;
+        this.userCanEditLower = true;
+        this.upperLevelAttachSettings.isViewOnly = false;
+        this.lowerLevelAttachSettings.isViewOnly = false;
+        let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
+        if ( dataGrid ) {
+            dataGrid.option("editing.allowUpdating", true);
         }
     }
 

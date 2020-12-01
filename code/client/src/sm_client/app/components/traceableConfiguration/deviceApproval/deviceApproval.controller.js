@@ -1,4 +1,4 @@
-// LINT_TAG 14FAFEA8764BD03117776AD081A81160471801FCEBCEBADE39166B74A54C2975
+// LINT_TAG 8C2922EFEF4D955F52B0EED2C15D6191586C5336A2400A6DAFE0135B3EDA6C39
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -16,7 +16,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
         this.$scope = $scope;
 
         if (!this.domain.upperLevelsToApprove) {
-            this.selectedUpperLevel = this.traceableconfigurationdomain.snUpperLevel;
+            this.selectedUpperLevel = this.traceableconfigurationdomain.tcSelectedRow;
         } else {
             this.selectedUpperLevel = this.domain.upperLevelsToApprove[0];
         }
@@ -156,7 +156,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
             "serialNumber":        this.selectedUpperLevel.ulSerialNumber,
             "dateCode":            this.selectedUpperLevel.ulDateCode,
             "heatCode":            this.selectedUpperLevel.ulHeatCode,
-            "lotCode":             this.selectedUpperLevel.ullotCode,
+            "lotCode":             this.selectedUpperLevel.ulLotCode,
             // lotCode: this.tcdata.isSerialized? null :  this.tcdata.ulLotCode,
             "traceCode":           this.selectedUpperLevel.ulTraceCode,
             "inventoryItemNumber": this.selectedUpperLevel.inventoryItemNumber,
