@@ -1,4 +1,4 @@
-// LINT_TAG 9DA897A1EE307FDB57176A0A57F4E1C21C82D698627A7F04E14CA98C47D4260C
+// LINT_TAG 8AFB6DA427CA6B55ACD0179503B40EDC23F66CADF939471AA78417BD785D8C63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -251,8 +251,10 @@ public class SnProcDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         ZNextId zNextId = null;
         snTransCurr.setRevision( snTransCurr.getRevision() + 1L );
-        snTransCurr.setWhoModified( "system" );
-        
+        if(snTransCurr.getWhoModified() == null) {
+            snTransCurr.setWhoModified( "system" );
+        }
+
         setSnTransCurrDefault( snTransCurr );
         
         if ( snTransCurr.getSnsn() == 0 ) {
