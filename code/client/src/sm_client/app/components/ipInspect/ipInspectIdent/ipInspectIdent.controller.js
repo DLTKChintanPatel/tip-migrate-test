@@ -1,4 +1,4 @@
-// LINT_TAG 28B417FFFA2C3E6E6D51C2B13A78E67E09A248AD7F6EE310B017B622645D0187
+// LINT_TAG EAD140D9AEEC9F657B3C51DE619D788594DC7EDD36BDEFC52241C073451DEC1A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -171,7 +171,7 @@ class IpInspectIdentController extends IpInspectController {
     getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             var self = this;
-            if (this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk) {
+            if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk) {
                 self.loadUILayout(self);
             } else {
                 this.getInspectionData().then(data => {
