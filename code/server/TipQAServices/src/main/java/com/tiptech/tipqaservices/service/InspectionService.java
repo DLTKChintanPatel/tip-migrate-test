@@ -1,4 +1,4 @@
-// LINT_TAG CF50F7E9F1301F286DE52D8D377F3CB5C039F824BB4DA243EBA414C01B61CC1A
+// LINT_TAG 229603BA042EE0725EF5A623DD809156CA814E9B19BF39D7F9452D6E6E430D9E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1910,6 +1910,9 @@ public class InspectionService {
     private void saveGHostTrans ( InspectionResponseDTO inspectionResponseDTO, long ipsn, String hostOrderNumber, Date dateCompleted ) throws IllegalAccessException, InvocationTargetException, Exception {
         if ( isNull( inspectionResponseDTO ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( inspectionResponseDTO, InspectionResponseDTO.class ) );
+        }
+        if (isNullorEmpty(inspectionResponseDTO.getOrderNum())) {
+            return;
         }
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
