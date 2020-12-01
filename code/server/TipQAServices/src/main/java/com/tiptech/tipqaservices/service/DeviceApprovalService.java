@@ -1,4 +1,4 @@
-// LINT_TAG 679DE87D0E1EB60C4514162DE0E8DDA467EB74D7285A64024636C691A18F70A5
+// LINT_TAG 495417E2805427BBAAB39BA422E7F08D88FEEA7ACE023E81C9131C9C2CD638EE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
@@ -431,7 +431,7 @@ public class DeviceApprovalService {
             newRequest.setLotCode(newSnLowerLevel.getLotCode());
             newRequest.setTraceCode(newSnLowerLevel.getTraceCode());
             newRequest.setOrderNum(newSnLowerLevel.getWorkOrder());
-            newRequest.setInventoryItemNumber(aRequest.getInventoryItemNumber());
+            newRequest.setInventoryItemNumber(!isNull(newSnLowerLevel.getSnLowerLevelExt()) ? newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber() : null);
             lowerUpperLevel = deviceApprovalDAO.getSnUpperLevel(newRequest, true, snSetup);
 
             if(lowerUpperLevel == null) {
@@ -973,6 +973,9 @@ public class DeviceApprovalService {
             }
             if(Objects.equals(snLowerLevel.getTraceByWorkOrder(), "T") && nullOrEmpty(snLowerLevel.getWorkOrder())) {
                 sbMsg.append("Work Order, ");
+            }
+            if(!isNull(snLowerLevel.getSnLowerLevelExt()) && Objects.equals(snLowerLevel.getSnLowerLevelExt().getTraceByInventoryItemNumber(), "T") && nullOrEmpty(snLowerLevel.getSnLowerLevelExt().getInventoryItemNumber())) {
+                sbMsg.append("Inventory Item Number, ");
             }
             if(Objects.equals(snLowerLevel.getTraceByUid(), "T") && (nullOrEmpty(snLowerLevel.getStoredUid()) && nullOrEmpty(snLowerLevel.getRawUid()) && nullOrEmpty(snLowerLevel.getConcatenatedUid()))) {
                 sbMsg.append("UID, ");
