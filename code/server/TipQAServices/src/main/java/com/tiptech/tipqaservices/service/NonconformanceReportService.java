@@ -1,4 +1,4 @@
-// LINT_TAG 763D590DF1A5ECF095EE22ED4570FB1A4D71D5CDE33574E0F85EA66627EB2B4C
+// LINT_TAG 1687A67F400EC198A6211018B7B65CF6E1C785226CEA5B842614C8A46711608D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -561,11 +561,13 @@ public class NonconformanceReportService {
                 new CustomElementGetRequestDTO(ncType.getNcTypePk(), ncType.getTypeRev(), "NC",
                         "ncIdentification", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
         List <DataSegmentForReportDTO> identificationDataSegmentList = null;
-        if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0) {
-            identificationDataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
-                    "ncIdentification", null, 0, ncRecord.getBusinessUnit(), attachmentList);
+        if (shouldLoadCustomElement(customElementResponse)) {
+            customElementResponse = customDataCaptureService.getCustomElementsWithoutDrawerElements(customElementResponse, "ncIdentification", "adminDrawerView", ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+            if(shouldLoadCustomElement(customElementResponse)) {
+                identificationDataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
+                        "ncIdentification", null, 0, ncRecord.getBusinessUnit(), attachmentList);
+            }
         }
-
 
         ArrayList<Nonconform> ncProcessingDatesData = new ArrayList<>();
         ncProcessingDatesData.add(ncRecord);
@@ -1078,6 +1080,10 @@ public class NonconformanceReportService {
         }
         return "";
     }
+
+    private boolean shouldLoadCustomElement(CustomElementGetResponseDTO customElementResponse) {
+        return !isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0;
+    }
     
     private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean suppressAssy, List <Long> attachmentList, long ncTypePk) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
@@ -1204,10 +1210,13 @@ public class NonconformanceReportService {
                 letter.setAttachmentNames2(reportService.getAttachmentFileNameList(ncLine.getAttachmentGrp(), ncRecord.getBusinessUnit(), "A","NC"));
                 attachmentList.add(ncLine.getAttachmentGrp());
             }
-            if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0) {
-                dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
-                        "ncDiscrepancy", ncLine.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
-                letter.setDataSegmentList(dataSegmentList);
+            if (shouldLoadCustomElement(customElementResponse)) {
+                customElementResponse = customDataCaptureService.getCustomElementsWithoutDrawerElements(customElementResponse, "ncDiscrepancy", "NCDrawerView", ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+                if(shouldLoadCustomElement(customElementResponse)) {
+                    dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
+                            "ncDiscrepancy", ncLine.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
+                    letter.setDataSegmentList(dataSegmentList);
+                }
             }
             createPreDispData.add(letter);
         }
@@ -1250,10 +1259,13 @@ public class NonconformanceReportService {
                  letter.setAttachmentNames2(reportService.getAttachmentFileNameList(session, ncLineC.getAttachGrpCa(), ncLineC.getBusinessUnit(), "A", "NC"));
                  attachmentList.add(ncLineC.getAttachGrpCa());
              }
-             if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0) {
-                 dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
-                         "ncCauseCorrectiveAction", ncLineC.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
-                 letter.setDataSegmentList(dataSegmentList);
+             if (shouldLoadCustomElement(customElementResponse)) {
+                 customElementResponse = customDataCaptureService.getCustomElementsWithoutDrawerElements(customElementResponse, "ncCauseCorrectiveAction", "adminDrawerView", ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+                 if(shouldLoadCustomElement(customElementResponse)) {
+                     dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
+                             "ncCauseCorrectiveAction", ncLineC.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
+                     letter.setDataSegmentList(dataSegmentList);
+                 }
              }
              createPreDispData.add(letter);
          }
@@ -1394,10 +1406,13 @@ public class NonconformanceReportService {
                     letter.setNcSubAssayList(subAssyList);
                 }
             }
-             if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0) {
-                 dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
-                         "ncDisposition", ncLineD.getNcLetter(), ncLineD.getLineNumber(), ncRecord.getBusinessUnit(), attachmentList);
-                 letter.setDataSegmentList(dataSegmentList);
+             if (shouldLoadCustomElement(customElementResponse)) {
+                 customElementResponse = customDataCaptureService.getCustomElementsWithoutDrawerElements(customElementResponse, "ncDisposition", "NCDrawerView", ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+                 if(shouldLoadCustomElement(customElementResponse)) {
+                     dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
+                             "ncDisposition", ncLineD.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
+                     letter.setDataSegmentList(dataSegmentList);
+                 }
              }
 //            letter.setNcSubAssayList(null);
             dispositionData.add(letter);
@@ -1475,10 +1490,13 @@ public class NonconformanceReportService {
             if (traceableItems != null && traceableItems.length() > 0) {
                 letter.setTraceableItemsAlloc(traceableItems.toString());
             }
-             if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0) {
-                 dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
-                         "ncClosure", nclineCls.getNcLetter(), nclineCls.getLineNumber(), ncRecord.getBusinessUnit(), attachmentList);
-                 letter.setDataSegmentList(dataSegmentList);
+             if (shouldLoadCustomElement(customElementResponse)) {
+                 customElementResponse = customDataCaptureService.getCustomElementsWithoutDrawerElements(customElementResponse, "ncClosure", "NCDrawerView", ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+                 if(shouldLoadCustomElement(customElementResponse)) {
+                     dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
+                             "ncClosure", nclineCls.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
+                     letter.setDataSegmentList(dataSegmentList);
+                 }
              }
             closureData.add(letter);
         }
