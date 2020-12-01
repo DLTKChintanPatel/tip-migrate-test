@@ -1,4 +1,4 @@
-// LINT_TAG F47419F7F5B77816FC1F4B1F6F0B1FE9DF3F79C413A4375A76B6A2367C306996
+// LINT_TAG A861A1E5C4F371F6CF248642182EEEF6BD2FF791F352FC62E28FB00B34BA7A5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1523,6 +1523,7 @@ public class ShopFloorDAO extends BaseDAO {
                 + "         AND (SN_TRANS_HIST.WORK_ORDER = :workOrder)\n"
                 + "         AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit)\n"
                 + "         AND (SN_TRANS_HIST.R_STATUS = 'A')\n"
+                + "         AND (SN_TRANS_HIST.DATE_CODE_QUANTITY > 0) \n"
                 + "ORDER BY SN_TRANS_HIST.SERIALNUM,\n"
                 + "         SN_TRANS_HIST.PART_NUMBER,\n"
                 + "         SN_TRANS_HIST.OPDATETIME \n" );
