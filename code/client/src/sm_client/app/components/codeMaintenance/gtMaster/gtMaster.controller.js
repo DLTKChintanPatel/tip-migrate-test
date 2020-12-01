@@ -1,4 +1,4 @@
-// LINT_TAG 948028407A65CF037752CBE06AD9236D6A5482E6B8B4B3DA1D33F2F4B6D746A1
+// LINT_TAG 7A2D1A55FE1EA7709A629013775BC29BB1DC576EC6474750E7D6DD2058B324A3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -65,6 +65,38 @@ class GTMasterController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
+    }
+
+    sortGtMasterDescription() {
+        this.domain.gtDescriptionList.sort((a, b) => (a.toUpperCase() > b.toUpperCase()) ? 1 : -1);
+        this.assignDescriptionListToGtMaster();
+    }
+
+    assignDescriptionListToGtMaster() {
+        if (!this.domain.gtDescriptionList || this.domain.gtDescriptionList.length == 0) {
+            this.domain.gtMaster.gtDescriptionList = [];
+            this.domain.gtMaster.gtDescriptionList.push(" ");
+        } else {
+            this.domain.gtMaster.gtDescriptionList = angular.copy(this.domain.gtDescriptionList);
+        }
+    }
+
+    addToGtMasterDescription(description) {
+        if (description == null || description == "") {
+            return;
+        }
+        let gtMsterDescriptionExistIntheList = (this.domain.gtDescriptionList && this.domain.gtDescriptionList.indexOf(description) != -1) ? true : false;
+        if (!gtMsterDescriptionExistIntheList) {
+            this.domain.gtDescriptionList.push(description);
+        }
+    }
+
+    populateGtMasterDescList() {
+        this.domain.gtDescriptionList = [];
+        this.domain.originalGridData.map((data) => {
+            this.addToGtMasterDescription(data.toolNumDesc);
+        });
+        this.sortGtMasterDescription();
     }
 
     watchGtData() {
@@ -773,6 +805,11 @@ class GTMasterController extends CodeMaintenanceController {
                                 this.domain.gtMaster = data.data;
                                 this.domain.currentSelectedRecord = angular.copy(this.domain.gtMaster);
                                 this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
+                                if (!this.domain.gtDescriptionList) {
+                                    this.domain.gtDescriptionList = [];
+                                }
+                                this.addToGtMasterDescription(this.domain.gtMaster.toolNumDesc);
+                                this.sortGtMasterDescription();
                                 if (this.domain.newRecord == true) {
                                     this.domain.originalGridData.push(this.domain.gtMaster);
                                     this.domain.currentGridResults.push(this.domain.gtMaster);

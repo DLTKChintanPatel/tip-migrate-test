@@ -1,4 +1,4 @@
-// LINT_TAG 2B316C6688516E29A1204B29582CF94A0D44B06D69A7A39B5AAF4402B566962F
+// LINT_TAG AA27E2EFCDEFD022E358DC6197E316DBBE23AF7FE4986169A459E57C9B4316E2
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -38,6 +38,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.lowerLevelReceiverNumEditingStart = false;
         this.lowerLevelWorkOrderEditingStart = false;
         this.defaultAllSelectedEdit = false;
+        this.domain.isRowUpdated = false;
         this.originalCurrentLowerRecord = {};
         this.findFormLoaded = {};
 
@@ -846,11 +847,12 @@ class TcDetailController extends TraceableConfigurationController {
             this.$state.go( 'error', { "data": this.warningMessage } );
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
             this.isScreenViewOnly = false;
-            this.userCanEditLower = true;
+            this.userCanEditLower = !this.configurationComplete;
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "V" ) {
             this.isScreenViewOnly = true;
             this.userCanEditLower = false;
         }
+        this.gridCanEdit = this.userCanEditLower;
     }
 
     getLowerAuditGridConfig ( lang, activateMassDataEntry ) {
@@ -869,15 +871,19 @@ class TcDetailController extends TraceableConfigurationController {
 
     getLowerLevelGridConfig ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.tcDetailService.getLowerLevelGridColumns( lang, this.gridCanEdit, this.domain );
+        gridConfig.columns = this.tcDetailService.getLowerLevelGridColumns( lang, true /* this.gridCanEdit */, this.domain );
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.selection = {
             "mode": 'single'
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            'allowUpdating': this.gridCanEdit
+            "mode": 'cell',
+            // 'allowUpdating': this.gridCanEdit
+        };
+        gridConfig.bindingOptions = {
+            'dataSource':            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit'
         };
         var self = this;
         let superOnContentReady = gridConfig.onContentReady;
@@ -1263,6 +1269,7 @@ class TcDetailController extends TraceableConfigurationController {
                 // if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
                 this.newData.data = angular.copy(e.newData);
                 this.newData.rowId = angular.copy(e.oldData.id);
+                this.domain.isRowUpdated = true;
                 // thisScope.e = e;
                 this.tcDetailService.rowUpdating(e, this);
                 // } else {
@@ -1555,7 +1562,7 @@ class TcDetailController extends TraceableConfigurationController {
                 self.userCanEditLower = false;
                 this.configurationComplete = true;
                 this.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
-                self.isScreenViewOnly = true;
+                // self.isScreenViewOnly = true;
                 self.gridCanEdit = self.userCanEditLower;
             }
             self.domain.snUpperLevel = self.snUpperLevel;
@@ -2050,7 +2057,7 @@ class TcDetailController extends TraceableConfigurationController {
             "serialNumber":       selectedUpperLevel.ulSerialNumber,
             "dateCode":           selectedUpperLevel.ulDateCode,
             "heatCode":           selectedUpperLevel.ulHeatCode,
-            "lotCode":            selectedUpperLevel.ullotCode,
+            "lotCode":            selectedUpperLevel.ulLotCode,
             "traceCode":          selectedUpperLevel.ulTraceCode,
             "approved":           selectedUpperLevel.deviceApproved  != "T"
         };
@@ -2308,7 +2315,7 @@ class TcDetailController extends TraceableConfigurationController {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if (dataGrid) {
             return (dataGrid.hasEditData() || this.lowerLevelPartNumberEditingStart === true || this.defaultAllSelectedEdit === true || this.lowerLevelReceiverNumEditingStart
-            || this.lowerLevelWorkOrderEditingStart || this.rowConfirmationChanged);
+            || this.lowerLevelWorkOrderEditingStart || this.rowConfirmationChanged || this.domain.isRowUpdated === true);
         } else {
             return false;
         }
@@ -2334,6 +2341,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.originalCurrentLowerRecord = {};
         }
         this.defaultAllSelectedEdit = false;
+        this.domain.isRowUpdated = false;
     }
 
     confirmRow () {
@@ -2554,7 +2562,8 @@ class TcDetailController extends TraceableConfigurationController {
                                 self.domain.snUpperLevel = self.snUpperLevel;
                             }
                             self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
-                            self.isScreenViewOnly = true;
+                            this.userCanEditLower = !this.configurationComplete;
+                            // self.isScreenViewOnly = true;
                             // wait to apply filter so all is prepped before we do
                             self.$timeout( self.filterChange, 1000, true, self );
                             // this.deviceApproveClick();
@@ -3144,6 +3153,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.lowerLevelReceiverNumEditingStart = false;
                 this.lowerLevelWorkOrderEditingStart = false;
                 this.defaultAllSelectedEdit = false;
+                this.domain.isRowUpdated = false;
                 this.haveChangesBeenMade = true;
                 this.rowConfirmationChanged = false;
                 if (!this.massDataEntry) {
@@ -3242,6 +3252,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
         this.uidUpperEnabled = this.domain.tcSelectedRow.ulSerialNumber ? true : false;
         this.userCanEditLower = !this.configurationComplete;
+        this.gridCanEdit = this.userCanEditLower;
         this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
         this.getTcLowerLevelList().then(() => {
             this.$timeout(() => {
@@ -4478,6 +4489,18 @@ class TcDetailController extends TraceableConfigurationController {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if ( dataGrid ) {
             dataGrid.option("editing.allowUpdating", false);
+        }
+    }
+
+    unsetScreenViewOnly() {
+        this.isScreenViewOnly = false;
+        this.gridCanEdit = true;
+        this.userCanEditLower = true;
+        this.upperLevelAttachSettings.isViewOnly = false;
+        this.lowerLevelAttachSettings.isViewOnly = false;
+        let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
+        if ( dataGrid ) {
+            dataGrid.option("editing.allowUpdating", true);
         }
     }
 

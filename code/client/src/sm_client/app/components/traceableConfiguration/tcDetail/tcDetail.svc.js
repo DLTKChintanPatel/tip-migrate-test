@@ -1,4 +1,4 @@
-// LINT_TAG 493D89865CBE48F850FB2F08C56B5559F3EEE777FFAD0A73AF76B6557C20167C
+// LINT_TAG 1376BDD5859C0CBD6F5C53FDE2E1C63573966379BDCE8111CEA784F223AFB961
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -820,14 +820,18 @@ class tcDetailService {
                 "caption":      lang.INVENTORY_ITEM_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataField": 'cureStepOrder',
-                "caption":   lang.CURE_STEP_ORDER
+                "alignment":    'center',
+                "dataField":    'cureStepOrder',
+                "allowEditing": userCanEdit,
+                "visible":      true,
+                "caption":      lang.CURE_STEP_ORDER
             },
             {
-                "alignment": 'center',
-                "dataField": 'cureSubStepOrder',
-                "caption":   lang.CURE_SUB_STEP_ORDER
+                "alignment":    'center',
+                "dataField":    'cureSubStepOrder',
+                "allowEditing": userCanEdit,
+                "visible":      true,
+                "caption":      lang.CURE_SUB_STEP_ORDER
             },
             {
                 "alignment":    'center',
@@ -2063,6 +2067,8 @@ class tcDetailService {
             ( e.newData.faiNumber || e.newData.faiNumber === "" && e.oldData.faiNumber !== "" ) ||
             ( e.newData.ecpNumber || e.newData.ecpNumber === "" && e.oldData.ecpNumber !== "" ) ||
             ( e.newData.softwareCscName || e.newData.softwareCscName === "" && e.oldData.softwareCscName !== "" ) ||
+            ( e.newData.cureStepOrder || e.newData.cureStepOrder == null && e.oldData.cureStepOrder != null ) ||
+            ( e.newData.cureSubStepOrder || e.newData.cureSubStepOrder == null && e.oldData.cureSubStepOrder != null ) ||
             ( e.newData.shelfLifeExpiration || e.newData.shelfLifeExpiration == null && e.oldData.shelfLifeExpiration != null ) ||
             ( e.newData.shelfLifeWipExpiration || e.newData.shelfLifeWipExpiration == null && e.oldData.shelfLifeWipExpiration != null ) ) {
             // ||
@@ -2167,6 +2173,14 @@ class tcDetailService {
                 e.newData.traceByShelfLife = e.oldData.traceByShelfLife;
             }
 
+            if (e.newData.cureStepOrder === undefined) {
+                e.newData.cureStepOrder = e.oldData.cureStepOrder;
+            }
+
+            if (e.newData.cureSubStepOrder === undefined) {
+                e.newData.cureSubStepOrder = e.oldData.cureSubStepOrder;
+            }
+
             if (e.newData.llSerialNumber) {
                 e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
                 thisScope.llSerialNumberChanged = e.newData.llSerialNumber != e.oldData.llSerialNumber;
@@ -2195,6 +2209,18 @@ class tcDetailService {
                 }
             }
 
+            if (e.newData.cureStepOrder || e.newData.cureStepOrder === "" && e.oldData.cureStepOrder !== "") {
+                if (!e.oldData.isInserted) {
+                    e.newData.isModified = true;
+                }
+            }
+
+            if (e.newData.cureSubStepOrder || e.newData.cureSubStepOrder === "" && e.oldData.cureSubStepOrder !== "") {
+                if (!e.oldData.isInserted) {
+                    e.newData.isModified = true;
+                }
+            }
+
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
             }
@@ -2216,6 +2242,7 @@ class tcDetailService {
                             let inValidSnPnCombination = JSON.parse( data.notValidSnPnCombination );
                             if ( errors || inValidSnPnCombination ) {
                                 e.component.cancelEditData();
+                                this.domain.isRowUpdated = false;
                                 d.reject();
                             } else {
                                 d.resolve();

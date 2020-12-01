@@ -1,4 +1,4 @@
-// LINT_TAG F1004EBD77F4F9269F678FBC71A01D5315EC9378E0867985DC8FA7B633D92403
+// LINT_TAG 4AAA0BB6EA25716DD3D9D06678A4CF05E9BFC97883116A26363137675A688A65
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9107,6 +9107,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.operationFindFormSelect = 'GroupCreationBySelectSerial';
             opFindParams.unsetAll = true;
             opFindParams.allowGrpOpCompletion = 'T';
+            opFindParams.planNumber = 0;
+            opFindParams.fixedPlanNumber = true;
         } else {
             opFindParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
             this.operationFindFormSelect = 'TCC';
@@ -10895,13 +10897,15 @@ class ShopFloorExecutionController extends ComponentController {
                             if (new Date(result.data.currentDate) > new Date(this.tempInventoryItemData.shelfLifeWipExpirationDate)) {
                                 $("#shelfLifeWIPExpiration").css("color", "red");
                             }
-                        } else {
+                        }
+
+                        if (this.isNullOrEmpty(this.tempInventoryItemData.shelfLifeWipExpirationDate) || this.isNullOrEmpty(this.tempInventoryItemData.dateContainerOpened)) {
                             let params = {
                                 "businessUnit": this.tempInventoryItemData.businessUnit,
                                 "partNumber":   this.tempInventoryItemData.partNumber
                             };
                             this.shopFloorExecutionService.getItemMaster( params ).then( result =>{
-                                if (!data.message) {
+                                if (result && result.itemMaster) {
                                     let itemMaster = result.itemMaster;
                                     if (itemMaster.shelfLifeDaysWip && itemMaster.shelfLifeDaysWip > 0) {
                                         this.tempshelfLifeDaysWip = itemMaster.shelfLifeDaysWip;

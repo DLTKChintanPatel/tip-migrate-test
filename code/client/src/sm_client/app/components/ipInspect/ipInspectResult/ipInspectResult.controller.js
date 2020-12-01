@@ -583,7 +583,7 @@ class IpInspectResultController extends IpInspectController {
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
-                        "ngChangeEventName": "setHasChanged",
+                        "ngChangeEventName": "countryOfOriginChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "country"
                     },
@@ -593,7 +593,7 @@ class IpInspectResultController extends IpInspectController {
                         "displayLabelID":    "ADDITIONAL_CHANGES",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
-                        "ngChangeEventName": "setHasChanged",
+                        "ngChangeEventName": "additionalChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "additionalChanges"
                     },
@@ -759,7 +759,7 @@ class IpInspectResultController extends IpInspectController {
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther,
-                        "ngChangeEventName": "setHasChanged",
+                        "ngChangeEventName": "countryOfOriginChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "country"
                     },
@@ -769,7 +769,7 @@ class IpInspectResultController extends IpInspectController {
                         "displayLabelID":    "ADDITIONAL_CHANGES",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
-                        "ngChangeEventName": "setHasChanged",
+                        "ngChangeEventName": "additionalChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "additionalChanges"
                     },
@@ -918,6 +918,12 @@ class IpInspectResultController extends IpInspectController {
 
     inspByChanged() {
         this.inspByFlag = true;
+        this.dataModified();
+        this.setHasChanged();
+    }
+
+    countryOfOriginChanged() {
+        this.dataModified();
         this.setHasChanged();
     }
 
@@ -938,6 +944,11 @@ class IpInspectResultController extends IpInspectController {
             this.warningMessage = this.vari[0].INSPECTION_OPEN_QTY_GREATER_THEN_ZERO;
             angular.element( '#ipWarningMessageResult' ).modal( 'show' );
         }
+    }
+
+    additionalChanged() {
+        this.dataModified();
+        this.setHasChanged();
     }
 
     //Validate required tools usage

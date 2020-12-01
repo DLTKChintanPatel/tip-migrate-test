@@ -33,12 +33,12 @@
             <div class="col-sm-4">
                 <div>
                     <input type="checkbox" ng-disabled="true" ng-model="vm.configurationComplete"
-                    g-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_COMPLETE, 'CONFIGURATION_COMPLETE', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:0')" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_COMPLETE, 'CONFIGURATION_COMPLETE', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:0')" />
                     {{vm.vari[0].CONFIGURATION_COMPLETE}}
                 </div>
                 <div>
                     <input type="checkbox" ng-model="vm.domain.tcSelectedRow.deviceApproved" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'"
-                    g-focus="vm.helpModalListener(vm.vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:1')" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:1')" />
                     {{vm.vari[0].DEVICE_APPROVED}}
                 </div>
             </div>
