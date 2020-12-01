@@ -3518,7 +3518,7 @@ public class TraceableConfigurationListService {
                     if (request.isGenerateNC()) {
                         List<Nonconform> ncList = nonconformanceDAO.getNcList(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                         for (Nonconform nc : ncList) {
-                            String filePath = printableItem.getRight() + File.separator + nc.getNcPn() + "_" + nc.getNcnumber();
+                            String filePath = printableItem.getRight() + File.separator + nc.getNcPn() + "_" + "NC" + "_" + nc.getNcnumber();
                             if(ncReportMap.containsKey(nc.getNcsn())) {
                                 ReportResponseDTO reportResponse = ncReportMap.get(nc.getNcsn());
                                 List<AttachmentRequestDTO> attachmentRequestList = ncAttachmentMap.get(nc.getNcsn());
@@ -3543,7 +3543,7 @@ public class TraceableConfigurationListService {
                     if (request.isGenerateRI()) {
                         List<RiRecord> riList = itemDAO.getRiRecordsForTraceeableConfigurationReport(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                         for (RiRecord ri : riList) {
-                            String filePath =  printableItem.getRight() + File.separator + ri.getPartNumber() + "_" + ri.getReceiverNum();
+                            String filePath =  printableItem.getRight() + File.separator + ri.getPartNumber() + "_" + "RI" + "_" + ri.getReceiverNum();
                             if(riReportMap.containsKey(ri.getRisn())) {
                                 ReportResponseDTO reportResponse = riReportMap.get(ri.getRisn());
                                 List<AttachmentRequestDTO> attachmentRequestList = riAttachmentMap.get(ri.getRisn());
@@ -3580,7 +3580,7 @@ public class TraceableConfigurationListService {
                     if (request.isGenerateIP()) {
                         List<Long> ipList = itemDAO.getIp(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                         for (Long ipsn : ipList) {
-                            String filePath = printableItem.getRight()  + File.separator + printableItem.getLeft().getLlPartNumber() + "_" + ipsn;
+                            String filePath = printableItem.getRight()  + File.separator + printableItem.getLeft().getLlPartNumber() + "_" + "IP" + "_" + ipsn;
                             if (ipReportMap.containsKey(ipsn)) {
                                 ReportResponseDTO reportResponse = ipReportMap.get(ipsn);
                                 List<AttachmentRequestDTO> attachmentRequestList = ipAttachmentMap.get(ipsn);
