@@ -1,4 +1,4 @@
-// LINT_TAG 1FE87BDCA076B7423F8EE54BAD52BCE37712D0C452548D5556ACDE790EF54932
+// LINT_TAG F55E71B69ADA6747B38F12EAA3E409BF3C861518CCBFEEE94F19728E75571E3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1514,9 +1514,9 @@ public class ShopFloorService {
             req.setWorkOrderOperationStep(workOrderOperationStep);
             req.getWorkOrderOperationStep().setPartNumber(wo.getPartNumber());
             req.getWorkOrderOperationStep().setPartRevision(wo.getPartRevision());
-            if (!"I".equals(opStep.getLaunchExternalType())) {
-                saveSnTransHistRecordForWo(new SnTransHist(), req, "", null);
-            }
+            // need to save transaction to lock data segments and instructions
+            req.getWorkOrderOperationStep().setDateCodeQuantity(0L);
+            saveSnTransHistRecordForWo(new SnTransHist(), req, "", null);
             updateSnTransToSpecificInstructionRelation(req);
         }
         return success;
@@ -3147,7 +3147,7 @@ public class ShopFloorService {
         snTransHistRecord.setConcatenatedUid(request.getWorkOrderOperationStep().getConcatenatedUID());
         snTransHistRecord.setCustomPopRevision(new Long(0));
         snTransHistRecord.setDateCode(request.getWorkOrderOperationStep().getDateCode());
-        if(request.isSerializedWorkOrder()){
+        if(!request.isSerializedWorkOrder()){
             snTransHistRecord.setDateCodeQuantity(request.getWorkOrderOperationStep().getDateCodeQuantity());
         }
         else{
