@@ -8041,15 +8041,19 @@ class ShopFloorExecutionController extends ComponentController {
         let operationStatus = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.operationStatus : groupManagementInfo.operationStatus;
         if (operationStatus === 'W' || operationStatus === 'A') {
             if (typeof this.shopFloorExecutionService.startWorkOrderOperation == "function") {
-                this.shopFloorExecutionService.startWorkOrderOperation(this.getWorkOrderStep(groupManagementInfo)).then(data => {
-                    if (this.objectIsEmpty(groupManagementInfo)) {
-                        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
-                        deferred.resolve();
-                    } else {
-                        groupManagementInfo.operationStatus = "S";
-                        deferred.resolve();
-                    }
-                });
+                if (!this.domain.startedWorkOrderOperation) {
+                    this.domain.startedWorkOrderOperation = true;
+                    this.shopFloorExecutionService.startWorkOrderOperation(this.getWorkOrderStep(groupManagementInfo)).then(data => {
+                        this.domain.startedWorkOrderOperation = false;
+                        if (this.objectIsEmpty(groupManagementInfo)) {
+                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
+                            deferred.resolve();
+                        } else {
+                            groupManagementInfo.operationStatus = "S";
+                            deferred.resolve();
+                        }
+                    });
+                }
             } else {
                 deferred.resolve();
             }
