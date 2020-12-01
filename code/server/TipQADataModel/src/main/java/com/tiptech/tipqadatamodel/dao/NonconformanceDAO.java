@@ -1,4 +1,4 @@
-// LINT_TAG 6CA45F2274BB928060AEAB0BCF424836318A5AA7665B818F7650E410D1392D59
+// LINT_TAG 19B69B894D294D9DF77F7342C73A9826BC7092960B5FC2E7AA1371A7D2513057
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5911,7 +5911,11 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("LEFT JOIN NC_TYPE_HIST nct ON \n");
         sql.append("	nct.TYPE_CODE = non.NC_TYPE AND nct.TYPE_REV = non.NC_TYPE_REV \n");
         sql.append("WHERE \n");
-        sql.append("	nsm.SN IN :serialList \n");
+        if (!isNull(serialList) && serialList.size() > 0) {
+            sql.append("	nsm.SN IN :serialList \n");
+        } else {
+            sql.append("    1 = 0 \n");
+        }
         sql.append("	AND nct.ENABLE_NC_HOLD = 'T' \n");
         sql.append("	AND (nct.ACTIVATE_NCA = 'F' OR non.NC_STATUS <> 'WCA') \n");
 
@@ -5920,8 +5924,16 @@ public class NonconformanceDAO extends BaseDAO {
             sql.append("	AND non.STEP_ORDER = :stepOrder \n");
             sql.append("	AND non.STEP_ORDER_SUB = :stepOrderSub \n");
         }
-        sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");
-        sql.append("	AND nsm.BUSINESS_UNIT IN :businessUnitList \n");
+        if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
+            sql.append("	AND non.NC_STATUS IN :ncStatusList \n");
+        } else {
+            sql.append("    AND 1 = 0 \n");
+        }
+        if (!isNull(businessUnitList) && businessUnitList.size() > 0) {
+            sql.append("	AND nsm.BUSINESS_UNIT IN :businessUnitList \n");
+        } else {
+            sql.append("    AND 1 = 0 \n");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -5930,9 +5942,15 @@ public class NonconformanceDAO extends BaseDAO {
             query.setParameter("stepOrder", stepOrder);
             query.setParameter("stepOrderSub", stepOrderSub);
         }
-        query.setParameterList("serialList", serialList);
-        query.setParameterList("ncStatusList", ncStatusList);
-        query.setParameterList("businessUnitList", businessUnitList);
+        if (!isNull(serialList) && serialList.size() > 0) {
+            query.setParameterList("serialList", serialList);
+        }
+        if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
+            query.setParameterList("ncStatusList", ncStatusList);
+        }
+        if (!isNull(businessUnitList) && businessUnitList.size() > 0) {
+            query.setParameterList("businessUnitList", businessUnitList);
+        }
 
         List<Object[]> queryResult = query.list();
         List<NcWorkflowHoldSerialsDTO> ncWorkflowHoldSerialsList = queryResult.stream()
