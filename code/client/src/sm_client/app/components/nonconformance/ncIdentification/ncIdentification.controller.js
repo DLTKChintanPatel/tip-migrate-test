@@ -882,6 +882,7 @@ class NcIdentificationController extends NonconformanceController {
                                     //Can not save cutom element data without NCSN
                                     this.saveCustomElementsData().then(() => {
                                         this.dataService.childNcCreating = false;
+                                        this.saveCustomDataFromOtherModule = false;
                                         super.ncDataWasSaved();
                                         if (this.domain.isShopFloorNc) {
                                             this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
@@ -6759,6 +6760,7 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceByLotDateHeat = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
         this.loadCustomDataFromOtherModule = true;
+        this.saveCustomDataFromOtherModule = true;
         this.loadPartNumberDetails(this.ncRecord.ncPn);
 
         if (this.stateParams.fromModule == "GT_REPAIR" && this.ncRecord.ncToolNum ) {

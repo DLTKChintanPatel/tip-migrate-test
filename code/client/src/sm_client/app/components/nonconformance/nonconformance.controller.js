@@ -2936,7 +2936,7 @@ class NonconformanceController extends ComponentController {
                                     } else {
                                         this.customElementMemoUpdating = true;
                                         if (isfromOtherModule) {
-                                            this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn).then(data => {
+                                            this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
                                                 customElementData[dataFromDb[i].elementId] = data.text;
                                                 this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
                                                 this.customElementMemoUpdating = false;
@@ -3170,7 +3170,7 @@ class NonconformanceController extends ComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal && !this.customElementMemoUpdating && (!this.lookUpUIElementById[key].textMtsn || 'memoTextOriginal' in this.lookUpUIElementById[key])) {
+                            if ((data.memoText != this.lookUpUIElementById[key].memoTextOriginal && !this.customElementMemoUpdating && (!this.lookUpUIElementById[key].textMtsn || 'memoTextOriginal' in this.lookUpUIElementById[key])) || this.saveCustomDataFromOtherModule) {
                                 data.isMemoTextChanged = true;
                             }
                             if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {

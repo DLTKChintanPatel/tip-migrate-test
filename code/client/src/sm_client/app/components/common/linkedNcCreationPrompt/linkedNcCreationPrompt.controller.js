@@ -291,6 +291,70 @@ class LinkedNcCreationPromptController {
         }
     }
 
+    saveCustomElementsAttachment() {
+        let deferred = this.$q.defer();
+        if (this.customElementsData && this.customElementsData.length > 0) {
+            let processPromiseList = [];
+            for (let index = 0; index < this.customElementsData.length; index++) {
+                this.attachmentGrp = 0;
+                if (this.customElementsData[index].attachmentGrp > 0) {
+                    let promise = this.copyAttachmentGrpFrmCustomData(this.customElementsData[index], this.moduleName).then(()=>{
+                        this.customElementsData[index].attachmentGrp = this.attachmentGrp;
+                    });
+                    processPromiseList.push(promise);
+                }
+            }
+            Promise.all(processPromiseList).then(()=>{
+                deferred.resolve([]);
+            });
+            return deferred.promise;
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
+        }
+    }
+
+    copyAttachmentGrpFrmCustomData (element, moduleType) {
+        let customDataFromAttachSettings  = {
+            "moduleType":    "G",
+            "businessUnit":  "",
+            "attachmentGrp": 0
+        };
+        let customDataToAttachSettings = {
+            "moduleType":    "NC",
+            "businessUnit":  this.userData.businessUnit,
+            "attachmentGrp": 0
+        };
+
+        customDataFromAttachSettings.businessUnit = element.businessUnit;
+        customDataFromAttachSettings.moduleType = moduleType || "NC";
+        customDataFromAttachSettings.attachmentGrp = element.attachmentGrp || 0;
+
+        let responsePromise = Promise.resolve();
+        if ( customDataFromAttachSettings.attachmentGrp != 0 ) {
+            let copyAttachmentsDTO = {
+                "copyFromAttachmentDTO": {},
+                "copyToAttachmentDTO":   {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = customDataFromAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = customDataFromAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = customDataFromAttachSettings.attachmentGrp;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = customDataToAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = customDataToAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = customDataToAttachSettings.attachmentGrp;
+
+            responsePromise = this.dataService.copyAttachments( copyAttachmentsDTO )
+                .then( result => {
+                    this.attachmentGrp = result.data;
+                } );
+        }
+        return responsePromise;
+    }
+
     createNcWithNcType(ncType) {
         if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             if (ncType.forceSerialUse == 'T' && this.parentRecord.workOrder) {
@@ -309,6 +373,7 @@ class LinkedNcCreationPromptController {
 
         this.loadCustomElements().then(() => {
             this.loadCustomElementsData().then(() => {
+                this.saveCustomElementsAttachment().then(() => {
         //Return if no parentRecordSelected
         let ncRecordParams = {
             "loginId":                 this.userData.loginId,
@@ -402,6 +467,7 @@ class LinkedNcCreationPromptController {
         } else {
             this.createNcWithNcTypeRouting(ncType, ncRecordParams);
         }
+                });
             });
         });
     }

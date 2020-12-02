@@ -1745,6 +1745,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                     // this.eraseRedBorders();
                                     // this.saveCustomElementsData();
                                     let dataSegmentSaved = this.saveCustomElementsData();
+                                    this.saveCustomDataFromOtherModule = false;
                                     dataSegmentSaved.then(() => {
                                         this.updateViews();
                                     });
@@ -1763,6 +1764,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                     // this.eraseRedBorders();
                                     // this.saveCustomElementsData();
                                     let dataSegmentSaved = this.saveCustomElementsData();
+                                    this.saveCustomDataFromOtherModule = false;
                                     dataSegmentSaved.then(() => {
                                         this.updateViews();
                                         this.setIsStatusViewOnly(false);
@@ -3935,6 +3937,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caData.caResults = this.caRecord;
         this.caRecord.canumber = this.caRecord ? this.caRecord.caType + '-NEW' : 'CA-NEW';
         this.loadCustomDataFromOtherModule = true;
+        this.saveCustomDataFromOtherModule = true;
     }
 
     handleCreatedCaRecordFromNC(caRecord) {
