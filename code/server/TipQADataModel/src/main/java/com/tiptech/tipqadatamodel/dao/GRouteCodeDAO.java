@@ -1391,9 +1391,9 @@ public class GRouteCodeDAO extends BaseDAO{
             query.setParameter("partRevision", req.getPartRevision());
         }
         
-        if (req.getParentPlanNumber() != -1) {
+        /*if (req.getParentPlanNumber() != -1) {
             query.setParameter("parentPlanNumber", req.getParentPlanNumber());
-        }
+        }*/
 
         List<Object[]> queryResult = query.list();
         List<RouteCodeDTO> response = new ArrayList<>();
