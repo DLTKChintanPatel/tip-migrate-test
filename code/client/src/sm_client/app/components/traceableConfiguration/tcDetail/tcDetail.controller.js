@@ -1,4 +1,4 @@
-// LINT_TAG AA27E2EFCDEFD022E358DC6197E316DBBE23AF7FE4986169A459E57C9B4316E2
+// LINT_TAG 4A8DA338E13A2A04B8E1E70D2F6374B025E1BBDD40412A76CD9281D827F27E31
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -252,6 +252,10 @@ class TcDetailController extends TraceableConfigurationController {
                 this.getTcLowerLevelList();
             }
         });
+    }
+
+    allowComplete () {
+        return !(this.hasEditData() || this.haveChangesBeenMade || this.configurationComplete || this.domain.snPwadmin.allowConfigComplete != 'T' || (this.domain.externalDomain == null && this.domain.accessType != 'E') || this.isScreenViewOnly);
     }
 
     initAuditAttachmentBars () {
