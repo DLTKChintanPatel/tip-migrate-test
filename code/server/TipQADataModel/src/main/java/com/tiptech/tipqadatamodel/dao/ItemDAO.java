@@ -1,4 +1,4 @@
-// LINT_TAG FBF5D92489D65E1AAE9083067326F089A111CB8FB7BBF480DDF768663AD1B9E7
+// LINT_TAG 5639847386AC89AE59D3F0DBDA9486E3ABAE4E1D0F8F0B7B9FE58729C393EA57
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3744,7 +3744,7 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId, String llPnRev) {
+    public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(SnBomLower.class);
@@ -3752,7 +3752,6 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("ulRev", ulRev));
         cr.add(Restrictions.eq("llOrder", llOrder));
         cr.add(Restrictions.eq("llPartNumber", llPartNumber));
-        cr.add(Restrictions.eq("llPnRev", llPnRev));
 
         if (llRefDesignator == null) {
             cr.add(Restrictions.isNull("llRefDesignator"));
