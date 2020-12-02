@@ -591,7 +591,7 @@
                                             </div>
                                         </div>
                                         <div class = "col-sm-3">
-                                            <button class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" ng-disabled="vm.element.disableMachineEvent(vm.element)" ng-click="vm.element.machineEvent(vm.element)"> {{ vm.vari[0].MACHINE }}</button>
+                                            <button class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" ng-disabled="vm.isMachineDisabled(element)" ng-click="vm.machine(element)"> {{ vm.vari[0].MACHINE }}</button>
                                             <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine(element)" ng-click="vm.acceptPolingValueForMachineFunction(element)"> {{ vm.vari[0].ACCEPT }}</button>
                                         </div>
                                         <div class="col-sm-3">
@@ -940,6 +940,19 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal3" id="sfeWarningMsgWithDomainMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.domain.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideDomainWarning()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -1976,7 +1989,7 @@
                         <label id="shelfLifeExpiration">{{vm.vari[0].SHELF_LIFE_EXPIRATION}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input class="form-control" ng-disabled="true" type="text" ng-model="vm.dateToFrmtDate(vm.tempInventoryItemData.shelfLifeExpirationDate)" id="shelfLifeExpirationDate">
+                        <input class="form-control" ng-disabled="true" type="text" ng-value="vm.dateToFrmtDate(vm.tempInventoryItemData.shelfLifeExpirationDate)" id="shelfLifeExpirationDate">
                     </div>
                 </div>
                 <div class="row" style="padding-top: 5px;">
@@ -1984,7 +1997,7 @@
                         <label id="shelfLifeWIPExpiration">{{vm.vari[0].SHELF_LIFE_WIP_EXPIRATION}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input class="form-control" ng-disabled="true" type="text" ng-model="vm.dateToFrmtDateDetailedCorrectHours(vm.tempInventoryItemData.shelfLifeWipExpirationDate)" id="shelfLifeWIPExpirationDate">
+                        <input class="form-control" ng-disabled="true" type="text" ng-value="vm.dateToFrmtDateDetailedCorrectHours(vm.tempInventoryItemData.shelfLifeWipExpirationDate)" id="shelfLifeWIPExpirationDate">
                     </div>
                 </div>
                 <div class="row" style="padding-top: 5px;">
@@ -2005,7 +2018,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.selectInventoryItemNumber()" ng-attr-title="{{vm.vari[0].OK }}">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.objectIsEmpty(vm.tempInventoryItemData)" ng-click="vm.selectInventoryItemNumber()" ng-attr-title="{{vm.vari[0].OK }}">
                     <div>{{vm.vari[0].OK }}</div>
                 </button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal"  ng-click="vm.clearInventoryItemNumberdata()"  ng-attr-title="{{vm.vari[0].CANCEL }}">
@@ -2218,7 +2231,7 @@
     </div>
 </div>
 
-<div class="modal" id="sfeMachineModal" tabindex="-2" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
+<div class="modal" style="z-index: 1200 !important;"  id="sfeMachineModal" tabindex="-2" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content" >
             <div class="modal-header">
@@ -2596,7 +2609,7 @@
 
 <!--SFE GROUP MANAGEMENT MODAL  START-->
 
-<div class="modal" id="sfeGroupManagement" tabindex="-1"  style="z-index: 1049;" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="sfeGroupManagement" tabindex="-1"  style="z-index: 1045;" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div id="groupManagementModalDocument" class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
         <div id="groupManagementModalContent" class="modal-content">
             <div class="modal-header">
@@ -2708,7 +2721,7 @@
                         <div id="resultInstructionsContainerGm" class="col-md-12">
                             <!-- <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigInsMemo()"></div> -->
                             <div style="display:inline-block; margin-bottom:2px">
-                                <div class="row">
+                                <div class="row" ng-if="vm.customDataCaptureInstView && vm.customDataCaptureInstView.length > 0">
                                     <!--TODO: need to update ng-properties according to prev implementation-->
                                     <div class="col-md-3" style="margin-top: 20px">
                                         <button class="btn" title="New" ng-click="vm.createBatchClicked(vm.domain.selectedGroupManagementWoTabListingRow)" ng-disabled="vm.domain.isBatchRecordEdited || (vm.domain.selectedGroupManagementWoTabListingRow && vm.domain.selectedGroupManagementWoTabListingRow.batchNumber)"
@@ -2734,7 +2747,7 @@
                     </div>
                     <div class="row">
                         <div id="resultInstructionsAndVisImgContainerGroupManagement" class="col-md-12">
-                            <div id="opInstDivGroupManagement" class="form-control" style='min-height: 300px; overflow: auto; height: 100%'></div>
+                            <div id="opInstDivGroupManagement" class="form-control" style='min-height: 150px; overflow: auto; height: 100%'></div>
                             <attachmentbar class="dropup" settings="vm.instructionAttachSettings"></attachmentbar>
                             <div ng-repeat="item in vm.instructionImage">
                                 <tipzoomzoomimage fieldname="item.critAttachPk" visableimage="item.attachment" lang="vm.vari[0]" pagescope="vm"></tipzoomzoomimage>
@@ -2773,7 +2786,7 @@
                         <button class="btn btn-md btn-sm btn-primary" ng-click="vm.openGroupNoteModal()"> {{ vm.vari[0].GROUP_NOTE }}</button>                        
                     </div>
                     <div class="col-md-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableStopAndCompleteGroup()" ng-click="vm.completeGroup()"> {{ vm.vari[0].COMPLETE_GROUP }}</button>                        
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableStopAndCompleteGroup()" ng-click="vm.confirmCompleteGroup()"> {{ vm.vari[0].COMPLETE_GROUP }}</button>                        
                     </div>
                     <div class="col-md-2">                      
                     </div>
@@ -2786,7 +2799,7 @@
 <!--SFE GROUP MANAGEMENT MODAL  END-->
 
 <!-- Group Note Modal -->
-<div class="modal2" id="groupNoteModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal2" id="groupNoteModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index:1050;">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -2808,3 +2821,6 @@
         </div>
     </div>
 </div>
+
+
+<tipncworkflowholdstatusprompt lang="vm.vari[0]" pagescope="vm" ng-if="vm.formLoaded.ncWorkFlowHoldStatus"></tipncworkflowholdstatusprompt>

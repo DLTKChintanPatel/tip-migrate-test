@@ -1,4 +1,4 @@
-// LINT_TAG BF2C042F532FD65217BE50D0371FB8BEDDD22DE830827318FACE971C7F89357A
+// LINT_TAG E009A24DDC7423DC38903CE1EBC87E823B6814C5C5A5E827008C594F53023F0E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -357,7 +357,7 @@ class NcApprovalsController extends NonconformanceController {
     addRequirement () {
         super.lockNc(this.ncRecord.ncsn);
         this.addApprovalGrp = true;
-        this.findFormLoaded.reassign = true;
+        this.domain.findFormLoaded.reassign = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openPersonApprovalGroupModal( this, "NC_APPROVALS_NO_DEFAULT" );
         }, 0);
@@ -1219,7 +1219,7 @@ class NcApprovalsController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.findFormLoaded.infoDrillDown = true;
+                this.domain.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     this.viewInfoDrilldown(data.approvedby, this.vari[0].TRANSACTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
@@ -1232,7 +1232,7 @@ class NcApprovalsController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.findFormLoaded.infoDrillDown = true;
+                this.domain.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     this.viewInfoDrilldown(data.presp, this.vari[0].RESP_FOR_APPROVAL, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);

@@ -1,5 +1,5 @@
 
-// LINT_TAG 238637E51031C41B8407A11BC3EF190D965D556BC500C7B051BEF0840B6013CD
+// LINT_TAG 2B0F76C4627C62822991BFAC9862DBEA6299F609C71E1C89849EE42872B1B9C4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8832,6 +8832,14 @@ class DataService {
         return this.doPut("ch/getProcessReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    getIpFaiReport(params) {
+        return this.doPut("ip/getFaiReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getRiFaiReport(params) {
+        return this.doPut("ri/getFaiReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     printIpLabel(params) {
         return this.doPut("ip/downloadPDFlabel", params, undefined, { "responseType": "arraybuffer" });
     }
@@ -9338,6 +9346,10 @@ class DataService {
         return this.doPut('apq/voidApqDocument', params);
     }
 
+    deleteApq(params) {
+        return this.doPut('apq/delete', params);
+    }
+
     updateGtEscalationVoidDocument(params) {
         return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
     }
@@ -9524,6 +9536,14 @@ class DataService {
 
     deleteCaAssociatedPartNumber(params) {
         return this.doPut('ca/deleteCaAssociatedPartNumber', params);
+    }
+
+    getAllOpenGroupsByBusinessUnit(params) {
+        return this.doPut('sf/getAllOpenGroupsByBu', params);
+    }
+
+    checkSerialsForNcHoldStatusWorkflow(params) {
+        return this.doPut('nc/checkSerialsForNcHoldStatusWorkflow', params);
     }
 
     static factory($q, $http, restService) {

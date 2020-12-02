@@ -1,4 +1,4 @@
-// LINT_TAG 8CD692DD45B5F0ADD4F803043859113EA126568CE5D85692BA349EA4E404926E
+// LINT_TAG A6FEC6966D80DA159C7ECB37C8FB5DB469F5BAD140A4A6B25FE7DD0B400B0336
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -33,6 +33,7 @@ import ipInspectService from '../../ipInspect/ipInspect.svc';
 import template from './sfeIpInspect.html!text';
 //import template from '../../ipInspect/ipInspect.html!text'
 import controller from '../../ipInspect/ipInspectState.controller';
+import ncWorkflowHoldStatusPromptModule from '../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt';
 
 let ipInspectComponent = function () {
     return {
@@ -57,7 +58,8 @@ let sfeIpInspect = angular.module( 'sfeipinspect', [
     sfeIpInspectResult.name,
     sfeIpInspectInspect.name,
     sfeIpInspectIdent.name,
-    sfeIpInspectList.name
+    sfeIpInspectList.name,
+    ncWorkflowHoldStatusPromptModule.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

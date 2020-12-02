@@ -1,4 +1,4 @@
-// LINT_TAG 320B8EB568B877FEC23291D14E6E038A4DC75030C2E44825BA5F5664D9777371
+// LINT_TAG 88804574F0FC1A73DF7EDEC747284EA3EE8DD62C89192DE85215DCA8539F60FC
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -286,6 +286,7 @@ class IpInspectInspectController extends IpInspectController {
                 this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
                 this.critRequiredTools = angular.copy(this.domain.inspectDetails.critRequiredTools);
                 this.activate();
+                this.checkNcWorkFlowValidation();
             } );
         }
     }
@@ -467,20 +468,22 @@ class IpInspectInspectController extends IpInspectController {
                 if (self.hasValidationPassed(e.row.data.critCode, e.row.data.pk)) {
                     if ( e.dataField == "serialNumber" ) {
                         $log.info( 'onValueChanged', args );
-                        e.row.data.serialNumber = args.value;
-                        self.setHasChanged();
-                        self.dataModified();
-                        self.checkPieceSerialCombo(e.row.data);
+                        if (self.checkPieceSerialCombo(args.value, e.row.data.piece, e.row.data.critCode, e.row.data.critType)) {
+                            e.row.data.serialNumber = args.value;
+                            self.setHasChanged();
+                            self.dataModified();
+                        }
                     }
 
                     if ( e.dataField == "piece" ) {
                         $log.info( 'onValueChanged', args );
-                        e.row.data.piece = args.value;
-                        self.setHasChanged();
-                        self.dataModified();
-                        self.checkPieceSerialCombo(e.row.data);
-                        for (let row of this.ipInspectInspectionGridData) {
-                            this.calculatePassFailQty(row);
+                        if (self.checkPieceSerialCombo(e.row.data.serialNumber, args.value, e.row.data.critCode, e.row.data.critType)) {
+                            e.row.data.piece = args.value;
+                            self.setHasChanged();
+                            self.dataModified();
+                            for (let row of this.ipInspectInspectionGridData) {
+                                this.calculatePassFailQty(row);
+                            }
                         }
                     }
 
@@ -787,16 +790,26 @@ class IpInspectInspectController extends IpInspectController {
         this.isReload = false;
     }
 
-    checkPieceSerialCombo(rowData) {
+    checkPieceSerialCombo(serialNumber, piece, critCode, critType) {
+        let result = true;
         if (this.inspectionData.ipRec.isSerialized === "T") {
             for (var i = 0; i < this.ipInspectInspectionGridData.length; i++) {
-                if (this.ipInspectInspectionGridData[i].piece == rowData.piece && this.ipInspectInspectionGridData[i].critCode == rowData.critCode && this.ipInspectInspectionGridData[i].serialNumber == rowData.serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && this.selectedRowIndex != i) {
+                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != null & this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].critCode == critCode && this.ipInspectInspectionGridData[i].serialNumber == serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && this.ipInspectInspectionGridData[i].serialNumber != null && this.selectedRowIndex != i && critType != "X") {
+                    result = false;
                     this.ipInspectInspectionGridData[i].serialNumber = "";
                     let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    break;
+                }
+                if (this.ipInspectInspectionGridData[i].piece == piece && this.ipInspectInspectionGridData[i].piece != "" && this.ipInspectInspectionGridData[i].piece != null && piece != "" && piece != null && this.ipInspectInspectionGridData[i].serialNumber != serialNumber && this.ipInspectInspectionGridData[i].serialNumber != "" && serialNumber != "") {
+                    result = false;
+                    let message = this.vari[0].INVALID_SN_PIECE_COMBO;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    break;
                 }
             }
         }
+        return result;
     }
 
     skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved) {
@@ -2311,8 +2324,8 @@ class IpInspectInspectController extends IpInspectController {
                     data.passQty = 0;
                     data.failQty = data.sampleSize;
                 } else {
-                    // data.passQty = 0;
-                    // data.failQty = 0;
+                    data.passQty = 0;
+                    data.failQty = 0;
                 }
             }
         }

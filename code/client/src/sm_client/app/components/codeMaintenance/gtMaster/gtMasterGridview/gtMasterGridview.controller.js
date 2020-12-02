@@ -1,4 +1,4 @@
-// LINT_TAG 27872FA88658BE04449B0B7F05AED5A702AB9BE4114E10DA6FAF2AF1B08EDBB7
+// LINT_TAG 5064FD09485D0123339219718F740A8B80B7D2EE5152A99187BE482B2F6E2BBC
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -313,6 +313,7 @@ class GTMasterGridViewController extends GTMasterController {
                     });
                     let dataGrid = getGridInstance(self.gridListContainer);
                     dataGrid.refresh();
+                    this.populateGtMasterDescList();
                 }
             });
         }

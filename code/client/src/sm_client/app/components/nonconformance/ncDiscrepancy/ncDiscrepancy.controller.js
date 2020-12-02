@@ -1,4 +1,4 @@
-// LINT_TAG E80B99330DDC34A7E087AB57CB1D9BCE077C903712F82820DA91F65979C551EB
+// LINT_TAG 3EA08303C47C45C15A8FFC71C2B11D7CD2A79D5815BFF21F6025D90BD04E8400
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -464,7 +464,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     drilldownRevisedBy () {
-        this.findFormLoaded.infoDrillDown = true;
+        this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown( this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
         }, 0);
@@ -804,7 +804,7 @@ class ncDiscrepancyController extends NonconformanceController {
     // }
 
     handleCaSearch () {
-        this.findFormLoaded.correctiveAction = true;
+        this.domain.findFormLoaded.correctiveAction = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element( '#correctiveActionQuery' ).modal( 'show' );
             if ( this.ncType.useTypeToCaTypeRel === 'T' ) {
@@ -3517,7 +3517,7 @@ class ncDiscrepancyController extends NonconformanceController {
     // Part Number tab
 
     insertPartNumber () {
-        this.findFormLoaded.partNumber = true;
+        this.domain.findFormLoaded.partNumber = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             openPartNumberFindForm( this, true );
         }, 0);

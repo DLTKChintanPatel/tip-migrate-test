@@ -1,4 +1,4 @@
-// LINT_TAG A75EFC79D92613021386FACB9B8F9901E8A8C90F8395D8B91D82ECAC014D155E
+// LINT_TAG FBE9681E9B5D05C2772F430672653FBE72DD7B1FC2C0F9FCB5DB020ECB899926
 'use strict';
 import $log from 'hlog';
 
@@ -45,6 +45,7 @@ class NonconformanceDomain {
         };
         this.dispositionNeedsToBeSaved = false;
         this.childNcNotSaved = false;
+        this.findFormLoaded = {};
     }
 
     dumpToLog () {

@@ -1,4 +1,4 @@
-// LINT_TAG 377BD4E29A0708454137E13EF0F0373939BD93F336E5B4628188D5D76DBF5FC8
+// LINT_TAG 3C99C758F32B26A581868EF2B64B8B5AB68CC4AC29075D2874E81B6A2396202D
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -144,7 +144,7 @@ class ApqListController extends AdvProductQualityController {
                     if (self.apqMapSource) {
                         self.apqMapSource.filter(self.filter ? self.filter : null);
                         self.apqMapSource.sort(self.sortOptions ? self.sortOptions : null);
-                        self.domain.currentGridResults = self.apqMapSource.store() ? self.apqMapSource.store()._array : [];
+                        self.domain.currentGridResults = self.apqMapSource.store() ? self.apqMapSource.store()._array.slice() : [];
                         if (newFilter || newSortOptions) {
                             self.apqMapSource.load()
                                 .done(function (items) {

@@ -1,5 +1,5 @@
 
-// LINT_TAG A338E07318A4AA5F26605590E9791D7301DD86679EC08CE88BEE82E9BD1D98CE
+// LINT_TAG FB1B26E9E243301CB55E8E2841A3A845D19437B6BF065F06776C1CF1588BBE4E
 'use strict';
 
 class Enums {
@@ -1473,6 +1473,10 @@ class Enums {
         // CA Associated Part Numbers
         this.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER = "associatedPartNumbersListContainer";
         this.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME = "associatedPartNumbersListGenericName";
+
+        //NC Workflow Hold Status Prompt Grid
+        this.NC_WORKFLOW_HOLD_STATUS_GRID_CONTAINER = "ncWorkflowHoldStatusGridContainer";
+        this.NC_WORKFLOW_HOLD_STATUS_GRID_GENERIC_NAME = "ncWorkflowHoldStatusGridGenericName";
     }
 }
 

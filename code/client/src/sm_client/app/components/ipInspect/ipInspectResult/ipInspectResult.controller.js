@@ -1,4 +1,4 @@
-// LINT_TAG 4087E9D7E7C80B9F2B7FC0AB8AB2FFF39E25B40B23F0E54C1D84B5986DABCB22
+// LINT_TAG B11753665D09E6B2A825DC7E41FAE655D2B07EA7736F5BC483F8FBBE27383DB2
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -209,6 +209,7 @@ class IpInspectResultController extends IpInspectController {
                 this.inspectorRemarksAttachSettings.attachmentGrp = self.inspectionData.ipRec.attachmentGrp;
                 this.getTotalNcQtyForLinkedNC();
                 this.ipInspectResultgridCanEdit = (this.canEditIP() && this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
+                this.checkNcWorkFlowValidation();
             } );
         }
     }
@@ -582,7 +583,7 @@ class IpInspectResultController extends IpInspectController {
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
-                        "ngChangeEventName": "setHasChanged",
+                        "ngChangeEventName": "countryOfOriginChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "country"
                     },
@@ -592,7 +593,7 @@ class IpInspectResultController extends IpInspectController {
                         "displayLabelID":    "ADDITIONAL_CHANGES",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
-                        "ngChangeEventName": "setHasChanged",
+                        "ngChangeEventName": "additionalChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "additionalChanges"
                     },
@@ -758,7 +759,7 @@ class IpInspectResultController extends IpInspectController {
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther,
-                        "ngChangeEventName": "setHasChanged",
+                        "ngChangeEventName": "countryOfOriginChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "country"
                     },
@@ -768,7 +769,7 @@ class IpInspectResultController extends IpInspectController {
                         "displayLabelID":    "ADDITIONAL_CHANGES",
                         "isVisible":         true,
                         "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
-                        "ngChangeEventName": "setHasChanged",
+                        "ngChangeEventName": "additionalChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "additionalChanges"
                     },
@@ -917,6 +918,12 @@ class IpInspectResultController extends IpInspectController {
 
     inspByChanged() {
         this.inspByFlag = true;
+        this.dataModified();
+        this.setHasChanged();
+    }
+
+    countryOfOriginChanged() {
+        this.dataModified();
         this.setHasChanged();
     }
 
@@ -937,6 +944,11 @@ class IpInspectResultController extends IpInspectController {
             this.warningMessage = this.vari[0].INSPECTION_OPEN_QTY_GREATER_THEN_ZERO;
             angular.element( '#ipWarningMessageResult' ).modal( 'show' );
         }
+    }
+
+    additionalChanged() {
+        this.dataModified();
+        this.setHasChanged();
     }
 
     //Validate required tools usage
@@ -3146,7 +3158,9 @@ class IpInspectResultController extends IpInspectController {
         } else if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType != 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly);
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) && !this.domain.ncHoldStatusWorkflow;
+        } else if (this.domain.ncHoldStatusWorkflow) {
+            returnVal = false;
         }
         return returnVal;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 3AF7B66BE52BBA903CE8D0F6A42CE862BA520313CFCCAAA0465B3782D96950A4
+// LINT_TAG 84121A5AF31E9EF026D23C4B704A35488DF541E90496010E562FE2F2679544A1
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1460,7 +1460,7 @@ class NcTaskPlanController extends NonconformanceController {
         openZoomMemoForm( this );
     }
     openLoginIdFindForm (rowIndex) {
-        this.findFormLoaded.loginId = true;
+        this.domain.findFormLoaded.loginId = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
             let tpsn = datagrid.getKeyByRowIndex(rowIndex);
@@ -1582,7 +1582,7 @@ class NcTaskPlanController extends NonconformanceController {
 
     openPersonApprovalGroupModal(rowIndex) {
         if (this.ncRecord.ncStatus != 'WCL' || this.ncPwadmin.allowEditKeyTaskData != 'T') {
-            this.findFormLoaded.loginId = true;
+            this.domain.findFormLoaded.loginId = true;
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
                 let tpsn = datagrid.getKeyByRowIndex(rowIndex);

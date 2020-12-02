@@ -13,6 +13,7 @@ class TcListController extends TraceableConfigurationController {
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.domain.clear();
+        this.findFormLoaded = {};
         // this.tcdomain = traceableconfigurationdomain;
         this.tcListService = tcListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -437,7 +438,10 @@ class TcListController extends TraceableConfigurationController {
     }
 
     openPartNumberFindForm() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK ( row ) {
