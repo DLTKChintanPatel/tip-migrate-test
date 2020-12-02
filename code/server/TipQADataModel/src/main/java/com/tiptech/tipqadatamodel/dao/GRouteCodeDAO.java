@@ -1306,7 +1306,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
         
         if (req.getParentPlanNumber() != -1) {
-            sql.append(" AND rc.PLAN_NUMBER <> :parentPlanNumber ");
+            sql.append(" AND rc.PLAN_NUMBER = :parentPlanNumber ");
         }
         
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
