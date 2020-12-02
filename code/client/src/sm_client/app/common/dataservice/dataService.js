@@ -1,5 +1,5 @@
 
-// LINT_TAG FA042457AF95EAEB990C2A9F5C88F93247A44741BC1CB14FF9A80F252B37863C
+// LINT_TAG 2B0F76C4627C62822991BFAC9862DBEA6299F609C71E1C89849EE42872B1B9C4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9344,6 +9344,10 @@ class DataService {
 
     voidApq(params) {
         return this.doPut('apq/voidApqDocument', params);
+    }
+
+    deleteApq(params) {
+        return this.doPut('apq/delete', params);
     }
 
     updateGtEscalationVoidDocument(params) {
