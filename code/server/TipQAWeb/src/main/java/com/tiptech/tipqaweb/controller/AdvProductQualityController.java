@@ -1,4 +1,4 @@
-// LINT_TAG 4D3B3F2428DA8E7CB907B4B963A786EC87DCE4E93243F57A4997A7A9E70B4406
+// LINT_TAG FDB58F6C9EF2F7E4C669D1B803198BAA65301035AD9D8A8D9E7C5183CCF8511A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -32,7 +32,7 @@ import com.tiptech.tipqaservices.dto.ApqApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessReportListResponseDTO;
@@ -43,6 +43,7 @@ import com.tiptech.tipqaservices.dto.ApqReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTaskPlanSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.GanttChartExportRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignApqRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
@@ -111,6 +112,22 @@ public class AdvProductQualityController {
             }
         } catch (Exception e) {
             response = new ApqCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/apq/delete", method = RequestMethod.PUT)
+    public BaseDTO deleteApq(@RequestBody ApqDeleteRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if (req != null && req.validate()) {
+                advProductQualityService.deleteApq(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());

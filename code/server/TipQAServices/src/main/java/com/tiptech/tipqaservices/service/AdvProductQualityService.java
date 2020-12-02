@@ -1,4 +1,4 @@
-// LINT_TAG 3C6CBC4C55992313177CF19F1074492A3381D8FB92DA0198250BF8A32872E1EC
+// LINT_TAG 445B794BE8BE6EE56600B09E716D136B8771A06287227FEEC26C140B1CFD156F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -69,6 +69,7 @@ import com.tiptech.tipqaservices.dto.ApqApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ApqDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqReverseRequestDTO;
@@ -533,6 +534,11 @@ public class AdvProductQualityService extends BaseDAO {
         }
 
         return response;
+    }
+
+    @Transactional
+    public void deleteApq(ApqDeleteRequestDTO req) {
+        advProductQualityDAO.deleteApq(sessionFactory.getCurrentSession(), req.getBusinessUnit(), req.getApqsn());
     }
 
     private void updateMemoTextsForApqRecord(Session session, ApqCreateOrUpdateRequestDTO req, ApqRecord apqRecordToSave) throws Exception {

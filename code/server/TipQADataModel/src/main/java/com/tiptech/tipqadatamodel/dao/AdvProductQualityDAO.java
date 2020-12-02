@@ -1,4 +1,4 @@
-// LINT_TAG 32A2BF4F3DF7BEAF59AFDEBEA1379A890BE2D1F3D93C899A0F61AF05E95E056A
+// LINT_TAG 943989AC889D3A1D4AA896016A923327E5AF8EC8B37D1437D71410BFA9FF3DD0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -712,5 +713,42 @@ public class AdvProductQualityDAO extends BaseDAO {
         List<ApqTaskPlan> taskPlanList = queryList(ApqTaskPlan.class, conditions);
 
         return taskPlanList;
+    }
+
+    public void deleteApq(Session session, String businessUnit, long apqsn) {
+        SQLQuery query = session.createSQLQuery("DELETE FROM APQ_RECORD WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("apqsn", apqsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+
+        query = session.createSQLQuery("DELETE FROM APQ_APPR WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("apqsn", apqsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+
+        query = session.createSQLQuery("DELETE FROM APQ_CUSTOM_DATA WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("apqsn", apqsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+
+        query = session.createSQLQuery("DELETE FROM APQ_RECORD_HIST WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("apqsn", apqsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+
+        query = session.createSQLQuery("DELETE FROM APQ_SUBSCRIPTION_RELATION WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("apqsn", apqsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+
+        query = session.createSQLQuery("DELETE FROM APQ_TASK_PLAN WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("apqsn", apqsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+
+        query = session.createSQLQuery("DELETE FROM APQ_TASK_PLAN_HIST WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        query.setParameter("apqsn", apqsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
     }
 }
