@@ -1,4 +1,4 @@
-// LINT_TAG CF50F7E9F1301F286DE52D8D377F3CB5C039F824BB4DA243EBA414C01B61CC1A
+// LINT_TAG 4A68271E1EF81716989B8AB0051E0C2C99609E6D6CF5726F87E13E60B0F57948
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1910,6 +1910,9 @@ public class InspectionService {
     private void saveGHostTrans ( InspectionResponseDTO inspectionResponseDTO, long ipsn, String hostOrderNumber, Date dateCompleted ) throws IllegalAccessException, InvocationTargetException, Exception {
         if ( isNull( inspectionResponseDTO ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( inspectionResponseDTO, InspectionResponseDTO.class ) );
+        }
+        if (isNullorEmpty(inspectionResponseDTO.getOrderNum())) {
+            return;
         }
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
@@ -5537,7 +5540,7 @@ public class InspectionService {
             } else {
                 critRequest.setPartNumber(ipSetup.getDfltKeyValue());
             }
-            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision()) && "F".equals(ipSetup.getIgnorePartRev())) {
                 critRequest.setPartRevision(qifPartInfo.getPartRevision());
             }
             if ( !isNullorEmpty(traceabilityData.getCustomerNumber())) {
@@ -5583,7 +5586,7 @@ public class InspectionService {
             } else {
                 ipCriteria.setPartNumber(ipSetup.getDfltKeyValue());
             }
-            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision()) && "F".equals(ipSetup.getIgnorePartRev())) {
                 ipCriteria.setPartRevision(qifPartInfo.getPartRevision());
             }
         

@@ -1,4 +1,4 @@
-// LINT_TAG A8BCFC0A551E84617AAA91636828FF3C538D8B006C1E804FDB79034856F8CF8
+// LINT_TAG B1D7FE148978D054A9243EC443128147229D7F6638981BA7FC4F677AAE5EB55E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1782,9 +1782,12 @@ public class NonconformanceService {
         Boolean valid = true;
         String field = "";
         GWorkOrders gWorkOrders = (GWorkOrders) workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
-        Long routeRev = gWorkOrders.getRouteRev();
-        List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(request.getWorkOrder(), request.getBusinessUnit(), routeRev);
-        if (!gWorkOrderOperationStepsList.isEmpty()){
+        List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = new ArrayList<>();
+        if (!isNull(gWorkOrders)) {
+            Long routeRev = gWorkOrders.getRouteRev();
+            gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(request.getWorkOrder(), request.getBusinessUnit(), routeRev);
+        }
+        if (!isNull(gWorkOrderOperationStepsList) && !gWorkOrderOperationStepsList.isEmpty()){
             if (!isNullorEmpty(request.getHoldOperationCode())) {
                 valid = false;
                 field = "holdOperationCode";
@@ -1810,6 +1813,9 @@ public class NonconformanceService {
                     }
                 }
             }
+        } else {
+            valid = false;
+            field = !isNullorEmpty(request.getHoldOperationCode()) ? "holdOperationCode" : "reworkOperationCode";
         }
 
         if (!valid) {

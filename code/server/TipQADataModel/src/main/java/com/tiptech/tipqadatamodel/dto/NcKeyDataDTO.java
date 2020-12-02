@@ -1,4 +1,4 @@
-// LINT_TAG CBCDEC7878BC73EAB603EFF8263558F535914BE3BA154D81C6AB49D5B5B7236
+// LINT_TAG 44A9C2C4270C25A2158E2EFCCCB7C33BE9E506383A3E33C4F1A1FF3ABDB4D1AB
 package com.tiptech.tipqadatamodel.dto;
 
 public class NcKeyDataDTO {
@@ -9,6 +9,8 @@ public class NcKeyDataDTO {
     private String dateCode;
     private String lotCode;
     private String traceCode;
+    private String businessUnit;
+    private String ncType;
 
     public boolean isFromHost() {
         return fromHost;
@@ -64,5 +66,21 @@ public class NcKeyDataDTO {
 
     public void setTraceCode(String traceCode) {
         this.traceCode = traceCode;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getNcType() {
+        return ncType;
+    }
+
+    public void setNcType(String ncType) {
+        this.ncType = ncType;
     }
 }

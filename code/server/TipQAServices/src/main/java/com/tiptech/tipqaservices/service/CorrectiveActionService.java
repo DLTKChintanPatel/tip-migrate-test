@@ -1,4 +1,4 @@
-// LINT_TAG 954177D6F70C9E3E89BF4CF03097FBC0AACD1A7D463C2E00B9F2269251744D38
+// LINT_TAG 5AA3453C9FC0AC8212A3F323A1A25F29906131C214626A40D1472CD7C722F320
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4194,13 +4194,13 @@ public class CorrectiveActionService extends BaseDAO {
                     .filter(x -> x.getPartNumber().equals(item.getPartNumber()))
                     .findFirst().orElse(null);
 
+            CaAssociatedPartsDTO caAssociatedPartsDTO = new CaAssociatedPartsDTO();
             if (gItemMaster != null) {
-                CaAssociatedPartsDTO caAssociatedPartsDTO = new CaAssociatedPartsDTO();
                 caAssociatedPartsDTO.setPartDescription(gItemMaster.getPartDesc());
                 caAssociatedPartsDTO.setPartRevision(gItemMaster.getPartRevision());
-                caAssociatedPartsDTO.setCaAssociatedParts(item);
-                caAssociatedPartsDTOList.add(caAssociatedPartsDTO);
             }
+            caAssociatedPartsDTO.setCaAssociatedParts(item);
+            caAssociatedPartsDTOList.add(caAssociatedPartsDTO);
         }
 
         response.setCaAssociatedPartsList(caAssociatedPartsDTOList);

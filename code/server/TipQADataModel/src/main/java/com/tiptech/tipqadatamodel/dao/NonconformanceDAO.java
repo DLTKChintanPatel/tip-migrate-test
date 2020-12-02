@@ -1,4 +1,4 @@
-// LINT_TAG AD9CF22EAC7C898617F5B58540813142BFC7AAE75F7392E8C917A7D898CD4E4F
+// LINT_TAG 19B69B894D294D9DF77F7342C73A9826BC7092960B5FC2E7AA1371A7D2513057
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -696,6 +696,59 @@ public class NonconformanceDAO extends BaseDAO {
     public List<NclineD> getNclinesD(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getNclinesD(session, ncsn, businessUnit);
+    }
+
+    public List<NclineD> getNclineDReportable(long ncsn, String businessUnit, String ncLetter, String customerReportable) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineD.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.add(Restrictions.eq("customerReportable", customerReportable));
+        List<NclineD> nclineDRecords = cr.list();
+        return nclineDRecords;
+    }
+
+    public boolean getNcLineCountForTcReport(long ncsn, String businessUnit, String sn, String lotCode, String dateCode, String heatCode) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT COUNT(nnd.NCSN)   \n");
+        sql.append(" FROM NCLINE_D nnd, nc_serial_master nsm, NC_SERIAL_DISP nsd  \n");
+        sql.append(" WHERE nnd.business_unit = :BUSINESS_UNIT   \n");
+        sql.append(" AND nnd.business_unit = nsm.business_unit  \n");
+        sql.append(" AND  nnd.ncsn = nsd.ncsn   \n");
+        sql.append(" AND nnd.business_unit = nsd.business_unit   \n");
+        sql.append(" AND  nnd.ncsn = nsm.ncsn  \n");
+        if(!StringHelper.isNullorEmpty(sn)) {
+            sql.append(" AND nsm.sn = :SN  \n");
+        }
+        if(!StringHelper.isNullorEmpty(lotCode)) {
+            sql.append(" AND nsm.LOT_CODE  = :LOT_CODE  \n");
+        }
+        if(!StringHelper.isNullorEmpty(dateCode)) {
+            sql.append(" AND nsm.DATE_CODE = :DATE_CODE  \n");
+        }
+        if(!StringHelper.isNullorEmpty(heatCode)) {
+            sql.append(" AND nsm.HEAT_CODE = :HEAT_CODE  \n");
+        }
+        sql.append(" AND nnd.ncsn = :NCSN  \n");
+        sql.append(" AND nsm.NC_TRANSACT_SN = nsd.NC_TRANSACT_SN  \n");
+        sql.append(" AND nsd.NC_LETTER = nnd.NC_LETTER   \n");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        if(!StringHelper.isNullorEmpty(sn)) {
+            query.setParameter("SN", sn);
+        }
+        if(!StringHelper.isNullorEmpty(lotCode)) {
+            query.setParameter("LOT_CODE", lotCode);
+        }
+        Object result = (Number)query.uniqueResult();
+        long count = Long.parseLong(result.toString());
+
+
+        return count > 0 ? true : false;
     }
 
     public List<NclineD> getNclinesD(Session session, long ncsn, String businessUnit) {
@@ -5858,7 +5911,11 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append("LEFT JOIN NC_TYPE_HIST nct ON \n");
         sql.append("	nct.TYPE_CODE = non.NC_TYPE AND nct.TYPE_REV = non.NC_TYPE_REV \n");
         sql.append("WHERE \n");
-        sql.append("	nsm.SN IN :serialList \n");
+        if (!isNull(serialList) && serialList.size() > 0) {
+            sql.append("	nsm.SN IN :serialList \n");
+        } else {
+            sql.append("    1 = 0 \n");
+        }
         sql.append("	AND nct.ENABLE_NC_HOLD = 'T' \n");
         sql.append("	AND (nct.ACTIVATE_NCA = 'F' OR non.NC_STATUS <> 'WCA') \n");
 
@@ -5867,8 +5924,16 @@ public class NonconformanceDAO extends BaseDAO {
             sql.append("	AND non.STEP_ORDER = :stepOrder \n");
             sql.append("	AND non.STEP_ORDER_SUB = :stepOrderSub \n");
         }
-        sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");
-        sql.append("	AND nsm.BUSINESS_UNIT IN :businessUnitList \n");
+        if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
+            sql.append("	AND non.NC_STATUS IN :ncStatusList \n");
+        } else {
+            sql.append("    AND 1 = 0 \n");
+        }
+        if (!isNull(businessUnitList) && businessUnitList.size() > 0) {
+            sql.append("	AND nsm.BUSINESS_UNIT IN :businessUnitList \n");
+        } else {
+            sql.append("    AND 1 = 0 \n");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -5877,9 +5942,15 @@ public class NonconformanceDAO extends BaseDAO {
             query.setParameter("stepOrder", stepOrder);
             query.setParameter("stepOrderSub", stepOrderSub);
         }
-        query.setParameterList("serialList", serialList);
-        query.setParameterList("ncStatusList", ncStatusList);
-        query.setParameterList("businessUnitList", businessUnitList);
+        if (!isNull(serialList) && serialList.size() > 0) {
+            query.setParameterList("serialList", serialList);
+        }
+        if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
+            query.setParameterList("ncStatusList", ncStatusList);
+        }
+        if (!isNull(businessUnitList) && businessUnitList.size() > 0) {
+            query.setParameterList("businessUnitList", businessUnitList);
+        }
 
         List<Object[]> queryResult = query.list();
         List<NcWorkflowHoldSerialsDTO> ncWorkflowHoldSerialsList = queryResult.stream()

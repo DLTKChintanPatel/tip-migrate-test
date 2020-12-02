@@ -1,4 +1,4 @@
-// LINT_TAG C416712FFE4A6534E77797758AC6AC625E443755A0175A207DB1DC0C4A26ED92
+// LINT_TAG 2B9846289DDBD69799C0195148B27046A0F5AB8643E1F05F6AED6493492EC3E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1191,7 +1191,7 @@ public class InterfaceToTipQaDataService {
 
             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                    refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
+                    refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId);
 
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
 
@@ -1215,7 +1215,7 @@ public class InterfaceToTipQaDataService {
             if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
                 snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                         stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                        "N/A", hostItemId, stgBomlower.getLlPartRev());
+                        "N/A", hostItemId);
                 snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
                 snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
                 String nullRefDegKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null, true);
@@ -9251,7 +9251,7 @@ stgSpecificCriteria.getSiteCode() : null,
         Boolean success;
         SnBomLower templateLower = itemDAO.getSnBomLower(templateBomUpper.getUlsn(), templateBomUpper.getUlRev(),
                 snBomLower.getLlPartNumber(), snBomLower.getLlOrder(), templateBomUpper.getBusinessUnit(),
-                snBomLower.getLlRefDesignator(), snBomLower.getHostItemid(), snBomLower.getLlPnRev(), templateBomUpper.getWorkOrder());
+                snBomLower.getLlRefDesignator(), snBomLower.getHostItemid(), null, templateBomUpper.getWorkOrder());
 
         SnBomLowerExt templateLowerExt = !isNull(templateLower.getSnBomLowerExt()) ?
                 templateLower.getSnBomLowerExt() : itemDAO.getSnBomLowerExt(templateLower.getSnBomLowerPk());
