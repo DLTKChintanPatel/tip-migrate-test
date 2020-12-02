@@ -1,4 +1,4 @@
-// LINT_TAG 4AAA0BB6EA25716DD3D9D06678A4CF05E9BFC97883116A26363137675A688A65
+// LINT_TAG D93730FF85812440D46D738453092758B80EC2778AFA4C7BF95BD83C12F42B3B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8097,9 +8097,9 @@ class ShopFloorExecutionController extends ComponentController {
             comboFilter.push(opFilter);
         }
 
-        if (self.showOpenQuantityOnly &&  this.currentLowerRecord) {
+        if (self.showOpenQuantityOnly) {
             opFilter = [
-                [ "totalIssuedQuantity", "<", this.currentLowerRecord.totalRequiredQuantity ]
+                [ "issuedQuantity", "=", null ]
             ];
             comboFilter.push(opFilter);
         }
