@@ -1,5 +1,5 @@
 
-// LINT_TAG FA042457AF95EAEB990C2A9F5C88F93247A44741BC1CB14FF9A80F252B37863C
+// LINT_TAG 1B1CD1A3FBA2DCB254D59F7B322F4F8CAE215E101223847B7D7C27E7E23E9513
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -388,10 +388,21 @@ class DataService {
     updateSessionTimout() {
         clearTimeout(this.sessionTimeout);
         if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
+            let inactiveUserTime = this.getInactiveUserTime();
             this.sessionTimeout = setTimeout(function() {
                 $('#timeoutWarning').modal('show');
-            }, 1000 * 60 * (this.getUser().getUserData().setupObj.inactiveUserTime - .5));
+            }, 1000 * 60 * (inactiveUserTime - .5));
         }
+    }
+
+    // If inactive user time is set to 0 in DB then get the default inactive user time (120 minutes)
+    getInactiveUserTime() {
+        let inactiveUserTime = 120;
+        let dbInactiveUserTime = this.getUser().getUserData().setupObj.inactiveUserTime;
+        if (dbInactiveUserTime && dbInactiveUserTime > 0) {
+            inactiveUserTime = dbInactiveUserTime;
+        }
+        return inactiveUserTime;
     }
 
     doGet(api, queryData, hideLoadPanel) {
@@ -9344,6 +9355,10 @@ class DataService {
 
     voidApq(params) {
         return this.doPut('apq/voidApqDocument', params);
+    }
+
+    deleteApq(params) {
+        return this.doPut('apq/delete', params);
     }
 
     updateGtEscalationVoidDocument(params) {

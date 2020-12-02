@@ -1,4 +1,4 @@
-// LINT_TAG A04459D2EE03D980E152AF184050CFA4B00A3BF39D337998C08E2FFF4B827B43
+// LINT_TAG C2C23121E05143A23769582F22A5AFE05DD860992BFEDB41A93775C4C9398B36
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -277,7 +277,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
         let errorMsg = "";
         let failedRowData = null;
         this.apqTaskPlanGridData.forEach(row => {
-            if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' && !this.isNullOrEmpty(row.assignTo) && this.isNullOrEmpty(row.dateActionDue)) {
+            if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' &&
+                !this.isNullOrEmpty(row.assignTo) &&
+                this.isNullOrEmpty(row.dateActionDue) &&
+                this.isNullOrEmpty(row.daysRequired)) {
                 errorMsg += ", " + row.taskCode;
                 if (!failedRowData) {
                     failedRowData = row;

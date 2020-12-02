@@ -1,4 +1,4 @@
-// LINT_TAG 4AAA0BB6EA25716DD3D9D06678A4CF05E9BFC97883116A26363137675A688A65
+// LINT_TAG 1F7348A0CB4C050B1EB94422D97FD80FCFCA79DB4B9C66A2B1886E40F3020DD5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8041,15 +8041,21 @@ class ShopFloorExecutionController extends ComponentController {
         let operationStatus = this.objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.operationStatus : groupManagementInfo.operationStatus;
         if (operationStatus === 'W' || operationStatus === 'A') {
             if (typeof this.shopFloorExecutionService.startWorkOrderOperation == "function") {
-                this.shopFloorExecutionService.startWorkOrderOperation(this.getWorkOrderStep(groupManagementInfo)).then(data => {
-                    if (this.objectIsEmpty(groupManagementInfo)) {
-                        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
-                        deferred.resolve();
-                    } else {
-                        groupManagementInfo.operationStatus = "S";
-                        deferred.resolve();
-                    }
-                });
+                if (!this.domain.startedWorkOrderOperation) {
+                    this.domain.startedWorkOrderOperation = true;
+                    this.shopFloorExecutionService.startWorkOrderOperation(this.getWorkOrderStep(groupManagementInfo)).then(data => {
+                        this.domain.startedWorkOrderOperation = false;
+                        if (this.objectIsEmpty(groupManagementInfo)) {
+                            this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
+                            deferred.resolve();
+                        } else {
+                            groupManagementInfo.operationStatus = "S";
+                            deferred.resolve();
+                        }
+                    });
+                } else {
+                    deferred.resolve();
+                }
             } else {
                 deferred.resolve();
             }
@@ -8093,9 +8099,9 @@ class ShopFloorExecutionController extends ComponentController {
             comboFilter.push(opFilter);
         }
 
-        if (self.showOpenQuantityOnly &&  this.currentLowerRecord) {
+        if (self.showOpenQuantityOnly) {
             opFilter = [
-                [ "totalIssuedQuantity", "<", this.currentLowerRecord.totalRequiredQuantity ]
+                [ "issuedQuantity", "=", null ]
             ];
             comboFilter.push(opFilter);
         }
