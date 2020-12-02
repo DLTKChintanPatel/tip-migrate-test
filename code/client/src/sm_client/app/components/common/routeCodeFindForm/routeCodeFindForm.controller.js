@@ -445,7 +445,7 @@ export function openRouteCodeFindForm(pageScope, multipleSelect, currentBusiness
     if (parentPlanNumber == null) {
         parentPlanNumber = -1;
     } else {
-        currentScope.planNumber = parentPlanNumber;
+        currentScope.findForm.planNumber = parentPlanNumber;
     }
 
     currentScope.parentPlanNumber = parentPlanNumber;
