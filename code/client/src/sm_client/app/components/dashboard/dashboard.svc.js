@@ -1,4 +1,4 @@
-// LINT_TAG AEC5489779079F9BC49D971D23FE5B36C48338495A28D418F68D7EE9B2E09EB
+// LINT_TAG 480EC7F445856576720DFCFAF74A5C6870E96D984CE57970C7B7F1F9D48B326D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -832,7 +832,7 @@ class DashboardService {
                                             "criteriaValue":  [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    425,
+                                            "columnValue":    508,
                                             "operationValue": "5"
                                         }
                                     ]
