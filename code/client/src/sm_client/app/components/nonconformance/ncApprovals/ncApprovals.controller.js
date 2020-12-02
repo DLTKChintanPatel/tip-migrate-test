@@ -603,7 +603,7 @@ class NcApprovalsController extends NonconformanceController {
             "asmntOrder":                 this.nextOrder,
             "markNoNaAppr":               this.ncApprovalsGridData && this.ncApprovalsGridData.length > 0 ? "F" : "T",
             "isCreateApprovalGroup":      true,
-            "ncWhoResp":                  this.ncRecord.ncWhoResp
+            "ncWhoResp":                  this.userData.loginId
         };
         this.createApproval( params ).then( data => {
             let message = data.message;
