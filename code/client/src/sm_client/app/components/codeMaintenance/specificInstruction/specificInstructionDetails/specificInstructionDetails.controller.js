@@ -1273,12 +1273,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         <input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="element.isRequired" />
 		                <label>{{vm.vari[0].REQUIRED}}</label>
                     </div>
-                    <div class = "col-mid-3">
-                        <button class="btn" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                    </div>
                     <div class='col-xs-12' >
                         <tipgrid
                             gridcontainer="vm.customDataCalcGridContainer"
@@ -1344,7 +1338,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': 'true'
+            'editing.allowUpdating': 'false'
         };
 
         gridConfig['filterRow'] = {
