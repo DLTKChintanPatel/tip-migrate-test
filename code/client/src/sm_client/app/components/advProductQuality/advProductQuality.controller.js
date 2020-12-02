@@ -1,4 +1,4 @@
-// LINT_TAG 1EC2C7E0D79EEA8E087BEDE5B0315B459C7508C7DB37E84FC7544433680EAEDA
+// LINT_TAG 6C93AC16F92227620A511ADE4390E01A00EECD370EE664D0AB2BAE86C376D657
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -254,7 +254,40 @@ class AdvProductQualityController extends ComponentController {
     }
 
     deleteApqRecord() {
-        //ToDO
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+            if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.doDeleteRecord();
+            }
+        });
+    }
+
+    doDeleteRecord () {
+        let params = {
+            "apqsn":        this.domain.selectedApqListRow.apqsn,
+            "businessUnit": this.domain.selectedApqListRow.businessUnit ? this.domain.selectedApqListRow.businessUnit : this.userData.businessUnit,
+        };
+        this.dataService.deleteApq(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // deal with real result list here
+                let index = this.domain.originalApqGridData.indexOf(this.domain.selectedApqListRow);
+                if (index >= 0) {
+                    this.domain.originalApqGridData.splice(index, 1);
+                }
+                let visibleIndex = this.domain.currentGridResults.indexOf(this.domain.selectedApqListRow);
+                if (visibleIndex >= 0) {
+                    this.domain.currentGridResults.splice(visibleIndex, 1);
+                }
+                if (this.domain.currentGridResults.length) {
+                    this.domain.currentApqRecordIndex--;
+                    this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]);
+                } else {
+                    this.domain.currentApqRecordIndex = 0;
+                    this.$state.go("app.advproductquality.apqlist");
+                }
+            }
+        });
     }
 
     saveChanges() {

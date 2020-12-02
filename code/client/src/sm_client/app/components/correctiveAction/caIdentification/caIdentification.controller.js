@@ -1,4 +1,4 @@
-// LINT_TAG 87524F7BBB9742290154197E3C3E95C814FEF776893B567A2D280945B5BA271C
+// LINT_TAG 50E9EEDCF641473EF74B3D1266897D5411CD8EA3C38DEE4E9993EB3F259F82E3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4549,7 +4549,8 @@ class CaIdentificationController extends CorrectiveActionController {
                                     } else {
                                         if (data.itemMaster) {
                                             dataGrid.cellValue(idx, "partDescription", data.itemMaster.partDesc);
-                                        } else {
+                                        } else if (self.caType.pnValidate == 'V') {
+                                            self.messageDialogBoxService.show(self.getVariMessage("INVALID_PART_NUM"), self.enums.MESSAGE_DIALOG_BOX.OK);
                                             dataGrid.cellValue(idx, "caAssociatedParts.partNumber", "");
                                             dataGrid.cellValue(idx, "partDescription", "");
                                         }

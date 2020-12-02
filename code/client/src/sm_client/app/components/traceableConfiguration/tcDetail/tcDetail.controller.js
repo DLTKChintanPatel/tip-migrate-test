@@ -1,4 +1,4 @@
-// LINT_TAG 905B8F0B8FF6362BA44826C71BF1E5477262398ED03AD86EDA9B6BE3C8D96547
+// LINT_TAG 4A8DA338E13A2A04B8E1E70D2F6374B025E1BBDD40412A76CD9281D827F27E31
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -252,6 +252,10 @@ class TcDetailController extends TraceableConfigurationController {
                 this.getTcLowerLevelList();
             }
         });
+    }
+
+    allowComplete () {
+        return !(this.hasEditData() || this.haveChangesBeenMade || this.configurationComplete || this.domain.snPwadmin.allowConfigComplete != 'T' || (this.domain.externalDomain == null && this.domain.accessType != 'E') || this.isScreenViewOnly);
     }
 
     initAuditAttachmentBars () {
@@ -847,11 +851,12 @@ class TcDetailController extends TraceableConfigurationController {
             this.$state.go( 'error', { "data": this.warningMessage } );
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
             this.isScreenViewOnly = false;
-            this.userCanEditLower = true;
+            this.userCanEditLower = !this.configurationComplete;
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "V" ) {
             this.isScreenViewOnly = true;
             this.userCanEditLower = false;
         }
+        this.gridCanEdit = this.userCanEditLower;
     }
 
     getLowerAuditGridConfig ( lang, activateMassDataEntry ) {
@@ -870,15 +875,19 @@ class TcDetailController extends TraceableConfigurationController {
 
     getLowerLevelGridConfig ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.tcDetailService.getLowerLevelGridColumns( lang, this.gridCanEdit, this.domain );
+        gridConfig.columns = this.tcDetailService.getLowerLevelGridColumns( lang, true /* this.gridCanEdit */, this.domain );
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.selection = {
             "mode": 'single'
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            'allowUpdating': this.gridCanEdit
+            "mode": 'cell',
+            // 'allowUpdating': this.gridCanEdit
+        };
+        gridConfig.bindingOptions = {
+            'dataSource':            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit'
         };
         var self = this;
         let superOnContentReady = gridConfig.onContentReady;
@@ -3247,6 +3256,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
         this.uidUpperEnabled = this.domain.tcSelectedRow.ulSerialNumber ? true : false;
         this.userCanEditLower = !this.configurationComplete;
+        this.gridCanEdit = this.userCanEditLower;
         this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
         this.getTcLowerLevelList().then(() => {
             this.$timeout(() => {

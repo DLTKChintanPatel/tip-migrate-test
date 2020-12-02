@@ -1,4 +1,4 @@
-// LINT_TAG 7CC505D48576A64DDB3A4A124E72E3446FEF86952D98102EAFB26B9AEB01472B
+// LINT_TAG 146D5C9B71D8285EF5561B12ED9BCF91FDEDBC4CE0D3D7885B097C8DF3310B13
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4387,71 +4387,71 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    openWorkflowModal() {
-        this.focusId = "";
-        //set temp values for NC data for binding
-        this.currentWorkflow.operationCode = this.ncRecord.operationCode;
-        this.currentWorkflow.stepOrder = this.ncRecord.stepOrder;
-        this.currentWorkflow.stepOrderSub = this.ncRecord.stepOrderSub;
-        this.currentWorkflow.holdOperationCode = this.ncRecord.holdOperationCode;
-        this.currentWorkflow.holdStepOrder = this.ncRecord.holdStepOrder;
-        this.currentWorkflow.holdStepOrderSub = this.ncRecord.holdStepOrderSub;
-        this.currentWorkflow.reworkOperationCode = this.ncRecord.reworkOperationCode;
-        this.currentWorkflow.reworkStepOrder = this.ncRecord.reworkStepOrder;
-        this.currentWorkflow.reworkStepOrderSub = this.ncRecord.reworkStepOrderSub;
-        angular.element('#workflowModal').modal('show');
-    }
+    // openWorkflowModal() {
+    //     this.focusId = "";
+    //     //set temp values for NC data for binding
+    //     this.currentWorkflow.operationCode = this.ncRecord.operationCode;
+    //     this.currentWorkflow.stepOrder = this.ncRecord.stepOrder;
+    //     this.currentWorkflow.stepOrderSub = this.ncRecord.stepOrderSub;
+    //     this.currentWorkflow.holdOperationCode = this.ncRecord.holdOperationCode;
+    //     this.currentWorkflow.holdStepOrder = this.ncRecord.holdStepOrder;
+    //     this.currentWorkflow.holdStepOrderSub = this.ncRecord.holdStepOrderSub;
+    //     this.currentWorkflow.reworkOperationCode = this.ncRecord.reworkOperationCode;
+    //     this.currentWorkflow.reworkStepOrder = this.ncRecord.reworkStepOrder;
+    //     this.currentWorkflow.reworkStepOrderSub = this.ncRecord.reworkStepOrderSub;
+    //     angular.element('#workflowModal').modal('show');
+    // }
 
-    cancelWorkflow() {
-        angular.element('#workflowModal').modal('hide');
-    }
+    // cancelWorkflow() {
+    //     angular.element('#workflowModal').modal('hide');
+    // }
 
-    workflowWarningClickOk() {
-        angular.element('#workflowModal').modal('show');
-    }
+    // workflowWarningClickOk() {
+    //     angular.element('#workflowModal').modal('show');
+    // }
 
-    saveWorkflow() {
-        let params = {
-            "businessUnit":        this.ncRecord.businessUnit,
-            "workOrder":           this.ncRecord.workOrder,
-            "holdOperationCode":   this.currentWorkflow.holdOperationCode,
-            "holdStepOrder":       this.currentWorkflow.holdStepOrder,
-            "holdStepOrderSub":    this.currentWorkflow.holdStepOrderSub,
-            "reworkOperationCode": this.currentWorkflow.reworkOperationCode,
-            "reworkStepOrder":     this.currentWorkflow.reworkStepOrder,
-            "reworkStepOrderSub":  this.currentWorkflow.reworkStepOrderSub,
-        };
+    // saveWorkflow() {
+    //     let params = {
+    //         "businessUnit":        this.ncRecord.businessUnit,
+    //         "workOrder":           this.ncRecord.workOrder,
+    //         "holdOperationCode":   this.currentWorkflow.holdOperationCode,
+    //         "holdStepOrder":       this.currentWorkflow.holdStepOrder,
+    //         "holdStepOrderSub":    this.currentWorkflow.holdStepOrderSub,
+    //         "reworkOperationCode": this.currentWorkflow.reworkOperationCode,
+    //         "reworkStepOrder":     this.currentWorkflow.reworkStepOrder,
+    //         "reworkStepOrderSub":  this.currentWorkflow.reworkStepOrderSub,
+    //     };
 
-        this.dataService.validateNcWorkFlow(params).then(data => {
-            if (data.data.message) {
-                this.focusId = data.data.message;
-                let field = (this.focusId == "reworkOperationCode") ? "REWORK" : "HOLD";
-                this.warningMessage = this.vari[0].OP_DOES_NOT_EXIST_ROUTING;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][field]);
-                angular.element('#workflowModal').modal('hide');
-                angular.element('#workflowWarningMess').modal('show');
-            } else {
-                angular.element('#workflowModal').modal('hide');
-                if (this.ncRecord.operationCode != this.currentWorkflow.operationCode ||
-                    this.ncRecord.stepOrder != this.currentWorkflow.stepOrder ||
-                    this.ncRecord.holdOperationCode != this.currentWorkflow.holdOperationCode ||
-                    this.ncRecord.reworkOperationCode != this.currentWorkflow.reworkOperationCode ||
-                    this.ncRecord.reworkStepOrder != this.currentWorkflow.reworkStepOrder ||
-                    this.ncRecord.reworkStepOrderSub != this.currentWorkflow.reworkStepOrderSub) {
-                    this.ncRecord.operationCode = this.currentWorkflow.operationCode;
-                    this.ncRecord.stepOrder = this.currentWorkflow.stepOrder;
-                    this.ncRecord.holdOperationCode = this.currentWorkflow.holdOperationCode;
-                    this.ncRecord.holdStepOrder = this.currentWorkflow.holdStepOrder;
-                    this.ncRecord.holdStepOrderSub = this.currentWorkflow.holdStepOrderSub;
-                    this.ncRecord.reworkOperationCode = this.currentWorkflow.reworkOperationCode;
-                    this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
-                    this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
-                    this.domain.isNcUpdating = true;
-                    this.saveNcDataToDb();
-                }
-            }
-        });
-    }
+    //     this.dataService.validateNcWorkFlow(params).then(data => {
+    //         if (data.data.message) {
+    //             this.focusId = data.data.message;
+    //             let field = (this.focusId == "reworkOperationCode") ? "REWORK" : "HOLD";
+    //             this.warningMessage = this.vari[0].OP_DOES_NOT_EXIST_ROUTING;
+    //             this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][field]);
+    //             angular.element('#workflowModal').modal('hide');
+    //             angular.element('#workflowWarningMess').modal('show');
+    //         } else {
+    //             angular.element('#workflowModal').modal('hide');
+    //             if (this.ncRecord.operationCode != this.currentWorkflow.operationCode ||
+    //                 this.ncRecord.stepOrder != this.currentWorkflow.stepOrder ||
+    //                 this.ncRecord.holdOperationCode != this.currentWorkflow.holdOperationCode ||
+    //                 this.ncRecord.reworkOperationCode != this.currentWorkflow.reworkOperationCode ||
+    //                 this.ncRecord.reworkStepOrder != this.currentWorkflow.reworkStepOrder ||
+    //                 this.ncRecord.reworkStepOrderSub != this.currentWorkflow.reworkStepOrderSub) {
+    //                 this.ncRecord.operationCode = this.currentWorkflow.operationCode;
+    //                 this.ncRecord.stepOrder = this.currentWorkflow.stepOrder;
+    //                 this.ncRecord.holdOperationCode = this.currentWorkflow.holdOperationCode;
+    //                 this.ncRecord.holdStepOrder = this.currentWorkflow.holdStepOrder;
+    //                 this.ncRecord.holdStepOrderSub = this.currentWorkflow.holdStepOrderSub;
+    //                 this.ncRecord.reworkOperationCode = this.currentWorkflow.reworkOperationCode;
+    //                 this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
+    //                 this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
+    //                 this.domain.isNcUpdating = true;
+    //                 this.saveNcDataToDb();
+    //             }
+    //         }
+    //     });
+    // }
 
     openPhysicalAccountability() {
         this.currentPhysUpdate = false;
