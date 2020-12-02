@@ -1,4 +1,4 @@
-// LINT_TAG 18504F64B19C55C39CD1DB6DEBF4E50F01703DF5F38CC775DE87E0B960476887
+// LINT_TAG E53143048A59A54D75EAF07B9CBB121F13840A0D6FF61AB50BB7A8B46DDAD332
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -972,9 +972,6 @@ public class PurchasingDetailDAO extends BaseDAO {
             if (("F".equals(ignorePartRev)) && !StringHelper.isNullorEmpty(request.getPartRev())) {
                 sql.append(" AND ((RIC.PART_REVISION = :partRevision) ");
                 sql.append(" OR (RIC.PART_REVISION = 'N/A') ");
-                sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
-            } else {
-                sql.append(" AND ((RIC.PART_REVISION = 'N/A') ");
                 sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
             }
             

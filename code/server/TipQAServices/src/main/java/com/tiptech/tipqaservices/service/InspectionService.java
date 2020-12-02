@@ -1,4 +1,4 @@
-// LINT_TAG 229603BA042EE0725EF5A623DD809156CA814E9B19BF39D7F9452D6E6E430D9E
+// LINT_TAG 4A68271E1EF81716989B8AB0051E0C2C99609E6D6CF5726F87E13E60B0F57948
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5540,7 +5540,7 @@ public class InspectionService {
             } else {
                 critRequest.setPartNumber(ipSetup.getDfltKeyValue());
             }
-            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision()) && "F".equals(ipSetup.getIgnorePartRev())) {
                 critRequest.setPartRevision(qifPartInfo.getPartRevision());
             }
             if ( !isNullorEmpty(traceabilityData.getCustomerNumber())) {
@@ -5586,7 +5586,7 @@ public class InspectionService {
             } else {
                 ipCriteria.setPartNumber(ipSetup.getDfltKeyValue());
             }
-            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision()) && "F".equals(ipSetup.getIgnorePartRev())) {
                 ipCriteria.setPartRevision(qifPartInfo.getPartRevision());
             }
         

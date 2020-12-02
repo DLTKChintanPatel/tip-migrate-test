@@ -1,4 +1,4 @@
-// LINT_TAG 959FBCC98EC38FFE0AF13C4B43486CABD93BDC626304A7F9D405D183C715D0D4
+// LINT_TAG 3D127B4174C634ABE9A38C81CE080C3B5237BE353109C6A000CE30026A541CC4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2174,7 +2174,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if ( !isNullorEmpty(qifPartInfo.getPartNumber())) {
                 partNumber = qifPartInfo.getPartNumber();
             }
-            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision()) && "F".equals(riSetup.getIgnorePartRev())) {
                 partRevision = qifPartInfo.getPartRevision();
             } else {
                 if ( !isNullorEmpty(riSetup.getSubstPartRev())) {
@@ -2224,7 +2224,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if ( !isNullorEmpty(qifPartInfo.getPartNumber())) {
                 riCriteria.setPartNumber(qifPartInfo.getPartNumber());
             }
-            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision())  && "F".equals(riSetup.getIgnorePartRev())) {
                 riCriteria.setPartRevision(qifPartInfo.getPartRevision());
             }
         
