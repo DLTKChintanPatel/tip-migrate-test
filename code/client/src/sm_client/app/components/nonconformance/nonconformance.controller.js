@@ -1,4 +1,4 @@
-// LINT_TAG 57C80351EF82FC100E6CFB3E9AFE105ED1701234F246F44C429AF2870BD59065
+// LINT_TAG 3F82211237507BBCDF471C5D25901F38A952AE61357742A55F555A9B46377AF0
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -3761,9 +3761,8 @@ class NonconformanceController extends ComponentController {
             if (data.data.message) {
                 this.focusId = data.data.message;
                 let field = (this.focusId == "reworkOperationCode") ? "REWORK" : "HOLD";
-                this.warningMessage = this.vari[0].OP_DOES_NOT_EXIST_ROUTING;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][field]);
-                angular.element('#workflowModal').modal('hide');
+                this.warningMessage = this.getVariMessage("OP_DOES_NOT_EXIST_ROUTING");
+                this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage(field));
                 angular.element('#workflowWarningMess').modal('show');
             } else {
                 angular.element('#workflowModal').modal('hide');
