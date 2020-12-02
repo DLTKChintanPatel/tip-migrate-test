@@ -1,5 +1,5 @@
 
-// LINT_TAG 2B0F76C4627C62822991BFAC9862DBEA6299F609C71E1C89849EE42872B1B9C4
+// LINT_TAG 1B1CD1A3FBA2DCB254D59F7B322F4F8CAE215E101223847B7D7C27E7E23E9513
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -388,10 +388,21 @@ class DataService {
     updateSessionTimout() {
         clearTimeout(this.sessionTimeout);
         if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
+            let inactiveUserTime = this.getInactiveUserTime();
             this.sessionTimeout = setTimeout(function() {
                 $('#timeoutWarning').modal('show');
-            }, 1000 * 60 * (this.getUser().getUserData().setupObj.inactiveUserTime - .5));
+            }, 1000 * 60 * (inactiveUserTime - .5));
         }
+    }
+
+    // If inactive user time is set to 0 in DB then get the default inactive user time (120 minutes)
+    getInactiveUserTime() {
+        let inactiveUserTime = 120;
+        let dbInactiveUserTime = this.getUser().getUserData().setupObj.inactiveUserTime;
+        if (dbInactiveUserTime && dbInactiveUserTime > 0) {
+            inactiveUserTime = dbInactiveUserTime;
+        }
+        return inactiveUserTime;
     }
 
     doGet(api, queryData, hideLoadPanel) {

@@ -1,4 +1,4 @@
-// LINT_TAG 1376BDD5859C0CBD6F5C53FDE2E1C63573966379BDCE8111CEA784F223AFB961
+// LINT_TAG E3B49773AF5EF14FD75A6B141685CCA946B1A3FF3ED946BE3198FD6DA272D97F
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2067,8 +2067,6 @@ class tcDetailService {
             ( e.newData.faiNumber || e.newData.faiNumber === "" && e.oldData.faiNumber !== "" ) ||
             ( e.newData.ecpNumber || e.newData.ecpNumber === "" && e.oldData.ecpNumber !== "" ) ||
             ( e.newData.softwareCscName || e.newData.softwareCscName === "" && e.oldData.softwareCscName !== "" ) ||
-            ( e.newData.cureStepOrder || e.newData.cureStepOrder == null && e.oldData.cureStepOrder != null ) ||
-            ( e.newData.cureSubStepOrder || e.newData.cureSubStepOrder == null && e.oldData.cureSubStepOrder != null ) ||
             ( e.newData.shelfLifeExpiration || e.newData.shelfLifeExpiration == null && e.oldData.shelfLifeExpiration != null ) ||
             ( e.newData.shelfLifeWipExpiration || e.newData.shelfLifeWipExpiration == null && e.oldData.shelfLifeWipExpiration != null ) ) {
             // ||
@@ -2242,7 +2240,7 @@ class tcDetailService {
                             let inValidSnPnCombination = JSON.parse( data.notValidSnPnCombination );
                             if ( errors || inValidSnPnCombination ) {
                                 e.component.cancelEditData();
-                                this.domain.isRowUpdated = false;
+                                thisScope.domain.isRowUpdated = false;
                                 d.reject();
                             } else {
                                 d.resolve();

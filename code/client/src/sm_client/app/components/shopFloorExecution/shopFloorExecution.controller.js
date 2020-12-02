@@ -1,4 +1,4 @@
-// LINT_TAG D93730FF85812440D46D738453092758B80EC2778AFA4C7BF95BD83C12F42B3B
+// LINT_TAG 1F7348A0CB4C050B1EB94422D97FD80FCFCA79DB4B9C66A2B1886E40F3020DD5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8053,6 +8053,8 @@ class ShopFloorExecutionController extends ComponentController {
                             deferred.resolve();
                         }
                     });
+                } else {
+                    deferred.resolve();
                 }
             } else {
                 deferred.resolve();

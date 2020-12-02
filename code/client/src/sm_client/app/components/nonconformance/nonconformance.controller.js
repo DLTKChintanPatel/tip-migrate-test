@@ -1,4 +1,4 @@
-// LINT_TAG 57C80351EF82FC100E6CFB3E9AFE105ED1701234F246F44C429AF2870BD59065
+// LINT_TAG B60A06F7456BFC47FB56E393480C8D454862A8619653C78298BA833C5F434115
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -3761,9 +3761,8 @@ class NonconformanceController extends ComponentController {
             if (data.data.message) {
                 this.focusId = data.data.message;
                 let field = (this.focusId == "reworkOperationCode") ? "REWORK" : "HOLD";
-                this.warningMessage = this.vari[0].OP_DOES_NOT_EXIST_ROUTING;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][field]);
-                angular.element('#workflowModal').modal('hide');
+                this.warningMessage = this.getVariMessage("OP_DOES_NOT_EXIST_ROUTING");
+                this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage(field));
                 angular.element('#workflowWarningMess').modal('show');
             } else {
                 angular.element('#workflowModal').modal('hide');
@@ -3792,7 +3791,7 @@ class NonconformanceController extends ComponentController {
         this.workFlowStepFind = "hold";
         this.domain.findFormLoaded.stepOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+            openStepOrderFindForm(this, this.ncRecord.workOrder);
         }, 0);
     }
 
