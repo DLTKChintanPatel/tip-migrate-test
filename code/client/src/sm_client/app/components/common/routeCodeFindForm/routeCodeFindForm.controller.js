@@ -447,6 +447,7 @@ export function openRouteCodeFindForm(pageScope, multipleSelect, currentBusiness
     }
 
     currentScope.parentPlanNumber = parentPlanNumber;
+    currentScope.planNumber = parentPlanNumber;
     parentScope = pageScope;
 }
 
