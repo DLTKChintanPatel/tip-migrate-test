@@ -1,4 +1,4 @@
-// LINT_TAG 55B93A1712C0CE2B8995701F6AA27FF4F7CF837F727666F97113BCBB32E1B036
+// LINT_TAG FC00F298BB7AD1891E9EC4803A54703E49A65A6011B6B63DB23E2AE98E89D363
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -342,6 +342,17 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             element.updateElement = true;
                             element.isRequired = element.isRequired == 'T' ? true : false;
                             element.id = element.elementId;
+                            //Convert String to JSON object
+                            if (element.attributes && element.elementType != 'timeLapseEvent') {
+                                let lData = JSON.parse(element.attributes);
+                                lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                                lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                                lData.numMaxValue = null;
+                                lData.numMinValue = null;
+                                for (let key in lData) {
+                                    element[key] = lData[key];
+                                }
+                            }
                         });
                         for (var i = 0; i < data.elements.length; i++) {
                             if (data.elements[i].elementType === 'timeLapseEvent') {
@@ -350,6 +361,13 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             if (data.elements[i].elementType == "recordAsset") {
                                 this.processRecordAssetGroupInfo(data.elements[i]);
                                 this.prepareSubElementsForRecordAsset(data.elements[i]);
+                            }
+                            if (data.elements[i].elementType === 'customDataCalculation') {
+                                if (data.elements[i].customGrid) {
+                                    this.customDataCalcGridData[data.elements[i].elementId] = data.elements[i].customGrid;
+                                } else {
+                                    this.customDataCalcGridData[data.elements[i].elementId] = [];
+                                }
                             }
                         }
                         data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
