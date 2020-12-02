@@ -1,4 +1,4 @@
-// LINT_TAG B7C35959BA027B268B2E3CB429D4044822B1266C7CD2F1BD175FA355077D90D2
+// LINT_TAG 53554ECC2FE440F25FBECC2F9C1C45C2F0B4521A1979BF9F66B332F24565C528
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1783,7 +1783,15 @@ public class WorkOrderService {
         List<GWorkOrderOperationSteps> res = new ArrayList<>();
         for (GWorkOrderOperationSteps item : opSteps) {
             if (item.getChangeEventNum() == changeEvent) {
-                res.add(item);
+                GWorkOrderOperationSteps found = res.stream()
+                        .filter(x -> x.getOperationCode().equals(item.getOperationCode()) &&
+                                     x.getStepOrder() == item.getStepOrder() &&
+                                     x.getStepOrderSub() == item.getStepOrderSub()
+                        )
+                        .findFirst().orElse(null);
+                if (isNull(found)) {
+                    res.add(item);
+                }
             }
         }
         return res;
@@ -1830,12 +1838,12 @@ public class WorkOrderService {
                     if (current != null && current.getGroupId() == bStep.getGroupId()) {
                         if ( "A".equals(current.getRStatus()) ) {
                             // replace item
-                            GWorkOrderOperationStepsDTO replaced = new GWorkOrderOperationStepsDTO();
-                            PropertyHelper.copyProperties(bStep, replaced);
-                            replaced.setRStatus("I");
-                            replaced.setInsertEvent(replaced.getChangeEventNum());
-                            replaced.setChangeEventNum(i);
-                            resList.add(replaced);
+                            // GWorkOrderOperationStepsDTO replaced = new GWorkOrderOperationStepsDTO();
+                            // PropertyHelper.copyProperties(bStep, replaced);
+                            // replaced.setRStatus("I");
+                            // replaced.setInsertEvent(replaced.getChangeEventNum());
+                            // replaced.setChangeEventNum(i);
+                            // resList.add(replaced);
                             GWorkOrderOperationStepsDTO dto = new GWorkOrderOperationStepsDTO();
                             PropertyHelper.copyProperties(current, dto);
                             dto.setAdded(true);

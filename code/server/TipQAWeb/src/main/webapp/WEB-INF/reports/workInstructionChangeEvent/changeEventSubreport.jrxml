@@ -24,7 +24,7 @@
 	<field name="RStatus" class="java.lang.String"/>
 	<field name="segmentList" class="java.lang.String"/>
 	<detail>
-		<band height="63" splitType="Immediate">
+		<band height="70" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField isBlankWhenNull="true">
 				<reportElement style="newRec" x="120" y="0" width="120" height="12" uuid="85fb17d0-24aa-4575-9fea-4196826c1c89"/>
@@ -70,7 +70,26 @@
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement style="newRec" positionType="Float" stretchType="RelativeToTallestObject" x="0" y="43" width="555" height="20" isRemoveLineWhenBlank="true" uuid="830ac165-c2c8-4ad2-b075-aefaaf43bce0">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<printWhenExpression><![CDATA[$F{editedSn} == true && "A".equals($F{RStatus})]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="none">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{segmentList}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="66" width="555" height="1" uuid="37fc3803-c857-4300-84a1-77e970c56689"/>
+				<graphicElement>
+					<pen lineWidth="0.75"/>
+				</graphicElement>
+			</line>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="newRec" positionType="Float" stretchType="RelativeToTallestObject" x="0" y="43" width="555" height="20" isRemoveLineWhenBlank="true" forecolor="#FF0400" uuid="74c54382-7a79-4f70-8fcf-656d930bb77a">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<printWhenExpression><![CDATA[$F{editedSn} == false || "I".equals($F{RStatus})]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="none">
 					<font isBold="false"/>
