@@ -3648,7 +3648,7 @@ class IpInspectController extends ComponentController {
     loadCustomElementsforNC () {
         let deferred = this.$q.defer();
         let params = {
-            "moduleFk":     this.myType.ipTypePk,
+            "moduleFk":     this.myType.ipTypeKey,
             "moduleRev":    this.myType.typeRev,
             "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : "",
             "businessUnit": this.myType ? this.myType.businessUnit : "",
@@ -3708,9 +3708,75 @@ class IpInspectController extends ComponentController {
         }
     }
 
+    saveCustomElementsAttachment() {
+        let deferred = this.$q.defer();
+        if (this.customElementsDataforNC && this.customElementsDataforNC.length > 0) {
+            let processPromiseList = [];
+            for (let index = 0; index < this.customElementsDataforNC.length; index++) {
+                this.attachmentGrp = 0;
+                if (this.customElementsDataforNC[index].attachmentGrp > 0) {
+                    let promise = this.copyAttachmentGrpFrmCustomData(this.customElementsDataforNC[index], "IP").then(()=>{
+                        this.customElementsDataforNC[index].attachmentGrp = this.attachmentGrp;
+                    });
+                    processPromiseList.push(promise);
+                }
+            }
+            Promise.all(processPromiseList).then(()=>{
+                deferred.resolve([]);
+            });
+            return deferred.promise;
+        } else {
+            deferred.resolve([]);
+            return deferred.promise;
+        }
+    }
+
+    copyAttachmentGrpFrmCustomData (element, moduleType) {
+        let customDataFromAttachSettings  = {
+            "moduleType":    "G",
+            "businessUnit":  "",
+            "attachmentGrp": 0
+        };
+        let customDataToAttachSettings = {
+            "moduleType":    "NC",
+            "businessUnit":  this.userData.businessUnit,
+            "attachmentGrp": 0
+        };
+
+        customDataFromAttachSettings.businessUnit = element.businessUnit;
+        customDataFromAttachSettings.moduleType = moduleType || "NC";
+        customDataFromAttachSettings.attachmentGrp = element.attachmentGrp || 0;
+
+        let responsePromise = Promise.resolve();
+        if ( customDataFromAttachSettings.attachmentGrp != 0 ) {
+            let copyAttachmentsDTO = {
+                "copyFromAttachmentDTO": {},
+                "copyToAttachmentDTO":   {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = customDataFromAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = customDataFromAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = customDataFromAttachSettings.attachmentGrp;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = customDataToAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = customDataToAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = customDataToAttachSettings.attachmentGrp;
+
+            responsePromise = this.dataService.copyAttachments( copyAttachmentsDTO )
+                .then( result => {
+                    this.attachmentGrp = result.data;
+                } );
+        }
+        return responsePromise;
+    }
+
+
     createNewNCFromIP ( ncNumber, inspectionData, nonconformanceListDto, selectedNcType, acceptedAllWarnings ) {
         this.loadCustomElementsforNC().then(() => {
             this.loadCustomElementsDataforNC().then(() => {
+                this.saveCustomElementsAttachment().then(() => {
                 this.domain.newNcFromIP = [ ncNumber, inspectionData, nonconformanceListDto, selectedNcType ];
                 let ncQtyNc = 0;
                 let ncLotQty = 0;
@@ -3750,7 +3816,8 @@ class IpInspectController extends ComponentController {
                     "ncLotQty":                ncLotQty,
                     "isFromSFE":               true,
                     "isIPReinspect":           (inspectionData.ipRec.reinspect == "T" ? true : false),
-                    "userAcceptedAllWarnings": (acceptedAllWarnings ? true : false)
+                    "userAcceptedAllWarnings": (acceptedAllWarnings ? true : false),
+                    "fromModuleName":           "IP",
                 };
                 if (this.customElementsDataforNC && this.customElementsDataforNC.length > 0) {
                     params.customElementsData = this.customElementsDataforNC;
@@ -3762,6 +3829,7 @@ class IpInspectController extends ComponentController {
                         this.getNcRecordInfoAndNavigate( data.data.ncnumber, inspectionData.ipRec.businessUnit, this.userData.loginId, data.data.ncsn );
                     }
                 } );
+            });
             });
         });
     }

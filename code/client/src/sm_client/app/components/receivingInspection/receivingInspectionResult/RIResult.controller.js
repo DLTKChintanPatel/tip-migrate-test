@@ -1454,7 +1454,7 @@ class RIResultController extends ReceivingInspectionController {
             "selectLinesNotSerialNumbers": true,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
             "transactionList":             this.getSelectedMrbSerials(),
-            "moduleFk":                    this.domain.riSetup.riSetupPk,
+            "moduleFk":                    1,
             "moduleRev":                   this.domain.riSetup.risetupSn,
             "moduleName":                  "RI",
             "moduleSn":                    this.domain.riSetup.risetupSn,
