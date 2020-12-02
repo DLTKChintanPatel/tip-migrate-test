@@ -1,4 +1,4 @@
-// LINT_TAG D2E12E7E5BAC23D63FAB3CF778B1F2240C3F2561521B2299CFEE19F21F163771
+// LINT_TAG 37018F75E14029FD3AEF201196D0710F0DE0113EDDC346934BE4C8DBF3096725
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -774,7 +774,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 element.dataSource[element.bindValue] = "";
             }
         }
-        this.customeElementDataUpdated();
+        this.customeElementDataInstUpdated();
     }
 
     stopStampClickEvent(element) {
@@ -791,7 +791,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             element.dataSource[element.bindValue3] = "";
             this.updateTimeDurationFields(element);
         }
-        this.customeElementDataUpdated();
+        this.customeElementDataInstUpdated();
     }
 
     customeElementDataInstUpdated() {
@@ -1789,7 +1789,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     acceptPolingValueForMachineFunction(element) {
         element.isInPollingMode = false;
         if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
-            this.customeElementDataUpdated();
+            this.customeElementDataInstUpdated();
             if (element.elementType === 'spcDataEntry' || element.elementType === 'number') {
                 this.setEditInfoInSpcDataGrid(element, element.selectedRowIndex);
                 getGridInstance(element.spcDataEntryListContainer).saveEditData();
@@ -1829,16 +1829,16 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 if (data.value || (params.testName && data[params.testName])) {
                     if (element.isInPollingMode || params.machineDataRetrievalMethod == 'S') {
                         if (element.elementType === 'input' || element.elementType === 'number') {
-                            this.customElementData[element.id] = data.value || data[params.testName];
+                            this.customElementInstData[element.id] = data.value || data[params.testName];
                             if (!element.isInPollingMode)  {
-                                this.customeElementDataUpdated();
+                                this.customeElementDataInstUpdated();
                             }
                         } else if (element.elementType === 'spcDataEntry') {
                             element.spcDataEntryList[index].variable = data.value || data[params.testName];
                             if (!element.isInPollingMode)  {
                                 this.setEditInfoInSpcDataGrid(element, index);
                                 getGridInstance(element.spcDataEntryListContainer).saveEditData();
-                                this.customeElementDataUpdated();
+                                this.customeElementDataInstUpdated();
                             }
                         } else {
                             this.machineVariableActual = data.value ? data.value : data[params.testName];
