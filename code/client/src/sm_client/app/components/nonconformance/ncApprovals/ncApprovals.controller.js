@@ -780,7 +780,7 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('ncType', this.ncType.typeCode);
                                 window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                 window.localStorage.setItem('groupId', this.selectedRowData.presp);
-                                window.localStorage.setItem('responsibleForAppr', this.userData.loginId);
+                                window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
                                 window.localStorage.setItem('approvalStatus', 'ACC');
                                 window.localStorage.setItem('ncApprPk', this.selectedRowData.ncApprPk);
                                 window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
@@ -990,7 +990,7 @@ class NcApprovalsController extends NonconformanceController {
                                 window.localStorage.setItem('ncType', this.ncType.typeCode);
                                 window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                 window.localStorage.setItem('groupId', this.selectedRowData.presp);
-                                window.localStorage.setItem('responsibleForAppr', this.userData.loginId);
+                                window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
                                 window.localStorage.setItem('approvalStatus', 'REJ');
                                 window.localStorage.setItem('ncApprPk', this.selectedRowData.ncApprPk);
                                 window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder);
