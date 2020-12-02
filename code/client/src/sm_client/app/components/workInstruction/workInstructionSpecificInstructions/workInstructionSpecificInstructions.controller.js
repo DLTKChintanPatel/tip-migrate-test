@@ -358,7 +358,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     }
                     this.domain.workInstructions.recordEdited = false;
                     this.domain.workInstructions.textEdited = false;
-                    this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+                    //this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
                     if (this.domain.workInstructions) {
                         this.saveOperationStepForChangeEvent();
                     }

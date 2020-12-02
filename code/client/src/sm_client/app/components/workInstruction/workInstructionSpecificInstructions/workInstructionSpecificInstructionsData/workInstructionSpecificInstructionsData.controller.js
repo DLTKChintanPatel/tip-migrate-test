@@ -207,7 +207,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 this.loadElements();
                 let self = this;
                 setTimeout(() => {
-                    if (!this.checkEditOrDeleteSpecificInstruction(self) || this.domain.workInstructions.header.approvalStatus === 'NEW') {
+                    if (!this.checkEditOrDeleteSpecificInstruction(self)) {
                         $('.note-editable').attr('contenteditable', false);
                         $('#summernote').summernote('disable');
                     } else {
