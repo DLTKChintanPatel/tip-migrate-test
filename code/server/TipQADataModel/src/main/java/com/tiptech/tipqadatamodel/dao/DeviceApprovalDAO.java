@@ -1,4 +1,4 @@
-// LINT_TAG 406D48BF9FCD5FDC779AEDCF181F43FE51FDE0C14DE693502B33BF27A404E494
+// LINT_TAG DA31EC1B890B623C89D26E565E48BA1FD966A26143AA2F6FEFC7B68ADAC169DC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -348,7 +348,7 @@ public class DeviceApprovalDAO {
         return query.list();        
     }
     
-    public boolean getNcClsAllocated(long ncsn, String businessUnit, String serialNumber) {
+    public boolean getNcClsAllocated(long ncsn, String businessUnit, String serialNumber, String lotCode, String dateCode, String heatCode, String traceCode) {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query;
         boolean response = false;
@@ -357,11 +357,41 @@ public class DeviceApprovalDAO {
         sql.append("where NCSN = :NSCN and BUSINESS_UNIT = :BUSINESS_UNIT ");
         sql.append("and NC_TRANSACT_SN = (Select NC_TRANSACT_SN ");
         sql.append("  from NC_SERIAL_MASTER where NCSN = nsc.NCSN ");
-        sql.append("  and BUSINESS_UNIT = nsc.BUSINESS_UNIT and SN = :SN) ");
+        sql.append("  and BUSINESS_UNIT = nsc.BUSINESS_UNIT");
+        if (!isNullorEmpty(serialNumber)) {
+            sql.append("  and (SN = :SN) ");
+        }
+        if (!isNullorEmpty(lotCode)) {
+            sql.append("  and (LOT_CODE = :LOT_CODE) ");
+        }
+        if (!isNullorEmpty(dateCode)) {
+            sql.append("  and (DATE_CODE = :DATE_CODE) ");
+        }
+        if (!isNullorEmpty(heatCode)) {
+            sql.append("  and (HEAT_CODE = :HEAT_CODE) ");
+        }
+        if (!isNullorEmpty(traceCode)) {
+            sql.append("  and (TRACE_CODE = :TRACE_CODE) ");
+        }
+        sql.append(" ) ");
         query = session.createSQLQuery(sql.toString());
         query.setParameter("NSCN", ncsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("SN", serialNumber);
+        if (!isNullorEmpty(serialNumber)) {
+            query.setParameter("SN", serialNumber);
+        }
+        if (!isNullorEmpty(lotCode)) {
+            query.setParameter("LOT_CODE", lotCode);
+        }
+        if (!isNullorEmpty(dateCode)) {
+            query.setParameter("DATE_CODE", dateCode);
+        }
+        if (!isNullorEmpty(heatCode)) {
+            query.setParameter("HEAT_CODE", heatCode);
+        }
+        if (!isNullorEmpty(traceCode)) {
+            query.setParameter("TRACE_CODE", traceCode);
+        }
         Object[] o  = (Object[])query.uniqueResult();
         if (o != null) {
 //            BigDecimal rowCount = (BigDecimal)o[1];
@@ -372,14 +402,29 @@ public class DeviceApprovalDAO {
         return response;
     }
 
-    public String getNcDispInfo(long ncsn, String businessUnit, String serialNumber, String partNumber, Date closeDate) {
+    public String getNcDispInfo(long ncsn, String businessUnit, String serialNumber, String partNumber, String lotCode, String dateCode, String heatCode, String traceCode, String inventoryItemNumber, Date closeDate) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
         String response = "";
 
         sb.append("select gdc.DIS_CODE, gdc.DIS_LONG_DESC, gdc.DEVICE_HISTORY_CHECK ");
         sb.append("from nc_serial_master nsm, nc_serial_disp nsd, ncline_d nd, g_disp_codes gdc ");
-        sb.append("where (nsd.ncsn = :NCSN) and (nsd.business_unit = :BUSINESS_UNIT) and  (nsm.sn  = :SN) ");
+        sb.append("where (nsd.ncsn = :NCSN) and (nsd.business_unit = :BUSINESS_UNIT) ");
+        if(!isNullorEmpty(serialNumber)) {
+            sb.append("and (nsm.sn  = :SN) ");
+        }
+        if (!isNullorEmpty(lotCode)) {
+            sb.append(" and (nsm.LOT_CODE = :LOT_CODE) ");
+        }
+        if (!isNullorEmpty(dateCode)) {
+            sb.append(" and (nsm.DATE_CODE = :DATE_CODE) ");
+        }
+        if (!isNullorEmpty(heatCode)) {
+            sb.append(" and (nsm.HEAT_CODE = :HEAT_CODE) ");
+        }
+        if (!isNullorEmpty(traceCode)) {
+            sb.append(" and (nsm.TRACE_CODE = :TRACE_CODE) ");
+        }
         sb.append("and (nsd.ncsn = nsm.ncsn) ");
         sb.append("and (nsd.nc_transact_sn = nsm.nc_transact_sn) ");
         sb.append("and (nsd.business_unit = nsm.business_unit) ");
@@ -393,14 +438,28 @@ public class DeviceApprovalDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("SN", serialNumber);
+        if (!isNullorEmpty(serialNumber)) {
+            query.setParameter("SN", serialNumber);
+        }
+        if (!isNullorEmpty(lotCode)) {
+            query.setParameter("LOT_CODE", lotCode);
+        }
+        if (!isNullorEmpty(dateCode)) {
+            query.setParameter("DATE_CODE", dateCode);
+        }
+        if (!isNullorEmpty(heatCode)) {
+            query.setParameter("HEAT_CODE", heatCode);
+        }
+        if (!isNullorEmpty(traceCode)) {
+            query.setParameter("TRACE_CODE", traceCode);
+        }
         query.setParameter("MRP_DIS_CODE", "A");
         
         boolean isException = false;
             
-        Object[] o  = (Object[])query.uniqueResult();
-        if (o != null) {
-            String deviceHistoryCheck = (String)o[2];
+        List<Object[]> o  = (List<Object[]>)query.list();
+        if (!isNull(o) && o.size() == 1) {
+            String deviceHistoryCheck = (String)o.get(0)[2];
             if (deviceHistoryCheck.equalsIgnoreCase("T")) {
                 sb.setLength(0);
                 sb.append("select ri.date_completed ");
@@ -410,8 +469,25 @@ public class DeviceApprovalDAO {
                 sb.append("and (rs.R_STATUS = ri.R_STATUS) ");
                 sb.append("and (rs.ACTION = :ACTION) ");
                 sb.append("and (ri.INSP_STATUS = :INSP_STATUS) ");
-                sb.append("and (rs.BEGINNING_SN = :BEGINNING_SN) ");
+                if (!isNullorEmpty(serialNumber)) {
+                    sb.append("and (rs.BEGINNING_SN = :BEGINNING_SN) ");
+                }
                 sb.append("and (rs.PART_NUMBER = :PART_NUMBER) ");
+                if (!isNullorEmpty(lotCode)) {
+                    sb.append(" and (rs.LOT_CODE = :LOT_CODE) ");
+                }
+                if (!isNullorEmpty(dateCode)) {
+                    sb.append(" and (rs.DATE_CODE = :DATE_CODE) ");
+                }
+                if (!isNullorEmpty(heatCode)) {
+                    sb.append(" and (rs.HEAT_CODE = :HEAT_CODE) ");
+                }
+                if (!isNullorEmpty(traceCode)) {
+                    sb.append(" and (rs.TRACE_CODE = :TRACE_CODE) ");
+                }
+                if (!isNullorEmpty(inventoryItemNumber)) {
+                    sb.append(" and (rs.INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER) ");
+                }
                 sb.append("and (rs.BUSINESS_UNIT = :BUSINESS_UNIT) ");
                 sb.append("order by ri.DATE_COMPLETED desc ");
                 SQLQuery queryRi = session.createSQLQuery(sb.toString());
@@ -419,17 +495,36 @@ public class DeviceApprovalDAO {
                 queryRi.setParameter("R_STATUS", "A");
                 queryRi.setParameter("ACTION", "A");
                 queryRi.setParameter("INSP_STATUS", "C");
-                queryRi.setParameter("BEGINNING_SN", serialNumber);
+                if(!isNullorEmpty(serialNumber)) {
+                    queryRi.setParameter("BEGINNING_SN", serialNumber);
+                }
                 queryRi.setParameter("PART_NUMBER", partNumber);
+                if (!isNullorEmpty(lotCode)) {
+                    queryRi.setParameter("LOT_CODE", lotCode);
+                }
+                if (!isNullorEmpty(dateCode)) {
+                    queryRi.setParameter("DATE_CODE", dateCode);
+                }
+                if (!isNullorEmpty(heatCode)) {
+                    queryRi.setParameter("HEAT_CODE", heatCode);
+                }
+                if (!isNullorEmpty(traceCode)) {
+                    queryRi.setParameter("TRACE_CODE", traceCode);
+                }
+                if (!isNullorEmpty(inventoryItemNumber)) {
+                    queryRi.setParameter("INVENTORY_ITEM_NUMBER", inventoryItemNumber);
+                }
                 queryRi.setParameter("BUSINESS_UNIT", businessUnit);
-                Object[] ri  = (Object[])queryRi.uniqueResult();
-                if (ri != null && ri.length == 1 && ri[0] != null) {
-                    Date riDateCompleted = ((Date)ri[0]);
+                List<Object> ri  = (List<Object>) queryRi.list();
+                if (ri != null && ri.size() == 1 && ri.get(0) != null) {
+                    Date riDateCompleted = (Date)ri.get(0);
                     isException = ((closeDate.compareTo(riDateCompleted)) > 0); //NC Close Date is after RI Date Completed - Exception
+                } else {
+                    isException = true;
                 }
             }
             if (isException) {
-                response = " Disposition Code: " + (String)o[0] + " Description : " + (String)o[1];
+                response = " Disposition Code: " + (String)o.get(0)[0] + " Description : " + (String)o.get(0)[1];
             }
         }
         return response;
