@@ -2645,6 +2645,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.chRecord.customerEmail = customerSite.emailAddress;
         this.chRecord.customerHostAddressId = customerSite.hostAddressId;
         this.chRecord.customerCountry = customerSite.country;
+        this.chRecord.institution = customerSite.institution;
     }
 }
 
