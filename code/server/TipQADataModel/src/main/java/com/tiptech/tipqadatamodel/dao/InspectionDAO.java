@@ -3541,7 +3541,7 @@ public class InspectionDAO extends BaseDAO {
             sql.append("and fr.mfg_process_ref like :mfgprocref \n");
         }
         if (StringUtils.isNotBlank(req.getWorkOrder())) {
-            sql.append("and fr.work_order like :workorder \n");
+            sql.append("and rec.work_order like :workorder \n");
         }
 
         Session session = sessionFactory.getCurrentSession();

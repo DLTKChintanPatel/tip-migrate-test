@@ -756,7 +756,7 @@ public class NonconformanceReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         List<String> reportableStatusList = Arrays.asList( "CLS", "WCL", "WA", "WD");
-        if(reportableStatusList.contains(ncRecord.getNcStatus()) && nonconformanceDAO.getNcLineCountForTcReport(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), request.getSerialNum(), request.getLotCode(), request.getDateCode(), request.getHeatCode())) {
+        if(reportableStatusList.contains(ncRecord.getNcStatus()) && !nonconformanceDAO.getNcLineCountForTcReport(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), request.getSerialNum(), request.getLotCode(), request.getDateCode(), request.getHeatCode())) {
             response.setMessage("SKIP");
             return response;
         }
