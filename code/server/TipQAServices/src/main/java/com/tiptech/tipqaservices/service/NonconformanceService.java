@@ -1,4 +1,4 @@
-// LINT_TAG A8685F6F8EC2DC39B60EE6578EC2AAB722182BD6DAF04CA29E45946876C2A582
+// LINT_TAG C29FEBE048C35C574863BD205EF4A71FE7E3DCB4EB2D67B68BFCD223C727524E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -713,16 +713,23 @@ public class NonconformanceService {
         ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), "", null));//, ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));
         ncResponse.setSerialMaster(aRequest.getTraceableElements());
         ncResponse.setSerialCreate(getSerialCreateRecords(ncResponse.getNcline(), ncResponse.getSerialMaster())); //TODO lgh: reevaluate
-        if (ncResponse.getSerialCreate().isEmpty()) {
-            List<TraceableElementDTO> serialMaster = ncResponse.getSerialMaster();
-            for (TraceableElementDTO element : serialMaster ) {
-                if (StringUtils.isNotBlank(element.getLotCode())) {
-                    ncResponse.setLotControlled(true);
-                }
+        ncResponse.setLotControlled(false);
+//        if (ncResponse.getSerialCreate().isEmpty()) {
+        List<TraceableElementDTO> serialMaster = ncResponse.getSerialMaster();
+        for (TraceableElementDTO element : serialMaster ) {
+            if (StringUtils.isNotBlank(element.getLotCode())) {
+                ncResponse.setLotControlled(true);
             }
-        } else {
-            ncResponse.setLotControlled(false);
         }
+        for (TraceableElementDTO element : serialMaster ) {
+            if (StringUtils.isNotBlank(element.getSerialNumber())) {
+                ncResponse.setLotControlled(false);
+            }
+        }
+
+//        } else {
+//            ncResponse.setLotControlled(false);
+//        }
 
         ncResponse = createNonconformance(ncResponse);
 
@@ -792,7 +799,11 @@ public class NonconformanceService {
             if (!isNull(aRequest.getSerialMaster())) {
                 aRequest.setSeralized(aRequest.getSerialMaster().size() > 0);
                 if (aRequest.isSeralized()) {
-                    aRequest.setNcQtyNc(BigDecimal.valueOf(aRequest.getSerialMaster().size()));
+                    BigDecimal qty = BigDecimal.ZERO;
+                    for(TraceableElementDTO master : aRequest.getSerialMaster()) {
+                        qty = qty.add(!isNull(master.getQuantity()) ? master.getQuantity() : BigDecimal.ONE);
+                    }
+                    aRequest.setNcQtyNc(qty);
                 }
             }
         }
@@ -1858,6 +1869,10 @@ public class NonconformanceService {
             serialRecord.setModLinkFrom(element.getModLinkFrom());
             serialRecord.setModLinkTransactSn(element.getModLinkTransactSn());
             serialRecord.setSn(element.getSerialNumber());
+            serialRecord.setLotCode(element.getLotCode());
+            serialRecord.setDateCode(element.getDateCode());
+            serialRecord.setHeatCode(element.getHeatCode());
+            serialRecord.setTraceCode(element.getTraceCode());
             serialRecord.setQuantity(element.getQuantity());
 
             if (isNew) {
@@ -2114,6 +2129,7 @@ public class NonconformanceService {
                     if(element != null) {
                         record.setBusinessUnit(element.getBusinessUnit());
                         record.setSerialNumber(sn);
+                        record.setLotCode(element.getLotCode());
                         record.setQuantity(element.getQuantity());
 
                         //lgh: probably don't have these yet, but just in case.
@@ -2125,6 +2141,22 @@ public class NonconformanceService {
                 });
             });
 
+        } else {
+            nclines.forEach((ncline) -> {
+                for(TraceableElementDTO element : elements) {
+                    NcSerialCreateDTO record = new NcSerialCreateDTO();
+                    record.setBusinessUnit(element.getBusinessUnit());
+                    record.setSerialNumber(null);
+                    record.setLotCode(element.getLotCode());
+                    record.setQuantity(element.getQuantity());
+
+                    //lgh: probably don't have these yet, but just in case.
+                    record.setNcTransactSn(element.getTransactSn());
+                    record.setNcLetter(ncline.getNcLetter());
+
+                    createRecords.add(record);
+                }
+            });
         }
 
         return createRecords;
@@ -2322,7 +2354,7 @@ public class NonconformanceService {
         if("T".equals(fetched.getNcSerials())){
             //mwi 6/6/2016 #31965 - save new serial numbers and updateRelation the NC Qty for serialized records
             saveTraceableElements(params.getTraceableElements(), fetched.getNcsn());
-            BigDecimal ncQty = new BigDecimal(nonconformanceDAO.getNcSerialMasterCount(fetched.getNcsn(), businessUnit));
+            BigDecimal ncQty = nonconformanceDAO.getNcSerialMasterQty(fetched.getNcsn(), businessUnit);
             fetched.setNcQtyNc(ncQty);
             nonconformanceDAO.updateNonconformance(fetched);
         }
@@ -4040,7 +4072,17 @@ public class NonconformanceService {
         List<NcSerialMaster> ncSerailAssignedList = nonconformanceDAO.getNcSerialMasterFromNcSerialCreate(req.getNcsn(), null, req.getBusinessUnit(), true);
         Set<String> set = new HashSet<String>();
         for(NcSerialMaster obj: ncSerailAssignedList){
-            set.add(obj.getSn());
+            if (!isNullorEmpty(obj.getSn())) {
+                set.add("serialNumber-" + obj.getSn());
+            } else if (!isNullorEmpty(obj.getLotCode())) {
+                set.add("lotCode-" + obj.getLotCode());
+            } else if (!isNullorEmpty(obj.getDateCode())) {
+                set.add("dateCode-" + obj.getDateCode());
+            } else if (!isNullorEmpty(obj.getHeatCode())) {
+                set.add("heatCode-" + obj.getHeatCode());
+            } else if (!isNullorEmpty(obj.getTraceCode())) {
+                set.add("traceCode-" + obj.getTraceCode());
+            }
         }
         int unassignedNumbers = 0;
         res.setUnassignedSerialNums(0);
@@ -7180,17 +7222,17 @@ public class NonconformanceService {
             NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit());
             SerialNumberSaveDTO temp = new SerialNumberSaveDTO(serial.getSn(), lineD.getMrpDisCode());
             for(SerialDTO ipSerial: ipResponse.getSerialList()){
-                if(serial.getSn() != null && serial.getSn().equals(ipSerial.getSerialNum())) {
+                if((serial.getSn() != null && serial.getSn().equals(ipSerial.getSerialNum())) ||
+                        (((serial.getLotCode() != null && serial.getLotCode().equals(ipSerial.getLotCode()) || serial.getLotCode() == null))
+                        && ((serial.getDateCode() != null && serial.getDateCode().equals(ipSerial.getDateCode())) || serial.getDateCode() == null)
+                        && ((serial.getHeatCode() != null && serial.getHeatCode().equals(ipSerial.getHeatCode())) || serial.getHeatCode() == null))) {
+                    temp.setLotCode(serial.getLotCode());
+                    temp.setDateCode(serial.getDateCode());
+                    temp.setHeatCode(serial.getHeatCode());
+                    temp.setQuantity(serial.getQuantity());
                     temp.setIpTransactSn(ipSerial.getIpTransactSn());
                     serialList.add(temp);
-                } else {
-                    if( ((serial.getDateCode() != null && serial.getDateCode().equals(ipSerial.getDateCode())) || serial.getDateCode() == null)
-                        && ((serial.getHeatCode() != null && serial.getHeatCode().equals(ipSerial.getHeatCode())) || serial.getHeatCode() == null)
-                        && ((serial.getLotCode() != null && serial.getLotCode().equals(ipSerial.getLotCode())) || serial.getLotCode() == null) ) {
-                        temp.setIpTransactSn(ipSerial.getIpTransactSn());
-                        serialList.add(temp);
                 }
-            }
             }
         }
 
