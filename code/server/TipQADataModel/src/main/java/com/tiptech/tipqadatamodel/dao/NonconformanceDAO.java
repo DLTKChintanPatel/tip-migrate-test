@@ -1,4 +1,4 @@
-// LINT_TAG 19B69B894D294D9DF77F7342C73A9826BC7092960B5FC2E7AA1371A7D2513057
+// LINT_TAG B61FED9AD742E0C0C7F4CEB138C31C2F0A5B86F66945238CDFFA2F7D5C28FCDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5925,7 +5925,7 @@ public class NonconformanceDAO extends BaseDAO {
             sql.append("	AND non.STEP_ORDER_SUB = :stepOrderSub \n");
         }
         if (!isNull(ncStatusList) && ncStatusList.size() > 0) {
-            sql.append("	AND non.NC_STATUS IN :ncStatusList \n");
+            sql.append("	AND non.NC_STATUS NOT IN :ncStatusList \n");
         } else {
             sql.append("    AND 1 = 0 \n");
         }
