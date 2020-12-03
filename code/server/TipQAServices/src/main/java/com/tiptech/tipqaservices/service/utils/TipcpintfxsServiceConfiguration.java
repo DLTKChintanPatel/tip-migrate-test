@@ -1,6 +1,5 @@
 package com.tiptech.tipqaservices.service.utils;
 
-import com.tiptech.tipqaservices.service.TipcpintfxsServiceClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;

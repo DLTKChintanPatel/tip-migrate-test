@@ -302,9 +302,9 @@
                             <generatePackage>com.tiptech.tipqaservices.deltek.tipcpintfxsservice</generatePackage>
                             <schemaDirectory>${project.basedir}/src/main/resources/deltek-wsdl</schemaDirectory>
                             <schemaIncludes>
-                                <include>TipcpintfxsService.wsdl</include>
+                                <include>CpwwsgenericmoduleService.wsdl</include>
                             </schemaIncludes>
-                            <generateDirectory>${project.build.directory}/generated-sources/xjc-deltek-TipcpintfxsService</generateDirectory>
+                            <generateDirectory>${project.build.directory}/generated-sources/xjc-deltek-webService</generateDirectory>
                         </configuration>
                     </execution>
                 </executions>
