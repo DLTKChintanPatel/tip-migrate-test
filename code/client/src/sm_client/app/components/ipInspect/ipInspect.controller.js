@@ -1,4 +1,4 @@
-// LINT_TAG 7F0107F039A408F069EF54D05DCD46F1E91EBA6FD760275274031AB22EB27E34
+// LINT_TAG 46A226678F9E8B551DD0527579A7F0D57DFC48274E715A22D91877953C80C753
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -438,6 +438,7 @@ class IpInspectController extends ComponentController {
 
                     let combinedArrayOfAllSection = [ self.createView, ];
                     self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                    self.lookUpCreateElementById = self.lookUpUIElementById;
                     self.assignCreateDataSources( self.createView );
                     self.setConditionalAttributes( self, self.newRec, self.lookUpUIElementById );
                     self.setConditionalValues();
@@ -3772,64 +3773,67 @@ class IpInspectController extends ComponentController {
         return responsePromise;
     }
 
-
     createNewNCFromIP ( ncNumber, inspectionData, nonconformanceListDto, selectedNcType, acceptedAllWarnings ) {
         this.loadCustomElementsforNC().then(() => {
             this.loadCustomElementsDataforNC().then(() => {
                 this.saveCustomElementsAttachment().then(() => {
-                this.domain.newNcFromIP = [ ncNumber, inspectionData, nonconformanceListDto, selectedNcType ];
-                let ncQtyNc = 0;
-                let ncLotQty = 0;
-                let ncInspQty = 0;
-                if ( inspectionData.ipRec.isSerialized == "T" ) {
-                    for ( let i = 0; i < nonconformanceListDto.defects.length ;i++ ) {
-                        ncQtyNc = ncQtyNc + nonconformanceListDto.defects[i].failQty;
-                    }
-                    ncLotQty = nonconformanceListDto.lotQty;
-                    ncInspQty = ncQtyNc;
-                } else {
-                    ncQtyNc = nonconformanceListDto.ncQty;
-                    ncInspQty = nonconformanceListDto.inspectionQty;
-                    ncLotQty = nonconformanceListDto.lotQty;
-                }
-                let params = {
-                    "ncnumber":                "",
-                    "businessUnit":            inspectionData.ipRec.businessUnit,
-                    "loginId":                 this.userData.loginId,
-                    "modLinkFrom":             "IP",
-                    "modLinkSn":               inspectionData.ipRec.ipsn,
-                    "defects":                 nonconformanceListDto.defects,
-                    "traceableElements":       nonconformanceListDto.traceableElements,
-                    "operationCode":           inspectionData.ipRec.operationCode,
-                    "stepOrder":               inspectionData.ipRec.stepOrder,
-                    "stepOrderSub":            inspectionData.ipRec.stepOrderSub,
-                    "workOrder":               inspectionData.ipRec.workOrder,
-                    "ncPn":                    inspectionData.ipRec.partNumber,
-                    "ncPnRev":                 inspectionData.ipRec.partRevision,
-                    "workCenter":              inspectionData.ipRec.workCenter,
-                    "ncLocation":              inspectionData.ipRec.location,
-                    "ncFactoryCode":           inspectionData.ipRec.factoryCode,
-                    "ncType":                  selectedNcType.typeCode,
-                    "ncTypeRev":               selectedNcType.typeRev,
-                    "ncQtyInsp":               ncInspQty,
-                    "ncQtyNc":                 ncQtyNc,
-                    "ncLotQty":                ncLotQty,
-                    "isFromSFE":               true,
-                    "isIPReinspect":           (inspectionData.ipRec.reinspect == "T" ? true : false),
-                    "userAcceptedAllWarnings": (acceptedAllWarnings ? true : false),
-                    "fromModuleName":           "IP",
-                };
-                if (this.customElementsDataforNC && this.customElementsDataforNC.length > 0) {
-                    params.customElementsData = this.customElementsDataforNC;
-                }
-                this.dataService.nonconformanceCreateFromLinked( params ).then( data =>{
-                    if ( data.data.message ) {
-                        this.handleNcValidationErrors( data.data.message );
+                    this.domain.newNcFromIP = [ ncNumber, inspectionData, nonconformanceListDto, selectedNcType ];
+                    let ncQtyNc = 0;
+                    let ncLotQty = 0;
+                    let ncInspQty = 0;
+                    if ( inspectionData.ipRec.isSerialized == "T" ) {
+                        for ( let i = 0; i < nonconformanceListDto.defects.length ;i++ ) {
+                            ncQtyNc = ncQtyNc + nonconformanceListDto.defects[i].failQty;
+                        }
+                        ncInspQty = ncQtyNc;
+                    } else if (nonconformanceListDto.traceableElements && nonconformanceListDto.traceableElements.length > 0) {
+                        for (let element of nonconformanceListDto.traceableElements) {
+                            ncQtyNc = ncQtyNc + element.quantity;
+                        }
+                        ncInspQty = ncQtyNc;
                     } else {
-                        this.getNcRecordInfoAndNavigate( data.data.ncnumber, inspectionData.ipRec.businessUnit, this.userData.loginId, data.data.ncsn );
+                        ncQtyNc = nonconformanceListDto.ncQty;
+                        ncInspQty = nonconformanceListDto.inspectionQty;
                     }
-                } );
-            });
+                    ncLotQty = nonconformanceListDto.lotQty;
+                    let params = {
+                        "ncnumber":                "",
+                        "businessUnit":            inspectionData.ipRec.businessUnit,
+                        "loginId":                 this.userData.loginId,
+                        "modLinkFrom":             "IP",
+                        "modLinkSn":               inspectionData.ipRec.ipsn,
+                        "defects":                 nonconformanceListDto.defects,
+                        "traceableElements":       nonconformanceListDto.traceableElements,
+                        "operationCode":           inspectionData.ipRec.operationCode,
+                        "stepOrder":               inspectionData.ipRec.stepOrder,
+                        "stepOrderSub":            inspectionData.ipRec.stepOrderSub,
+                        "workOrder":               inspectionData.ipRec.workOrder,
+                        "ncPn":                    inspectionData.ipRec.partNumber,
+                        "ncPnRev":                 inspectionData.ipRec.partRevision,
+                        "workCenter":              inspectionData.ipRec.workCenter,
+                        "ncLocation":              inspectionData.ipRec.location,
+                        "ncFactoryCode":           inspectionData.ipRec.factoryCode,
+                        "ncType":                  selectedNcType.typeCode,
+                        "ncTypeRev":               selectedNcType.typeRev,
+                        "ncQtyInsp":               ncInspQty,
+                        "ncQtyNc":                 ncQtyNc,
+                        "ncLotQty":                ncLotQty,
+                        "isFromSFE":               true,
+                        "isIPReinspect":           (inspectionData.ipRec.reinspect == "T" ? true : false),
+                        "userAcceptedAllWarnings": (acceptedAllWarnings ? true : false),
+                        "fromModuleName":          "IP",
+                    };
+                    if (this.customElementsDataforNC && this.customElementsDataforNC.length > 0) {
+                        params.customElementsData = this.customElementsDataforNC;
+                    }
+                    this.dataService.nonconformanceCreateFromLinked( params ).then( data =>{
+                        if ( data.data.message ) {
+                            this.handleNcValidationErrors( data.data.message );
+                        } else {
+                            this.getNcRecordInfoAndNavigate( data.data.ncnumber, inspectionData.ipRec.businessUnit, this.userData.loginId, data.data.ncsn );
+                        }
+                    } );
+                });
             });
         });
     }
