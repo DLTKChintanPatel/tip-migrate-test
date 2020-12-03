@@ -1,4 +1,4 @@
-// LINT_TAG B61FED9AD742E0C0C7F4CEB138C31C2F0A5B86F66945238CDFFA2F7D5C28FCDD
+// LINT_TAG 3EF56DCA6105B8797CF248E0C73FFB16A4D3148B077F7E452274EA3614C13A37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1090,6 +1090,19 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
         List<NcSerialMaster> record = cr.list();
         return record.size();
+    }
+
+    public BigDecimal getNcSerialMasterQty(long ncsn, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        List<NcSerialMaster> records = cr.list();
+        BigDecimal qty = BigDecimal.ZERO;
+        for(NcSerialMaster record : records) {
+            qty = qty.add(!isNull(record.getQuantity()) ? record.getQuantity() : BigDecimal.ONE);
+        }
+        return qty;
     }
 
     public NcSerialMaster getNcSerialMaster(long ncTransactSn, String busUnit) {
