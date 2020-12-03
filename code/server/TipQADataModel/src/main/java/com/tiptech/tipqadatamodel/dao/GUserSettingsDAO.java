@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAudit;
+import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
@@ -223,18 +224,40 @@ public class GUserSettingsDAO extends BaseDAO{
         int deleteCount = 0;
         Date currentDate = utilDao.getDBCurrentDate();
         LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
-        localDateTime = localDateTime.minusDays(1);
-        Date currentDateMinusOneDay = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+        localDateTime = localDateTime.minusHours(9);
+        Date currentDateMinus9Hours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
 
         try {
             Session session = sessionFactory.getCurrentSession();
             CriteriaBuilder cb = session.getCriteriaBuilder();
             CriteriaDelete<GAudit> cd = cb.createCriteriaDelete(GAudit.class);
             Root<GAudit> root = cd.from(GAudit.class);
-            cd.where(cb.lessThanOrEqualTo(root.get("lastPingTime"), currentDateMinusOneDay));
+            cd.where(cb.lessThanOrEqualTo(root.get("lastPingTime"), currentDateMinus9Hours));
             deleteCount = session.createQuery(cd).executeUpdate();
         } catch (Exception ex) {
             logger.error("Unable to delete stale GAudit Records from the database.", ex);
+            throw ex;
+        }
+        return (deleteCount > 0);
+    }
+
+    @Transactional
+    public boolean cleanUpStaleLoggedInUsersRecords() {
+        int deleteCount = 0;
+        Date currentDate = utilDao.getDBCurrentDate();
+        LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+        localDateTime = localDateTime.minusHours(9);
+        Date currentDateMinus9Hours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder cb = session.getCriteriaBuilder();
+            CriteriaDelete<GLoggedInUsers> cd = cb.createCriteriaDelete(GLoggedInUsers.class);
+            Root<GLoggedInUsers> root = cd.from(GLoggedInUsers.class);
+            cd.where(cb.lessThanOrEqualTo(root.get("lastActive"), currentDateMinus9Hours));
+            deleteCount = session.createQuery(cd).executeUpdate();
+        } catch (Exception ex) {
+            logger.error("Unable to delete stale Logged In User Records from the database.", ex);
             throw ex;
         }
         return (deleteCount > 0);

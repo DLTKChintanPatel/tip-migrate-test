@@ -25,7 +25,7 @@ public class StaleAuditRecordsCleanUpUtility {
     }
 
 //    @Scheduled(fixedDelay = 86400000)
-    @Scheduled(fixedDelay = 21600000)
+    @Scheduled(fixedDelay = 3600000) //1 hour
     public void onSchedule() {
         identifyStaleLoginRecordsAndPerformCleanup();
     }
@@ -33,6 +33,7 @@ public class StaleAuditRecordsCleanUpUtility {
     public void identifyStaleLoginRecordsAndPerformCleanup() {
         if (ConnectionStats.USED_DATABASE != null) {
             gUserSettings.cleanUpStaleAuditRecords();
+            gUserSettings.cleanUpStaleLoggedInUsersRecords();
             gUserSettings.unlockStaleRecords();
 
 
